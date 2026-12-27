@@ -70,7 +70,7 @@ func newStationPermList(keys *kittui.Keymap, text kittui.Translator) (*kittui.Li
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColPermGroup}, {Title: textColState, Tone: tone}, {Title: textColPermUntil}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textPermEmpty}, keys, text)
 	if err != nil {

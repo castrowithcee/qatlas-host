@@ -80,8 +80,8 @@ func newTUICommand() *cobra.Command {
 			"The sub-tabs of an area are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
 			"tab lead into the content, and up in its first row or field, at the top of a text, or esc lead back to\n" +
-			"the sub-tab line, and up or esc again to the tab line. Leaving the General form with unsaved changes,\n" +
-			"or choosing another sub-tab or area, first asks whether to discard them. Click a sub-tab to choose it.\n\n" +
+			"the sub-tab line, and up or esc again to the tab line. Leaving a form with unsaved changes\n" +
+			"first asks whether to discard them; General saves each change at once. Click a sub-tab to choose it.\n\n" +
 			"In Deployment > Stacks the keys act on the stack under the cursor, or on the stacks ticked with space, one stack\n" +
 			"after another: u update, a deploy, p pause, P unpause, y pin, Y unpin, g resume (only for a stack paused\n" +
 			"after a failed rollback), G asking the registries about the stack and K about all stacks. Every action first asks:\n" +
@@ -135,7 +135,7 @@ func newTUICommand() *cobra.Command {
 			"so without sudo the page reads nothing before R, which runs sudo qhost logs.\n\n" +
 			"The actions of a page stand in the action bar at the top; its buttons name no key, and k opens the overview of\n" +
 			"actions with their keys. The mouse works too: click a tab, an action or a button, or a row, and turn the wheel\n" +
-			"to scroll. A click does what the key does, so every action still asks first. With the mouse on (the default), hold Shift to select text. Settings > General switches it off.\n\n" +
+			"to scroll. One click opens an Overview entry; a right click, alt+click or long press opens a list entry's menu. A click does what the key does, so every action still asks first. Hover highlights, a tooltip names effect and key. With the mouse on (the default), hold Shift to select text. Settings > General switches it off.\n\n" +
 			"A small icon stands before the product name and before each area on the tab line. Settings > General\n" +
 			"chooses them under Icons: unicode (the default), nerdfont (needs a Nerd Font patched terminal font) or\n" +
 			"none. A terminal without Unicode shows no icons.\n\n" +
@@ -151,7 +151,7 @@ func newTUICommand() *cobra.Command {
 			"(O; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, O opens the findings of the doctor on the deploy service instead.\n" +
 			"The command :doctor opens the findings of every check of qhost doctor on every page; the repair action in the bar at the top repairs the marked finding after a question with its plan, through sudo qhost doctor without root, and R checks again. The service log in Host names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
-			"the defaults. Change them in Settings > General (theme, start area, language, icons and mouse)\n" +
+			"the defaults. Change them in Settings > General (theme, start area, language, icons, mouse, right click, tooltips)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error { return openInterface(c) },

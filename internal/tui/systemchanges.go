@@ -78,7 +78,7 @@ func newJournalList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, 
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textColBy, Optional: true}, {Title: textColChange, Flex: true},
 		{Title: textColResult, Tone: tone}, {Title: textColUndo}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textJournalEmpty}, keys, text)

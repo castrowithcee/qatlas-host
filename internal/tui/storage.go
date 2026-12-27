@@ -85,7 +85,7 @@ func (m *Model) storageReader() func() (any, error) {
 }
 
 func newStorageList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColStorageService}, {Title: textColName},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColStorageService}, {Title: textColName},
 		{Title: textColSize, Right: true}, {Title: textColOldest, Optional: true}, {Title: textColRetention, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStorageEmpty, ClickOpens: true}, keys, text)
 	if err == nil {

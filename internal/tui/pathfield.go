@@ -27,8 +27,12 @@ type pathState struct {
 // Update takes one message and adds the answer to the request a path field made on the way, so typing never
 // waits for the file system, and the reads the screen shown waits for.
 func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
+	quiet, tip := m.pointerSeen(msg)
+	if quiet {
+		return m, tip
+	}
 	_, cmd := m.dispatch(msg)
-	return m, tea.Batch(cmd, m.msgs.Cmd(msg, m.now()), m.sudoSeen(msg), m.pathCmd(), m.workCmd(), m.pulseCmd(), m.detailTabRead(), m.readStackRuns(), m.syncOverview(), m.tickSeen(), m.advanceProposal())
+	return m, tea.Batch(tip, cmd, m.msgs.Cmd(msg, m.now()), m.sudoSeen(msg), m.pathCmd(), m.workCmd(), m.pulseCmd(), m.detailTabRead(), m.readStackRuns(), m.syncOverview(), m.tickSeen(), m.advanceProposal(), m.instantCmd())
 }
 
 func (m *Model) folderForm() *settingsForm {

@@ -18,7 +18,7 @@ func newSoftwareCorrectCommand(program *cobracli.Program, state *notRunning, sec
 		"correction where there is something to correct, needs-root where only root can read the file that tells (correction_unread),\n" +
 		"and nothing where there is nothing; 'qhost software show <recipe>' also names what changes and which services or which stack\n" +
 		"restart. The settings in the state file are used, so none has to be given again, and secret settings stay where they are.\n" +
-		"Without --confirm the command shows the corrections, the exact commands and what restarts, and changes nothing (exit code 2).\n" +
+		"The command shows the corrections, the exact commands and what restarts, then asks; --confirm skips the question.\n" +
 		"A recipe without a correction is refused. An image version that is higher already stays, and a file changed by hand is shown\n" +
 		"and refused until the command is repeated with --replace-changed=<version>:<path> for exactly the content shown. The change\n" +
 		"is a journal entry that 'sudo qhost host undo' takes back, after which the correction is offered again. An update of qhost\n" +

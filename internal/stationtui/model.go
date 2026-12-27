@@ -104,6 +104,7 @@ type model struct {
 	cmdline       *kittui.CommandLine
 	pathnav       *kittui.PathNav
 	general       *kittui.Form
+	applied       []tea.Cmd    // the commands of changes of general, which take effect at once
 	start         *kittui.List // the startRows choices while the station is absent or locked
 	startRows     int
 
@@ -118,6 +119,7 @@ type model struct {
 	screen string
 	mouse  *kittui.MouseMap
 	clicks kittui.Clicks
+	ptr    tuiparts.Pointer
 	body   []kittui.Target
 	wheel  func(steps int)
 }
@@ -169,6 +171,11 @@ func (m *model) rebuildText() error {
 		return err
 	}
 	m.text = text
+	if m.general != nil {
+		// The form stays with its focus; only its texts change.
+		m.general.SetTranslator(text)
+		return m.buildStation()
+	}
 	return errors.Join(m.buildStation(), m.buildGeneral())
 }
 
@@ -211,7 +218,12 @@ func (m *model) Init() tea.Cmd {
 }
 
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	cmd := tea.Batch(m.handle(msg), m.msgs.Cmd(msg, m.now()))
+	m.ptr.Tip.Off = m.Tooltips.Off
+	quiet, tip := m.ptr.Update(msg)
+	if quiet {
+		return m, tip
+	}
+	cmd := tea.Batch(tip, m.handle(msg), m.msgs.Cmd(msg, m.now()), m.appliedCmd())
 	if !slices.Contains(m.zones(), m.zone) {
 		m.zone = m.workZone()
 	}
@@ -343,6 +355,8 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 	}
 	res := m.mouse.Handle(msg)
 	switch {
+	case res.Menu:
+		return m.openContextMenu(res)
 	case m.unfoldedClick(res):
 		act, _ := m.general.Click(res)
 		return m.generalAnswer(act)
@@ -418,10 +432,6 @@ func (m *model) run(action kittui.ActionID) tea.Cmd {
 		m.openMessages()
 	case kittui.ActionMenu:
 		m.openPath(m.pathnav.OpenOverview(m.frameSpec()))
-	case kittui.ActionSave:
-		if m.area == areaPlatform {
-			return m.generalAnswer(action)
-		}
 	case tuiparts.ActNext:
 		m.zone = kittui.CycleZone(m.zones(), m.zone, 1)
 	case tuiparts.ActPrev:

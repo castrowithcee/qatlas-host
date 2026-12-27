@@ -15,7 +15,7 @@ import (
 // search of a list that was there before.
 func (m *Model) fillLogs() {
 	p, t := &m.sys.logs, m.text
-	groups, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	groups, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColService}, {Title: textColErrors, Right: true}, {Title: textColWarnings, Right: true},
 		{Title: textColLast, Optional: true}, {Title: textColMeaning, Flex: true, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textLogsNoGroups}, m.keys.Page(onLogs), t)
@@ -43,7 +43,7 @@ func (m *Model) fillLogs() {
 		}
 		return kittui.StyleText
 	}
-	entries, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	entries, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textColLevel, Tone: tone}, {Title: textColService, Optional: true},
 		{Title: textColMessage, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textLogsNoEntries}, m.keys.Page(onLogs), t)

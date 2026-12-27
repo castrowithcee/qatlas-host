@@ -231,7 +231,7 @@ func (m *View) buildMoveList() {
 func (m *View) moveList(columns []kittui.Column, ticks bool, empty kittui.TextID) (*kittui.List, error) {
 	keys := tuiparts.ListKeys()
 	keys.Toggle = tuiparts.ActToggle
-	l, err := kittui.NewList(kittui.ListSpec{Columns: columns, Keys: keys, Search: kittui.SearchByKey, Empty: empty, Ticks: ticks},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: columns, Keys: keys, Search: kittui.SearchByKey, Empty: empty, Ticks: ticks},
 		m.keys, m.Text())
 	if err == nil {
 		l.SetFocused(true)

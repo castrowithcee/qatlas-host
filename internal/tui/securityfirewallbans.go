@@ -66,7 +66,7 @@ type bansMsg struct {
 func (msg bansMsg) applyTo(m *Model) { m.applyBans(msg) }
 
 func (m *Model) newBanList() (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textBanColTool}, {Title: textBanColJail, Optional: true}, {Title: textBanColAddress, Flex: true},
 		{Title: textBanColSince, Optional: true}, {Title: textBanColEnds, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textBanEmpty}, m.keys.Page(onFirewall), m.text)

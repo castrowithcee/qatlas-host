@@ -222,7 +222,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 func (m *model) workspace(room kittui.Rect) string {
 	m.body, m.wheel = nil, nil
 	m.cards.marks.Reset(0)
-	inside := !m.onNav() && !m.windows.Active()
+	inside := !m.onNav() && (!m.windows.Active() || m.menuOpen())
 	m.start.SetFocused(inside)
 	m.ctl.SetFocused(inside)
 	m.general.SetFocused(inside)
@@ -246,6 +246,7 @@ func (m *model) refresh() {
 			lines[i] = kittui.Clip(l, m.width)
 		}
 		m.screen, m.mouse = joined(m.height, lines), nil
+		m.ptr.Frame(m.styles, m.screen, nil, kittui.TooltipSpec{})
 		return
 	}
 	frame := kittui.NewFrame(m.pageKeys(), m.text)
@@ -260,14 +261,17 @@ func (m *model) refresh() {
 		targets = append(targets, kittui.OffsetTargets(m.body, room.X, room.Y)...)
 	}
 	m.screen = m.styles.Paint(view, m.width, m.height)
+	m.clicks.NoRightClick = !m.prefs.RightClick
 	m.mouse = kittui.NewMouseMap(targets, m.prefs.MouseEnabled && m.input() != kittui.InputKeyCapture, &m.clicks)
+	m.ptr.Tip.Off = m.Tooltips.Off
+	m.ptr.Frame(m.styles, m.screen, m.mouse, kittui.TooltipSpec{Keys: m.pageKeys(), Input: m.input(), Text: m.text, Width: m.width, Height: m.height})
 }
 
 func (m *model) View() tea.View {
-	v := tea.NewView(m.screen)
+	v := tea.NewView(m.ptr.Screen())
 	v.AltScreen = true
 	if m.prefs.MouseEnabled {
-		v.MouseMode = tea.MouseModeCellMotion
+		v.MouseMode = m.ptr.Hover.MouseMode()
 	}
 	return v
 }

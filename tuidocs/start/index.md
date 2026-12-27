@@ -24,7 +24,9 @@ The interface has a main point for each job on the host. Deployment and Control 
 - {help.outline} opens the overview and {search} the search.
 - {menu} opens the menu with all main points and their pages in every navigation form.
 - The actions of a page stand in the bar at the top, where a click runs one. What does not fit there stays in the action overview ({keys}).
-- In lists and tables a click marks a row and a double click opens it.
+- In lists and tables a click marks a row and a double click opens it. In the Overview one click opens.
+- A right click, a click with Alt or a long press on an entry of a list, a table or the file browser marks it and opens its context menu with the actions that act on it now. Each of them stands in the action overview ({keys}) too. Settings > General switches the right click off for a terminal or multiplexer with a menu of its own; the other two ways stay.
+- With the mouse on, what a click would act on is highlighted under the pointer, and a tooltip beside it says what the click does and names its key. Settings > General switches the tooltips off.
 - A framed card at the top of a page asks you to act or says that the page is incomplete. The title says what is, the text what to do, and a button runs the action of the page that solves it, with the same question as the key it names. The most severe card is open, the others show their title. {up} from the first row of a list, or {down} in a page of text, marks a card, {enter} or a click on its title folds it. A card stays until its cause is gone. In a low window the cards close first, so a list keeps its rows.
 - A short notice at the lower right says what happened. Warnings and errors also stay in the messages ({messages}), whose number stands in the header.
 

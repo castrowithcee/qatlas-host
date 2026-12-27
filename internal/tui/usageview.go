@@ -66,7 +66,8 @@ func (m *Model) usageBody(width, height int) string {
 		chips(periods, "period:"+string(p.period().title))
 		if note, style := m.usageNote(); note != "" {
 			if m.historyHint() {
-				targets = append(targets, kittui.Target{Rect: kittui.Rect{X: detailIndent, Y: len(lines), Width: max(width-detailIndent, 1), Height: 1}, Item: "history"})
+				targets = append(targets, kittui.Target{Rect: kittui.Rect{X: detailIndent, Y: len(lines), Width: max(width-detailIndent, 1), Height: 1}, Item: "history",
+					Tip: m.keyTip(textTipHistory, actEnter)})
 			}
 			lines = append(lines, m.line(detailIndent, style, note, width))
 		}

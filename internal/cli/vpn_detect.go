@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpndetect"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
@@ -59,7 +60,7 @@ func newVPNTakeOverCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			"only peer. A hub needs --dns-name, the name its members reach it by. The configuration keeps its key, address, port and peers\n" +
 			"and moves to " + vpnhub.ConfigPath + ": the old unit stops and " + vpnhub.Unit + " starts, so the VPN is down for a moment.\n" +
 			"A hub gets forwarding, the firewall rule inside the network and the open port as 'qhost vpn hub setup' makes them, and its peers\n" +
-			"become members named after their address. Without --confirm it shows the sentence and the commands and exits with code 2.\n" +
+			"become members named after their address. It shows the sentence and the commands and asks; --confirm skips the question.\n" +
 			"'sudo qhost host undo' puts the old name and unit back.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -70,8 +71,7 @@ func newVPNTakeOverCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			if err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, append([]string{hostchange.ActionVPNTakeOver}, hostchange.VPNTakeOverArgs(args[0], t, dnsName)...), 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: append([]string{hostchange.ActionVPNTakeOver}, hostchange.VPNTakeOverArgs(args[0], t, dnsName)...), question: "The VPN is down for a moment. Take over the WireGuard " + args[0] + "?"})
 		},
 	}
 	cmd.Flags().StringVar(&dnsName, "dns-name", "", "DNS name of the hub that its members reach it by (for a hub only)")

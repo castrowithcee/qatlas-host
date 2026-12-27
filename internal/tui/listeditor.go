@@ -54,7 +54,7 @@ func (m *Model) newListEditor(spec listEditorSpec, entries []listEntry) *listEdi
 	if spec.pair {
 		cols = []kittui.Column{{Title: spec.keyLabel}, {Title: spec.valueLabel, Flex: true}}
 	}
-	list, err := kittui.NewList(kittui.ListSpec{Columns: cols, Keys: listKeys(), Search: kittui.SearchByKey, Empty: spec.empty}, m.pageKeys(), m.text)
+	list, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: cols, Keys: listKeys(), Search: kittui.SearchByKey, Empty: spec.empty}, m.pageKeys(), m.text)
 	if err != nil {
 		m.fail(err.Error())
 		return nil
@@ -348,7 +348,7 @@ func (m *Model) editorView(e *listEditor, width, height int) string {
 	note := m.listNote(e, width)
 	room := max(height-len(head)-len(note), 1)
 	view, targets := e.list.View(m.styles, width, room)
-	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: len(head), Width: width, Height: room}, targets: targets,
+	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: len(head), Width: width, Height: room}, list: e.list, targets: targets,
 		click: func(res kittui.MouseResult) tea.Cmd { return m.editorRowClick(e, res) }})
 	return strings.Join(append(append(head, view), note...), "\n")
 }

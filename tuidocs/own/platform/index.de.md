@@ -1,12 +1,18 @@
 ---
 title: Einstellungen dieses Geräts
-keywords: [Einstellungen, Theme, Sprache, Navigation, Icons, Maus, Fußzeile, Allgemein]
+keywords: [Einstellungen, Theme, Sprache, Navigation, Icons, Maus, Rechtsklick, Kontextmenü, Tooltips, Fußzeile, Allgemein]
 ---
 # Einstellungen dieses Geräts
 
-Diese Einstellungen ändern nur, wie qhost auf diesem Gerät aussieht und reagiert: das Theme, die Sprache, die Form der Navigation, die Icons, die Maus und die Höhe der Fußzeile. Sie erreichen keinen Host und keine Leitstelle und brauchen keine Passphrase.
+Diese Einstellungen ändern nur, wie qhost auf diesem Gerät aussieht und reagiert: das Theme, die Sprache, die Form der Navigation, die Icons, die Maus, den Rechtsklick, die Tooltips und die Höhe der Fußzeile. Sie erreichen keinen Host und keine Leitstelle und brauchen keine Passphrase.
 
-{save} speichert sie und wendet sie sofort an. {back} verlässt das Formular. Hast du etwas geändert, fragt es vorher, ob das verworfen werden soll.
+Jede bestätigte Auswahl wird sofort gespeichert und gilt sofort, es gibt nichts zu speichern. {back} verlässt das Formular. Lässt sich eine Auswahl nicht speichern, steht der Grund unter dem Feld und der vorige Wert gilt weiter.
+
+## Das Kontextmenü
+
+Ein Rechtsklick, ein Klick mit Alt oder ein langes Drücken auf einen Eintrag einer Liste markiert ihn und öffnet sein Kontextmenü mit den Aktionen, die gerade auf ihn wirken. Jede davon steht auch in der Aktionsübersicht ({keys}). Die Einstellung zum Rechtsklick schaltet nur diese Taste ab. Bei ausgeschalteter Maus wirkt keiner der drei Wege.
+
+Die Maus hebt außerdem hervor, was ein Klick träfe, und ein Tooltip sagt, was der Klick tut. Die Einstellung Tooltips schaltet ihn ab.
 
 ## Ein neueres Release
 

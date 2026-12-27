@@ -9,25 +9,25 @@ var profileSourceShortHelp = map[string]string{
 - set, remove, fetch, probe and take need sudo.
 
 Example:
-  sudo qhost profile source set /srv/profiles --confirm`,
+  sudo qhost profile source set /srv/profiles`,
 
 	"profile source set": `set makes a Git repository the source of profiles and replaces the one before.
 
 - An SSH address gets a deploy key of its own. Enter the public key that set prints on the Git platform with read access, then run fetch.
 - The host key of the server is stored only after you confirm its fingerprint, at the terminal or with --fingerprint.
 - A folder is read where it lies, as the user qhost, and only what is committed counts. qhost never changes it or its permissions.
-- Without --confirm it shows what happens and changes nothing (exit code 2).
+- It shows what happens and asks; --confirm skips the question.
 
 Example:
-  sudo qhost profile source set /srv/profiles --confirm`,
+  sudo qhost profile source set /srv/profiles`,
 
 	"profile source remove": `remove ends the profile source and deletes its deploy key and its copy on this host.
 
 - A folder on this host and the profiles of the layers stay as they are.
-- Without --confirm it shows what happens and changes nothing (exit code 2).
+- It shows what happens and asks; --confirm skips the question.
 
 Example:
-  sudo qhost profile source remove --confirm`,
+  sudo qhost profile source remove`,
 
 	"profile source probe": `probe shows the host key that the Git server of an SSH address presents, and stores nothing.
 
@@ -71,7 +71,7 @@ Example:
 
 	"profile source take": `take gives a layer a file of the profile source, exactly at the commit that was shown.
 
-- Without --confirm it shows the difference, the commit and the commands, and changes nothing (exit code 2).
+- It shows the difference, the commit and the commands, then asks.
 - --confirm needs --commit. A state that came in between is refused.
 - The file and the commit are recorded next to the profile. sudo qhost host undo puts the old profile back.
 

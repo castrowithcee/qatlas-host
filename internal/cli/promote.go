@@ -1,8 +1,11 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
+	"io"
 	"regexp"
+	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -11,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -46,10 +50,11 @@ func newPromoteCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"is nothing to do and succeeds. The source is refused when its last run did not succeed or ended not-ready, when it has a\n" +
 			"commit its last run failed at, or when it is not healthy (failure, halted repair, paused or stopped); an\n" +
 			"observation time that still runs does not stop the promotion and is shown.\n\n" +
-			"Without --confirm the command shows the versions and the source and changes nothing. With --confirm it\n" +
-			"runs, bound to the source commit that was shown: when the source deployed another commit since, it\n" +
-			"refuses and a new preview is needed. The preview names the full commit and the command to confirm it:\n" +
-			"--source-commit <commit> runs with exactly that commit; without it --confirm reads the source commit\n" +
+			"The command shows the versions and the source and asks; --confirm skips the question, for scripts and agents,\n" +
+			"and where nobody can answer it changes nothing without it. It runs bound\n" +
+			"to the source commit that was shown: when the source deployed another commit since, it refuses and a new\n" +
+			"preview is needed. The preview names the full commit and, where nobody can answer, the command that confirms it.\n" +
+			"--source-commit <commit> runs with exactly that commit; without it a run with --confirm reads the source commit\n" +
 			"when it runs. It exits with 1 when the run did not succeed, and with 4 when it ended not-ready (started, nothing rolled back). Needs sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 && len(args) != 2 {
@@ -84,26 +89,30 @@ func newPromoteCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 	return cmd
 }
 
-// showPromoteSource tells where the versions come from and whether the source is still under observation.
-func showPromoteSource(c *cobra.Command, p control.PromoteCheckResult, s promoteSides) {
-	_, _ = fmt.Fprintf(c.ErrOrStderr(), "Source %s at commit %s: last run succeeded, healthy.\n", p.Source, p.SourceCommit)
-	if o := p.Observe; o != nil {
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "The source is under observation until %s: its update is not settled yet.\n", o.Until.Local().Format(time.DateTime))
+// showSource tells where the versions come from and whether the source is still under observation. A person who is asked
+// needs no command to confirm.
+func (p promotion) showSource(w io.Writer, asked bool) {
+	plan := p.plan
+	_, _ = fmt.Fprintf(w, "Source %s at commit %s: last run succeeded, healthy.\n", plan.Source, plan.SourceCommit)
+	if o := plan.Observe; o != nil {
+		_, _ = fmt.Fprintf(w, "The source is under observation until %s: its update is not settled yet.\n", o.Until.Local().Format(time.DateTime))
 	}
-	if p.Compare {
-		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The image fingerprints are compared with the source's, before the commit and after the pull.")
+	if plan.Compare {
+		_, _ = fmt.Fprintln(w, "The image fingerprints are compared with the source's, before the commit and after the pull.")
 	} else {
-		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The image fingerprints are not compared (promote.compare_images is off).")
+		_, _ = fmt.Fprintln(w, "The image fingerprints are not compared (promote.compare_images is off).")
 	}
-	confirm := "sudo qhost stack promote " + s.source + " " + s.target
-	if s.sourceEngine != "" {
-		confirm += " --source-engine " + s.sourceEngine
+	confirm := "sudo qhost stack promote " + p.source + " " + p.target
+	if p.sourceEngine != "" {
+		confirm += " --source-engine " + p.sourceEngine
 	}
-	if s.targetEngine != "" {
-		confirm += " --engine " + s.targetEngine
+	if p.targetEngine != "" {
+		confirm += " --engine " + p.targetEngine
 	}
-	_, _ = fmt.Fprintf(c.ErrOrStderr(), "Confirm with: %s --confirm --source-commit %s\n", confirm, p.SourceCommit)
-	_, _ = fmt.Fprintf(c.ErrOrStderr(), "Promote to %s:\n", p.Stack)
+	if !asked {
+		_, _ = fmt.Fprintf(w, "Confirm with: %s --confirm --source-commit %s\n", confirm, plan.SourceCommit)
+	}
+	_, _ = fmt.Fprintf(w, "Promote to %s:\n", plan.Stack)
 }
 
 func promoteRows(p control.PromoteCheckResult) []output.Row {
@@ -156,50 +165,91 @@ func showPromote(c *cobra.Command, program *cobracli.Program, state *notRunning,
 // promoteSides name the source and the target and the engines they are asked in.
 type promoteSides struct{ source, target, sourceEngine, targetEngine, commit string }
 
-func runPromote(c *cobra.Command, program *cobracli.Program, state *notRunning, gate *cobracli.Gate, p promoteSides) error {
-	// Without --confirm this is the error that ends the command after the preview.
-	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+// promotion is what a promotion does as the deploy services see it now.
+type promotion struct {
+	promoteSides
+	args control.PromoteArgs
+	plan control.PromoteCheckResult
+}
+
+// readPromotion reads what p does now and leaves the command routed to the target.
+func readPromotion(c *cobra.Command, state *notRunning, p promoteSides) (promotion, error) {
 	if p.source == "" {
 		src, err := storedPromoteSource(c, state, p)
 		if err != nil {
-			return err
+			return promotion{}, err
 		}
 		p.source = src
 	}
 	// The source is read at the deploy service that has it, the check and the run reach the one of the
 	// target, which applies every rule itself.
 	if err := routeStacks(c, state, p.sourceEngine, p.source); err != nil {
-		return err
+		return promotion{}, err
 	}
 	var src control.PromoteSource
 	if err := remoteCall(c, state, remoteCallLimit, control.PromoteSourceCommand, control.PromoteSourceArgs{Stack: p.source}, &src); err != nil {
-		return err
+		return promotion{}, err
 	}
 	if err := routeStacks(c, state, p.targetEngine, p.target); err != nil {
-		return err
+		return promotion{}, err
 	}
-	a := control.PromoteArgs{Stack: p.target, Source: src}
-	var plan control.PromoteCheckResult
-	if err := remoteCall(c, state, updateCallLimit, control.PromoteCheckCommand, a, &plan); err != nil {
-		return err
-	}
-	if len(plan.Steps) == 0 {
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Nothing to promote: %s already has the versions of %s for the images they share.\n", p.target, p.source)
-		return encodePromoteRows(c, program, promoteRows(plan))
-	}
-	if unconfirmed != nil {
-		showPromoteSource(c, plan, p)
-		if err := encodePromoteRows(c, program, promoteRows(plan)); err != nil {
-			return err
+	out := promotion{promoteSides: p, args: control.PromoteArgs{Stack: p.target, Source: src}}
+	return out, remoteCall(c, state, updateCallLimit, control.PromoteCheckCommand, out.args, &out.plan)
+}
+
+func runPromote(c *cobra.Command, program *cobracli.Program, state *notRunning, gate *cobracli.Gate, p promoteSides) error {
+	yes, w := clitext.ConsentOf(program, gate), c.ErrOrStderr()
+	var now promotion
+	look := func() (_ string, err error) {
+		if now, err = readPromotion(c, state, p); err != nil {
+			return "", err
 		}
-		return unconfirmed
+		if len(now.plan.Steps) == 0 {
+			return "", errNothingToDo
+		}
+		var b strings.Builder
+		now.showSource(&b, yes.Asks())
+		if yes.Asks() {
+			err = output.Encode(&b, output.FormatTable, output.Collection{Columns: promotePreviewColumns, Rows: promoteRows(now.plan)})
+		}
+		return b.String(), err
 	}
-	a.Commit = plan.SourceCommit
+	question := func() string {
+		return "Set these versions of " + now.source + " on the stack " + now.target + " now, as one run?"
+	}
+	run := func() error { return now.run(c, program, state) }
+	var err error
+	if yes.Asks() {
+		err = yes.ChangeText(w, question, look, run)
+	} else {
+		var source string
+		source, err = look()
+		switch {
+		case err != nil:
+		case yes.Given():
+			err = run()
+		default:
+			_, _ = io.WriteString(w, source)
+			if err = encodePromoteRows(c, program, promoteRows(now.plan)); err == nil {
+				err = yes.Ask("")
+			}
+		}
+	}
+	if errors.Is(err, errNothingToDo) {
+		_, _ = fmt.Fprintf(w, "Nothing to promote: %s already has the versions of %s for the images they share.\n", now.target, now.source)
+		return encodePromoteRows(c, program, promoteRows(now.plan))
+	}
+	return err
+}
+
+// run runs the promotion bound to the source commit that was read, or to the one the person named.
+func (p promotion) run(c *cobra.Command, program *cobracli.Program, state *notRunning) error {
+	p.args.Commit = p.plan.SourceCommit
 	if p.commit != "" {
-		a.Commit = p.commit
+		p.args.Commit = p.commit
 	}
 	var res control.PromoteRunResult
-	if err := remoteCall(c, state, updateCallLimit, control.PromoteRunCommand, a, &res); err != nil {
+	if err := remoteCall(c, state, updateCallLimit, control.PromoteRunCommand, p.args, &res); err != nil {
 		return err
 	}
 	return showPromote(c, program, state, res)

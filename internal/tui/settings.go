@@ -21,6 +21,8 @@ type settingsState struct {
 	// busy is set while a write is under way; the interface takes no key but quit then. addStopped is the answer of the
 	// last folder form, see keepStopped.
 	busy, addStopped bool
+	// instant is what a change of General, which takes effect at once, leaves behind.
+	instant instantState
 	// work is what the write under way does, for the line of the form.
 	work workState
 	form *settingsForm
@@ -159,13 +161,13 @@ type settingMsg struct {
 func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, error) {
 	s := &settingsState{page: pageGeneral}
 	var err error
-	s.credList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
+	s.credList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textCredsEmpty}, keys.Page(onCreds), text)
 	if err != nil {
 		return nil, err
 	}
 	s.credList.SetFocused(true)
-	s.notifyList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
+	s.notifyList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
 		{Title: textColEvents, Optional: true}, {Title: textColReport, Optional: true}, {Title: textColTarget, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys.Page(onNotify), text)
 	if err != nil {
@@ -191,15 +193,10 @@ func (s *settingsState) activeList() *kittui.List {
 	return nil
 }
 
-func (m *Model) settingsBusy() bool { return m.set.busy }
-
-// showPage fills the page shown: the General page is its form, the others read what they show.
+// showPage fills the page shown: General and Host are their forms, the others read what they show.
 func (m *Model) showPage(force bool) tea.Cmd {
-	if m.set.page == pageGeneral {
-		if m.set.form == nil {
-			return m.openForm(m.generalForm())
-		}
-		return nil
+	if m.set.page == pageGeneral || m.set.page == pageHost {
+		return m.openOwnPage()
 	}
 	return m.loadPage(force)
 }
@@ -561,7 +558,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 			return nil
 		}
 	}
-	if s.form != nil && s.form.kind != formGeneral {
+	if s.form != nil && !s.form.ownSettings() {
 		if p, ok := m.keyProblem(s.form, msg); ok {
 			s.form.problems(p)
 			return nil
@@ -681,7 +678,7 @@ func (m *Model) askNotifyTest() tea.Cmd {
 func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.set
 	if s.form != nil && m.formFocused() {
-		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
+		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: s.form.leaveLabel()})
 	}
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	var own []kittui.Hint

@@ -108,7 +108,7 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)
 	}
-	if n := len(settingsPages); n != 12 {
+	if n := len(settingsPages); n != 13 {
 		t.Fatalf("%d pages", n)
 	}
 	// Every page shows its content as soon as its sub-tab is chosen, without enter.

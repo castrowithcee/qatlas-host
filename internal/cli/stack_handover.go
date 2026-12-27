@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/handover"
 )
@@ -100,8 +101,8 @@ const handoverResolveLong = "resolve tells the deploy service of the target how 
 	"ends the handover. It is refused as long as the stack is set up here, so that it never runs on both hosts. Remove it\n" +
 	"first with 'sudo qhost stack remove <stack>'; for a rootless engine see 'qhost help stack-move'.\n" +
 	"On the source a handover in needs-admin ends by itself once the stack is started or removed there.\n" +
-	"Without --confirm it only says what it would do, with exit code 2; with it a terminal is asked once more, and --yes\n" +
-	"answers. An agent cannot run it."
+	"It says what it would do and asks a terminal once; scripts give --confirm and --yes instead. Without both, where\n" +
+	"nobody can answer, it changes nothing (exit code 2). An agent cannot run it."
 
 func newHandoverResolveCommand(program *cobracli.Program) *cobra.Command {
 	var gate *cobracli.Gate
@@ -110,7 +111,7 @@ func newHandoverResolveCommand(program *cobracli.Program) *cobra.Command {
 		Use:     "resolve <id> --outcome imported|failed",
 		Short:   "Say on the target how an import ended that nobody reported (needs root)",
 		Long:    handoverResolveLong,
-		Example: "  sudo qhost stack handover resolve <id> --outcome imported --confirm",
+		Example: "  sudo qhost stack handover resolve <id> --outcome imported",
 		Args:    exactlyOne("id of the handover"),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("stack handover resolve"); err != nil {
@@ -183,8 +184,17 @@ func resolveHandover(c *cobra.Command, program *cobracli.Program, gate *cobracli
 	if outcome == handoverGone {
 		says = "Nothing of the stack " + h.Stack + " is left on this host. " + shortText(h.Peer) + " starts it again once the control station ends the handover."
 	}
-	_, _ = fmt.Fprintln(c.ErrOrStderr(), "You say: "+says)
-	return gate.Run(cobracli.Request{Question: "Report this and end the handover?", Changes: true}, func() error {
+	yes, w := clitext.ConsentOf(program, gate), c.ErrOrStderr()
+	show := func() error { _, err := fmt.Fprintln(w, "You say: "+says); return err }
+	if yes.Given() {
+		_ = show()
+	}
+	return yes.Change(w, "Report this and end the handover?", show, func() error {
+		if !yes.Given() {
+			if err := stillResolvable(c.Context(), h, outcome); err != nil {
+				return err
+			}
+		}
 		done := control.HandoverDoneArgs{ID: h.ID, Stack: h.Stack, Outcome: control.HandoverOutcomeDone}
 		if outcome == handoverGone {
 			done.Outcome, done.Message = control.HandoverOutcomeFailed, "an administrator said that nothing of the stack is left here"
@@ -196,6 +206,19 @@ func resolveHandover(c *cobra.Command, program *cobracli.Program, gate *cobracli
 		return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "handover", Value: info.ID}, {Name: "stack", Value: info.Stack},
 			{Name: "state", Value: info.State}, {Name: "engine", Value: targetOf(c.Context()).id()}}})
 	})
+}
+
+// stillResolvable looks again after the person took time to answer: the handover must be as it was, and nothing may
+// contradict the outcome by now.
+func stillResolvable(ctx context.Context, h control.HandoverInfo, outcome string) error {
+	var now control.HandoverListResult
+	if err := callFor(ctx, client.CallTimeout, targetOf(ctx).endpoint(), control.HandoverListCommand, control.HandoverListArgs{ID: h.ID}, &now); err != nil {
+		return targetFailure(ctx, err)
+	}
+	if len(now.Handovers) != 1 || now.Handovers[0].Side != h.Side || now.Handovers[0].State != h.State || now.Handovers[0].Stack != h.Stack {
+		return usageFailure("the handover "+h.ID+" changed while you were asked; nothing was changed", "List the handovers with 'qhost stack handover list'.")
+	}
+	return checkResolved(ctx, h, outcome)
 }
 
 // holdImport takes the lock of an import nobody reported, which an import that still works holds.

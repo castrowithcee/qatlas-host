@@ -62,7 +62,7 @@ const (
 
 // buildStart makes the list of these choices.
 func (m *model) buildStart() error {
-	list, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColStart}}, Keys: tuiparts.ListKeys(),
+	list, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColStart}}, Keys: tuiparts.ListKeys(),
 		Empty: tuiparts.TextNoValue}, m.keys.Page(onControl), m.text)
 	if err != nil {
 		return err

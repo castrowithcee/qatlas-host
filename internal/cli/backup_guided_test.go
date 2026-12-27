@@ -169,7 +169,7 @@ func TestBackupRestoreHostNamesADamagedProgressAndDiscardsIt(t *testing.T) {
 		t.Fatal(err)
 	}
 	if code, stdout, stderr := run(t, "backup", "restore-host"); code == 0 || stdout != "" || !strings.Contains(stderr, file) || !strings.Contains(stderr, "config-invalid") ||
-		!strings.Contains(stderr, "restore-host discard --confirm") {
+		!strings.Contains(stderr, "restore-host discard'") {
 		t.Errorf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	// The step itself does not depend on the progress.

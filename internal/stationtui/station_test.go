@@ -298,11 +298,11 @@ func TestSettingsOfTheDevice(t *testing.T) {
 	c.Prefs.Start, c.Prefs.UsageLine = "deployment", false
 	c.SavePrefs = func(p uiprefs.Prefs) error { saved = append(saved, p); return nil }
 	u := person{t, start(t, english, c)}
-	u.p.Press("up", "right", "down", "tab", "enter", "down", "enter", "ctrl+s")
+	u.p.Press("up", "right", "down", "tab", "enter", "down", "enter")
 	if len(saved) != 1 || saved[0].Language != uiprefs.LanguageGerman || saved[0].Start != "deployment" || saved[0].UsageLine {
 		t.Fatalf("saved %+v", saved)
 	}
-	u.sees("Die Einstellungen sind gespeichert", "Einstellungen")
+	u.sees("Einstellungen")
 }
 
 func TestTheWayToTheHostIsOfferedOnlyWhereItLeadsSomewhere(t *testing.T) {

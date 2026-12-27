@@ -97,7 +97,6 @@ func screens(t *testing.T) []tuitest.Screen {
 		page("control", existing, true), page("control/host", existing, true, "enter"), page("control/group", existing, true, "home"),
 		{ID: "platform", Open: at("", absent, false, "up", "right", "down"), Settings: true},
 		{ID: "messages", Window: true, Open: at("", existing, true, "!")},
-		window("discard", absent, false, "up", "right", "down", "enter", "down", "enter", "esc"),
 		window("stationsetup", absent, false, "enter"), window("stationunlock", existing, false),
 		window("stationreset", existing, false, "esc", "down", "enter"), window("stationrecovery", absent, false, "enter", "new"),
 		window("stationpassphrase", existing, true, "P"), window("stationpair", existing, true, "n"),

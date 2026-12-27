@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -15,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/ownstation"
 )
 
@@ -27,8 +29,8 @@ const uninstallLong = "uninstall removes this user installation: the program, it
 	"PATH line that the installer added to your login profile. A folder added for fish with fish_add_path stays.\n" +
 	"The vault of your own control station stays, and the command names its folder. --delete-vault also deletes it, with\n" +
 	"its keys, the coupled hosts and the kept backup keys; that cannot be undone.\n" +
-	"It first shows what it will do; without --confirm it stops there with exit code 2 and changes nothing. With --confirm\n" +
-	"it asks for confirmation on a terminal, a second time for the vault, and --yes answers the questions."
+	"It first shows what it will do, then asks once, with --delete-vault also for the vault. Scripts and agents\n" +
+	"give --confirm and --yes instead; without both, where nobody can answer, it changes nothing (exit code 2)."
 
 // removal is what an uninstall changes.
 type removal struct {
@@ -53,36 +55,58 @@ func newUninstallCommand(program *cobracli.Program, env Env) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			r, err := planRemoval(i, deleteVault)
-			if err != nil {
-				return uninstallFailure(err)
-			}
-			if r.deleteVault && program.Agent() {
-				return &cli.Failure{Code: output.CodePermission, Message: "the control station of a person is not for an agent",
-					NextStep: "Ask the person who owns this computer to delete the vault."}
-			}
-			_, _ = fmt.Fprint(c.ErrOrStderr(), r.text())
-			if err := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); err != nil {
-				return err
-			}
-			apply := func() error {
-				if err := r.apply(); err != nil {
-					return uninstallFailure(err)
-				}
-				return r.emit(c, program)
-			}
-			return gate.Run(cobracli.Request{Question: "Remove qhost from this user account?", Changes: true}, func() error {
-				if !r.deleteVault {
-					return apply()
-				}
-				question := "Delete the vault of your own control station in " + r.vault + " as well? This cannot be undone."
-				return gate.Run(cobracli.Request{Question: question, Changes: true}, apply)
-			})
+			return uninstall(c, program, gate, i, deleteVault)
 		},
 	}
 	cmd.Flags().BoolVar(&deleteVault, "delete-vault", false, "also delete the vault of your own control station")
 	gate = program.AddGate(cmd, cobracli.Gates{Question: true, Change: true})
 	return cmd
+}
+
+func uninstall(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, i Install, deleteVault bool) error {
+	var r removal
+	look := func() (_ string, err error) {
+		if r, err = planRemoval(i, deleteVault); err != nil {
+			return "", uninstallFailure(err)
+		}
+		if r.deleteVault && program.Agent() {
+			return "", &cli.Failure{Code: output.CodePermission, Message: "the control station of a person is not for an agent",
+				NextStep: "Ask the person who owns this computer to delete the vault."}
+		}
+		return r.text(), nil
+	}
+	apply := func() error {
+		if err := r.apply(); err != nil {
+			return uninstallFailure(err)
+		}
+		return r.emit(c, program)
+	}
+	yes := clitext.ConsentOf(program, gate)
+	if !yes.Given() {
+		return yes.ChangeText(c.ErrOrStderr(), func() string { return r.question() }, look, apply)
+	}
+	text, err := look()
+	if err != nil {
+		return err
+	}
+	_, _ = fmt.Fprint(c.ErrOrStderr(), text)
+	return gate.Run(cobracli.Request{Question: removeQuestion, Changes: true}, func() error {
+		if !r.deleteVault {
+			return apply()
+		}
+		question := "Delete the vault of your own control station in " + r.vault + " as well? This cannot be undone."
+		return gate.Run(cobracli.Request{Question: question, Changes: true}, apply)
+	})
+}
+
+const removeQuestion = "Remove qhost from this user account?"
+
+// question is the one question to a person who did not give --confirm.
+func (r removal) question() string {
+	if r.deleteVault {
+		return "Remove qhost from this user account and delete the vault of your own control station in " + r.vault + "? This cannot be undone."
+	}
+	return removeQuestion
 }
 
 func uninstallFailure(err error) error {
@@ -172,7 +196,7 @@ func (r removal) text() string {
 	var b strings.Builder
 	b.WriteString("qhost is removed from this user account:\n  " + r.install.Program() + "\n")
 	fmt.Fprintf(&b, "  %d manpages in %s\n  %s\n", len(r.pages()), r.install.manDir(), r.install.docDir())
-	for file := range r.profiles {
+	for _, file := range slices.Sorted(maps.Keys(r.profiles)) {
 		b.WriteString("  the PATH line in " + file + "\n")
 	}
 	switch {

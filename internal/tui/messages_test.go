@@ -72,16 +72,11 @@ func TestAPasteReachesTheSearchOfAList(t *testing.T) {
 	}
 }
 
-func TestASavedPageShowsNoSaveBarAnyMore(t *testing.T) {
+func TestGeneralShowsNoSaveBar(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	send(m, toGeneral...)
-	if strings.Contains(m.render(), "unsaved change") {
-		t.Fatal("an unchanged page shows the save bar")
-	}
 	send(m, "pick:next")
-	contains(t, m, "1 unsaved change")
-	send(m, save...)
-	if strings.Contains(m.render(), "unsaved change") {
-		t.Fatalf("the save bar stands after the save:\n%s", m.render())
+	if screen := m.render(); strings.Contains(screen, "unsaved change") || strings.Contains(screen, "ctrl+s") {
+		t.Fatalf("General offers a save:\n%s", screen)
 	}
 }

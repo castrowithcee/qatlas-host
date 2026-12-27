@@ -21,8 +21,9 @@ const backupRestoreQhostLong = "restore-qhost brings qhost itself back from a sn
 	"message channels, credentials and pairings, its vault, and the configuration such as schedule, areas, port\n" +
 	"reasons and profiles. Each is an entry; selected says whether the step takes it over and reason what to know\n" +
 	"before, above all what this server has already and loses. The last rows name what stays out.\n\n" +
-	"With --confirm it runs the action backup.restore-qhost as root and reports each entry as applied, present or\n" +
-	"skipped with the reason. Without --confirm it changes nothing and stops with exit code 2. Everything is\n" +
+	"After your yes it runs the action backup.restore-qhost as root and reports each entry as applied, present or\n" +
+	"skipped with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2). Everything is\n" +
 	"extracted and checked before the host service stops. Then what this server has moves below\n" +
 	"/var/lib/qhost-host/replaced, the old parts take its place and the service starts again. If anything fails on\n" +
 	"the way, the previous state is put back and the service runs with it.\n\n" +

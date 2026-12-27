@@ -3,6 +3,7 @@ package controlcli
 import (
 	"errors"
 	"fmt"
+	"io"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -24,9 +25,9 @@ const profileLong = "profile sends a profile for one layer (base, role or deviat
 	"control station has no profile source.\n" +
 	"The hosts are named with --host, repeated for more, or with --group.\n\n" +
 	"The profile is checked as 'qhost profile check' checks its format, and one that does not fit, holds a password or a control\n" +
-	"character is not sent anywhere. Whether a host has a recipe that the profile names is decided by that host. Without --confirm\n" +
-	"the command shows the profile, asks each host whether it takes one and which way it goes there, and stops with exit code 2.\n" +
-	"With --confirm each host that does gets the profile once, the way that was named: as a proposal of its own, or, where the host\n" +
+	"character is not sent anywhere. Whether a host has a recipe that the profile names is decided by that host. The command\n" +
+	"shows the profile, asks each host whether it takes one and which way it goes there, and then asks you; --confirm skips the\n" +
+	"question. Where nobody can answer, it sends nothing (exit code 2). After the yes each host that does gets the profile once, the way that was named: as a proposal of its own, or, where the host\n" +
 	"permits this station the group profiles ('qhost control allowed'), assigned directly.\n" +
 	directMeans + "\n" +
 	"A direct run needs root on a shared host (with sudo, except for your own control station) and an agent never runs it.\n" +
@@ -38,7 +39,7 @@ const profileLong = "profile sends a profile for one layer (base, role or deviat
 	"it is submitted with the id of the proposal, refused with the reason of the host, read-only (this\n" +
 	"station has the role read there), too-old (that host needs qhost " + control.StationProfileSince + " or newer), format-too-new (the profile has a\n" +
 	"format that host does not read), not-reached, or unclear when the profile was sent and no clear answer came back. A host that\n" +
-	"does not get it holds up no other, and the command then ends with exit code 1, as when an order failed. ready is the state without --confirm.\n" +
+	"does not get it holds up no other, and the command then ends with exit code 1, as when an order failed. ready is the state before anything was sent.\n" +
 	"Nothing is sent again by itself: running the command again sends a new proposal to every host it names, so name only the ones\n" +
 	"that are missing. A host learns the layer, the text with its comments and the reason, never where the profile comes from or\n" +
 	"which other hosts get it. The comment at the top of a shipped profile, which names it, is left out.\n\n" +
@@ -114,36 +115,98 @@ func proposeProfile(c *cobra.Command, program *cobracli.Program, env Env, gate *
 	if err := checkProfile(a); err != nil {
 		return err
 	}
-	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 	w := c.ErrOrStderr()
 	_, _ = fmt.Fprintf(w, "The profile for the layer %s, word for word:\n", a.Layer)
 	clitext.QuoteLines(w, strings.Split(strings.TrimSuffix(a.Profile, "\n"), "\n"))
 	if err := b.Open(c, false); err != nil {
 		return err
 	}
+	p := &profileProposal{c: c, program: program, b: b, args: a, asProposal: asProposal, shown: shown}
+	yes := clitext.ConsentOf(program, gate)
+	if yes.Asks() {
+		return yes.ChangeText(w, p.question, p.look, p.send)
+	}
 	// The look comes first also with --confirm: it says which way each host goes before anything is sent.
-	var res control.ProfileProposeResult
-	if err := b.Run(c.Context(), control.ControlProfileTimeout, control.ControlProfileProposeCommand, a, &res); err != nil {
-		return profileFailure(b, err, false)
-	}
-	direct := announceProfile(w, res.Hosts, asProposal, shown)
-	if unconfirmed == nil {
-		if res, err = sendProfile(c, b, a, direct); err != nil {
-			return err
-		}
-	}
-	hosts := profileHosts(b, program.Format(), res.Hosts)
-	fields := []output.Field{{Name: "layer", Value: a.Layer}, {Name: "profile", Value: a.Profile}, {Name: "hosts", Value: nestedRows(hosts)}}
-	if unconfirmed != nil {
-		_, _ = fmt.Fprintf(w, "The profile was not sent. With --confirm it goes to the hosts in the state %s, each the way named above.\n", control.ProfileHostReady)
-	}
-	if err := writeDeviceHosts(c, program, fields, hosts); err != nil {
+	if err := p.ask(w); err != nil {
 		return err
 	}
-	if unconfirmed != nil {
-		return unconfirmed
+	if yes.Given() {
+		return p.send()
 	}
-	return profileSent(w, res.Hosts)
+	_, _ = fmt.Fprintf(w, "The profile was not sent. With --confirm it goes to the hosts in the state %s, each the way named above.\n", control.ProfileHostReady)
+	if err := p.write(); err != nil {
+		return err
+	}
+	return yes.Ask("")
+}
+
+// profileProposal is one run of 'control propose profile' with the last answer about the hosts.
+type profileProposal struct {
+	c          *cobra.Command
+	program    *cobracli.Program
+	b          Backend
+	args       control.ProfileProposeArgs
+	asProposal bool
+	// shown, where not nil, are the only hosts that may run it directly.
+	shown []string
+	res   control.ProfileProposeResult
+	// direct are the hosts that assign the profile directly.
+	direct []string
+}
+
+// ask asks each host whether it takes the profile and says on w which way it goes there.
+func (p *profileProposal) ask(w io.Writer) error {
+	p.res = control.ProfileProposeResult{}
+	if err := p.b.Run(p.c.Context(), control.ControlProfileTimeout, control.ControlProfileProposeCommand, p.args, &p.res); err != nil {
+		return profileFailure(p.b, err, false)
+	}
+	p.direct = announceProfile(w, p.res.Hosts, p.asProposal, p.shown)
+	return nil
+}
+
+// look is ask for the person who answers right below.
+func (p *profileProposal) look() (string, error) {
+	var b strings.Builder
+	if err := p.ask(&b); err != nil {
+		return "", err
+	}
+	hosts, err := tableText(profileHosts(p.b, output.FormatTable, p.res.Hosts))
+	switch {
+	case err != nil:
+	case p.ready() == 0:
+		err = &cli.Failure{Code: output.CodeRuntime, Message: "none of the hosts takes the profile; nothing was sent", NextStep: "Follow next_step of each of them."}
+	case len(p.direct) > 0:
+		err = p.b.Allow("control propose profile", true)
+	}
+	return b.String() + hosts, err
+}
+
+func (p *profileProposal) ready() (n int) {
+	for _, h := range p.res.Hosts {
+		if h.State == control.ProfileHostReady {
+			n++
+		}
+	}
+	return n
+}
+
+func (p *profileProposal) question() string {
+	return fmt.Sprintf("Send this profile for the layer %s: %d hosts assign it directly, and %d get a proposal?", p.args.Layer, len(p.direct), p.ready()-len(p.direct))
+}
+
+func (p *profileProposal) send() (err error) {
+	if p.res, err = sendProfile(p.c, p.b, p.args, p.direct); err != nil {
+		return err
+	}
+	if err := p.write(); err != nil {
+		return err
+	}
+	return profileSent(p.c.ErrOrStderr(), p.res.Hosts)
+}
+
+func (p *profileProposal) write() error {
+	hosts := profileHosts(p.b, p.program.Format(), p.res.Hosts)
+	return writeDeviceHosts(p.c, p.program, []output.Field{{Name: "layer", Value: p.args.Layer}, {Name: "profile", Value: p.args.Profile}, {Name: "hosts", Value: nestedRows(hosts)}}, hosts)
 }
 
 // sendProfile sends the profile once, as an order to the hosts in direct, and follows those orders.
@@ -206,7 +269,7 @@ func readSourceProfile(c *cobra.Command, b Backend, path string) (string, error)
 	switch {
 	case errors.As(err, &remote) && remote.Code == control.CodeNoProfileSource:
 		return "", &cli.Failure{Code: output.CodeNotFound, Message: clitext.Plain(remote.Message), Cause: err,
-			NextStep: "Set one with 'sudo qhost profile source set <ssh-url or folder> --confirm', or give a file with --file."}
+			NextStep: "Set one with 'sudo qhost profile source set <ssh-url or folder>', or give a file with --file."}
 	case errors.As(err, &remote) && remote.Code == control.CodeNotFound:
 		return "", &cli.Failure{Code: output.CodeNotFound, Message: clitext.Plain(remote.Message), Cause: err,
 			NextStep: "Run 'qhost profile source status' for the files of the last state."}

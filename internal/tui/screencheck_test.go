@@ -39,7 +39,16 @@ func screenCases() []screenCase {
 	for _, a := range areas() {
 		cases = append(cases, screenCase{id: string(a.ID), settings: a.ID == areaPlatform})
 		for _, tab := range a.Tabs {
-			cases = append(cases, screenCase{id: string(a.ID) + "/" + string(tab.ID), settings: a.ID == areaPlatform && tab.ID == "general"})
+			c := screenCase{id: string(a.ID) + "/" + string(tab.ID), settings: a.ID == areaPlatform && tab.ID == "general"}
+			if a.ID == areaPlatform && tab.ID == kittui.TabID(pageHost) {
+				// The page stands only once a setting of the host was read.
+				c.open = func(t *testing.T, m *Model) {
+					m.hostProps = demoHistory(t)
+					drain(m, m.readFreeSwitch())
+					send(m, "tab:platform/host")
+				}
+			}
+			cases = append(cases, c)
 		}
 	}
 	cases = append(cases, stateCases()...)
@@ -140,10 +149,8 @@ func newScreenModel(t *testing.T, env tuitest.Env, b *fakeBackend) *Model {
 	return m
 }
 
-// open is the program on the screen of c, as tuitest.Screen.Open wants it.
-func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
-	// Check hands out the *testing.T of the subtest, which the test helpers of this package ask for.
-	tt := t.(*testing.T)
+// openModel is a model led to the screen of c and drawn.
+func (c screenCase) openModel(tt *testing.T, env tuitest.Env) *Model {
 	tt.Helper()
 	backend := c.backend
 	if backend == nil {
@@ -164,6 +171,15 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 	if !slices.Contains(m.helpScreens(), c.id) {
 		tt.Fatalf("%s: the model shows %v, not this screen", env, m.helpScreens())
 	}
+	return m
+}
+
+// open is the program on the screen of c, as tuitest.Screen.Open wants it.
+func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
+	// Check hands out the *testing.T of the subtest, which the test helpers of this package ask for.
+	tt := t.(*testing.T)
+	tt.Helper()
+	m := c.openModel(tt, env)
 	return tuitest.Start(t, screenModel{m}, env, tuitest.Options{
 		Mouse:    func(m tea.Model) *kittui.MouseMap { return m.(*Model).mouseMap },
 		Keys:     func(m tea.Model) *kittui.Keymap { return m.(*Model).pageKeys() },
@@ -179,9 +195,10 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 
 // screenState is the view and, under an open form, its values and focus: at the smallest size a form does not fit, so
 // a key that changes it leaves no mark on the screen, and a program that took such a key is not the untouched one.
+// The highlight under the pointer is left out: a click leaves it behind and a key does not.
 func screenState(tm tea.Model) string {
 	m := tm.(*Model)
-	state := m.View().Content
+	state := m.render()
 	if m.formShown() {
 		f := m.set.form
 		state += fmt.Sprint(f.form.Values(), f.form.Focused(), f.editor != nil)

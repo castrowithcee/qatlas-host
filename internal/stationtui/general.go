@@ -12,7 +12,7 @@ import (
 )
 
 // deviceFields are the preferences this interface has. The others of the file belong to the interface of a host and stay.
-var deviceFields = []kittui.FieldID{uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldNavigation, uiprefs.FieldIcons, uiprefs.FieldMouse, uiprefs.FieldFooter}
+var deviceFields = []kittui.FieldID{uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldNavigation, uiprefs.FieldIcons, uiprefs.FieldMouse, uiprefs.FieldRightClick, uiprefs.FieldFooter}
 
 // buildGeneral makes the form of Settings > General with the preferences in force.
 func (m *model) buildGeneral() error {
@@ -27,8 +27,11 @@ func (m *model) buildGeneral() error {
 	fields = slices.DeleteFunc(fields, func(f kittui.FormField) bool {
 		return !slices.Contains(deviceFields, f.ID) && (f.ID != uiprefs.FieldReleaseCheck || m.SelfUpdate == nil)
 	})
-	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: tuiparts.FormKeys(), Buttons: []kittui.FormButton{
-		{Action: kittui.ActionSave, Label: tuiparts.TextKeySave, Primary: true}, {Action: kittui.ActionBack, Label: kittui.TextKeyDiscard}}}, m.keys.Page(onGeneral), m.text)
+	after := slices.IndexFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldRightClick })
+	fields = slices.Insert(fields, after+1, m.Tooltips.Field())
+	keys := tuiparts.FormKeys()
+	keys.Save = "" // the preferences of the device take effect at once
+	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: keys, Apply: m.applyGeneral}, m.keys.Page(onGeneral), m.text)
 	if err == nil {
 		m.general = form
 	}
@@ -37,56 +40,48 @@ func (m *model) buildGeneral() error {
 
 // generalAnswer runs what the form reported.
 func (m *model) generalAnswer(act kittui.ActionID) tea.Cmd {
-	switch act {
-	case kittui.ActionSave:
-		return m.saveGeneral()
-	case kittui.ActionBack:
-		if !m.general.Changed() {
-			m.move(act)
-			return nil
-		}
-		m.openDialog(kittui.DialogSpec{Title: textTitleDiscard, Question: m.text.Lookup(textAskDiscard), Consequence: m.text.Lookup(textWhatDiscard),
-			Answers: []kittui.Answer{{Action: tuiparts.ActYes, Label: textAnswerDiscard}, {Action: tuiparts.ActNo, Label: tuiparts.TextAnswerCancel}},
-			Default: tuiparts.ActNo, Danger: tuiparts.ActYes}, func(answer kittui.ActionID) (tea.Cmd, bool) {
-			if answer == tuiparts.ActYes {
-				m.failed(m.buildGeneral())
-				m.move(kittui.ActionBack)
-			}
-			return nil, true
-		})
+	if act == kittui.ActionBack {
+		m.move(act)
 	}
 	return nil
 }
 
-// saveGeneral writes the values and puts them in force. Nothing changes unless the write succeeded.
-func (m *model) saveGeneral() tea.Cmd {
+// applyGeneral checks, saves and puts in force one confirmed change. Nothing changes unless the write succeeded.
+func (m *model) applyGeneral(id kittui.FieldID, v kittui.FormValue) []kittui.FormProblem {
 	t := m.text
+	refuse := func(cause string) []kittui.FormProblem { return []kittui.FormProblem{{Field: id, Cause: cause}} }
 	if m.SavePrefs == nil {
-		m.general.SetProblems([]kittui.FormProblem{{Cause: t.Lookup(textGeneralCannotSave)}})
-		return nil
+		return refuse(t.Lookup(textGeneralCannotSave))
 	}
 	schema, err := PrefsSchema()
 	if err != nil {
-		m.failed(err)
-		return nil
+		return refuse(err.Error())
 	}
-	next, problems := uiprefs.Settings{Schema: schema}.Take(m.prefs, m.general.Values(), t)
+	next, problems := uiprefs.Settings{Schema: schema}.TakeOne(m.prefs, id, v, t)
 	if len(problems) > 0 {
-		m.general.SetProblems(problems)
-		return nil
+		return problems
 	}
+	oldTips := m.Tooltips.Off
+	m.Tooltips.Change(m.Tooltips.Take(id, v))
 	if err := m.SavePrefs(next); err != nil {
-		m.general.SetProblems([]kittui.FormProblem{{Cause: t.Lookup(textGeneralSaveFailed, err.Error())}})
-		return nil
+		m.Tooltips.Change(oldTips)
+		return refuse(t.Lookup(textGeneralSaveFailed, err.Error()))
 	}
-	focused := m.general.Focused()
+	relang := uiprefs.Language(next.Language) != uiprefs.Language(m.prefs.Language)
 	m.prefs = next
-	if err := m.rebuildText(); err != nil {
-		m.failed(err)
-		return nil
+	if relang {
+		if err := m.rebuildText(); err != nil {
+			m.failed(err)
+		}
 	}
-	m.general.Focus(focused)
-	m.say(kittui.MessageResult, m.text.Lookup(textGeneralSaved))
 	m.restyle()
-	return m.askColors()
+	m.applied = append(m.applied, m.askColors())
+	return nil
+}
+
+// appliedCmd hands out the commands of the changes of Settings > General since the last call.
+func (m *model) appliedCmd() tea.Cmd {
+	cmds := m.applied
+	m.applied = nil
+	return tea.Batch(cmds...)
 }

@@ -21,8 +21,9 @@ const backupRestoreServicesLong = "restore-services brings what runs on the old 
 	"an entry whose id is its path. state says whether it can come back; selected says whether the step takes it over;\n" +
 	"reason says what to know before. The last rows name what stays out. Restore the accounts first with\n" +
 	"restore-accounts and then the data with restore-data.\n\n" +
-	"With --confirm it runs the action backup.restore-services as root and reports each entry as applied, present or\n" +
-	"skipped with the reason. Without --confirm it changes nothing and stops with exit code 2. One entry that fails\n" +
+	"After your yes it runs the action backup.restore-services as root and reports each entry as applied, present or\n" +
+	"skipped with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2). One entry that fails\n" +
 	"does not hold back the others.\n\n" +
 	"Only what is missing is added. A file that differs stays and is named; replaced are only files that a package of\n" +
 	"this server still has unchanged, the time zone and language files and, on your choice, the host name, each kept\n" +

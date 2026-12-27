@@ -230,7 +230,7 @@ func (m *Model) fillAssess() {
 }
 
 func (m *Model) newAssessList() (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColAsFinding}, {Title: textColAsNote, Flex: true, Optional: true, Dimmed: true}},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColAsFinding}, {Title: textColAsNote, Flex: true, Optional: true, Dimmed: true}},
 		Keys: listKeys(), Search: kittui.SearchNone, Empty: textAsEmpty, Outline: true}, m.keys.Page(onAssess), m.text)
 	if err == nil {
 		l.SetGrouped(true)

@@ -54,7 +54,7 @@ func newAnomalyList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, 
 	no, breakIn := text.Lookup(textNo), text.Lookup(textAnoSuspicion)
 	findings := []string{text.Lookup(textAnoFinding + "unit"), text.Lookup(textAnoFinding + "cron"),
 		text.Lookup(textAnoFinding + "root-account"), text.Lookup(textAnoFinding + "preload"), text.Lookup(textAnoProgram)}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textAnoColWhat, Tone: func(cell string) kittui.TextStyle {
 			switch {
 			case cell == breakIn:

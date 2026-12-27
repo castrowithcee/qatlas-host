@@ -58,7 +58,7 @@ func (m *Model) newInboxList(text kittui.Translator) (*kittui.List, error) {
 		}
 		return kittui.StyleText
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColArea}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true},
 		{Title: textColExpires}, {Title: textColState, Tone: tone}},
 		Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true, Empty: textInboxEmpty}, m.keys.Page(onInbox), text)

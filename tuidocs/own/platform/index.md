@@ -1,14 +1,20 @@
 ---
 title: Settings of this device
 order: 10
-keywords: [settings, theme, language, navigation, icons, mouse, footer, general]
-screens: [platform, "title:title.discard", "title:title.selfupdate"]
+keywords: [settings, theme, language, navigation, icons, mouse, right click, context menu, tooltips, footer, general]
+screens: [platform, "title:title.selfupdate"]
 ---
 # Settings of this device
 
-These settings change only how qhost looks and answers on this device: the theme, the language, the form of the navigation, the icons, the mouse and the height of the footer. They reach no host and no control station, and they need no passphrase.
+These settings change only how qhost looks and answers on this device: the theme, the language, the form of the navigation, the icons, the mouse, the right click, the tooltips and the height of the footer. They reach no host and no control station, and they need no passphrase.
 
-{save} writes them and puts them in force at once. {back} leaves the form. If you changed something, a question asks first whether to discard it.
+Each confirmed choice is stored and applies at once, so there is nothing to save. {back} leaves the form. If the choice cannot be stored, the form says why under the field and the earlier value stays in force.
+
+## The context menu
+
+A right click, a click with Alt or a long press on an entry of a list marks it and opens its context menu with the actions that act on it now, each of which stands in the action overview ({keys}) too. The setting for the right click switches off only that button. With the mouse off none of the three acts.
+
+The mouse also highlights what a click would hit, and a tooltip, which the setting of that name switches off, says what the click does.
 
 ## A newer release
 

@@ -127,7 +127,7 @@ func (i *handoverImport) importStack(ctx context.Context, w control.HandoverWork
 	case res.Entry.Result != hostchange.ResultApplied && h.Stuck:
 		// Nobody may tell the source that the stack is not here.
 		return handoverReport{err: &cli.Failure{Code: output.CodeRuntime, Message: "the import of the stack " + i.stack + " failed: " + res.Entry.Error,
-			NextStep: "Remove what the message names. The handover needs an administrator in about a minute; then run 'sudo qhost stack handover resolve " + i.id + " --outcome " + handoverGone + " --confirm', and the stack can start again on the source."}}
+			NextStep: "Remove what the message names. The handover needs an administrator in about a minute; then run 'sudo qhost stack handover resolve " + i.id + " --outcome " + handoverGone + "', and the stack can start again on the source."}}
 	case res.Entry.Result != hostchange.ResultApplied:
 		return handoverReport{err: i.failed("the import of the stack " + i.stack + " failed and the handover ends: " + res.Entry.Error),
 			done: control.HandoverDoneArgs{Outcome: control.HandoverOutcomeFailed, Message: res.Entry.Error}}

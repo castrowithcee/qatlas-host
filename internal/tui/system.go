@@ -120,14 +120,14 @@ type systemMsg struct {
 func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error) {
 	s := &systemState{page: pageUsers, userByID: map[kittui.ItemID]hostadmin.User{}}
 	var err error
-	s.userList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	s.userList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColName}, {Title: textColUID}, {Title: textColAdmin}, {Title: textColDocker},
 		{Title: textColLogin}, {Title: textColGroups, Flex: true, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textUsersEmpty, NoGroup: textGroupSystemUsers}, keys.Page(onUsers), text)
 	if err != nil {
 		return nil, err
 	}
-	s.groupList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	s.groupList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColName}, {Title: textColGID}, {Title: textColMembers, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textGroupsEmpty, NoGroup: textGroupSystemGroups}, keys.Page(onGroups), text)
 	if err != nil {

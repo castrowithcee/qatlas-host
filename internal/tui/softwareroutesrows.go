@@ -107,7 +107,7 @@ func (m *Model) fillRoutes() {
 			}
 			return kittui.StyleText
 		}
-		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColRtDomain}, {Title: textColRtTarget, Flex: true},
+		l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColRtDomain}, {Title: textColRtTarget, Flex: true},
 			{Title: textColRtCert, Optional: true}, {Title: textColRtState, Tone: tone}}, Keys: listKeys(), Search: kittui.SearchNone, Empty: textRtEmpty},
 			m.keys.Page(onRoutes), t)
 		if err != nil {

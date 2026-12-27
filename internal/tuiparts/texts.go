@@ -44,12 +44,18 @@ const (
 
 	TextAreaPlatform kittui.TextID = "area.platform"
 	TextCardsHidden  kittui.TextID = "cards.hidden"
+
+	TextFieldTooltips kittui.TextID = "field.tooltips"
+	TextHintTooltips  kittui.TextID = "hint.tooltips"
 )
 
 // Pair is a text in English and German.
 type Pair [2]string
 
 var texts = map[kittui.TextID]Pair{
+	TextFieldTooltips: {"tooltips", "Tooltips"},
+	TextHintTooltips: {"What a click does and its key, beside the resting pointer.",
+		"Was ein Klick tut und seine Taste, am ruhenden Mauszeiger."},
 	TextNoValue:      {"-", "-"},
 	TextYes:          {"yes", "ja"},
 	TextNo:           {"no", "nein"},

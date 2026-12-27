@@ -67,7 +67,7 @@ type hostStationsMsg struct {
 }
 
 func newStationList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{
 		{Title: textColStation}, {Title: textColRole}, {Title: textColFingerprint, Flex: true}, {Title: textColKeepsKeys, Optional: true}, {Title: textColLastAccess}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStationsEmpty}, keys, text)
 	if err != nil {

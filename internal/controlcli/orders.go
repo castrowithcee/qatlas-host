@@ -29,29 +29,36 @@ var (
 	longOrderWait = 15 * time.Minute
 )
 
-// announceDirect shows what host permits this station and returns why ch needs a proposal, empty when it may run
-// directly. A host that cannot say counts as one that permits nothing; a host that cannot be asked fails.
+// announceDirect shows what host permits this station and returns why ch needs a proposal, as directPermission does.
 func announceDirect(c *cobra.Command, b Backend, host string, ch directChange) (why string, err error) {
+	res, why, err := directPermission(c, b, host, ch)
+	if res != nil {
+		writePermissions(c.ErrOrStderr(), host, *res)
+	}
+	return why, err
+}
+
+// directPermission is what host permits this station, nil when it cannot say, and why ch needs a proposal, empty when it
+// may run directly. A host that cannot say counts as one that permits nothing; a host that cannot be asked fails.
+func directPermission(c *cobra.Command, b Backend, host string, ch directChange) (_ *control.StationPermissionsResult, why string, err error) {
 	var res control.StationPermissionsResult
 	err = b.Run(c.Context(), control.CoupledTimeout, control.ControlPermissionsCommand, control.ControlPermissionsArgs{Host: host}, &res)
 	var remote *control.Error
 	if errors.As(err, &remote) {
 		switch remote.Code {
 		case control.CodeCoupledUnsupported, control.CodeUnknownCommand:
-			return "the version of qhost there permits no direct run", nil
+			return nil, "the version of qhost there permits no direct run", nil
 		case control.CodeCoupledRefused, control.CodeCoupledInvalid:
-			return "that host did not say what it permits", nil
+			return nil, "that host did not say what it permits", nil
 		}
 	}
 	if err != nil {
-		return "", coupledFailure(b, err, host)
+		return nil, "", coupledFailure(b, err, host)
 	}
-	w := c.ErrOrStderr()
-	writePermissions(w, host, res)
 	if !slices.ContainsFunc(res.Groups, func(g control.StationPermission) bool { return slices.Contains(g.Actions, ch.action) }) {
-		return "that host does not permit this station " + ch.kind + " without an approval", nil
+		why = "that host does not permit this station " + ch.kind + " without an approval"
 	}
-	return "", nil
+	return &res, why, nil
 }
 
 // stationKey is the fingerprint of the key host holds of this station, empty when this host's service cannot say.

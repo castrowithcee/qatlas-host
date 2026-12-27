@@ -219,7 +219,7 @@ func (m *Model) fillNetDomains() {
 		marked, _ = p.list.Selected()
 	}
 	if p.list == nil || p.lang != m.lang {
-		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textNSColDomain}, {Title: textNSColSource},
+		l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textNSColDomain}, {Title: textNSColSource},
 			{Title: textNSColDNS}, {Title: textNSColCert, Flex: true}}, Keys: listKeys(), Search: kittui.SearchNone, Empty: textNSEmpty},
 			m.keys.Page(onNetAddresses), t)
 		if err != nil {

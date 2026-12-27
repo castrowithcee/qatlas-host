@@ -102,8 +102,8 @@ func TestWithoutANewerReleaseNothingOffersTheUpdate(t *testing.T) {
 	}
 }
 
-// A file with bindings on keys the interface now keeps for its own actions, or with the setting of a context menu it
-// does not have, loads with a warning for each and every default.
+// A file with bindings on keys the interface now keeps for its own actions loads with a warning and every default;
+// the setting of the right button it names besides holds.
 func TestAFileWithReservedKeysLoadsWithWarningsAndTheDefaults(t *testing.T) {
 	schema, err := PrefsSchema()
 	if err != nil {
@@ -114,7 +114,9 @@ func TestAFileWithReservedKeysLoadsWithWarningsAndTheDefaults(t *testing.T) {
 		t.Fatal(err)
 	}
 	prefs, warnings := uiprefs.Load(path, schema)
-	if len(warnings) != 2 || !reflect.DeepEqual(prefs, uiprefs.Default(schema)) {
+	want := uiprefs.Default(schema)
+	want.RightClick = false
+	if len(warnings) != 1 || !reflect.DeepEqual(prefs, want) {
 		t.Fatalf("loaded %+v with %q", prefs, warnings)
 	}
 	c := testConfig(t, english, t.TempDir(), demoStation())
@@ -124,7 +126,7 @@ func TestAFileWithReservedKeysLoadsWithWarningsAndTheDefaults(t *testing.T) {
 		t.Fatal(err)
 	}
 	toast := m.msgs.Toast()
-	if toast.Kind != kittui.MessageWarning || !strings.Contains(toast.Text, "keys") || !strings.Contains(toast.Text, "right_click") {
+	if toast.Kind != kittui.MessageWarning || !strings.Contains(toast.Text, "keys") {
 		t.Errorf("the start tells %+v", toast)
 	}
 }

@@ -23,7 +23,9 @@ Die Oberfläche hat einen Hauptpunkt für jede Aufgabe am Host. Deployment und L
 - {help.outline} öffnet die Übersicht und {search} die Suche.
 - {menu} öffnet in jeder Navigationsform das Menü mit allen Hauptpunkten und ihren Seiten.
 - Die Aktionen einer Seite stehen in der Leiste oben, ein Klick führt eine aus. Was dort nicht passt, bleibt in der Aktionsübersicht ({keys}).
-- In Listen und Tabellen markiert ein Klick eine Zeile, ein Doppelklick öffnet sie.
+- In Listen und Tabellen markiert ein Klick eine Zeile, ein Doppelklick öffnet sie. In der Übersicht öffnet ein Klick.
+- Ein Rechtsklick, ein Klick mit Alt oder ein langes Drücken auf einen Eintrag einer Liste, einer Tabelle oder des Dateibrowsers markiert ihn und öffnet sein Kontextmenü mit den Aktionen, die gerade auf ihn wirken. Jede davon steht auch in der Aktionsübersicht ({keys}). Unter Einstellungen > Allgemein schaltest du den Rechtsklick ab, wenn dein Terminal oder Multiplexer ein eigenes Menü hat. Die beiden anderen Wege bleiben.
+- Bei eingeschalteter Maus ist unter dem Zeiger hervorgehoben, was ein Klick träfe, und ein Tooltip daneben sagt, was der Klick tut, und nennt seine Taste. Unter Einstellungen > Allgemein schaltest du die Tooltips ab.
 - Eine gerahmte Karte oben auf einer Seite bittet dich zu handeln oder sagt, dass die Seite unvollständig ist. Der Titel nennt, was ist, der Text, was zu tun ist, und eine Schaltfläche führt die passende Aktion der Seite aus, mit derselben Frage wie die Taste, die sie nennt. Die wichtigste Karte ist offen, die übrigen zeigen ihren Titel. {up} von der ersten Zeile einer Liste oder {down} auf einer Textseite markiert eine Karte, {enter} oder ein Klick auf ihren Titel klappt sie auf und zu. Eine Karte bleibt, bis ihre Ursache behoben ist. In einem niedrigen Fenster klappen zuerst die Karten ein, damit eine Liste ihre Zeilen behält.
 - Ein kurzer Hinweis unten rechts sagt, was passiert ist. Warnungen und Fehler bleiben außerdem in den Meldungen ({messages}), deren Anzahl im Kopf steht.
 
