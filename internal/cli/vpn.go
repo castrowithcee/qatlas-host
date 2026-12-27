@@ -106,7 +106,7 @@ func newVPNHubSetupCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			"It turns on forwarding of IPv4, lets the firewall forward only inside the network (one rule in ufw or the policy\n" +
 			"qhost-vpn in firewalld), opens the port with the reason WireGuard, starts " + vpnhub.Unit + " and writes\n" +
 			vpnhub.StatePath + ". ufw or firewalld must be on: RHEL, Rocky Linux and AlmaLinux without firewalld are refused before\n" +
-			"anything is installed. Without --confirm it shows the sentence and the commands of each step and exits with code 2.\n" +
+			"anything is installed. It shows the sentence and the commands of each step and asks; --confirm skips the question.\n" +
 			"'sudo qhost host undo' takes back the setup; the recipe stays.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -145,7 +145,7 @@ func newVPNHubRemoveCommand(program *cobracli.Program, secrets *redact.Redactor)
 			"qhost-vpn in firewalld, closes the port (unless a rule opened it before the hub was taken over) and deletes " + vpnhub.SysctlPath + ", " + vpnhub.ConfigPath + " (with the private key of the hub) and " + vpnhub.StatePath + ".\n" +
 			"Forwarding of IPv4 stays on and WireGuard stays installed. Members can no longer connect, and a new hub makes a new key that\n" +
 			"every member has to learn. It cannot be undone. To move the hub, remove the old one only after 'qhost vpn hub import' ran on the new host and\n" +
-			"'qhost vpn hub dns' there says the name points to it. Without --confirm it shows the sentence and the commands and exits with code 2.",
+			"'qhost vpn hub dns' there says the name points to it. It shows the sentence and the commands and asks; --confirm skips the question.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("vpn hub remove"); err != nil {

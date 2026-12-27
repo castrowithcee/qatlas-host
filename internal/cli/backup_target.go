@@ -44,7 +44,7 @@ const backupTargetLong = "list reads the list of the targets and needs no sudo f
 	"snapshots, show-key, keep-keys and remove run the actions backup.add-target (backup.attach-target with --existing),\n" +
 	"backup.check-target, backup.list-snapshots, backup.show-key, backup.keep-keys and backup.remove-target\n" +
 	"of 'sudo qhost host apply' as root: each first shows the sentence and the exact commands on standard error and\n" +
-	"without --confirm stops there with exit code 2. Each run is a journal entry and reaches the action log, never\n" +
+	"then asks; --confirm skips the question. Each run is a journal entry and reaches the action log, never\n" +
 	"with the key or the access. An agent cannot propose any of them. See 'qhost help host-admin'."
 
 func init() {

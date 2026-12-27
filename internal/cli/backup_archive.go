@@ -24,7 +24,7 @@ const backupExportLong = "export runs the action backup.export as root and write
 	"same folder and only when complete put under its name, so an interrupted run leaves no half file. An existing file is\n" +
 	"never overwritten and no link is followed. The folder must exist. --path names a folder: the tool writes a single file as it is, not as an archive, and the export is refused. The archive holds the files of the snapshot in plain, with the\n" +
 	"secrets of the host in them (keys, passwords, tokens): keep it private, move it with scp, delete it when it is no longer\n" +
-	"needed. Without --confirm the command stops at the sentence with exit code 2. An agent cannot run it."
+	"needed. It asks after the sentence; --confirm skips the question, for scripts. An agent cannot run it."
 
 const backupArchiveLong = "archive checks an archive file (tar or zip) the way an import does and lists what it holds: path, kind, size, mode and\n" +
 	"owner (a zip archive has none), without unpacking anything. Names are shown as they are read below the folder the archive\n" +
@@ -39,7 +39,7 @@ const backupImportLong = "import runs the action backup.import-files as root and
 	"half the free space; setuid and setgid bits are dropped. Only when everything is there is each path copied over the old\n" +
 	"one, file by file with the owner and mode of a tar archive (a zip archive has no owners, so its files belong to root);\n" +
 	"files that are not in the archive stay. Under SELinux they get the labels of their place.\n" +
-	"The sentence lists every path; without --confirm the command stops there with exit code 2 and changes nothing. The overwritten files are not kept and the change cannot be undone. An archive counts as from this server only when its /etc/machine-id is the one of this\n" +
+	"The sentence lists every path, then the command asks; --confirm skips the question. Where nobody can answer, it changes nothing (exit code 2). The overwritten files are not kept and the change cannot be undone. An archive counts as from this server only when its /etc/machine-id is the one of this\n" +
 	"host; a different or missing one counts as another server's. Then an import to the old place leaves out the parts of /etc that\n" +
 	"belong to the old server, names each with its reason and refuses one named by itself; with --to <folder> they always come\n" +
 	"back. An agent cannot run it."
@@ -48,8 +48,8 @@ const backupImportStackLong = "import-stack runs the action backup.import-stack 
 	"file (tar or zip) that holds its data folders, volumes and dumps with their full paths, as an export of a snapshot does. It\n" +
 	"works like 'qhost backup restore-stack': the deploy service names the parts, the archive is checked and unpacked into a\n" +
 	"private folder first, only then the stack stops, its folders and volumes are replaced, the dumps are loaded and the stack\n" +
-	"starts. If a step after the stop fails, the stack stays stopped. Without --confirm the command stops at the sentence with\n" +
-	"exit code 2. The replaced data is not kept. For a stack of a rootless engine the archive must be a tar of a whole snapshot,\n" +
+	"starts. If a step after the stop fails, the stack stays stopped. The command asks after the sentence; --confirm skips the question.\n" +
+	"Where nobody can answer, it changes nothing (exit code 2). The replaced data is not kept. For a stack of a rootless engine the archive must be a tar of a whole snapshot,\n" +
 	"which holds the record of the engines; a zip archive has no owners, and a tar that borg exports has no ACLs. An agent\n" +
 	"cannot run it."
 

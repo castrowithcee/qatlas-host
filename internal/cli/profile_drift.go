@@ -106,7 +106,7 @@ func newProfileApply(program *cobracli.Program, secrets *redact.Redactor) *cobra
 		Long: "apply compares the host with its assigned profiles as 'qhost profile compare' does and runs the steps that fix the\n" +
 			"differences, all of them or only those of the named building block. Each step is its own change of the host with the same\n" +
 			"rules, journal entry and undo as with 'qhost host apply'. The command shows every sentence and the exact commands first;\n" +
-			"without --confirm it stops there and changes nothing (exit code 2). A new administrator gets the initial password you\n" +
+			"then it asks; --confirm skips the question. A new administrator gets the initial password you\n" +
 			"enter before the first step runs, hidden at a terminal and twice, else one line of standard input each. The first step that does not stand ends the run, and\n" +
 			"the ones before it stay. A difference without a step is named and left as it is. Every port that is closed is a step of its\n" +
 			"own, shown with its reason and what listens on it. A new port of SSH and a firewall that is turned on are taken back after\n" +

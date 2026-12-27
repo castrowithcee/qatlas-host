@@ -84,7 +84,7 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Long: "A recipe installs and sets up one tool from fixed steps: packages or the signed release of the tool, files from a\n" +
 			"template, a service and a check. The commands list, show and bans read the host live and change nothing; install,\n" +
 			"configure, correct, remove, take-over, switch and unban change it as root. Each shows the sentence and the exact\n" +
-			"commands first and changes nothing without --confirm (exit code 2), and each is a journal entry that\n" +
+			"commands first and asks (--confirm skips the question), and each is a journal entry that\n" +
 			"'sudo qhost host undo' takes back. install installs only what is missing, configure writes the files again with new\n" +
 			"settings, correct brings a tool that is installed already to what this release of qhost sets up, with its stored\n" +
 			"settings, remove removes only what qhost installed, and take-over only records that qhost leads a tool that is\n" +

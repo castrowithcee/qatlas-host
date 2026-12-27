@@ -30,9 +30,10 @@ const backupRestorePackagesLong = "restore-packages brings the package sources a
 	"description of the old host in the snapshot and lists every entry: the files of foreign package sources (of\n" +
 	"Debian, Ubuntu or the RHEL family) and the packages chosen there by hand. state says whether an entry is new\n" +
 	"here, present or unusable; selected says whether the step takes it over; reason says why not.\n\n" +
-	"With --confirm it runs the action backup.restore-packages as root: it sets up the selected sources, each after\n" +
+	"After your yes it runs the action backup.restore-packages as root: it sets up the selected sources, each after\n" +
 	"its signing keys, and then installs the selected packages, and reports each entry as applied, present or skipped\n" +
-	"with the reason. Without --confirm it changes nothing and stops with exit code 2.\n\n" +
+	"with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2).\n\n" +
 	"What is here is never replaced: a file of the same name, a source that is set up already, an installed package.\n" +
 	"No package is removed. A package that no source offers is named and the others are installed. A source that the\n" +
 	"package lists cannot be loaded with is removed again. Not taken over are sources of the distribution, sources\n" +

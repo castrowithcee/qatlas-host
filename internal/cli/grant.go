@@ -148,8 +148,8 @@ func newGrantRemove(program *cobracli.Program, state *notRunning) *cobra.Command
 		Use:   "remove <id>",
 		Short: "Remove a grant by its ID",
 		Long: "remove withdraws the grant with that ID, also one that is no longer valid. 'qhost grant list' shows the\n" +
-			"IDs. It first shows the grant on standard error; without --confirm it stops there with exit code 2 and\n" +
-			"changes nothing. Run it with sudo.",
+			"IDs. It first shows the grant on standard error, then asks; --confirm skips the question, for scripts and\n" +
+			"agents. Where nobody can answer, it changes nothing (exit code 2). Run it with sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("grant remove takes exactly one argument, the ID of the grant", "Run 'sudo qhost grant remove <id>'; 'qhost grant list' shows the IDs.")

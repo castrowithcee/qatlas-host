@@ -296,7 +296,7 @@ func (a *handoverApproval) unreported(rep handoverReport, err error) handoverRep
 		text = "the import " + done + ", but the deploy service could not be told (" + err.Error() + ")"
 		if rep.err == nil {
 			text += "; the stack stays on this host"
-			next = "Once the deploy service runs, tell it with 'sudo qhost stack handover resolve " + a.id + " --outcome " + handoverRuns + " --confirm'."
+			next = "Once the deploy service runs, tell it with 'sudo qhost stack handover resolve " + a.id + " --outcome " + handoverRuns + "'."
 		}
 	default:
 		text = "the removal " + done + ", but the deploy service could not be told (" + err.Error() + "); the handover then ends with the stack kept on this host"

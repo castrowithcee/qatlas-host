@@ -25,9 +25,9 @@ const profileLong = "profile sends a profile for one layer (base, role or deviat
 	"control station has no profile source.\n" +
 	"The hosts are named with --host, repeated for more, or with --group.\n\n" +
 	"The profile is checked as 'qhost profile check' checks its format, and one that does not fit, holds a password or a control\n" +
-	"character is not sent anywhere. Whether a host has a recipe that the profile names is decided by that host. Without --confirm\n" +
-	"the command shows the profile, asks each host whether it takes one and which way it goes there, and stops with exit code 2.\n" +
-	"With --confirm each host that does gets the profile once, the way that was named: as a proposal of its own, or, where the host\n" +
+	"character is not sent anywhere. Whether a host has a recipe that the profile names is decided by that host. The command\n" +
+	"shows the profile, asks each host whether it takes one and which way it goes there, and then asks you; --confirm skips the\n" +
+	"question. Where nobody can answer, it sends nothing (exit code 2). After the yes each host that does gets the profile once, the way that was named: as a proposal of its own, or, where the host\n" +
 	"permits this station the group profiles ('qhost control allowed'), assigned directly.\n" +
 	directMeans + "\n" +
 	"A direct run needs root on a shared host (with sudo, except for your own control station) and an agent never runs it.\n" +
@@ -39,7 +39,7 @@ const profileLong = "profile sends a profile for one layer (base, role or deviat
 	"it is submitted with the id of the proposal, refused with the reason of the host, read-only (this\n" +
 	"station has the role read there), too-old (that host needs qhost " + control.StationProfileSince + " or newer), format-too-new (the profile has a\n" +
 	"format that host does not read), not-reached, or unclear when the profile was sent and no clear answer came back. A host that\n" +
-	"does not get it holds up no other, and the command then ends with exit code 1, as when an order failed. ready is the state without --confirm.\n" +
+	"does not get it holds up no other, and the command then ends with exit code 1, as when an order failed. ready is the state before anything was sent.\n" +
 	"Nothing is sent again by itself: running the command again sends a new proposal to every host it names, so name only the ones\n" +
 	"that are missing. A host learns the layer, the text with its comments and the reason, never where the profile comes from or\n" +
 	"which other hosts get it. The comment at the top of a shipped profile, which names it, is left out.\n\n" +
@@ -269,7 +269,7 @@ func readSourceProfile(c *cobra.Command, b Backend, path string) (string, error)
 	switch {
 	case errors.As(err, &remote) && remote.Code == control.CodeNoProfileSource:
 		return "", &cli.Failure{Code: output.CodeNotFound, Message: clitext.Plain(remote.Message), Cause: err,
-			NextStep: "Set one with 'sudo qhost profile source set <ssh-url or folder> --confirm', or give a file with --file."}
+			NextStep: "Set one with 'sudo qhost profile source set <ssh-url or folder>', or give a file with --file."}
 	case errors.As(err, &remote) && remote.Code == control.CodeNotFound:
 		return "", &cli.Failure{Code: output.CodeNotFound, Message: clitext.Plain(remote.Message), Cause: err,
 			NextStep: "Run 'qhost profile source status' for the files of the last state."}

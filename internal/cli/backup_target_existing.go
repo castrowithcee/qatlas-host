@@ -63,7 +63,7 @@ func attachedFields(c *cobra.Command, program *cobracli.Program, name string) []
 	}
 	if err != nil {
 		_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: the target is set up, but its snapshots could not be read: %v\n"+
-			"Run 'sudo qhost backup target snapshots %s --confirm' to read them.\n", err, name)
+			"Run 'sudo qhost backup target snapshots %s' to read them.\n", err, name)
 	}
 	return fields
 }

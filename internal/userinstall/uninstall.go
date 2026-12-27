@@ -29,8 +29,8 @@ const uninstallLong = "uninstall removes this user installation: the program, it
 	"PATH line that the installer added to your login profile. A folder added for fish with fish_add_path stays.\n" +
 	"The vault of your own control station stays, and the command names its folder. --delete-vault also deletes it, with\n" +
 	"its keys, the coupled hosts and the kept backup keys; that cannot be undone.\n" +
-	"It first shows what it will do; without --confirm it stops there with exit code 2 and changes nothing. With --confirm\n" +
-	"it asks for confirmation on a terminal, a second time for the vault, and --yes answers the questions."
+	"It first shows what it will do, then asks once, with --delete-vault also for the vault. Scripts and agents\n" +
+	"give --confirm and --yes instead; without both, where nobody can answer, it changes nothing (exit code 2)."
 
 // removal is what an uninstall changes.
 type removal struct {

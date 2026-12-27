@@ -74,7 +74,7 @@ func newVPNHubExportCommand(program *cobracli.Program, secrets *redact.Redactor)
 			"Nothing changes on this host: the hub keeps running until you remove it. Take the file to the new host, run\n" +
 			"'sudo qhost vpn hub import <file>' there, point the DNS name to it, then run 'sudo qhost vpn hub remove' here, which deletes\n" +
 			"the key. Whoever has the file and the password can run the hub: keep them apart and delete the file after the move.\n" +
-			"An agent cannot run it. Without --confirm it shows the sentence and the command and exits with code 2.",
+			"An agent cannot run it. It shows the sentence and the command and asks; --confirm skips the question, for scripts.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("vpn hub export"); err != nil {
@@ -132,8 +132,8 @@ func newVPNHubImportCommand(program *cobracli.Program, secrets *redact.Redactor)
 			"of 'qhost vpn devices add --internet'. It refuses a host that is a hub or a member already or has " + vpnhub.ConfigPath + ".\n" +
 			"The package is checked and its password asked before the plan is shown, since the plan names what the package holds. After\n" +
 			"the import it checks whether the DNS name of the hub points to this host. The old hub keeps running with the same key\n" +
-			"until you point the DNS name here and run 'sudo qhost vpn hub remove' there. An agent cannot run it. Without --confirm it\n" +
-			"shows the sentence and the commands and exits with code 2. 'sudo qhost host undo' takes the import back.",
+			"until you point the DNS name here and run 'sudo qhost vpn hub remove' there. An agent cannot run it. It shows the\n" +
+			"sentence and the commands and asks; --confirm skips the question. 'sudo qhost host undo' takes the import back.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("vpn hub import"); err != nil {

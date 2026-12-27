@@ -19,8 +19,9 @@ const backupRestoreDataLong = "restore-data brings the files of the old server b
 	"selected says whether the step takes it over; detail says how much it holds; reason says what to know before.\n" +
 	"The accounts of the same snapshot must be restored first with restore-accounts, so every file gets the owner\n" +
 	"its account has here.\n\n" +
-	"With --confirm it runs the action backup.restore-data as root and reports each entry as applied, present or\n" +
-	"skipped with the reason. Without --confirm it changes nothing and stops with exit code 2. One entry that fails\n" +
+	"After your yes it runs the action backup.restore-data as root and reports each entry as applied, present or\n" +
+	"skipped with the reason. --confirm skips the question; where nobody can\n" +
+	"answer, it changes nothing (exit code 2). One entry that fails\n" +
 	"does not hold back the others.\n\n" +
 	"Only what is missing is added: a file with the same content counts as present, and one that differs stays and\n" +
 	"is named. To see it, restore it into another folder with 'qhost backup restore --to'. Only a file in a home that\n" +

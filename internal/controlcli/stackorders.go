@@ -25,8 +25,8 @@ import (
 const stackDirectHelp = "First it asks that host what it permits this station on its stacks ('qhost control allowed'). It runs directly only\n" +
 	"where an administrator of that host permits it with 'sudo qhost grant add --station' or, for all stacks of the system\n" +
 	"engine, the permission group stacks ('sudo qhost control permission add'); an administrator with sudo on a rootless\n" +
-	"instance allows its stacks. It needs --confirm, on this host root (with sudo, except for your own control station) and\n" +
-	"never --agent; without --confirm nothing is sent then. A direct order is sent once, followed until it ends, and never\n" +
+	"instance allows its stacks. It needs a yes at the terminal or --confirm, on this host root (with sudo, except for your own control station) and\n" +
+	"never --agent; where nobody can answer, nothing is sent without it. A direct order is sent once, followed until it ends, and never\n" +
 	"sent again or turned into a proposal by itself; 'qhost control order <number> --engine <engine>' asks later."
 
 const (

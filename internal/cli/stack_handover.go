@@ -101,8 +101,8 @@ const handoverResolveLong = "resolve tells the deploy service of the target how 
 	"ends the handover. It is refused as long as the stack is set up here, so that it never runs on both hosts. Remove it\n" +
 	"first with 'sudo qhost stack remove <stack>'; for a rootless engine see 'qhost help stack-move'.\n" +
 	"On the source a handover in needs-admin ends by itself once the stack is started or removed there.\n" +
-	"Without --confirm it only says what it would do, with exit code 2; with it a terminal is asked once more, and --yes\n" +
-	"answers. An agent cannot run it."
+	"It says what it would do and asks a terminal once; scripts give --confirm and --yes instead. Without both, where\n" +
+	"nobody can answer, it changes nothing (exit code 2). An agent cannot run it."
 
 func newHandoverResolveCommand(program *cobracli.Program) *cobra.Command {
 	var gate *cobracli.Gate
@@ -111,7 +111,7 @@ func newHandoverResolveCommand(program *cobracli.Program) *cobra.Command {
 		Use:     "resolve <id> --outcome imported|failed",
 		Short:   "Say on the target how an import ended that nobody reported (needs root)",
 		Long:    handoverResolveLong,
-		Example: "  sudo qhost stack handover resolve <id> --outcome imported --confirm",
+		Example: "  sudo qhost stack handover resolve <id> --outcome imported",
 		Args:    exactlyOne("id of the handover"),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("stack handover resolve"); err != nil {

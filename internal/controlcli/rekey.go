@@ -53,7 +53,7 @@ func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"works there until the host is moved, at its next contact while the purpose area control is on, or by the next rekey.\n" +
 			"An old key is deleted once no host holds it. The output names each host with its result and, for an open one, the\n" +
 			"reason and the next step. Both sides record the swap in their action log with the id of the station, never a key.\n" +
-			"It first shows what it will do; without --confirm it stops there with exit code 2.\n\n" +
+			"It first shows what it will do, then asks; --confirm skips the question, for scripts and agents.\n\n" +
 			"If the key is lost or may be in the hands of someone else, rekey does not help: whoever has the old key could swap it\n" +
 			"too. Instead, on each coupled host run 'qhost control list' and remove this station with 'sudo qhost control remove <id>',\n" +
 			"then make a new token there with 'sudo qhost control invite' and redeem it here with 'sudo qhost control redeem'." + ownHelp,

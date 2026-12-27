@@ -127,8 +127,8 @@ func newPermissionAdd(program *cobracli.Program, secrets *redact.Redactor) *cobr
 			"station_key in the output of 'qhost control allowed' there. Do not take it from 'qhost control list' on this\n" +
 			"host, which shows only the key this host holds now, whoever put it there. --expires is the last day of the\n" +
 			"permission in UTC; without it the permission holds until it is removed. Adding a permission again replaces its\n" +
-			"last day and its key. It first shows the sentence and the exact commands on standard error; without --confirm\n" +
-			"it stops there with exit code 2.\n" +
+			"last day and its key. It first shows the sentence and the exact commands on standard error, then asks; --confirm\n" +
+			"skips the question.\n" +
 			"'qhost host undo' takes the change back while the permissions are unchanged since. An agent cannot run it.",
 		Args:    permissionArgs("add", " --key SHA256:..."),
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
@@ -157,7 +157,7 @@ func newPermissionRemove(program *cobracli.Program, secrets *redact.Redactor) *c
 		Short: "Take a group of actions from a control station again (needs root)",
 		Long: "Runs the action control.permission-remove of 'qhost host apply' as root: the next order of the station needs an\n" +
 			"approval again, also over a connection that is open; an action that runs already ends as usual. It first shows\n" +
-			"the sentence and the exact commands on standard error; without --confirm it stops there with exit code 2. To end\n" +
+			"the sentence and the exact commands on standard error, then asks; --confirm skips the question. To end\n" +
 			"the access of the station as a whole, use 'sudo qhost control remove <station-id>', which also removes its\n" +
 			"permissions.",
 		Args:    permissionArgs("remove", ""),

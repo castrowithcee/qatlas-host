@@ -43,8 +43,8 @@ const backupAddLong = "add runs the action backup.add-target as root. The kinds 
 	"key and the access with systemd-creds, creates the repository with restic init or borg init through the network of\n" +
 	"this host, and adds the target to the list. If the init fails, the encrypted files are removed again. A first SSH\n" +
 	"connection trusts the host key of the server and keeps it in the known hosts of root. 'sudo qhost host undo'\n" +
-	"removes the target again; the repository at the target stays. Without --confirm it shows the sentence and the\n" +
-	"commands with placeholders, asks for nothing and exits with code 2. For each control station that keeps the backup\n" +
+	"removes the target again; the repository at the target stays. It shows the sentence and the commands\n" +
+	"with placeholders and asks before it asks for any secret; --confirm skips the question. For each control station that keeps the backup\n" +
 	"keys of this host ('qhost control list') the key is encrypted as well, and the sentence names the stations. Only a\n" +
 	"person at a terminal can set up a target.\n\n" +
 	"--existing sets up a target at a repository that qhost made before, for example on a host that was lost, and runs the\n" +

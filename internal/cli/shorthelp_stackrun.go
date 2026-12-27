@@ -46,11 +46,11 @@ Example:
 - The versions come from the commit the source deployed last. The run is an update of the target with the same steps and rollback on failure; 'qhost stack rollback' goes back afterwards.
 - With one argument the source is the update.promote_source setting of the target. A lower version is refused, the same version succeeds with nothing to do.
 - The source is refused when its last run did not succeed or it is not healthy.
-- Without --confirm it shows the versions and changes nothing. --confirm is bound to the source commit shown; --source-commit runs exactly that one. Exit code 1: not succeeded, 4: not-ready.
+- It shows the versions and asks; --confirm skips the question and is bound to the source commit shown; --source-commit runs exactly that one. Exit code 1: not succeeded, 4: not-ready.
 - Needs sudo. See 'qhost help promote'.
 
 Example:
-  sudo qhost stack promote staging shop --confirm`,
+  sudo qhost stack promote staging shop`,
 
 	"stack rollback": `rollback sets the image version variables that the update run <run> changed back to the values they had before it.
 
@@ -142,10 +142,10 @@ Example:
 - The stack stops for the export and stays stopped; 'sudo qhost stack start' starts it again. If the export fails, the stack starts again when it ran before. --keep-running leaves it running, but then the files in the archive need not fit together.
 - What 'qhost stack move-check' lists as a block refuses the export before anything stops.
 - A stack of a rootless engine goes only into a rootless engine of the other host. --engine names the engine when several have a stack of that name.
-- Without --confirm it only shows what it would do (exit code 2). An agent cannot run it.
+- It shows what it would do and asks; --confirm skips the question, for scripts. An agent cannot run it.
 
 Example:
-  sudo qhost stack export shop /root/shop.tar.age --confirm`,
+  sudo qhost stack export shop /root/shop.tar.age`,
 
 	"stack import": `import sets up the stack of an archive that 'qhost stack export' wrote on another host.
 
@@ -156,10 +156,10 @@ Example:
 - If a step fails or you press Ctrl-C, everything it made is taken back; the archive never changes.
 - Once the stack runs, the import adds its routes and opens its ports as the preview lists them; what is a conflict or fails is named with the command and does not take the import back.
 - Webhooks, grants and registry logins are not set up. ACLs move only between rootless engines.
-- --enable-deploy sets up a missing deploy service of the system engine first. Without --confirm nothing is imported (exit code 2). An agent cannot run it.
+- --enable-deploy sets up a missing deploy service of the system engine first. --confirm skips the question, for scripts. An agent cannot run it.
 
 Example:
-  sudo qhost stack import /root/shop.tar.age --confirm
+  sudo qhost stack import /root/shop.tar.age
 
 See 'qhost help stack-move'.`,
 }
@@ -187,10 +187,10 @@ Example:
 
 - --outcome imported: the stack runs rightly on this host. It is refused when the stack is not set up here or is stopped.
 - --outcome failed: nothing of the stack is left here, so the old host starts it again. It is refused as long as the stack is set up here.
-- Without --confirm it changes nothing (exit code 2). Run it with sudo. An agent cannot run it.
+- It asks first; --confirm skips the question, for scripts. Run it with sudo. An agent cannot run it.
 
 Example:
-  sudo qhost stack handover resolve <id> --outcome imported --confirm`,
+  sudo qhost stack handover resolve <id> --outcome imported`,
 
 	"stack secret": `The secrets of a stack live in its secrets.env, which exists on this host only and is never versioned.
 

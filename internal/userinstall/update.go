@@ -40,8 +40,8 @@ const updateLong = "update replaces the program of this user installation with t
 	"release. Updating never installs an older release.\n" +
 	"The signature over the release's checksums.txt is verified against the release key built into qhost, then the\n" +
 	"archive's SHA-256 checksum; any failure leaves the installation unchanged.\n" +
-	"It first shows on standard error what it would replace; without --confirm it stops there with exit code 2 and changes\n" +
-	"nothing. With --confirm it asks for confirmation on a terminal, and --yes answers the question."
+	"It first shows on standard error what it would replace, then asks once. Scripts and agents give --confirm and\n" +
+	"--yes instead; without both, where nobody can answer, it changes nothing (exit code 2)."
 
 func newUpdateCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var gate *cobracli.Gate
@@ -166,7 +166,7 @@ func (e Env) update(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 		if tag != "" {
 			to = "release " + tag
 		}
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Update qhost from %s to %s. The release server is asked, and the version checked, only with --confirm.\n%s", e.Version, to, replaced)
+		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Update qhost from %s to %s. The release server is asked, and the version checked, only once the update is confirmed.\n%s", e.Version, to, replaced)
 		return yes.Ask("")
 	}
 	updater := e.client()

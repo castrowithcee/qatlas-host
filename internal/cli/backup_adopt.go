@@ -35,7 +35,7 @@ const backupAdoptLong = "adopt takes over a backup with restic, resticprofile, b
 	"of qhost; the snapshots in it stay, and with borg the retention and the lists of qhost touch only the archives named\n" +
 	"qhost-*. A backup is refused while the regular backup of qhost is switched on. 'sudo qhost host undo' starts the old\n" +
 	"timer or cron line again, switches the regular backup off and removes the target with its encrypted key; the\n" +
-	"repository stays. Without --confirm it shows the sentence and the commands, asks for nothing and exits with code 2.\n" +
+	"repository stays. It shows the sentence and the commands and asks; --confirm skips the question, for scripts.\n" +
 	"Only a person at a terminal can take over a backup."
 
 func newBackupAdoptCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {

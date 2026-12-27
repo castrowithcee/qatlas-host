@@ -283,7 +283,7 @@ func TestSelfUpdateRefusesAnInstalledVersionOlderThanTheReleaseUpdatesFrom(t *te
 	h := useFakeHost(t, releases, signer, "v0.2.0")
 	code, _, stderr := run(t, "update", "--yes", "--confirm")
 	if code != 2 || !strings.Contains(stderr, "updates directly only from v0.2.5") ||
-		!strings.Contains(stderr, "Update to v0.2.5 first with 'sudo qhost update v0.2.5 --confirm'") {
+		!strings.Contains(stderr, "Update to v0.2.5 first with 'sudo qhost update v0.2.5'") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 	if h.program(t) != "old program" || len(h.calls) != 0 {

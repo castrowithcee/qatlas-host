@@ -32,7 +32,7 @@ var backupEnableLong = "enable runs the action backup.enable as root: it switche
 	"copy of the history database of the host service and the scope, and then removes the snapshots beyond the retention\n" +
 	"with restic forget --prune. The scope is " + strings.Join(backuprun.DefaultInclude, ", ") + "; the machine key of the\n" +
 	"vault, the backups of the stacks before an update, the files of qhost in /usr/local and caches are always left out.\n" +
-	"'qhost backup settings' extends the scope, leaves out more and sets the retention. Without --confirm it shows the sentence and the commands and exits with code 2."
+	"'qhost backup settings' extends the scope, leaves out more and sets the retention. It shows the sentence and the commands and asks; --confirm skips the question, for scripts and agents."
 
 func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) []*cobra.Command {
 	enable := backupChangeCommand(program, secrets, &cobra.Command{

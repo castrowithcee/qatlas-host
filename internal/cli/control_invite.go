@@ -150,8 +150,8 @@ const controlInviteLong = "Runs the action control.invite of 'qhost host apply' 
 	"neither the address of a target nor the access to it. --keep-backup-keys=false leaves that out. It holds for the\n" +
 	"pairing, so a station that is coupled already changes it only by coupling again: remove it here and invite it\n" +
 	"anew. For targets that are set up already, run 'sudo qhost backup target keep-keys' once the station is coupled.\n" +
-	"It first shows the sentence and the exact commands on standard error; without --confirm it stops there\n" +
-	"with exit code 2. The journal keeps the previous key file, so that 'qhost host undo' takes the invitation back.\n" +
+	"It first shows the sentence and the exact commands on standard error, then asks; --confirm skips the\n" +
+	"question, for scripts and agents. Where nobody can answer, it changes nothing (exit code 2). The journal keeps the previous key file, so that 'qhost host undo' takes the invitation back.\n" +
 	"It needs the account set up by 'sudo qhost update migrate'. An agent cannot run it."
 
 // inviteOptions are the options of control invite.

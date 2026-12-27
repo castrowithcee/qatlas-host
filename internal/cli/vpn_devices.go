@@ -56,8 +56,8 @@ const vpnDevicesAddLong = "Runs the action vpn.device-add as root. The device ge
 	"with ufw the first such device adds a route rule from " + vpnhub.Interface + " to the outside for the network, a MASQUERADE rule of\n" +
 	"iptables at once and PostUp and PreDown lines in " + vpnhub.ConfigPath + ", with firewalld two rules in the policy\n" +
 	"qhost-vpn; the last one removed takes them away again.\n" +
-	"With --output json the field config holds the configuration. The hub must run. Without --confirm it shows the\n" +
-	"sentence and the commands and exits with code 2. 'sudo qhost host undo' takes the device out again."
+	"With --output json the field config holds the configuration. The hub must run. It shows the sentence and the\n" +
+	"commands and asks; --confirm skips the question. 'sudo qhost host undo' takes the device out again."
 
 func newVPNDevicesAddCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate

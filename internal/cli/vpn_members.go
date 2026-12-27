@@ -103,7 +103,7 @@ func newVPNMembersInviteCommand(program *cobracli.Program, secrets *redact.Redac
 func newVPNMemberChangeCommand(program *cobracli.Program, secrets *redact.Redactor, use, short, action, long, question string) *cobra.Command {
 	var gate *cobracli.Gate
 	cmd := &cobra.Command{
-		Use: use, Short: short, Long: long + "\nWithout --confirm it shows the sentence and the commands and exits with code 2.",
+		Use: use, Short: short, Long: long + "\nIt shows the sentence and the commands and asks; --confirm skips the question.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot(strings.TrimPrefix(c.CommandPath(), c.Root().Name()+" ")); err != nil {
@@ -181,8 +181,8 @@ func newVPNJoinCommand(program *cobracli.Program, secrets *redact.Redactor) *cob
 			"kept only in " + vpnhub.ConfigPath + " (root only); it never leaves this host. The configuration has the hub as its only\n" +
 			"peer; " + vpnhub.Unit + " starts now and at every boot, and " + vpnhub.StatePath + " records the membership. The output\n" +
 			"field answer is the text to paste on the hub with 'sudo qhost vpn members accept'; 'qhost vpn answer' shows it again.\n" +
-			"An expired invitation is refused. Without --confirm it shows the sentence and the commands of each step and exits with\n" +
-			"code 2. 'sudo qhost host undo' takes the join back; the recipe stays.",
+			"An expired invitation is refused. It shows the sentence and the commands of each step and asks; --confirm skips\n" +
+			"the question. 'sudo qhost host undo' takes the join back; the recipe stays.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("vpn join"); err != nil {

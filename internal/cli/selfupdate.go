@@ -128,7 +128,7 @@ func (h selfUpdateHost) planText(exe, tag string) string {
 	if exe == "" {
 		exe = "the running program"
 	}
-	return fmt.Sprintf("Update qhost from %s to %s. The release server is asked, and the version checked, only with --confirm.\n", version, target) + h.effectText(exe)
+	return fmt.Sprintf("Update qhost from %s to %s. The release server is asked, and the version checked, only once the update is confirmed.\n", version, target) + h.effectText(exe)
 }
 
 // effectText says what an update replaces and restarts on the host as it is now.
@@ -272,9 +272,9 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"Before it replaces a file, it waits up to 10 minutes for the runs of the deploy services to end, because a restart\n" +
 	"would cut a run off and pause its stack; if a run still works then, it changes nothing and names the stack.\n" +
 	"Installing needs root. The service restarts afterwards. It first shows on standard error what it would\n" +
-	"replace and restart, without asking the release server; without --confirm it stops there with exit\n" +
-	"code 2 and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
-	"the question. To update the image versions of stacks use 'qhost stack update'."
+	"replace and restart, then asks once. Scripts and agents give\n" +
+	"--confirm and --yes instead; without both, where nobody can answer, it changes nothing (exit code 2).\n" +
+	"To update the image versions of stacks use 'qhost stack update'."
 
 // newSelfUpdateCommand is the self-update of the program. Stack updates are 'qhost stack update'.
 func newSelfUpdateCommand(program *cobracli.Program) *cobra.Command {

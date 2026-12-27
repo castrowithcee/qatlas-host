@@ -83,7 +83,7 @@ func newDeviceProposeCommand(program *cobracli.Program, env Env) *cobra.Command 
 		Use:   "propose --role read|propose [--group <name>] [--reason <text>] [--stdin]",
 		Short: "On a coupled control station: propose a new device to its hosts and print the list for it (needs root, but not for your own control station)",
 		Long: "Takes the text of 'qhost control device request' and shows the name and the key fingerprint of the new device. Then it asks each\n" +
-			"coupled host how the device stands there. Without --confirm it stops there with exit code 2. With --confirm it proposes the\n" +
+			"coupled host how the device stands there. Then it asks; --confirm skips the question. After the yes it proposes the\n" +
 			"device once to every host that gave this control station the role propose and has no proposal for it, and prints the list for\n" +
 			"the device: address, port, host key, way over qrelay, group, and the id, role and state of the device on each host.\n" +
 			"Nothing changes on a host until an administrator there applies the proposal, which grants access to that device.\n" +
@@ -115,8 +115,8 @@ func newDeviceImportCommand(program *cobracli.Program, env Env) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "import [--stdin]",
 		Short: "On the new device: take the list of hosts and show which of them admitted it (needs root, but not for your own control station)",
-		Long: "Takes the list of 'qhost control device propose' and shows what it adds. Without --confirm it stops there with exit code 2. With\n" +
-			"--confirm it keeps the new hosts with their group and asks every host at once: the host key must be the one in the list, or\n" +
+		Long: "Takes the list of 'qhost control device propose' and shows what it adds. Then it asks; --confirm skips the question. After the\n" +
+			"yes it keeps the new hosts with their group and asks every host at once: the host key must be the one in the list, or\n" +
 			"nothing is sent.\n" +
 			"outcome is new, updated (a waiting host whose state, id or role changed), kept (already here, nothing changes), conflict\n" +
 			"(another host is coupled at this address; nothing changes) or skipped (rejected, or to be coupled with a token). A host that is\n" +

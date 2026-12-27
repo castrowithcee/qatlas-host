@@ -268,8 +268,8 @@ const deploySetupLong = "setup creates what the deploy service needs and starts 
 	"read as root, else that is a warning of the plan. The system service also gets the permanent rule that gives\n" +
 	"/run/qhost-traefik, the folder of that socket, the type container_file_t (semanage fcontext). Setting up\n" +
 	"needs root.\n" +
-	"It first shows what it will do and the exact commands; without --confirm it stops there and changes\n" +
-	"nothing. With --confirm it asks for confirmation on a terminal, and --yes answers the question. Only the\n" +
+	"It first shows what it will do and the exact commands, then asks once; scripts and agents give\n" +
+	"--confirm and --yes instead. Without both, where nobody can answer, it changes nothing (exit code 2). Only the\n" +
 	"steps still needed run, so a repeated setup changes nothing, and a setup that stopped at a step continues\n" +
 	"from there. For the system service it also repairs the rule, owner and mode of the channel directory and\n" +
 	"removes what the setup of earlier releases left: the user and group qhost-deploy, with the state handed to root.\n" +

@@ -98,7 +98,7 @@ func newControlStacksAccessCommand(program *cobracli.Program, state *notRunning)
 			"instance of an administrator always answer. The instance of a user who is no administrator answers only after it\n" +
 			"is switched on here; until then a control station does not learn that it exists. Without an argument the command\n" +
 			"shows whether the service answers and whether it always does; no sudo is needed for an administrator. on and off\n" +
-			"switch it: they first say what changes on standard error, stop without --confirm with exit code 2, and need sudo.",
+			"switch it: they first say what changes on standard error, then ask (--confirm skips the question), and need sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) > 1 || len(args) == 1 && args[0] != "on" && args[0] != "off" {
 				return usageFailure("control stacks-access takes on, off or nothing",

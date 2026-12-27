@@ -60,7 +60,7 @@ func newVPNTakeOverCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			"only peer. A hub needs --dns-name, the name its members reach it by. The configuration keeps its key, address, port and peers\n" +
 			"and moves to " + vpnhub.ConfigPath + ": the old unit stops and " + vpnhub.Unit + " starts, so the VPN is down for a moment.\n" +
 			"A hub gets forwarding, the firewall rule inside the network and the open port as 'qhost vpn hub setup' makes them, and its peers\n" +
-			"become members named after their address. Without --confirm it shows the sentence and the commands and exits with code 2.\n" +
+			"become members named after their address. It shows the sentence and the commands and asks; --confirm skips the question.\n" +
 			"'sudo qhost host undo' puts the old name and unit back.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {

@@ -52,8 +52,8 @@ func newProposalApprove(program *cobracli.Program, state *notRunning, secrets *r
 			"the host (kind host-change) is applied with 'sudo qhost host apply --proposal <id>' instead.\n\n" +
 			"--fingerprint approves without a question instead, bound to the proposal as you reviewed it with 'qhost\n" +
 			"proposal show': a proposal with another fingerprint is refused. Without --confirm the command shows the\n" +
-			"proposal and its effect and stops with exit code 2, without asking, without reading standard input and\n" +
-			"without taking the approval; with --confirm it applies the proposal after the same last look. The secret\n" +
+			"proposal and its effect and asks once; where nobody can answer it stops with exit code 2, without reading\n" +
+			"standard input and without taking the approval. With --confirm it applies the proposal after the same last look. The secret\n" +
 			"parts of a notify-channel proposal then come on standard input only, as {\"secret\": \"...\", \"key\": \"...\"}\n" +
 			"in the order 'qhost notify add' asks for them (key only for the signing key of a webhook). For a source-add\n" +
 			"proposal no question is asked either: --host-key-fingerprint confirms the server's host key unless it is\n" +
@@ -202,7 +202,7 @@ func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notR
 			return applyOpenProposal(c, program, state, secrets, id, o)
 		}
 		return usageFailure("a proposal of the host is applied with 'sudo qhost host apply --proposal "+plainText(id)+"'",
-			"Review it with 'qhost proposal show "+plainText(id)+"', then run 'sudo qhost host apply --proposal "+plainText(id)+" --confirm'.")
+			"Review it with 'qhost proposal show "+plainText(id)+"', then run 'sudo qhost host apply --proposal "+plainText(id)+"'.")
 	}
 	if err := routeProposal(c, state, o.engine, id); err != nil {
 		return err

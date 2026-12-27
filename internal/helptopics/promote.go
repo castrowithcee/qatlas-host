@@ -38,7 +38,7 @@ Rules at the source:
 - An observation time that still runs after the source's update does not stop the promotion. The preview names it, because the update of the source is not settled yet.
 
 Preview and run:
-- Without --confirm the command shows, per variable of the target, the version it has and the one it gets, the source with its commit and, where it runs, its observation time. It changes nothing.
+- The command shows, per variable of the target, the version it has and the one it gets, the source with its commit and, where it runs, its observation time. Then it asks; --confirm skips the question, for scripts and agents, and where nobody can answer it changes nothing without it.
 - The preview names the full source commit, in --output json in the column source_commit, and the command to confirm it.
 - With --confirm --source-commit <commit> the command runs with exactly that commit, the one of the preview. When the source has deployed another commit since, it refuses and a new preview is needed. Without --source-commit, --confirm reads the source commit when it runs and binds the run to that.
 - The run has the trigger promote in qhost stack runs. Like an update it first pulls the new versions, and a failed pull fails the run before anything is stopped. Then it stops the stack, backs up its data if it has backup rules, commits all new versions to .env in one commit whose message names the source and the versions, pushes it, starts and checks the stack. A failing run is rolled back; qhost stack rollback goes back afterwards. The command exits with 1 when the run did not succeed and with 4 when it ended not-ready (see qhost help runs).

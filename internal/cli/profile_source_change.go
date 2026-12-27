@@ -34,7 +34,7 @@ func newProfileSourceSet(program *cobracli.Program, state *notRunning) *cobra.Co
 			"A folder is the absolute path of a repository on this host, with or without a working copy. It is read where it lies, as\n" +
 			"the user qhost, and only what is committed on its checked-out branch counts. qhost never changes the folder or its\n" +
 			"permissions; when it cannot read it, the message says what to allow.\n" +
-			"Without --confirm it shows what happens and changes nothing (exit code 2). Layers keep the profiles they have.",
+			"It shows what happens and asks; --confirm skips the question. Layers keep the profiles they have.",
 		Args: exactlyOne("SSH address or folder"),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("profile source set"); err != nil {
@@ -178,7 +178,7 @@ func newProfileSourceRemove(program *cobracli.Program, state *notRunning) *cobra
 		Short: "Remove the profile source with its key (needs sudo)",
 		Long: "remove ends the profile source: its deploy key, the confirmed host key and the copy the host service keeps are deleted. A\n" +
 			"folder on this host stays as it is, and so does every profile a layer has. Remove the deploy key on the Git platform\n" +
-			"yourself. Without --confirm it shows what happens and changes nothing (exit code 2).",
+			"yourself. It shows what happens and asks; --confirm skips the question.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("profile source remove"); err != nil {
@@ -209,8 +209,8 @@ func newProfileSourceTake(program *cobracli.Program, state *notRunning, secrets 
 		Use:   "take <base|role|deviation> <file> [--commit <commit>]",
 		Short: "Give a layer a file of the profile source (needs sudo)",
 		Long: "take gives the layer the file exactly as the commit of the last state has it, replaces the profile the layer has, and records\n" +
-			"the file and the commit next to it in " + profile.Dir + ". Without --confirm it shows the difference to the profile of the\n" +
-			"layer, the sentence and the commands, and changes nothing (exit code 2). --confirm needs --commit with the commit that was\n" +
+			"the file and the commit next to it in " + profile.Dir + ". It shows the difference to the profile of the\n" +
+			"layer, the sentence and the commands, then asks. --confirm needs --commit with the commit that was\n" +
 			"shown, so that a state that came in between is refused instead of taken unseen. 'sudo qhost host undo' puts the old\n" +
 			"profile and its record back.",
 		Args: cobra.ExactArgs(2),

@@ -40,9 +40,9 @@ func newHookSetupCommand(program *cobracli.Program) *cobra.Command {
 			"local, and a later setup keeps the stored address. The port must be above 1024. A changed address is\n" +
 			"written to the configuration and restarts the receiver; hooks stay as they are. The receiver speaks plain\n" +
 			"HTTP: for an address that is not local a reverse proxy should provide HTTPS.\n" +
-			"Setting up needs root. It first shows what it will do and the exact commands; without --confirm it stops\n" +
-			"there and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers the\n" +
-			"question. Only the steps still needed run, so a repeated setup changes nothing, and a setup that stopped\n" +
+			"Setting up needs root. It first shows what it will do and the exact commands, then asks once; scripts and\n" +
+			"agents give --confirm and --yes instead. Without both, where nobody can answer, it changes nothing (exit\n" +
+			"code 2). Only the steps still needed run, so a repeated setup changes nothing, and a setup that stopped\n" +
 			"at a step continues from there.\n" +
 			"See 'qhost help hook-setup'.",
 		Args: cobra.NoArgs,

@@ -68,11 +68,11 @@ const promoteShort = `qhost stack promote <source> <target> sets the image versi
 - The versions come from the .env of the commit the source deployed last; images are matched by repository, not by variable name.
 - The target rules are those of qhost stack update --version: a lower version, a pinned or stopped stack or one with local changes is refused.
 - A source whose last run did not succeed, or that is not healthy, is refused.
-- Without --confirm the command only shows a preview; --confirm --source-commit <commit> runs exactly that commit.
+- The command shows a preview and asks; --confirm --source-commit <commit>, for scripts and agents, runs exactly that commit.
 
 Examples:
 - sudo qhost stack promote staging production
-- sudo qhost stack promote production --confirm --source-commit <commit>
+- sudo qhost stack promote production
 
 The complete text is in the manual: man qhost.`
 

@@ -61,21 +61,21 @@ Examples:
 - The state, the configuration, the journal of host changes and the users and groups stay; --purge also deletes them, which cannot be undone.
 - Stack folders, their data and the containers are never touched, and containers keep running. If a deletion would reach a bound stack folder, nothing is changed.
 - Deploy service instances for rootless engines and the webhook receiver are removed too; users, homes and rootless engines stay.
-- It needs root and first shows what it will do; without --confirm it stops there. A stopped removal continues when run again.
+- It needs root and first shows what it will do, then asks; --confirm with --yes skips the question. A stopped removal continues when run again.
 
 Example:
-  sudo qhost uninstall --confirm`,
+  sudo qhost uninstall`,
 
 	"update": `update replaces the installed program, its systemd unit and its main manpage with those of a signed release, and restarts the services.
 
 - Without an argument it installs the newest stable release if newer; with a version such as v1.2.3 exactly that, which must be newer. It never installs an older release.
 - The signature over checksums.txt and the SHA-256 of the archive are verified; any failure leaves the installation unchanged.
 - The new program then runs the transitions of its release; if one fails they are taken back and the previous program is put back. 'sudo qhost doctor' names the cause.
-- It needs root and first shows what it would replace; without --confirm it stops with exit code 2. The service restarts afterwards.
+- It needs root and first shows what it would replace, then asks; --confirm with --yes skips the question. The service restarts afterwards.
 - To update the image versions of stacks use 'qhost stack update'.
 
 Example:
-  sudo qhost update --confirm`,
+  sudo qhost update`,
 
 	"update status": `status asks the release server for the newest stable release and compares it with the running version.
 

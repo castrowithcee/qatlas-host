@@ -81,10 +81,10 @@ func newNetDomainCommand(program *cobracli.Program, secrets *redact.Redactor, ad
 		Use:   use,
 		Short: short,
 		Long: "Runs the action " + action + " as root: it changes the list of domains in " + netshow.StatePath + ". The domain is only looked up in the DNS\n" +
-			"and asked for its certificate; no DNS record and no network setting is changed. Without --confirm it shows the sentence and\n" +
-			"the command and exits with code 2. 'sudo qhost host undo' takes the change back.",
+			"and asked for its certificate; no DNS record and no network setting is changed. It shows the sentence and the command\n" +
+			"and asks; --confirm skips the question. 'sudo qhost host undo' takes the change back.",
 		Args:    exactlyOne("domain"),
-		Example: "  sudo qhost network domain " + use[:strings.Index(use, " ")] + " blog.example.org --confirm",
+		Example: "  sudo qhost network domain " + use[:strings.Index(use, " ")] + " blog.example.org",
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("network domain"); err != nil {
 				return err
@@ -106,9 +106,9 @@ func newNetPublicCommand(program *cobracli.Program, secrets *redact.Redactor) *c
 			"this host: each time the network is read, qhost asks the service for the address it sees, which tells that service the\n" +
 			"address of this host and that a program there asked. The default service is " + netshow.DefaultPublicURL + " (plain text, no account);\n" +
 			"--service chooses another https address that answers the address as plain text and is kept until changed. 'off' stops the\n" +
-			"requests. Setting is written to " + netshow.StatePath + ". Without --confirm it shows the sentence and exits with code 2.",
+			"requests. Setting is written to " + netshow.StatePath + ". It shows the sentence and asks; --confirm skips the question.",
 		Args:    cobra.ExactArgs(1),
-		Example: "  sudo qhost network public on --confirm",
+		Example: "  sudo qhost network public on",
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("network public"); err != nil {
 				return err

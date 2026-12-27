@@ -48,7 +48,7 @@ func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobr
 		Long: "assign checks the file, or standard input when no file or - is given, as a stored profile (no password is allowed) and\n" +
 			"writes it as the profile of the layer in " + profile.Dir + ". A profile that does not fit is refused and nothing is written.\n" +
 			"If the old profile came from the profile source, the record of that goes with it.\n" +
-			"It first shows the sentence and the commands; without --confirm it changes nothing (exit code 2). See 'qhost help profiles'.",
+			"It first shows the sentence and the commands, then asks; --confirm skips the question. See 'qhost help profiles'.",
 		Args: cobra.RangeArgs(1, 2),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("profile assign"); err != nil {
@@ -80,7 +80,7 @@ func newProfileUnassign(program *cobracli.Program, secrets *redact.Redactor) *co
 		Use:   "unassign <base|role|deviation>",
 		Short: "Remove the profile of a layer (needs sudo)",
 		Long: "unassign removes the profile of the layer. The journal keeps the file, so that 'sudo qhost host undo' can put it back.\n" +
-			"Without --confirm it shows the plan and changes nothing (exit code 2).",
+			"It shows the plan and asks; --confirm skips the question, for scripts and agents.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("profile unassign"); err != nil {

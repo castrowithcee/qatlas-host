@@ -38,7 +38,7 @@ func newVPNSSHCloseCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			"If the VPN stops working, nobody can log in over the network any more: only the console of your provider gets you back in.\n" +
 			"The change is taken back after 10 minutes (--revert-after sets another time) unless you confirm it: open a new SSH login\n" +
 			"through the VPN and run 'sudo qhost host confirm <journal-id>' there. A login from outside the VPN cannot confirm.\n" +
-			"Without --confirm it shows the sentence and the commands and exits with code 2. 'qhost vpn ssh open' or 'sudo qhost host undo'\n" +
+			"It shows the sentence and the commands and asks; --confirm skips the question. 'qhost vpn ssh open' or 'sudo qhost host undo'\n" +
 			"let everyone in again.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -70,7 +70,7 @@ func newVPNSSHOpenCommand(program *cobracli.Program, secrets *redact.Redactor) *
 		Long: "Runs the action " + hostchange.ActionSSHOpenExternal + " as root: adds the ufw or firewalld rule that lets everyone in on the port of the SSH server\n" +
 			"and deletes the rule that lets only the VPN in. It works at any time, has no deadline and needs no confirmation. The network\n" +
 			"is that of your VPN; --network names it when the VPN is gone. Only a rule that 'qhost vpn ssh close' made is deleted.\n" +
-			"Without --confirm it shows the sentence and the commands and exits with code 2.",
+			"It shows the sentence and the commands and asks; --confirm skips the question.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("vpn ssh open"); err != nil {

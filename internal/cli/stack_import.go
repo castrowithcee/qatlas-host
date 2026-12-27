@@ -48,8 +48,8 @@ const stackImportLong = "import runs the action stack.import as root and sets up
 	"this host, a port the stack publishes that is taken, also one on loopback, a stack qhost cannot read, or too little\n" +
 	"space (the data may take half of the free space, because it is unpacked first and then copied). --plan shows only the\n" +
 	"preview and changes nothing, with --output json as an object.\n" +
-	"Without --confirm the command stops after the preview with exit code 2; with it a terminal is asked once more, and\n" +
-	"--yes answers.\n" +
+	"After the preview a terminal is asked once; scripts give --confirm and --yes instead. Without both, where\n" +
+	"nobody can answer, it changes nothing (exit code 2).\n" +
 	"The import then unpacks the archive into a private folder and checks that it is the file of the preview, copies the\n" +
 	"stack folder with the owners as numbers and the modes (setuid and setgid are dropped), sets secrets.env to 0600 for\n" +
 	"root, creates and fills the named volumes, commits the files that define the stack, pulls the images, loads the dumps\n" +

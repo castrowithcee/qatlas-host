@@ -31,8 +31,8 @@ const (
 // directHelp is the part of the long help of a command that runs directly where the coupled host permits it.
 const directHelp = "First it asks that host what it permits this station ('qhost control allowed') and says whether the change runs\n" +
 	"directly or becomes a proposal. It runs directly only where an administrator of that host permits it with\n" +
-	"'sudo qhost control permission add', with --confirm, on this host as root (with sudo, except for your own control\n" +
-	"station) and never with --agent; without --confirm nothing is sent then. The host decides again about the order, and\n" +
+	"'sudo qhost control permission add', after a yes at the terminal or with --confirm, on this host as root (with sudo, except for your own control\n" +
+	"station) and never with --agent; where nobody can answer, nothing is sent without it. The host decides again about the order, and\n" +
 	"where it needs an approval after all, a proposal is made and the output says so. Where 'proposal' is announced, nothing\n" +
 	"runs directly. --as-proposal always sends a proposal.\n\n"
 

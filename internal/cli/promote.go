@@ -50,10 +50,11 @@ func newPromoteCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"is nothing to do and succeeds. The source is refused when its last run did not succeed or ended not-ready, when it has a\n" +
 			"commit its last run failed at, or when it is not healthy (failure, halted repair, paused or stopped); an\n" +
 			"observation time that still runs does not stop the promotion and is shown.\n\n" +
-			"Without --confirm the command shows the versions and the source and changes nothing. With --confirm it\n" +
-			"runs, bound to the source commit that was shown: when the source deployed another commit since, it\n" +
-			"refuses and a new preview is needed. The preview names the full commit and the command to confirm it:\n" +
-			"--source-commit <commit> runs with exactly that commit; without it --confirm reads the source commit\n" +
+			"The command shows the versions and the source and asks; --confirm skips the question, for scripts and agents,\n" +
+			"and where nobody can answer it changes nothing without it. It runs bound\n" +
+			"to the source commit that was shown: when the source deployed another commit since, it refuses and a new\n" +
+			"preview is needed. The preview names the full commit and, where nobody can answer, the command that confirms it.\n" +
+			"--source-commit <commit> runs with exactly that commit; without it a run with --confirm reads the source commit\n" +
 			"when it runs. It exits with 1 when the run did not succeed, and with 4 when it ended not-ready (started, nothing rolled back). Needs sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 && len(args) != 2 {

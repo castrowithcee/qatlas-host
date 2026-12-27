@@ -58,7 +58,7 @@ func newControlRemoveCommand(program *cobracli.Program, state *notRunning, secre
 			"accepted any more and the host service stops answering a session that is open. Other lines of the file stay as\n" +
 			"they are, and an id that is in neither file changes nothing. Its permissions ('qhost control permission') are\n" +
 			"removed too and do not come back with an undo. It first shows the sentence and the exact commands\n" +
-			"on standard error; without --confirm it stops there with exit code 2. The journal keeps the previous file, so\n" +
+			"on standard error, then asks; --confirm skips the question. The journal keeps the previous file, so\n" +
 			"that 'qhost host undo' brings the station back. The change is recorded in the action log.",
 		Args:    exactlyOne("station id"),
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },

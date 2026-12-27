@@ -35,8 +35,8 @@ func newProposalRunCommand(program *cobracli.Program, state *notRunning, secrets
 		Short: "Run the commands of an open proposal of free commands as root (needs root)",
 		Long: "run is the only way the commands of a proposal of the kind command run, and only while the switch of\n" +
 			"'qhost proposal commands' is on. It shows the commands and the reason as text of the submitter, with control\n" +
-			"characters replaced, and the notice: " + commandProposalNotice + ". Without --confirm it stops there and runs\n" +
-			"nothing. With --confirm, and the fingerprint of the proposal as you reviewed it (or an answer at the terminal\n" +
+			"characters replaced, and the notice: " + commandProposalNotice + ". It then asks at the terminal; where\n" +
+			"nobody can answer it runs nothing. With --confirm, and the fingerprint of the proposal as you reviewed it (or an answer at the terminal\n" +
 			"when you pass none), it takes the approval for that fingerprint and runs the commands one after the other\n" +
 			"with /bin/sh -c as root: in a process group of its own, with the environment PATH, LANG=C and HOME=/root\n" +
 			"only, standard input closed, and a time limit for each command (--timeout, 5 minutes by default, at most 1 hour;\n" +
@@ -269,7 +269,7 @@ func outputText(s string) string {
 // runInstead refuses the approval of a proposal of free commands elsewhere: only 'proposal run' runs it.
 func runInstead(id string) error {
 	return usageFailure("a proposal of the kind "+control.ProposalKindCommand+" is run with 'sudo qhost proposal run "+plainText(id)+"', not approved here",
-		"Review it with 'qhost proposal show "+plainText(id)+"', then run 'sudo qhost proposal run "+plainText(id)+" --fingerprint <fingerprint> --confirm'.")
+		"Review it with 'qhost proposal show "+plainText(id)+"', then run 'sudo qhost proposal run "+plainText(id)+" --fingerprint <fingerprint>'.")
 }
 
 // shortName is the name of the submitter as the journal keeps it: control characters replaced, at most 64 characters.

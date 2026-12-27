@@ -72,8 +72,8 @@ func newGrantAdd(program *cobracli.Program, state *notRunning) *cobra.Command {
 			"An equal grant is not stored twice: a new --expires replaces the old one. --expires is a date YYYY-MM-DD; the\n" +
 			"grant holds until the end of that day in UTC, and without it the grant does not expire.\n" +
 			"It first shows the plan on standard error: who, the action, the stack, the engine, the expiry and whether the\n" +
-			"stack has a backup and a check set up. Without --confirm it stops there with exit code 2 and changes\n" +
-			"nothing. Run it with sudo. A grant of a control station is never a proposal.",
+			"stack has a backup and a check set up. It then asks; --confirm skips the question. Where nobody can answer, it\n" +
+			"changes nothing (exit code 2). Run it with sudo. A grant of a control station is never a proposal.",
 		Args: flags.check,
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("grant add"); err != nil {
