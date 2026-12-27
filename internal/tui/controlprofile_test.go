@@ -253,6 +253,21 @@ func TestTheResultOfAProfileComesAfterItsPageWasLeft(t *testing.T) {
 	send(m, "esc")
 	drain(m, cmd)
 	contains(t, m, "Hosts that have the proposal: 3 of 3.")
+	if left := m.msgs.Inbox.Entries(); len(left) != 0 {
+		t.Fatalf("a complete result stays in the messages: %v", left)
+	}
+}
+
+func TestAProfileThatDidNotReachEveryHostStaysInTheMessages(t *testing.T) {
+	h := demoProfileHosts()
+	h.profiles.after = map[string]control.ProfileHost{"far.example.org": {State: control.ProfileHostFailed}}
+	m := movesModel(t, i18n.English, h, wideWidth, 60, seq(profileToPreview, keys("enter"))...)
+	cmd := pressKey(m, "y")
+	send(m, "esc")
+	drain(m, cmd)
+	if left := m.msgs.Inbox.Entries(); len(left) != 1 || !strings.Contains(left[0].Title, "Hosts that have the proposal: 2 of 3.") {
+		t.Fatalf("the messages hold %v", left)
+	}
 }
 
 func TestTheTextOfAProfileScrollsWithKeysAndWheel(t *testing.T) {

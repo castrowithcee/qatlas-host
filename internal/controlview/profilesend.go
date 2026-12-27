@@ -267,7 +267,7 @@ func (p *profileSend) args(hosts []string) control.ProfileProposeArgs {
 	return control.ProfileProposeArgs{Hosts: hosts, Layer: p.layer, Profile: p.text, Reason: p.reason}
 }
 
-// profileDone takes what became of the profile. Where its page is gone, the status line has the sum.
+// profileDone takes what became of the profile. Where its page is gone, a message has the sum.
 func (m *View) profileDone(u *moveUI, gen int, res control.ProfileProposeResult, err error) tea.Cmd {
 	for i, h := range u.prof.answers {
 		if j := slices.IndexFunc(res.Hosts, func(r control.ProfileHost) bool { return r.Name == h.Name }); j >= 0 {
@@ -281,10 +281,13 @@ func (m *View) profileDone(u *moveUI, gen int, res control.ProfileProposeResult,
 		u.loading, u.err = false, err
 	} else {
 		t := m.Text()
-		if err != nil {
+		switch {
+		case err != nil:
 			why, _ := m.ctlFailure(err)
 			m.WarnAbout("ctl.profile", t.Lookup(textProfFailed)+" "+why+" "+t.Lookup(textProfMayHave))
-		} else {
+		case u.prof.got()+u.prof.count(control.ProfileHostRunning) < len(u.prof.answers):
+			m.WarnAbout("ctl.profile", u.prof.sum(t))
+		default:
 			m.Note(u.prof.sum(t))
 		}
 	}
