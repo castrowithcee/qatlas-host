@@ -16,13 +16,34 @@ import (
 const AideRecipeName = "aide"
 
 // The configuration and the database of qhost for AIDE. They stand beside those of the package, which stay as they are.
-// The folder of the database is made by the run that fills it, readable by root only.
+// The folder of the database is made by the unit of the daily run (package filecheck), for root only.
 const (
 	AideConfigPath      = "/etc/qhost-aide.conf"
 	AideDataDir         = "/var/lib/qhost-aide"
 	AideDatabasePath    = AideDataDir + "/aide.db"
 	AideNewDatabasePath = AideDataDir + "/aide.db.new"
 )
+
+// The other files of the daily run in AideDataDir. AideScanFile and AideOldScanFile are databases that AIDE writes right now,
+// AideKnownFile and AideOpenFile what the run knows of the host and which changes are open, AideResultFile what the host
+// service reads.
+const (
+	AideScanFile    = "scan.db"
+	AideOldScanFile = "scan-before.db"
+	AideKnownFile   = "known.json.gz"
+	AideOpenFile    = "open.json"
+	AideResultFile  = "result.json"
+	AideLockFile    = "lock"
+)
+
+// aideDataFiles are all files of the daily run. Each but the databases of AIDE and the lock is written beside itself first.
+func aideDataFiles() []string {
+	out := []string{path.Base(AideNewDatabasePath), AideScanFile, AideOldScanFile, AideLockFile}
+	for _, f := range []string{path.Base(AideDatabasePath), AideKnownFile, AideOpenFile, AideResultFile} {
+		out = append(out, f, f+".tmp")
+	}
+	return out
+}
 
 const maxAideFolders = 32
 
@@ -56,7 +77,7 @@ func aideRecipe() recipe.Recipe {
 		Name:  AideRecipeName,
 		Title: recipe.Text{EN: "AIDE", DE: "AIDE"},
 		Summary: recipe.Text{
-			EN: "Installs AIDE, which records the system files and tells what was changed, added or deleted since. Qatlas Host uses its own configuration and database, only for root; an AIDE that is set up stays as it is, but its own daily check is switched off until you remove the recipe.",
+			EN: "Installs AIDE, which records the system files and tells what was changed, added or deleted since. Qatlas Host uses its own configuration and database, only for root. An AIDE that is set up stays as it is, but its own daily check is switched off until you remove the recipe.",
 			DE: "Installiert AIDE. Es merkt sich die Systemdateien und zeigt, was seitdem geändert, hinzugefügt oder gelöscht wurde. Qatlas Host nutzt eine eigene Konfiguration und Datenbank, nur für root. Ein eingerichtetes AIDE bleibt, wie es ist, nur seine eigene tägliche Prüfung ist abgeschaltet, bis Sie das Rezept entfernen.",
 		},
 		Settings: []recipe.Setting{
@@ -79,7 +100,7 @@ func aideRecipe() recipe.Recipe {
 			// Only Ubuntu 22.04 runs this script beside systemd; the newer one, dailyaidecheck, does nothing under systemd.
 			recipe.Unschedule{Backend: "apt", Cron: "/etc/cron.daily/aide"},
 			recipe.OwnFile{Path: AideConfigPath, Template: "aide.conf.tmpl"},
-			recipe.OwnData{Dir: AideDataDir, Files: []string{path.Base(AideDatabasePath), path.Base(AideNewDatabasePath)}},
+			recipe.OwnData{Dir: AideDataDir, Files: aideDataFiles()},
 			recipe.Verify{Files: []string{AideConfigPath}},
 		},
 		Templates: sub,

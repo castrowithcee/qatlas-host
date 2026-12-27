@@ -82,6 +82,9 @@ const (
 	// EventProgramChanged are program files that differ from their packages, sent at once: one event for all a daily
 	// comparison found new. Count is how many, Detail names the first of them with their packages.
 	EventProgramChanged = "program-changed"
+	// EventSystemFilesChanged are system files that neither an update nor qhost changed, sent at once: one event for all a
+	// daily run found new. Count is how many, Detail names their folders and some of them.
+	EventSystemFilesChanged = "system-files-changed"
 	// EventBackupFailed is a run of the regular backup that did not end well, sent at once. EventBackupDone is one
 	// that did, collected with the other events. Both come from the host service, once for each result.
 	EventBackupFailed = "backup-failed"
@@ -135,7 +138,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
 	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone, EventBackupCheckFailed,
 	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding, EventStationAction,
-	EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged)
+	EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged, EventSystemFilesChanged)
 
 // The security of an SMTP channel.
 const (

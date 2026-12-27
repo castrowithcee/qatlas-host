@@ -22,6 +22,8 @@ const (
 	// ProgramCheck compares the installed programs with their packages; its timer has the same name, and so has its
 	// instance of HeavyTurn.
 	ProgramCheck = "qhost-program-check"
+	// FileCheck looks for changed system files with AIDE; its timer and its instance of HeavyTurn have the same name.
+	FileCheck = "qhost-file-check"
 )
 
 // BackupCheckTurn is the instance of HeavyTurn for the weekly check of the backups: a turn of its own in the line, so

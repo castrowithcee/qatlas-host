@@ -127,6 +127,13 @@ func reportProgramCheck(ctx context.Context, root string, w io.Writer) {
 	}
 }
 
+// reportFileCheck is reportHelper for the units of the daily look for changed system files.
+func reportFileCheck(ctx context.Context, root string, w io.Writer) {
+	if err := deployHost(root).RefreshFileCheck(ctx); err != nil {
+		_, _ = fmt.Fprintf(w, "warning: set up the look for changed system files: %v\n", err)
+	}
+}
+
 // reportSudoLink makes the link that lets sudo find the program on the RHEL family. A failure is a warning: the
 // doctor names it.
 func reportSudoLink(root string, w io.Writer) {

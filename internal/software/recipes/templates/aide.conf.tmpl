@@ -31,6 +31,10 @@ Files = ftype+p+u+g+l+sha256
 !/etc/adjtime$
 !/etc/\.pwd\.lock$
 !/etc/\.updated$
+# The copies that the tools for accounts keep of the state before; no program reads them. The files themselves are checked.
+!/etc/(passwd|group|shadow|gshadow|subuid|subgid)-$
+# The databases of the package managers, which lie here on some distributions.
+!/usr/lib/sysimage(/.*)?$
 # ldconfig rebuilds it after updates; no package holds it.
 !/etc/ld\.so\.cache$
 !/etc/lvm/(archive|backup)(/.*)?$

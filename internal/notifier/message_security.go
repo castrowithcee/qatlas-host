@@ -31,6 +31,15 @@ func securityMessage(ev Event) (string, []string) {
 			"The daily check found program files whose content is not what their package installed: " + ev.Detail,
 			"Someone may have replaced them, for example to hide a break-in. Updates and changed configuration do not cause this.",
 			"If you changed a file on purpose, accept it: qhost host security show, then sudo qhost host security accept <id>. If not, reinstall its package (apt-get install --reinstall or dnf reinstall) and check the host.", when}
+	case EventSystemFilesChanged:
+		title := "Host: a system file changed"
+		if ev.Count > 1 {
+			title = "Host: " + strconv.Itoa(ev.Count) + " system files changed"
+		}
+		return title, []string{
+			"The daily check found changes that neither an update nor qhost made: " + ev.Detail,
+			"If you or someone you know made them, accept them: qhost host security show, then sudo qhost host security accept <id>.",
+			"If nobody did, the host may be broken into: check what changed.", when}
 	case EventLoginNewOrigin:
 		return "Host: SSH login from a new address " + ev.Address, []string{
 			"The account " + ev.User + " logged in over SSH from " + ev.Address + ", an address that has not logged in to this host before.",

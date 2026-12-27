@@ -97,12 +97,12 @@ func newHeavyCommand() *cobra.Command {
 		Short: "Hold the turn of a heavy task until the command ends",
 		Long: "hold is what the unit qhost-heavy-turn@<kind>.service starts, as the user qhost. It takes the host's turn for\n" +
 			"heavy tasks of the kind (window, backup or host-update; backup-check is a turn of its own with the kind backup, and\n" +
-			"qhost-program-check that of the comparison of the installed programs), so a service of the system that wants and follows\n" +
+			"qhost-program-check and qhost-file-check are those of the daily checks of the files), so a service of the system that wants and follows\n" +
 			"the unit starts only when no other heavy task runs. It tells systemd that it is ready as soon as it has the\n" +
 			"turn or the deadline has come, whichever is first, and holds the turn until it receives SIGTERM or SIGINT,\n" +
 			"then gives it back and ends with exit code 0. The deadline is --until, a time such as 2030-01-02T04:00:00Z;\n" +
 			"without it the end of the slot of the kind in the schedule of the host, or at once where that is unknown. The\n" +
-			"turn qhost-program-check fails instead when another heavy task still runs at the deadline.",
+			"turns qhost-program-check and qhost-file-check fail instead when another heavy task still runs at the deadline.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			kind, ok := heavy.ParseKind(args[0])
@@ -112,9 +112,11 @@ func newHeavyCommand() *cobra.Command {
 				kind, ok, until = heavy.Backup, true, time.Now().Add(heavy.BackupCheckWait)
 			case ownunits.ProgramCheck:
 				kind, ok, until = heavy.ProgramCheck, true, time.Now().Add(heavy.ProgramCheckWait)
+			case ownunits.FileCheck:
+				kind, ok, until = heavy.FileCheck, true, time.Now().Add(heavy.ProgramCheckWait)
 			}
 			if !ok {
-				return usageFailure(fmt.Sprintf("unknown kind %q: use window, backup, backup-check, host-update or qhost-program-check", args[0]), "Name one of these kinds.")
+				return usageFailure(fmt.Sprintf("unknown kind %q: use window, backup, backup-check, host-update, qhost-program-check or qhost-file-check", args[0]), "Name one of these kinds.")
 			}
 			if untilText != "" {
 				var err error

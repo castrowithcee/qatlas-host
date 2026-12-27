@@ -58,13 +58,18 @@ const (
 	LocalScheduleBackup = "schedule.backup"
 	// LocalScheduleProgramCheck moves the timer of the comparison of the installed programs with their packages.
 	LocalScheduleProgramCheck = "schedule.program-check"
+	// LocalScheduleFileCheck moves the timer of the look for changed system files.
+	LocalScheduleFileCheck = "schedule.file-check"
+	// LocalSecurityAcceptFiles takes open changes of system files into the stored state.
+	LocalSecurityAcceptFiles = "security.accept-files"
 )
 
 // ValidLocalAction reports whether action is one of the Local constants.
 func ValidLocalAction(action string) bool {
 	switch action {
 	case LocalHookAdd, LocalHookRemove, LocalHookServiceSetup, LocalDeployServiceSetup, LocalBackupHost, LocalDisplayName, LocalAreaSwitch,
-		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove, LocalScheduleUpdates, LocalScheduleBackup, LocalScheduleProgramCheck:
+		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove, LocalScheduleUpdates, LocalScheduleBackup, LocalScheduleProgramCheck,
+		LocalScheduleFileCheck, LocalSecurityAcceptFiles:
 		return true
 	}
 	return false

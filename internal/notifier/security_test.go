@@ -29,7 +29,7 @@ func TestHostChannelOfFormat4GetsTheSecurityEventsOnUpdate(t *testing.T) {
 }
 
 func TestSecurityEventsAreForTheHostOnlyAndRootLoginsGoAtOnce(t *testing.T) {
-	urgent := []string{EventLoginNewOrigin, EventLoginRoot, EventAdminAdded, EventSSHKeyAdded, EventBreakInSuspicion, EventRootAccessAdded, EventProgramChanged}
+	urgent := []string{EventLoginNewOrigin, EventLoginRoot, EventAdminAdded, EventSSHKeyAdded, EventBreakInSuspicion, EventRootAccessAdded, EventProgramChanged, EventSystemFilesChanged}
 	for _, e := range format5Events {
 		if slices.Contains(AllEvents, e) || !slices.Contains(HostEvents, e) {
 			t.Errorf("%s: instance %v, host %v", e, slices.Contains(AllEvents, e), slices.Contains(HostEvents, e))
