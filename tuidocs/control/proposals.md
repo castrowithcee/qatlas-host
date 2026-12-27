@@ -28,7 +28,7 @@ The view of a host has a panel Permissions. It lists what that host lets this st
 
 - services restarts services, except those the access to the host or its protection depends on.
 - updates installs updates and refreshes the package list.
-- recipes installs and sets up recipes from a fixed list of qhost. None of them has a secret, and no port is opened. The message at the end names the ports a recipe needs.
+- recipes installs and sets up recipes from a fixed list of Qatlas Host. None of them has a secret, and no port is opened. The message at the end names the ports a recipe needs.
 
 When you install a recipe, a setting you leave at its default is not sent, and the host takes its default. When you set one up, this station does not know what is set there now: the form shows the defaults, all of them are sent, and they replace every setting on the host. If a file of the recipe was changed by hand there, a direct run changes nothing and says so.
 

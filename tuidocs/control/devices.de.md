@@ -14,7 +14,7 @@ Eine zweite Leitstelle, auf einem Server oder auf deinem eigenen Rechner, brauch
 
 Auf jedem Host vergleicht ein Admin den Schlüssel und übernimmt den Vorschlag unter Übersicht > Vorschläge. Bis dahin steht der Host in der Liste mit **wartet auf Zulassung** und dem Stand, den die Liste zuletzt nannte, und seine Ansicht zeigt den nächsten Schritt. Die nächste Abfrage nach der Freigabe kommt durch. Ob ein offener Vorschlag abgelehnt wurde, sieht dieses Gerät nicht: Wiederhole für den jetzigen Stand die Schritte 2 und 3. Schritt 2 sendet nie einen Vorschlag doppelt.
 
-Ein Host, der der gekoppelten Leitstelle nur die Rolle lesen gab oder eine frühere Version von qhost hat, nimmt das neue Gerät nur mit einem eigenen Token an: Erzeuge dort die Einladung und koppele das neue Gerät damit unter Host > Leitstellen.
+Ein Host, der der gekoppelten Leitstelle nur die Rolle lesen gab oder eine frühere Version von Qatlas Host hat, nimmt das neue Gerät nur mit einem eigenen Token an: Erzeuge dort die Einladung und koppele das neue Gerät damit unter Host > Leitstellen.
 
 Berechtigungen und verwahrte Backup-Schlüssel gehen nicht mit. Ein Host, der seine Backup-Schlüssel bei Leitstellen verwahrt, verschlüsselt sie für das neue Gerät neu. Um ein Gerät wieder zu entfernen, entferne seine Leitstelle auf jedem Host unter Host > Leitstellen. Die anderen Geräte bleiben.
 

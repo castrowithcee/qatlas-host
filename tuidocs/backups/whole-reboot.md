@@ -8,4 +8,4 @@ screens: [backups/whole/reboot]
 
 Services, stacks, firewall and SSH may work now and still not come up by themselves. Only a restart shows it.
 
-{enter} restarts the server after a question. Your session ends and every service stops. Wait a moment, log in again, start qhost and open this page. The step is done when every step before it was done or left out. If you cannot log in, use the console of your provider.
+{enter} restarts the server after a question. Your session ends and every service stops. Wait a moment, log in again, start Qatlas Host and open this page. The step is done when every step before it was done or left out. If you cannot log in, use the console of your provider.

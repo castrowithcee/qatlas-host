@@ -15,15 +15,15 @@ Der Reiter Adressen zeigt, wie dieser Host im Netz aussieht und ob seine Domains
 
 ## Wie eine Domain geprüft wird
 
-qhost fragt die A- und AAAA-Einträge der Domain über das DNS dieses Hosts ab. Der Eintrag **zeigt hierher**, wenn eine seiner Adressen eine Adresse einer Schnittstelle dieses Hosts oder die öffentliche Adresse ist. **zeigt woandershin** heißt, es gibt Einträge, aber keinen dieses Hosts, **kein Eintrag** heißt, die Domain hat keinen, und **Abfrage gescheitert** heißt, das DNS hat nicht geantwortet.
+Qatlas Host fragt die A- und AAAA-Einträge der Domain über das DNS dieses Hosts ab. Der Eintrag **zeigt hierher**, wenn eine seiner Adressen eine Adresse einer Schnittstelle dieses Hosts oder die öffentliche Adresse ist. **zeigt woandershin** heißt, es gibt Einträge, aber keinen dieses Hosts, **kein Eintrag** heißt, die Domain hat keinen, und **Abfrage gescheitert** heißt, das DNS hat nicht geantwortet.
 
-Für das Zertifikat öffnet qhost eine TLS-Verbindung zu Port 443 dieses Hosts, fragt nach der Domain und liest das gelieferte Zertifikat. Es vertraut ihm nicht, ein abgelaufenes oder für einen anderen Namen ausgestelltes Zertifikat erscheint also als solches, statt die Verbindung scheitern zu lassen: **gültig bis** ein Datum, **abgelaufen am** ein Datum, **für einen anderen Namen** oder **keines geliefert**. Über den Handshake hinaus wird nichts gesendet. Beide Prüfungen laufen bei jedem Lesen und fragen dein eigenes DNS und deinen eigenen Proxy.
+Für das Zertifikat öffnet Qatlas Host eine TLS-Verbindung zu Port 443 dieses Hosts, fragt nach der Domain und liest das gelieferte Zertifikat. Es vertraut ihm nicht, ein abgelaufenes oder für einen anderen Namen ausgestelltes Zertifikat erscheint also als solches, statt die Verbindung scheitern zu lassen: **gültig bis** ein Datum, **abgelaufen am** ein Datum, **für einen anderen Namen** oder **keines geliefert**. Über den Handshake hinaus wird nichts gesendet. Beide Prüfungen laufen bei jedem Lesen und fragen dein eigenes DNS und deinen eigenen Proxy.
 
 Eine Domain, bei der etwas nicht stimmt, steht in der Übersicht: ein Eintrag, der woandershin zeigt oder fehlt, ein abgelaufenes Zertifikat, eines, das innerhalb von 14 Tagen endet oder für einen anderen Namen gilt, oder ein nicht geliefertes Zertifikat bei einer Domain, die hierher zeigt.
 
 ## Domains von Hand
 
-{new} trägt eine Domain ein, die keine Route ist, zum Beispiel eine, die ein Proxy außerhalb von qhost bedient. Sie wird nach einer Frage mit sudo in `/etc/qhost/network.json` geschrieben. {delete} entfernt die markierte Domain wieder. Entfernen lässt sich nur eine von Hand eingetragene Domain, denn eine Route bleibt geprüft, solange es sie gibt. Das Journal kann beides zurücknehmen.
+{new} trägt eine Domain ein, die keine Route ist, zum Beispiel eine, die ein Proxy außerhalb von Qatlas Host bedient. Sie wird nach einer Frage mit sudo in `/etc/qhost/network.json` geschrieben. {delete} entfernt die markierte Domain wieder. Entfernen lässt sich nur eine von Hand eingetragene Domain, denn eine Route bleibt geprüft, solange es sie gibt. Das Journal kann beides zurücknehmen.
 
 ## Die öffentliche Adresse
 

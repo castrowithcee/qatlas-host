@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
+   Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung                                                       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Verdacht klären • Programme vergleichen • Suchen • Menü • Neu laden • Beenden • Zurück                Aktionen • Hilfe 
+  ZEIT              WAS GESCHAH                        BENUTZER  VON ODER DETAIL                          BEKANNTER ORT 
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+> 2026-10-30 09:30  EINBRUCHSVERDACHT                  deploy    203.0.113.9 (vorher 14 fehlgeschlagene…                
+  2026-10-30 09:40  neuer Dienst oder Timer            root      /etc/systemd/system/demo-helper.service                
+  2026-10-30 03:00  Programm verändert                           /usr/bin/demo (Paket demo-tools)                       
+  2026-10-29 11:00  neuer Cronjob                      ben       /etc/cron.d/demo (nicht mehr vorhanden)                
+  2026-10-29 10:00  neues Konto mit Root-Rechten       demo0     /etc/passwd                                            
+  2026-10-29 09:00  neue vorgeladene Bibliothek        root      /etc/ld.so.preload -> /usr/local/lib/d…                
+  2026-10-30 09:05  viele fehlgeschlagene Anmeldungen            203.0.113.9 12 Versuche                  nein          
+  2026-10-30 08:40  Anmeldung von einem neuen Ort      ben       198.51.100.7                             nein          
+  2026-10-29 17:02  neuer offener Port                           tcp/8443                                               
+  2026-10-28 07:30  Anmeldung von einem neuen Ort      alice     192.0.2.44                               ja            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  EINBRUCHSVERDACHT deploy: 203.0.113.9 (vorher 14 fehlgeschlagene Anmeldungen, gesperrt durch fail2ban)                
+                                                                                                                        
+  Letzter Vergleich der Programmdateien: 2026-10-27 03:10, unvollständig: einige Programme ließen sich nicht lesen.     
+  Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.                                                     
+                                                                                                                        
+  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren, SSH-Schlüsseln, Ports,       
+  Diensten und Cronjobs und vergleicht die Programmdateien einmal am Tag.                                               
