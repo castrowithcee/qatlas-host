@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
@@ -242,7 +243,6 @@ func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redacto
 	secrets.Add(token)
 	_, _ = fmt.Fprintf(c.ErrOrStderr(), "The token names the address %s, SSH port %d, the host key %s %s, the id %s, the role %s and the end %s UTC.\n",
 		o.address, info.Port, info.KeyType, info.Fingerprint, o.id, o.role, expires.Format("2006-01-02 15:04:05"))
-	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 	args := []string{hostchange.ActionControlInvite, o.id, expires.Format(stationkeys.ExpiryLayout), blob}
 	if o.keepKeys || o.role != pairtoken.RoleRead {
 		args = append(args, o.role)
@@ -254,8 +254,11 @@ func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redacto
 		args = append(append(args, hostchange.InviteOwnServer, info.Fingerprint), o.groups()...)
 		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The control station needs a release of qhost that knows a token for an own server; an earlier one refuses it before it connects.")
 	}
-	if unconfirmed == nil {
-		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The token is shown only once and cannot be read again.")
-	}
-	return applyChangeWith(c, program, secrets, args, 0, unconfirmed, []output.Field{{Name: "token", Value: token}})
+	return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: args,
+		question: "Invite the control station " + o.id + " with the role " + o.role + " and show its token?",
+		before: func() error {
+			_, err := fmt.Fprintln(c.ErrOrStderr(), "The token is shown only once and cannot be read again.")
+			return err
+		},
+		fields: func() []output.Field { return []output.Field{{Name: "token", Value: token}} }})
 }

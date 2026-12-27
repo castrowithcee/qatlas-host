@@ -3,6 +3,7 @@ package cli
 import (
 	"fmt"
 	"strconv"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -70,7 +71,8 @@ func newBackupExportCommand(program *cobracli.Program, secrets *redact.Redactor)
 			if where != "" {
 				args = append(args, where)
 			}
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupExport, args, changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: append([]string{hostchange.ActionBackupExport}, args...),
+				question: "Write the snapshot " + args[1] + " in plain, with the secrets in it, to " + args[2] + "?"})
 		},
 	}
 	cmd.Flags().StringVar(&where, "path", "", "absolute folder of the snapshot to export, not a single file; the whole snapshot by default")
@@ -129,8 +131,8 @@ func newBackupImportCommand(program *cobracli.Program, secrets *redact.Redactor)
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupImportFiles,
-				append([]string{args[0], to}, args[1:]...), changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: append([]string{hostchange.ActionBackupImportFiles, args[0], to}, args[1:]...),
+				question: "Restore " + shortText(strings.Join(args[1:], " ")) + " from the archive below " + to + " and overwrite what is there?"})
 		},
 	}
 	cmd.Flags().StringVar(&to, "to", "/", "folder to restore into, below which each path keeps its full path; / is the old place")
@@ -154,7 +156,8 @@ func newBackupImportStackCommand(program *cobracli.Program, secrets *redact.Reda
 			if err != nil {
 				return err
 			}
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupImportStack, append([]string{args[0], args[1]}, parts...), changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: append([]string{hostchange.ActionBackupImportStack, args[0], args[1]}, parts...),
+				question: "Stop the stack " + args[1] + " and replace its data with the archive?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

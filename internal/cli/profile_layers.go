@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
@@ -65,9 +66,8 @@ func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobr
 				return &cli.Failure{Code: output.CodeInvalidRequest, Message: err.Error(),
 					NextStep: "Fix the file as the message says; 'qhost profile check' lists each entry."}
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChangeTo(c, program, secrets, []string{hostchange.ActionProfileAssign, string(layer)}, 0, unconfirmed,
-				changeRun{live: c.ErrOrStderr(), secret: data, fields: func() []output.Field { return nil }})
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionProfileAssign, string(layer)},
+				question: "Assign this profile to the layer " + string(layer) + "?", secret: data})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -86,8 +86,7 @@ func newProfileUnassign(program *cobracli.Program, secrets *redact.Redactor) *co
 			if err := requireRoot("profile unassign"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionProfileUnassign, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionProfileUnassign, args[0]}, question: "Remove the profile of the layer " + args[0] + " from this host?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

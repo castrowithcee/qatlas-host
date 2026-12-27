@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/handover"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
@@ -93,16 +94,9 @@ func newStackExportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 				r.Engine = t.id()
 				action = append(action, hostchange.StackExportEngine+r.Engine)
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed != nil {
-				return applyChange(c, program, secrets, action, 0, unconfirmed)
-			}
-			input, err := askStackPassphrase(c, r, secrets)
-			if err != nil {
-				return err
-			}
-			return applyChangeTo(c, program, secrets, action, 0, nil,
-				changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field { return nil }})
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Export the stack " + r.Stack + " to " + r.File + "?",
+				input:    func() ([]byte, error) { return askStackPassphrase(c, r, secrets) }})
 		},
 	}
 	cmd.Flags().BoolVar(&keep, "keep-running", false, "do not stop the stack; the files in the archive then need not fit together")

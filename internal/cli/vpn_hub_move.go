@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 	"github.com/castrowithcee/qatlas-kit/vault"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
@@ -86,17 +87,14 @@ func newVPNHubExportCommand(program *cobracli.Program, secrets *redact.Redactor)
 			if err := vpnhub.CheckConfigPath(path); err != nil {
 				return usageFailure(err.Error(), "Name a new file in a folder that exists.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			var out bytes.Buffer
-			run := changeRun{live: &out}
-			if unconfirmed == nil {
-				pw, err := readMovePassword(c, secrets, stdin, true)
-				if err != nil {
-					return err
-				}
-				defer clear(pw)
-				run.secret = pw
-			}
+			var pw []byte
+			defer func() { clear(pw) }()
+			run := hostChange{args: []string{hostchange.ActionVPNHubExport}, question: "Write the moving package of this hub, with its private key, to " + path + "?", live: &out,
+				input: func() (_ []byte, err error) {
+					pw, err = readMovePassword(c, secrets, stdin, true)
+					return pw, err
+				}}
 			var writeErr error
 			run.fields = func() []output.Field {
 				uid, gid := deviceFileOwner()
@@ -105,7 +103,7 @@ func newVPNHubExportCommand(program *cobracli.Program, secrets *redact.Redactor)
 				}
 				return []output.Field{{Name: "file", Value: path}, {Name: "mode", Value: "0600"}}
 			}
-			err := applyChangeTo(c, program, secrets, []string{hostchange.ActionVPNHubExport}, 0, unconfirmed, run)
+			err := applyChange(c, program, secrets, clitext.ConsentOf(program, gate), run)
 			if err == nil && writeErr != nil {
 				return hostError("vpn hub export", writeErr)
 			}
@@ -149,13 +147,14 @@ func newVPNHubImportCommand(program *cobracli.Program, secrets *redact.Redactor)
 				return err
 			}
 			defer clear(secret)
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if err := ensureWireGuard(c, program, secrets, unconfirmed); err != nil {
+			first, err := hubNeedsWireGuard(c, program)
+			if err != nil {
 				return err
 			}
-			run := changeRun{live: c.ErrOrStderr(), secret: secret, fields: func() []output.Field { return moveDNSFields(c.Context(), m.DNSName) }}
-			action := append([]string{hostchange.ActionVPNHubImport}, hostchange.MoveArgs(m)...)
-			err = applyChangeTo(c, program, secrets, action, 0, unconfirmed, run)
+			err = applyChange(c, program, secrets, clitext.ConsentOf(program, gate), append(first, hostChange{
+				args:     append([]string{hostchange.ActionVPNHubImport}, hostchange.MoveArgs(m)...),
+				question: "Make this host the hub " + m.DNSName + " with the key and the members of the old hub?",
+				secret:   secret, fields: func() []output.Field { return moveDNSFields(c.Context(), m.DNSName) }})...)
 			if err == nil {
 				_, _ = fmt.Fprintf(c.ErrOrStderr(), "This host is the hub %s now, with the key and the members of the old hub. Point the DNS name to this "+
 					"host, check it with 'qhost vpn hub dns', then run 'sudo qhost vpn hub remove' on the old hub, which deletes its key. "+
@@ -202,22 +201,19 @@ func moveOpenFailure(err error) error {
 	return usageFailure(err.Error(), "Use the file that 'qhost vpn hub export' wrote, unchanged.")
 }
 
-// ensureWireGuard installs the recipe wireguard first when it is missing, unless the host cannot be the hub anyway. An unconfirmed run shows the plan and ends with
-// the missing confirmation; the caller goes on to show the next plan then.
-func ensureWireGuard(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, unconfirmed error) error {
+// hubNeedsWireGuard is the change that installs the recipe wireguard before this host becomes the hub, none when it is
+// there. It refuses a host that cannot be the hub anyway.
+func hubNeedsWireGuard(c *cobra.Command, program *cobracli.Program) ([]hostChange, error) {
 	if vpnEnv.wireGuardInstalled() {
-		return nil
+		return nil, nil
 	}
 	if err := vpnEnv.hubFirewall(c.Context()); err != nil {
 		if refused, ok := refusedChange(c, program, hostchange.ActionVPNHubSetup, err); ok {
-			return refused
+			return nil, refused
 		}
-		return err
+		return nil, err
 	}
-	if err := applyChange(c, program, secrets, wireGuardRecipe(), 0, unconfirmed); err != nil && (unconfirmed == nil || !errors.Is(err, unconfirmed)) {
-		return err
-	}
-	return nil
+	return []hostChange{{args: wireGuardRecipe()}}, nil
 }
 
 func newVPNHubDNSCommand(program *cobracli.Program) *cobra.Command {

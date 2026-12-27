@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -295,23 +296,21 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 			if err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed == nil && len(secret) > 0 {
-				c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
-				a := control.SoftwareSecretsSetArgs{Recipe: args[0], Secrets: secret}
-				if err := vaultCall(c, state, control.SoftwareSecretsSetCommand, a, nil); err != nil {
-					return err
-				}
-			}
+			change := hostChange{question: recipeQuestions[verb](args[0])}
 			if len(secret) > 0 {
 				// The values are known to this process alone; a step that needs one reads it from the context.
 				c.SetContext(hostchange.WithRecipeSecrets(c.Context(), secret))
+				change.before = func() error {
+					c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
+					a := control.SoftwareSecretsSetArgs{Recipe: args[0], Secrets: secret}
+					return vaultCall(c, state, control.SoftwareSecretsSetCommand, a, nil)
+				}
 			}
 			if verb == "install" {
 				hintNewerRelease(c.Context(), c.ErrOrStderr())
 			}
-			args = changeArgs(args, enableDeploy, replace)
-			return applyChange(c, program, secrets, append([]string{action}, args...), 0, unconfirmed)
+			change.args = append([]string{action}, changeArgs(args, enableDeploy, replace)...)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), change)
 		},
 	}
 	if settings {
@@ -327,6 +326,16 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// recipeQuestions are the questions of newSoftwareChangeCommand, by its verb.
+var recipeQuestions = map[string]func(recipe string) string{
+	"install":   func(r string) string { return "Install the recipe " + r + " on this host?" },
+	"configure": func(r string) string { return "Change the settings of " + r + "?" },
+	"correct":   func(r string) string { return "Apply the corrections of this release to " + r + "?" },
+	"remove":    func(r string) string { return "Remove " + r + " from this host?" },
+	"take-over": func(r string) string { return "Let qhost lead " + r + " from now on?" },
+	"switch":    func(r string) string { return "Replace the reverse proxy of this host by " + r + "?" },
 }
 
 // changeArgs adds the options of the command to the arguments of its change.

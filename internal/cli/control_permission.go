@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
@@ -139,7 +140,8 @@ func newPermissionAdd(program *cobracli.Program, secrets *redact.Redactor) *cobr
 			if c.Flags().Changed("expires") {
 				action = append(action, expires)
 			}
-			return changePermission(c, program, secrets, gate, "control permission add", action)
+			return changePermission(c, program, secrets, gate, "control permission add",
+				"Let the control station "+args[0]+" run the group "+args[1]+" on this host without an approval?", action)
 		},
 	}
 	cmd.Flags().StringVar(&key, "key", "", "SHA256 fingerprint of the key of the station, as 'qhost control allowed' shows it on the control station (required)")
@@ -161,7 +163,8 @@ func newPermissionRemove(program *cobracli.Program, secrets *redact.Redactor) *c
 		Args:    permissionArgs("remove", ""),
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
 		RunE: func(c *cobra.Command, args []string) error {
-			return changePermission(c, program, secrets, gate, "control permission remove", []string{hostchange.ActionPermissionRemove, args[0], args[1]})
+			return changePermission(c, program, secrets, gate, "control permission remove",
+				"Take the group "+args[1]+" from the control station "+args[0]+"?", []string{hostchange.ActionPermissionRemove, args[0], args[1]})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -179,12 +182,12 @@ func permissionArgs(verb, more string) cobra.PositionalArgs {
 }
 
 // changePermission runs the action, whose first argument is the id of a station, as root.
-func changePermission(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, line string, action []string) error {
+func changePermission(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, line, question string, action []string) error {
 	if err := requireRoot(line); err != nil {
 		return err
 	}
 	if !control.ValidStationID(action[1]) {
 		return usageFailure("the id of a control station has 1 to 32 lowercase letters, digits and dashes", "List the stations with 'qhost control list'.")
 	}
-	return applyChange(c, program, secrets, action, 0, gate.Run(cobracli.Request{Changes: true}, func() error { return nil }))
+	return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action, question: question})
 }

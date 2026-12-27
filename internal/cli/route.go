@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -12,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/routefound"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
@@ -145,9 +147,9 @@ func newRouteAddCommand(program *cobracli.Program, secrets *redact.Redactor) *co
 			if err := requireRoot("route add"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			action := append([]string{hostchange.ActionRouteAdd, args[0], cert}, args[1:]...)
-			return applyChange(c, program, secrets, action, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Add the route from " + args[0] + " to " + strings.Join(args[1:], " ") + "?"})
 		},
 	}
 	cmd.Flags().StringVar(&cert, "cert", routes.CertACME, "certificate: acme (Let's Encrypt) or internal (made by the proxy)")
@@ -172,8 +174,7 @@ func newRouteRemoveCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			if err := requireRoot("route remove"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionRouteRemove, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionRouteRemove, args[0]}, question: "Remove the route of " + args[0] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

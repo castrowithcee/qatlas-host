@@ -116,7 +116,8 @@ func newBackupRestoreStackCommand(program *cobracli.Program, secrets *redact.Red
 			if err != nil {
 				return err
 			}
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRestoreStack, append(slices.Clone(args), parts...), changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: slices.Concat([]string{hostchange.ActionBackupRestoreStack}, args, parts),
+				question: "Stop the stack " + args[2] + " and replace its data with the snapshot " + args[1] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

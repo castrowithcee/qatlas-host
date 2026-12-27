@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
@@ -120,11 +121,13 @@ func newVPNHubSetupCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			if err != nil {
 				return usageFailure(err.Error(), "Give a DNS name such as vpn.example.org, a private network such as "+vpnhub.DefaultNetwork+" and a port from 1 to 65535.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if err := ensureWireGuard(c, program, secrets, unconfirmed); err != nil {
+			first, err := hubNeedsWireGuard(c, program)
+			if err != nil {
 				return err
 			}
-			return applyChange(c, program, secrets, append([]string{hostchange.ActionVPNHubSetup}, hostchange.VPNHubSetupArgs(s)...), 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), append(first, hostChange{
+				args:     append([]string{hostchange.ActionVPNHubSetup}, hostchange.VPNHubSetupArgs(s)...),
+				question: "Make this host the hub " + args[0] + " of your own VPN?"})...)
 		},
 	}
 	cmd.Flags().StringVar(&network, "network", "", "private network of the VPN (default "+vpnhub.DefaultNetwork+")")
@@ -148,8 +151,7 @@ func newVPNHubRemoveCommand(program *cobracli.Program, secrets *redact.Redactor)
 			if err := requireRoot("vpn hub remove"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionVPNHubRemove}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionVPNHubRemove}, question: "The members can no longer connect then. Remove the VPN hub from this host?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

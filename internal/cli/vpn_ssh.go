@@ -8,6 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 )
@@ -52,8 +53,7 @@ func newVPNSSHCloseCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			if err != nil {
 				return hostError("vpn ssh close", err)
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionSSHCloseExternal, network.String()}, revertAfter, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionSSHCloseExternal, network.String()}, question: "Let only the VPN reach the SSH server of this host?", revertAfter: revertAfter})
 		},
 	}
 	cmd.Flags().DurationVar(&revertAfter, "revert-after", 0, "take the change back after this time unless a login through the VPN confirms it (default 10m)")
@@ -88,8 +88,7 @@ func newVPNSSHOpenCommand(program *cobracli.Program, secrets *redact.Redactor) *
 				}
 				network = n.String()
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionSSHOpenExternal, network}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionSSHOpenExternal, network}, question: "Let everyone reach the SSH server of this host again?"})
 		},
 	}
 	cmd.Flags().StringVar(&network, "network", "", "network of the rule that closed SSH (default: the network of the VPN)")

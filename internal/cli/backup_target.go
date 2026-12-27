@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
@@ -153,7 +154,8 @@ func newBackupTargetCheckCommand(program *cobracli.Program, secrets *redact.Reda
 			"standard error while they run. The check changes nothing.",
 		Args: exactlyOne("target name"),
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupCheckTarget, args[:1], changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: []string{hostchange.ActionBackupCheckTarget, args[0]},
+				question: "Open the repository of the backup target " + args[0] + " with its key to check it?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -180,7 +182,8 @@ func newBackupTargetShowKeyCommand(program *cobracli.Program, secrets *redact.Re
 				secrets.Add(key)
 				return []output.Field{{Name: "key", Value: key}}
 			}
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupShowKey, args[:1], changeRun{live: &out, fields: fields})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: []string{hostchange.ActionBackupShowKey, args[0]},
+				question: "Show the key of the backup target " + args[0] + " on this terminal?", live: &out, fields: fields})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -198,7 +201,8 @@ func newBackupTargetRemoveCommand(program *cobracli.Program, secrets *redact.Red
 			"cannot be undone.",
 		Args: exactlyOne("target name"),
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRemoveTarget, args[:1], changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: []string{hostchange.ActionBackupRemoveTarget, args[0]},
+				question: "Remove the backup target " + args[0] + " with its key from this host?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -206,14 +210,9 @@ func newBackupTargetRemoveCommand(program *cobracli.Program, secrets *redact.Red
 }
 
 // runBackupAction runs an action on a target as root, the way 'host apply' does.
-func runBackupAction(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, action string, args []string,
-	run changeRun) error {
+func runBackupAction(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, run hostChange) error {
 	if err := requireRoot(strings.TrimPrefix(c.CommandPath(), "qhost ")); err != nil {
 		return err
 	}
-	if run.fields == nil {
-		run.fields = func() []output.Field { return nil }
-	}
-	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-	return applyChangeTo(c, program, secrets, append([]string{action}, args...), 0, unconfirmed, run)
+	return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), run)
 }

@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -180,8 +181,8 @@ func newProfileSourceTake(program *cobracli.Program, state *notRunning, secrets 
 			if err != nil {
 				return usageFailure(err.Error(), "Use base, role or deviation.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed == nil && commit == "" {
+			yes := clitext.ConsentOf(program, gate)
+			if yes.Given() && commit == "" {
 				return usageFailure("--confirm needs --commit with the commit you looked at",
 					"Run the command without --confirm first; it shows the difference and the commit.")
 			}
@@ -189,7 +190,7 @@ func newProfileSourceTake(program *cobracli.Program, state *notRunning, secrets 
 			if err != nil {
 				return err
 			}
-			if unconfirmed != nil {
+			if !yes.Given() {
 				diff, err := layerDiff(layer, file.Content)
 				if err != nil {
 					return err
@@ -199,10 +200,12 @@ func newProfileSourceTake(program *cobracli.Program, state *notRunning, secrets 
 				if err := printSourceLines(w, diff); err != nil {
 					return err
 				}
-				_, _ = fmt.Fprintf(w, "To take exactly this state, add --commit %s --confirm.\n", file.Commit)
+				if !yes.Asks() {
+					_, _ = fmt.Fprintf(w, "To take exactly this state, add --commit %s --confirm.\n", file.Commit)
+				}
 			}
-			return applyChangeTo(c, program, secrets, []string{hostchange.ActionProfileTake, string(layer), file.Path, file.Commit}, 0, unconfirmed,
-				changeRun{live: c.ErrOrStderr(), secret: []byte(file.Content), fields: func() []output.Field { return nil }})
+			return applyChange(c, program, secrets, yes, hostChange{args: []string{hostchange.ActionProfileTake, string(layer), file.Path, file.Commit},
+				question: "Give the layer " + string(layer) + " the file " + file.Path + " at commit " + file.Commit + "?", secret: []byte(file.Content)})
 		},
 	}
 	cmd.Flags().StringVar(&commit, "commit", "", "the commit that was shown, at least its first 7 digits; needed with --confirm")

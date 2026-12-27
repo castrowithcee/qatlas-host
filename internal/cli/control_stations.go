@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -69,8 +70,7 @@ func newControlRemoveCommand(program *cobracli.Program, state *notRunning, secre
 				return usageFailure("the id of a control station has 1 to 32 lowercase letters, digits and dashes",
 					"List the stations with 'qhost control list'.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionControlRemove, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{hostchange.ActionControlRemove, args[0]}, question: "End the access of the control station " + args[0] + " to this host?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

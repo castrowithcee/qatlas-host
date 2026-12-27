@@ -24,7 +24,6 @@ cx internal/cli/hook_test.go:TestHookAddTwiceGivesTwoIDsAndListShowsNoHashOrSecr
 cx internal/cli/hostchange_test.go:TestHostApplyWithoutConfirmShowsThePlanAndChangesNothing 18
 cx internal/cli/hostchange_test.go:TestHostJournalAndUndo 23
 cx internal/cli/hostfile_test.go:TestHostFileListsAFolderAndShowsAFile 19
-cx internal/cli/hostproposal.go:applyProposal 29
 cx internal/cli/hostproposal_test.go:TestHostApplyProposalAppliesAndKeepsTheResult 19
 cx internal/cli/hostproposal_test.go:TestHostApplyProposalNeedsAPersonRootAndConfirm 19
 cx internal/cli/notify_test.go:TestNotifyAddFromStdinNeverShowsSecrets 19
@@ -319,7 +318,6 @@ len internal/cli/container_logs.go:newContainerLogs 62
 len internal/cli/credential.go:newCredentialCommand 75
 len internal/cli/engine_router.go:folderHost.locate 65
 len internal/cli/hostchange_test.go:newChangeFixture 67
-len internal/cli/hostproposal.go:applyProposal 109
 len internal/cli/hostproposal_test.go:TestProposalCommandsGoToTheServiceOfTheKindAndTheID 61
 len internal/cli/key.go:newKeyCommand 76
 len internal/cli/notify.go:newNotifyAdd 63

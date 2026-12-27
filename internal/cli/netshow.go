@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
@@ -71,8 +72,10 @@ func newNetShowSubcommand(program *cobracli.Program) *cobra.Command {
 func newNetDomainCommand(program *cobracli.Program, secrets *redact.Redactor, add bool) *cobra.Command {
 	var gate *cobracli.Gate
 	use, action, short := "remove <domain>", hostchange.ActionNetworkDomainRemove, "Stop checking a domain that was added by hand (needs root)"
+	question := "Stop checking the domain "
 	if add {
 		use, action, short = "add <domain>", hostchange.ActionNetworkDomainAdd, "Check a domain by hand as well as those of the routes (needs root)"
+		question = "Check the domain "
 	}
 	cmd := &cobra.Command{
 		Use:   use,
@@ -86,8 +89,7 @@ func newNetDomainCommand(program *cobracli.Program, secrets *redact.Redactor, ad
 			if err := requireRoot("network domain"); err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{action, args[0]}, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: []string{action, args[0]}, question: question + args[0] + "?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -114,12 +116,12 @@ func newNetPublicCommand(program *cobracli.Program, secrets *redact.Redactor) *c
 			if args[0] != "on" && args[0] != "off" {
 				return usageFailure("public takes on or off", "Run 'qhost network public on' or 'qhost network public off'.")
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			action := []string{hostchange.ActionNetworkPublic, args[0]}
 			if service != "" {
 				action = append(action, service)
 			}
-			return applyChange(c, program, secrets, action, 0, unconfirmed)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Turn the lookup of the public address " + args[0] + "?"})
 		},
 	}
 	cmd.Flags().StringVar(&service, "service", "", "https address of the service that answers the public address (default "+netshow.DefaultPublicURL+")")

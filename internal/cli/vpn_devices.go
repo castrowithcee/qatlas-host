@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 	"github.com/castrowithcee/qatlas-host/internal/qrcode"
@@ -35,7 +36,8 @@ func newVPNDevicesCommand(program *cobracli.Program, secrets *redact.Redactor) *
 		"Remove a device from the network (needs root)", hostchange.ActionVPNMemberRemove,
 		"Runs the action vpn.member-remove as root. The device is taken off the running interface and out of "+vpnhub.ConfigPath+" and\n"+
 			vpnhub.StatePath+"; it can no longer reach the hub or the other members. Its configuration on the device stays.\n"+
-			"'sudo qhost host undo' adds it again with the same key."))
+			"'sudo qhost host undo' adds it again with the same key.",
+		"Remove the device %s from your VPN?"))
 	return cmd
 }
 
@@ -73,7 +75,6 @@ func newVPNDevicesAddCommand(program *cobracli.Program, secrets *redact.Redactor
 			if err != nil {
 				return err
 			}
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			var out bytes.Buffer
 			conf, written := "", ""
 			fields := func() []output.Field {
@@ -91,7 +92,8 @@ func newVPNDevicesAddCommand(program *cobracli.Program, secrets *redact.Redactor
 				written = flags.file
 				return append(f, output.Field{Name: "file", Value: flags.file})
 			}
-			err = applyChangeTo(c, program, secrets, action, 0, unconfirmed, changeRun{live: &out, fields: fields})
+			err = applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action,
+				question: "Add the device " + args[0] + " to your VPN?", live: &out, fields: fields})
 			if err == nil && conf != "" && program.Format() == output.FormatTable {
 				showDeviceConfig(c.OutOrStdout(), c.ErrOrStderr(), conf, flags.key == "", written)
 			}

@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
 	"github.com/castrowithcee/qatlas-host/internal/stackimport"
@@ -167,9 +168,14 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 		return &cli.Failure{Code: codeChangeRefused, Message: "the import needs the deploy service of the system engine, which does not answer; nothing was changed",
 			NextStep: "If it is not set up, run the command again with --enable-deploy, which sets it up first; else start it with 'sudo systemctl start " + serviceAccount + "'."}
 	}
-	action := append([]string{hostchange.ActionStackImport}, p.ActionArgs(f.enable)...)
-	if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
-		return applyChange(c, program, secrets, action, 0, unconfirmed)
+	return applyStackImport(c, program, secrets, clitext.ConsentOf(program, gate), p, passphrase, f.enable)
+}
+
+// applyStackImport runs the import of an archive that was read and shown.
+func applyStackImport(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, yes clitext.Consent, p stackimport.Preview, passphrase string, enable bool) error {
+	action := append([]string{hostchange.ActionStackImport}, p.ActionArgs(enable)...)
+	if !yes.Given() && !yes.Asks() {
+		return applyChange(c, program, secrets, yes, hostChange{args: action})
 	}
 	input, err := json.Marshal(hostchange.StackImportInput{Passphrase: passphrase})
 	if err != nil {
@@ -177,12 +183,9 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	}
 	var done []hostchange.StackImportSetup
 	c.SetContext(hostchange.WithStackImportSetup(c.Context(), &done))
-	return gate.Run(cobracli.Request{Question: importQuestion(c, p), Changes: true}, func() error {
-		return applyChangeTo(c, program, secrets, action, 0, nil,
-			changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field {
-				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}, {Name: "engine", Value: p.Engine}, importSetupField(program.Format(), done)}
-			}})
-	})
+	return applyChange(c, program, secrets, yes, hostChange{args: action, question: importQuestion(c, p), secret: input, fields: func() []output.Field {
+		return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}, {Name: "engine", Value: p.Engine}, importSetupField(program.Format(), done)}
+	}})
 }
 
 // importQuestion is what the person confirms; with a deploy service to ask it names the limits the stack goes over.

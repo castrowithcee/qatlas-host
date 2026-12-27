@@ -10,10 +10,14 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
+
+// realTerminal is the terminal as the program uses it.
+var realTerminal clitext.AskTerminal
 
 // TestMain points the host channel to an empty folder and the channel of the control stations to a missing one, so
 // that a local change reported by a test never reaches a host service that runs on the machine.
@@ -47,6 +51,9 @@ func TestMain(m *testing.M) {
 	changeEnv.registry = func() *hostchange.Registry {
 		return hostchange.DefaultWithFirewall(hostchange.FirewallHost{Env: hostfirewall.Env{FS: fstest.MapFS{}}})
 	}
+	// Nobody is asked, also where the tests run in a terminal; a test of the question sets its own answers.
+	realTerminal = clitext.Terminal
+	clitext.Terminal.Attached = func() bool { return false }
 	code := m.Run()
 	_ = os.RemoveAll(dir)
 	os.Exit(code)

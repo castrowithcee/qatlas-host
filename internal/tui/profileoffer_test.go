@@ -170,7 +170,7 @@ func TestApprovingAProfileShowsItsWholeEffect(t *testing.T) {
 			t.Fatalf("no sheet: %s", toldFailure(m))
 		}
 		lacks(t, "the approval", sheetText(m), want...)
-		if len(f.reqs) != 1 || strings.Join(f.reqs[0].Args, " ") != "host apply --proposal h-0010 --fingerprint "+h.list[0].Fingerprint+" --output json" {
+		if len(f.reqs) != 1 || strings.Join(f.reqs[0].Args, " ") != "host apply --proposal h-0010 --fingerprint "+h.list[0].Fingerprint+" --plan --output json" {
 			t.Fatalf("read with %v", f.reqs)
 		}
 	}

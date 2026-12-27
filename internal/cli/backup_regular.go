@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
@@ -39,7 +40,7 @@ func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secr
 		Short: "Switch the regular backup of the host on to a target, at the backup place of the schedule (needs root)",
 		Long:  backupEnableLong,
 		Args:  exactlyOne("target name"),
-	}, backupEnableArgs)
+	}, backupEnableArgs, "Switch the regular backup of this host on to the target %s?")
 	disable := backupChangeCommand(program, secrets, &cobra.Command{
 		Use:   "disable",
 		Short: "Switch the regular backup of the host off (needs root)",
@@ -47,7 +48,7 @@ func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secr
 			"it and the service. A backup that runs at that moment still ends. The settings, the targets and the snapshots at\n" +
 			"the targets stay. An agent cannot propose it.",
 		Args: cobra.NoArgs,
-	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupDisable}, nil })
+	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupDisable}, nil }, "Switch the regular backup of this host off?")
 	run := backupChangeCommand(program, secrets, &cobra.Command{
 		Use:   "run",
 		Short: "Start the regular backup now, out of its place (needs root)",
@@ -55,14 +56,15 @@ func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secr
 			"waits for its turn among the heavy tasks, saves the scope and keeps the retention like a backup at its place, in\n" +
 			"the background; its result appears in " + backuprun.ResultPath + ". The regular backup must be switched on.",
 		Args: cobra.NoArgs,
-	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupRun}, nil })
+	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupRun}, nil }, "Start the regular backup of this host now?")
 	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets), newBackupDumpsCommand(program, state), newBackupDescribeCommand(program), newBackupInEngineCommand()},
 		newBackupReadCommands(program, state)...)
 }
 
-// backupChangeCommand makes cmd run the action whose arguments args builds, as root, like 'host apply'.
+// backupChangeCommand makes cmd run the action whose arguments args builds, as root, like 'host apply'. The arguments of
+// the command line stand for %s in question.
 func backupChangeCommand(program *cobracli.Program, secrets *redact.Redactor, cmd *cobra.Command,
-	args func([]string) ([]string, error)) *cobra.Command {
+	args func([]string) ([]string, error), question string) *cobra.Command {
 	var gate *cobracli.Gate
 	cmd.RunE = func(c *cobra.Command, given []string) error {
 		if err := requireRoot("backup " + c.Name()); err != nil {
@@ -72,8 +74,7 @@ func backupChangeCommand(program *cobracli.Program, secrets *redact.Redactor, cm
 		if err != nil {
 			return err
 		}
-		unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-		return applyChange(c, program, secrets, action, 0, unconfirmed)
+		return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), hostChange{args: action, question: strings.ReplaceAll(question, "%s", strings.Join(given, " "))})
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
@@ -159,5 +160,5 @@ func newBackupSettingsCommand(program *cobracli.Program, secrets *redact.Redacto
 			return nil, usageFailure(err.Error(), "Correct the value; see 'qhost backup settings --help'.")
 		}
 		return append([]string{hostchange.ActionBackupSettings}, s.Args()...), nil
-	})
+	}, "Write these settings of the regular backup?")
 }

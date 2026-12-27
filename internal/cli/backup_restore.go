@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"strings"
+
 	"github.com/spf13/cobra"
 
 	"github.com/castrowithcee/qatlas-kit/cobracli"
@@ -35,7 +37,8 @@ func newBackupBrowseCommand(program *cobracli.Program, secrets *redact.Redactor)
 		Long:  backupBrowseLong,
 		Args:  cobra.RangeArgs(2, 3),
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupBrowse, args, changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: append([]string{hostchange.ActionBackupBrowse}, args...),
+				question: "Open the snapshot " + args[1] + " of the target " + args[0] + " with its key and list its files?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -57,8 +60,8 @@ func newBackupRestoreCommand(program *cobracli.Program, secrets *redact.Redactor
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRestoreFiles,
-				append([]string{args[0], args[1], to}, args[2:]...), changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: append([]string{hostchange.ActionBackupRestoreFiles, args[0], args[1], to}, args[2:]...),
+				question: "Restore " + shortText(strings.Join(args[2:], " ")) + " below " + to + " and overwrite what is there?"})
 		},
 	}
 	cmd.Flags().StringVar(&to, "to", "/", "folder to restore into, below which each path keeps its full path; / is the old place")

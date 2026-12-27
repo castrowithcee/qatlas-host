@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -83,21 +84,14 @@ func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redact
 				id = hostchange.ActionBackupAttachTarget
 			}
 			action := append([]string{id}, args...)
-			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if unconfirmed != nil {
-				return applyChange(c, program, secrets, action, 0, unconfirmed)
-			}
-			run := changeRun{live: c.ErrOrStderr(), fields: func() []output.Field { return nil }}
+			run := hostChange{args: action, question: "Set up the backup target " + args[0] + " and create its repository?",
+				input: func() ([]byte, error) { return askBackupInput(c, args[0], t, keyFile, secrets) }}
 			if existing {
+				run.question = "Set up the backup target " + args[0] + " with the repository that exists there?"
 				run.fields = func() []output.Field { return attachedFields(c, program, args[0]) }
-				run.secret, err = askExistingInput(c, t, keyFile, secrets)
-			} else {
-				run.secret, err = askBackupInput(c, args[0], t, keyFile, secrets)
+				run.input = func() ([]byte, error) { return askExistingInput(c, t, keyFile, secrets) }
 			}
-			if err != nil {
-				return err
-			}
-			return applyChangeTo(c, program, secrets, action, 0, nil, run)
+			return applyChange(c, program, secrets, clitext.ConsentOf(program, gate), run)
 		},
 	}
 	cmd.Flags().StringVar(&keyFile, "ssh-key-file", "", "private SSH key without passphrase of an sftp target with auth=key")

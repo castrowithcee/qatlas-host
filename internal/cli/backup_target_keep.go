@@ -29,7 +29,8 @@ func newBackupTargetKeepKeysCommand(program *cobracli.Program, secrets *redact.R
 				return &cli.Failure{Code: output.CodePermission, Message: "handing the keys of the backups to control stations is for a person, not for an agent",
 					NextStep: "Ask the person who runs the host to run 'sudo qhost backup target keep-keys'."}
 			}
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupKeepKeys, nil, changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostChange{args: []string{hostchange.ActionBackupKeepKeys},
+				question: "Let the control stations keep the keys of the backup targets?"})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
