@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
 ────────────────────────────────────────────────────────────────────────────────
  menu • reload • quit • back                                     actions • help 
-  stack handover: out                         m-00000000000000000000000000000004
+  stack handover: out                        m-00000000000000000000000000000004 
                                                                                 
   stack       blog                                                              
   other host  host-c                                                            

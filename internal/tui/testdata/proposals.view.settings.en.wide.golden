@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • show content • menu • reload • quit • back                                           actions • help 
-  stack settings                                                                                                  p-0011
+  stack settings                                                                                                 p-0011 
                                                                                                                         
   from       ana (1001)                                                                                                 
   submitted  10-30 17:00                                                                                                
@@ -20,8 +20,8 @@
        + after:  "-c"                                                                                                   
     !! backup.command[2]                                                                                                
        - before: -                                                                                                      
-       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz https://backup.example.test/upload/end-
-       of-the-command"                                                                                                  
+       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                                        
+       https://backup.example.test/upload/end-of-the-command"                                                           
        backup.paths[0]                                                                                                  
        - before: -                                                                                                      
        + after:  "data"                                                                                                 

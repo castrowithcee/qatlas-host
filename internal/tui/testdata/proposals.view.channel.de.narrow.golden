@@ -3,22 +3,22 @@
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
 ────────────────────────────────────────────────────────────────────────────────
  freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Benachrichtigungskanal                                                  p-0014
-                                                                                
-  von          ana (1001)                                                       
-  eingereicht  10-30 14:00                                                      
-  läuft ab     11-13 14:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Vorgeschlagen                                                                 
-    from: "qhost@example.test"                                                  
-    host: "mail.long-label.long-label.long-label.long-label.long-label.long-    
-    label.long-label.long-label.long-label.long-label.long-label.long-          
-    label.example.test"                                                         
-    name: "alerts"                                                              
-    port: 2525                                                                  
-    security: "tls"                                                             
-    to[0]: "ops@example.test"                                                   
-    to[1]: "dev@example.test"                                                   
-────────────────────────────────────────────────────────────────────────────────
-                                                                           17/23
+  Benachrichtigungskanal                                                 p-0014▐
+                                                                               ▐
+  von          ana (1001)                                                      ▐
+  eingereicht  10-30 14:00                                                     ▐
+  läuft ab     11-13 14:00                                                     ▐
+  Zustand      offen                                                           ▐
+                                                                               ▐
+  Vorgeschlagen                                                                ▐
+    from: "qhost@example.test"                                                 ▐
+    host: "mail.long-label.long-label.long-label.long-label.long-label.long-   ▐
+    label.long-label.long-label.long-label.long-label.long-label.long-         ▐
+    label.example.test"                                                        ▐
+    name: "alerts"                                                             ▐
+    port: 2525                                                                 ▐
+    security: "tls"                                                            ▐
+    to[0]: "ops@example.test"                                                  ▕
+    to[1]: "dev@example.test"                                                  ▕
+    type: "smtp"                                                               ▕
+    user: "qd"                                                                 ▕

@@ -4,18 +4,18 @@
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                          actions • help 
-╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Firewall: ufw                                                                                                        │
-│ Who leads it: Qatlas Host can lead it                                                                                │
-│ Rules: read                                                                                                          │
-│ Docker uses: Docker is not installed                                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 4 ─╮
-│ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
-│ 8443/tcp  0.0.0.0         ╔═ Change the host ════════════════════════════════════════ × ═╗hop                        │
-│ 5432/tcp  192.0.2.10      ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                           │
-│ 9090/tcp  any             ║   Reason: demo blog                                          ║che, not running yet       │
-╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
+│ Firewall: ufw                                                                                                       │ 
+│ Who leads it: Qatlas Host can lead it                                                                               │ 
+│ Rules: read                                                                                                         │ 
+│ Docker uses: Docker is not installed                                                                                │ 
+╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
+╭─ Ports that can be reached ───────────────────────────────────────────────────────────────────────────────────── 4 ─╮ 
+│ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                            │ 
+│ 8443/tcp  0.0.0.0         ╔═ Change the host ════════════════════════════════════════ × ═╗hop                       │ 
+│ 5432/tcp  192.0.2.10      ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                          │ 
+│ 9090/tcp  any             ║   Reason: demo blog                                          ║che, not running yet      │ 
+╰───────────────────────────║                                                              ║──────────────────────────╯ 
                             ║ Runs with sudo, goes into the journal and can be undone.     ║                            
                             ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║                            
                             ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            

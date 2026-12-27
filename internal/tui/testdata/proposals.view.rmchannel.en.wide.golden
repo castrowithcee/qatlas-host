@@ -3,7 +3,7 @@
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  approve • reject • menu • reload • quit • back                                                          actions • help 
-  channel removal                                                                                                 p-0050
+  channel removal                                                                                                p-0050 
                                                                                                                         
   why proposed: the channel is not read any more                                                                        
                                                                                                                         
@@ -17,8 +17,8 @@
                                                                                                                         
   Effect if applied now                                                                                                 
     The channel ops (webhook) is removed together with the credentials stored for it, such as an address or a token.    
-    They cannot be brought back. It sent to: the address kept in the credential store, which is not shown here. A person
-    can add the channel again.                                                                                          
+    They cannot be brought back. It sent to: the address kept in the credential store, which is not shown here. A       
+    person can add the channel again.                                                                                   
     WARNING: Afterwards these events reach no channel: failed.                                                          
                                                                                                                         
                                                                                                                         

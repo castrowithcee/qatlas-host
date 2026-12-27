@@ -192,9 +192,9 @@ func TestAChangeIsLeftOutByKeyAndByClick(t *testing.T) {
 		t.Fatal("the last change is in sight, so this proves nothing about the wheel")
 	}
 	for !strings.Contains(m.render(), "Change 5 of 5") {
-		top := m.modal.top
+		top := m.modal.view.Offset()
 		wheelAt(m, 10, 10, tea.MouseWheelDown)
-		if m.modal.top == top {
+		if m.modal.view.Offset() == top {
 			t.Fatal("the wheel ends before the last change")
 		}
 	}

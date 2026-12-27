@@ -78,9 +78,3 @@ func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	}
 	return nil, false
 }
-
-// scrolls reports whether the screen shows a text that scrolls, which gets a position counter.
-func (m *Model) scrolls() bool {
-	return m.firewallShown() || m.area == areaDetail || m.area == areaContainers && m.ctv.open || (m.area == areaProposals || m.area == areaInbox) && m.pv.open ||
-		m.area == areaControl && m.ctl.Open() || m.recipeViewShown() || m.usagePageShown() || m.modal != nil && m.modal.sheet()
-}

@@ -4,21 +4,21 @@
    ▸Übersicht   Update-Regel╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗                            
 ────────────────────────────║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║────────────────────────────
                             ║   20261030T140200Z-0000000c zurücksetzen?                    ║           Aktionen • Hilfe 
-  demo-stack                ║                                                              ║                            
-                            ║ Danach ist der Stack festgehalten, kein Update und kein      ║                            
-  Modus    automatisch      ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                            
-  Zustand  deployt          ║ geschieht.                                                   ║                            
-  Befunde  1 Warnung        ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
-                            ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
-╭─ Image-Versionen ─────────║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ verloren.                                                    ║                           │
-│   1.4.2 -> 1.5.0  Update v║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                           │
-╰───────────────────────────║ migrierte Daten womöglich nicht.                             ║───────────────────────────╯
-╭─ Container ───────────────║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║───────────────────────────╮
-│ Keine Container dieses Sta║ Version zurück.                                              ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Changelog ───────────────║                               > abbrechen <  [ nur Version ] ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                           │
-│   Quelle example/app                                                                                                 │
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                                   16/66
+  demo-stack                ║                                                              ║                           ▐
+                            ║ Danach ist der Stack festgehalten, kein Update und kein      ║                           ▐
+  Modus    automatisch      ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                           ▐
+  Zustand  deployt          ║ geschieht.                                                   ║                           ▐
+  Befunde  1 Warnung        ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                           ▐
+                            ║ DB_VERSION: 16.2 -> 16.1                                     ║                           ▕
+╭─ Image-Versionen ─────────║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║──────────────────────────╮▕
+│ APP_VERSION  example/app  ║ verloren.                                                    ║                          │▕
+│   1.4.2 -> 1.5.0  Update v║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                          │▕
+╰───────────────────────────║ migrierte Daten womöglich nicht.                             ║──────────────────────────╯▕
+╭─ Container ───────────────║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║──────────────────────────╮▕
+│ Keine Container dieses Sta║ Version zurück.                                              ║                          │▕
+╰───────────────────────────║                                                              ║──────────────────────────╯▕
+╭─ Changelog ───────────────║                               > abbrechen <  [ nur Version ] ║──────────────────────────╮▕
+│ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                          │▕
+│   Quelle example/app                                                                                                │▕
+│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▕
+│     Adds a dark theme.                                                                                              │▕

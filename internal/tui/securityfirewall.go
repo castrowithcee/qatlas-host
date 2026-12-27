@@ -32,8 +32,8 @@ type firewallState struct {
 	take    *hostfirewall.Takeover
 	read    bool
 	reading bool
-	// top is the first shown line of the page, total and rows are its lines and the height they were drawn in.
-	top, total, rows int
+	// scroll scrolls the page.
+	scroll *kittui.ScrollArea
 }
 
 type firewallMsg struct {
@@ -151,6 +151,8 @@ func (m *Model) firewallView(width, height int) string {
 		return m.bansView(width, height)
 	}
 	t, s := m.text, m.sec.fw
+	full := width
+	width = m.scrollArea(&m.sec.fw.scroll).ContentWidth(full)
 	state := ""
 	if s.reading {
 		state = t.Lookup(textSecReading)
@@ -160,7 +162,7 @@ func (m *Model) firewallView(width, height int) string {
 		lines = m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
 			return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textFwNotRead), width)
 		})
-		return m.firewallScrolled(lines, width, height)
+		return m.firewallScrolled(lines, full, height)
 	}
 	r := s.rep
 	rows := [][2]string{
@@ -198,20 +200,12 @@ func (m *Model) firewallView(width, height int) string {
 	lines = append(lines, m.framed(t.Lookup(textFwPorts), fmt.Sprint(len(r.Ports)), width, 0, func(w int) []string {
 		return m.portLines(r.Ports, w)
 	})...)
-	return m.firewallScrolled(lines, width, height)
+	return m.firewallScrolled(lines, full, height)
 }
 
-// firewallScrolled shows the lines from the first shown one on and takes the wheel.
+// firewallScrolled draws the page as a text that scrolls.
 func (m *Model) firewallScrolled(lines []string, width, height int) string {
-	s := &m.sec.fw
-	s.total, s.rows = len(lines), height
-	s.top = max(min(s.top, s.total-s.rows), 0)
-	m.scrollNote = ""
-	if s.total > s.rows {
-		m.scrollNote = fmt.Sprintf("%d/%d", s.top+s.rows, s.total)
-	}
-	m.textPart(func(steps int) { s.top = wheeled(s.top, s.total, s.rows, steps) }, width, height, 0)
-	return strings.Join(lines[s.top:min(s.top+height, len(lines))], "\n")
+	return m.scrollPart(m.scrollArea(&m.sec.fw.scroll), lines, nil, width, height, 0)
 }
 
 // firewallShown says the page with the rules and ports is on the screen, a text that scrolls.
@@ -224,18 +218,10 @@ func (m *Model) firewallKey(id kittui.ActionID) bool {
 	if !m.firewallShown() || m.focus() != kittui.ZoneRows {
 		return false
 	}
-	s := &m.sec.fw
-	switch id {
-	case actUp:
-		if s.top <= 0 {
-			m.setZone(m.above())
-			return true
-		}
-	case actDown, actPageUp, actPageDown, actFirst, actLast:
-	default:
+	if !scrollKey(id) {
 		return false
 	}
-	s.top = scrolled(s.top, s.total, s.rows, id)
+	m.scrollText(&m.sec.fw.scroll, id)
 	return true
 }
 

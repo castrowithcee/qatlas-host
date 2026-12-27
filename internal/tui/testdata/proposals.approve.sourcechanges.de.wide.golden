@@ -16,8 +16,8 @@
       demo-stack/compose.yaml                                                                                           
     betroffene Stacks: demo-stack                                                                                       
     !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen sich nicht zurückholen.                        
-    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese Oberfläche als root oder führe sudo
-    qhost source diff aus.                                                                                              
+    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese Oberfläche als root oder führe     
+    sudo qhost source diff aus.                                                                                         
                                                                                                                         
     $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
                                                                                                                         
