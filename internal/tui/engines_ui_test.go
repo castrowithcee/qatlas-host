@@ -156,6 +156,23 @@ func TestUnreachableInstanceIsANoteWithItsEngine(t *testing.T) {
 	}
 }
 
+// A service that stops answering after its stacks were read keeps them on the page, under the card with the reason.
+func TestSectionKeepsItsRowsWhenItsServiceStopsAnswering(t *testing.T) {
+	const alice = "rootless:alice"
+	b := twoEnginesBackend()
+	m := newTestModel(t, i18n.English, b, wideWidth, 34)
+	b.status.NotChecked = []control.EngineNotChecked{{Engine: alice, Reason: "its deploy service is not running"}}
+	drain(m, m.reload())
+	screen := m.render()
+	if n := strings.Count(flat(screen), "Engine "+alice+": its deploy service is not running."); n != 1 {
+		t.Fatalf("the reason is on the page %d times, want once:\n%s", n, screen)
+	}
+	card, rows := strings.Index(screen, "its deploy service"), strings.Index(screen, "photo-album")
+	if card < 0 || rows < card || !strings.Contains(screen, aliceDir) {
+		t.Fatalf("the rows of the engine are not below the card:\n%s", screen)
+	}
+}
+
 // markStack moves the mark to the stack of the engine, over the sections.
 func markStack(t *testing.T, m *Model, engine, name string) {
 	t.Helper()

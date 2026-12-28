@@ -26,6 +26,11 @@ window_turns() {
 			((.s + "Z" | fromdateiso8601) - $off) * 1000 + (.ms | tonumber)'
 }
 
+# tui_shows tells whether the screen matches the extended regular expression $1, as the test of tui_wait.
+tui_shows() {
+	tui_screen | grep -qE -- "$1"
+}
+
 # window_turns_ended succeeds when the system service and the rootless instance each began and ended one turn since $1.
 window_turns_ended() {
 	[ "$(window_turns qhost-deploy "$1" | wc -l)" -eq 2 ] && [ "$(window_turns "qhost-deploy@$rootless_user.service" "$1" | wc -l)" -eq 2 ]
@@ -400,7 +405,7 @@ scenario_tui() {
 	tui_send N
 	tui_wait 'Update demo-cache to version 5.0.0?' 30
 	tui_wait 'only proves that' 30
-	tui_screen | grep -qE 'written by the project|No excerpt' || fail "the major question shows no excerpt: $(tui_screen)"
+	tui_wait 'written by the project|No excerpt' 30 tui_shows
 	log 'scenario: major question of demo-cache:'
 	tui_excerpt 'Update demo-cache to major' 14
 	tui_send n

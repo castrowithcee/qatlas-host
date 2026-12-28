@@ -105,6 +105,54 @@ func TestCrowdSecUnbanRefusesWhatIsNotThere(t *testing.T) {
 	}
 }
 
+func TestCrowdSecUnbanRefusesADeadline(t *testing.T) {
+	r, d := newDecisionsRunner(t)
+	r.OrderRevert = func(context.Context, string, time.Time, bool) error {
+		t.Error("the take-back was ordered")
+		return nil
+	}
+	r.RevertAfter = 10 * time.Minute
+	_, err := r.Apply(context.Background(), ActionCrowdSecUnban, []string{"192.0.2.7"}, nil)
+	var arg *ArgumentError
+	if !errors.As(err, &arg) || !strings.Contains(err.Error(), "opens no connection to CrowdSec") {
+		t.Fatalf("with a deadline: %v", err)
+	}
+	if entries, err := r.Journal.List(); len(d.calls)+len(entries) != 0 || err != nil {
+		t.Fatalf("calls %v, journal %v %v", d.calls, entries, err)
+	}
+}
+
+func TestCrowdSecUnbanUndoThatStoppedRunsAgain(t *testing.T) {
+	for name, stop := range map[string]func(Executor) Executor{
+		"before its command": func(e Executor) Executor { return &stopper{Executor: e} },
+		"after its command":  func(e Executor) Executor { return endsAfter{e} },
+	} {
+		t.Run(name, func(t *testing.T) {
+			r, d := newDecisionsRunner(t)
+			res, err := r.Apply(context.Background(), ActionCrowdSecUnban, []string{"192.0.2.7"}, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			r.Exec = stop(d)
+			func() {
+				defer func() {
+					if _, ended := recover().(stopped); !ended {
+						t.Fatal("the undo was not stopped")
+					}
+				}()
+				_, _ = r.Undo(context.Background(), res.Entry.ID)
+			}()
+			r.Exec = d
+			if _, err := r.Undo(context.Background(), res.Entry.ID); err != nil {
+				t.Fatal(err)
+			}
+			if d.bans["192.0.2.7"] != "14390s" || len(d.calls) != 2 {
+				t.Fatalf("bans %v, calls %v", d.bans, d.calls)
+			}
+		})
+	}
+}
+
 func TestCrowdSecUnbanChecksTheArgumentsBeforeAnything(t *testing.T) {
 	r, d := newDecisionsRunner(t)
 	for _, args := range [][]string{

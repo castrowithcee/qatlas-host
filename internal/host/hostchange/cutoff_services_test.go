@@ -130,19 +130,6 @@ func reasonCutHosts() map[string]func(t *testing.T) cutHost {
 			}
 			return h
 		},
-		"crowdsec.unban": func(t *testing.T) cutHost {
-			r, d := newDecisionsRunner(t)
-			h := voluntary(r, "", ActionCrowdSecUnban, "", "192.0.2.7")
-			h.state = func(*testing.T) string {
-				out := ""
-				for _, a := range []string{"192.0.2.7", "198.51.100.0/24"} {
-					_, banned := d.bans[a]
-					out += fmt.Sprintln(a, banned)
-				}
-				return out
-			}
-			return h
-		},
 		"firewall.reason-set": func(t *testing.T) cutHost {
 			w, r := newReasonFixture(t, "plesk")
 			return voluntary(r, w.root, ActionFirewallReasonSet, "", "8443", "tcp", "panel of the demo host")
