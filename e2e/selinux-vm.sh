@@ -78,6 +78,7 @@ prepare_vm() {
 		vm 'systemctl start docker' || fail "Docker does not start in the VM: $(vm 'journalctl --no-pager -n 30 -u docker' 2>&1)"
 	fi
 	vm 'docker info --format "{{.SecurityOptions}}"' | grep -q selinux || fail "Docker runs without its SELinux support: $(vm 'docker info --format "{{.SecurityOptions}}"' 2>&1)"
+	pull_images "$stack_image" "$db_image"
 	if vm 'command -v semanage' >/dev/null 2>&1; then
 		log "semanage is on the image: $(vm 'rpm -qf "$(command -v semanage)"' 2>&1)"
 	else
@@ -156,7 +157,7 @@ bind_stack_state() {
 # the stack web, whose container writes into its data folder. Under SELinux the preview names the label and the add
 # sets it, so the container, which Docker runs confined, may write there.
 bind_stack() {
-	vm "mkdir -p $stacks/web/data && printf '%s\n' 'services:' '  web:' '    image: $stack_image' \
+	vm "mkdir -p $stacks/web/data && printf '%s\n' 'services:' '  web:' '    image: $stack_image' '    pull_policy: missing' \
 		'    command: [\"sh\", \"-c\", \"echo written >/data/written && exec sleep 2147483647\"]' \
 		'    volumes:' '      - ./data:/data' >$stacks/web/compose.yaml" || fail 'cannot write the stack folder'
 	log "stack folder before the add: $(vm "ls -Zd $stacks $stacks/web/data" | tr '\n' ';')"
@@ -459,6 +460,7 @@ check_restore() {
 services:
   vault:
     image: $stack_image
+    pull_policy: missing
     command: ["sh", "-c", "echo \$\$VAULT_STATE >>/data/log && echo \$\$VAULT_STATE >>/keep/log && exec sleep 2147483647"]
     stop_grace_period: 1s
     environment:
@@ -552,6 +554,7 @@ check_move() {
 services:
   db:
     image: $db_image
+    pull_policy: missing
     environment:
       POSTGRES_PASSWORD: \${PG_PASSWORD}
     volumes:
@@ -562,6 +565,7 @@ services:
       retries: 60
   app:
     image: $stack_image
+    pull_policy: missing
     command: ["sh", "-c", "echo start >>/data/log && echo start >>/keep/log && exec sleep 2147483647"]
     stop_grace_period: 1s
     volumes:

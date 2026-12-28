@@ -75,5 +75,6 @@ systemctl reload sshd
 ip netns delete e2e-out
 VM
 ) || fail "cannot clean up after the break-in: $out"
+	ssh_reloaded
 	log "the reaction ended the session and blocked the address through $1 under SELinux"
 }

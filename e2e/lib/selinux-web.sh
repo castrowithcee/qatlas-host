@@ -101,7 +101,7 @@ web_label_answers() {
 # through Traefik: its confined container reads the labels over the socket that the deploy service serves it.
 web_check_labels() {
 	[ "$(label_type /run/qhost-traefik)" = container_file_t ] || fail "/run/qhost-traefik is not container_file_t: $(vm 'ls -Zd /run/qhost-traefik')"
-	vm "mkdir -p $stacks/label && printf '%s\n' 'services:' '  web:' '    image: $stack_image' \
+	vm "mkdir -p $stacks/label && printf '%s\n' 'services:' '  web:' '    image: $stack_image' '    pull_policy: missing' \
 		'    command: [\"sh\", \"-c\", \"echo label-ok >/tmp/index.html && exec httpd -f -p 8080 -h /tmp\"]' \
 		'    expose: [\"8080\"]' '    labels:' '      - traefik.enable=true' \
 		'      - traefik.http.routers.label.rule=Host(\`$web_label_domain\`)' >$stacks/label/compose.yaml" ||
