@@ -106,6 +106,7 @@ new_restore() {
 	case $os in rocky*) brought package:tree package:git-core ;; *) brought package:tree package:git ;; esac
 	restore recipes
 	brought recipe:docker docker:daemon.json recipe:fail2ban recipe:restic
+	pull_images "$db_image" "$app_image"
 	restore accounts "--add keys:$own_user"
 	brought "user:$own_user" "keys:$own_user"
 	restore data

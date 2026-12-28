@@ -83,6 +83,7 @@ own_stack() {
 	need 'the settings of Docker' "mkdir -p /etc/docker && echo '$daemon' >/etc/docker/daemon.json"
 	log 'installing Docker, restic and fail2ban on the old server with their recipes'
 	need 'installing Docker' 'qhost --output json software install docker --confirm'
+	pull_images "$db_image" "$app_image"
 	need 'installing restic' 'qhost --output json software install restic --confirm'
 	need 'installing fail2ban' 'qhost --output json software install fail2ban maxretry=7 --confirm'
 	need 'the setup of the deploy service' 'qhost --output json deploy-service setup --confirm --yes'
@@ -95,6 +96,7 @@ own_stack() {
 services:
   db:
     image: $db_image
+    pull_policy: missing
     restart: unless-stopped
     environment:
       POSTGRES_PASSWORD: \${PG_PASSWORD}
@@ -107,6 +109,7 @@ services:
       retries: 60
   app:
     image: $app_image
+    pull_policy: missing
     restart: unless-stopped
     command: ["sh", "-c", "while :; do date +%s >/data/beat; sleep 2; done"]
     stop_grace_period: 1s

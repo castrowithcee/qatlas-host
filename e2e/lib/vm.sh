@@ -44,6 +44,19 @@ ssh_reloaded() {
 	wait_vm 'SSH after its reload' 30 true
 }
 
+# pull_images pulls the images $@ in the VM and tries again after a pause, because the registry limits requests for a
+# moment. The stacks name them with the pull policy missing, so that no run asks the registry again.
+pull_images() {
+	for ref in "$@"; do
+		for pause in 5 15 30 60 120 ''; do
+			if reason=$(vm "docker pull -q $ref 2>&1"); then break; fi
+			[ -n "$pause" ] || fail "pulling $ref in the VM failed six times: $reason"
+			log "pulling $ref in the VM failed, trying again in $pause s: $reason"
+			sleep "$pause"
+		done
+	done
+}
+
 # vm_require stops when a tool of the VMs or of the arguments is missing, or KVM.
 vm_require() {
 	for tool in qemu-system-x86_64 qemu-img genisoimage go ssh scp ssh-keygen openssl curl sha256sum python3 "$@"; do
