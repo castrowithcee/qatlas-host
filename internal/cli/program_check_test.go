@@ -51,7 +51,7 @@ func TestScheduleSetMovesTheTimerOfTheProgramCheck(t *testing.T) {
 	if got, want := readFileOrFail(t, path), programcheck.Timer("*-*-* 23:00:00 UTC"); got != want {
 		t.Errorf("timer\n%s\nwant\n%s", got, want)
 	}
-	if len(*calls) != 3 || (*calls)[1] != "systemctl restart -- "+programcheck.TimerUnit {
+	if len(*calls) != 4 || (*calls)[2] != "systemctl restart -- "+programcheck.TimerUnit {
 		t.Errorf("calls = %q", *calls)
 	}
 	if code, _, stderr := run(t, "window", "set", "--start", "03:00"); code != 0 || !strings.Contains(readFileOrFail(t, path), "OnCalendar=*-*-* 05:00:00 UTC\n") {

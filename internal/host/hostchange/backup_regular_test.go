@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -307,7 +308,8 @@ func TestBackupRescheduleMovesOnlyATimerThatIsThere(t *testing.T) {
 	if timer := f.read(t, backuprun.TimerPath); timer != backuprun.Timer("Tue,Sat *-*-* 02:05:00 UTC") {
 		t.Errorf("timer:\n%s", timer)
 	}
-	if len(f.w.calls) < 2 || f.w.calls[0] != "systemctl daemon-reload" || f.w.calls[1] != "systemctl restart -- qhost-backup.timer" {
+	want := []string{"systemctl daemon-reload", "systemctl reset-failed -- qhost-backup.timer", "systemctl restart -- qhost-backup.timer"}
+	if len(f.w.calls) < 3 || !slices.Equal(f.w.calls[:3], want) {
 		t.Errorf("calls %q", f.w.calls)
 	}
 }

@@ -72,7 +72,7 @@ func TestScheduleSetMovesTheTimerOfTheAutomaticUpdates(t *testing.T) {
 	if got := readFileOrFail(t, filepath.Join(root, testOwnConf)); got != own {
 		t.Errorf("the setting changed:\n%s", got)
 	}
-	if len(*calls) < 2 || (*calls)[0] != "systemctl daemon-reload" || !strings.HasPrefix((*calls)[1], "systemctl restart -- apt-daily-upgrade.timer") {
+	if len(*calls) < 3 || (*calls)[0] != "systemctl daemon-reload" || !strings.HasPrefix((*calls)[2], "systemctl restart -- apt-daily-upgrade.timer") {
 		t.Errorf("calls = %q", *calls)
 	}
 }

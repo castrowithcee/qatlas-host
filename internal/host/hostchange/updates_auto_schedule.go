@@ -60,10 +60,14 @@ func Retime(ctx context.Context, env pkgmgr.Env, path, content, unit, calendar s
 	if err := rewriteFile(path, content); err != nil {
 		return err
 	}
-	for _, argv := range [][]string{{"daemon-reload"}, {"restart", "--", unit}} {
-		if _, err := env.Run(ctx, "systemctl", argv...); err != nil {
-			return err
-		}
+	if _, err := env.Run(ctx, "systemctl", "daemon-reload"); err != nil {
+		return err
+	}
+	// systemd refuses the sixth start of a unit within ten seconds, so changes of the schedule in quick succession
+	// need its counter cleared. This fails for a unit that is not loaded, which has no counter.
+	_, _ = env.Run(ctx, "systemctl", "reset-failed", "--", unit)
+	if _, err := env.Run(ctx, "systemctl", "restart", "--", unit); err != nil {
+		return err
 	}
 	return timerAt(ctx, env, unit, calendar)
 }

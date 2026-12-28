@@ -55,7 +55,7 @@ func TestScheduleSetMovesTheTimerOfTheRegularBackup(t *testing.T) {
 	if got := readFileOrFail(t, filepath.Join(root, backuprun.TimerPath)); got != backuprun.Timer("Mon,Fri *-*-* 23:30:00 UTC") {
 		t.Errorf("timer\n%s", got)
 	}
-	if len(*calls) < 2 || (*calls)[1] != "systemctl restart -- qhost-backup.timer" {
+	if len(*calls) < 3 || (*calls)[2] != "systemctl restart -- qhost-backup.timer" {
 		t.Errorf("calls = %q", *calls)
 	}
 	_, out, _ := run(t, "schedule", "show", "--output", "json")
