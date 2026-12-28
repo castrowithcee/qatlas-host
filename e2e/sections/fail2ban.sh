@@ -11,7 +11,7 @@
 # interface without sudo lists a new ban on Security > Firewall > Blocked addresses and lifts it with u and y through
 # sudo (a password prompt is answered when sudo asks one): fail2ban no longer bans the address and the list is empty.
 # With a short first block set with software configure, the second ban of the same address lasts twice as long.
-# A login from the client container after many wrong passwords is a suspected break-in: its proposals, run together on
+# A login from another client container after many wrong passwords is a suspected break-in: its proposals, run together on
 # Security > Unusual activity in an SSH login of the administrator, end that session, lock the account and block the
 # address in the jail qhost-block; the block is then taken back.
 # The automatic reaction is off until then. Switched on, it ends the suspicious session alone and blocks the address
@@ -240,28 +240,29 @@ f2b_tui_sudo_or_result() {
 	tui_has "[sudo] password for $admin" || tui_has 'The sequence has ended.'
 }
 
-# f2b_measures breaks in from the client container and lets the interface end the session, lock the account and block
+# f2b_measures breaks in from a client container of its own, because fail2ban keeps the bans of an address over a restart and
+# bans a known one after fewer failures, and lets the interface end the session, lock the account and block
 # the address; the block is then taken back and the host left without the jail qhost-block.
 f2b_measures() {
-	# Lifted before the restart, which would set the ban again a moment after the jail is there.
-	docker exec "$host" fail2ban-client set sshd unbanip "$f2b_ip" >/dev/null 2>&1 || true
+	f2b_intruder=$prefix-fail2ban-intruder
+	sus_client "$f2b_intruder"
 	software_apply configure fail2ban maxretry=30 bantime=5m findtime=10m >/dev/null
 	wait_for 'the jail sshd' 30 docker exec "$host" fail2ban-client status sshd
-	sus_break_in "$f2b_client"
-	sus_wait_proposals "$f2b_ip" session.end address.block user.lock
-	sus_br_off_check "$f2b_ip" f2b_blocked
+	sus_break_in "$f2b_intruder"
+	sus_wait_proposals "$sus_ip" session.end address.block user.lock
+	sus_br_off_check "$sus_ip" f2b_blocked
 	f2b_tui_measures
 	wait_for "the end of the session of $sus_user" 30 sus_logged_out
-	f2b_blocked "$f2b_ip" || fail "the jail qhost-block does not ban $f2b_ip"
-	docker exec "$host" nft list table inet qhost-block | grep -qFw "$f2b_ip" || fail "the nftables table qhost-block does not hold $f2b_ip"
+	f2b_blocked "$sus_ip" || fail "the jail qhost-block does not ban $sus_ip"
+	docker exec "$host" nft list table inet qhost-block | grep -qFw "$sus_ip" || fail "the nftables table qhost-block does not hold $sus_ip"
 	[ "$(docker exec "$host" getent shadow "$sus_user" | cut -d: -f8)" = 1 ] || fail "the account $sus_user is not locked"
 	f2b_block=$(as_admin 'sudo qhost --output json host journal' |
 		jq -r '[.. | objects | select(.action? == "address.block" and .result? == "applied") | .id] | first // empty')
 	[ -n "$f2b_block" ] || fail 'the journal lacks the block of the address'
 	out=$(as_admin "sudo qhost --output json host undo $f2b_block --confirm 2>&1") || fail "undo of the block failed: $out"
-	if f2b_blocked "$f2b_ip"; then fail "$f2b_ip is still blocked after the undo"; fi
+	if f2b_blocked "$sus_ip"; then fail "$sus_ip is still blocked after the undo"; fi
 	f2b_jail_remove
-	sus_cleanup "$f2b_ip"
+	sus_cleanup "$sus_ip"
 }
 
 # f2b_jail_remove leaves the host without the jail qhost-block.
@@ -273,8 +274,8 @@ f2b_jail_remove() {
 
 f2b_unblocked() { ! f2b_blocked "$1"; }
 
-# f2b_reaction breaks in twice from a second client with the automatic reaction on: the first block ends by itself, the
-# second is taken back before its end. The first client stays, so the second has another address.
+# f2b_reaction breaks in twice from a client of its own with the automatic reaction on: the first block ends by itself, the
+# second is taken back before its end. The clients before it stay, so it has another address.
 f2b_reaction() {
 	f2b_second=$prefix-fail2ban-reaction
 	sus_client "$f2b_second"
@@ -417,7 +418,7 @@ scenario_fail2ban() {
 		fi
 	done
 
-	step 'a break-in from the client container is answered with proposals, which the interface runs under one question'
+	step 'a break-in from another client container is answered with proposals, which the interface runs under one question'
 	f2b_measures
 
 	step 'with the automatic reaction on a break-in ends that session alone and blocks its address for a while'
@@ -428,7 +429,7 @@ scenario_fail2ban() {
 	for pkg in "$f2b_package" python3-systemd nftables; do
 		grep -qx "$pkg" "$work/fail2ban-packages" || [ -z "$(package_version "$pkg")" ] || fail "$pkg is still installed after software remove"
 	done
-	docker rm -f "$f2b_client" >/dev/null || fail 'cannot remove the client container'
+	docker rm -f "$f2b_client" "$f2b_intruder" >/dev/null || fail 'cannot remove the client containers'
 	f2b_purge || fail 'cannot purge what the packages of fail2ban left'
 	docker exec "$host" rm -f /etc/qhost/recipes.json
 	f2b_source_reset || fail 'cannot reset the package source'
