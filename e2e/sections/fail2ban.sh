@@ -14,6 +14,8 @@
 # A login from the client container after many wrong passwords is a suspected break-in: its proposals, run together on
 # Security > Unusual activity in an SSH login of the administrator, end that session, lock the account and block the
 # address in the jail qhost-block; the block is then taken back.
+# The automatic reaction is off until then. Switched on, it ends the suspicious session alone and blocks the address
+# for a minute by itself; the block ends by itself, and a second one is taken back before.
 # Removing the recipe ends the section, and what the packages leave is purged, so the host has the packages it had before.
 # On the Rocky Linux hosts the jail bans through the own action of qhost, and the packages come from the copy of EPEL that
 # the section epel serves: the recipe sets EPEL up and installs fail2ban-server without fail2ban-firewalld, so that firewalld stays out of every jail.
@@ -247,6 +249,7 @@ f2b_measures() {
 	wait_for 'the jail sshd' 30 docker exec "$host" fail2ban-client status sshd
 	sus_break_in "$f2b_client"
 	sus_wait_proposals "$f2b_ip" session.end address.block user.lock
+	sus_br_off_check "$f2b_ip" f2b_blocked
 	f2b_tui_measures
 	wait_for "the end of the session of $sus_user" 30 sus_logged_out
 	f2b_blocked "$f2b_ip" || fail "the jail qhost-block does not ban $f2b_ip"
@@ -257,10 +260,41 @@ f2b_measures() {
 	[ -n "$f2b_block" ] || fail 'the journal lacks the block of the address'
 	out=$(as_admin "sudo qhost --output json host undo $f2b_block --confirm 2>&1") || fail "undo of the block failed: $out"
 	if f2b_blocked "$f2b_ip"; then fail "$f2b_ip is still blocked after the undo"; fi
+	f2b_jail_remove
+	sus_cleanup "$f2b_ip"
+}
+
+# f2b_jail_remove leaves the host without the jail qhost-block.
+f2b_jail_remove() {
 	docker exec "$host" sh -c 'fail2ban-client stop qhost-block; rm -f /etc/fail2ban/jail.d/qhost-block.local /etc/fail2ban/action.d/qhost-block.conf
 		nft delete table inet qhost-block' >/dev/null 2>&1 || true
 	if docker exec "$host" nft list table inet qhost-block >/dev/null 2>&1; then fail 'the nftables table qhost-block is left'; fi
-	sus_cleanup "$f2b_ip"
+}
+
+f2b_unblocked() { ! f2b_blocked "$1"; }
+
+# f2b_reaction breaks in twice from a second client with the automatic reaction on: the first block ends by itself, the
+# second is taken back before its end. The first client stays, so the second has another address.
+f2b_reaction() {
+	f2b_second=$prefix-fail2ban-reaction
+	sus_client "$f2b_second"
+	sus_br_on
+	sus_other_session
+	sus_fail_logins "$f2b_second"
+	sus_open_session "$f2b_second"
+	sus_br_expect "$sus_ip" f2b_blocked
+	if ! (wait_for "the end of the block of $sus_ip" 150 f2b_unblocked "$sus_ip"); then fail "the block of $sus_ip does not end: $(sus_br_log)"; fi
+	sus_cleanup "$sus_ip"
+	# The failed logins of the day still count, so one login is a suspicion again.
+	sus_other_session
+	sus_open_session "$f2b_second"
+	sus_br_expect "$sus_ip" f2b_blocked
+	out=$(as_admin "sudo qhost --output json host undo $sus_br_id --confirm 2>&1") || fail "undo of the reaction failed: $out"
+	f2b_unblocked "$sus_ip" || fail "$sus_ip is still blocked after the undo"
+	sus_cleanup "$sus_ip"
+	sus_br_off
+	f2b_jail_remove
+	docker rm -f "$f2b_second" >/dev/null || fail 'cannot remove the second client container'
 }
 
 # scenario_fail2ban runs the section; see its head.
@@ -385,6 +419,9 @@ scenario_fail2ban() {
 
 	step 'a break-in from the client container is answered with proposals, which the interface runs under one question'
 	f2b_measures
+
+	step 'with the automatic reaction on a break-in ends that session alone and blocks its address for a while'
+	f2b_reaction
 
 	step 'sudo qhost software remove removes the packages qhost installed'
 	software_apply remove fail2ban >/dev/null

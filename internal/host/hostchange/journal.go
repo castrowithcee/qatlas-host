@@ -28,7 +28,7 @@ const DefaultJournalDir = "/var/lib/qhost-host/journal"
 const journalSchema = 1
 
 // KeepEntries is the number of latest changes the journal keeps, counted apart for those the orders of control stations
-// made, so that a station never pushes the change of an administrator out.
+// and qhost itself made, so that they never push the change of an administrator out.
 const KeepEntries = 50
 
 // MaxEntries is how many entries the journal holds in all.
@@ -71,7 +71,10 @@ type Entry struct {
 	SudoUID int `json:"sudo_uid"`
 	// Station is the id of the control station whose order made the change without an approval; empty for every other
 	// one. Earlier entries have no such field and read as before.
-	Station       string `json:"station,omitempty"`
+	Station string `json:"station,omitempty"`
+	// Automatic says that qhost made the change by itself, as the reaction to a suspicion of a break-in; no person and no
+	// control station asked for it. Earlier entries have no such field and read as before.
+	Automatic     bool   `json:"automatic,omitempty"`
 	Reversible    bool   `json:"reversible"`
 	NotReversible string `json:"not_reversible,omitempty"`
 	// Exits are the exit codes of the commands of a proposal of free commands that ran, in order; a command
@@ -386,7 +389,7 @@ func (j *Journal) List() ([]Entry, error) {
 	return entries, nil
 }
 
-// Prune removes the oldest entries beyond keep, those of control stations and all others each on their own. An
+// Prune removes the oldest entries beyond keep, those of control stations and of qhost itself and all others each on their own. An
 // entry with a format number this version does not read stays and counts toward keep, as does one whose deadline is open,
 // because the root helper still needs it.
 func (j *Journal) Prune(keep int) error {
@@ -397,15 +400,15 @@ func (j *Journal) Prune(keep int) error {
 	if len(ids) <= keep {
 		return nil
 	}
-	var stations, others []string
+	var byOrder, others []string
 	for _, id := range ids {
-		if e, err := j.Get(id); err == nil && e.Station != "" {
-			stations = append(stations, id)
+		if e, err := j.Get(id); err == nil && (e.Station != "" || e.Automatic) {
+			byOrder = append(byOrder, id)
 		} else {
 			others = append(others, id)
 		}
 	}
-	return errors.Join(j.pruneOldest(others, keep), j.pruneOldest(stations, keep))
+	return errors.Join(j.pruneOldest(others, keep), j.pruneOldest(byOrder, keep))
 }
 
 func (j *Journal) pruneOldest(ids []string, keep int) error {

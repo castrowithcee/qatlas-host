@@ -120,6 +120,13 @@ func reportStationRunner(ctx context.Context, root string, w io.Writer) {
 	}
 }
 
+// reportBreakInReaction is reportHelper for the units of the reaction to a suspicion of a break-in.
+func reportBreakInReaction(ctx context.Context, root string, w io.Writer) {
+	if err := deployHost(root).RefreshBreakInReaction(ctx); err != nil {
+		_, _ = fmt.Fprintf(w, "warning: set up the reaction to a suspicion of a break-in: %v\n", err)
+	}
+}
+
 // reportProgramCheck is reportHelper for the units of the daily comparison of the installed programs with their packages.
 func reportProgramCheck(ctx context.Context, root string, w io.Writer) {
 	if err := deployHost(root).RefreshProgramCheck(ctx); err != nil {

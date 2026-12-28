@@ -20,7 +20,7 @@ const (
 	ActionSecurityUnaccept = "security.unaccept"
 )
 
-// SecurityHost names what the accept actions read and write. Tests point it at an invented host.
+// SecurityHost names what the security actions read and write. Tests point it at an invented host.
 type SecurityHost struct {
 	// Root is put in front of the file path; empty is the real root.
 	Root string
@@ -31,8 +31,11 @@ type SecurityHost struct {
 // DefaultSecurityHost is the real host.
 func DefaultSecurityHost() SecurityHost { return SecurityHost{Now: time.Now} }
 
-// RegisterSecurityActions adds the accept actions, reading the host through h.
+// RegisterSecurityActions adds the accept actions and the switch of the automatic reaction, reading the host through h.
 func RegisterSecurityActions(r *Registry, h SecurityHost) error {
+	if err := r.Register(Definition{ID: ActionSecurityReaction, Plan: h.planReaction, Inverse: h.inverseReaction, CutOff: cutOff(cutOffFile)}); err != nil {
+		return err
+	}
 	if err := r.Register(Definition{ID: ActionSecurityAccept, Plan: h.plan(true), Inverse: h.inverse, CutOff: cutOff(cutOffSecurity)}); err != nil {
 		return err
 	}

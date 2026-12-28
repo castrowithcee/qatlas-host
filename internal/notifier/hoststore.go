@@ -16,11 +16,11 @@ const (
 	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event,
 	// number 2 no change-taken-back, number 3 no oom-killed, service-failed and service-recovered, number 4 none of
 	// the security events, number 5 no backup events, number 6 no resource events and number 7 no security-alert,
-	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email and number 12 no proposal-submitted and number 13 no station-action and number 14 no stopped-outside, number 15 no break-in-suspicion, number 16 no autostart-added and root-access-added, number 17 no program-changed and number 18 no system-files-changed; all are still read, see upgradeHostDoc, and only the newest is written.
-	hostSettingsSchema = 19
+	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email and number 12 no proposal-submitted and number 13 no station-action and number 14 no stopped-outside, number 15 no break-in-suspicion, number 16 no autostart-added and root-access-added, number 17 no program-changed, number 18 no system-files-changed and number 19 no break-in-reaction; all are still read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 20
 )
 
-var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}
+var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19}
 
 // The events each format added to the channels of the host.
 var (
@@ -37,6 +37,7 @@ var (
 	format17Events = []string{EventAutostartAdded, EventRootAccessAdded}
 	format18Events = []string{EventProgramChanged}
 	format19Events = []string{EventSystemFilesChanged}
+	format20Events = []string{EventBreakInReaction}
 )
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
@@ -143,16 +144,21 @@ func upgradeHostDocFrom10(d settingsDoc, had []string) settingsDoc {
 		d.Schema = 15
 	}
 	if d.Schema == 15 {
-		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(slices.Concat(format16Events, format17Events, format18Events, format19Events)), format16Events...), 16
+		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(slices.Concat(format16Events, format17Events, format18Events, format19Events, format20Events)), format16Events...), 16
 	}
 	if d.Schema == 16 {
-		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(slices.Concat(format17Events, format18Events, format19Events)), format17Events...), 17
+		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(slices.Concat(format17Events, format18Events, format19Events, format20Events)), format17Events...), 17
 	}
 	if d.Schema == 17 {
-		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(slices.Concat(format18Events, format19Events)), format18Events...), 18
+		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(slices.Concat(format18Events, format19Events, format20Events)), format18Events...), 18
 	}
 	if d.Schema == 18 {
-		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(format19Events), format19Events...), 19
+		d.Channels, d.Schema = withHostEvents(d.Channels, hostEventsWithout(slices.Concat(format19Events, format20Events)), format19Events...), 19
+	}
+	if d.Schema == 19 {
+		// Not only for a channel with every event: who wants to know of a suspicion must know what was done about it.
+		d = addEventsFor(d, EventBreakInSuspicion, format20Events...)
+		d.Schema = 20
 	}
 	return d
 }

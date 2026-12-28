@@ -1,0 +1,17 @@
+[Unit]
+Description=qhost reaction to a suspicion of a break-in, socket
+
+[Socket]
+ListenStream=/run/qhost-break-in-reaction.sock
+Accept=yes
+# Only the user of the host service and root may connect; the reaction checks the caller again and believes nothing it
+# says.
+SocketUser=qhost
+SocketGroup=qhost
+SocketMode=0600
+MaxConnections=4
+# Stopping the socket, as the uninstall does, removes its file too.
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

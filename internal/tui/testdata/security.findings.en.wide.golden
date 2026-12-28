@@ -2,7 +2,7 @@
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- clear suspicion • compare programs • search • menu • reload • quit • back                               actions • help 
+ clear suspicion • compare programs • automatic reaction • search • menu • reload • quit • back          actions • help 
 ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │     ⚠ The last comparison of the program files is incomplete.                                                        │
 │     Run of 2026-10-27 03:10: some programs could not be read.                                                        │
@@ -32,7 +32,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+  Automatic reaction: off.                                                                                              
                                                                                                                         
   BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by fail2ban)                                  
                                                                                                                         

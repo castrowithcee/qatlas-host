@@ -132,3 +132,17 @@ func TestWithoutLogindOnlyALoginOverSSHIsCertain(t *testing.T) {
 		t.Error("nobody knows the own address, and one was not refused")
 	}
 }
+
+// A unit that qhost runs by itself has no login of its own, so none of the logins there stops it.
+func TestNobodyBehindAChangeOwnsNoLogin(t *testing.T) {
+	w := newSessionWorld(t)
+	h := w.host(1)
+	addr := netip.MustParseAddr("198.51.100.66")
+	if h.refuseOwnAddress(t.Context(), addr) == nil || h.refuseOwnSession(t.Context(), "66", w.sessions) == nil {
+		t.Fatal("without a known person every login may be an own one")
+	}
+	h.Nobody = true
+	if err := errors.Join(h.refuseOwnAddress(t.Context(), addr), h.refuseOwnSession(t.Context(), "66", w.sessions)); err != nil {
+		t.Error(err)
+	}
+}

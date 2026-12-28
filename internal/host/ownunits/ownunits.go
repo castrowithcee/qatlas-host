@@ -19,6 +19,8 @@ const (
 	StationRunner = "qhost-station-runner"
 	// StationRunnerNet is the same with network, for the orders that install packages or a recipe.
 	StationRunnerNet = "qhost-station-runner-net"
+	// BreakInReaction is the template that answers one suspicion of a break-in; its socket has the same name.
+	BreakInReaction = "qhost-break-in-reaction"
 	// ProgramCheck compares the installed programs with their packages; its timer has the same name, and so has its
 	// instance of HeavyTurn.
 	ProgramCheck = "qhost-program-check"

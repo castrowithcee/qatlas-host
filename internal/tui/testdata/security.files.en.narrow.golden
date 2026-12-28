@@ -2,7 +2,7 @@
   Overview Host[Security]Backups Monitoring Software Network Deployment Settings
    Assessment   SSH   Firewall  (Unusual activity)  First setup                 
 ────────────────────────────────────────────────────────────────────────────────
- mark known • check system files • search • menu • back          actions • help 
+ mark known • check system files • automatic reaction • back     actions • help 
   TIME              WHAT HAPPENED           USER   FROM OR DETAIL   KNOWN PLACE 
   ───────────────────────────────────────────────────────────────────────────── 
 > 2026-10-30 09:45  changed system files           /etc (2 files)              ▐
@@ -10,9 +10,9 @@
                       file                         /etc/demo.conf              ▐
   2026-10-29 02:00  new system files               /usr/local/bin…             ▐
                       file                         /usr/local/bin…             ▐
-                                                   and 6 more fil…             ▐
+                                                   and 6 more fil…             ▕
   2026-10-30 09:05  many failed logins             203.0.113.9 12…  no         ▕
-  2026-10-30 08:40  login from a new place  ben    198.51.100.7     no         ▕
+  Automatic reaction: off.                                                      
                                                                                 
   changed system files: /etc (2 files)                                          
                                                                                 

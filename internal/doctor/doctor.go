@@ -110,7 +110,7 @@ func New(env Env) (*kit.Registry, error) {
 		registerHostService,
 		registerHelper,
 		registerProgramCheck, registerFileCheck,
-		registerStationRunner,
+		registerStationRunner, registerBreakInReaction,
 		registerHostJournal,
 		registerHostVault,
 		registerDeployService, registerInstances, registerHook, registerEvents, registerStationChannels, registerEngines, registerFolders, registerOwners, registerSELinux, registerAgentRisk, registerTransitions, registerDeployState, registerDeployLimits, registerDeployCredentials, registerBinary,

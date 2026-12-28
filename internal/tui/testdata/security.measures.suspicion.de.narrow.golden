@@ -16,9 +16,9 @@
   ZEIT              WAS GESCHAH        BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
   ───────────────────────────────────────────────────────────────────────────── 
   2026-10-30 09:30  EINBRUCHSVERDACHT  deploy    203.0.113.9 (v…               ▐
-                    Vorschlag                    Konto deploy s…               ▕
-                    Vorschlag                    Sitzung von de…               ▕
-                                                                                
-  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen       
-  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht  
-  die Programmdateien einmal am Tag.                                            
+                    Vorschlag                    Konto deploy s…               ▐
+                    Vorschlag                    Sitzung von de…               ▐
+  2026-10-30 09:40  neuer Dienst ode…  root      /etc/systemd/s…               ▕
+  2026-10-30 03:00  Programm verände…            /usr/bin/demo …               ▕
+  2026-10-29 11:00  neuer Cronjob      ben       /etc/cron.d/de…               ▕
+  Automatische Reaktion: aus.                                                   

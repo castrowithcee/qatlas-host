@@ -914,6 +914,11 @@ scenario_root_helper() {
 	[ "$(docker exec "$host" systemctl is-active qhost-station-runner-net.socket)" = active ] || fail 'the socket of the station runner with network is not active after the update'
 	[ "$(docker exec "$host" systemctl is-enabled qhost-station-runner-net.socket)" = enabled ] || fail 'the socket of the station runner with network is not enabled'
 	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-station-runner-net.sock)" = qhost:qhost:600 ] || fail 'the socket of the station runner with network is not of qhost alone'
+	[ "$(docker exec "$host" systemctl is-active qhost-break-in-reaction.socket)" = active ] || fail 'the socket of the reaction to a break-in is not active after the update'
+	[ "$(docker exec "$host" systemctl is-enabled qhost-break-in-reaction.socket)" = enabled ] || fail 'the socket of the reaction to a break-in is not enabled'
+	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-break-in-reaction.sock)" = qhost:qhost:600 ] || fail 'the socket of the reaction to a break-in is not of qhost alone'
+	out=$(as_admin 'qhost --output json host security reaction show 2>&1') || fail "host security reaction show failed: $out"
+	[ "$(printf '%s' "$out" | jq -r '.reaction')" = off ] || fail "the automatic reaction is not off after the update: $out"
 	if docker exec "$host" test -e /etc/qhost/station-permissions.json; then fail 'the update permits a control station something'; fi
 	if helper_raw "$admin" '{"task":"ssh-keys"}' >/dev/null 2>&1; then fail 'a user outside root and qhost reached the root helper'; fi
 

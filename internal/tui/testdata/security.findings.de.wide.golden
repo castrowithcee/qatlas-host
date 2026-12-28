@@ -2,7 +2,7 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
    Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung                                                       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Verdacht klären • Programme vergleichen • Suchen • Menü • Neu laden • Beenden • Zurück                Aktionen • Hilfe 
+ Verdacht klären • Programme vergleichen • automatische Reaktion • Suchen • Menü • Zurück              Aktionen • Hilfe 
 ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │     ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.                                                    │
 │     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht lesen.                                             │
@@ -32,7 +32,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+  Automatische Reaktion: aus.                                                                                           
                                                                                                                         
   EINBRUCHSVERDACHT deploy: 203.0.113.9 (vorher 14 fehlgeschlagene Anmeldungen, gesperrt durch fail2ban)                
                                                                                                                         

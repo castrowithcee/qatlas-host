@@ -4,7 +4,7 @@ keywords: [sudo, Änderung, Befehl, Bestätigung, Journal, rückgängig]
 ---
 # Änderung mit sudo
 
-Diese Frage kommt vor jeder Änderung am Host. Sie zeigt einen Satz dazu, was sich ändert, ob die Änderung ins Journal geht und sich rückgängig machen lässt, und die genauen Befehle, die mit root-Rechten laufen. Nichts läuft ohne deine Bestätigung.
+Diese Frage kommt vor jeder Änderung am Host, die du startest. Die einzige Ausnahme ist die automatische Reaktion unter Sicherheit > Auffälligkeiten, die ohne Rückfrage handelt, solange du sie eingeschaltet hast. Sie zeigt einen Satz dazu, was sich ändert, ob die Änderung ins Journal geht und sich rückgängig machen lässt, und die genauen Befehle, die mit root-Rechten laufen. Nichts läuft ohne deine Bestätigung.
 
 - {yes} übergibt das Terminal an sudo, das selbst nach deinem Passwort fragt. Der Befehl prüft dann jede Regel erneut.
 - {no} bricht ab. Alles, was die Änderung gebraucht hätte, etwa ein getipptes Passwort, wird gelöscht.

@@ -2,7 +2,7 @@
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
    Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- mark known • check system files • search • menu • reload • quit • back                                  actions • help 
+ mark known • check system files • automatic reaction • search • menu • reload • quit • back             actions • help 
   TIME              WHAT HAPPENED           USER   FROM OR DETAIL            KNOWN PLACE                                
   ──────────────────────────────────────────────────────────────────────────────────────                                
 > 2026-10-30 09:45  changed system files           /etc (2 files)                                                       
@@ -30,7 +30,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+  Automatic reaction: off.                                                                                              
                                                                                                                         
   changed system files: /etc (2 files)                                                                                  
                                                                                                                         

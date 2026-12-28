@@ -33,6 +33,24 @@ func (s *Store) Origin(ctx context.Context, address string) (seen, known bool, e
 	return err == nil, k == 1, err
 }
 
+// KnownOrigins returns the addresses of the known origins.
+func (s *Store) KnownOrigins(ctx context.Context) ([]string, error) {
+	rows, err := s.db.QueryContext(ctx, "SELECT address FROM origin WHERE known = 1 ORDER BY address")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []string{}
+	for rows.Next() {
+		var a string
+		if err := rows.Scan(&a); err != nil {
+			return nil, err
+		}
+		out = append(out, a)
+	}
+	return out, rows.Err()
+}
+
 // SeeOrigin records a login from the address at the time: a new origin gets known, an old one keeps its state.
 func (s *Store) SeeOrigin(ctx context.Context, address string, at time.Time, known bool) error {
 	k := 0

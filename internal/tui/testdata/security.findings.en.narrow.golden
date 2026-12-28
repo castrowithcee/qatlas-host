@@ -2,7 +2,7 @@
   Overview Host[Security]Backups Monitoring Software Network Deployment Settings
    Assessment   SSH   Firewall  (Unusual activity)  First setup                 
 ────────────────────────────────────────────────────────────────────────────────
- clear suspicion • compare programs • search • menu • back       actions • help 
+ clear suspicion • compare programs • back                       actions • help 
 ╭──────────────────────────────────────────────────────────────────────────────╮
 │     ⚠ The last comparison of the program files is incomplete.                │
 │     Run of 2026-10-27 03:10: some programs could not be read.                │
@@ -16,9 +16,9 @@
   TIME              WHAT HAPPENED           USER    FROM OR DETAIL  KNOWN PLACE 
   ───────────────────────────────────────────────────────────────────────────── 
 > 2026-10-30 09:30  BREAK-IN SUSPECTED      deploy  203.0.113.9 (…             ▐
-  2026-10-30 09:40  new service or timer    root    /etc/systemd/…             ▐
+  2026-10-30 09:40  new service or timer    root    /etc/systemd/…             ▕
   2026-10-30 03:00  program changed                 /usr/bin/demo…             ▕
-  2026-10-29 11:00  new cron job            ben     /etc/cron.d/d…             ▕
+  Automatic reaction: off.                                                      
                                                                                 
   BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by    
   fail2ban)                                                                     

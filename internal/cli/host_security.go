@@ -9,12 +9,13 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 )
 
-func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+func newHostSecurityCommand(program *cobracli.Program, secrets *redact.Redactor, state *notRunning) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "security",
 		Short: "Show what the security watch of the host service found, mark an origin or a finding as known or clear a suspicion",
@@ -38,6 +39,9 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 			"that neither an update nor qhost made as system-files-changed, one row for a folder with the ID of the group and one\n" +
 			"for each of its first files, and the last run as file-check. accept takes a file (f12) or a group (g3) into the stored\n" +
 			"state, and check-files starts the look now. The stored state is on this host, so root can change it too.\n" +
+			"reaction shows and switches the automatic reaction: with it on, Qatlas Host ends the login of a suspicion and blocks its\n" +
+			"address for a while without asking. It is off until an administrator switches it on. show then lists what it did in the\n" +
+			"rows reaction, with the change that lifts a block.\n" +
 			"show needs no sudo for an administrator in the group qhost; known, clear, accept, check and check-files need sudo.",
 	}
 	var limit int
@@ -68,7 +72,7 @@ func newHostSecurityCommand(program *cobracli.Program, state *notRunning) *cobra
 				{Name: "address", Value: res.Address}, {Name: "changed", Value: res.Changed}}})
 		},
 	}
-	group.AddCommand(show, known, newHostSecurityClearCommand(program, state), newHostSecurityAcceptCommand(program, state), newHostSecurityCheckCommand(program), newHostSecurityCheckFilesCommand(program))
+	group.AddCommand(show, known, newHostSecurityClearCommand(program, state), newHostSecurityAcceptCommand(program, state), newHostSecurityCheckCommand(program), newHostSecurityCheckFilesCommand(program), newHostSecurityReactionCommand(program, secrets))
 	return group
 }
 

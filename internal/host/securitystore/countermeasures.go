@@ -3,6 +3,8 @@ package securitystore
 import (
 	"context"
 	"encoding/json"
+	"strconv"
+	"strings"
 	"time"
 )
 
@@ -16,8 +18,33 @@ type Countermeasure struct {
 	Suspicion int64
 	Action    string
 	Args      []string
-	// Proposal is the ID of the proposal, empty while it waits to be made, or NotProposable.
+	// Proposal is the ID of the proposal, empty while it waits to be made, NotProposable, or what Reacted returns.
 	Proposal string
+}
+
+const reactedPrefix = "reacted "
+
+// Reacted is the Proposal of a countermeasure that qhost took by itself: its entry in the journal of the host changes and,
+// for a block, its end.
+func Reacted(journalID string, until time.Time) string {
+	end := int64(0)
+	if !until.IsZero() {
+		end = until.Unix()
+	}
+	return reactedPrefix + journalID + " " + strconv.FormatInt(end, 10)
+}
+
+// Reaction takes what Reacted wrote apart; ok is false for a countermeasure qhost did not take by itself.
+func (c Countermeasure) Reaction() (journalID string, until time.Time, ok bool) {
+	rest, ok := strings.CutPrefix(c.Proposal, reactedPrefix)
+	if !ok {
+		return "", time.Time{}, false
+	}
+	journalID, end, _ := strings.Cut(rest, " ")
+	if n, err := strconv.ParseInt(end, 10, 64); err == nil && n > 0 {
+		until = time.Unix(n, 0).UTC()
+	}
+	return journalID, until, true
 }
 
 // FollowSuspicion takes the session of a further login of the account and address of x over into their open suspicion.

@@ -1,8 +1,8 @@
 ---
 title: Unusual activity
 order: 13
-keywords: [unusual activity, countermeasure, proposal, block address, lock account, end session, anomalies, break-in, suspicion, clear, finding, service, cron, root account, preload, program files, compare, AIDE, system files, changed files, accept, login, new place, origin, known, root, failed logins, administrator, ssh key, port, sudo]
-screens: ["security/anomalies", "title:title.known", "title:title.anoclear", "title:title.anoaccept", "title:title.anocheck", "title:title.anofiles"]
+keywords: [unusual activity, automatic reaction, countermeasure, proposal, block address, lock account, end session, anomalies, break-in, suspicion, clear, finding, service, cron, root account, preload, program files, compare, AIDE, system files, changed files, accept, login, new place, origin, known, root, failed logins, administrator, ssh key, port, sudo]
+screens: ["security/anomalies", "title:title.known", "title:title.anoclear", "title:title.anoaccept", "title:title.anocheck", "title:title.anofiles", "title:title.anoreaction"]
 ---
 # Unusual activity
 
@@ -20,7 +20,7 @@ Marking a file or a group as known takes exactly the content that was seen into 
 
 ## What you can do about a suspected break-in
 
-Under a suspicion stand the countermeasures that Qatlas Host proposes, in the order they are best applied, each with its state. Nothing runs without your confirmation. There are four:
+Under a suspicion stand the countermeasures that Qatlas Host proposes, in the order they are best applied, each with its state. No proposal runs without your confirmation; the only thing that acts by itself is the automatic reaction, and only while you switched it on (see below). There are four:
 
 - **End the session**: cuts off that one login and every program it started, also one left running in the background such as tmux. It does not lock the account, and the person can log in again. It cannot be undone.
 - **Block the address**: fail2ban or CrowdSec refuses the address for 24 hours, and it can be taken back. A login that is open from there loses its connection, but its programs may go on until you end the session. The same person can come from another address.
@@ -29,7 +29,19 @@ Under a suspicion stand the countermeasures that Qatlas Host proposes, in the or
 
 What Qatlas Host does not propose is named under the marked suspicion with the reason. Without fail2ban and CrowdSec nothing can block an address; {recipeinstall} installs fail2ban.
 
-You cannot lock yourself out: the address your own login came from is not blocked and your own session is not ended. The account of the last administrator who can still log in is not locked, and their last keys are not removed. A new key does not count as a way in, because it may belong to the attacker. If you run this inside tmux, Qatlas Host cannot tell which login you are using, so it treats all of your sessions as your own and ends none of them. Log in again without tmux to end one of them.
+With these proposals you cannot lock yourself out: the address your own login came from is not blocked and your own session is not ended. The account of the last administrator who can still log in is not locked, and their last keys are not removed. A new key does not count as a way in, because it may belong to the attacker. If you run this inside tmux, Qatlas Host cannot tell which login you are using, so it treats all of your sessions as your own and ends none of them. Log in again without tmux to end one of them.
+
+## Automatic reaction
+
+The line under the list says whether the automatic reaction is on and how long it blocks an address. It is off until an administrator switches it on; an update never switches it on. With it on, Qatlas Host answers a suspicion of a break-in after a login over SSH by itself, at once and without asking: it ends exactly that login and blocks its address for the chosen time, 1 hour at first and at most 24 hours. That needs fail2ban or CrowdSec for the block. Accounts and SSH keys stay as they are, and their proposals wait for you.
+
+It can lock out an administrator too, for example after many mistyped passwords. Mark your own addresses as known first ({known}). Known addresses and those of the host itself are never hit, and there are at most 10 reactions in an hour, after that only messages and proposals.
+
+What was done stands below the suspicion as a row "done by itself". A block ends by itself. To lift it earlier, undo its entry on Host > Changes; the marked row names it. A session that was ended does not come back, but the person can log in again. The event break-in-reaction tells your notification channels, and Host > Changes marks these changes as made by Qatlas Host itself.
+
+If the page says that the setting cannot be read, Qatlas Host does not react by itself meanwhile and the switch is not offered.
+
+- {edit} switches the reaction on or off and changes the time of the block. It asks first and runs with sudo.
 
 - {approve} on a suspicion runs all of its open proposals after one question; on the row of one proposal it runs only that one. One that a safety rule refuses changes nothing, and the others still run.
 

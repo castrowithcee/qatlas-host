@@ -9,6 +9,8 @@ func securityMessage(ev Event) (string, []string) {
 	switch ev.Type {
 	case EventBreakInSuspicion:
 		return "Host: suspicion of a break-in from " + ev.Address, breakInText(ev, when)
+	case EventBreakInReaction:
+		return reactionMessage(ev)
 	case EventAutostartAdded:
 		return "Host: new program that starts by itself for " + ev.User, []string{
 			"A new or changed service, timer or cron job runs a program for the account " + ev.User + ", and neither a package nor qhost brought it: " + ev.Detail,
@@ -71,7 +73,12 @@ func breakInText(ev Event, when string) []string {
 		if ev.Proposals == 1 {
 			n = "1 countermeasure is"
 		}
-		text = append(text, n+" ready as proposals. Nothing runs until you approve it in Overview > Proposals, one by one or several together. "+
+		until := "Nothing runs until you approve it in Overview > Proposals"
+		if ev.Reacting {
+			until = "The automatic reaction is on: Qatlas Host now ends this login and blocks the address by itself, and a second message says how that " +
+				"went. Everything else runs only when you approve it in Overview > Proposals"
+		}
+		text = append(text, n+" ready as proposals. "+until+", one by one or several together. "+
 			"On the command line qhost host security show lists them, and sudo qhost host apply --proposal <id> applies one.")
 	}
 	if ev.NoBlockingTool {

@@ -93,7 +93,7 @@ func TestHostChannelOfFormat15GetsBreakInSuspicionOnUpdate(t *testing.T) {
 
 func TestHostChannelOfFormat16GetsPersistenceEventsOnUpdate(t *testing.T) {
 	dir := t.TempDir()
-	all, err := json.Marshal(hostEventsWithout([]string{EventAutostartAdded, EventRootAccessAdded, EventProgramChanged, EventSystemFilesChanged}))
+	all, err := json.Marshal(hostEventsWithout([]string{EventAutostartAdded, EventRootAccessAdded, EventProgramChanged, EventSystemFilesChanged, EventBreakInReaction}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,7 +116,7 @@ func TestHostChannelOfFormat16GetsPersistenceEventsOnUpdate(t *testing.T) {
 
 func TestHostChannelOfFormat17GetsProgramChangedOnUpdate(t *testing.T) {
 	dir := t.TempDir()
-	all, err := json.Marshal(hostEventsWithout([]string{EventProgramChanged, EventSystemFilesChanged}))
+	all, err := json.Marshal(hostEventsWithout([]string{EventProgramChanged, EventSystemFilesChanged, EventBreakInReaction}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -139,7 +139,7 @@ func TestHostChannelOfFormat17GetsProgramChangedOnUpdate(t *testing.T) {
 
 func TestHostChannelOfFormat18GetsSystemFilesChangedOnUpdate(t *testing.T) {
 	dir := t.TempDir()
-	all, err := json.Marshal(hostEventsWithout([]string{EventSystemFilesChanged}))
+	all, err := json.Marshal(hostEventsWithout([]string{EventSystemFilesChanged, EventBreakInReaction}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -154,6 +154,25 @@ func TestHostChannelOfFormat18GetsSystemFilesChangedOnUpdate(t *testing.T) {
 	}
 	if got := eventsOf(t, s, "all"); !slices.Contains(got, EventSystemFilesChanged) {
 		t.Errorf("all = %v", got)
+	}
+	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{EventLoginNewOrigin}) {
+		t.Errorf("some = %v", got)
+	}
+}
+
+func TestHostChannelOfFormat19GetsBreakInReactionWithTheSuspicions(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(`{"schema":19,"channels":[`+
+		`{"name":"suspicions","type":"telegram","chat_id":"-1001","events":["break-in-suspicion"],"report":"off"},`+
+		`{"name":"some","type":"telegram","chat_id":"-1002","events":["login-new-origin"],"report":"off"}]}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s, err := OpenHostSettings(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := eventsOf(t, s, "suspicions"); !slices.Equal(got, []string{EventBreakInSuspicion, EventBreakInReaction}) {
+		t.Errorf("suspicions = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{EventLoginNewOrigin}) {
 		t.Errorf("some = %v", got)

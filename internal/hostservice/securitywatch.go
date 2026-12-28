@@ -11,6 +11,9 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
+	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/breakin"
+	"github.com/castrowithcee/qatlas-host/internal/host/breakinrun"
 	"github.com/castrowithcee/qatlas-host/internal/host/filecheck"
 	"github.com/castrowithcee/qatlas-host/internal/host/loginsession"
 	"github.com/castrowithcee/qatlas-host/internal/host/persistence"
@@ -31,7 +34,7 @@ const (
 	securityInterval = time.Minute
 	// failThreshold failed logins from one address within failWindow are reported once. An admin mistyping a
 	// password a few times stays below it, a script guessing passwords does not.
-	failThreshold = 10
+	failThreshold = breakin.MinFailures
 	failWindow    = 10 * time.Minute
 	// ephemeralUDPPort is where the ports of UDP clients begin (the default range of Linux). A client socket that
 	// is bound and not connected looks like a listener, so those ports are not news.
@@ -83,6 +86,10 @@ type securityHooks struct {
 	// suspicion.
 	Sessions func(ctx context.Context) ([]loginsession.Session, error)
 	WaysIn   func(ctx context.Context) (roothelper.Admins, error)
+	// Reaction reads whether a suspicion is answered without a person and React hands one to the reaction, which runs as
+	// root. Nil means never.
+	Reaction func() (breakin.Setting, error)
+	React    func(ctx context.Context, o breakinrun.Order) (breakinrun.Outcome, error)
 	// Line is the line of heavy tasks the report takes its turn in; nil takes none.
 	Line *heavy.Line
 }
@@ -113,6 +120,11 @@ type securityWatch struct {
 	// proposals keeps the countermeasures that the watch proposes; nil proposes none. recordOwn writes the action log.
 	proposals *proposals.Store
 	recordOwn func(action string, start time.Time)
+	// recordChange writes a change of the reaction to the action log, and knownPath is the list of the known addresses
+	// that the reaction reads.
+	recordChange func(f auditlog.Fields, start time.Time, code string)
+	knownPath    string
+	knownMu      sync.Mutex
 	// settled says that no suspicion is open and none left an open proposal behind.
 	settled bool
 	// gaps are the countermeasures not proposed, by suspicion, as the last look left them.
@@ -182,27 +194,6 @@ func (w *securityWatch) baselined(ctx context.Context, src string) bool {
 
 func (w *securityWatch) setBaselined(ctx context.Context, src string) {
 	w.warn("store", "the security store cannot be written", w.store.SetMeta(ctx, "baseline."+src, 1))
-}
-
-// report stores an anomaly and then sends its event: a restart between the two steps loses a report rather than
-// sending it twice. A suspicion is stored already, in its own table.
-func (w *securityWatch) report(ctx context.Context, a securitystore.Anomaly) {
-	if a.Kind != securitystore.KindBreakInSuspicion {
-		var err error
-		a, err = w.store.Add(ctx, a)
-		w.warn("store", "the security store cannot be written", err)
-	}
-	if w.submit == nil {
-		return
-	}
-	ev := notifier.Event{Type: a.Kind, User: a.User, Address: a.Address, Detail: a.Detail, Count: a.Count, Time: a.Time,
-		Subject: notifier.Subject{Area: "security", Name: a.Kind + " " + a.Address + a.User + a.Detail}}
-	if a.Kind == securitystore.KindBreakInSuspicion {
-		// The message says that the proposals are ready, so they are made before it goes out.
-		w.answer(ctx)
-		ev.Proposals, ev.NoBlockingTool = w.readyAnswers(a.ID)
-	}
-	w.submit(ev)
 }
 
 // lookAuth reads the logins since the cursor, a second and the number of events of that second already handled,
@@ -316,7 +307,7 @@ func cmpErr(errs ...error) error {
 // handleLogin learns from one login and returns what it reports. With quiet it only learns, with learn it raises no
 // suspicion of a break-in.
 func (w *securityWatch) handleLogin(ctx context.Context, e roothelper.AuthEvent, seq int64, quiet, learn bool) []securitystore.Anomaly {
-	key, isAddress := originKey(e.From)
+	key, isAddress := breakin.OriginKey(e.From)
 	if isAddress {
 		e.From = key
 	}

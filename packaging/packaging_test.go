@@ -140,6 +140,37 @@ func TestStationRunnerUnitsOpenAsLittleAsTheRunnerNeeds(t *testing.T) {
 	}
 }
 
+// The reaction is root for a suspicion that a service without root names. It reaches nothing but this host, writes the jail
+// of the block and the database of CrowdSec beside its own two folders, and keeps the one capability nft needs to read.
+func TestBreakInReactionUnitsOpenAsLittleAsTheBlockingToolsAllow(t *testing.T) {
+	socket, service := unitLines(BreakInReactionSocketUnit), unitLines(BreakInReactionServiceUnit)
+	for _, want := range []string{"ListenStream=/run/qhost-break-in-reaction.sock", "Accept=yes", "SocketUser=qhost", "SocketGroup=qhost", "SocketMode=0600"} {
+		if !socket[want] {
+			t.Errorf("the socket has no %s", want)
+		}
+	}
+	for _, want := range []string{"ExecStart=/usr/local/bin/qhost break-in-reaction", "StandardInput=socket", "StandardError=journal", "CapabilityBoundingSet=CAP_NET_ADMIN",
+		"NoNewPrivileges=yes", "ProtectSystem=strict", "ProtectHome=yes", "IPAddressDeny=any", "IPAddressAllow=localhost", "SupplementaryGroups=qhost",
+		"StateDirectory=qhost-host/journal qhost-host/break-in-reactions", "StateDirectoryMode=0700", "SystemCallFilter=@system-service"} {
+		if !service[want] {
+			t.Errorf("the service has no %s", want)
+		}
+	}
+	var paths []string
+	for l := range service {
+		if strings.HasPrefix(l, "ReadWritePaths=") {
+			paths = append(paths, l)
+		}
+		if strings.HasPrefix(l, "User=") || strings.HasPrefix(l, "AmbientCapabilities=") {
+			t.Errorf("the service has %s", l)
+		}
+	}
+	slices.Sort(paths)
+	if want := []string{"ReadWritePaths=-/etc/fail2ban", "ReadWritePaths=-/var/lib/crowdsec/data"}; !slices.Equal(paths, want) {
+		t.Errorf("writable paths %q", paths)
+	}
+}
+
 // The runner with network runs package scripts as root, so what it keeps is little; what it leaves out has its reason in
 // the unit. A package run must not be ended in the middle, neither by needrestart nor by a shutdown.
 func TestStationRunnerWithNetworkKeepsWhatPackagesAllow(t *testing.T) {

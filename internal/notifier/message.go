@@ -57,6 +57,10 @@ type Event struct {
 	// tool is there to block its address.
 	Proposals      int
 	NoBlockingTool bool
+	// Reacting says that qhost now answers an EventBreakInSuspicion by itself, and Reaction, for EventBreakInReaction, how
+	// that went.
+	Reacting bool
+	Reaction *ReactionInfo
 	// Urgent sends the event at once, also to a channel that would collect its type.
 	Urgent bool
 	Count  int
@@ -163,6 +167,8 @@ type body struct {
 	Count   int    `json:"count,omitempty"`
 	// Proposals is set on break-in-suspicion.
 	Proposals int `json:"proposals,omitempty"`
+	// Reaction is set on break-in-reaction.
+	Reaction *ReactionInfo `json:"reaction,omitempty"`
 	// Backup is set on backup-failed and backup-done, Limit on resource-limit-near,
 	// Recurring on recurring-failure.
 	Backup    *BackupInfo    `json:"backup,omitempty"`
@@ -397,9 +403,9 @@ func webhookBody(ev Event) body {
 		resourceBody(&b, ev)
 	case EventResourceLimitNear, EventRecurringFailure:
 		b.Container, b.Resource, b.At = ev.Container, ev.Resource, utc(ev.Time)
-	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged, EventSystemFilesChanged:
+	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBreakInSuspicion, EventAutostartAdded, EventRootAccessAdded, EventProgramChanged, EventSystemFilesChanged, EventBreakInReaction:
 		b.User, b.Address, b.Detail, b.Count, b.At = ev.User, ev.Address, ev.Detail, ev.Count, utc(ev.Time)
-		b.Proposals = ev.Proposals
+		b.Proposals, b.Reaction = ev.Proposals, ev.Reaction
 	case EventSecurityAlert, EventSecurityFinding:
 		b.Issue, b.At = safeIssue(ev.Issue), utc(ev.Time)
 	case EventSecurityReport:

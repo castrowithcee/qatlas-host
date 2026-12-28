@@ -1,6 +1,6 @@
 ---
 title: Auffälligkeiten
-keywords: [Auffälligkeiten, Gegenmaßnahme, Vorschlag, Adresse sperren, Konto sperren, Sitzung beenden, Einbruch, Verdacht, klären, Fund, Dienst, Cronjob, Root-Konto, Programmdateien, vergleichen, AIDE, Systemdateien, geänderte Dateien, bestätigen, Anmeldung, neuer Ort, Herkunft, bekannt, root, fehlgeschlagene Anmeldungen, Administrator, SSH-Schlüssel, Port, sudo]
+keywords: [Auffälligkeiten, automatische Reaktion, Gegenmaßnahme, Vorschlag, Adresse sperren, Konto sperren, Sitzung beenden, Einbruch, Verdacht, klären, Fund, Dienst, Cronjob, Root-Konto, Programmdateien, vergleichen, AIDE, Systemdateien, geänderte Dateien, bestätigen, Anmeldung, neuer Ort, Herkunft, bekannt, root, fehlgeschlagene Anmeldungen, Administrator, SSH-Schlüssel, Port, sudo]
 ---
 # Auffälligkeiten
 
@@ -18,7 +18,7 @@ Eine Datei oder eine Gruppe als bekannt zu markieren heißt: Genau der gesehene 
 
 ## Was du bei einem Einbruchsverdacht tun kannst
 
-Unter einem Verdacht stehen die Gegenmaßnahmen, die Qatlas Host vorschlägt, in der Reihenfolge, in der sie am besten laufen, jede mit ihrem Stand. Ohne deine Bestätigung passiert nichts. Es gibt vier:
+Unter einem Verdacht stehen die Gegenmaßnahmen, die Qatlas Host vorschlägt, in der Reihenfolge, in der sie am besten laufen, jede mit ihrem Stand. Kein Vorschlag läuft ohne deine Bestätigung. Von selbst handelt nur die automatische Reaktion, und nur solange du sie eingeschaltet hast (siehe unten). Es gibt vier:
 
 - **Sitzung beenden**: trennt genau diese eine Anmeldung und alle Programme, die sie gestartet hat, auch solche, die im Hintergrund weiterlaufen, etwa tmux. Das Konto wird nicht gesperrt, und die Person kann sich erneut anmelden. Das lässt sich nicht rückgängig machen.
 - **Adresse sperren**: fail2ban oder CrowdSec weist die Adresse 24 Stunden lang ab, und das lässt sich zurücknehmen. Eine von dort offene Anmeldung verliert ihre Verbindung, ihre Programme laufen aber weiter, bis du die Sitzung beendest. Dieselbe Person kann von einer anderen Adresse kommen.
@@ -27,7 +27,19 @@ Unter einem Verdacht stehen die Gegenmaßnahmen, die Qatlas Host vorschlägt, in
 
 Was Qatlas Host nicht vorschlägt, steht mit dem Grund unter dem markierten Verdacht. Ohne fail2ban und CrowdSec kann nichts eine Adresse sperren; {recipeinstall} installiert fail2ban.
 
-Du kannst dich nicht selbst aussperren: Die Adresse deiner eigenen Anmeldung wird nicht gesperrt und deine eigene Sitzung nicht beendet. Das Konto des letzten Administrators, der sich noch anmelden kann, wird nicht gesperrt, und seine letzten Schlüssel werden nicht entfernt. Ein neuer Schlüssel zählt dabei nicht als Zugang, denn er kann dem Angreifer gehören. Läuft die Oberfläche in tmux, kann Qatlas Host nicht feststellen, welche Anmeldung du gerade benutzt. Dann gelten alle deine Sitzungen als deine eigenen, und keine davon wird beendet. Melde dich ohne tmux neu an, um eine davon zu beenden.
+Mit diesen Vorschlägen kannst du dich nicht selbst aussperren: Die Adresse deiner eigenen Anmeldung wird nicht gesperrt und deine eigene Sitzung nicht beendet. Das Konto des letzten Administrators, der sich noch anmelden kann, wird nicht gesperrt, und seine letzten Schlüssel werden nicht entfernt. Ein neuer Schlüssel zählt dabei nicht als Zugang, denn er kann dem Angreifer gehören. Läuft die Oberfläche in tmux, kann Qatlas Host nicht feststellen, welche Anmeldung du gerade benutzt. Dann gelten alle deine Sitzungen als deine eigenen, und keine davon wird beendet. Melde dich ohne tmux neu an, um eine davon zu beenden.
+
+## Automatische Reaktion
+
+Die Zeile unter der Liste sagt, ob die automatische Reaktion an ist und wie lange sie eine Adresse sperrt. Sie ist aus, bis ein Administrator sie einschaltet. Ein Update schaltet sie nie ein. Ist sie an, reagiert Qatlas Host auf einen Einbruchsverdacht nach einer Anmeldung über SSH selbst, sofort und ohne Rückfrage: Er beendet genau diese Anmeldung und sperrt ihre Adresse für die eingestellte Zeit, am Anfang 1 Stunde und höchstens 24 Stunden. Zum Sperren braucht es fail2ban oder CrowdSec. Konten und SSH-Schlüssel bleiben, wie sie sind, und die Vorschläge dazu warten auf dich.
+
+Das kann auch einen Administrator aussperren, etwa nach vielen falsch getippten Passwörtern. Markiere zuerst deine eigenen Adressen als bekannt ({known}). Bekannte Adressen und die des Hosts selbst trifft es nie, und es gibt höchstens 10 Reaktionen je Stunde, danach nur noch Meldungen und Vorschläge.
+
+Was getan wurde, steht unter dem Verdacht als Zeile „selbst getan“. Eine Sperre endet von selbst. Willst du sie früher aufheben, mach ihren Eintrag unter Host > Änderungen rückgängig. Die markierte Zeile nennt ihn. Eine beendete Sitzung kommt nicht zurück, die Person kann sich aber neu anmelden. Das Ereignis break-in-reaction meldet es an deine Benachrichtigungskanäle, und Host > Änderungen zeigt diese Änderungen als von Qatlas Host selbst gemacht.
+
+Sagt die Seite, dass die Einstellung nicht lesbar ist, reagiert Qatlas Host solange nicht selbst, und der Schalter wird nicht angeboten.
+
+- {edit} schaltet die Reaktion ein oder aus und ändert die Dauer der Sperre. Es fragt vorher und läuft mit sudo.
 
 - {approve} auf einem Verdacht führt nach einer Rückfrage alle seine offenen Vorschläge aus, auf der Zeile eines Vorschlags nur diesen. Lehnt eine Schutzregel einen ab, ändert er nichts, und die anderen laufen trotzdem.
 

@@ -6,7 +6,7 @@ screens: [host/changes]
 ---
 # Changes
 
-The list shows the latest changes of the host from its journal, newest first: time, who made it, the change in a sentence, the result and whether an undo is possible. Below it the marked entry shows its undo as a sentence and the exact commands.
+The list shows the latest changes of the host from its journal, newest first: time, who made it ("Qatlas Host itself" for a change the automatic reaction made, see Security > Unusual activity), the change in a sentence, the result and whether an undo is possible. Below it the marked entry shows its undo as a sentence and the exact commands.
 
 - {up} and {down} mark an entry, {search} filters the list.
 - {enter} asks to undo the marked change. The question shows the commands, {yes} runs them with sudo and {no} drops the undo.
