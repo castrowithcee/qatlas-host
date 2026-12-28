@@ -319,7 +319,7 @@ scenario_window_instances() {
 	[ "$(status_field started_at)" != "" ] || fail 'status does not answer after the damaged file'
 
 	step 'the window is moved away again'
-	window_far_away >/dev/null || fail 'cannot move the maintenance window out of the way'
+	out=$(window_far_away) || fail "cannot move the maintenance window out of the way: $out"
 }
 
 # scenario_tui drives the terminal interface of the running service the way an administrator does. demo-cache
