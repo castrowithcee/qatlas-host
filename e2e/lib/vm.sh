@@ -38,6 +38,12 @@ wait_vm() {
 	done
 }
 
+# ssh_reloaded waits for SSH after a reload, within which it starts anew and answers no login for a moment.
+ssh_reloaded() {
+	sleep 1
+	wait_vm 'SSH after its reload' 30 true
+}
+
 # vm_require stops when a tool of the VMs or of the arguments is missing, or KVM.
 vm_require() {
 	for tool in qemu-system-x86_64 qemu-img genisoimage go ssh scp ssh-keygen openssl curl sha256sum python3 "$@"; do

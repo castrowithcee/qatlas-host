@@ -77,12 +77,6 @@ answered() {
 	(umask 077 && python3 "$here/lib/answer.py" 240 "$@" >"$work/terminal" 2>&1)
 }
 
-# ssh_reloaded waits for SSH after a reload, within which it starts anew and answers no login for a moment.
-ssh_reloaded() {
-	sleep 1
-	wait_vm 'SSH after its reload' 30 true
-}
-
 # asked runs the command $1, which asks for a secret of the vault, at a terminal of the VM and answers with $2, which
 # holds the questions with their answers. $out is its standard output, which never reaches the terminal.
 asked() {
