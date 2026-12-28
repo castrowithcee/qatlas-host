@@ -139,6 +139,19 @@ label_type() {
 	vm "stat -c %C '$1'" | cut -d: -f3
 }
 
+# bind_stack_state prints why the stack web may not have written: its runs with the log of the last one, its containers,
+# its image and the ends of the journals of Docker and the deploy service.
+bind_stack_state() {
+	log 'state of the stack web, for the diagnosis:'
+	timeout 120 ssh -n -F "$work/ssh_config" vm "exec 2>&1
+		echo '--- stack and runs'; qhost stack check web; qhost stack runs web
+		run=\$(qhost stack runs web | grep -m 1 -o '[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}' | head -n 1)
+		echo \"--- log of the last run \${run:-(none)}\"; [ -z \"\$run\" ] || qhost stack log \"\$run\" | tail -n 60
+		echo '--- containers'; docker ps -a
+		echo '--- image $stack_image'; docker image inspect --format '{{.Id}} {{.RepoTags}}' $stack_image
+		for unit in docker qhost-deploy; do echo \"--- journal of \$unit\"; journalctl --no-pager -q -n 40 -u \"\$unit\"; done" || true
+}
+
 # bind_stack binds the stack folder with qhost source add, as an administrator does with sudo: a folder of files with
 # the stack web, whose container writes into its data folder. Under SELinux the preview names the label and the add
 # sets it, so the container, which Docker runs confined, may write there.
@@ -151,7 +164,10 @@ bind_stack() {
 	printf '%s' "$out" | grep -q 'SELinux is enforcing' || fail "the preview of source add does not name SELinux: $out"
 	printf '%s' "$out" | grep -q 'Set the SELinux label of the stack folder: semanage fcontext' ||
 		fail "source add did not set the SELinux label of the stack folder: $out"
-	wait_vm 'the stack to write into its bound folder' 240 "test -s $stacks/web/data/written"
+	(wait_vm 'the stack to write into its bound folder' 240 "test -s $stacks/web/data/written") || {
+		bind_stack_state >&2
+		exit 1
+	}
 	label=$(vm 'docker inspect --format "{{.ProcessLabel}}" $(docker ps -q --filter label=com.docker.compose.service=web)') ||
 		fail 'cannot read the label of the container of web'
 	case $label in *:container_t:*) ;; *) fail "the container of web does not run confined as container_t: $label" ;; esac
