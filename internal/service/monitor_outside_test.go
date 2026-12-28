@@ -695,6 +695,8 @@ func TestStopOutsideThroughTheEventStream(t *testing.T) {
 		for _, a := range []string{"kill", "stop", "die", "destroy"} {
 			r.send(s, webEvent("1", a, begin))
 		}
+		// one it ignores to know all were taken: a late one would call for another reading
+		r.send(s, webEvent("1", "exec_start: sh", begin))
 	}
 	stop(first)
 	r.waitFor("the settle wait", func() bool { return r.clock.count(eventSettle) == 1 })
