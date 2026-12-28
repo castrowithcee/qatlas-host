@@ -280,7 +280,7 @@ rg_attach() {
 	# The second kind is SFTP with a key; the form is set to a repository that exists.
 	rg_keys Down
 	rg_ui tui_next_choice
-	rg_has 'use an existing one' || fail 'the form of the target is not set to an existing repository'
+	rg_until 'the form set to an existing repository' 15 rg_has 'use an existing one'
 	rg_keys C-s
 	rg_until 'the access of the target' 15 rg_has "Backup target $rs_target"
 	rg_ui tui_type "git.$domain"
