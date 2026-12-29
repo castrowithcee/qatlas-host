@@ -122,10 +122,8 @@ func (m *Model) commandHints() []kittui.Hint {
 		hints = append(hints, kittui.Hint{Action: actPromote, Label: textKeyPromote})
 	}
 	hints = append(append(hints, m.removeHints()...), m.formKeyHints(hints)...)
-	if l := m.set.activeList(); l != nil && m.area == areaSettings && m.focus() == kittui.ZoneRows {
-		if _, ok := l.Selected(); ok {
-			hints = append(hints, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch})
-		}
+	if l := m.set.activeList(); l != nil && searchable(l) && m.area == areaSettings && m.focus() == kittui.ZoneRows {
+		hints = append(hints, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch})
 	}
 	return hints
 }
