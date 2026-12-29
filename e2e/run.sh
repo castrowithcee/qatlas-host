@@ -265,18 +265,26 @@ caddy_ref() {
 }
 
 # build_base builds a base image from base.Dockerfile with the docker build arguments $2..; it keeps the output
-# and shows its last lines only when the build fails, as the reason, before the failure $1.
+# and shows its last lines only when a build fails, as the reason. It tries again twice after a pause, because a
+# package mirror can be out of step with itself for a moment; finished steps come from the build cache. The failure
+# after the last try is $1.
 build_base() {
 	msg=$1
 	shift
 	out=$(mktemp "$tmp_base/$base-build.XXXXXX")
-	if docker build "$@" - <"$here/base.Dockerfile" >"$out" 2>&1; then
-		rm -f "$out"
-	else
+	for pause in 30 90 ''; do
+		if docker build "$@" - <"$here/base.Dockerfile" >"$out" 2>&1; then
+			rm -f "$out"
+			return 0
+		fi
 		tail -n 40 "$out" >&2
-		rm -f "$out"
-		fail "$msg"
-	fi
+		if [ -z "$pause" ]; then
+			rm -f "$out"
+			fail "$msg"
+		fi
+		log "$msg, trying again in $pause s"
+		sleep "$pause"
+	done
 }
 
 # pull_image pulls the image $1 and tries again twice after a short pause, because a registry can fail for a moment.
