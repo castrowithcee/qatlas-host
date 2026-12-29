@@ -10,7 +10,7 @@ import (
 )
 
 // Schedule reads the schedule as 'qhost schedule show' does. A schedule that cannot be read is the problem of the
-// answer, not an error, so the schedule page can say why.
+// answer, not an error, so the settings can say why.
 func (b *engineBackend) Schedule(_ context.Context) (tui.ScheduleInfo, error) {
 	s, _, err := schedule.Read(schedulePaths())
 	if err != nil {
