@@ -8,7 +8,7 @@
   ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ◌  │In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in   
  [▤] │der der Stack in einem Commit zum Ordner wird.                            
-  ⚙  │Ordner                                                                    
+     │Ordner                                                                    
      │ leer                                                                     
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -11,7 +11,7 @@
   ▸ ▦ Software            ││ Every backup saves: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes,              │
   ▸ ◌ Network             ││ /var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal, /usr/local,          │
   ▸ ▤ Deployment          ││ /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys, /var/lib/qhost-control-     │
-  ▸ ⚙ Settings            ││ propose/.ssh/authorized_keys. It also saves a description of the host (host.json: system, │
+                          ││ propose/.ssh/authorized_keys. It also saves a description of the host (host.json: system, │
                           ││ hardware, software, accounts, network and the setup of Qatlas Host, never a secret) and   │
                           ││ the list of installed packages. Of /usr/local it leaves out the files of Qatlas Host.     │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

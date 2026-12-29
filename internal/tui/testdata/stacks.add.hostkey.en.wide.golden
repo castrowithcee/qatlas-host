@@ -15,10 +15,10 @@
         Proposals        ▐│ ║ fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000 ║                            
         Credentials      ▐│ ║ folder: /srv/clone-example                                   ║                            
         Maintenance wind…▐│ ║                                                              ║                            
-        Notifications    ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
-        Webhooks         ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Notifications    ▕│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Webhooks         ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

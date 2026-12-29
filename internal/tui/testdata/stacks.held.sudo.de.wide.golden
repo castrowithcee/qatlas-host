@@ -15,10 +15,10 @@
         Vorschläge       ▐│    new-007                                                                                  
         Zugangsdaten     ▐│    new-008                                                                                  
         Wartungsfenster  ▐│    new-009                                                                                  
-        Benachrichtigung…▐│    new-010                                                                                  
-        Webhooks         ▐│    ... und 2 weitere                                                                        
-        Backups          ▐│                                                                                             
-        Limits           ▕│    $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest     
+        Benachrichtigung…▕│    new-010                                                                                  
+        Webhooks         ▕│    ... und 2 weitere                                                                        
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │    $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest     
   « Einklappen            │      digest-of-the-list --engine rootless:alice                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

@@ -8,7 +8,7 @@
   ▦  │      ben         1001   ben                                              
   ◌  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
   ▤  │  ║ ⚠ Delete the group backup-ops.                               ║        
-  ⚙  │> ║                                                              ║        
+     │> ║                                                              ║        
      │  ║ Runs with sudo, goes into the journal and can be undone.     ║        
      │  ║ $ groupdel backup-ops                                        ║        
      │  ║                                                              ║        
@@ -17,8 +17,8 @@
      │      users       100                                                     
      │      qhost       998    ada                                              
      │      docker      999    ada                                              
-     │      nogroup     65534  nobody                                           
-     │                                                                          
+─────│      nogroup     65534  nobody                                           
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

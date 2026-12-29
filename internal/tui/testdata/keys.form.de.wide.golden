@@ -24,7 +24,7 @@
         Webhooks    ║                         Aktion aus, jeweils über den Namen.                  ║                 ▾  
         Backups     ║     Seitenleiste        Klappt die Seitenleiste zu einem                   | ║─────────────────── 
         Limits      ║                         Streifen mit Icons ein oder wieder                   ║                    
-  ▸ ⚙ Einstellungen ║                         aus.                                                 ║                    
+                    ║                         aus.                                                 ║                    
                     ║     laufende Arbeit     Listet die laufende Arbeit und wie                F3 ║─────────────────── 
                     ║                         die letzte Arbeit endete.                            ║                    
                     ║     Meldungen           Zeigt die Meldungen mit ihren                      ! ║                    
@@ -40,8 +40,8 @@
                     ║                                                                              ║                    
                     ║ enter ausführen  esc/F4 Schließen                                            ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │    to[1]: "dev@example.test"                                                                
         Backups           │    type: "smtp"                                                                             
         Limits            │    user: "qd"                                                                               
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │  Wirkung bei Anwendung jetzt                                                                
                           │    Der Kanal würde angelegt, einen Kanal dieses Namens gibt es jetzt nicht. Der Vorschlag   
                           │    enthält keine geheimen Teile: Du gibst sie bei der Freigabe ein.                         
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

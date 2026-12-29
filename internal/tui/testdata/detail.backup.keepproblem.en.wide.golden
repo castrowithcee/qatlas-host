@@ -24,7 +24,7 @@
         Webhooks          │ 0_                                                                                  was: 3  
         Backups           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
         Limits            │ the newest backups kept, at least 1. Empty keeps 7 unless an age is set                     
-  ▸ ⚙ Settings            │ [!] Keep is a whole number of at least 1, or empty. Correct the field.                      
+                          │ [!] Keep is a whole number of at least 1, or empty. Correct the field.                      
                           │ Maximum age (days)                                                                          
                           │ 30                                                                                          
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

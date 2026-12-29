@@ -10,15 +10,15 @@
         Protokoll        ▐│                                                                                             
         Updates          ▐│                                                                                             
         Leitstellen      ▐│                                                                                             
-        Dienste          ▐│                                                                                             
-        Profile          ▐│                                                                                             
+        Dienste          ▕│                                                                                             
+        Profile          ▕│                                                                                             
   ▸ ▣ Sicherheit         ▕│                                                                                             
   ▸ ◈ Backups            ▕│                                                                                             
   ▸ ◷ Überwachung        ▕│                                                                                             
   ▸ ▦ Software           ▕│                                                                                             
   ▸ ◌ Netzwerk           ▕│                                                                                             
-  ▾ ▤ Deployment         ▕│                                                                                             
-        Stacks           ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

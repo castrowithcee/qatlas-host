@@ -8,7 +8,7 @@
   ▦  │  ╔═ restart ════════════════════════════════════════════════ × ═╗        
   ◌  │  ║ ⚠ Restart container example-cache (single container)?        ║r] (1)  
  [▤] │  ║                                                              ║4       
-  ⚙  │  ║ Stops the container as stop does, starts it again and waits  ║        
+     │  ║ Stops the container as stop does, starts it again and waits  ║        
      │  ║ up to a minute until it runs and, if it has a health check,  ║        
      │  ║ is healthy. Whatever it serves is unavailable meanwhile.     ║        
      │  ║ State: ok (running)                                          ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

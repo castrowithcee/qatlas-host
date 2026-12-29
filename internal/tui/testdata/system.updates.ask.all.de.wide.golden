@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║                            
   ▸ ◌ Netzwerk            │ ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║                            
   ▸ ▤ Deployment          │ ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║                            
-  ▸ ⚙ Einstellungen       │ ║ wartet sie bis zu 10 Minuten darauf.                         ║                            
+                          │ ║ wartet sie bis zu 10 Minuten darauf.                         ║                            
                           │ ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
                           │ ║ - demo-tools  2.0-1 -> 2.1-1                                 ║                            
                           │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -15,10 +15,10 @@
         Proposals        ▐│  [ ] ▸ Other files        /srv/stacks-example  1      ready                                 
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
-        Notifications    ▐│╭─ wiki ──────────────────────────────────────────────────────────────────── run under way ─╮
-        Webhooks         ▐││ /srv/stacks-example                                                                       │
-        Backups          ▐││ invented detail of run-active                                                             │
-        Limits           ▕││ N opens the folder, where a change is discarded and a conflict settled.                   │
+        Notifications    ▕│╭─ wiki ──────────────────────────────────────────────────────────────────── run under way ─╮
+        Webhooks         ▕││ /srv/stacks-example                                                                       │
+──────────────────────────││ invented detail of run-active                                                             │
+    ⚙ Settings            ││ N opens the folder, where a change is discarded and a conflict settled.                   │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                   ⠋ Run web-shop 19:00:30  ● uncommitted

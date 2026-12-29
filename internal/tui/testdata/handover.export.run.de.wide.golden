@@ -19,7 +19,7 @@
         Webhooks          │ ║ Hosts und hält das Archiv für die Leitstelle bereit. Weicht  ║ nur ein Lauf mit root      
         Backups           │ ║ der Vorschlag oder die Wirkung von dem ab, was du gelesen    ║an des Entfernens.          
         Limits            │ ║ hast, geschieht nichts. Der Fortschritt erscheint im         ║                            
-  ▸ ⚙ Einstellungen       │ ║ Terminal.                                                    ║                            
+                          │ ║ Terminal.                                                    ║                            
                           │ ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
                           │ ║   --confirm --expect-effect SHA256:effectfingerprintexample  ║                            
                           │ ║   --output json                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

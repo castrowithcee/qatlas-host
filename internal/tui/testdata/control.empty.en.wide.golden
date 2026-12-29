@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ add device  moves  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  No host is coupled to this control station. To couple one, open Host > Control stations and
-  ▸ ▣ Security           ▐│  choose 'pair with a host'. If another control station of yours is coupled already, A brings
-  ▸ ◈ Backups            ▐│  its hosts here.                                                                            
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
-  ▸ ◌ Network            ▐│  and changes nothing on its own.                                                            
-  ▸ ▤ Deployment         ▐│                                                                                             
-    ⌖[Control]           ▕│                                                                                             
+  ▸ ▣ Security           ▕│ add device  moves  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
+  ▸ ◈ Backups            ▕│  No host is coupled to this control station. To couple one, open Host > Control stations and
+  ▸ ◷ Monitoring         ▐│  choose 'pair with a host'. If another control station of yours is coupled already, A brings
+  ▸ ▦ Software           ▐│  its hosts here.                                                                            
+  ▸ ◌ Network            ▐│                                                                                             
+  ▸ ▤ Deployment         ▐│  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+    ⌖[Control]           ▐│  and changes nothing on its own.                                                            
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -15,7 +15,7 @@
   ▸ ▦ Software            │ ║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║ainer später                
   ▸ ◌ Netzwerk            │ ║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║achst du das wieder         
   ▸ ▤ Deployment          │ ║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║                            
-  ▸ ⚙ Einstellungen       │╭║                                                              ║────────────────────── 2 ─╮ 
+                          │╭║                                                              ║────────────────────── 2 ─╮ 
                           ││║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                          │ 
                           ││║ machen.                                                      ║                          │ 
                           │╰║ $ ufw allow '<port>/<protocol>' comment 'published by        ║──────────────────────────╯ 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,8 +1,9 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ + hinzufügen  entfernen  Zone  Menü  ⇄ Neu laden  ✕ Beenden             ↯ Aktionen  ⍰ Hilfe 
-  ▸ ▣ Sicherheit         ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
-  ▸ ◈ Backups            ▐│  abgefragt. n legt eine an.                                                                 
+  ▸ ◉ Übersicht          ▐│ + hinzufügen  entfernen  Zone  Menü  ⇄ Neu laden  ✕ Beenden             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
+  ▸ ▣ Sicherheit         ▐│  abgefragt. n legt eine an.                                                                 
+  ▸ ◈ Backups            ▐│                                                                                             
   ▸ ◷ Überwachung        ▐│                                                                                             
   ▸ ▦ Software           ▐│                                                                                             
   ▸ ◌ Netzwerk           ▐│                                                                                             
@@ -14,11 +15,10 @@
         Vorschläge       ▐│                                                                                             
        [Zugangsdaten]    ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▐│                                                                                             
-> ▸ ⚙ Einstellungen      ▐│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+>   ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

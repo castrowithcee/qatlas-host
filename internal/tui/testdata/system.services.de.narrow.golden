@@ -8,17 +8,17 @@
   ▦  │  qhost-hook.service  läuft           ja               von Qatlas Host v… 
   ◌  │  ssh.service         läuft           ja               OpenBSD Secure Sh… 
   ▤  │  demo-idle.service   gestoppt        nein             Demo idle service  
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+─────│                                                                          
   ⚙  │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

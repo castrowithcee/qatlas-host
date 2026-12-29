@@ -8,7 +8,7 @@
   ▦  ││ ║ ⚠ Refresh the list of available packages?                    ║       │
   ◌  │╰─║                                                              ║───────╯
   ▤  │  ║ The package manager asks the package sources, over the       ║grades. 
-  ⚙  │  ║ network, which updates exist. Nothing is installed. Its      ║        
+     │  ║ network, which updates exist. Nothing is installed. Its      ║        
      │  ║ output shows here while it runs. If another update is        ║        
      │  ║ running, it waits up to 10 minutes for it to finish.         ║        
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║──      
@@ -17,8 +17,8 @@
      │  ║                               > cancel <  [!yes, with sudo ] ║es      
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │  Note: the import broke off                                                                 
         Backups           │                                                                                             
         Limits            │  Waits for an administrator                                                                 
-  ▸ ⚙ Settings            │    An import broke off or nobody reported its end. Look at the stack shop on this host and  
+                          │    An import broke off or nobody reported its end. Look at the stack shop on this host and  
                           │    at its data. Then end the handover with the key shown below: it asks whether the stack   
                           │    runs rightly here or nothing of it is left.                                              
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

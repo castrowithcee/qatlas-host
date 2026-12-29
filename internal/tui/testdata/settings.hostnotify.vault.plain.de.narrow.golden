@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host-Kanäle     
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Zugangsdaten des Hosts liegen            │
-  ◈  ││       unverschlüsselt.                         │
-  ◷  ││     Zugangsdaten ohne Tresor: 2. $ richtet     │
-  ▦  ││     einen Tresor ein, der sie verschlüsselt.   │
-  ◌  ││     [ Tresor ($) ]                             │
-  ▤  │╰────────────────────────────────────────────────╯
- [⚙] │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL   
+  ◉  │ + hinzufügen  Schließen      ↯ Aktionen  ⍰ Hilfe 
+  ◎  │Einstellungen                                   × 
+  ▣  │ ⌕ Suchen…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ◷  │  ‹+1 Allgemein Zeitplan(Host-Kanäle)Speicher +1› 
+  ▦  │                                                  
+  ◌  │[ hinzufügen ]  [ ändern ]  [ Test senden ]       
+ [▤] │[ entfernen ]  [ Tresor ]                         
+     │                                                  
+     │╭────────────────────────────────────────────────╮
+     ││   ▸ ⚠ Zugangsdaten des Hosts liegen            │
+     ││       unverschlüsselt.                         │
+     │╰────────────────────────────────────────────────╯
+     │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL   
      │  ─────────────────────────────────────────────   
      │> host-hook  webhook  failed      täglich  -      
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  findings  1 warning                            ▐
   ◌  │                                                 ▐
  [▤] │╭─ Image versions ──────────────────────────────╮▐
-  ⚙  ││ APP_VERSION  example/app                      │▐
+     ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  update available            │▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Containers ──────────────────────────────────╮▐
@@ -57,8 +57,8 @@
      │╰───────────────────────────────────────────────╯▕
      │╭─ Functions ───────────────────────────────────╮▕
      ││ Deploy  works                                 │▕
-     ││   Compose starts the stack from compose.yaml  │▕
-     ││ Update  works, automatic                      │▕
+─────││   Compose starts the stack from compose.yaml  │▕
+  ⚙  ││ Update  works, automatic                      │▕
   »  ││   the maintenance window updates APP_VERSION  │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

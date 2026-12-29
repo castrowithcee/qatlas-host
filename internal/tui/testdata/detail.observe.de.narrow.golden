@@ -8,7 +8,7 @@
   ▦  │  Befunde      keine                             ▐
   ◌  │  Beobachtung  Update bbbbbbbbbbbb bis 12:00, no…▐
  [▤] │  Update       APP_VERSION von 1.0.0 auf 2.0.0   ▐
-  ⚙  │    Ein Ausfall bis zum Ende bekommt einen       ▐
+     │    Ein Ausfall bis zum Ende bekommt einen       ▐
      │    Neustart. Hält er an, rollt Qatlas Host das  ▐
      │    Update mit dem Backup zurück, und Daten seit ▐
      │    dem Update gehen dabei verloren. Nach dem    ▐
@@ -40,8 +40,8 @@
      ││ arbeitet.                                     │▕
      ││ Keine Freigaben für diesen Stack. z gibt eine │▕
      ││ Aktion darauf frei.                           │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Backups ─────────────────────────────────────╮▕
+─────│╰───────────────────────────────────────────────╯▕
+  ⚙  │╭─ Backups ─────────────────────────────────────╮▕
   »  ││ Keine Backups.                                │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:00

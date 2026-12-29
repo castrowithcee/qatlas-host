@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -51,10 +52,10 @@ func keys(k ...string) []string { return k }
 // The ways to the settings from the Stacks area: a section of the window on its first field, and a page, into whose
 // content tab leads from its entry in the sidebar.
 var (
-	toGeneral  = keys("tab:platform/general")
-	toLook     = keys("tab:platform/general", "pgup")
+	toGeneral  = keys("tab:platform/" + string(uiprefs.SectionGeneral))
+	toLook     = keys("tab:platform/" + string(uiprefs.SectionLook))
 	toSchedule = keys("tab:platform/schedule")
-	toSubtabs  = keys("tab:platform/hostnotifications")
+	toSubtabs  = keys("tab:deployment/credentials")
 	toCreds    = keys("tab:deployment/credentials", "tab")
 	toWindow   = keys("tab:deployment/window")
 	toNotify   = keys("tab:deployment/notifications", "tab")
@@ -100,19 +101,17 @@ func contains(t *testing.T, m *Model, want ...string) {
 	}
 }
 
-func TestSettingsAreaShowsItsPagesInTheSidebar(t *testing.T) {
+func TestSettingsShowTheirSectionsAndDeploymentItsPages(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	send(m, "go:settings")
-	contains(t, m, "General", "Schedule", "Host channels", "Storage", "Areas", "ops-hook")
-	if screen := m.render(); strings.Contains(screen, "Profiles") {
-		t.Fatalf("Settings still offers Profiles:\n%s", screen)
-	}
+	send(m, "tab:platform/")
+	contains(t, m, "Appearance", "General", "Schedule", "Host channels", "Storage", "Areas")
+	send(m, "esc")
 	send(m, "tab:deployment/credentials")
 	contains(t, m, "Stacks", "Runs", "Containers", "Proposals", "Credentials", "Maintenance wind", "Notifications", "Webhooks", "Backups")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("the sidebar offers a page that lives in Stacks:\n%s", screen)
 	}
-	if n := len(settingsPages); n != 13 {
+	if n := len(settingsPages); n != 7 {
 		t.Fatalf("%d pages", n)
 	}
 	// Every page shows its content as soon as its entry is chosen.
@@ -120,8 +119,7 @@ func TestSettingsAreaShowsItsPagesInTheSidebar(t *testing.T) {
 		step string
 		page settingsPage
 		want string
-	}{{"tab:platform/hostnotifications", pageHostNotify, "ops-hook"}, {"next", pageStorage, "No store could be read"}, {"prev", pageHostNotify, "ops-hook"},
-		{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"next", pageWindow, "03:00"},
+	}{{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"next", pageWindow, "03:00"},
 		{"next", pageNotify, "ops-hook"}, {"next", pageHooks, "not set up"}, {"next", pageBackups, "before a run"},
 		{"next", pageLimits, "Stacks in total"}, {"prev", pageBackups, "before a run"}, {"prev", pageHooks, "not set up"}, {"prev", pageNotify, "ops-mail"}} {
 		send(m, c.step)
@@ -421,9 +419,8 @@ func TestSettingsKeysDoNothingOutsideTheirPage(t *testing.T) {
 	if m.modal != nil || m.set.form != nil || len(b.actions()) != 0 {
 		t.Fatal("a settings key acted in the Stacks area")
 	}
-	send(m, "tab:platform/storage")
-	send(m, "b", "F", "O", "t")
-	if m.modal != nil || m.set.form != nil || len(b.actions()) != 0 || m.set.page != pageStorage {
+	send(m, "tab:deployment/backups", "b", "F", "O", "t")
+	if m.modal != nil || m.set.form != nil || len(b.actions()) != 0 || m.set.page != pageBackups {
 		t.Fatalf("a settings key acted outside its page: page %q", m.set.page)
 	}
 }

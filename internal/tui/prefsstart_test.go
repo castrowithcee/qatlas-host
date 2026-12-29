@@ -3,6 +3,8 @@ package tui
 import (
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
@@ -17,8 +19,7 @@ func TestStoredStartAreasLoadOnTheirNewArea(t *testing.T) {
 	}
 	for old, want := range map[string]string{
 		"stacks": "deployment", "runs": "deployment", "containers": "deployment", "proposals": "deployment",
-		"system": "host", "settings": "platform", "overview": "overview", "host": "host", "deployment": "deployment",
-		"platform": "platform",
+		"system": "host", "settings": "overview", "platform": "overview", "overview": "overview", "host": "host", "deployment": "deployment",
 	} {
 		path := filepath.Join(t.TempDir(), "tui.yaml")
 		raw := "start: " + old + "\nnavigation: tabs\n"
@@ -35,15 +36,19 @@ func TestStoredStartAreasLoadOnTheirNewArea(t *testing.T) {
 	}
 }
 
-// The choice of the start area in General offers the areas of the sidebar and nothing else.
+// The choice of the start area in General offers the areas of the sidebar and nothing else, as the settings are a window.
 func TestStartChoiceOffersTheAreasOfTheSidebar(t *testing.T) {
-	want := []string{"overview", "host", "security", "backups", "monitoring", "software", "network", "deployment", "control", "platform"}
-	if len(areas()) != len(want) {
-		t.Fatalf("the sidebar has %d areas, want %d", len(areas()), len(want))
+	want := []string{"overview", "host", "security", "backups", "monitoring", "software", "network", "deployment", "control"}
+	schema, err := PrefsSchema()
+	if err != nil || !slices.Equal(schema.Areas, want) {
+		t.Fatalf("areas %v, want %v (%v)", schema.Areas, want, err)
 	}
-	for i, a := range areas() {
-		if string(a.ID) != want[i] {
-			t.Errorf("area %d is %q, want %q", i, a.ID, want[i])
-		}
+	m := generalModel(t, &savedPrefs{})
+	send(m, toGeneral...)
+	toGeneralField(t, m, uiprefs.FieldStart)
+	send(m, "enter")
+	contains(t, m, "Monitoring", "Control")
+	if screen := m.render(); strings.Count(screen, "Settings") != 2 { // the sidebar and the title of the window
+		t.Fatalf("the choice offers the settings:\n%s", screen)
 	}
 }

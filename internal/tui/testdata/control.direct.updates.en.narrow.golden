@@ -9,7 +9,7 @@
   ◌  │Updates                                           
   ▤  │ all updates                                   ▾  
  [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ⚙  │The host is never restarted.                      
+     │The host is never restarted.                      
      │Reason (optional)                                 
      │ empty                                            
      │───────────────────────────────────────────────── 
@@ -37,8 +37,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

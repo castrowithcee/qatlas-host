@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
   ◌  │  ║   media entfernen.                                           ║        
   ▤  │> ║                                                              ║        
-  ⚙  │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
+     │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
      │  ║ machen.                                                      ║        
      │  ║ $ gpasswd -a ada media                                       ║        
      │  ║ $ gpasswd -a ben media                                       ║        
@@ -17,8 +17,8 @@
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │      docker       999    ada                                             
-     │      nogroup      65534  nobody                                          
-     │                                                                          
+─────│      nogroup      65534  nobody                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -9,16 +9,16 @@
         Än║   Allgemein        │                                                                             ║          
         Pr║ > Host             │  Verlauf der Auslastung                           an                     ▾ ▕║          
         Up║   Zeitplan         │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene▕║          
-        Le║   Bereiche         │  Daten altern aus                                                          ▕║          
-        Di║                    │                                                                            ▕║          
-        Pr║                    │  Rohwerte behalten                                1d                       ▕║          
+        Le║   Host-Kanäle      │  Daten altern aus                                                          ▕║          
+        Di║   Speicher         │                                                                            ▕║          
+        Pr║   Bereiche         │  Rohwerte behalten                                1d                       ▕║          
   ▸ ▣ Sich║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
   ▸ ◈ Back║                    │                                                                            ▐║          
   ▸ ◷ Über║                    │  Minuten behalten                                 7d                       ▐║          
   ▸ ▦ Soft║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▐║          
   ▸ ◌ Netz║                    │                                                                            ▐║          
   ▸ ▤ Depl║                    │  Stunden behalten                                 365d                     ▐║          
-  ▸ ⚙ Eins║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▐║          
+          ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▐║          
           ║                    │                                                                            ▐║          
           ║                    │  Container-Metriken behalten (system)           > 90d_                     ▐║          
           ║                    │  Stundenwerte von CPU, Speicher und Prozessen je Container, 7d bis 1825d,  ▐║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

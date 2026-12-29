@@ -19,7 +19,6 @@
         Webhooks          │    in der Terminal-Oberfläche, auf der Kommandozeile und über MCP. Das gilt auch für jeden  
         Backups           │    Agenten unter diesem Konto.                                                              
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

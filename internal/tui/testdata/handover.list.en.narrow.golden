@@ -8,7 +8,7 @@
   ▦  │  [ ] stack settings           ana       -             10-30 16…  open    
   ◌  │  [ ] stack handover: export   control…  -             10-30 15…  open    
  [▤] │  [ ] stack handover: import   control…  -             10-30 14…  open    
-  ⚙  │  [ ] stack handover: removal  control…  -             10-30 13…  open    
+     │  [ ] stack handover: removal  control…  -             10-30 13…  open    
      │  [ ] stack handover: out      office    shop with h…  10-30 09…  export… 
      │  [ ] stack handover: in       office    shop with h…  10-30 08…  needs-… 
      │  [ ] stack handover: out      office    blog with h…  10-30 07…  needs-… 
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

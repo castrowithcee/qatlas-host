@@ -8,7 +8,7 @@
   ▦  │  findings  1 warning                                                    ▐
   ◌  │                                                                         ▕
  [▤] │╭─ Image versions ──────────────────────────────────────────────────────╮▕
-  ⚙  ││ APP_VERSION  example/app                                              │▕
+     ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  update available                                    │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Containers ──────────────────────────────────────────────────────────╮▕
@@ -17,8 +17,8 @@
      │╭─ Changelog ────────────────╭──────────────────────────────────────────╮▕
      ││ APP_VERSION  1.4.2 -> 1.5.0│ ● The stack demo-stack has no settings.  │▕
      ││   source example/app       │   It is already deploy only. Nothing was │▕
-     ││   ▾ 1.5.0  Spring release  │   removed.                               │▕
-     ││     Adds a dark theme.     │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+─────││   ▾ 1.5.0  Spring release  │   removed.                               │▕
+  ⚙  ││     Adds a dark theme.     │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
   »  ││                            ╰──────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │                                                                         ▐
   ◌  │  Befunde                                                                ▐
   ▤  │    Möglicher Konflikt: Der Spitzenverbrauch an Speicher war 9.2 GiB in  ▐
-  ⚙  │    90 Tagen, dieser Server hat 4.0 GiB: Es reicht womöglich nicht.      ▐
+     │    90 Tagen, dieser Server hat 4.0 GiB: Es reicht womöglich nicht.      ▐
      │      Was du tun kannst: Füge Speicher oder Swap hinzu oder starte       ▐
      │      weniger Stacks gleichzeitig.                                       ▐
      │    Hinweis: Der Stand stammt von einem anderen Server, daher lässt eine ▐
@@ -17,8 +17,8 @@
      │      Was du tun kannst: Übernimm, was du aus den ausgelassenen Teilen   ▐
      │      brauchst, von Hand, oder stelle sie in einen anderen Ordner wieder ▕
      │      her.                                                               ▕
-     │                                                                         ▕
-     │  Was passt                                                              ▕
+─────│                                                                         ▕
+  ⚙  │  Was passt                                                              ▕
   »  │    - disk /: up to 3.0 GiB saved, 80.0 GiB free                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

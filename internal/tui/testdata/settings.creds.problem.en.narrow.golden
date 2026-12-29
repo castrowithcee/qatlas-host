@@ -8,7 +8,7 @@
   ▦  │───────────────────────────────────────────────── 
   ◌  │Registry host                                     
  [▤] │ _                                                
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │registry login only. With port as host:port,      
      │Docker Hub as docker.io                           
      │[!] This is no registry host. Correct the field.  
@@ -23,8 +23,8 @@
      │[!] A value of 4 to 8192 characters without       
      │control characters is required. Correct the       
      │field.                                            
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

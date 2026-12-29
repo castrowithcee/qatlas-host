@@ -9,7 +9,7 @@
   ◌  │╰───────────────────────────────────────────────╯▕
   ▤  │╭─ Berechtigungen ──────────────────────────────╮▕
  [⌖] ││ Das läuft direkt, ohne Genehmigung auf dem    │▕
-  ⚙  ││ Host. Alles andere wird ein Vorschlag.        │▕
+     ││ Host. Alles andere wird ein Vorschlag.        │▕
      ││ services  Dienste neu starten                 │▕
      ││                                               │▕
      ││ Schlüssel dieser Leitstelle, den der Admin    │▕
@@ -37,8 +37,8 @@
      ││   maintenance window.                         │▐
      ││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
      ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
-     ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
-     ││ Host selbst.                                  │▐
+─────││ Warum eine Änderung fehlschlug, zeigt nur der │▐
+  ⚙  ││ Host selbst.                                  │▐
   »  │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

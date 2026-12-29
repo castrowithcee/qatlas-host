@@ -15,7 +15,7 @@
   ▸ ▦ Software            │  2026-10-28 07:30  Anmeldung von einem neuen Ort   alice     192.0.2.44       ja            
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │  Letzte Prüfung der Systemdateien: 2026-10-30 03:40, vollständig, 4321 Dateien verglichen,  
                           │  12 Änderungen erklärt.                                                                     
                           │                                                                                             
-                          │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren,   
-                          │  SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am  
+──────────────────────────│  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren,   
+    ⚙ Einstellungen       │  SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am  
   « Einklappen            │  Tag.                                                                                       
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

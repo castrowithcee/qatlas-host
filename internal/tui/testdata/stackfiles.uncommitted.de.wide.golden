@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
-        Benachrichtigung…▐││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
-        Webhooks         ▐││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
-        Backups          ▐││ Dieser Ordner hat nicht committete Änderungen: Updates lassen ihn aus, bis sie committet  │
-        Limits           ▕││ oder verworfen sind.                                                                      │
+        Benachrichtigung…▕││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
+        Webhooks         ▕││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
+──────────────────────────││ Dieser Ordner hat nicht committete Änderungen: Updates lassen ihn aus, bis sie committet  │
+    ⚙ Einstellungen       ││ oder verworfen sind.                                                                      │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

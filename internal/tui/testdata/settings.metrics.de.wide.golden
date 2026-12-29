@@ -9,16 +9,16 @@
         Än║   Allgemein        │                                                                             ║          
         Pr║ > Host             │  Freie Vorschläge                                 aus                    ▾ ▕║          
         Up║   Zeitplan         │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht ▕║          
-        Le║   Bereiche         │  rückgängig machen kann                                                    ▕║          
-        Di║                    │                                                                            ▕║          
-        Pr║                    │  Verlauf der Auslastung                           an                     ▾ ▐║          
+        Le║   Host-Kanäle      │  rückgängig machen kann                                                    ▕║          
+        Di║   Speicher         │                                                                            ▕║          
+        Pr║   Bereiche         │  Verlauf der Auslastung                           an                     ▾ ▐║          
   ▸ ▣ Sich║                    │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene▐║          
   ▸ ◈ Back║                    │  Daten altern aus                                                          ▐║          
   ▸ ◷ Über║                    │                                                                            ▐║          
   ▸ ▦ Soft║                    │  Rohwerte behalten                                1d                       ▐║          
   ▸ ◌ Netz║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▐║          
   ▸ ▤ Depl║                    │                                                                            ▐║          
-  ▸ ⚙ Eins║                    │  Minuten behalten                                 7d                       ▐║          
+          ║                    │  Minuten behalten                                 7d                       ▐║          
           ║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▐║          
           ║                    │                                                                            ▐║          
           ║                    │  Stunden behalten                                 365d                     ▐║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

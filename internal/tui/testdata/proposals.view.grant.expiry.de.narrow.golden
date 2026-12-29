@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 18:00                                               ▐
   ◌  │  Zustand      offen                                                     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Vorgeschlagen                                                          ▐
+     │  Vorgeschlagen                                                          ▐
      │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als      ▐
      │    dauerhafte Freigabe.                                                 ▐
      │    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                   ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  Wirkung bei Anwendung jetzt                                            ▐
      │    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                  ▐
-     │    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.          ▐
-     │    Backup des Stacks: eingerichtet                                      ▕
+─────│    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.          ▐
+  ⚙  │    Backup des Stacks: eingerichtet                                      ▕
   »  │    Prüfung des Stacks: nicht eingerichtet                               ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

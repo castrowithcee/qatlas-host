@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security           ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
-  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ◎ Host               ▕│                                                                           ↯ actions  ⍰ help 
+  ▸ ▣ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups            ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
+  ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
   ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▐│ ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Switch the backups of all stacks on this host off?         ║                            
-        Stacks           ▐│ ║                                                              ║                            
-        Changes          ▐│ ║ Then no run of any stack on this host is saved first, and a  ║                            
-        Runs             ▐│ ║ rollback takes back only the commit, not the data.           ║                            
-        Containers       ▐│ ║                                                              ║                            
-        Proposals        ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
-        Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Maintenance wind…▐│                                                                                             
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│ ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
+        Stacks           ▐│ ║ ⚠ Switch the backups of all stacks on this host off?         ║                            
+        Changes          ▐│ ║                                                              ║                            
+        Runs             ▐│ ║ Then no run of any stack on this host is saved first, and a  ║                            
+        Containers       ▐│ ║ rollback takes back only the commit, not the data.           ║                            
+        Proposals        ▐│ ║                                                              ║                            
+        Credentials      ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Notifications    ▐│                                                                                             
         Webhooks         ▐│                                                                                             
-       [Backups]         ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Backups]         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

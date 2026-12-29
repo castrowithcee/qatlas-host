@@ -19,7 +19,7 @@
         Webhooks          │    Jeder kann ein Archiv erzeugen. Lies jede Zeile, bevor du bestätigst.                    
         Backups           │    Es wurde nichts gefunden, was über einen einfachen Container hinausgeht.                 
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │  Daten                                                                                      
+                          │  Daten                                                                                      
                           │    12.0 MiB insgesamt                                                                       
                           │    Ordner data                                                                              
                           │                                                                                             
@@ -53,8 +53,8 @@
                           │    Port 9090 von web: bleibt geschlossen                                                    
                           │      Die Firewall des alten Hosts hatte ihn nicht offen.                                    
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

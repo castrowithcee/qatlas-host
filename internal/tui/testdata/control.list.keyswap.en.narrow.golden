@@ -9,12 +9,12 @@
   ◌  │                                                  
   ▤  │  HOST                 STATE             KEY SWAP 
  [⌖] │  ─────────────────────────────────────────────── 
-  ⚙  │> web.example.org      reachable         open     
+     │> web.example.org      reachable         open     
      │  db.example.org:2222  unreachable: ho…  -        
      │  new.example.org      not checked yet   -        
      │                                                  
-     │  This host asks every host in the list over SSH  
-     │  every 5 minutes only fixed read questions and   
+─────│  This host asks every host in the list over SSH  
+  ⚙  │  every 5 minutes only fixed read questions and   
   »  │  changes nothing on its own.                     
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

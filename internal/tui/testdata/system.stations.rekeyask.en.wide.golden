@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ in the line of this station, and this host confirms it by    ║                            
   ▸ ◌ Network             │ ║ logging in with the new key. A host that cannot be reached   ║                            
   ▸ ▤ Deployment          │ ║ keeps the old key, which still works there, until it is      ║                            
-  ▸ ⚙ Settings            │ ║ moved at its next contact while the purpose area control is  ║                            
+                          │ ║ moved at its next contact while the purpose area control is  ║                            
                           │ ║ on, or by the next replacement. No new token is needed. This ║                            
                           │ ║ can take several minutes if a host hangs.                    ║                            
                           │ ║ If the key is lost or may be in other hands, replacing it    ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

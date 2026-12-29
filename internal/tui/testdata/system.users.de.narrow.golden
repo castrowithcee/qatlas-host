@@ -8,7 +8,7 @@
   ▦  │      ben           1001   ja, ohne Qatlas Host  nein    unbekannt        
   ◌  │      cleo          1002   nein                  nein    unbekannt        
   ▤  │  ▾ ■ Systemkonten (3)                                                    
-  ⚙  │      root          0      nein                  nein    unbekannt        
+     │      root          0      nein                  nein    unbekannt        
      │      daemon        1      nein                  nein    unbekannt        
      │      nobody        65534  nein                  nein    unbekannt        
      │                                                                          
@@ -17,8 +17,8 @@
      ││ Primäre Gruppe: ada                                                    │
      ││ Weitere Gruppen: -                                                     │
      ││ Zugang: Administrator mit Zugang zu Qatlas Host                        │
-     ││ Login: unbekannt                                                       │
-     ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
+─────││ Login: unbekannt                                                       │
+  ⚙  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

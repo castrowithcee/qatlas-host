@@ -8,7 +8,7 @@
  [▦] │╰────────────────────────────────────────────────────────────────────────╯
   ◌  │  DOMAIN              GOES TO             CERTIFICATE        STATE        
   ▤  │  ─────────────────────────────────────────────────────────────────────── 
-> ⚙  │  app.example.org     service web of st…  made by the proxy               
+     │  app.example.org     service web of st…  made by the proxy               
      │  blog.example.org    service web of st…  Let's Encrypt      replaced     
      │  blog.example.org    labels of blog/web                     active       
      │  files.example.org   labels of files/w…                     cannot check 
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │  Routes from labels come from the stacks and containers themselves, and  
-     │  Qatlas Host leaves them alone.                                          
-     │                                                                          
+─────│  Qatlas Host leaves them alone.                                          
+> ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

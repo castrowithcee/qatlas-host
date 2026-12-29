@@ -8,7 +8,7 @@
   ▦  │  or the handover ends. All of it goes into the archive, with its secrets▐
   ◌  │  and data. Compare the fingerprint of the key first.                    ▐
  [▤] │                                                                         ▐
-  ⚙  │  Fingerprint of the key of the other host                               ▐
+     │  Fingerprint of the key of the other host                               ▐
      │    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                   ▐
      │    Compare it with the fingerprint the other host shows. If they differ,▐
      │    reject the proposal: the archive would be for another host.          ▐
@@ -17,8 +17,8 @@
      │  submitted 2026-10-30 15:00, expires 2026-11-06 15:00:                  ▐
      │    handover: m-00000000000000000000000000000001                         ▕
      │    stack:    shop                                                       ▕
-     │    station:  office leads the handover and carries the archive, which it▕
-     │  cannot read                                                            ▕
+─────│    station:  office leads the handover and carries the archive, which it▕
+  ⚙  │  cannot read                                                            ▕
   »  │    target:   host-b (the name the control station gives it; nothing     ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

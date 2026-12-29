@@ -12,13 +12,13 @@
          [Overview]      ▐││║ with the backup. The stack is started again afterwards. This ║                          │▕
           Update rules   ▐│╰║ cannot be undone.                                            ║──────────────────────────╯▕
           Backup         ▐│╭║ 10-23 03:10                                                  ║──────────────────────────╮▕
-          Compose        ▐││║ 11.0 MiB                                                     ║                          │▕
-          Check          ▐│╰║                                                              ║──────────────────────────╯▕
+          Compose        ▕││║ 11.0 MiB                                                     ║                          │▕
+          Check          ▕│╰║                                                              ║──────────────────────────╯▕
         Changes          ▕│╭║                                   > cancel <  [!yes, do it ] ║──────────────────────────╮▕
         Runs             ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
         Containers       ▕││   source example/app                                                                     │▕
-        Proposals        ▕││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-        Credentials      ▕││     Adds a dark theme.                                                                   │▕
+──────────────────────────││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+    ⚙ Settings            ││     Adds a dark theme.                                                                   │▕
   « Collapse              ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │                                                 ▐
   ◌  │  Die Dateien unterscheiden sich. Ja fügt einen  ▐
  [▤] │  Commit mit den Dateien des Hosts auf die       ▐
-  ⚙  │  Historie des Remotes und pusht ihn. Die        ▐
+     │  Historie des Remotes und pusht ihn. Die        ▐
      │  Historie des Remotes bleibt erhalten und wird  ▐
      │  nie überschrieben.                             ▐
      │                                                 ▕
@@ -17,8 +17,8 @@
      │    example.git                                  ▕
      │    Branch: main                                 ▕
      │    Commit: 111111111111                         ▕
-     │                                                 ▕
-     │  Abweichende Pfade (12)                         ▕
+─────│                                                 ▕
+  ⚙  │  Abweichende Pfade (12)                         ▕
   »  │    demo/compose.yaml                            ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

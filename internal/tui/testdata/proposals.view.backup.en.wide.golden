@@ -19,7 +19,6 @@
         Webhooks          │    files.                                                                                   
         Backups           │    The stack has 2 backups now. Afterwards the backups beyond its retention limits are      
         Limits            │    deleted for good, oldest first.                                                          
-  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

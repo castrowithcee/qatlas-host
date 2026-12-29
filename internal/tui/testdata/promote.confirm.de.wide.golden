@@ -12,13 +12,13 @@
          [Übersicht]     ▐││║ nur die Images, die beide Stacks betreiben.                  ║                          │▕
           Update-Regeln  ▐│╰║ Quelle mail-relay bei Commit 89abcdef0123: letzter Lauf      ║──────────────────────────╯▕
           Backup         ▐│╭║ erfolgreich, gesund.                                         ║──────────────────────────╮▕
-          Compose        ▐││║ Die Fingerabdrücke der Images werden nicht verglichen        ║                          │▕
-          Prüfung        ▐│╰║ (Einstellung promote.compare_images ist aus).                ║──────────────────────────╯▕
+          Compose        ▕││║ Die Fingerabdrücke der Images werden nicht verglichen        ║                          │▕
+          Prüfung        ▕│╰║ (Einstellung promote.compare_images ist aus).                ║──────────────────────────╯▕
         Änderungen       ▕│╭║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║──────────────────────────╮▕
         Läufe            ▕││║                                                              ║                          │▕
         Container        ▕││║                             > abbrechen <  [ ja, ausführen ] ║                          │▕
-        Vorschläge       ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
-        Zugangsdaten     ▕││     Adds a dark theme.                                                                   │▕
+──────────────────────────││╚══════════════════════════════════════════════════════════════╝                          │▕
+    ⚙ Einstellungen       ││     Adds a dark theme.                                                                   │▕
   « Einklappen            ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

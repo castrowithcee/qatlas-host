@@ -12,13 +12,13 @@
          [Übersicht]     ▐│━║ Stack-Ordner: /srv/stacks/demo-stack                         ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update-Regeln  ▐│U║ Besitzer: 1000:1000                                          ║00                          
           Backup         ▐│M║ Modus: 0750                                                  ║                            
-          Compose        ▐│ ║   data/db                                                    ║                            
-          Prüfung        ▐│─║   data/files                                                 ║─────────────────────────── 
+          Compose        ▕│ ║   data/db                                                    ║                            
+          Prüfung        ▕│─║   data/files                                                 ║─────────────────────────── 
         Änderungen       ▕│ ║                                                              ║                            
         Läufe            ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
         Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-        Vorschläge       ▕│                                                                                             
-        Zugangsdaten     ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

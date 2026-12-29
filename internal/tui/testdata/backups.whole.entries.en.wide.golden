@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  ▾ Package sources                                                                          
   ▸ ◌ Network             │>     [x] demo.list               repo.example.org                                           
   ▸ ▤ Deployment          │  ▾ Packages                                                                                 
-  ▸ ⚙ Settings            │      [x] htop                                                                               
+                          │      [x] htop                                                                               
                           │  ▾ Here already, stays as it is                                                             
                           │      [ ] restic                  this server has it already                                 
                           │  ▾ Not taken over                                                                           
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │  repo.example.org                                                                           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

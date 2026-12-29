@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  demo-tool                  0         1  2026-03-01 12:00  -                                
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           ││ systemd started or ran a service, and it ended with an error. The result in the message   │
                           ││ tells how: exit-code (the program quit with an error), signal (it was killed), timeout    │
                           ││ (it did not answer in time) or start-limit-hit (it failed repeatedly and systemd stopped  │
-                          ││ retrying). Read the log of the service for the cause with `journalctl -u <service>`, and  │
-                          ││ see `systemctl status <service>`.                                                         │
+──────────────────────────││ retrying). Read the log of the service for the cause with `journalctl -u <service>`, and  │
+    ⚙ Settings            ││ see `systemctl status <service>`.                                                         │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

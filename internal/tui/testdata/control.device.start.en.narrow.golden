@@ -9,7 +9,7 @@
   ◌  │and each host decides itself whether it lets it   
   ▤  │in.                                               
  [⌖] │                                                  
-  ⚙  │This control station                              
+     │This control station                              
      │ is coupled: propose a new device              ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │First the new device makes its text, then the     
@@ -43,8 +43,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                            [ discard ]  [ save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

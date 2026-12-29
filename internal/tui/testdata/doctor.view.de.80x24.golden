@@ -8,7 +8,7 @@
   ▦  │  ✓ ok      unit of the host service    host service                      
   ◌  │                                                                          
  [▤] │╭─ unit of the deploy service ──────────────────────────────── ✗ Fehler ─╮
-  ⚙  ││ ID: deploy-unit                                                        │
+     ││ ID: deploy-unit                                                        │
      ││ Bereich: deploy service                                                │
      ││ Ursache: the unit differs from the one of this release                 │
      ││ Nächster Schritt: Run sudo qhost doctor deploy-unit.                   │
@@ -17,8 +17,8 @@
      ││ Die Reparatur braucht root-Rechte.                                     │
      ││                                                                        │
      ││                                                                        │
-     ││                                                                        │
-     ││                                                                        │
+─────││                                                                        │
+  ⚙  ││                                                                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

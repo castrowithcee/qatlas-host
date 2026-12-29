@@ -8,9 +8,9 @@
         Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
         Än║   Allgemein        │                                                                             ║          
         Pr║ > Zeitplan         │  Anker                                          > 01:00_                    ║          
-        Up║   Bereiche         │  HH:MM, Beginn des Backups. Deployment und Updates folgen                   ║          
-        Le║                    │                                                                             ║          
-        Di║                    │  Abstand                                          2h                        ║          
+        Up║   Host-Kanäle      │  HH:MM, Beginn des Backups. Deployment und Updates folgen                   ║          
+        Le║   Speicher         │                                                                             ║          
+        Di║   Bereiche         │  Abstand                                          2h                        ║          
         Pr║                    │  zwischen zwei Plätzen, 15m bis 8h, etwa 2h                                 ║          
   ▸ ▣ Sich║                    │                                                                             ║          
   ▸ ◈ Back║                    │  Tage                                             sun                       ║          
@@ -18,7 +18,7 @@
   ▸ ▦ Soft║                    │                                                                             ║          
   ▸ ◌ Netz║                    │  Dauer                                            2h                        ║          
   ▸ ▤ Depl║                    │  wie lange der Platz Deployment offen bleibt, 1m bis 12h, etwa 2h           ║          
-  ▸ ⚙ Eins║                    │                                                                             ║          
+          ║                    │                                                                             ║          
           ║                    │  Zeitzone                                         UTC                       ║          
           ║                    │  local oder ein IANA-Name wie Europe/Berlin                                 ║          
           ║                    │                                                                             ║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc Schließen                                                                                    ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

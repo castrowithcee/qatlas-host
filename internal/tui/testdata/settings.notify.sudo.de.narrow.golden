@@ -8,7 +8,7 @@
   ▦  │──╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗─────── 
   ◌  │Si║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║        
  [▤] │ •║                                                              ║        
-  ⚙  │━━║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║━━━━━━━ 
+     │━━║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║━━━━━━━ 
      │ve║ wieder.                                                      ║        
      │Lo║ $ sudo qhost notify add --type webhook --events succeeded    ║        
      │ a║   --output json -- deploy-hook                               ║     ▾  
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

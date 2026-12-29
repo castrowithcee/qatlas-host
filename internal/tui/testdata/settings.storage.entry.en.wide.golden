@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  SERVICE                NAME                              SIZE  RETENTION                   
-  ▸ ▣ Security            │  ───────────────────────────────────────────────────────────────────────────                
-  ▸ ◈ Backups             │>╔═ Stored data ════════════════════════════════════════════ × ═╗365d                        
-  ▸ ◷ Monitoring          │ ║ What this store holds and how long it keeps it.              ║1000 entries                
-  ▸ ▦ Software            │ ║                                                              ║own rule                    
-  ▸ ◌ Network             │ ║ Service       Host                                           ║                            
-  ▸ ▤ Deployment          │ ║ Name          Usage history                                  ║                            
-  ▾ ⚙ Settings            │ ║ Size          3.0 MiB                                        ║                            
-        General           │ ║ Oldest entry  2026-10-02 03:04                               ║                            
-        Schedule          │ ║ Retention     365d                                           ║                            
-        Host channels     │ ║               1000 entries                                   ║                            
-       [Storage]          │ ║               raw 24h, minutes 7d                            ║                            
-        Areas             │ ║                                                              ║                            
-                          │ ║                                      > close <  [ clean up ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
+  ▸ ▣ Secu║   Appearance       │ [ clean up ]                                                                ║         ║
+  ▸ ◈ Back║   General       ╔═ Stored data ════════════════════════════════════════════ × ═╗                 ║         ║
+  ▸ ◷ Moni║   Schedule      ║ What this store holds and how long it keeps it.              ║                 ║═════════╝
+  ▸ ▦ Soft║   Host channels ║                                                              ║                 ║─────────╮
+  ▸ ◌ Netw║ > Storage       ║ Service       Host                                           ║                 ║         │
+  ▾ ▤ Depl║   Areas         ║ Name          Usage history                                  ║                 ║         │
+       [St║                 ║ Size          3.0 MiB                                        ║                 ║─────────╯
+        Ch║                 ║ Oldest entry  2026-10-02 03:04                               ║                 ║          
+        Ru║                 ║ Retention     365d                                           ║                 ║          
+        Co║                 ║               1000 entries                                   ║                 ║          
+        Pr║                 ║               raw 24h, minutes 7d                            ║                 ║          
+        Cr║                 ║                                                              ║                 ║          
+        Ma║                 ║                                      > close <  [ clean up ] ║                 ║          
+        No║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Sett║                                                                                                  ║          
+  « Collap║ enter details  u clean up  R reload  / search  esc close                                         ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

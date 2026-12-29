@@ -6,9 +6,9 @@
   ║   Allgemein        │                                                     ║  
   ║ > Host             │  Stunden behalten         365d                     ▕║  
   ║   Zeitplan         │  Werte je Stunde, 7d bis 1825d, mindestens so lange▕║  
-  ║   Bereiche         │  wie Minuten                                       ▕║  
-  ║                    │                                                    ▕║  
-  ║                    │  Container-Metriken     > 90d_                     ▕║  
+  ║   Host-Kanäle      │  wie Minuten                                       ▕║  
+  ║   Speicher         │                                                    ▕║  
+  ║   Bereiche         │  Container-Metriken     > 90d_                     ▕║  
   ║                    │  behalten               >                          ▕║  
   ║                    │  Stundenwerte von CPU, Speicher und Prozessen je   ▕║  
   ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▕║  
@@ -17,7 +17,7 @@
   ║                    │                                                    ▐║ │
   ║                    │                                                    ▐║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ esc Schließen                                                            ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

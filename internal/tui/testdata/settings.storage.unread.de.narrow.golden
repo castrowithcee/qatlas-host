@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Speicher        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ aufräumen  Details  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ⚠ Ein Dienst ließ sich nicht lesen.        │
-  ◈  ││     Deploy rootless:alice: keine Verbindung    │
-  ◷  ││     zum Dienst: not running. Seine Speicher    │
-  ▦  ││     werden nicht gezeigt.                      │
-  ◌  ││     [ Neu laden (R) ]                          │
-  ▤  │╰────────────────────────────────────────────────╯
- [⚙] │  DIENST  NAME             GRÖßE  AUFBEWAHRUNG    
-     │  ────────────────────────────────────────────    
-     │> Host    Usage history  1.0 KiB  keine           
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
+  ◉  │ Details  Schließen           ↯ Aktionen  ⍰ Hilfe 
+  ◎  │Einstellungen                                   × 
+  ▣  │ ⌕ Suchen…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ◷  │  ‹+2 Zeitplan Host-Kanäle(Speicher)Bereiche      
+  ▦  │                                                  
+  ◌  │[ aufräumen ]                                     
+ [▤] │                                                  
+     │╭────────────────────────────────────────────────╮
+     ││   ▾ ⚠ Ein Dienst ließ sich nicht lesen.        │
+     ││     Deploy rootless:alice: keine Verbindung    │
+     ││     zum Dienst: not running. Seine Speicher    │
+     ││     werden nicht gezeigt.                      │
+     ││     [ Neu laden (R) ]                          │
+     │╰────────────────────────────────────────────────╯
+     │      NAME             GRÖßE  AUFBEWAHRUNG        
+     │      ────────────────────────────────────        
+─────│  ▾ Host                                          
+  ⚙  │>     Usage history  1.0 KiB  keine               
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

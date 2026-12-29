@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ ssh.service jetzt stoppen?                                 ║Host v… 
   ◌  │> ║                                                              ║ure Sh… 
   ▤  │  ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║ervice  
-  ⚙  │  ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║        
+     │  ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║        
      │  ║ ssh.socket SSH beim nächsten Zugriff wieder, niemand bleibt  ║        
      │  ║ lange ausgesperrt. Läuft mit sudo, steht im Journal und      ║        
      │  ║ lässt sich rückgängig machen.                                ║        
@@ -17,8 +17,8 @@
      │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

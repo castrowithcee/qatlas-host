@@ -9,12 +9,12 @@
   ▸ ◌ Netzwerk           ▐│ ║ Startet die Container des Stacks neu und prüft den Stack.    ║back  1 Fehler              
   ▾ ▤ Deployment         ▐│ ║ Ein über Qatlas Host gestoppter Stack wird abgelehnt. Starte ║t     keine                 
        [Stacks]          ▐│ ║ ihn stattdessen.                                             ║nnt   2 Warnungen           
-        Änderungen       ▐│ ║                                                              ║                            
-        Läufe            ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Änderungen       ▕│ ║                                                              ║                            
+        Läufe            ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
         Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Vorschläge       ▕│                                                                                             
-        Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

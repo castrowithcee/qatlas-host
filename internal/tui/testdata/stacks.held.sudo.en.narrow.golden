@@ -8,7 +8,7 @@
   ▦  │  The limits stay as they are.                   ▐
   ◌  │                                                 ▐
  [▤] │    new-001                                      ▐
-  ⚙  │    new-002                                      ▐
+     │    new-002                                      ▐
      │    new-003                                      ▐
      │    new-004                                      ▐
      │    new-005                                      ▐
@@ -17,8 +17,8 @@
      │    new-008                                      ▐
      │    new-009                                      ▐
      │    new-010                                      ▐
-     │    ... and 2 more                               ▐
-     │                                                 ▕
+─────│    ... and 2 more                               ▐
+  ⚙  │                                                 ▕
   »  │    $ sudo qhost stack admit --source srv-main   ▕
 ─────┴──────────────────────────────────────────────────
                                                         

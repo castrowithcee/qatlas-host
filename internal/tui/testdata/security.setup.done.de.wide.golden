@@ -15,7 +15,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │  Nächster Schritt                                                                           
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │  Die Ersteinrichtung ist erledigt: Du meldest dich als demo-admin mit deinem Schlüssel an,  
+                          │  Die Ersteinrichtung ist erledigt: Du meldest dich als demo-admin mit deinem Schlüssel an,  
                           │  root und Anmeldungen mit Passwort sind aus.                                                
                           │                                                                                             
                           │  Optional: SSH von Port 22 auf einen anderen Port legen. Das hält Bots fern, die nur Port   
@@ -25,8 +25,8 @@
                           │  Qatlas Host kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei, bevor du  
                           │  dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird nach ihrer    
                           │  Frist zurückgenommen.                                                                      
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

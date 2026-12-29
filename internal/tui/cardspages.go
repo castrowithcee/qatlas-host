@@ -70,12 +70,8 @@ func (m *Model) settingsCards() []tuiparts.Card {
 		cards = m.readCards("settings.read", *p, textCardSetRead)
 	}
 	switch s.page {
-	case pageHostNotify:
-		return append(cards, m.vaultCards()...)
 	case pageProfiles:
 		return append(cards, m.profileCards()...)
-	case pageStorage:
-		return append(cards, m.storageCards()...)
 	case pageWindow:
 		return append(cards, m.windowCards()...)
 	case pageLimits:

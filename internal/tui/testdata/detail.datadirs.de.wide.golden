@@ -12,13 +12,13 @@
          [Übersicht]     ▐││     [ Datenordner anlegen (D) ]                                                          │▕
           Update-Regeln  ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
           Backup         ▐│  Modus    automatisch                                                                      ▕
-          Compose        ▐│  Zustand  Datenordner fehlen                                                               ▕
-          Prüfung        ▐│  Befunde  1 Warnung                                                                        ▕
+          Compose        ▕│  Zustand  Datenordner fehlen                                                               ▕
+          Prüfung        ▕│  Befunde  1 Warnung                                                                        ▕
         Änderungen       ▕│                                                                                            ▕
         Läufe            ▕│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
         Container        ▕││ APP_VERSION  example/app                                                                 │▕
-        Vorschläge       ▕││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
-        Zugangsdaten     ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
+    ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
   « Einklappen            │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

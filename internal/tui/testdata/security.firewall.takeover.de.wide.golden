@@ -15,7 +15,7 @@
   ▸ ▦ Software            ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur              │ 
   ▸ ◌ Netzwerk            ││ Regeln: gelesen                                                                          │ 
   ▸ ▤ Deployment          ││ Docker nutzt: Docker ist nicht installiert                                               │ 
-  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │╭─ Firewall nach ufw übernehmen ──────────────────────── jede Regel lässt sich übernehmen ─╮ 
                           ││ nftables inet filter input (both): tcp dport 22 accept                                   │ 
                           ││   -> ufw allow 22/tcp                                                                    │ 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

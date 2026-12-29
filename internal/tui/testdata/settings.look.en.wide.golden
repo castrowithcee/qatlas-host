@@ -8,9 +8,9 @@
         Pr║ > Appearance       │ Each change applies at once, without saving.                                ║          
         Ch║   General          │                                                                             ║          
         Lo║   Schedule         │  theme                                          > terminal               ▾  ║          
-        Up║   Areas            │  Interface colors. The value terminal uses those of your terminal.          ║          
-        Co║                    │                                                                             ║          
-        Se║                    │  icons                                            Unicode                ▾  ║          
+        Up║   Host channels    │  Interface colors. The value terminal uses those of your terminal.          ║          
+        Co║   Storage          │                                                                             ║          
+        Se║   Areas            │  icons                                            Unicode                ▾  ║          
         Pr║                    │  Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.   ║          
   ▸ ▣ Secu║                    │                                                                             ║          
   ▸ ◈ Back║                    │  usage line                                       off                    ▾  ║          
@@ -18,7 +18,7 @@
   ▸ ▦ Soft║                    │                                                                             ║          
   ▸ ◌ Netw║                    │  status                                           at the bottom          ▾  ║          
   ▸ ▤ Depl║                    │  Where states, messages, usage and the note on a release stand. At the      ║          
-  ▸ ⚙ Sett║                    │  bottom they form a status bar.                                             ║          
+          ║                    │  bottom they form a status bar.                                             ║          
           ║                    │                                                                             ║          
           ║                    │  footer                                           up to two lines        ▾  ║          
           ║                    │  How many lines the text at the bottom may take. No effect with the status  ║          
@@ -33,8 +33,8 @@
           ║                    │                                                                             ║         │
           ║                                                                                                  ║         │
           ║ enter choose  / search  esc close                                                                ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

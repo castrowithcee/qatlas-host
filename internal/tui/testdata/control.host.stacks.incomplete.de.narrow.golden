@@ -9,7 +9,7 @@
   ◌  │╰───────────────────────────────────────────────╯▐
   ▤  │╭─ Messwerte ───────────────────────────────────╮▐
  [⌖] ││ Version                  v1.4.0               │▐
-  ⚙  ││ CPU                      12 %                 │▐
+     ││ CPU                      12 %                 │▐
      ││ Kerne                    4                    │▐
      ││ Last 1/5/15 min          0.50 / 0.40 / 0.30   │▐
      ││ Speicher                 2.0 GiB / 8.0 GiB  … │▐
@@ -53,8 +53,8 @@
      │╭─ Kopplung ────────────────────────────────────╮▕
      ││ Adresse                                 web.… │▕
      ││ Port                                    22    │▕
-     ││ Über qrelay                             -     │▕
-     ││ Zuletzt genutzter Weg                   -     │▕
+─────││ Über qrelay                             -     │▕
+  ⚙  ││ Zuletzt genutzter Weg                   -     │▕
   »  ││ Typ des Host-Keys                       ssh-… │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

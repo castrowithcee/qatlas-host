@@ -18,7 +18,7 @@
   ▸ ▦ Software            │    Kein weiterer Inhalt: Der Vorschlag bittet darum, die abgelaufenen Daten des Host-       
   ▸ ◌ Netzwerk            │    Dienstes zu löschen.                                                                     
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │  Wirkung bei Anwendung jetzt                                                                
+                          │  Wirkung bei Anwendung jetzt                                                                
                           │    Abgelaufene Protokolle und Verlaufseinträge des Host-Dienstes (Lastverlauf,              
                           │    Aktionsprotokoll, abgeschlossene Vorschläge) werden endgültig gelöscht, so wie jeder     
                           │    Speicher sie bei seinem nächsten Schreiben selbst löschen würde. Einträge innerhalb      
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

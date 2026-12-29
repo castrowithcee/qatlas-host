@@ -10,7 +10,6 @@
   ▸ ▦ Software            │  Host · host change · h-0002: not included, approving it needs your input                   
   ▸ ◌ Network             │  Deployment (system) · maintenance window · p-0001                                          
   ▸ ▤ Deployment          │    From ana                                                                                 
-  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

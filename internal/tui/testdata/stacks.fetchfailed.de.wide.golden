@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                ╭──────────────────────────────────────────╮ 
         Zugangsdaten     ▐│                                                │ ✗ Fehler: der Abruf von /srv/stacks-     │ 
         Wartungsfenster  ▐│                                                │   example ist fehlgeschlagen: der Dienst │ 
-        Benachrichtigung…▐│                                                │   hat die Anfrage abgelehnt: cannot      │ 
-        Webhooks         ▐│╭─ /srv/stacks-example ─────────────────────────│   reach git.example.test: connection     │╮
-        Backups          ▐││ Adresse: ssh://git.example.test/ops/stacks.git│   refused                                ││
-        Limits           ▕││ letzter Abruf: Fr 2026-10-30 14:30            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
+        Benachrichtigung…▕│                                                │   hat die Anfrage abgelehnt: cannot      │ 
+        Webhooks         ▕│╭─ /srv/stacks-example ─────────────────────────│   reach git.example.test: connection     │╮
+──────────────────────────││ Adresse: ssh://git.example.test/ops/stacks.git│   refused                                ││
+    ⚙ Einstellungen       ││ letzter Abruf: Fr 2026-10-30 14:30            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
   « Einklappen            │╰───────────────────────────────────────────────╰──────────────────────────────────────────╯╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                        ⠋ Lauf web-shop 0:42  ✗ 1 Meldung

@@ -15,7 +15,7 @@
   ▸ ▦ Software            ││ Rules: read                                                                              │ 
   ▸ ◌ Network             ││ Docker uses: Docker is not installed                                                     │ 
   ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ⚙ Settings            │╭─ Taking the firewall over into ufw ─────────────────────── every rule can be taken over ─╮ 
+                          │╭─ Taking the firewall over into ufw ─────────────────────── every rule can be taken over ─╮ 
                           ││ nftables inet filter input (both): tcp dport 22 accept                                   │ 
                           ││   -> ufw allow 22/tcp                                                                    │ 
                           ││ nftables inet filter input (both): tcp dport 443 accept                                  │ 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

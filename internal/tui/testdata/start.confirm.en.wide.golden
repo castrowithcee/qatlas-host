@@ -9,12 +9,12 @@
   ▸ ◌ Network            ▐│ ║ Starts the containers of the stack, removes the stopped mark ║back  1 error               
   ▾ ▤ Deployment         ▐│ ║ and checks the stack. Missing containers are created from    ║ing   none                  
        [Stacks]          ▐│ ║ the last rollout, without an update or a backup. A stack     ║ed    2 warnings            
-        Changes          ▐│ ║ that was never deployed needs a deploy.                      ║                            
-        Runs             ▐│ ║                                                              ║                            
+        Changes          ▕│ ║ that was never deployed needs a deploy.                      ║                            
+        Runs             ▕│ ║                                                              ║                            
         Containers       ▕│ ║                                   > cancel <  [ yes, do it ] ║                            
         Proposals        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-        Credentials      ▕│                                                                                             
-        Maintenance wind…▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

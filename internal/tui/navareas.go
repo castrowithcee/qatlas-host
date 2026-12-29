@@ -10,10 +10,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
 )
 
-// The sidebar shows the Overview, one area for each part of qhost that has a page, and the Settings. The screens of
-// the interface (Model.area) stand under them as pages: Stacks, Changes, Runs, Containers, Proposals and the
-// Settings pages of the deploy service instances under Deployment, the System pages and the Settings pages of
-// hostPages under Host, but those of monitorPages under Monitoring, and the other Settings pages under Settings. The
+// The sidebar shows the Overview, one area for each part of qhost that has a page, and at its end the settings, which open
+// a window. The screens of the interface (Model.area) stand under the areas as pages: Stacks, Changes, Runs, Containers,
+// Proposals and the Settings pages of the deploy service instances under Deployment, the System pages and the Settings
+// pages of hostPages under Host, but those of monitorPages under Monitoring. The
 // Security screen has the pages SSH and Firewall and the Backups screen the pages Targets and Regular backup, which are
 // no screens of their own. The Overview, Software, Network and Control are a screen and an area alike; the stack detail
 // stands under Deployment > Stacks with its pages as sections, whichever screen it was opened from.
@@ -34,7 +34,7 @@ func areas() []kittui.Area {
 		{ID: areaNetwork, Title: textAreaNetwork, Tabs: networkTabs()},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
 		{ID: areaControl, Title: controlview.TextArea},
-		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
+		{ID: areaPlatform, Title: textAreaPlatform, Window: true},
 	}
 }
 
@@ -80,17 +80,6 @@ func hostTabs() []kittui.Tab {
 	return tabs
 }
 
-// platformTabs are the pages of Settings: the Settings pages that belong neither to Deployment nor to Host.
-func platformTabs() []kittui.Tab {
-	var tabs []kittui.Tab
-	for _, p := range settingsPages {
-		if !slices.Contains(deployPages, p.page) && !slices.Contains(hostPages, p.page) {
-			tabs = append(tabs, kittui.Tab{ID: kittui.TabID(p.page), Title: p.title})
-		}
-	}
-	return tabs
-}
-
 // place names a page for a hint, as "Host > Users".
 func (m *Model) place(area, page kittui.TextID) string {
 	return m.text.Lookup(area) + " > " + m.text.Lookup(page)
@@ -112,10 +101,7 @@ func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 		if slices.Contains(deployPages, m.set.page) {
 			return areaDeployment
 		}
-		if slices.Contains(hostPages, m.set.page) {
-			return areaHost
-		}
-		return areaPlatform
+		return areaHost
 	}
 	return areaDeployment
 }
@@ -132,8 +118,6 @@ func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 			return areaSettings
 		}
 		return areaSystem
-	case areaPlatform:
-		return areaSettings
 	case areaDeployment:
 		if slices.ContainsFunc(deployLists, func(l deployList) bool { return kittui.TabID(l.screen) == tab }) {
 			return kittui.AreaID(tab)
@@ -180,10 +164,10 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 	switch {
 	case i < 0:
 		return nil
+	case shown[i].Window:
+		return m.openSettings("")
 	case len(shown[i].Tabs) == 0:
 		return m.enter(id)
-	case id == areaPlatform:
-		return m.openSettings("")
 	}
 	tab := shown[i].Tabs[0].ID
 	if last := m.lastTab[id]; slices.ContainsFunc(shown[i].Tabs, func(t kittui.Tab) bool { return t.ID == last }) {
@@ -211,15 +195,15 @@ func (m *Model) ownTabSelector(screen kittui.AreaID) func(kittui.TabID) tea.Cmd 
 	return nil
 }
 
-// openTab shows a page of an area and gives the focus to the sidebar, as a click on it does. Unsaved
-// changes of the open form are asked about first.
+// openTab shows a page of an area and gives the focus to the sidebar, as a click on it does, or opens the settings at a
+// section. Unsaved changes of the open form are asked about before another page takes its place.
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
-	if section, ok := paneTabs[settingsPage(tab)]; ok && area == areaPlatform {
-		return m.openSettings(section)
+	if area == areaPlatform {
+		return m.openSettings(kittui.SectionID(tab))
 	}
 	switch screen := screenOf(area, tab); {
 	case area != m.tabArea():
-		// Host and Monitoring share a screen, as Deployment and Settings do: another area changes the page below.
+		// Host and Monitoring share a screen, as Deployment and Host do: another area changes the page below.
 	case m.area == areaSettings && screen == areaSettings:
 		return m.selectTab(tab)
 	case m.area == areaSystem && screen == areaSystem:
@@ -243,7 +227,6 @@ func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cm
 		screen := screenOf(area, tab)
 		switch page := settingsPage(tab); {
 		case screen == areaSettings && page != m.set.page:
-			m.swapChannels(page)
 			m.set.page = page
 		case screen == areaSystem && systemPage(tab) != m.sys.page:
 			m.sys.page, m.sys.changes = systemPage(tab), nil

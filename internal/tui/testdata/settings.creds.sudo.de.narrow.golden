@@ -8,7 +8,7 @@
   ▦  │──║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║─────── 
   ◌  │Re║   speichern?                                                 ║        
  [▤] │ R║                                                              ║        
-  ⚙  │──║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║─────── 
+     │──║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║─────── 
      │Re║ Zugangsdaten gleichen Namens werden ersetzt.                 ║        
      │ a║ $ sudo qhost credential set --output json --                 ║        
      │──║   registry.registry.example.test-5000                        ║─────── 
@@ -17,8 +17,8 @@
      │━━╚══════════════════════════════════════════════════════════════╝━━━━━━━ 
      │verborgen: das Registry-Token oder das GitHub-Token                       
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

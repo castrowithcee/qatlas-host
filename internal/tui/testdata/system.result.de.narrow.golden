@@ -8,7 +8,7 @@
   ▦  │  ║ Erledigt: cleo sperren: Danach ist kein Login mehr möglich,  ║        
   ◌  │> ║ weder mit Passwort noch mit SSH-Schlüssel.                   ║        
   ▤  │  ║                                                              ║        
-  ⚙  │  ║ Journaleintrag 20261102T090000-0001. Host > Änderungen nimmt ║        
+     │  ║ Journaleintrag 20261102T090000-0001. Host > Änderungen nimmt ║        
      │  ║ ihn zurück.                                                  ║        
      │  ║                                                              ║        
      │  ║ Prüfung: bestanden.                                          ║        
@@ -17,8 +17,8 @@
      ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Weitere Gruppen: media                                                 │
      ││ Zugang: kein Administrator                                             │
-     ││ Login: unbekannt                                                       │
-     ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
+─────││ Login: unbekannt                                                       │
+  ⚙  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

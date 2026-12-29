@@ -8,7 +8,7 @@
   ▦  ││ ║ cannot be undone. Programs that are updated may restart.     ║       │
   ◌  │╰─║ Some updates only take effect after the host restarts, and   ║───────╯
   ▤  │  ║ this page says so afterwards. Packages that are held back    ║grades. 
-  ⚙  │  ║ stay as they are. The output of the package manager shows    ║        
+     │  ║ stay as they are. The output of the package manager shows    ║        
      │  ║ here while it runs. If another update is running, it waits   ║        
      │  ║ up to 10 minutes for it to finish.                           ║        
      │  ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║──      
@@ -17,8 +17,8 @@
      │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║es      
      │  ║   Dpkg::Options::=--force-confdef -o                         ║        
      │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
-     │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
+─────│  ║                                                              ║        
+  ⚙  │  ║                               > cancel <  [!yes, with sudo ] ║        
   »  │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

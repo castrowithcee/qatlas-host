@@ -15,10 +15,10 @@
         Proposals        ▐│ ║   1111111111111111111111111111111111111111 --output json --  ║                            
         Credentials      ▐│ ║   /srv/stacks-example demo-stack/.env                        ║                            
         Maintenance wind…▐│ ║   demo-stack/compose.yaml                                    ║                            
-        Notifications    ▐│ ║                                                              ║                            
-        Webhooks         ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
-        Backups          ▐│ ╚══════════════════════════════════════════════════════════════╝ and new files below a bind 
-        Limits           ▕│  mount that holds data belong to the host and are never part of it. New files in a read-only
+        Notifications    ▕│ ║                                                              ║                            
+        Webhooks         ▕│ ║                               > cancel <  [ yes, with sudo ] ║                            
+──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝ and new files below a bind 
+    ⚙ Settings            │  mount that holds data belong to the host and are never part of it. New files in a read-only
   « Collapse              │  mounted configuration folder are part of it.                                               
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       ⠋ Run web-shop 0:42  ● uncommitted

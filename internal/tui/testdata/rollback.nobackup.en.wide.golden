@@ -12,13 +12,13 @@
          [Overview]      ▐││║ DB_VERSION: 16.2 -> 16.1                                     ║                          │▕
           Update rules   ▐│╰║ With data: Everything written since this update is lost.     ║──────────────────────────╯▕
           Backup         ▐│╭║ Version only: The data stays, the old version may not        ║──────────────────────────╮▕
-          Compose        ▐││║ understand migrated data.                                    ║                          │▕
-          Check          ▐│╰║ This run made no backup, so only the version can go back.    ║──────────────────────────╯▕
+          Compose        ▕││║ understand migrated data.                                    ║                          │▕
+          Check          ▕│╰║ This run made no backup, so only the version can go back.    ║──────────────────────────╯▕
         Changes          ▕│╭║                                                              ║──────────────────────────╮▕
         Runs             ▕││║                                 > cancel <  [ version only ] ║                          │▕
         Containers       ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
-        Proposals        ▕││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-        Credentials      ▕││     Adds a dark theme.                                                                   │▕
+──────────────────────────││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+    ⚙ Settings            ││     Adds a dark theme.                                                                   │▕
   « Collapse              ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

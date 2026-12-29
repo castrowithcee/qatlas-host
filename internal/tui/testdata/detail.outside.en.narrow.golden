@@ -8,7 +8,7 @@
   ▦  ││     stopped outside Qatlas Host since 10-29   │▐
   ◌  ││     16:40                                     │▐
  [▤] ││     mail-relay-relay-1                        │▐
-  ⚙  ││     spool (removed)                           │▐
+     ││     spool (removed)                           │▐
      ││     The stack stays off: commits, the         │▐
      ││     maintenance window and updates leave it   │▐
      ││     out. s in Deployment > Stacks starts it   │▐
@@ -40,8 +40,8 @@
      │╭─ Grants ──────────────────────────────────────╮▕
      ││ A grant applies to the user and to every      │▕
      ││ agent working under the account of the user.  │▕
-     ││ No grants for this stack. z grants an action  │▕
-     ││ on it.                                        │▕
+─────││ No grants for this stack. z grants an action  │▕
+  ⚙  ││ on it.                                        │▕
   »  │╰───────────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

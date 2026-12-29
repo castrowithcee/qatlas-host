@@ -8,7 +8,7 @@
   ▦  │  und setzt kein Remote. Füge eines später auf   ▐
   ◌  │  seiner Zeile hinzu. Die andere Antwort fragt   ▐
  [▤] │  zuerst nach der SSH-Adresse und zeigt den      ▐
-  ⚙  │  Hostschlüssel. Vor der letzten Frage ändert    ▐
+     │  Hostschlüssel. Vor der letzten Frage ändert    ▐
      │  sich nichts.                                   ▐
      │                                                 ▐
      │    Ordner: /srv/empty-example                   ▐
@@ -33,8 +33,8 @@
      │    schreiben.                                   ▐
      │    Der Ordner wird in das systemd-Drop-in des   ▐
      │    Dienstes eingetragen, der einmal neu startet.▐
-     │                                                 ▐
-     │    $ sudo qhost source add --expect-effect      ▕
+─────│                                                 ▐
+  ⚙  │    $ sudo qhost source add --expect-effect      ▕
   »  │      sha256:example-effect-for-tests-only-000000▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

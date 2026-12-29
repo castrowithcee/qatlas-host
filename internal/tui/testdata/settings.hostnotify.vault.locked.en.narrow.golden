@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Host channels        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + add  ✐ edit  back            ↯ actions  ⍰ help 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ The vault is locked.                     │
-  ◈  ││     only a person opens it. The credentials of │
-  ◷  ││     the host cannot be used, so its channels   │
-  ▦  ││     cannot send. $ opens it with the           │
-  ◌  ││     passphrase or the recovery key.            │
-  ▤  ││     [ vault ($) ]                              │
- [⚙] │╰────────────────────────────────────────────────╯
+  ◉  │ + add  ✐ edit  close           ↯ actions  ⍰ help 
+  ◎  │Settings                                        × 
+  ▣  │ ⌕ Search…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ◷  │  ‹+1 General Schedule(Host channels)Storage Areas
+  ▦  │                                                  
+  ◌  │[ add ]  [ edit ]  [ send test ]  [ remove ]      
+ [▤] │[ vault ]                                         
+     │                                                  
+     │╭────────────────────────────────────────────────╮
+     ││   ▸ ✗ The vault is locked.                     │
+     │╰────────────────────────────────────────────────╯
      │  NAME       TYPE     EVENTS  REPORT  TARGET      
      │  ──────────────────────────────────────────      
      │> host-hook  webhook  failed  daily   -           
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

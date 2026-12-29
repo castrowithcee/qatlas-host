@@ -15,10 +15,10 @@
         Vorschläge       ▐│  mail-relay  /srv/stacks-example                                                           ▐
         Zugangsdaten     ▐│    mail-relay/.env  geändert                                                               ▐
         Wartungsfenster  ▐│                                                                                            ▕
-        Benachrichtigung…▐│  shop, shop-worker  /srv/stacks-example                                                    ▕
-        Webhooks         ▐│    shared/app.env  geändert                                                                ▕
-        Backups          ▐│                                                                                            ▕
-        Limits           ▕│  Andere Dateien  /srv/stacks-example                                                       ▕
+        Benachrichtigung…▕│  shop, shop-worker  /srv/stacks-example                                                    ▕
+        Webhooks         ▕│    shared/app.env  geändert                                                                ▕
+──────────────────────────│                                                                                            ▕
+    ⚙ Einstellungen       │  Andere Dateien  /srv/stacks-example                                                       ▕
   « Einklappen            │    README.md  geändert                                                                     ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                              ⠋ Lauf web-shop 19:00:30  ● nicht committet

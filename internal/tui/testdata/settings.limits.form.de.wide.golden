@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Grenzen für neue Stacks                                                                    
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
-  ▸ ◷ Überwachung        ▐│starten.                                                                                     
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Netzwerk           ▐│ Stacks insgesamt                                                                            
-  ▾ ▤ Deployment         ▐│ 256_                                                                                        
-        Stacks           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Änderungen       ▐│ alle Stacks des Dienstes über alle seine Quellen, 1 bis 2000, Voreinstellung 256            
-        Läufe            ▐│ Neue Stacks auf einmal                                                                      
-        Container        ▐│ 10                                                                                          
-        Vorschläge       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-        Zugangsdaten     ▐│                                                                                             
-        Wartungsfenster  ▐│                                                                                             
+  ▸ ▣ Sicherheit         ▕│ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▕│  Grenzen für neue Stacks                                                                    
+  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▦ Software           ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
+  ▸ ◌ Netzwerk           ▐│starten.                                                                                     
+  ▾ ▤ Deployment         ▐│                                                                                             
+        Stacks           ▐│ Stacks insgesamt                                                                            
+        Änderungen       ▐│ 256_                                                                                        
+        Läufe            ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Container        ▐│ alle Stacks des Dienstes über alle seine Quellen, 1 bis 2000, Voreinstellung 256            
+        Vorschläge       ▐│ Neue Stacks auf einmal                                                                      
+        Zugangsdaten     ▐│ 10                                                                                          
+        Wartungsfenster  ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
         Benachrichtigung…▐│                                                                                             
         Webhooks         ▐│                                                                                             
         Backups          ▐│                                                                                             
-       [Limits]          ▕│                                                                                             
+       [Limits]          ▐│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

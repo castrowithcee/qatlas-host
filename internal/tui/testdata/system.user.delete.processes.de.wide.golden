@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ Läuft mit sudo. Das lässt sich nicht rückgängig machen.      ║                            
   ▸ ◌ Netzwerk            │ ║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║                            
   ▸ ▤ Deployment          │ ║ SIGTERM:                                                     ║                            
-  ▸ ⚙ Einstellungen       │ ║ 4711 sleep 600                                               ║                            
+                          │ ║ 4711 sleep 600                                               ║                            
                           │ ║ $ usermod -L -e 1 cleo                                       ║                            
                           │ ║ $ [builtin] end-processes cleo                               ║                            
                           │ ║ $ userdel cleo                                               ║                            
@@ -33,8 +33,8 @@
                           ││ Primäre Gruppe: cleo                                                                      │
                           ││ Weitere Gruppen: media                                                                    │
                           ││ Zugang: kein Administrator                                                                │
-                          ││ Login: unbekannt                                                                          │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────────────────────││ Login: unbekannt                                                                          │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

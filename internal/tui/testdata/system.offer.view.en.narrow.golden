@@ -8,7 +8,7 @@
   ▦  │  change with its commands. Nothing is changed before you answer that    ▐
   ◌  │  sheet.                                                                 ▐
   ▤  │  why proposed: The new web hosts.                                       ▐
-  ⚙  │                                                                         ▐
+     │                                                                         ▐
      │  from       control station office                                      ▐
      │  submitted  10-30 09:00                                                 ▐
      │  expires    11-13 09:00                                                 ▐
@@ -17,8 +17,8 @@
      │  Proposed profile for the layer Role, word for word                     ▐
      │    > format: 1                                                          ▐
      │    > # web hosts                                                        ▐
-     │    > ssh:                                                               ▕
-     │    >   harden: true                                                     ▕
+─────│    > ssh:                                                               ▕
+  ⚙  │    >   harden: true                                                     ▕
   »  │    >   port: 40222                                                      ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -8,7 +8,6 @@
   ▦  │> qhost-hook.service  running  yes          managed by Qatlas Host, Webh… 
   ◌  │  ssh.service         running  yes          OpenBSD Secure Shell server   
   ▤  │  demo-idle.service   stopped  no           Demo idle service             
-  ⚙  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │  qhost-hook.service is a service of Qatlas Host, which manages it itself,
+─────│                                                                          
+  ⚙  │  qhost-hook.service is a service of Qatlas Host, which manages it itself,
   »  │  so this page offers no action for it.                                   
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

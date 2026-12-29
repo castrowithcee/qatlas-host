@@ -19,7 +19,7 @@
         Webhooks          │ ║ Gruppe geändert.                                             ║                            
         Backups           │ ║ ! demo_ops is an administrator: the damage of a taken-over   ║                            
         Limits            │ ║   instance is not limited.                                   ║                            
-  ▸ ⚙ Einstellungen       │ ║ Diese Schritte laufen als root:                              ║                            
+                          │ ║ Diese Schritte laufen als root:                              ║                            
                           │ ║ $ loginctl enable-linger demo_ops                            ║                            
                           │ ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║                            
                           │ ║   0644)                                                      ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

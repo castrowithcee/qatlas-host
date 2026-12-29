@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ The other host knows this one as the control station office, ║                            
   ▸ ◌ Network             │ ║ role read.                                                   ║                            
   ▸ ▤ Deployment          │ ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║                            
-  ▸ ⚙ Settings            │ ║ This host keeps no backup keys of the other host.            ║                            
+                          │ ║ This host keeps no backup keys of the other host.            ║                            
                           │ ║ The token does not work any more.                            ║                            
                           │ ║                                                              ║                            
                           │ ║                                                    > close < ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

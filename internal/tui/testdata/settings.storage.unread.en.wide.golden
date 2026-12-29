@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ clean up  details  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ⚠ A service could not be read.                                                        │
-  ▸ ◈ Backups             ││     Deploy rootless:alice: cannot talk to the service: not running. Its stores are not    │
-  ▸ ◷ Monitoring          ││     shown.                                                                                │
-  ▸ ▦ Software            ││     [ reload (R) ]                                                                        │
-  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▤ Deployment          │  SERVICE  NAME              SIZE  OLDEST ENTRY  RETENTION                                   
-  ▾ ⚙ Settings            │  ────────────────────────────────────────────────────────                                   
-        General           │> Host     Usage history  1.0 KiB  -             none                                        
-        Schedule          │                                                                                             
-        Host channels     │                                                                                             
-       [Storage]          │                                                                                             
-        Areas             │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
+  ▸ ▣ Secu║   Appearance       │ [ clean up ]                                                                ║         ║
+  ▸ ◈ Back║   General          │                                                                             ║         ║
+  ▸ ◷ Moni║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
+  ▸ ▦ Soft║   Host channels    │ │   ▾ ⚠ A service could not be read.                                       │║─────────╮
+  ▸ ◌ Netw║ > Storage          │ │     Deploy rootless:alice: cannot talk to the service: not running. Its  │║         │
+  ▾ ▤ Depl║   Areas            │ │     stores are not shown.                                                │║         │
+       [St║                    │ │     [ reload (R) ]                                                       │║─────────╯
+        Ch║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Ru║                    │       NAME              SIZE  OLDEST ENTRY  RETENTION                       ║          
+        Co║                    │       ───────────────────────────────────────────────                       ║          
+        Pr║                    │   ▾ Host                                                                    ║          
+        Cr║                    │ >     Usage history  1.0 KiB  -             none                            ║          
+        Ma║                    │                                                                             ║          
+        No║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Sett║                                                                                                  ║          
+  « Collap║ enter details  u clean up  R reload  / search  esc close                                         ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

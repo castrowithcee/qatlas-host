@@ -8,7 +8,7 @@
   ▦  │Docker                                                                   ▕
   ◌  │ nein                                                                  ▾ ▕
   ▤  │─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │Weitere Gruppen                                                          ▕
+     │Weitere Gruppen                                                          ▕
      │  [ ] ada  [ ] backup-ops  [ ] ben  [ ] cleo  [ ] media                  ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │SSH-Schlüssel                                                            ▕
@@ -17,8 +17,8 @@
      │Optional. Öffentliche Schlüssel einfügen, einer je Zeile. Sie werden     ▐
      │nicht angezeigt.                                                         ▐
      │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
+─────│                                                                         ▐
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

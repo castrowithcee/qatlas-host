@@ -8,7 +8,7 @@
   ▦  ││ ║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║       │
   ◌  ││ ║   Danach: nichts (---).                                      ║       │
   ▤  ││ ║                                                              ║       │
-  ⚙  ││ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║ der   │
+     ││ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║ der   │
      ││ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║       │
      ││ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║       │
      ││ ║ rückgängig machen.                                           ║:      │
@@ -17,8 +17,8 @@
      ││ ║                                                              ║e      │
      ││ ║                              > abbrechen <  [ ja, mit sudo ] ║       │
      │╰─╚══════════════════════════════════════════════════════════════╝───────╯
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

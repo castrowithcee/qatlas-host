@@ -24,7 +24,6 @@
         Webhooks          │                                                                                             
         Backups           │                                                                                             
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +32,9 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                               [ Verwerfen ]  [ übernehmen ] 
                           │                                                                                             
+──────────────────────────│                                                               [ Verwerfen ]  [ übernehmen ] 
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │  Keine Vorschau: the registry did not answer                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  ║ Er läuft als demo_ops mit eigener Unit, eigenem Kanal und    ║        
   ◌  │  ║ eigenem Zustand, nutzt nur die Engine dieses Benutzers und   ║        
  [▤] │  ║ startet beim Boot. Es wird kein Benutzer angelegt und keine  ║        
-  ⚙  │  ║ Gruppe geändert.                                             ║en      
+     │  ║ Gruppe geändert.                                             ║en      
      │  ║ ! demo_ops is an administrator: the damage of a taken-over   ║        
      │  ║   instance is not limited.                                   ║        
      │  ║ Diese Schritte laufen als root:                              ║        
@@ -17,8 +17,8 @@
      │  ║   0644)                                                      ║        
      │  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
      │  ║                                                              ║        
-     │  ║                             > abbrechen <  [ ja, ausführen ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║                             > abbrechen <  [ ja, ausführen ] ║        
+  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

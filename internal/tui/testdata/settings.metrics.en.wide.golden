@@ -9,16 +9,16 @@
         Ch║   General          │                                                                             ║          
         Lo║ > Host             │  Free proposals                                   off                    ▾ ▕║          
         Up║   Schedule         │  agents may propose commands that Qatlas Host does not check and cannot    ▕║          
-        Co║   Areas            │  undo                                                                      ▕║          
-        Se║                    │                                                                            ▕║          
-        Pr║                    │  Usage history                                    on                     ▾ ▐║          
+        Co║   Host channels    │  undo                                                                      ▕║          
+        Se║   Storage          │                                                                            ▕║          
+        Pr║   Areas            │  Usage history                                    on                     ▾ ▐║          
   ▸ ▣ Secu║                    │  records the load of the host. With off, recording stops and existing data ▐║          
   ▸ ◈ Back║                    │  ages out                                                                  ▐║          
   ▸ ◷ Moni║                    │                                                                            ▐║          
   ▸ ▦ Soft║                    │  Keep raw values                                  1d                       ▐║          
   ▸ ◌ Netw║                    │  10-second values, 1h to 7d, such as 24h or 1d                             ▐║          
   ▸ ▤ Depl║                    │                                                                            ▐║          
-  ▸ ⚙ Sett║                    │  Keep minutes                                     7d                       ▐║          
+          ║                    │  Keep minutes                                     7d                       ▐║          
           ║                    │  values per minute, 1d to 90d, at least as long as raw values              ▐║          
           ║                    │                                                                            ▐║          
           ║                    │  Keep hours                                       365d                     ▐║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

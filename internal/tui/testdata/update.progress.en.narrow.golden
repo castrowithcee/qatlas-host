@@ -8,7 +8,7 @@
   ▦  │      data-dirs  1s                               
   ◌  │      backup  9s                                  
  [▤] │      pull  running 20s                           
-  ⚙  │  mail-relay  waiting                             
+     │  mail-relay  waiting                             
      │                                                  
      │  Log of run 20261031T100000Z-demo-stack          
      │  step run demo-stack at 0123456789ab (update AP… 
@@ -19,8 +19,8 @@
      │  info pulling example/app:1.5.0                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │[ following ]  [ search ]           lines 1-6 of 6
 ─────┴──────────────────────────────────────────────────
                         ⠋ Update 1/2: demo-stack 0:00 +1

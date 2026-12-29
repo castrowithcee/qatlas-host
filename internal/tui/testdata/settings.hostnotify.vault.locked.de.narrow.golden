@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host-Kanäle     
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ + hinzufügen  Zurück         ↯ Aktionen  ⍰ Hilfe 
-  ◎  │╭────────────────────────────────────────────────╮
-  ▣  ││   ▾ ✗ Der Tresor ist gesperrt.                 │
-  ◈  ││     nur ein Mensch öffnet ihn. Die             │
-  ◷  ││     Zugangsdaten des Hosts sind nicht nutzbar, │
-  ▦  ││     seine Kanäle können nicht senden. $ öffnet │
-  ◌  ││     ihn mit Passphrase oder                    │
-  ▤  ││     Wiederherstellungsschlüssel.               │
- [⚙] ││     [ Tresor ($) ]                             │
+  ◉  │ + hinzufügen  Schließen      ↯ Aktionen  ⍰ Hilfe 
+  ◎  │Einstellungen                                   × 
+  ▣  │ ⌕ Suchen…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ◷  │  ‹+1 Allgemein Zeitplan(Host-Kanäle)Speicher +1› 
+  ▦  │                                                  
+  ◌  │[ hinzufügen ]  [ ändern ]  [ Test senden ]       
+ [▤] │[ entfernen ]  [ Tresor ]                         
+     │                                                  
+     │╭────────────────────────────────────────────────╮
+     ││   ▸ ✗ Der Tresor ist gesperrt.                 │
      │╰────────────────────────────────────────────────╯
      │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL   
      │  ─────────────────────────────────────────────   
      │> host-hook  webhook  failed      täglich  -      
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

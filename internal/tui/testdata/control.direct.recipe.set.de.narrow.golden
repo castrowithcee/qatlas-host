@@ -9,7 +9,7 @@
   ◌  │speicherst, ersetzt dort jede Einstellung. Es     
   ▤  │läuft direkt, weil der Host es erlaubt.           
  [⌖] │                                                  
-  ⚙  │E-Mail für Let's Encrypt                          
+     │E-Mail für Let's Encrypt                          
      │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │An diese Adresse schreibt Let's Encrypt, wenn ein 
@@ -37,8 +37,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

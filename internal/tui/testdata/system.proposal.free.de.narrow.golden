@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │  von          ben (1001)                                                 
   ▤  │  eingereicht  10-30 18:00                                                
-  ⚙  │  läuft ab     11-13 18:00                                                
+     │  läuft ab     11-13 18:00                                                
      │  Zustand      offen                                                      
      │                                                                          
      │  Begründung des Einreichers, wie geschrieben                             
@@ -17,8 +17,8 @@
      │  Befehle des Einreichers, wie geschrieben                                
      │     1. systemctl restart demo-app.service                                
      │     2. echo cleanup done                                                 
-     │     3. rm -f /var/tmp/demo-cache.tmp                                     
-     │                                                                          
+─────│     3. rm -f /var/tmp/demo-cache.tmp                                     
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

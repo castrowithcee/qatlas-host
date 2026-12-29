@@ -9,12 +9,12 @@
   ▸ ◌ Network            ▐│ ║ Stops the containers of the stack without removing them. The ║back  1 error               
   ▾ ▤ Deployment         ▐│ ║ stack stays stopped until it is started: commits, the        ║ing   none                  
        [Stacks]          ▐│ ║ maintenance window and updates leave it out.                 ║ed    2 warnings            
-        Changes          ▐│ ║                                                              ║                            
-        Runs             ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Changes          ▕│ ║                                                              ║                            
+        Runs             ▕│ ║                                   > cancel <  [ yes, do it ] ║                            
         Containers       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Proposals        ▕│                                                                                             
-        Credentials      ▕│                                                                                             
-        Maintenance wind…▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

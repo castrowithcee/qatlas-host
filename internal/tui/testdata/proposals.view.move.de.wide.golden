@@ -19,7 +19,7 @@
         Webhooks          │    Ordner /srv/stacks/web.                                                                  
         Backups           │    Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner wieder gestartet.       
         Limits            │    Schlägt ein Schritt fehl, wird alles zurückgenommen.                                     
-  ▸ ⚙ Einstellungen       │    Es veröffentlicht Port 80 oder 443. Andere Stacks, die über es erreichbar sind, sind     
+                          │    Es veröffentlicht Port 80 oder 443. Andere Stacks, die über es erreichbar sind, sind     
                           │    während des Umzugs eventuell nicht erreichbar.                                           
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

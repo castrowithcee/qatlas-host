@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║                                                              ║                            
   ▸ ◌ Netzwerk            │ ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
   ▸ ▤ Deployment          │ ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            
-  ▸ ⚙ Einstellungen       │ ║ rückgängig machen.                                           ║                            
+                          │ ║ rückgängig machen.                                           ║                            
                           │ ║ $ usermod -aG sudo,qhost cleo                                ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
@@ -33,8 +33,8 @@
                           ││ Primäre Gruppe: cleo                                                                      │
                           ││ Weitere Gruppen: media                                                                    │
                           ││ Zugang: kein Administrator                                                                │
-                          ││ Login: unbekannt                                                                          │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────────────────────││ Login: unbekannt                                                                          │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

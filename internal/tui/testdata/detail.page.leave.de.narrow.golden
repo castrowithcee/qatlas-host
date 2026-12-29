@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │●M╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗       ▐
  [▤] │ m║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║atisch ▐
-  ⚙  │━━║                                                              ║━━━━━━━▐
+     │━━║                                                              ║━━━━━━━▐
      │ a║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║rderung▐
      │ O║                                                              ║       ▕
      │ p║                             > abbrechen <  [!ja, ausführen ] ║     ▾ ▕
@@ -17,8 +17,8 @@
      │ direct                                                                ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││ ║ Programme, die aktualisiert werden, starten eventuell neu.   ║       │
   ◌  │╰─║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║───────╯
   ▤  │  ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║grades. 
-  ⚙  │  ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║        
+     │  ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║        
      │  ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║        
      │  ║ wartet sie bis zu 10 Minuten darauf.                         ║        
      │  ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║─────── 
@@ -17,8 +17,8 @@
      │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║e vert… 
      │  ║   Dpkg::Options::=--force-confdef -o                         ║        
      │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
+─────│  ║                                                              ║        
+  ⚙  │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
   »  │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

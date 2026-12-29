@@ -128,9 +128,9 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 		return nil
 	}
 	s := m.set
-	old := []**kittui.List{&m.list, &m.runsList, &m.ctList, &m.propList, &m.inbox.list, &s.credList, &s.notifyList, &m.sys.userList, &m.sys.groupList,
+	old := []**kittui.List{&m.list, &m.runsList, &m.ctList, &m.propList, &m.inbox.list, &s.credList, &s.notifyList.List, &s.hostChannels.List, &s.storeList, &m.sys.userList, &m.sys.groupList,
 		&m.sys.jrnl.list, &m.sys.hlog.list, &m.sys.hlog.dlist}
-	fresh := []*kittui.List{stacks, runs, containers, proposals, inbox, set.credList, set.notifyList, sys.userList, sys.groupList,
+	fresh := []*kittui.List{stacks, runs, containers, proposals, inbox, set.credList, set.notifyList.List, set.hostChannels.List, set.storeList, sys.userList, sys.groupList,
 		sys.jrnl.list, sys.hlog.list, sys.hlog.dlist}
 	mem := make([]tuiparts.ListMemory, len(old))
 	for i, l := range old {
@@ -142,8 +142,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	m.secs, m.secLists, m.baseList = nil, nil, nil
 	m.ct.secs, m.ct.lists, m.ct.base = nil, nil, nil
 	m.refillLists()
-	m.setCredentials(s.credRead)
-	m.setChannels(s.notifyRead)
+	m.refillSettings()
 	if m.sys.loaded {
 		m.fillSystem()
 	}
@@ -163,6 +162,15 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	}
 	m.setZone(m.zone)
 	return m.relocalizeLogs()
+}
+
+// refillSettings fills the lists of the settings from what was read.
+func (m *Model) refillSettings() {
+	s := m.set
+	m.setCredentials(s.credRead)
+	m.setChannels(&s.notifyList, s.notifyList.read)
+	m.setChannels(&s.hostChannels, s.hostChannels.read)
+	m.setStores(s.stores)
 }
 
 // relocalizeLogs builds the open log views and the lists of Monitoring > Logs again. A run log is filled from the

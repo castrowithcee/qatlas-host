@@ -8,7 +8,7 @@
   ▦  ││ ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║      │ 
   ◌  │╰─║   Reason: demo blog                                          ║──────╯ 
   ▤  │╭─║                                                              ║── 4 ─╮ 
-  ⚙  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║      │ 
+     ││ ║ Runs with sudo, goes into the journal and can be undone.     ║      │ 
      ││ ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║: web │ 
      ││ ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║      │ 
      ││ ║   < <content>                                                ║ let  │ 
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -5,9 +5,9 @@
   ║ > Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.          ║  
   ║   Allgemein        │                                                     ║  
   ║   Zeitplan         │  Theme                  > terminal               ▾ ▐║  
-  ║   Bereiche         │  Farben der Oberfläche. Der Wert terminal übernimmt▐║  
-  ║                    │  die Ihres Terminals.                              ▐║  
-  ║                    │                                                    ▐║  
+  ║   Host-Kanäle      │  Farben der Oberfläche. Der Wert terminal übernimmt▐║  
+  ║   Speicher         │  die Ihres Terminals.                              ▐║  
+  ║   Bereiche         │                                                    ▐║  
   ║                    │  Symbole                  Unicode                ▾ ▐║  
   ║                    │  Nerd Font braucht eine gepatchte Schrift. Ein     ▐║  
   ║                    │  Terminal ohne UTF-8 zeigt keine Symbole.          ▐║  
@@ -17,7 +17,7 @@
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
-  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

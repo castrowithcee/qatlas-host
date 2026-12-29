@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 17:00                                                
   ◌  │  Zustand      offen                                                      
  [▤] │                                                                          
-  ⚙  │  Wirkung bei Anwendung jetzt                                             
+     │  Wirkung bei Anwendung jetzt                                             
      │    Die Einstellungen entsprechen den geltenden. Nichts würde sich        
      │    ändern.                                                               
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

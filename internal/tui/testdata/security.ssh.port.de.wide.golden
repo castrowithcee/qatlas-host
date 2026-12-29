@@ -15,7 +15,7 @@
   ▸ ▦ Software            │╭─ SSH ────────────────────────────────────────────────────────────────────────────────────╮ 
   ▸ ◌ Netzwerk            ││ Anmeldung mit Passwort: no                                                               │ 
   ▸ ▤ Deployment          ││ Anmeldung mit getippter Antwort (keyboard-interactive): no                               │ 
-  ▸ ⚙ Einstellungen       ││ Anmeldung als root: no                                                                   │ 
+                          ││ Anmeldung als root: no                                                                   │ 
                           ││ Anmeldung mit Schlüssel: yes                                                             │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                 │   wenn du sie nicht in einer neuen SSH- │ 
                           │                                                 │   Anmeldung bestätigst (nicht in tmux   │ 
                           │                                                 │   oder screen). Öffne die Übersicht im  │ 
-                          │                                                 │   Menü (m), um sie zu sehen.            │ 
-                          │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+──────────────────────────│                                                 │   Menü (m), um sie zu sehen.            │ 
+    ⚙ Einstellungen       │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │                                                 ╰─────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                        ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung

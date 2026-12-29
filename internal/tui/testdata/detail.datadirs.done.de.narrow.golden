@@ -17,8 +17,8 @@
   ╚══════════════════════════════════════════════════╝ ▕
      │  Befunde  1 Warnung                             ▕
      │                                                 ▕
-     │╭─ Image-Versionen ─────────────────────────────╮▕
-     ││ APP_VERSION  example/app                      │▕
+─────│╭─ Image-Versionen ─────────────────────────────╮▕
+  ⚙  ││ APP_VERSION  example/app                      │▕
   »  ││   1.4.2 -> 1.5.0  Update verfügbar            │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

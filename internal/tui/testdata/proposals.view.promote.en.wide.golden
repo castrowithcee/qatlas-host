@@ -19,7 +19,7 @@
         Webhooks          │    before the approval runs, nothing is applied.                                            
         Backups           │    APP_VERSION: 1.4.2 -> 1.5.0                                                              
         Limits            │    The image fingerprints are not compared (setting promote.compare_images is off).         
-  ▸ ⚙ Settings            │    Stack demo: a run starts that sets these versions. The new images are pulled first while 
+                          │    Stack demo: a run starts that sets these versions. The new images are pulled first while 
                           │    the stack keeps running. A stack with backup rules is then stopped and its data backed   
                           │    up, which takes it offline for that time. All versions are committed to its .env in one  
                           │    commit and pushed, the stack is started and checked. If a step fails, the run is rolled  
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

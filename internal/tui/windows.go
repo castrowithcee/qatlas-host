@@ -57,6 +57,9 @@ func (m *Model) openWindows() []any {
 // targets are then those of the uppermost part alone.
 func (m *Model) drawScreen(spec kittui.FrameSpec) (view string, targets []kittui.Target, windows bool) {
 	frame := onPage(m, m.frame)
+	if m.paneFills() {
+		frame = m.frame()
+	}
 	stack, n, err := m.windowStack()
 	if err != nil {
 		view, targets = frame.Render(m.styles, spec)
@@ -65,6 +68,13 @@ func (m *Model) drawScreen(spec kittui.FrameSpec) (view string, targets []kittui
 	spec.Toast, spec.Now = m.msgs.Toast(), m.now()
 	view, targets = stack.Draw(m.styles, frame, spec)
 	return view, targets, n > 0
+}
+
+// paneFills reports whether the settings take the whole workspace, as the kit draws them where no window has room. Their
+// actions then stand in the bar of the frame, which offers only what its keys know.
+func (m *Model) paneFills() bool {
+	const leastWidth, leastHeight = 60 + 4, 16 + 2
+	return m.set.pane.open && (m.width < leastWidth || m.height < leastHeight)
 }
 
 // windowStack is the stack with what stands over the page now, n parts. It lasts as long as these do.
@@ -105,7 +115,7 @@ func (m *Model) newWindows(parts []any) (*kittui.WindowStack, error) {
 			}
 			stack.Open(p, nil)
 		case *kittui.Settings:
-			stack.OpenSettings(p, m.paneAnswer)
+			stack.OpenSettings(p, m.paneAnswer).OnMenu(m.paneMenu)
 		case *kittui.Form:
 			stack.Open(p, m.paneFormAnswer)
 		case *kittui.LogView:

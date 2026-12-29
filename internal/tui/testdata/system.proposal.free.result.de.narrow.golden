@@ -8,7 +8,7 @@
   ▦  │  liefen nicht. Journal-Eintrag 20261102T090000-0007.                     
   ◌  │                                                                          
   ▤  │     1. systemctl restart demo-app.service                                
-  ⚙  │        Exit-Code 0                                                       
+     │        Exit-Code 0                                                       
      │        keine Ausgabe                                                     
      │                                                                          
      │     2. echo cleanup done                                                 
@@ -17,8 +17,8 @@
      │                                                                          
      │     3. rm -f /var/tmp/demo-cache.tmp                                     
      │        lief nicht                                                        
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

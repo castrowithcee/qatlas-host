@@ -8,7 +8,7 @@
   ▦  │                                                  
   ◌  │ Stacks insgesamt                                 
  [▤] │ 256_                                             
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │ alle Stacks des Dienstes über alle seine         
      │ Quellen, 1 bis 2000, Voreinstellung 256          
      │ Neue Stacks auf einmal                           
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

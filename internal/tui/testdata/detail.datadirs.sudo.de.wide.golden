@@ -12,13 +12,13 @@
          [Übersicht]     ▐│━║ Besitzer: 1000:1000                                          ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update-Regeln  ▐│U║ Modus: 0750                                                  ║00                          
           Backup         ▐│M║   data/db                                                    ║                            
-          Compose        ▐│ ║   data/files                                                 ║                            
-          Prüfung        ▐│─║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║─────────────────────────── 
+          Compose        ▕│ ║   data/files                                                 ║                            
+          Prüfung        ▕│─║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║─────────────────────────── 
         Änderungen       ▕│ ║   --yes --output json -- demo-stack                          ║                            
         Läufe            ▕│ ║                                                              ║                            
         Container        ▕│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-        Vorschläge       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-        Zugangsdaten     ▕│                                                                                             
+──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝                            
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

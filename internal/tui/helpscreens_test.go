@@ -8,6 +8,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
 
 func TestHelpScreenIDsPerKind(t *testing.T) {
@@ -27,8 +28,8 @@ func TestHelpScreenIDsPerKind(t *testing.T) {
 	send(m, "esc")
 
 	m = newActionModel(t, demoBackend())
-	for tab, want := range map[string]string{"general": "platform/general", "schedule": "platform/schedule", "areas": "platform/areas"} {
-		send(m, "tab:platform/"+tab)
+	for section, want := range map[kittui.SectionID]string{uiprefs.SectionLook: "platform/general", uiprefs.SectionGeneral: "platform/general", "schedule": "platform/schedule", "areas": "platform/areas"} {
+		drain(m, m.openSettings(section))
 		if got := m.helpScreens(); !slices.Equal(got, []string{want, "platform"}) {
 			t.Errorf("section: %v", got)
 		}

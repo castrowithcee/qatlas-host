@@ -8,9 +8,9 @@
         Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
         Ch║   General          │                                                                             ║          
         Lo║ > Schedule         │  Anchor                                         > 01:00_                    ║          
-        Up║   Areas            │  HH:MM, the start of the backup. Deployment and updates follow              ║          
-        Co║                    │                                                                             ║          
-        Se║                    │  Gap                                              2h                        ║          
+        Up║   Host channels    │  HH:MM, the start of the backup. Deployment and updates follow              ║          
+        Co║   Storage          │                                                                             ║          
+        Se║   Areas            │  Gap                                              2h                        ║          
         Pr║                    │  between two places, 15m to 8h, such as 2h                                  ║          
   ▸ ▣ Secu║                    │                                                                             ║          
   ▸ ◈ Back║                    │  Days                                             sun                       ║          
@@ -18,7 +18,7 @@
   ▸ ▦ Soft║                    │                                                                             ║          
   ▸ ◌ Netw║                    │  Duration                                         2h                        ║          
   ▸ ▤ Depl║                    │  how long the deployment place stays open, 1m to 12h, such as 2h            ║          
-  ▸ ⚙ Sett║                    │                                                                             ║          
+          ║                    │                                                                             ║          
           ║                    │  Time zone                                        UTC                       ║          
           ║                    │  local, or an IANA name such as Europe/Berlin                               ║          
           ║                    │                                                                             ║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

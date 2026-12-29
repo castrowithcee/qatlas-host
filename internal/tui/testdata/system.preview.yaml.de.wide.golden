@@ -18,7 +18,6 @@
   ▸ ▦ Software            [90m│[m                                                                                             
   ▸ ◌ Netzwerk            [90m│[m                                                                                             
   ▸ ▤ Deployment          [90m│[m                                                                                             
-  ▸ ⚙ Einstellungen       [90m│[m                                                                                             
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             
@@ -34,7 +33,8 @@
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             
-                          [90m│[m                                                                                             
+[90m──────────────────────────[m[90m│[m                                                                                             
+    ⚙ Einstellungen       [90m│[m                                                                                             
 [7m  « Einklappen            [m[90m│[m[7m  [m[7mSuchen  [m  [7m  [m[7mZeilen umbrechen aus  [m  [7m  [m[7mZeilennummern an  [m                   [90mZeilen 1-7 von 7[m
 [90m──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────[m
                                                                                                     [1;7m⠋ Lauf web-shop 0:42[m

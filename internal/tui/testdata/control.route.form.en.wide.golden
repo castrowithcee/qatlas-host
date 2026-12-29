@@ -9,7 +9,7 @@
   ▸ ◌ Network             │the host.                                                                                    
   ▸ ▤ Deployment          │                                                                                             
     ⌖[Control]            │Change                                                                                       
-  ▸ ⚙ Settings            │ set the ways                                                                             ▾  
+                          │ set the ways                                                                             ▾  
                           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Set the ways named below, or take the way over qrelay away.                                  
                           │Person in qrelay                                                                             
@@ -27,8 +27,8 @@
                           │Direct address                                                                               
                           │ web.example.org                                                                             
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

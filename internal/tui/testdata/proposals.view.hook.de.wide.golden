@@ -18,7 +18,7 @@
   ▸ ▦ Software            │    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-Empfänger mit der Unit     
   ▸ ◌ Netzwerk            │    dieses Programms neu zu starten.                                                         
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │  Wirkung bei Anwendung jetzt                                                                
+                          │  Wirkung bei Anwendung jetzt                                                                
                           │    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet, ist also    
                           │    kurz nicht erreichbar, und ein Aufruf in diesem Moment geht verloren. Weicht seine Unit- 
                           │    Datei von der dieses Programms ab, wird die Datei neu geschrieben und systemd lädt seine 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

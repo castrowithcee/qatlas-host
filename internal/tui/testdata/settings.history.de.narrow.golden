@@ -6,9 +6,9 @@
   ║   Allgemein        │                                                     ║  
   ║ > Host             │  Freie Vorschläge         aus                    ▾ ▕║  
   ║   Zeitplan         │  Agenten dürfen Befehle vorschlagen, die Qatlas    ▕║  
-  ║   Bereiche         │  Host nicht prüft und nicht rückgängig machen kann ▐║  
-  ║                    │                                                    ▐║  
-  ║                    │  Verlauf der Auslastung > an                     ▾ ▐║  
+  ║   Host-Kanäle      │  Host nicht prüft und nicht rückgängig machen kann ▐║  
+  ║   Speicher         │                                                    ▐║  
+  ║   Bereiche         │  Verlauf der Auslastung > an                     ▾ ▐║  
   ║                    │  zeichnet die Last des Hosts auf. Mit aus endet das▐║  
   ║                    │  Aufzeichnen, vorhandene Daten altern aus          ▐║  
   ║                    │                                                    ▐║  
@@ -17,7 +17,7 @@
   ║                    │  1d                                                ▕║ │
   ║                    │                                                    ▕║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

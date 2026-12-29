@@ -8,7 +8,7 @@
   ▦  │  Yes marks the proposal as approved and then makes the changes shown,    
   ◌  │  the way adding the folder by hand makes them. Right before that the     
  [▤] │  proposal and its effect are read again, and nothing is applied if       
-  ⚙  │  either differs from what you saw. The result is kept on the proposal.   
+     │  either differs from what you saw. The result is kept on the proposal.   
      │    host: example.test                                                    
      │    key type: ssh-ed25519                                                 
      │    fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000          
@@ -17,8 +17,8 @@
      │  Changes after yes                                                       
      │    The folder is created with owner root:root and mode 0755.             
      │    The host key is stored and the repository is cloned into the folder.  
-     │    No permission changes: the service can write already.                 
-     │    The folder is added to the systemd drop-in of the service, which      
+─────│    No permission changes: the service can write already.                 
+  ⚙  │    The folder is added to the systemd drop-in of the service, which      
   »  │    restarts once.                                                        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

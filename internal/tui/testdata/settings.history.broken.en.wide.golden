@@ -9,16 +9,16 @@
         Ch║   General          │                                                                             ║          
         Lo║ > Host             │  Display name                                     empty                     ║          
         Up║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
-        Co║   Areas            │  name in messages. Changing it needs sudo                                   ║          
-        Se║                    │                                                                             ║          
-        Pr║                    │  Free proposals                                 > off                    ▾  ║          
+        Co║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
+        Se║   Storage          │                                                                             ║          
+        Pr║   Areas            │  Free proposals                                 > off                    ▾  ║          
   ▸ ▣ Secu║                    │  agents may propose commands that Qatlas Host does not check and cannot     ║          
   ▸ ◈ Back║                    │  undo                                                                       ║          
   ▸ ◷ Moni║                    │                                                                             ║          
   ▸ ▦ Soft║                    │  Usage history                                    the settings file         ║          
   ▸ ◌ Netw║                    │                                                   /var/lib/qhost/usage-     ║          
   ▸ ▤ Depl║                    │                                                   history.json of the       ║          
-  ▸ ⚙ Sett║                    │                                                   usage history cannot be   ║          
+          ║                    │                                                   usage history cannot be   ║          
           ║                    │                                                   used (invalid). Fix or    ║          
           ║                    │                                                   remove the file; until    ║          
           ║                    │                                                   then the host service     ║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ enter choose  / search  esc close                                                                ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

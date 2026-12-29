@@ -19,7 +19,7 @@
         Webhooks          │                                                                                             
         Backups           │        - faster start                                                                       
         Limits            │        - fixes the upload limit                                                             
-  ▸ ⚙ Settings            │      1.4.3  2026-10-20                                                                      
+                          │      1.4.3  2026-10-20                                                                      
                           │        Fixes a crash on empty input.                                                        
                           │      more at https://example.invalid/app/releases                                           
                           │                                                                                             
@@ -40,8 +40,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

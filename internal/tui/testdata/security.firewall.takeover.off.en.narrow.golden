@@ -8,7 +8,7 @@
   ▦  ││ ║ terminal now and check that you can still log in.            ║      │ 
   ◌  │╰─║ Qatlas Host deletes the rules of nftables for incoming       ║──────╯ 
   ▤  │  ║ connections and keeps its services from loading them at the  ║close   
-  ⚙  │  ║ next start. From then on ufw alone decides which connections ║the     
+     │  ║ next start. From then on ufw alone decides which connections ║the     
      │  ║ come in. Answer no to keep both firewalls on. Step 2 then    ║        
      │╭─║ waits: run sudo qhost host apply firewall.takeover-other-off ║── 1 ─╮ 
      ││ ║ later.                                                       ║      │ 
@@ -17,8 +17,8 @@
      │  ║ Qatlas Host takes this step back. The deadline is 10m.       ║        
      │  ║ $ nft 'flush chain <family> <table> <chain>; delete chain    ║        
      │  ║   <family> <table> <chain>'                                  ║        
-     │  ║ $ systemctl disable nftables.service                         ║        
-     │  ║                                                              ║        
+─────│  ║ $ systemctl disable nftables.service                         ║        
+  ⚙  │  ║                                                              ║        
   »  │  ║                               > cancel <  [!yes, with sudo ] ║        
 ─────┴──╚══════════════════════════════════════════════════════════════╝────────
                                                              ⠋ Run web-shop 0:42

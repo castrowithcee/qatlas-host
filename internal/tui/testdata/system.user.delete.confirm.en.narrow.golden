@@ -8,7 +8,7 @@
   ▦  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
   ◌  │> ║ ⚠ Delete the user cleo together with the home and the mail   ║ media  
   ▤  │  ║   spool.                                                     ║        
-  ⚙  │  ║                                                              ║        
+     │  ║                                                              ║        
      │  ║ This cannot be undone: the home /home/cleo and the mail      ║        
      │  ║ spool are deleted with all their files.                      ║        
      │  ║ $ userdel -r cleo                                            ║        
@@ -17,8 +17,8 @@
      ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Further groups: media                                                  │
      ││ Access: no administrator                                               │
-     ││ Login: unknown                                                         │
-     ││ Login state and SSH keys are shown to root only.                       │
+─────││ Login: unknown                                                         │
+  ⚙  ││ Login state and SSH keys are shown to root only.                       │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

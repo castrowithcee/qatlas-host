@@ -8,7 +8,7 @@
   ▦  ││ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗       │
   ◌  ││ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║       │
   ▤  ││ ║   lesen?                                                     ║       │
-  ⚙  ││ ║                                                              ║       │
+     ││ ║                                                              ║       │
      │╰─║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║───────╯
      │  ║ $ sudo qhost host service --output json --lines 20 --        ║        
      │  ║   demo-web.service                                           ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │Stack                                                                                        
   ▸ ▤ Deployment          │ shop, gestört                                                                            ▾  
     ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht system ist.              
+                          │Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht system ist.              
                           │Grund (optional)                                                                             
                           │ leer                                                                                        
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

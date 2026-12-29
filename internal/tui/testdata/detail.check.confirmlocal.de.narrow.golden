@@ -8,7 +8,7 @@
   ▦  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
   ◌  │●C║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║       ▐
  [▤] │ a║                                                              ║er: an ▐
-  ⚙  │━━║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║━━━━━━━▐
+     │━━║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║━━━━━━━▐
      │ A║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║aufen. ▕
      │ H║ Vergleich bei der nächsten Übernahme.                        ║       ▕
      │ a║ check.containers: true -> false                              ║     ▾ ▕
@@ -17,8 +17,8 @@
      │ h╚══════════════════════════════════════════════════════════════╝       ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

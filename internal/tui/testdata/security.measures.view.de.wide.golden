@@ -10,7 +10,7 @@
   ▸ ▦ Software            │  von          Qatlas Host selbst                                                            
   ▸ ◌ Netzwerk            │  eingereicht  10-30 16:00                                                                   
   ▸ ▤ Deployment          │  läuft ab     10-30 00:00                                                                   
-  ▸ ⚙ Einstellungen       │  Zustand      offen                                                                         
+                          │  Zustand      offen                                                                         
                           │  Anlass       Einbruchsverdacht, siehe Sicherheit > Auffälligkeiten                         
                           │                                                                                             
                           │  Die Änderung                                                                               
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

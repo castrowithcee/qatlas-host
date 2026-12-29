@@ -24,7 +24,7 @@
         Webhooks          │  Warnings (1)                                                                              ▐
         Backups           │  The move works, but this stays behind or needs your attention.                            ▐
         Limits            │    A webhook calls this stack. Its secret address belongs to this host, and the other host ▐
-  ▸ ⚙ Settings            │    needs a new one.                                                                        ▐
+                          │    needs a new one.                                                                        ▐
                           │      To do: Add a webhook for the stack on the other host and enter its address where the  ▐
                           │      old one was called.                                                                   ▐
                           │      Concerns: hook-1                                                                      ▐
@@ -40,8 +40,8 @@
                           │    demo/web:1.2, architecture: amd64                                                       ▐
                           │    demo/db:9, architecture: unknown                                                        ▐
                           │                                                                                            ▐
-                          │  Could not be checked (2)                                                                  ▐
-                          │    Paths that depend on a variable without a value, so they are not checked: ${DATA}/db    ▐
+──────────────────────────│  Could not be checked (2)                                                                  ▐
+    ⚙ Settings            │    Paths that depend on a variable without a value, so they are not checked: ${DATA}/db    ▐
   « Collapse              │      A block may hide here, so the move is not clear until this is checked.                ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -6,9 +6,9 @@
   ║   Allgemein        │                                                     ║  
   ║ > Host             │  Anzeigename              leer                      ║  
   ║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop            ║  
-  ║   Bereiche         │  production, der in Nachrichten neben dem Hostnamen ║  
-  ║                    │  steht. Ändern braucht sudo                         ║  
-  ║                    │                                                     ║  
+  ║   Host-Kanäle      │  production, der in Nachrichten neben dem Hostnamen ║  
+  ║   Speicher         │  steht. Ändern braucht sudo                         ║  
+  ║   Bereiche         │                                                     ║  
   ║                    │  Freie Vorschläge       > aus                    ▾  ║  
   ║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas     ║  
   ║                    │  Host nicht prüft und nicht rückgängig machen kann  ║  
@@ -17,7 +17,7 @@
   ║                    │                                                     ║ │
   ║                    │                                                     ║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

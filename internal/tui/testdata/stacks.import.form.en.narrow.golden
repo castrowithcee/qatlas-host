@@ -8,7 +8,7 @@
   ▦  │the whole archive first and shows you what the    
   ◌  │import would do. Nothing is changed before you    
  [▤] │confirm.                                          
-  ⚙  │                                                  
+     │                                                  
      │File                                             ▐
      │ _                                               ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
@@ -17,8 +17,8 @@
      │Passphrase                                       ▐
      │ empty                                           ▐
      │─────────────────────────────────────────────────▕
-     │                                                 ▕
-     │                                                 ▕
+─────│                                                 ▕
+  ⚙  │                                                 ▕
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                                         

@@ -19,7 +19,7 @@
         Webhooks          │    further is ROLLED BACK: its data is restored from the backup of the run, and a commit    
         Backups           │    that puts the stack folder back is pushed to the branch. That commit counts as failed,   
         Limits            │    so no automatic run starts for it until someone deploys. Without a run in progress the   
-  ▸ ⚙ Settings            │    command is refused.                                                                      
+                          │    command is refused.                                                                      
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

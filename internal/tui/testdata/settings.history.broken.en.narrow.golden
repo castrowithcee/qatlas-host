@@ -6,9 +6,9 @@
   ║   General          │                                                     ║  
   ║ > Host             │  Display name             empty                    ▐║  
   ║   Schedule         │  a short name for people, such as Shop production, ▐║  
-  ║   Areas            │  shown next to the host name in messages. Changing ▐║  
-  ║                    │  it needs sudo                                     ▐║  
-  ║                    │                                                    ▐║  
+  ║   Host channels    │  shown next to the host name in messages. Changing ▐║  
+  ║   Storage          │  it needs sudo                                     ▐║  
+  ║   Areas            │                                                    ▐║  
   ║                    │  Free proposals         > off                    ▾ ▕║  
   ║                    │  agents may propose commands that Qatlas Host does ▕║  
   ║                    │  not check and cannot undo                         ▕║  
@@ -17,7 +17,7 @@
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ enter choose  / search  esc close                                        ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

@@ -93,7 +93,7 @@ func TestDisplayNameRefusesAnInvalidNameBeforeAsking(t *testing.T) {
 
 func TestDisplayNameWithAnUnusableFileNamesItAndOffersNoChange(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{Problem: "the display name file cannot be used: /etc/qhost-deploy/display-name.json is malformed"})
-	contains(t, m, "display-name.json is", "malformed")
+	contains(t, m, "deploy/display-name.json", "malformed")
 	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving asked or ran something: %v", f.reqs)

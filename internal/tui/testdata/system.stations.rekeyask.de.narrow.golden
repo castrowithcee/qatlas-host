@@ -8,7 +8,7 @@
   ▦  │  ║ Verbindung an, prüft den Host-Schlüssel gegen die Kopplung   ║        
   ◌  │  ║ und sendet den öffentlichen Teil des neuen Schlüssels, sonst ║        
   ▤  │  ║ nichts. Der Host ersetzt in der Zeile dieser Leitstelle den  ║        
-  ⚙  │  ║ alten Schlüssel durch den neuen, und dieser Host bestätigt   ║        
+     │  ║ alten Schlüssel durch den neuen, und dieser Host bestätigt   ║        
      │  ║ es, indem er sich mit dem neuen Schlüssel anmeldet. Ein      ║        
      │  ║ Host, der nicht erreichbar ist, behält den alten Schlüssel,  ║        
      │  ║ der dort weiter gilt, bis er beim nächsten Kontakt           ║        
@@ -17,8 +17,8 @@
      │  ║ nötig. Hängt ein Host, kann das mehrere Minuten dauern.      ║        
      │  ║ Bei Verlust des Schlüssels oder Verdacht auf fremde Hände   ▐║        
      │  ║ hilft der Tausch nicht, denn wer den alten Schlüssel hat,   ▐║        
-     │  ║ könnte ihn ebenfalls tauschen. Entferne dann diese          ▐║        
-     │  ║ Leitstelle auf jedem gekoppelten Host und koppele jeden mit ▕║        
+─────│  ║ könnte ihn ebenfalls tauschen. Entferne dann diese          ▐║        
+  ⚙  │  ║ Leitstelle auf jedem gekoppelten Host und koppele jeden mit ▕║        
   »  │  ║                                                              ║        
 ─────┴──║                              > abbrechen <  [ ja, mit sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

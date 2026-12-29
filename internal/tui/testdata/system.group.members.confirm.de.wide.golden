@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║                                                              ║                            
   ▸ ◌ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
   ▸ ▤ Deployment          │ ║ machen.                                                      ║                            
-  ▸ ⚙ Einstellungen       │ ║ $ gpasswd -a ada media                                       ║                            
+                          │ ║ $ gpasswd -a ada media                                       ║                            
                           │ ║ $ gpasswd -a ben media                                       ║                            
                           │ ║ $ gpasswd -d cleo media                                      ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

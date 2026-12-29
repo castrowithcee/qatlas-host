@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  DIENST                 NAME                             GRÖßE  AUFBEWAHRUNG                
-  ▸ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────               
-  ▸ ◈ Backups             │>╔═ Gespeicherte Daten ═════════════════════════════════════ × ═╗365d                        
-  ▸ ◷ Überwachung         │ ║ Was dieser Speicher enthält und wie lange er es aufbewahrt.  ║1000 Einträge               
-  ▸ ▦ Software            │ ║                                                              ║eigene Regel                
-  ▸ ◌ Netzwerk            │ ║ Dienst            Host                                       ║                            
-  ▸ ▤ Deployment          │ ║ Name              Usage history                              ║                            
-  ▾ ⚙ Einstellungen       │ ║ Größe             3.0 MiB                                    ║                            
-        Allgemein         │ ║ Ältester Eintrag  2026-10-02 03:04                           ║                            
-        Zeitplan          │ ║ Aufbewahrung      365d                                       ║                            
-        Host-Kanäle       │ ║                   1000 Einträge                              ║                            
-       [Speicher]         │ ║                   raw 24h, minutes 7d                        ║                            
-        Bereiche          │ ║                                                              ║                            
-                          │ ║                                 > schließen <  [ aufräumen ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
+  ▸ ▣ Sich║   Aussehen         │ [ aufräumen ]                                                               ║         ║
+  ▸ ◈ Back║   Allgemein     ╔═ Gespeicherte Daten ═════════════════════════════════════ × ═╗                 ║         ║
+  ▸ ◷ Über║   Zeitplan      ║ Was dieser Speicher enthält und wie lange er es aufbewahrt.  ║                 ║═════════╝
+  ▸ ▦ Soft║   Host-Kanäle   ║                                                              ║                 ║─────────╮
+  ▸ ◌ Netz║ > Speicher      ║ Dienst            Host                                       ║                 ║         │
+  ▾ ▤ Depl║   Bereiche      ║ Name              Usage history                              ║                 ║         │
+       [St║                 ║ Größe             3.0 MiB                                    ║                 ║─────────╯
+        Än║                 ║ Ältester Eintrag  2026-10-02 03:04                           ║                 ║          
+        Lä║                 ║ Aufbewahrung      365d                                       ║                 ║          
+        Co║                 ║                   1000 Einträge                              ║                 ║          
+        Vo║                 ║                   raw 24h, minutes 7d                        ║                 ║          
+        Zu║                 ║                                                              ║                 ║          
+        Wa║                 ║                                 > schließen <  [ aufräumen ] ║                 ║          
+        Be║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  before you go on. Removing cannot be undone. Next you type the name and 
   ◌  │  decide for each open port.                                              
  [▤] │  Proposal p-0032, kind stack-handover-remove, from station office,       
-  ⚙  │  submitted 2026-10-30 13:00, expires 2026-11-06 13:00:                   
+     │  submitted 2026-10-30 13:00, expires 2026-11-06 13:00:                   
      │    stack:    shop                                                        
      │    target:   host-b (the name the control station gives it; nothing      
      │  proves it)                                                              
@@ -17,8 +17,8 @@
      │    volume shop-data                                                      
      │  Stays:                                                                  
      │    port 8080/tcp stays open in the firewall unless you have it closed    
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

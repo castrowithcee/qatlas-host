@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 14:00                                                 ▐
   ◌  │  state      open                                                        ▐
  [▤] │                                                                         ▐
-  ⚙  │  Proposed                                                               ▐
+     │  Proposed                                                               ▐
      │    stack: demo                                                          ▐
      │    owner: the one the finding proposes                                  ▐
      │    mode: 0750                                                           ▐
@@ -17,8 +17,8 @@
      │  Effect if applied now                                                  ▐
      │    Stack demo: these directories are missing and are created below its  ▐
      │    folder, with owner 999:999 and mode 0750:                            ▐
-     │      data/db  container user 999:999, host owner 999:999                ▕
-     │      logs  owner 999:999                                                ▕
+─────│      data/db  container user 999:999, host owner 999:999                ▕
+  ⚙  │      logs  owner 999:999                                                ▕
   »  │    No existing directory is changed and nothing outside the stack folder▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

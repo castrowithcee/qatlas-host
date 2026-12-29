@@ -8,7 +8,7 @@
   ▦  │  SERVICE               ERRORS  WARNINGS  LAST              MEANING       
   ◌  │  ─────────────────────────────────────────────────────────────────────── 
   ▤  │> demo-failing.service       2         0  2026-03-02 09:00  A service fa… 
-  ⚙  │  demo-tool                  0         1  2026-03-01 12:00  -             
+     │  demo-tool                  0         1  2026-03-01 12:00  -             
      │                                                                          
      │╭─ demo-failing.service ─────────────────────────────────────────────────╮
      ││ First at 2026-03-02 08:00:00, last at 2026-03-02 09:00:00.             │
@@ -17,8 +17,8 @@
      ││ A service failed                                                       │
      ││ systemd started or ran a service, and it ended with an error. The      │
      ││ result in the message tells how: exit-code (the program quit with an   │
-     ││ error), signal (it was killed), timeout (it did not answer in time) or │
-     ││ start-limit-hit (it failed repeatedly and systemd stopped retrying).   │
+─────││ error), signal (it was killed), timeout (it did not answer in time) or │
+  ⚙  ││ start-limit-hit (it failed repeatedly and systemd stopped retrying).   │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

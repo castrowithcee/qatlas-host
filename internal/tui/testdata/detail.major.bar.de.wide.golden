@@ -24,7 +24,7 @@
         Webhooks          ││ APP_VERSION  1.5.0 -> 2.0.0                                                              │▕
         Backups           ││   Quelle example/app                                                                     │▕
         Limits            ││   ▾ 2.0.0  Big release                                                                   │▕
-  ▸ ⚙ Einstellungen       ││     mehr unter https://example.invalid/app/releases/2.0.0                                │▕
+                          ││     mehr unter https://example.invalid/app/releases/2.0.0                                │▕
                           ││     Aus den Release-Notes, vom Projekt verfasst und von Qatlas Host nicht geprüft:       │▕
                           ││       excerpt only, read the full notes                                                  │▕
                           ││       Breaking: the old API is gone.                                                     │▕
@@ -33,8 +33,8 @@
                           ││ API_SIGNING_KEY                                                                          │▕
                           ││ DB_PASSWORD                                                                              │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
+──────────────────────────│╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+    ⚙ Einstellungen       ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

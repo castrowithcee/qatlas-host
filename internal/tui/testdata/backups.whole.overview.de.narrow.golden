@@ -8,7 +8,7 @@
   ▦  │   1  Backup-Ziel mit Schlüssel anbinden      ✓ erledigt                 ▐
   ◌  │   2  Stand wählen                            ✓ erledigt                 ▐
   ▤  │   3  Alten Server mit diesem vergleichen     ✓ erledigt                 ▐
-  ⚙  │   4  Alter Server ist aus                    ✓ erledigt                 ▐
+     │   4  Alter Server ist aus                    ✓ erledigt                 ▐
      │   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen   ▐
      │   6  Software-Rezepte und Docker             ✗ gescheitert  the package…▐
      │   7  Konten und Gruppen                        ausgelassen              ▐
@@ -17,8 +17,8 @@
      │  10  Qatlas Host mit seinem Vault              offen                    ▐
      │  11  Deploy-Dienste und Quellen                offen                    ▐
      │  12  Stacks mit ihren Daten                    offen                    ▐
-     │> 13  Offene Ports der Firewall               ⚠ wartet       bis 12:08 b…▐
-     │  14  SSH-Schlüssel und SSH-Einstellungen       offen                    ▕
+─────│> 13  Offene Ports der Firewall               ⚠ wartet       bis 12:08 b…▐
+  ⚙  │  14  SSH-Schlüssel und SSH-Einstellungen       offen                    ▕
   »  │  15  Leitstellen                               offen                    ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

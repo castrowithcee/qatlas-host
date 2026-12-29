@@ -18,7 +18,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Network             │  Effect if applied now                                                                      
   ▸ ▤ Deployment          │    Expired logs and history entries of the host service (usage history, action log, closed  
-  ▸ ⚙ Settings            │    proposals) are deleted for good, as each store would delete them itself at its next      
+                          │    proposals) are deleted for good, as each store would delete them itself at its next      
                           │    write. Entries inside their retention are kept. A deleted entry cannot be restored. The  
                           │    usage history is compacted afterwards, which needs free space as large as its file.      
                           │    Backups, channels and settings are not touched.                                          
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

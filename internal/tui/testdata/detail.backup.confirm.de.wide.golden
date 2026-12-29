@@ -24,7 +24,7 @@
         Webhooks          │●║                             > abbrechen <  [ ja, ausführen ] ║                            
         Backups           │ ╚══════════════════════════════════════════════════════════════╝                 vorher: 3  
         Limits            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │ so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist  
+                          │ so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist  
                           │ Höchstalter (Tage)                                                                          
                           │ 30                                                                                          
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ + add  vault  ✐ edit  ⌖ send test  remove  menu  ⇄ reload  ✕ quit  back   ↯ actions  ⍰ help 
-  ▸ ◎ Host                │    Vault: open. It encrypts the credentials of the host and opens by itself after a restart.
-  ▸ ▣ Security            │  No notification channels. n adds one.                                                      
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
-  ▾ ⚙ Settings            │                                                                                             
-        General           │                                                                                             
-        Schedule          │                                                                                             
-       [Host channels]    │                                                                                             
-        Storage           │                                                                                             
-        Areas             │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Secu║   Appearance       │ [ add ]  [ vault ]                                                          ║          
+  ▸ ◈ Back║   General          │                                                                             ║          
+  ▸ ◷ Moni║   Schedule         │   Vault: open. It encrypts the credentials of the host and opens by itself  ║          
+  ▸ ▦ Soft║ > Host channels    │   after a restart.                                                          ║          
+  ▸ ◌ Netw║   Storage          │   No notification channels. n adds one.                                     ║          
+  ▾ ▤ Depl║   Areas            │                                                                             ║          
+       [St║                    │                                                                             ║          
+        Ch║                    │                                                                             ║          
+        Ru║                    │                                                                             ║          
+        Co║                    │                                                                             ║          
+        Pr║                    │                                                                             ║          
+        Cr║                    │                                                                             ║          
+        Ma║                    │                                                                             ║          
+        No║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Sett║                                                                                                  ║          
+  « Collap║ n add  $ vault  R reload  / search  esc close                                                    ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

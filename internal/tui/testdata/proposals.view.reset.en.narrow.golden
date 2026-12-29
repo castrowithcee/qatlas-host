@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 13:00                                                  
   ◌  │  state      open                                                         
  [▤] │                                                                          
-  ⚙  │  Proposed                                                                
+     │  Proposed                                                                
      │    No further content: the proposal asks to remove the own maintenance   
      │    window of this engine.                                                
      │                                                                          
@@ -17,8 +17,8 @@
      │    is removed. Its maintenance runs then follow the host window, or the  
      │    default window while the host has none. The host window is not        
      │    touched.                                                              
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

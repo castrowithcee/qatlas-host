@@ -9,7 +9,7 @@
   ◌  │weil sie nur direkt laufen und der Host das nicht 
   ▤  │erlaubt.                                          
  [⌖] │                                                  
-  ⚙  │Updates                                           
+     │Updates                                           
      │ alle Updates                                  ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Der Host wird nie neu gestartet.                  
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

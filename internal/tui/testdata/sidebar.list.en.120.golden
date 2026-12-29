@@ -10,15 +10,15 @@
         Log              ▐│                                                                                             
         Updates          ▐│                                                                                             
         Control stations ▐│                                                                                             
-        Services         ▐│                                                                                             
-        Profiles         ▐│                                                                                             
+        Services         ▕│                                                                                             
+        Profiles         ▕│                                                                                             
   ▸ ▣ Security           ▕│                                                                                             
   ▸ ◈ Backups            ▕│                                                                                             
   ▸ ◷ Monitoring         ▕│                                                                                             
   ▸ ▦ Software           ▕│                                                                                             
   ▸ ◌ Network            ▕│                                                                                             
-  ▾ ▤ Deployment         ▕│                                                                                             
-        Stacks           ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

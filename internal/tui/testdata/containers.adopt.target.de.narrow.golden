@@ -8,7 +8,7 @@
   ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ◌  │eigene Quelle. Kein Stack-Ordner dieser Engine kann es aufnehmen, weil es 
  [▤] │keinen gibt oder jeder selbst ein Stack im Wurzelordner ist: lege unter   
-  ⚙  │Stacks > Stack-Ordner hinzufügen einen leeren an                          
+     │Stacks > Stack-Ordner hinzufügen einen leeren an                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

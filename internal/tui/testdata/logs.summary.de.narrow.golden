@@ -8,7 +8,7 @@
   ▦  │  DIENST                FEHLER  WARNUNGEN  ZULETZT           BEDEUTUNG    
   ◌  │  ─────────────────────────────────────────────────────────────────────── 
   ▤  │> demo-failing.service       2          0  2026-03-02 09:00  Ein Dienst … 
-  ⚙  │  demo-tool                  0          1  2026-03-01 12:00  -            
+     │  demo-tool                  0          1  2026-03-01 12:00  -            
      │                                                                          
      │╭─ demo-failing.service ─────────────────────────────────────────────────╮
      ││ Zuerst um 2026-03-02 08:00:00, zuletzt um 2026-03-02 09:00:00.         │
@@ -17,8 +17,8 @@
      ││                                                                        │
      ││ Ein Dienst ist fehlgeschlagen                                          │
      ││ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit  │
-     ││ einem Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das    │
-     ││ Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es  │
+─────││ einem Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das    │
+  ⚙  ││ Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es  │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

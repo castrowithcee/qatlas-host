@@ -40,7 +40,6 @@ const (
 	textColReport              kittui.TextID = "col.report"
 	textKeyPrevPage            kittui.TextID = "key.prevpage"
 	textKeyNextPage            kittui.TextID = "key.nextpage"
-	textPageGeneral            kittui.TextID = "page.general"
 	textGeneralSavedStart      kittui.TextID = "general.saved.start"
 	textGeneralCannotSave      kittui.TextID = "general.cannotsave"
 	textGeneralSaveFailed      kittui.TextID = "general.savefailed"
@@ -48,6 +47,7 @@ const (
 	textPageWindow             kittui.TextID = "page.window"
 	textPageNotify             kittui.TextID = "page.notify"
 	textPageHostNotify         kittui.TextID = "page.hostnotify"
+	textLeadHostNotify         kittui.TextID = "lead.hostnotify"
 	textCredsEmpty             kittui.TextID = "creds.empty"
 	textNotifyEmpty            kittui.TextID = "notify.empty"
 	textEventsAll              kittui.TextID = "events.all"
@@ -348,9 +348,9 @@ func settingsEnglish() map[kittui.TextID]string {
 		textPageWindow:         "Maintenance window",
 		textPageNotify:         "Notifications",
 		textPageHostNotify:     "Host channels",
+		textLeadHostNotify:     "Where the host sends its notifications, and the vault that encrypts their credentials",
 		textKeyPrevPage:        "previous page",
 		textKeyNextPage:        "next page",
-		textPageGeneral:        "General",
 		textGeneralSavedStart:  "The start view applies from the next start.",
 		textGeneralCannotSave:  "The settings cannot be saved here: this device has no place for them.",
 		textGeneralSaveFailed:  "The settings could not be saved: %s",
@@ -655,9 +655,9 @@ func settingsGerman() map[kittui.TextID]string {
 		textPageWindow:         "Wartungsfenster",
 		textPageNotify:         "Benachrichtigungen",
 		textPageHostNotify:     "Host-Kanäle",
+		textLeadHostNotify:     "Wohin der Host seine Benachrichtigungen sendet, und der Tresor, der ihre Zugangsdaten verschlüsselt",
 		textKeyPrevPage:        "vorherige Seite",
 		textKeyNextPage:        "nächste Seite",
-		textPageGeneral:        "Allgemein",
 		textGeneralSavedStart:  "Die Startansicht gilt ab dem nächsten Start.",
 		textGeneralCannotSave:  "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür.",
 		textGeneralSaveFailed:  "Die Einstellungen konnten nicht gespeichert werden: %s",

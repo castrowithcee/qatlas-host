@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ Next step: It is moved at its next contact while the purpose ║                            
   ▸ ◌ Network             │ ║ area control is on, or by the next replacement of the key.   ║                            
   ▸ ▤ Deployment          │ ║                                                              ║                            
-  ▸ ⚙ Settings            │ ║ old.example.org (station office): The host refused the swap. ║                            
+                          │ ║ old.example.org (station office): The host refused the swap. ║                            
                           │ ║ Next step: The key file there holds the line of this station ║                            
                           │ ║ more than once or in another form. An administrator of that  ║                            
                           │ ║ host removes the station, then you pair again with a new     ║                            
@@ -33,8 +33,8 @@
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

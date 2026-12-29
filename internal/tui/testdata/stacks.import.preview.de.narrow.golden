@@ -8,7 +8,7 @@
   ▦  │  Bisher wurde nichts geändert. Jeder kann ein   ▐
   ◌  │  Archiv erzeugen, und sein Stack läuft mit den  ▐
  [▤] │  Rechten, die seine Dateien verlangen. Lies jede▐
-  ⚙  │  Zeile, vor allem die Warnungen. Blättere mit   ▐
+     │  Zeile, vor allem die Warnungen. Blättere mit   ▐
      │  den Pfeiltasten.                               ▐
      │                                                 ▐
      │    Stack demo-stack, Ordner /srv/demo-stack     ▐
@@ -33,8 +33,8 @@
      │    ! db bindet den Ordner /etc/hosts dieses     ▕
      │    Hosts ein (nur lesend)                       ▕
      │    ! Die Einstellung backup.command führt diesen▕
-     │    Befehl aus: "sh" "-c" "echo hi"              ▕
-     │    ! web: cap_add NET_ADMIN                     ▕
+─────│    Befehl aus: "sh" "-c" "echo hi"              ▕
+  ⚙  │    ! web: cap_add NET_ADMIN                     ▕
   »  │                                                 ▕
 ─────┴──────────────────────────────────────────────────
                                                         

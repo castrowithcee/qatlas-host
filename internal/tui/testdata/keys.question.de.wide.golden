@@ -19,7 +19,7 @@
         Webhooks    ║     Öffnen oder bestä…  Gibt die vorgewählte Antwort auf               enter ║                    
         Backups     ║                         die Frage.                                           ║                    
         Limits      ║     ja, ausführen       Bestätigt die Frage.                               y ║                    
-  ▸ ⚙ Einstellungen ║                                                                              ║                    
+                    ║                                                                              ║                    
                     ║ Überall                                                                      ║                    
                     ║   ⍰ Hilfe               Öffnet die Hilfe mit Themen und den             ?/F9 ║                    
                     ║                         Tasten dieses Bildschirms.                           ║                    
@@ -40,8 +40,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

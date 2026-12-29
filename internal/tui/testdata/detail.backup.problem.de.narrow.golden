@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │ Datenordner                                                             ▕
  [▤] │ keine                                                                   ▐
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ Ordner unterhalb des Stack-Ordners, die gesichert werden                ▐
      │ [!] Ein Backup braucht mindestens einen Datenordner, ein Volume oder    ▐
      │ einen Befehl. Korrigiere das Feld.                                      ▐
@@ -17,8 +17,8 @@
      │ Leertaste hakt ab)                                                      ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

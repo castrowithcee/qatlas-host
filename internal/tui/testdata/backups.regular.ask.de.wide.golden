@@ -11,7 +11,7 @@
   ▸ ▦ Software            ││ Jedes Backup sichert: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes,            │
   ▸ ◌ Netzwerk            ││ /var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal, /usr/local,          │
   ▸ ▤ Deployment          ││ /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys, /var/lib/qhost-control-     │
-  ▸ ⚙ Einstellungen       ││╔═ Host ändern ════════════════════════════════════════════ × ═╗ Hosts (host.json: System, │
+                          ││╔═ Host ändern ════════════════════════════════════════════ × ═╗ Hosts (host.json: System, │
                           ││║ ⚠ Jetzt ein Backup an das Ziel disk starten, außer der       ║t, nie ein Geheimnis) und  │
                           ││║   Reihe?                                                     ║ateien von Qatlas Host.    │
                           │╰║                                                              ║───────────────────────────╯
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

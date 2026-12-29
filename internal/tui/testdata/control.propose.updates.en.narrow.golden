@@ -9,7 +9,7 @@
   ◌  │host does not permit that.                        
   ▤  │                                                  
  [⌖] │Updates                                           
-  ⚙  │ all updates                                   ▾  
+     │ all updates                                   ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │The host is never restarted.                      
      │Reason (optional)                                 
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

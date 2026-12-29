@@ -19,7 +19,7 @@
         Webhooks          │    them.                                                                                   ▐
         Backups           │    owner: root, group: root, mode: 0755                                                    ▐
         Limits            │    the service can write it: no                                                            ▐
-  ▸ ⚙ Settings            │    permissions are set: yes                                                                ▐
+                          │    permissions are set: yes                                                                ▐
                           │                                                                                            ▐
                           │  Files of the first commit (2)                                                             ▐
                           │    demo/.env                                                                               ▐
@@ -33,8 +33,8 @@
                           │    demo (folder demo)                                                                      ▕
                           │      works: deploy                                                                         ▕
                           │      does not work: backup                                                                 ▕
-                          │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
-                          │      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env▕
+──────────────────────────│      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
+    ⚙ Settings            │      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env▕
   « Collapse              │      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

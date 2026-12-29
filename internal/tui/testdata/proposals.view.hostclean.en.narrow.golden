@@ -8,7 +8,7 @@
   ▦  │  as Qatlas Host does by hand. Nothing is done if either differs from    ▐
   ◌  │  what you saw. The result is kept on the proposal.                      ▐
   ▤  │  why proposed: disk is filling up                                       ▐
-  ⚙  │                                                                         ▐
+     │                                                                         ▐
      │  from       ana (1001)                                                  ▐
      │  submitted  10-30 15:00                                                 ▐
      │  expires    11-13 15:00                                                 ▐
@@ -17,8 +17,8 @@
      │  Proposed                                                               ▐
      │    No further content: the proposal asks to delete the expired data of  ▐
      │    the host service.                                                    ▕
-     │                                                                         ▕
-     │  Effect if applied now                                                  ▕
+─────│                                                                         ▕
+  ⚙  │  Effect if applied now                                                  ▕
   »  │    Expired logs and history entries of the host service (usage history, ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

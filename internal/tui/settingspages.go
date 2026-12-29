@@ -22,8 +22,6 @@ func (m *Model) pageLines(width, height int) []string {
 // pageReader is the read of a page whose reader prepares it.
 func (m *Model) pageReader(p settingsPage) func() (any, error) {
 	switch p {
-	case pageStorage:
-		return m.storageReader()
 	case pageProfiles:
 		return m.profileReader()
 	}
@@ -37,14 +35,12 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.creds
 	case pageWindow:
 		return &s.window
-	case pageNotify, pageHostNotify:
+	case pageNotify:
 		return &s.notify
 	case pageHooks:
 		return &s.hooks
 	case pageBackups:
 		return &s.backups
-	case pageStorage:
-		return &s.storage
 	case pageProfiles:
 		return &s.profiles
 	case pageLimits:

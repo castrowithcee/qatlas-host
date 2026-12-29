@@ -59,6 +59,9 @@ func place(m *Model) kittui.PathChoice {
 // places are the entries of the sidebar without the areas that hold pages, in their order.
 func places(m *Model) (all []kittui.PathChoice) {
 	for _, a := range m.frameSpec().Areas {
+		if a.Window {
+			continue
+		}
 		if len(a.Tabs) == 0 {
 			all = append(all, kittui.PathChoice{Area: a.ID, Tab: kittui.TabID(a.ID)})
 		}
@@ -91,7 +94,7 @@ func TestTheKeysOfTheSidebarReachEveryPageAndSection(t *testing.T) {
 	for _, a := range m.shownAreas() {
 		// From the top: the areas above stay folded, so the area is as many entries down as it stands in the list.
 		if m.enter(areaOverview); a.ID == areaOverview {
-			m.enter(areaSettings)
+			m.enter(areaSystem)
 		}
 		m.setZone(kittui.ZoneSidebar)
 		send(m, "home", "left")
@@ -147,21 +150,6 @@ func clickPlace(t *testing.T, m *Model, want kittui.PathChoice) {
 func TestAClickReachesEveryPageAndSection(t *testing.T) {
 	m := everyPlaceModel(t, wideWidth)
 	for _, want := range places(m) {
-		if section, ok := paneTabs[settingsPage(want.Tab)]; ok {
-			send(m, "tab:platform/storage") // its entries stand under the area shown
-			clickPlace(t, m, want)
-			if got := m.set.pane.view.Section(); !m.set.pane.open || got != section {
-				t.Errorf("a click on %v opens the settings at %q", want, got)
-			}
-			send(m, "esc")
-			continue
-		}
-		if want.Area == areaPlatform {
-			m.enter(areaSettings)
-			clickPlace(t, m, want)
-			wantZone(t, m, kittui.ZoneSidebar)
-			continue
-		}
 		clickPlace(t, m, kittui.PathChoice{Area: want.Area})
 		if m.tabArea() != want.Area {
 			t.Fatalf("a click on %s leads to %s", want.Area, m.tabArea())
@@ -243,13 +231,13 @@ func TestAQuestionClosesTheSidebarOverTheContent(t *testing.T) {
 
 func TestTheWheelScrollsTheSidebarAndLeavesThePage(t *testing.T) {
 	m := everyPlaceModel(t, wideWidth)
-	if strings.Contains(m.render(), "Settings") {
+	if strings.Contains(m.render(), "Control") {
 		t.Fatal("the whole sidebar fits, so nothing scrolls")
 	}
 	for range 5 {
 		wheelAt(m, 8, 6, tea.MouseWheelDown)
 	}
-	if !strings.Contains(m.render(), "Settings") || m.area != areaOverview {
+	if !strings.Contains(m.render(), "Control") || m.area != areaOverview {
 		t.Fatalf("area %s:\n%s", m.area, m.render())
 	}
 }

@@ -8,7 +8,7 @@
   ▦  │  ╔═ Check of a stack ═══════════════════════════════════════ × ═╗        
   ◌  │●C║ ⚠ Save the check of the stack demo-stack?                    ║       ▐
  [▤] │ o║                                                              ║as: on ▐
-  ⚙  │━━║ A commit with the new settings is created in the local stack ║━━━━━━━▐
+     │━━║ A commit with the new settings is created in the local stack ║━━━━━━━▐
      │ O║ folder. The check acts on the next deployment, the           ║.      ▕
      │ H║ comparison on the next promotion.                            ║       ▕
      │ o║ check.containers: true -> false                              ║     ▾ ▕
@@ -17,8 +17,8 @@
      │ h╚══════════════════════════════════════════════════════════════╝       ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

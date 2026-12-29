@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                                                   
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◈ Back║  ⌕ Suchen…                                                                                       ║          
+  ▸ ◷ Über║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▦ Soft║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
+  ▸ ◌ Netz║   Allgemein        │                                                                             ║          
+  ▾ ▤ Depl║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+       [St║ > Host-Kanäle      │ │   ▾ ✗ Der Tresor ist gesperrt.                                           │║          
+        Än║   Speicher         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht     │║          
+        Lä║   Bereiche         │ │     nutzbar, seine Kanäle können nicht senden. $ öffnet ihn mit          │║          
+        Co║                    │ │     Passphrase oder Wiederherstellungsschlüssel.                         │║          
+        Vo║                    │ │     [ Tresor ($) ]                                                       │║          
+        Zu║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Wa║                    │   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                             ║          
+        Be║                    │   ─────────────────────────────────────────────                             ║          
+        We║                    │ > host-hook  webhook  failed      täglich  -                                ║          
+        Ba║                    │                                                                             ║          
+        Li║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+    ⚙ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

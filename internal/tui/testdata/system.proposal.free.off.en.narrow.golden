@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │  from       ben (1001)                                                   
   ▤  │  submitted  10-30 18:00                                                  
-  ⚙  │  expires    11-13 18:00                                                  
+     │  expires    11-13 18:00                                                  
      │  state      open                                                         
      │                                                                          
      │  Reason of the submitter, as written                                     
@@ -17,8 +17,8 @@
      │  Commands of the submitter, as written                                   
      │     1. systemctl restart demo-app.service                                
      │     2. echo cleanup done                                                 
-     │     3. rm -f /var/tmp/demo-cache.tmp                                     
-     │                                                                          
+─────│     3. rm -f /var/tmp/demo-cache.tmp                                     
+  ⚙  │                                                                          
   »  │  Running is off: turn on Free proposals under Settings > Host.           
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

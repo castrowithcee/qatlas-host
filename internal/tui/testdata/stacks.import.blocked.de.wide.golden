@@ -19,7 +19,7 @@
         Webhooks          │      Zu tun: Entferne den anderen Stack zuerst oder benenne ihn um.                        ▐
         Backups           │      Betrifft: demo-stack                                                                  ▐
         Limits            │    the words of the service                                                                ▐
-  ▸ ⚙ Einstellungen       │      Zu tun: do what it says                                                               ▐
+                          │      Zu tun: do what it says                                                               ▐
                           │                                                                                            ▐
                           │  WARNUNG: Was der Stack auf diesem Host darf                                               ▐
                           │    Jeder kann ein Archiv erzeugen. Lies jede Zeile, bevor du bestätigst.                   ▐
@@ -33,8 +33,8 @@
                           │  Images (2)                                                                                ▕
                           │    demo/web:1.2: schon hier                                                                ▕
                           │    demo/db:9: NICHT für diese Architektur                                                  ▕
-                          │                                                                                            ▕
-                          │  Daten                                                                                     ▕
+──────────────────────────│                                                                                            ▕
+    ⚙ Einstellungen       │  Daten                                                                                     ▕
   « Einklappen            │    12.0 MiB insgesamt                                                                      ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

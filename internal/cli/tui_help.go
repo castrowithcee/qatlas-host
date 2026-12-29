@@ -12,13 +12,13 @@ const tuiLongOverview = "Overview shows the display name of the host when it has
 // tuiLongMore completes the long help of qhost tui; it sits outside newTUICommand so the function does not grow.
 const tuiLongMore = "\n\n" +
 	"On a computer without a service of qhost, a user who is not root gets the interface of the own control station first: it shows only\n" +
-	"Control and Settings > General, sets a station up with a passphrase and locks it with ctrl+l. 'manage this host' (H) there leads\n" +
+	"Control and the settings of this device, sets a station up with a passphrase and locks it with ctrl+l. 'manage this host' (H) there leads\n" +
 	"to the interface described above. The station needs no root and no service, see 'qhost control hosts --help'.\n\n" +
 	"In Deployment, Maintenance window shows the window of every deploy service with its origin (host or own), changes the host\n" +
 	"window, sets an own window for the chosen instance or lets it follow the host again (see qhost help\n" +
 	"maintenance-window). Webhooks shows the webhook receiver with its state, address and number of hooks; n sets\n" +
 	"it up through sudo qhost hook-service setup and e changes its address (see qhost help hook-setup).\n" +
-	"On Settings, Host channels also shows the vault that encrypts the credentials of the host service: $ sets it up, opens a\n" +
+	"Settings > Host channels also shows the vault that encrypts the credentials of the host service: $ sets it up, opens a\n" +
 	"locked one with a pasted passphrase or recovery key, and changes it (see qhost help host-vault).\n" +
 	"Notifications adds, tests and removes notification channels. With several deploy services Credentials and\n" +
 	"Notifications show one instance, which I chooses, and never touch another; the Maintenance window page uses\n" +

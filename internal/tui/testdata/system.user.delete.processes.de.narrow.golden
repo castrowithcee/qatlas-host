@@ -8,7 +8,7 @@
   ▦  │  ║   löschen. Home und Dateien bleiben.                         ║        
   ◌  │> ║                                                              ║        
   ▤  │  ║ Läuft mit sudo. Das lässt sich nicht rückgängig machen.      ║        
-  ⚙  │  ║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║        
+     │  ║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║        
      │  ║ SIGTERM:                                                     ║        
      │  ║ 4711 sleep 600                                               ║        
      │  ║ $ usermod -L -e 1 cleo                                       ║        
@@ -17,8 +17,8 @@
      ││ ║                                                              ║       │
      ││ ║                              > abbrechen <  [!ja, mit sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ Login: unbekannt                                                       │
-     ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
+─────││ Login: unbekannt                                                       │
+  ⚙  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

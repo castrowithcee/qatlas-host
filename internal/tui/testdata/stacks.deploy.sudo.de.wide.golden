@@ -19,7 +19,7 @@
         Webhooks          │ ║ Backup-Regeln gestoppt und gesichert, und der Lauf startet   ║                            
         Backups           │ ║ und prüft den Stack und macht bei einem später               ║                            
         Limits            │ ║ fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln  ║                            
-  ▸ ⚙ Einstellungen       │ ║ läuft der Stack weiter und nur geänderte Container werden    ║                            
+                          │ ║ läuft der Stack weiter und nur geänderte Container werden    ║                            
                           │ ║ neu erzeugt.                                                 ║                            
                           │ ║ $ sudo qhost stack deploy --output json -- demo-stack        ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

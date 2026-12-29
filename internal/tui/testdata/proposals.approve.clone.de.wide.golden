@@ -19,7 +19,6 @@
         Webhooks          │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
         Backups           │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

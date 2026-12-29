@@ -24,7 +24,7 @@
         Webhooks          ││   10-30 14:01  12.0 MiB                                                                  │▐
         Backups           ││ 20261023T031000Z-4567cdef                                                                │▐
         Limits            ││   10-23 03:10  11.0 MiB                                                                  │▐
-  ▸ ⚙ Settings            ││ 20261016T031000Z-89abcdef                                                                │▐
+                          ││ 20261016T031000Z-89abcdef                                                                │▐
                           ││   0 B  incomplete                                                                        │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Resource use, last 7 days ──────────────────────────────────────────────────────────────╮▐
@@ -43,8 +43,8 @@
                           ││   Memory     peak 900.0 MiB, usually at most 600.0 MiB, limit 1.0 GiB, 88% used          │▕
                           ││   CPU        peak 130%, usually at most 40%, no limit                                    │▕
                           ││   Processes  peak 30, usually at most 22, limit 100, 30% used                            │▕
-                          ││                                                                                          │▕
-                          ││ demo-stack-db-1                                                                          │▕
+──────────────────────────││                                                                                          │▕
+    ⚙ Settings            ││ demo-stack-db-1                                                                          │▕
   « Collapse              ││   Memory     peak 300.0 MiB, usually at most 250.0 MiB, limit 512.0 MiB, 59% used        │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

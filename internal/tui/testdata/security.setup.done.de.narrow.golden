@@ -8,7 +8,7 @@
   ▦  ││ Passwort von root gesperrt: erledigt          │▐
   ◌  ││ SSH-Port (optional): 22                       │▐
   ▤  ││ Firewall: auf diesem System nicht angeboten   │▐
-  ⚙  ││ Automatische Sicherheitsupdates: auf diesem S │▐
+     ││ Automatische Sicherheitsupdates: auf diesem S │▐
      ││ Sperre bei Fehlanmeldungen: auf diesem System │▐
      ││ Bereiche von Qatlas Host: gewählt             │▐
      │╰───────────────────────────────────────────────╯▐
@@ -25,8 +25,8 @@
      │                                                 ▐
      │  Eine Firewall deines Anbieters, etwa in seinem ▐
      │  Webpanel, liegt außerhalb dieses Hosts, und    ▐
-     │  Qatlas Host kann sie weder sehen noch ändern:  ▐
-     │  Gib den neuen Port auch dort frei, bevor du    ▕
+─────│  Qatlas Host kann sie weder sehen noch ändern:  ▐
+  ⚙  │  Gib den neuen Port auch dort frei, bevor du    ▕
   »  │  dich darüber anmeldest, sonst scheitert die    ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

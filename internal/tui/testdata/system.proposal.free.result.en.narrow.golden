@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │     1. systemctl restart demo-app.service                                
   ▤  │        exit code 0                                                       
-  ⚙  │        no output                                                         
+     │        no output                                                         
      │                                                                          
      │     2. echo cleanup done                                                 
      │        exit code 3                                                       
@@ -17,8 +17,8 @@
      │     3. rm -f /var/tmp/demo-cache.tmp                                     
      │        did not run                                                       
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │    !! web: privileged true (full control over this host)                                   ▐
         Backups           │    !! web mounts /var/run/docker.sock, which reaches the socket of the container engine    ▐
         Limits            │    (full control over this host)                                                           ▐
-  ▸ ⚙ Settings            │    ! db mounts the folder /etc/hosts of this host (read-only)                              ▐
+                          │    ! db mounts the folder /etc/hosts of this host (read-only)                              ▐
                           │    ! The setting backup.command runs this command: "sh" "-c" "echo hi"                     ▐
                           │    ! web: cap_add NET_ADMIN                                                                ▐
                           │                                                                                            ▐
@@ -33,8 +33,8 @@
                           │    Volume demo-stack_db                                                                    ▕
                           │    Volume demo-stack_cache, which had no data yet                                          ▕
                           │                                                                                            ▕
-                          │  Dumps (2)                                                                                 ▕
-                          │    postgres db: loaded into the database                                                   ▕
+──────────────────────────│  Dumps (2)                                                                                 ▕
+    ⚙ Settings            │    postgres db: loaded into the database                                                   ▕
   « Collapse              │    mysql: not loaded, qhost cannot load it into a database                                 ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

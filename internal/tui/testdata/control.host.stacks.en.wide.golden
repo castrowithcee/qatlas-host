@@ -9,7 +9,7 @@
   ▸ ◌ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
   ▸ ▤ Deployment          │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
     ⌖[Control]            ││ Version               v1.4.0                                                             │▐
-  ▸ ⚙ Settings            ││ CPU                   12 %                                                               │▐
+                          ││ CPU                   12 %                                                               │▐
                           ││ Cores                 4                                                                  │▐
                           ││ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                 │▐
                           ││ Memory                2.0 GiB / 8.0 GiB  25 %                                            │▐
@@ -53,8 +53,8 @@
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Backup keys ────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ This host is of an older version and does not offer to keep its backup keys. After its   │▕
-                          ││ update, remove this station on that host and invite it again.                            │▕
+──────────────────────────││ This host is of an older version and does not offer to keep its backup keys. After its   │▕
+    ⚙ Settings            ││ update, remove this station on that host and invite it again.                            │▕
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

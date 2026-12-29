@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+  ║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]        ║  
+  ║   General          │ [ vault ]                                           ║  
+  ║   Schedule         │                                                     ║  
+  ║ > Host channels    │ ╭──────────────────────────────────────────────────╮║  
+  ║   Storage          │ │   ▾ ✗ The vault is locked.                       │║  
+ [║   Areas            │ │     only a person opens it. The credentials of   │║  
+  ║                    │ │     the host cannot be used, so its channels     │║  
+  ║                    │ │     cannot send. $ opens it with the passphrase  │║  
+  ║                    │ │     or the recovery key.                         │║  
+  ║                    │ │     [ vault ($) ]                                │║  
+  ║                    │ ╰──────────────────────────────────────────────────╯║  
+  ║                    │   NAME       TYPE     EVENTS  REPORT  TARGET        ║  
+  ║                    │   ──────────────────────────────────────────        ║  
+  ║                    │ > host-hook  webhook  failed  daily   -             ║  
+  ║                    │                                                     ║  
+──║                    │                                                     ║  
+  ║                                                                          ║  
+  ║ n add  e edit  t send test  delete/d remove  R reload  esc close         ║  
+──╚══════════════════════════════════════════════════════════════════════════╝──
+                                                             ⠋ Run web-shop 0:42

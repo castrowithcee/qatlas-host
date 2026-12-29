@@ -15,7 +15,7 @@
   ▸ ▦ Software            │  deinem Schlüssel als demo-admin an, zum Beispiel ssh demo-admin@<dieser Host>. Qatlas Host 
   ▸ ◌ Netzwerk            │  wartet hier und geht weiter, sobald diese Anmeldung klappt.                                
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │  Bei der ersten Anmeldung muss demo-admin ein neues Passwort wählen. SSH schließt danach    
+                          │  Bei der ersten Anmeldung muss demo-admin ein neues Passwort wählen. SSH schließt danach    
                           │  eventuell die Verbindung, dann melde dich noch einmal an.                                  
                           │                                                                                             
                           │                                                                                             
@@ -25,8 +25,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

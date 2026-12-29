@@ -15,10 +15,10 @@
         Proposals        ▐│─║                                   > cancel <  [ yes, do it ] ║─────────────────────────── 
         Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│                                                                                             
-       [Notifications]   ▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Notifications]   ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Stop ssh.service now?                                      ║, Webh… 
   ◌  │> ║                                                              ║erver   
   ▤  │  ║ Stopping SSH can end your own connection if you are          ║        
-  ⚙  │  ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║        
+     │  ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║        
      │  ║ starts SSH again at the next connection, so nobody is locked ║        
      │  ║ out for long. Runs with sudo, goes into the journal and can  ║        
      │  ║ be undone.                                                   ║        
@@ -17,8 +17,8 @@
      │  ║                               > cancel <  [!yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

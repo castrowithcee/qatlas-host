@@ -4,7 +4,7 @@
   ◎  │Settings                                        × 
   ▣  │ ⌕ Search…                                        
   ◈  │───────────────────────────────────────────────── 
-  ╔═ Change the schedule ════════════════════════ × ═╗  
+  ╔═ Change the schedule ════════════════════════ × ═╗› 
   ║ ⚠ Change the schedule of the host?               ║  
   ║                                                  ║  
  [║ The maintenance window follows the deployment    ║  
@@ -17,8 +17,8 @@
   ╚══════════════════════════════════════════════════╝ ▕
      │ Days                   sun                      ▕
      │ daily, or weekdays such as mon,thu. Applies to  ▕
-     │ every place                                     ▕
-     │                                                  
+─────│ every place                                     ▕
+  ⚙  │                                                  
   »  │● 1 unsaved change          [ discard ]  [ save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

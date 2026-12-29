@@ -16,12 +16,10 @@ func (m *Model) settingsButtons() []kittui.Hint {
 		out = m.credsButtons(ready)
 	case pageWindow:
 		out = m.windowButtons(ready)
-	case pageNotify, pageHostNotify:
-		out = append(append(m.notifyButtons(ready), m.followHints()...), m.vaultHints()...)
+	case pageNotify:
+		out = append(m.notifyButtons(ready), m.followHints()...)
 	case pageHooks:
 		out = m.hooksButtons()
-	case pageStorage:
-		out = m.storageHints()
 	case pageProfiles:
 		out = m.profileHints()
 	case pageLimits:

@@ -12,13 +12,13 @@
          [Overview]      ▐│━║ owner: 1000:1000                                             ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
           Update rules   ▐│U║ mode: 0750                                                   ║                            
           Backup         ▐│M║   data/db                                                    ║                            
-          Compose        ▐│ ║   data/files                                                 ║                            
-          Check          ▐│─║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║─────────────────────────── 
+          Compose        ▕│ ║   data/files                                                 ║                            
+          Check          ▕│─║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║─────────────────────────── 
         Changes          ▕│ ║   --yes --output json -- demo-stack                          ║                            
         Runs             ▕│ ║                                                              ║                            
         Containers       ▕│ ║                               > cancel <  [ yes, with sudo ] ║                            
-        Proposals        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-        Credentials      ▕│                                                                                             
+──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝                            
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

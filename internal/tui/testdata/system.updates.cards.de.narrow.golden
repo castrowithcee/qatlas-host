@@ -8,7 +8,7 @@
   ▦  ││     [ Host neu starten (B) ]                                           │
   ◌  │╰────────────────────────────────────────────────────────────────────────╯
   ▤  │╭────────────────────────────────────────────────────────────────────────╮
-  ⚙  ││   ▸ ⚠ Die Paketliste wurde zuletzt vor 9 Tagen aufgefrischt.           │
+     ││   ▸ ⚠ Die Paketliste wurde zuletzt vor 9 Tagen aufgefrischt.           │
      │╰────────────────────────────────────────────────────────────────────────╯
      │╭────────────────────────────────────────────────────────────────────────╮
      ││ > ▸ ⚠ Automatische Updates sind von Qatlas Host eingerichtet, laufen   │
@@ -17,8 +17,8 @@
      │                                                                          
      │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                             
      │  ─────────────────────────────────────────────────────────────────────── 
-     │  libdemo1     1.2.3-1      1.2.4-1    Sicherheit                         
-     │  demo-tools   2.0-1        2.1-1      Update                             
+─────│  libdemo1     1.2.3-1      1.2.4-1    Sicherheit                         
+  ⚙  │  demo-tools   2.0-1        2.1-1      Update                             
   »  │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise vert… 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

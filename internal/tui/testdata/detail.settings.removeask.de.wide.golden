@@ -24,7 +24,7 @@
         Webhooks          ││║                             > abbrechen <  [!ja, ausführen ] ║                          │▕
         Backups           ││╚══════════════════════════════════════════════════════════════╝                          │▕
         Limits            ││   mehr unter https://example.invalid/app/releases                                        │▕
-  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
                           ││ API_SIGNING_KEY                                                                          │▕
                           ││ DB_PASSWORD                                                                              │▕
@@ -33,8 +33,8 @@
                           ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
-                          ││ arbeitet.                                                                                │▕
+──────────────────────────││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
+    ⚙ Einstellungen       ││ arbeitet.                                                                                │▕
   « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

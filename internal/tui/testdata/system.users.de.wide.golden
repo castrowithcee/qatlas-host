@@ -18,7 +18,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           ││ Primäre Gruppe: ada                                                                       │
                           ││ Weitere Gruppen: -                                                                        │
                           ││ Zugang: Administrator mit Zugang zu Qatlas Host                                           │
-                          ││ Login: unbekannt                                                                          │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────────────────────││ Login: unbekannt                                                                          │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

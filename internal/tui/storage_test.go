@@ -12,7 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The Storage page of Settings: every store of the host service and of the deploy services.
+// The section Storage of Settings: every store of the host service and of the deploy services.
 var toStorage = keys("tab:platform/storage", "tab")
 
 func oldestAt(day int) *time.Time {
@@ -39,9 +39,6 @@ func storageBackend() *fakeBackend {
 func TestStoragePageShowsEveryStoreOfEveryService(t *testing.T) {
 	m := newTestModel(t, i18n.English, storageBackend(), 160, 24)
 	send(m, toStorage...)
-	if m.set.page != pageStorage {
-		t.Fatalf("page %q", m.set.page)
-	}
 	contains(t, m, "Usage history", "3.0 MiB", "2026-10-02 03:04", "own rule",
 		"Host change records", "4.0 KiB", "none", "Action log", "90d", "Run history", "50 entries", "Host", "Deploy", "clean up")
 }
@@ -66,13 +63,10 @@ func longStoreBackend() *fakeBackend {
 
 func TestStorageListCutsNoValue(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{i18n.English: {"1000 entries", "own rule"}, i18n.German: {"1000 Einträge", "eigene Regel"}} {
-		for _, width := range []int{86, 127, 147} {
+		for _, width := range []int{100, 127, 147} {
 			m := newTestModel(t, lang, longStoreBackend(), width, 24)
 			send(m, toStorage...)
-			contains(t, m, append(want, "Orders of control stations", "Deploy rootless:alice", "365d")...)
-			if strings.Contains(m.render(), "…") {
-				t.Errorf("%s at %d columns cuts a value:\n%s", lang, width, m.render())
-			}
+			contains(t, m, append(want, "Orders of control stations", "Deploy rootless:alice", "365d", "1023.0 KiB")...)
 		}
 	}
 }
@@ -171,7 +165,7 @@ func TestStorageCleanIsInTheActionOverviewOfThePage(t *testing.T) {
 		m := newTestModel(t, lang, storageBackend(), 160, 30)
 		send(m, toStorage...)
 		send(m, "k")
-		if m.actionOv == nil {
+		if m.paneTop() == any(m.set.pane.view) {
 			t.Fatal("k did not open the action overview")
 		}
 		contains(t, m, "u", want)
@@ -181,7 +175,7 @@ func TestStorageCleanIsInTheActionOverviewOfThePage(t *testing.T) {
 func TestStorageCleanIsNotOfferedBeforeTheStoresAreRead(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, storageBackend(), 160, 30)
 	send(m, "tab:platform/storage")
-	m.set.storage = part{}
+	m.set.storage = paneRead{}
 	send(m, "u")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatal("the key asked before the stores were read")

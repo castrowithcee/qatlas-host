@@ -2,9 +2,10 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the Storage page of the Settings area.
+// The texts of Settings > Storage.
 const (
 	textPageStorage       kittui.TextID = "page.storage"
+	textLeadStorage       kittui.TextID = "lead.storage"
 	textColStorageService kittui.TextID = "col.storage.service"
 	textColOldest         kittui.TextID = "col.oldest"
 	textColRetention      kittui.TextID = "col.retention"
@@ -31,6 +32,7 @@ const (
 func storageEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageStorage:       "Storage",
+		textLeadStorage:       "What the services store, how large it is and how long they keep it, and the cleanup of old data",
 		textColStorageService: "Service",
 		textColOldest:         "Oldest entry",
 		textColRetention:      "Retention",
@@ -58,6 +60,7 @@ func storageEnglish() map[kittui.TextID]string {
 func storageGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageStorage:       "Speicher",
+		textLeadStorage:       "Was die Dienste speichern, wie groß es ist und wie lange sie es behalten, und das Aufräumen alter Daten",
 		textColStorageService: "Dienst",
 		textColOldest:         "Ältester Eintrag",
 		textColRetention:      "Aufbewahrung",

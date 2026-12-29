@@ -15,10 +15,10 @@
         Proposals        ▐│                                                                                             
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
-        Notifications    ▐│                                                                                             
-        Webhooks         ▐│╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
-        Backups          ▐││ last poll: Fri 2026-10-30 14:25                                                           │
-        Limits           ▕││ poll failed: the working copy has uncommitted changes in demo/compose.yaml                │
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
+──────────────────────────││ last poll: Fri 2026-10-30 14:25                                                           │
+    ⚙ Settings            ││ poll failed: the working copy has uncommitted changes in demo/compose.yaml                │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

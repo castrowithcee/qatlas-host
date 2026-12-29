@@ -9,7 +9,7 @@
   ◌  ││     gesendet: Die Verbindung endete, bevor     │
   ▤  ││     sich dieser Host angemeldet hat. Der Host  │
  [⌖] ││     kann neu installiert worden sein, oder     │
-  ⚙  ││     jemand sitzt dazwischen.                   │
+     ││     jemand sitzt dazwischen.                   │
      ││     Nächster Schritt: Finde heraus, warum sich │
      ││     der Schlüssel geändert hat. Traust du der  │
      ││     Änderung, koppele den Host unter Host >    │
@@ -37,8 +37,8 @@
      ││ Der Host hat nicht geantwortet, seine Stacks  │▕
      ││ sind daher nicht bekannt.                     │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Kopplung ────────────────────────────────────╮▕
-     ││ Adresse                                 db.e… │▕
+─────│╭─ Kopplung ────────────────────────────────────╮▕
+  ⚙  ││ Adresse                                 db.e… │▕
   »  ││ Port                                    2222  │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

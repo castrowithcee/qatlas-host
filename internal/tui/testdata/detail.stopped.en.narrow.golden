@@ -8,7 +8,7 @@
   ▦  ││     Stopped since 10-29 16:40                 │▐
   ◌  ││     The stack stays stopped: commits, the     │▐
  [▤] ││     maintenance window and updates leave it   │▐
-  ⚙  ││     out. s in Deployment > Stacks starts it   │▐
+     ││     out. s in Deployment > Stacks starts it   │▐
      ││     and lifts the mark.                       │▐
      │╰───────────────────────────────────────────────╯▐
      │  mode      manual                               ▐
@@ -40,8 +40,8 @@
      ││ No grants for this stack. z grants an action  │▕
      ││ on it.                                        │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Backups ─────────────────────────────────────╮▕
-     ││ No backups.                                   │▕
+─────│╭─ Backups ─────────────────────────────────────╮▕
+  ⚙  ││ No backups.                                   │▕
   »  │╰───────────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

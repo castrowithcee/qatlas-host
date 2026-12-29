@@ -28,11 +28,11 @@ type notifyPage struct {
 	known  bool
 }
 
-// readNotifyPage reads the channels and, for an instance, the follow setting; a service that cannot answer the setting leaves it
-// unknown, which hides it, and the channels still show.
-func readNotifyPage(ctx context.Context, b Backend, instance bool) (any, error) {
+// readNotifyPage reads the channels and the follow setting; a service that cannot answer the setting leaves it unknown, which
+// hides it, and the channels still show.
+func readNotifyPage(ctx context.Context, b Backend) (any, error) {
 	list, err := b.Notifications(ctx)
-	if err != nil || !instance {
+	if err != nil {
 		return notifyPage{list: list}, err
 	}
 	fb, ok := b.(NotifyFollowBackend)

@@ -11,13 +11,13 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
 
-// paneModel stands on the second host channel with the settings open at section over it.
+// paneModel stands on the second channel of the instance with the settings open at section over it.
 func paneModel(t *testing.T, section kittui.SectionID) (*Model, *fakeRoot) {
 	t.Helper()
 	m, f := sudoDetailModel(t, i18n.English, settingsBackend(), wideWidth, 40)
 	m.prefs, m.savePrefs = generalModel(t, nil).prefs, func(uiprefs.Prefs) error { return nil }
 	readSwitch(m, demoFreeProposals(t, false))
-	send(m, "tab:platform/hostnotifications", "tab", "down")
+	send(m, seq(toNotify, keys("down"))...)
 	drain(m, m.openSettings(section))
 	m.render()
 	if got := m.set.pane.view.Section(); got != section {
@@ -56,7 +56,7 @@ func TestAWaitingChangeShowsTheButtonAndIsAskedAboutOnClosing(t *testing.T) {
 		t.Fatalf("the settings are open, or something ran: %v", f.execs)
 	}
 	wantZone(t, m, kittui.ZoneRows)
-	if now, _ := m.set.activeList().Selected(); m.set.page != pageHostNotify || row == "" || now != row {
+	if now, _ := m.set.activeList().Selected(); m.set.page != pageNotify || row == "" || now != row {
 		t.Fatalf("page %q, selection %q, was %q", m.set.page, now, row)
 	}
 	drain(m, m.openSettings(sectionHost))
@@ -121,7 +121,7 @@ func TestTheSearchFindsAValueOfEverySection(t *testing.T) {
 		send(m, "/")
 		send(m, typed(query)...)
 		window := flat(m.render())
-		if !strings.Contains(window, want) || strings.Contains(window, "Nothing found") {
+		if !strings.Contains(window, want) || strings.Contains(window, "No setting matches") {
 			t.Errorf("%q does not find %q:\n%s", query, want, m.render())
 		}
 	}

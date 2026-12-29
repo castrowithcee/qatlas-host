@@ -8,7 +8,7 @@
   ▦  │  und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht   ▐
   ◌  │  eines von beiden vom Gezeigten ab, geschieht nichts. Das Ergebnis      ▐
   ▤  │  bleibt am Vorschlag.                                                   ▐
-  ⚙  │  Begründung: disk is filling up                                         ▐
+     │  Begründung: disk is filling up                                         ▐
      │                                                                         ▐
      │  von          ana (1001)                                                ▐
      │  eingereicht  10-30 15:00                                               ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▕
      │    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-       ▕
-     │    Empfänger mit der Unit dieses Programms neu zu starten.              ▕
-     │                                                                         ▕
+─────│    Empfänger mit der Unit dieses Programms neu zu starten.              ▕
+  ⚙  │                                                                         ▕
   »  │  Wirkung bei Anwendung jetzt                                            ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

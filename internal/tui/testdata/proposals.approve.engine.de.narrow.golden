@@ -8,7 +8,7 @@
   ▦  │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten ▐
   ◌  │  Änderungen vor, so wie das Hinzufügen des Ordners von Hand. Direkt     ▐
  [▤] │  davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts   ▕
-  ⚙  │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▕
+     │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▕
      │  Ergebnis bleibt am Vorschlag. Der Ordner gehört zur Engine             ▕
      │  rootless:alice. Container dieser Stacks laufen bereits, ein Deploy     ▕
      │  würde daher doppelte Container erzeugen und deren Ports doppelt        ▕
@@ -17,8 +17,8 @@
      │    Ordner: /srv/files-example                                           ▕
      │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die    ▕
      │    aufgeführten Dateien)                                                ▕
-     │    Engine: rootless:alice                                               ▕
-     │    Container des Ordners laufen in der Engine system, nicht in          ▕
+─────│    Engine: rootless:alice                                               ▕
+  ⚙  │    Container des Ordners laufen in der Engine system, nicht in          ▕
   »  │    rootless:alice. Ein Deploy würde in rootless:alice eine zweite Gruppe▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

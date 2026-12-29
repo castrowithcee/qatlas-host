@@ -6,9 +6,9 @@
   ║   Allgemein        │                                                     ║  
   ║ > Host             │  Container-Metriken     > 90d_                     ▕║  
   ║   Zeitplan         │  behalten (system)      >                          ▕║  
-  ║   Bereiche         │  Stundenwerte von CPU, Speicher und Prozessen je   ▕║  
-  ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▕║  
-  ║                    │  bleiben immer 48 Stunden                          ▕║  
+  ║   Host-Kanäle      │  Stundenwerte von CPU, Speicher und Prozessen je   ▕║  
+  ║   Speicher         │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▕║  
+  ║   Bereiche         │  bleiben immer 48 Stunden                          ▕║  
   ║                    │                                                    ▕║  
   ║                    │  Container-Metriken       30d                      ▕║  
   ║                    │  behalten                                          ▕║  
@@ -17,7 +17,7 @@
   ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▐║ │
   ║                    │  bleiben immer 48 Stunden                          ▐║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ esc Schließen                                                            ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

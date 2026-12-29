@@ -19,7 +19,7 @@
         Webhooks          │ ║ This asks the git server of the address, so the request      ║                            
         Backups           │ ║ leaves the host. Nothing is stored. The host key is shown    ║                            
         Limits            │ ║ afterwards to compare and confirm.                           ║                            
-  ▸ ⚙ Settings            │ ║ $ sudo qhost repo probe --output json --                     ║                            
+                          │ ║ $ sudo qhost repo probe --output json --                     ║                            
                           │ ║   ssh://git.example.test/ops/stacks.git                      ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││     ⚠ Credentials of the host lie unencrypted.                                            │
-  ▸ ◈ Backups             ││     Credentials without a vault: 2. $ sets up a vault that encrypts them.                 │
-  ▸ ◷ Monitoring          ││     [ vault ($) ]                                                                         │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network             │  NAME       TYPE     EVENTS  REPORT  TARGET                                                 
-  ▸ ▤ Deployment          │  ──────────────────────────────────────────                                                 
-  ▾ ⚙ Settings            │> host-hook  webhook  failed  daily   -                                                      
-        General           │                                                                                             
-        Schedule          │                                                                                             
-       [Host channels]    │                                                                                             
-        Storage           │                                                                                             
-        Areas             │ ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
-                          │ ║ The vault is set up.                                         ║                            
-                          │ ║                                                              ║                            
-                          │ ║ Recovery key: recovery-demo-key-0123456789                   ║                            
-                          │ ║ It is shown only now. Keep it where the server does not hold ║                            
-                          │ ║ it.                                                          ║                            
-                          │ ║                                                              ║                            
-                          │ ║                                                    > close < ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◈ Back║  ⌕ Search…                                                                                       ║          
+  ▸ ◷ Moni║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▦ Soft║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
+  ▸ ◌ Netw║   General          │                                                                             ║          
+  ▾ ▤ Depl║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+       [St║ > Host channels    │ │   ▾ ⚠ Credentials of the host lie unencrypted.                           │║          
+        Ch║   Storage          │ │     Credentials without a vault: 2. $ sets up a vault that encrypts      │║          
+        Ru║   Areas            │ │     them.                                                                │║          
+        Co║                    │ │     [ vault ($) ]                                                        │║          
+        Pr║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Cr║                 ╔═ Done ═══════════════════════════════════════════════════ × ═╗                 ║          
+        Ma║                 ║ The vault is set up.                                         ║                 ║          
+        No║                 ║                                                              ║                 ║          
+        We║                 ║ Recovery key: recovery-demo-key-0123456789                   ║                 ║          
+        Ba║                 ║ It is shown only now. Keep it where the server does not hold ║                 ║          
+        Li║                 ║ it.                                                          ║                 ║          
+          ║                 ║                                                              ║                 ║          
+          ║                 ║                                                    > close < ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

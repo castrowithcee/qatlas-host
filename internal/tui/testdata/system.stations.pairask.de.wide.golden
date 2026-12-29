@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
   ▸ ◌ Netzwerk            │ ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
   ▸ ▤ Deployment          │ ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
-  ▸ ⚙ Einstellungen       │ ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
+                          │ ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
                           │ ║ Schlüssel, Kennung und Rolle, wenn der andere Host ihn       ║                            
                           │ ║ annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt     ║                            
                           │ ║ einmal.                                                      ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

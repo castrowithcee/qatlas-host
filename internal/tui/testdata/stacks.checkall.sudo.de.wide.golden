@@ -19,7 +19,7 @@
         Webhooks          │ ║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║                            
         Backups           │ ║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║                            
         Limits            │ ║ ändert nichts an den Stacks.                                 ║                            
-  ▸ ⚙ Einstellungen       │ ║ $ sudo qhost stack updates --refresh --output json           ║                            
+                          │ ║ $ sudo qhost stack updates --refresh --output json           ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

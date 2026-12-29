@@ -14,14 +14,14 @@ func newPagesModel(t *testing.T) *Model {
 	return m
 }
 
-func TestTheSidebarLeadsThroughEveryPageOfSettings(t *testing.T) {
+func TestTheSidebarLeadsThroughThePagesOfAnArea(t *testing.T) {
 	m := newPagesModel(t)
-	send(m, "tab:platform/hostnotifications")
+	send(m, "tab:deployment/window")
 	wantZone(t, m, kittui.ZoneSidebar)
 	for _, step := range []struct {
 		key  string
 		want settingsPage
-	}{{"next", pageStorage}, {"prev", pageHostNotify}} {
+	}{{"next", pageNotify}, {"prev", pageWindow}, {"prev", pageCreds}} {
 		send(m, step.key)
 		if m.set.page != step.want {
 			t.Fatalf("page %q, want %q", m.set.page, step.want)
@@ -39,17 +39,17 @@ func TestTheSidebarLeadsThroughEveryPageOfSettings(t *testing.T) {
 func TestThePageIsKeptWhileTheAreaIsLeft(t *testing.T) {
 	m := newPagesModel(t)
 	send(m, toCreds...)
-	send(m, "go:stacks", "go:settings")
+	send(m, "tab:host/users", "go:settings")
 	if m.set.page != pageCreds {
 		t.Fatalf("page %q", m.set.page)
 	}
 	contains(t, m, "registry.docker.io")
 }
 
-// changeHostPage opens Settings > Host over Host channels and changes the switch of free proposals without saving it.
+// changeHostPage opens Settings > Host over the credentials and changes the switch of free proposals without saving it.
 func changeHostPage(t *testing.T, m *Model) {
 	t.Helper()
-	send(m, "tab:platform/hostnotifications", "tab")
+	send(m, toCreds...)
 	readSwitch(m, demoFreeProposals(t, false))
 	toHostPage(m)
 	toGeneralField(t, m, fieldFreeCmds)

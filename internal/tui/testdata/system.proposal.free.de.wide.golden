@@ -18,7 +18,6 @@
   ▸ ▦ Software            │     1. systemctl restart demo-app.service                                                   
   ▸ ◌ Netzwerk            │     2. echo cleanup done                                                                    
   ▸ ▤ Deployment          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

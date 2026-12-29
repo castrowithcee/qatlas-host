@@ -11,7 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The way to the page of the host channels: the last page of the area.
+// The way to the channels of the host.
 var toHostNotify = keys("tab:platform/hostnotifications", "tab")
 
 func hostChannelBackend() *fakeBackend {
@@ -27,9 +27,6 @@ func TestHostChannelsPageListsOnlyTheChannelsOfTheHost(t *testing.T) {
 	b := hostChannelBackend()
 	m := newSettingsModel(t, b)
 	send(m, toHostNotify...)
-	if m.set.page != pageHostNotify {
-		t.Fatalf("page %q, want the host channels", m.set.page)
-	}
 	contains(t, m, "Host channels", "host-hook")
 	if got := m.render(); strings.Contains(got, "inst-hook") {
 		t.Fatalf("the page shows a channel of an instance:\n%s", got)

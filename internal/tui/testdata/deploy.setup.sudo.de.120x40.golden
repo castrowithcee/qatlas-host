@@ -19,7 +19,7 @@
         Webhooks          │ ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║                            
         Backups           │ ║   /run/qhost-deploy 2750 root qhost -                        ║                            
         Limits            │ ║ $ systemd-tmpfiles --create                                  ║                            
-  ▸ ⚙ Einstellungen       │ ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║                            
+                          │ ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║                            
                           │ ║ $ systemctl enable --now qhost-deploy                        ║                            
                           │ ║ $ sudo qhost deploy-service setup --confirm --yes --output   ║                            
                           │ ║   json                                                       ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

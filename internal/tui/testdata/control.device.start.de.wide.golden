@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │Diese Leitstelle                                                                             
     ⌖[Leitstelle]         │ ist gekoppelt: neues Gerät vorschlagen                                                   ▾  
-  ▸ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Zuerst macht das neue Gerät seinen Text, dann macht die gekoppelte Leitstelle daraus die     
                           │Liste der Hosts, dann übernimmt das neue Gerät diese Liste.                                  
                           │                                                                                             
@@ -43,8 +43,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

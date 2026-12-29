@@ -9,7 +9,7 @@
   ◌  │Rezept                                            
   ▤  │ aide                                          ▾  
  [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ⚙  │Angeboten werden nur Rezepte, die sich von hier   
+     │Angeboten werden nur Rezepte, die sich von hier   
      │installieren oder einstellen lassen.              
      │Aktion                                            
      │ installieren                                  ▾  
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

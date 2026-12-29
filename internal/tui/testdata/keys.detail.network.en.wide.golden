@@ -24,7 +24,7 @@
         Webhooks    ║                         folder.                                             ▕║                  │▐
         Backups     ║   + add                 Creates a new item.                                n▕║                  │▐
         Limits      ║     remove              Deletes the selected item, after            delete/d▕║──────────────────╯▐
-  ▸ ⚙ Settings      ║                         asking.                                             ▕║──────────────────╮▕
+                    ║                         asking.                                             ▕║──────────────────╮▕
                     ║     restore backup      Brings back the data of a backup of                o▕║                  │▕
                     ║                         the stack.                                          ▕║                  │▕
                     ║     grant               Allows a user or a control station                 z▕║                  │▕
@@ -40,8 +40,8 @@
                     ║                         last group, then asks again. The                    ▕║                  │▕
                     ║                         stack stops unless you keep it                      ▕║──────────────────╯▕
                     ║                         running.                                            ▕║──────────────────╮▕
-                    ║     open or confirm     Folds or unfolds the release notes             enter▕║                  │▕
-                    ║                         of the marked version.                              ▕║──────────────────╯▕
+────────────────────║     open or confirm     Folds or unfolds the release notes             enter▕║                  │▕
+    ⚙ Settings      ║                         of the marked version.                              ▕║──────────────────╯▕
   « Collapse        ║                                                                              ║──────────────────╮▕
 ────────────────────║ enter run  esc/F4 close                                                      ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝ ⠋ Run web-shop 0:42

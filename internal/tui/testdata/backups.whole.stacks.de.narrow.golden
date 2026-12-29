@@ -8,7 +8,7 @@
   ▦  │  Solange er läuft, stören sich beide Server hier.                        
   ◌  │  Mache besser zuerst diese Schritte:                                     
   ▤  │    Deploy-Dienste und Quellen                                            
-  ⚙  │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.     
+     │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.     
      │                                                                          
      │          EINTRAG  GUT ZU WISSEN                                          
      │          ─────────────────────────────────────────────────────────────── 
@@ -17,8 +17,8 @@
      │>     [ ] blog     läuft hier schon: Die Wiederherstellung ERSETZT seine… 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │  ausgelassen, wenn du es nicht anhakst                                   
+─────│                                                                          
+  ⚙  │  ausgelassen, wenn du es nicht anhakst                                   
   »  │  läuft hier schon: Die Wiederherstellung ERSETZT seine Daten             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

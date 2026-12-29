@@ -8,7 +8,7 @@
   ▦  ││     [ Programme vergleichen (G) ]                                      │
   ◌  │╰────────────────────────────────────────────────────────────────────────╯
   ▤  │╭────────────────────────────────────────────────────────────────────────╮
-  ⚙  ││     ⚠ Der Vergleich der Programmdateien ist alt.                       │
+     ││     ⚠ Der Vergleich der Programmdateien ist alt.                       │
      ││     Das ist 84 Stunden her, der tägliche Vergleich scheint zu fehlen.  │
      ││     [ Programme vergleichen (G) ]                                      │
      │╰────────────────────────────────────────────────────────────────────────╯
@@ -17,8 +17,8 @@
      │  2026-10-30 09:30  EINBRUCHSV…  deploy    203.0.113.9 (v…               ▐
      │                    Vorschlag              Konto deploy s…               ▐
      │                    Vorschlag              Sitzung von de…               ▕
-     │  2026-10-30 09:40  neuer Dien…  root      /etc/systemd/s…               ▕
-     │  2026-10-30 03:00  Programm v…            /usr/bin/demo …               ▕
+─────│  2026-10-30 09:40  neuer Dien…  root      /etc/systemd/s…               ▕
+  ⚙  │  2026-10-30 03:00  Programm v…            /usr/bin/demo …               ▕
   »  │  Automatische Reaktion: aus.                                             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -19,12 +19,12 @@
         Webhooks          ││ next opening: Fri 2026-10-30 04:30                                                        │
         Backups           ││ last work began: Tue 2026-10-27 04:30                                                     │
         Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ⚙ Settings            │    The host window follows the Deployment place of the schedule. Change it in Settings >    
+                          │    The host window follows the Deployment place of the schedule. Change it in Settings >    
                           │    Schedule.                                                                                
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

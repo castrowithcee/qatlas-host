@@ -8,7 +8,7 @@
   ▦  │  ╔═ Reparatur ══════════════════════════════════════════════ × ═╗        
   ◌  │  ║ ⚠ unit of the deploy service reparieren?                     ║        
  [▤] │╭─║                                                              ║ehler ─╮
-  ⚙  ││ ║ Diese Änderungen werden mit root-Rechten ausgeführt, danach  ║       │
+     ││ ║ Diese Änderungen werden mit root-Rechten ausgeführt, danach  ║       │
      ││ ║ läuft die Prüfung erneut.                                    ║       │
      ││ ║ Write the unit of this release.                              ║       │
      ││ ║ - write /etc/systemd/system/qhost-deploy.service             ║       │
@@ -17,8 +17,8 @@
      ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││                                                                        │
      ││                                                                        │
-     ││                                                                        │
-     ││                                                                        │
+─────││                                                                        │
+  ⚙  ││                                                                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

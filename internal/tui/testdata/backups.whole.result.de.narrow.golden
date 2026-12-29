@@ -8,7 +8,7 @@
   ▦  │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht
   ◌  │  oben.                                                                   
   ▤  │                                                                          
-  ⚙  │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                   
+     │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                   
      │  ─────────────────────────────────────────────────────────────────────── 
      │> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Serve… 
      │  source:demo.list   ✓ wiederhergestellt                                  
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │  keine Paketquelle dieses Servers bietet es an                           
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

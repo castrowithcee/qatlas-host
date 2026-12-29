@@ -9,7 +9,7 @@
   ◌  │                                                                         ▐
   ▤  │  web: waits for the approval of the export on web.example.org           ▐
  [⌖] │    An administrator of web.example.org approves this in Deployment,     ▐
-  ⚙  │    Proposals there.                                                     ▐
+     │    Proposals there.                                                     ▐
      │    Compare with the key fingerprint spare.example.org shows for this    ▐
      │    handover before approving:                                           ▐
      │      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                 ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  blog: waits for its turn                                               ▐
      │                                                                         ▐
-     │  To do outside of Qatlas Host                                           ▕
-     │    shop: Point the DNS records that lead to it at the new host:         ▕
+─────│  To do outside of Qatlas Host                                           ▕
+  ⚙  │    shop: Point the DNS records that lead to it at the new host:         ▕
   »  │    shop.example.org                                                     ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

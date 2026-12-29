@@ -15,10 +15,10 @@
         Vorschläge       ▐│  [ ] resource-limit-near (Container nahe an einem Limit)                                   ▐
         Zugangsdaten     ▐│  [ ] recurring-failure (wiederkehrend)  [ ] proposal-submitted (Vorschlag)                 ▐
         Wartungsfenster  ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-       [Benachrichtigun…]▐│Leertaste hakt an. Nichts angehakt heißt alle außer proposal-submitted                      ▐
-        Webhooks         ▐│                                                                                            ▐
-        Backups          ▐│                                                                                            ▐
-        Limits           ▕│                                                                                             
+       [Benachrichtigun…]▕│Leertaste hakt an. Nichts angehakt heißt alle außer proposal-submitted                      ▐
+        Webhooks         ▕│                                                                                            ▐
+──────────────────────────│                                                                                            ▐
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │    999:999 and mode 0750:                                                                   
         Backups           │      data/db  container user 999:999, host owner 999:999                                    
         Limits            │      logs  owner 999:999                                                                    
-  ▸ ⚙ Settings            │    No existing directory is changed and nothing outside the stack folder is touched. Then a 
+                          │    No existing directory is changed and nothing outside the stack folder is touched. Then a 
                           │    run of the stack starts at the commit of the working copy. A deployed stack with backup  
                           │    rules is stopped for its backup and offline meanwhile, and a failed run is rolled back.  
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

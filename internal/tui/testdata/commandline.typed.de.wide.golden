@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗                            
 ──────────────────────────┬─║  ⌕ res_                                                      ║────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║etails  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│ ║                                                              ║AND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│ ║ > do wiederaufnehmen      Die markierten oder angeha…      g ║─────────────────           
-  ▸ ◈ Backups            ▐│>║   do stack neu starten    Die Container der markiert… ctrl+r ║oyt   1 Warnung             
-  ▸ ◷ Überwachung        ▕│ ║   do backup einspielen    Ein Backup des Stacks zum …      o ║n     keine                 
-  ▸ ▦ Software           ▕│ ║   do auslastung zeitraum  Den Zeitraum der gezeigten…      W ║ernt  keine                 
-  ▸ ◌ Netzwerk           ▕│ ║   go netzwerk adressen    Die Seite Adressen des Ber…        ║back  1 Fehler              
-  ▾ ▤ Deployment         ▕│ ║   do tresor               Den Tresor der Host-Zugang…      $ ║t     keine                 
-       [Stacks]          ▕│ ║   do ihres nehmen         Die markierte Konfliktdate…      > ║nnt   2 Warnungen           
+  ▸ ▣ Sicherheit         ▕│ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║etails  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▐│ ║                                                              ║AND   BEFUNDE               
+  ▸ ◷ Überwachung        ▐│ ║ > do wiederaufnehmen            Die markierten oder …      g ║─────────────────           
+  ▸ ▦ Software           ▐│>║   do stack neu starten          Die Container der ma… ctrl+r ║oyt   1 Warnung             
+  ▸ ◌ Netzwerk           ▕│ ║   do backup einspielen          Ein Backup des Stack…      o ║n     keine                 
+  ▾ ▤ Deployment         ▕│ ║   do auslastung zeitraum        Den Zeitraum der gez…      W ║ernt  keine                 
+       [Stacks]          ▕│ ║   go einstellungen host-kanäle  Die Einstellungen be…        ║back  1 Fehler              
+──────────────────────────│ ║   go netzwerk adressen          Die Seite Adressen d…        ║t     keine                 
+    ⚙ Einstellungen       │ ║   do ihres nehmen               Die markierte Konfli…      > ║nnt   2 Warnungen           
   « Einklappen            │ ║                                                              ║                            
 ──────────────────────────┴─║ enter Öffnen oder bestätigen  esc Zurück                     ║────────────────────────────
                             ╚══════════════════════════════════════════════════════════════╝        ⠋ Lauf web-shop 0:42

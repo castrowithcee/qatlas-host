@@ -43,8 +43,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │  Dieser Host stellt jedem Host der Liste alle 5  
-     │  Minuten per SSH nur feste Lesefragen und ändert 
+─────│  Dieser Host stellt jedem Host der Liste alle 5  
+  ⚙  │  Minuten per SSH nur feste Lesefragen und ändert 
   »  │  von sich aus nichts.                            
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

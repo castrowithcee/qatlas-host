@@ -24,7 +24,7 @@
         Webhooks          │ [!] der Dienst hat die Anfrage abgelehnt: stack settings: update.tags.APP_VERSION: not an  ▐
         Backups           │ image variable of the stack: Korrigiere das Feld.                                          ▐
         Limits            │ Changelog-Repositories                                                                     ▐
-  ▸ ⚙ Einstellungen       │ APP_VERSION → example/app                                                                  ▐
+                          │ APP_VERSION → example/app                                                                  ▐
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │ Release-Linien                                                                             ▐
                           │ APP_VERSION → minor                                                                        ▐
@@ -33,8 +33,8 @@
                           │ mail-relay                                                                                 ▐
                           │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │                                                                                            ▐
-                          │                                                                                            ▐
-                          │                                                                                             
+──────────────────────────│                                                                                            ▐
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

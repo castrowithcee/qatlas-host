@@ -9,7 +9,7 @@
   ◌  │  time: it sends nothing twice and makes a list   
   ▤  │  with the states at that time.                   
  [⌖] │                                                  
-  ⚙  │  open: web.example.org, new.example.org          
+     │  open: web.example.org, new.example.org          
      │  Next step: An administrator of the host         
      │  compares the key and applies the proposal there 
      │  under Overview > Proposals.                     
@@ -43,8 +43,8 @@
      │  oDemoDemoDemoDemoDemoDemoDemo                   
      │  DemoDemoDemoDemoDemo.                           
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

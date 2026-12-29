@@ -5,10 +5,10 @@
         Proposals        ▐│> Host service    unreachable                                                                
   ▸ ◎ Host               ▐│  Monitoring ────────────────────────────────────────────────────────────────────────────────
   ▸ ▣ Security           ▐│  The host service cannot be reached. error: cannot talk to the service: connection refused  
-  ▸ ◈ Backups            ▐│  Deployment ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◷ Monitoring         ▐│  Attention                                                                                  
-  ▸ ▦ Software           ▕│  photo-album     rollback                                                                   
-  ▸ ◌ Network            ▕│  demo-stack      ⚠ warnings                                                                 
+  ▸ ◈ Backups            ▕│  Deployment ────────────────────────────────────────────────────────────────────────────────
+  ▸ ◷ Monitoring         ▕│  Attention                                                                                  
+──────────────────────────│  photo-album     rollback                                                                   
+    ⚙ Settings            │  demo-stack      ⚠ warnings                                                                 
   « Collapse              │  wiki            ⚠ warnings                                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  ║ Das legt seinen Kanal und seine Unit an und startet den      ║        
   ◌  │  ║ Dienst als root, von systemd auf die Stack-Ordner und den    ║        
  [▤] │  ║ eigenen Zustand begrenzt. Der Host-Dienst bekommt keinen     ║        
-  ⚙  │  ║ Zugriff auf Docker. Diese Schritte laufen als root:          ║        
+     │  ║ Zugriff auf Docker. Diese Schritte laufen als root:          ║        
      │  ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║        
      │  ║   /run/qhost-deploy 2750 root qhost -                        ║        
      │  ║ $ systemd-tmpfiles --create                                  ║        
@@ -17,8 +17,8 @@
      │  ║                                                              ║        
      │  ║                             > abbrechen <  [ ja, ausführen ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

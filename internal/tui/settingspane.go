@@ -9,7 +9,6 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
-	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
@@ -20,13 +19,12 @@ import (
 
 // The sections of the window beside those of the preferences.
 const (
-	sectionHost     = kittui.SectionID(pageHost)
-	sectionSchedule = kittui.SectionID(pageSchedule)
-	sectionAreas    = kittui.SectionID(pageAreas)
+	sectionHost     kittui.SectionID = "host"
+	sectionSchedule kittui.SectionID = "schedule"
+	sectionChannels kittui.SectionID = "hostnotifications"
+	sectionStorage  kittui.SectionID = "storage"
+	sectionAreas    kittui.SectionID = "areas"
 )
-
-// paneTabs are the pages of the sidebar that open the window at a section.
-var paneTabs = map[settingsPage]kittui.SectionID{pageGeneral: uiprefs.SectionGeneral, pageHost: sectionHost, pageSchedule: sectionSchedule, pageAreas: sectionAreas}
 
 type fieldValues = map[kittui.FieldID]kittui.FormValue
 
@@ -44,8 +42,9 @@ type settingsPane struct {
 	// sent are the values of the last save, settled the fields the host holds as they were sent, however they were typed.
 	sent    fieldValues
 	settled map[kittui.FieldID]bool
-	// cmds are the commands of changes that take effect at once.
-	cmds []tea.Cmd
+	// cmds are the commands of changes that take effect at once and of the actions of a section with a list.
+	cmds  []tea.Cmd
+	lists map[kittui.SectionID]*paneList
 }
 
 // paneSections are the sections of the window with the values in force.
@@ -58,7 +57,10 @@ func (m *Model) paneSections() ([]kittui.SettingsSection, error) {
 	if m.hasHostSettings() {
 		sections = append(sections, kittui.SettingsSection{ID: sectionHost, Title: textPageHostSettings, Fields: m.hostFields()})
 	}
+	lists := m.paneLists()
 	return append(sections, kittui.SettingsSection{ID: sectionSchedule, Title: textPageSchedule, Fields: m.scheduleFields()},
+		kittui.SettingsSection{ID: sectionChannels, Title: textPageHostNotify, Lead: textLeadHostNotify, Part: lists[sectionChannels]},
+		kittui.SettingsSection{ID: sectionStorage, Title: textPageStorage, Lead: textLeadStorage, Part: lists[sectionStorage]},
 		kittui.SettingsSection{ID: sectionAreas, Title: textPageAreas, Fields: m.areaFields()}), nil
 }
 
@@ -91,6 +93,10 @@ func (m *Model) openSettings(section kittui.SectionID) tea.Cmd {
 			return nil
 		}
 		p.page, p.gen, p.open, m.set.form = m.set.form, m.set.gen, true, nil
+		for _, l := range m.paneLists() {
+			l.of.part = part{}
+		}
+		m.set.vault.part = part{}
 	}
 	p.view.Show(section)
 	cmds := []tea.Cmd{m.readScheduleSetting()}
@@ -265,7 +271,7 @@ func (p *settingsPane) follow(sections []kittui.SettingsSection, waiting fieldVa
 func (m *Model) paneCmd() tea.Cmd {
 	m.syncPane()
 	p := &m.set.pane
-	cmds := p.cmds
+	cmds := append(p.cmds, m.readShownList())
 	p.cmds = nil
 	return tea.Batch(cmds...)
 }

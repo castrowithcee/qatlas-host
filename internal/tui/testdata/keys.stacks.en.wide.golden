@@ -19,7 +19,7 @@
         Webhooks    ║                         the screen.                                         ▐║                    
         Backups     ║     previous field      Moves the focus to the previous            shift+tab▐║                    
         Limits      ║                         part of the screen.                                 ▐║                    
-  ▸ ⚙ Settings      ║   Stack row                                                                 ▐║                    
+                    ║   Stack row                                                                 ▐║                    
                     ║   ➤ deploy              Rolls out the stack from its                       a▐║                    
                     ║                         repository right away.                              ▐║                    
                     ║   ⇩ update              Moves the stack to the newest                      u▐║                    
@@ -40,8 +40,8 @@
                     ║   ► start               Starts all containers of the stack.                s▕║                    
                     ║     stop                Stops all containers of the stack.                 S▕║                    
                     ║   ⇄ restart             Restarts all containers of the                ctrl+r▕║                    
-                    ║                         stack.                                              ▕║                    
-                    ║   ► resume              Takes the stack back into regular                  g▕║                    
+────────────────────║                         stack.                                              ▕║                    
+    ⚙ Settings      ║   ► resume              Takes the stack back into regular                  g▕║                    
   « Collapse        ║                                                                              ║                    
 ────────────────────║ enter run  esc/F4 close                                                      ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝ ⠋ Run web-shop 0:42

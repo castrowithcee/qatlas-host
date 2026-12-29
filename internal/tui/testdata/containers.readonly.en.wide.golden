@@ -19,7 +19,7 @@
         Webhooks          ││       NAME               STATE  IMAGE              UPTIME  RESTARTS  BY QATLAS HOST, 7 D  │
         Backups           ││       ──────────────────────────────────────────────────────────────────────────────────  │
         Limits            ││   ▾ ■ own stack photo-album (1)                                                           │
-  ▸ ⚙ Settings            ││       photo-album-web-1  ok     example.invalid/…  10m     0         -                    │
+                          ││       photo-album-web-1  ok     example.invalid/…  10m     0         -                    │
                           ││   ▾ ■ single containers (1)                                                               │
                           ││       example-cache      ok     example.invalid/…  30s     0         -                    │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
@@ -33,8 +33,8 @@
                           ││   ▾ ■ single containers (1)                                                               │
                           ││       ghost           ok       example.invalid/g…  20s     0         -                    │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

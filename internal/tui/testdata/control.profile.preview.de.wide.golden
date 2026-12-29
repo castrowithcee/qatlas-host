@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │    web.example.org: nimmt das Profil als Vorschlag an                                       
   ▸ ▤ Deployment          │    spare.example.org: nimmt das Profil als Vorschlag an                                     
     ⌖[Leitstelle]         │    far.example.org: nimmt das Profil als Vorschlag an                                       
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │  Inhalt des Profils                                                                         
                           │    format: 1                                                                                
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

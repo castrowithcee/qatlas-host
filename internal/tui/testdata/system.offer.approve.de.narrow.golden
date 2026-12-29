@@ -8,7 +8,7 @@
   ▦  │  nacheinander, jede mit eigenem Eintrag unter Host > Änderungen. Die    ▕
   ◌  │  erste, die scheitert, beendet den Lauf, und was vorher lief, bleibt.   ▕
   ▤  │  Was nicht läuft, bleibt eine Abweichung unter Host > Profile.          ▕
-  ⚙  │                                                                         ▕
+     │                                                                         ▕
      │  Begründung: The new web hosts.                                         ▕
      │                                                                         ▕
      │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                ▕
@@ -17,8 +17,8 @@
      │    > ssh:                                                               ▕
      │    >   harden: true                                                     ▕
      │    >   port: 40222                                                      ▕
-     │    > firewall:                                                          ▕
-     │    >   ports: []                                                        ▕
+─────│    > firewall:                                                          ▕
+  ⚙  │    >   ports: []                                                        ▕
   »  │    > updates:                                                           ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

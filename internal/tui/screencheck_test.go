@@ -37,23 +37,25 @@ type screenCase struct {
 func screenCases() []screenCase {
 	var cases []screenCase
 	for _, a := range areas() {
-		cases = append(cases, screenCase{id: string(a.ID), window: a.ID == areaPlatform, settings: a.ID == areaPlatform})
+		cases = append(cases, screenCase{id: string(a.ID), window: a.Window, settings: a.Window})
 		for _, tab := range a.Tabs {
-			c := screenCase{id: string(a.ID) + "/" + string(tab.ID)}
-			if a.ID == areaPlatform {
-				_, c.window = paneTabs[settingsPage(tab.ID)]
-				c.settings = c.window
-			}
-			if a.ID == areaPlatform && tab.ID == kittui.TabID(pageHost) {
-				// The section stands only once a setting of the host was read.
-				c.open = func(t *testing.T, m *Model) {
-					m.hostProps = demoHistory(t)
-					drain(m, m.readFreeSwitch())
-					send(m, "tab:platform/host")
-				}
-			}
-			cases = append(cases, c)
+			cases = append(cases, screenCase{id: string(a.ID) + "/" + string(tab.ID)})
 		}
+	}
+	for _, section := range helpSections {
+		c := screenCase{id: string(areaPlatform) + "/" + string(section), window: true, settings: true}
+		if section == "general" {
+			c.open = pressKeys(toGeneral...)
+		}
+		if section == sectionHost {
+			// The section stands only once a setting of the host was read.
+			c.open = func(t *testing.T, m *Model) {
+				m.hostProps = demoHistory(t)
+				drain(m, m.readFreeSwitch())
+				drain(m, m.openSettings(sectionHost))
+			}
+		}
+		cases = append(cases, c)
 	}
 	cases = append(cases, stateCases()...)
 	cases = append(cases, actionDialogCases()...)
@@ -95,7 +97,7 @@ func openPlace(id string) func(*testing.T, *Model) {
 				}
 			}
 		}
-		if found {
+		if found || area == string(areaPlatform) {
 			send(m, "tab:"+area+"/"+tab)
 		} else {
 			send(m, "go:"+area)

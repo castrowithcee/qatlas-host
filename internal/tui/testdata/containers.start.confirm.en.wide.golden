@@ -19,7 +19,7 @@
         Webhooks          │ ║ Starts the container and waits up to a minute until it runs  ║                            
         Backups           │ ║ and, if it has a health check, is healthy. A container that  ║                            
         Limits            │ ║ already runs is left as it is.                               ║                            
-  ▸ ⚙ Settings            │ ║ State: stopped (exited)                                      ║                            
+                          │ ║ State: stopped (exited)                                      ║                            
                           │ ║                                                              ║                            
                           │ ║                                   > cancel <  [ yes, do it ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

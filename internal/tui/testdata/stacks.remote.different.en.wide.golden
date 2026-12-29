@@ -15,10 +15,10 @@
         Proposals        ▐│  Paths that differ (12)                                                                    ▐
         Credentials      ▐│    demo/compose.yaml                                                                       ▐
         Maintenance wind…▐│    demo/.env                                                                               ▕
-        Notifications    ▐│    wiki/compose.yaml                                                                       ▕
-        Webhooks         ▐│    wiki/data                                                                               ▕
-        Backups          ▐│    a                                                                                       ▕
-        Limits           ▕│    b                                                                                       ▕
+        Notifications    ▕│    wiki/compose.yaml                                                                       ▕
+        Webhooks         ▕│    wiki/data                                                                               ▕
+──────────────────────────│    a                                                                                       ▕
+    ⚙ Settings            │    b                                                                                       ▕
   « Collapse              │    c                                                                                       ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

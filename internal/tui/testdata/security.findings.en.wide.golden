@@ -15,7 +15,7 @@
   ▸ ▦ Software            │  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◌ Network             │> 2026-10-30 09:30  BREAK-IN SUSPECTED            deploy  203.0.113.9 (14 fail…              
   ▸ ▤ Deployment          │  2026-10-30 09:40  new service or timer          root    /etc/systemd/system/…              
-  ▸ ⚙ Settings            │  2026-10-30 03:00  program changed                       /usr/bin/demo (packa…              
+                          │  2026-10-30 03:00  program changed                       /usr/bin/demo (packa…              
                           │  2026-10-29 11:00  new cron job                  ben     /etc/cron.d/demo (no…              
                           │  2026-10-29 10:00  new account with root rights  demo0   /etc/passwd                        
                           │  2026-10-29 09:00  new preloaded library         root    /etc/ld.so.preload -…              
@@ -33,8 +33,8 @@
                           │  Automatic reaction: off.                                                                   
                           │                                                                                             
                           │  BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by fail2ban)       
-                          │                                                                                             
-                          │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
+──────────────────────────│                                                                                             
+    ⚙ Settings            │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
   « Collapse              │  cron jobs every few minutes and compares the program files once a day.                     
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

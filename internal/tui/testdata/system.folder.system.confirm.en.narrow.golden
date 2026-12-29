@@ -8,7 +8,7 @@
   ▦  ││ ║   read and write, the group read, everyone else nothing.     ║       │
   ◌  ││ ║                                                              ║       │
   ▤  ││ ║ This is a system path: wrong owners or permissions here can  ║k the… │
-  ⚙  │╰─║ stop services and block logins on this host. Runs with sudo, ║───────╯
+     │╰─║ stop services and block logins on this host. Runs with sudo, ║───────╯
      │  ║ goes into the journal and can be undone.                     ║        
      │  ║ $ chown -- cleo:media /etc/demo                              ║        
      │  ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
@@ -17,8 +17,8 @@
      │  ║                               > cancel <  [!yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

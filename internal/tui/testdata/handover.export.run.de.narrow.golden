@@ -8,7 +8,7 @@
   ▦  │  ║                                                              ║        
   ◌  │  ║ Ja führt den gezeigten Befehl aus. Er stoppt den Stack,      ║        
  [▤] │  ║ exportiert ihn verschlüsselt für den Schlüssel des anderen   ║        
-  ⚙  │  ║ Hosts und hält das Archiv für die Leitstelle bereit. Weicht  ║        
+     │  ║ Hosts und hält das Archiv für die Leitstelle bereit. Weicht  ║        
      │  ║ der Vorschlag oder die Wirkung von dem ab, was du gelesen    ║        
      │  ║ hast, geschieht nichts. Der Fortschritt erscheint im         ║        
      │  ║ Terminal.                                                    ║        
@@ -17,8 +17,8 @@
      │  ║   --output json                                              ║        
      │  ║                                                              ║        
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝nur ein 
-     │    Lauf mit root kann: die Umzugsprüfung, die Vorschau des Imports oder  
+─────│  ╚══════════════════════════════════════════════════════════════╝nur ein 
+  ⚙  │    Lauf mit root kann: die Umzugsprüfung, die Vorschau des Imports oder  
   »  │    der Plan des Entfernens.                                              
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

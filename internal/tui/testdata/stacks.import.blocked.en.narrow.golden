@@ -8,7 +8,7 @@
   ▦  │                                                 ▐
   ◌  │    Stack demo-stack, folder /srv/demo-stack     ▐
  [▤] │    The folder becomes a local source of its own ▐
-  ⚙  │    without a remote.                            ▐
+     │    without a remote.                            ▐
      │    Archive /home/ada/demo-stack.tar.age, 5.0    ▐
      │    MiB, written 2026-11-02T09:00:00Z by Qatlas  ▐
      │    Host v1.2.3 on amd64.                        ▐
@@ -33,8 +33,8 @@
      │    !! web: privileged true (full control over   ▕
      │    this host)                                   ▕
      │    !! web mounts /var/run/docker.sock, which    ▕
-     │    reaches the socket of the container engine   ▕
-     │    (full control over this host)                ▕
+─────│    reaches the socket of the container engine   ▕
+  ⚙  │    (full control over this host)                ▕
   »  │    ! db mounts the folder /etc/hosts of this    ▕
 ─────┴──────────────────────────────────────────────────
                                                         

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + hinzufügen  ✐ ändern  ⌖ Test senden  entfernen  Tresor  Menü  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││   ▾ ✗ Der Tresor ist gesperrt.                                                            │
-  ▸ ◈ Backups             ││     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht nutzbar, seine       │
-  ▸ ◷ Überwachung         ││     Kanäle können nicht senden. $ öffnet ihn mit Passphrase oder                          │
-  ▸ ▦ Software            ││     Wiederherstellungsschlüssel.                                                          │
-  ▸ ◌ Netzwerk            ││     [ Tresor ($) ]                                                                        │
-  ▸ ▤ Deployment          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ⚙ Einstellungen       │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                              
-        Allgemein         │  ─────────────────────────────────────────────                                              
-        Zeitplan          │> host-hook  webhook  failed      täglich  -                                                 
-       [Host-Kanäle]      │                                                                                             
-        Speicher          │                                                                                             
-        Bereiche          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+  ▸ ▦ Soft║ > Host-Kanäle      │ │   ▾ ✗ Der Tresor ist gesperrt.                                           │║          
+  ▸ ◌ Netz║   Speicher         │ │     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht     │║          
+  ▾ ▤ Depl║   Bereiche         │ │     nutzbar, seine Kanäle können nicht senden. $ öffnet ihn mit          │║          
+       [St║                    │ │     Passphrase oder Wiederherstellungsschlüssel.                         │║          
+        Än║                    │ │     [ Tresor ($) ]                                                       │║          
+        Lä║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Co║                    │   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                             ║          
+        Vo║                    │   ─────────────────────────────────────────────                             ║          
+        Zu║                    │ > host-hook  webhook  failed      täglich  -                                ║          
+        Wa║                    │                                                                             ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

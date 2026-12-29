@@ -33,9 +33,6 @@ func (m *Model) areaHidden(id kittui.AreaID) bool {
 }
 
 func (m *Model) pageHidden(p settingsPage) bool {
-	if p == pageHost {
-		return !m.hasHostSettings()
-	}
 	return !m.deployShown() && slices.Contains(deployPages, p)
 }
 
@@ -50,7 +47,7 @@ func (m *Model) readChoice() {
 		m.area, m.ov.from = areaOverview, ""
 	}
 	if m.set != nil && m.pageHidden(m.set.page) {
-		if m.set.page = pageHostNotify; m.area == areaSettings {
+		if m.set.page = pageProfiles; m.area == areaSettings {
 			m.area = areaOverview
 		}
 	}
@@ -66,7 +63,7 @@ func (m *Model) startArea(id kittui.AreaID) {
 	m.readChoice()
 	for _, a := range m.shownAreas() {
 		switch {
-		case a.ID != id, id == areaPlatform:
+		case a.ID != id, a.Window:
 		case len(a.Tabs) > 0:
 			m.area = screenOf(id, a.Tabs[0].ID)
 			if m.area == areaSystem {
@@ -78,15 +75,9 @@ func (m *Model) startArea(id kittui.AreaID) {
 	}
 }
 
-// filterAreas takes the hidden areas out of as, and the hidden pages out of Settings.
+// filterAreas takes the hidden areas out of as.
 func (m *Model) filterAreas(as []kittui.Area) []kittui.Area {
-	as = slices.DeleteFunc(as, func(a kittui.Area) bool { return m.areaHidden(a.ID) })
-	for i := range as {
-		if as[i].ID == areaPlatform {
-			as[i].Tabs = slices.DeleteFunc(as[i].Tabs, func(t kittui.Tab) bool { return m.pageHidden(settingsPage(t.ID)) })
-		}
-	}
-	return as
+	return slices.DeleteFunc(as, func(a kittui.Area) bool { return m.areaHidden(a.ID) })
 }
 
 // shownAreas are the areas of the sidebar.

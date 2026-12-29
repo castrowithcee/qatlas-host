@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║                            
   ▸ ◌ Netzwerk            │ ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║                            
   ▸ ▤ Deployment          │ ║ ssh.socket SSH beim nächsten Zugriff wieder, niemand bleibt  ║                            
-  ▸ ⚙ Einstellungen       │ ║ lange ausgesperrt. Läuft mit sudo, steht im Journal und      ║                            
+                          │ ║ lange ausgesperrt. Läuft mit sudo, steht im Journal und      ║                            
                           │ ║ lässt sich rückgängig machen.                                ║                            
                           │ ║ $ systemctl stop -- ssh.service                              ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

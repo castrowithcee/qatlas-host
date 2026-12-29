@@ -19,7 +19,7 @@
         Webhooks          │ ║ up to a minute until it runs and, if it has a health check,  ║                            
         Backups           │ ║ is healthy. Whatever it serves is unavailable meanwhile.     ║                            
         Limits            │ ║ State: ok (running)                                          ║                            
-  ▸ ⚙ Settings            │ ║ $ sudo qhost container restart --yes --output json --        ║                            
+                          │ ║ $ sudo qhost container restart --yes --output json --        ║                            
                           │ ║   feedfacecafe                                               ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

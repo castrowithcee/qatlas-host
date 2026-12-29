@@ -19,7 +19,7 @@
         Webhooks          │ ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║                            
         Backups           │ ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║                            
         Limits            │ ║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║                            
-  ▸ ⚙ Einstellungen       │ ║ update oder das Wartungsfenster) kann den Container wieder   ║                            
+                          │ ║ update oder das Wartungsfenster) kann den Container wieder   ║                            
                           │ ║ starten.                                                     ║                            
                           │ ║ Zustand: ok (running)                                        ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

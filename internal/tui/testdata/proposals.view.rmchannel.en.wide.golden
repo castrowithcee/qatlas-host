@@ -19,7 +19,6 @@
         Webhooks          │    the credential store, which is not shown here. A person can add the channel again.       
         Backups           │    WARNING: Afterwards these events reach no channel: failed.                               
         Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

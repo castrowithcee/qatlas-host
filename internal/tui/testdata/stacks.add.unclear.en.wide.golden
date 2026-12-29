@@ -15,10 +15,10 @@
         Proposals        ▐│                                                                                            ▕
         Credentials      ▐│  Files of the first commit (2)                                                             ▕
         Maintenance wind…▐│    demo/.env                                                                               ▕
-        Notifications    ▐│    demo/compose.yaml                                                                       ▕
-        Webhooks         ▐│                                                                                            ▕
-        Backups          ▐│  Unclear files (2), data or a secret may be in them                                        ▕
-        Limits           ▕│    They stay out unless you choose them. Choosing replans the folder. A chosen file with   ▕
+        Notifications    ▕│    demo/compose.yaml                                                                       ▕
+        Webhooks         ▕│                                                                                            ▕
+──────────────────────────│  Unclear files (2), data or a secret may be in them                                        ▕
+    ⚙ Settings            │    They stay out unless you choose them. Choosing replans the folder. A chosen file with   ▕
   « Collapse              │    secret content is still checked before anything is pushed.                              ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  +++ b/demo-stack/compose.yaml                   
   ◌  │  @@ -1 +1 @@                                     
  [▤] │  -image: example.invalid/app:1.4.2               
-  ⚙  │  +image: example.invalid/app:1.5.0               
+     │  +image: example.invalid/app:1.5.0               
      │                                                  
      │                                                  
      │                                                  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │[ Suchen ]  [ Zeilen umbrechen aus ]         1-7/7
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

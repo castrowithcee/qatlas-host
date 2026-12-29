@@ -8,7 +8,7 @@
   ▦  │Einstellungen. Nach dem Einrichten starten sie jeden Sonntag um 05:00     
   ◌  │(UTC), im Platz „Updates des Hosts“ des Zeitplans. Vor Qatlas Host        
   ▤  │eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer               
-  ⚙  │apt-daily-upgrade.timer ist active.                                       
+     │apt-daily-upgrade.timer ist active.                                       
      │                                                                          
      │Installieren                                                              
      │ nur Sicherheitsupdates                                                ▾  
@@ -17,8 +17,8 @@
      │Software verhält. Alle Updates bringen auch neue Versionen.               
      │Host von selbst neu starten                                               
      │ nein                                                                  ▾  
-     │───────────────────────────────────────────────────────────────────────── 
-     │                                                                          
+─────│───────────────────────────────────────────────────────────────────────── 
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -9,7 +9,7 @@
   ◌  │belongs to it.                                    
   ▤  │                                                  
  [⌖] │Group                                             
-  ⚙  │ no group                                      ▾  
+     │ no group                                      ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Choose a group, no group, or a new group.         
      │Name of the new group                             
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

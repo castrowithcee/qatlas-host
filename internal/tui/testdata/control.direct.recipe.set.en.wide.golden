@@ -9,7 +9,7 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │E-mail for Let's Encrypt                                                                     
     ⌖[Control]            │ _                                                                                           
-  ▸ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │Let's Encrypt writes to this address when a certificate is about to expire and was not       
                           │renewed. It is not a secret and stands in the Caddyfile of the stack. Leave it empty to      
                           │register without an address.                                                                 
@@ -37,8 +37,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

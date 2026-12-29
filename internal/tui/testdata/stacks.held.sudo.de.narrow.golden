@@ -8,7 +8,7 @@
   ▦  │  den Grund. Die Grenzen bleiben, wie sie sind.  ▐
   ◌  │                                                 ▐
  [▤] │    new-001                                      ▐
-  ⚙  │    new-002                                      ▐
+     │    new-002                                      ▐
      │    new-003                                      ▐
      │    new-004                                      ▐
      │    new-005                                      ▐
@@ -17,8 +17,8 @@
      │    new-008                                      ▐
      │    new-009                                      ▐
      │    new-010                                      ▐
-     │    ... und 2 weitere                            ▐
-     │                                                 ▕
+─────│    ... und 2 weitere                            ▐
+  ⚙  │                                                 ▕
   »  │    $ sudo qhost stack admit --source srv-main   ▕
 ─────┴──────────────────────────────────────────────────
                                                         

@@ -8,7 +8,7 @@
   ▦  │  ║   demo-stack?                                                ║       ▐
   ◌  │  ║                                                              ║       ▕
  [▤] │╭─║ The stack is stopped and its current data is overwritten     ║──────╮▕
-  ⚙  ││ ║ with the backup. The stack is started again afterwards. This ║      │▕
+     ││ ║ with the backup. The stack is started again afterwards. This ║      │▕
      ││ ║ cannot be undone.                                            ║      │▕
      │╰─║ 10-23 03:10                                                  ║──────╯▕
      │╭─║ 11.0 MiB                                                     ║──────╮▕
@@ -17,8 +17,8 @@
      │╭─║                                                              ║──────╮▕
      ││ ║                               > cancel <  [!yes, with sudo ] ║      │▕
      ││ ╚══════════════════════════════════════════════════════════════╝      │▕
-     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-     ││     Adds a dark theme.                                                │▕
+─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  ⚙  ││     Adds a dark theme.                                                │▕
   »  ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

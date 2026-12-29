@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │Updates                                                                                      
   ▸ ▤ Deployment          │ alle Updates                                                                             ▾  
     ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │Der Host wird nie neu gestartet.                                                             
+                          │Der Host wird nie neu gestartet.                                                             
                           │Grund (optional)                                                                             
                           │ leer                                                                                        
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -37,8 +37,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

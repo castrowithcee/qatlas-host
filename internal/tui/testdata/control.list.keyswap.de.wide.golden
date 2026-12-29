@@ -9,12 +9,12 @@
   ▸ ◌ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▤ Deployment          │> web.example.org      erreichbar                           offen            nicht verfügbar 
     ⌖[Leitstelle]         │  db.example.org:2222  nicht erreichbar: Host-Key geändert  -                nicht verfügbar 
-  ▸ ⚙ Einstellungen       │  new.example.org      noch nicht abgefragt                 -                nicht verfügbar 
+                          │  new.example.org      noch nicht abgefragt                 -                nicht verfügbar 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
   « Einklappen            │  ändert von sich aus nichts.                                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

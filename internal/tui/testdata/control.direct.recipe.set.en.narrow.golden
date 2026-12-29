@@ -9,7 +9,7 @@
   ◌  │It runs directly, because the host permits it.    
   ▤  │                                                  
  [⌖] │E-mail for Let's Encrypt                          
-  ⚙  │ _                                                
+     │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Let's Encrypt writes to this address when a       
      │certificate is about to expire and was not        
@@ -37,8 +37,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                            [ discard ]  [ save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

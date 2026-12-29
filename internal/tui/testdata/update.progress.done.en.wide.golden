@@ -19,8 +19,8 @@
         Webhooks          │  step   pull                                                                               ▐
         Backups           │  info   pulling example/app:1.5.0                                                          ▐
         Limits            │  info   half a line                                                                        ▐
-  ▸ ⚙ Settings            │  step   up                                                                                 ▐
-                          │  result succeeded                                                                          ▐
+──────────────────────────│  step   up                                                                                 ▐
+    ⚙ Settings            │  result succeeded                                                                          ▐
   « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 3-9 of 9
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                    ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded

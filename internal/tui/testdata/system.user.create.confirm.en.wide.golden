@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ host. Runs with sudo, goes into the journal and can be       ║                            
   ▸ ◌ Network             │ ║ undone.                                                      ║                            
   ▸ ▤ Deployment          │ ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║                            
-  ▸ ⚙ Settings            │ ║   dora                                                       ║                            
+                          │ ║   dora                                                       ║                            
                           │ ║ $ chpasswd < <password>                                      ║                            
                           │ ║ $ chage -d 0 dora                                            ║                            
                           │ ║ $ [builtin] authorized-keys-add dora < <ssh key              ║                            
@@ -33,8 +33,8 @@
                           ││ Primary group: ada                                                                        │
                           ││ Further groups: -                                                                         │
                           ││ Access: administrator with access to Qatlas Host                                          │
-                          ││ Login: unknown                                                                            │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────────────────────││ Login: unknown                                                                            │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

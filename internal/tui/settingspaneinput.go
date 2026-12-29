@@ -95,9 +95,9 @@ func (m *Model) paneScreens() []string {
 	}
 	section := string(m.set.pane.view.Section())
 	if section == string(uiprefs.SectionLook) || section == string(uiprefs.SectionGeneral) {
-		section = string(pageGeneral)
+		section = "general"
 	}
-	return append(ids, onPlatform+section, string(areaPlatform))
+	return append(ids, string(areaPlatform)+"/"+section, string(areaPlatform))
 }
 
 // paneHelp is the help over the window.

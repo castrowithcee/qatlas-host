@@ -18,11 +18,11 @@
         Runs             ▐││   the change                                                                             │▕
         Containers       ▐││ Backup  works                                                                            │▐
         Proposals        ▐││   a backup saves the data directories data/db                                            │▐
-        Credentials      ▐││ Redact secrets  works                                                                    │▐
-        Maintenance wind…▐││   the values of secrets.env (2 key(s)) are redacted in logs and messages                 │▐
-        Notifications    ▐││ secrets-env-not-ignored  warning                                                         │▐
-        Webhooks         ▕││   secrets.env is not listed in .gitignore                                                │▐
-        Backups          ▕││   To do: Add the line 'secrets.env' to the .gitignore.                                   │▐
+        Credentials      ▕││ Redact secrets  works                                                                    │▐
+        Maintenance wind…▕││   the values of secrets.env (2 key(s)) are redacted in logs and messages                 │▐
+        Notifications    ▕││ secrets-env-not-ignored  warning                                                         │▐
+──────────────────────────││   secrets.env is not listed in .gitignore                                                │▐
+    ⚙ Settings            ││   To do: Add the line 'secrets.env' to the .gitignore.                                   │▐
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

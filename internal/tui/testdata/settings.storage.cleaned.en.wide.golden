@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                   
-  ▸ ▣ Security            │  ─────────────────────────────────────────────────────────────────────────                  
-  ▸ ◈ Backups             │> Host           Usage history        3.0 MiB  2026-10-02 03:04  own rule                    
-  ▸ ◷ Monitoring          │  Host           Host change records  4.0 KiB  -                 none                        
-  ▸ ▦ Software            │  Deploy system  Action log           2.0 KiB  2026-10-05 03:04  90d                         
-  ▸ ◌ Network             │  Deploy system  Run history             10 B  -                 50 entries                  
-  ▸ ▤ Deployment          │                                                                                             
-  ▾ ⚙ Settings            │                                                                                             
-        General           │                                                                                             
-        Schedule          │                                                                                             
-        Host channels     │                                                                                             
-       [Storage]          │                                                                                             
-        Areas             │ ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
-                          │ ║ Cleaned up. 1.0 KiB given back.                              ║                            
-                          │ ║                                                              ║                            
-                          │ ║ Host, Usage history: freed 0 B, the file was not compacted   ║                            
-                          │ ║ because there is too little free space (the folder has 1.0M  ║                            
-                          │ ║ free, the file needs 3.0M)                                   ║                            
-                          │ ║ Deploy system, Action log: freed 1.0 KiB                     ║                            
-                          │ ║                                                              ║                            
-                          │ ║                                                    > close < ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◈ Back║  ⌕ Search…                                                                                       ║          
+  ▸ ◷ Moni║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▦ Soft║   Appearance       │ [ clean up ]                                                                ║          
+  ▸ ◌ Netw║   General          │                                                                             ║          
+  ▾ ▤ Depl║   Schedule         │       NAME                    SIZE  OLDEST ENTRY      RETENTION             ║          
+       [St║   Host channels    │       ──────────────────────────────────────────────────────────            ║          
+        Ch║ > Storage          │   ▾ Host                                                                    ║          
+        Ru║   Areas            │ >     Usage history        3.0 MiB  2026-10-02 03:04  own rule              ║          
+        Co║                    │       Host change records  4.0 KiB  -                 none                  ║          
+        Pr║                    │   ▾ Deploy system                                                           ║          
+        Cr║                 ╔═ Done ═══════════════════════════════════════════════════ × ═╗                 ║          
+        Ma║                 ║ Cleaned up. 1.0 KiB given back.                              ║tries            ║          
+        No║                 ║                                                              ║                 ║          
+        We║                 ║ Host, Usage history: freed 0 B, the file was not compacted   ║                 ║          
+        Ba║                 ║ because there is too little free space (the folder has 1.0M  ║                 ║          
+        Li║                 ║ free, the file needs 3.0M)                                   ║                 ║          
+          ║                 ║ Deploy system, Action log: freed 1.0 KiB                     ║                 ║          
+          ║                 ║                                                              ║                 ║          
+          ║                 ║                                                    > close < ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║ enter details  u clean up  R reload  / search  esc close                                         ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

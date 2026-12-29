@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Storage                                      
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                        ↯ actions  ⍰ help 
-  ◎  │  SERVICE        NAME                    SIZE  RETENTION                  
-  ▣  │  ───────────────────────────────────────────────────────                 
-  ◈  │> Host           Usage history        3.0 MiB  own rule                   
-  ◷  │  Host           Host change records  4.0 KiB  none                       
-  ▦  │  ╔═ Done ═══════════════════════════════════════════════════ × ═╗        
-  ◌  │  ║ Cleaned up. 1.0 KiB given back.                              ║        
-  ▤  │  ║                                                              ║        
- [⚙] │  ║ Host, Usage history: freed 0 B, the file was not compacted   ║        
-     │  ║ because there is too little free space (the folder has 1.0M  ║        
-     │  ║ free, the file needs 3.0M)                                   ║        
-     │  ║ Deploy system, Action log: freed 1.0 KiB                     ║        
-     │  ║                                                              ║        
-     │  ║                                                    > close < ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+  ║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Appearance       │ [ clean up ]                                        ║  
+  ║   General          │                                                     ║  
+  ║   Schedule         │       NAME                    SIZE  RETENTION       ║  
+  ║   Ho╔═ Done ═══════════════════════════════════════════════════ × ═╗     ║  
+  ║ > St║ Cleaned up. 1.0 KiB given back.                              ║     ║  
+ [║   Ar║                                                              ║     ║  
+  ║     ║ Host, Usage history: freed 0 B, the file was not compacted   ║     ║  
+  ║     ║ because there is too little free space (the folder has 1.0M  ║     ║  
+  ║     ║ free, the file needs 3.0M)                                   ║     ║  
+  ║     ║ Deploy system, Action log: freed 1.0 KiB                     ║     ║  
+  ║     ║                                                              ║     ║  
+  ║     ║                                                    > close < ║     ║  
+  ║     ╚══════════════════════════════════════════════════════════════╝     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+──║                    │                                                     ║  
+  ║                                                                          ║  
+  ║ enter details  u clean up  R reload  / search  esc close                 ║  
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                              ⠋ Run web-shop 0:42

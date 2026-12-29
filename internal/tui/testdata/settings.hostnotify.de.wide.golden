@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + hinzufügen  ✐ ändern  ⌖ Test senden  entfernen  Tresor  Menü  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │    Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem    
-  ▸ ▣ Sicherheit          │    Neustart selbst.                                                                         
-  ▸ ◈ Backups             │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                              
-  ▸ ◷ Überwachung         │  ─────────────────────────────────────────────                                              
-  ▸ ▦ Software            │> host-hook  webhook  failed      täglich  -                                                 
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
-  ▾ ⚙ Einstellungen       │                                                                                             
-        Allgemein         │                                                                                             
-        Zeitplan          │                                                                                             
-       [Host-Kanäle]      │                                                                                             
-        Speicher          │                                                                                             
-        Bereiche          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
+  ▸ ▦ Soft║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
+  ▸ ◌ Netz║   Speicher         │   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                             ║          
+  ▾ ▤ Depl║   Bereiche         │   ─────────────────────────────────────────────                             ║          
+       [St║                    │ > host-hook  webhook  failed      täglich  -                                ║          
+        Än║                    │                                                                             ║          
+        Lä║                    │                                                                             ║          
+        Co║                    │                                                                             ║          
+        Vo║                    │                                                                             ║          
+        Zu║                    │                                                                             ║          
+        Wa║                    │                                                                             ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

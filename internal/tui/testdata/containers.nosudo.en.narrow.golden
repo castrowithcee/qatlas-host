@@ -8,7 +8,7 @@
   ▦  │║ >     legacy-blog-db-1   stopped     example.inval…  -       0       ▐ ║
   ◌  │║       legacy-blog-web-1  ok          example.inval…  5d1h    0       ▐ ║
  [▤] │║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder]…▐ ║
-  ⚙  │║       wiki-app-1         restarting  example.inval…  -       14      ▐ ║
+     │║       wiki-app-1         restarting  example.inval…  -       14      ▐ ║
      │║   ▾ ■ own stack demo-stack (2)                                       ▐ ║
      │║       demo-stack-app-1   ok          example.inval…  3h2m    0       ▐ ║
      │║       demo-stack-db-1    unhealthy   example.inval…  1m      2       ▐ ║
@@ -17,8 +17,8 @@
      │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               STATE  IMAGE                UPTIME  RESTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
-     ││       photo-album-web-1  ok     example.invalid/ph…  10m     0       ▐ │
-     │╰────────────────────────────────────────────────────────────────────────╯
+─────││       photo-album-web-1  ok     example.invalid/ph…  10m     0       ▐ │
+  ⚙  │╰────────────────────────────────────────────────────────────────────────╯
   »  │  Engines without a deploy service are shown only with sudo.              
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

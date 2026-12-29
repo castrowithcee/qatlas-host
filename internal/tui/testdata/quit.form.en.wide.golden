@@ -12,13 +12,13 @@
          [Overview]      ▐│─║ Quitting now loses or breaks off what is listed.             ║─────────────────────────── 
           Update rules   ▐│ ║ The open form has changes that are not saved. They are lost. ║                            
           Backup         ▐│ ║                                                              ║                            
-          Compose        ▐│ ║                                           > Stay <  [!Quit ] ║                            
-          Check          ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+          Compose        ▕│ ║                                           > Stay <  [!Quit ] ║                            
+          Check          ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Changes          ▕│                                                                                             
         Runs             ▕│                                                                                             
         Containers       ▕│                                                                                             
-        Proposals        ▕│                                                                                             
-        Credentials      ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

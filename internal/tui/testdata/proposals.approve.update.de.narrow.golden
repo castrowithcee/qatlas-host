@@ -8,7 +8,7 @@
   ▦  │  Ja führt den gezeigten Befehl aus. Er prüft Version und Commit noch    ▐
   ◌  │  einmal, markiert den Vorschlag als freigegeben und führt dann das      ▐
  [▤] │  Update aus, so wie qhost stack update --version es ausführt. Er lehnt  ▐
-  ⚙  │  ab und wendet nichts an, wenn der Vorschlag nicht der gezeigte ist. Das▐
+     │  ab und wendet nichts an, wenn der Vorschlag nicht der gezeigte ist. Das▐
      │  Ergebnis bleibt am Vorschlag.                                          ▐
      │    Stack: demo-stack                                                    ▐
      │    Variable: APP_VERSION                                                ▐
@@ -17,8 +17,8 @@
      │    Regeln würden sie von allein nicht nehmen.                           ▐
      │    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut ▕
      │    oder konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes   ▕
-     │    oder eine geänderte Datenbank. Lies die Release Notes, bevor du      ▕
-     │    freigibst.                                                           ▕
+─────│    oder eine geänderte Datenbank. Lies die Release Notes, bevor du      ▕
+  ⚙  │    freigibst.                                                           ▕
   »  │    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und  ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

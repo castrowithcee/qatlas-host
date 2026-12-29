@@ -9,7 +9,7 @@
   ◌  ││     nicht zugelassen. Der Zustand oben ist der │
   ▤  ││     letzte, den die Liste nannte. Es           │
  [⌖] ││     entscheidet nur der Host.                  │
-  ⚙  ││     Nächster Schritt: Ein Admin des Hosts      │
+     ││     Nächster Schritt: Ein Admin des Hosts      │
      ││     vergleicht den Schlüssel dieser Leitstelle │
      ││     und übernimmt den Vorschlag dort unter     │
      ││     Übersicht > Vorschläge. Die nächste        │
@@ -27,8 +27,8 @@
      ││ Port                                    2222  │▐
      ││ Über qrelay                             -     │▐
      ││ Zuletzt genutzter Weg                   -     │▕
-     ││ Typ des Host-Keys                       ssh-… │▕
-     ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
+─────││ Typ des Host-Keys                       ssh-… │▕
+  ⚙  ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
   »  ││ Rolle                                   anfr… │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

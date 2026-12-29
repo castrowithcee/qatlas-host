@@ -8,7 +8,7 @@
   ▦  │  [ ] Stack-Einstellungen        ana   -             10-30 16:00  offen   
   ◌  │  [ ] Stack-Übergabe: Export     Lei…  -             10-30 15:00  offen   
  [▤] │  [ ] Stack-Übergabe: Import     Lei…  -             10-30 14:00  offen   
-  ⚙  │  [ ] Stack-Übergabe: Entfernen  Lei…  -             10-30 13:00  offen   
+     │  [ ] Stack-Übergabe: Entfernen  Lei…  -             10-30 13:00  offen   
      │  [ ] Stack-Übergabe: ab         off…  shop mit ho…  10-30 09:00  export… 
      │  [ ] Stack-Übergabe: an         off…  shop mit ho…  10-30 08:00  needs-… 
      │  [ ] Stack-Übergabe: ab         off…  blog mit ho…  10-30 07:00  needs-… 
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

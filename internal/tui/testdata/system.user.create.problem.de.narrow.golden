@@ -8,7 +8,7 @@
   ▦  │Name                                                                     ▐
   ◌  │ cleo_                                                                   ▐
   ▤  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-  ⚙  │Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                         ▐
+     │Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                         ▐
      │[!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen. Korrigiere ▐
      │das Feld.                                                                ▐
      │Startpasswort                                                            ▐
@@ -17,8 +17,8 @@
      │Wiederholen                                                              ▕
      │ (eingegeben, verborgen)                                                 ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │[!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.         ▕
-     │                                                                          
+─────│[!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.         ▕
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 15:00                                               ▐
   ◌  │  Zustand      offen                                                     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Vorgeschlagen                                                          ▐
+     │  Vorgeschlagen                                                          ▐
      │    Stack: demo                                                          ▐
      │    Quelle: mail-relay                                                   ▐
      │    Grund: release the tested version                                    ▐
@@ -17,8 +17,8 @@
      │    Die Versionen werden aus dem Commit                                  ▕
      │    89abcdef0123456789abcdef0123456789abcdef gelesen, den die Quelle     ▕
      │    mail-relay zuletzt ausgerollt hat, nicht aus ihrer Arbeitskopie.     ▕
-     │    Rollt sie vorher einen anderen Commit aus, wird nichts angewendet.   ▕
-     │    APP_VERSION: 1.4.2 -> 1.5.0                                          ▕
+─────│    Rollt sie vorher einen anderen Commit aus, wird nichts angewendet.   ▕
+  ⚙  │    APP_VERSION: 1.4.2 -> 1.5.0                                          ▕
   »  │    Die Fingerabdrücke der Images werden nicht verglichen (Einstellung   ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

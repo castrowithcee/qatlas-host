@@ -8,7 +8,7 @@
   ▦  │━━╔═ Aktion freigeben ═══════════════════════════════════════ × ═╗━━━━━━━ 
   ◌  │Ei║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║r Rolle 
  [▤] │an║                                                              ║        
-  ⚙  │Ak║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║        
+     │Ak║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║        
      │ S║ Die Freigabe läuft nicht ab.                                 ║     ▾  
      │──║ $ sudo qhost grant add --confirm --output json -- ada        ║─────── 
      │Le║   stack.restart demo-stack                                   ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

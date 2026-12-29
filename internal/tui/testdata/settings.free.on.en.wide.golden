@@ -9,16 +9,16 @@
         Ch║   General          │                                                                             ║          
         Lo║ > Host             │  Display name                                     empty                     ║          
         Up║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
-        Co║   Areas            │  name in messages. Changing it needs sudo                                   ║          
-        Se║                    │                                                                             ║          
-        Pr║                    │  Free proposals                                 > on                     ▾  ║          
+        Co║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
+        Se║   Storage          │                                                                             ║          
+        Pr║   Areas            │  Free proposals                                 > on                     ▾  ║          
   ▸ ▣ Secu║                    │  agents may propose commands that Qatlas Host does not check and cannot     ║          
   ▸ ◈ Back║                    │  undo                                                                       ║          
   ▸ ◷ Moni║                    │                                                                             ║          
   ▸ ▦ Soft║                    │                                                                             ║          
   ▸ ◌ Netw║                    │                                                                             ║          
   ▸ ▤ Depl║                    │                                                                             ║          
-  ▸ ⚙ Sett║                    │                                                                             ║          
+          ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ enter choose  / search  esc close                                                                ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

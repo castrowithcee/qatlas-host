@@ -15,7 +15,7 @@
   ▸ ▦ Software            │╰║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║──────────────────────────╯ 
   ▸ ◌ Netzwerk            │ ║ anmelden kannst.                                             ║                            
   ▸ ▤ Deployment          │ ║ Qatlas Host löscht die Regeln von nftables für eingehende    ║                            
-  ▸ ⚙ Einstellungen       │ ║ Verbindungen und verhindert, dass seine Dienste sie beim     ║                            
+                          │ ║ Verbindungen und verhindert, dass seine Dienste sie beim     ║                            
                           │ ║ nächsten Start laden. Danach entscheidet allein ufw, welche  ║                            
                           │ ║ Verbindungen hereinkommen. Antworte mit Nein, um beide       ║                            
                           │ ║ Firewalls an zu lassen: Schritt 2 wartet dann, führe später  ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

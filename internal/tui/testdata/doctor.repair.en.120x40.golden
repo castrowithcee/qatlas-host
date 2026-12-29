@@ -19,7 +19,7 @@
         Webhooks          ││║ These changes are made with root rights, then the check runs ║                           │
         Backups           ││║ again.                                                       ║                           │
         Limits            ││║ Write the unit of this release.                              ║                           │
-  ▸ ⚙ Settings            ││║ - write /etc/systemd/system/qhost-deploy.service             ║                           │
+                          ││║ - write /etc/systemd/system/qhost-deploy.service             ║                           │
                           ││║                                                              ║                           │
                           ││║                                       [ Cancel ]  [!Repair ] ║                           │
                           ││╚══════════════════════════════════════════════════════════════╝                           │
@@ -33,8 +33,8 @@
                           ││                                                                                           │
                           ││                                                                                           │
                           ││                                                                                           │
-                          ││                                                                                           │
-                          ││                                                                                           │
+──────────────────────────││                                                                                           │
+    ⚙ Settings            ││                                                                                           │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

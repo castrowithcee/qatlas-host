@@ -18,7 +18,7 @@
 [90m  ▸ ▦ Software            │ [m[34m│[m                                                              [34m│[m[90m                            [m
 [90m  ▸ ◌ Network             │ [m[34m│[m [1;33mEntries: 312, size of the files: 12.0 MiB. This is final:[m    [34m│[m[90m                            [m
 [90m  ▸ ▤ Deployment          │ [m[34m│[m [1;33mbeyond 5000 entries or 10 MiB the journal keeps nothing of[m   [34m│[m[90m                            [m
-[90m  ▸ ⚙ Settings            │ [m[34m│[m [1;33mit, so it cannot be undone.[m                                  [34m│[m[90m                            [m
+[90m                          │ [m[34m│[m [1;33mit, so it cannot be undone.[m                                  [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-remove /srv/media permanent[m                 [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                               [1;44m  [m[1;44mcancel  [m  [1;41m  [m[1;41myes, with sudo  [m [34m│[m[90m                            [m
@@ -33,8 +33,8 @@
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
+[90m──────────────────────────│                                                                                             [m
+[90m    ⚙ Settings            │                                                                                             [m
 [90m  « Collapse              │                                                                                             [m
 [90m──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────[m
 [90m                                                                                                     ⠋ Run web-shop 0:42[m

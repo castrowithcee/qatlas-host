@@ -139,8 +139,9 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 		probe := commandModel(t, i18n.English, st)
 		send(probe, ":")
 		commands := probe.cmdline.Matches()
+		places := len(probe.shownAreas()) + len(subTabs(probe)) + shownSections(t, probe)
 		release(probe)
-		if len(commands) != len(probe.shownAreas())+len(subTabs(probe))+len(commandRows)+1 { // the usage command has no key
+		if len(commands) != places+len(commandRows)+1 { // the usage command has no key
 			t.Fatalf("%s: %d commands listed", st.name, len(commands))
 		}
 		// A key that changes nothing leaves the model as it was, so the next key tries the same screen.
@@ -183,6 +184,15 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 		}
 		release(byKey)
 	}
+}
+
+func shownSections(t *testing.T, m *Model) int {
+	t.Helper()
+	sections, err := m.paneSections()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return len(sections)
 }
 
 // An area opens as its tab does, and the line is closed for the screen it opens.
@@ -305,8 +315,8 @@ func openEveryTab(t *testing.T, m *Model, from string, start func()) {
 		}
 		m.modal = nil // a page that only root can read says so when it is shown, as there is no sudo here
 		runCommand(m, "go "+c.Name)
-		if section, ok := paneTabs[settingsPage(c.Tab)]; ok {
-			if got := m.set.pane.view.Section(); !m.set.pane.open || got != section {
+		if c.Area == areaPlatform {
+			if got := m.set.pane.view.Section(); !m.set.pane.open || string(got) != string(c.Tab) {
 				t.Fatalf("%s from %s opens the settings at %q", c.Name, from, got)
 			}
 			m.closePane()

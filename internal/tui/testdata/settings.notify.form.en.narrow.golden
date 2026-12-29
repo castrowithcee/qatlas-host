@@ -8,7 +8,7 @@
   ▦  │─────────────────────────────────────────────────▐
   ◌  │Events                                           ▐
  [▤] │ >[x] succeeded  [ ] failed  [ ] rolled-back     ▐
-  ⚙  │  [ ] rollback-failed  [ ] container-failed      ▐
+     │  [ ] rollback-failed  [ ] container-failed      ▐
      │  [ ] recovered  [ ] recovery-failed             ▐
      │  [ ] stopped-outside  [ ] stacks-held           ▐
      │  [ ] update-available  [ ] patch-available      ▐
@@ -17,8 +17,8 @@
      │  [ ] proposal-submitted                         ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │space ticks. None ticked means all but proposal- ▐
-     │submitted                                        ▐
-     │                                                  
+─────│submitted                                        ▐
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Set up the vault                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Passphrase                                                                                   
-  ▸ ◷ Monitoring          │ (entered, hidden)                                                                           
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Repeat the passphrase                                                                        
-  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
-  ▾ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        General           │hidden, needed to change the vault later. The recovery key opens it if you forget it         
-        Schedule          │Opens after a restart                                                                        
-       [Host channels]    │ machine key                                                                              ▾  
-        Storage           │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Areas             │ ╔═ Change the vault ═══════════════════════════════════════ × ═╗                            
-                          │ ║ ⚠ Set up the vault with this passphrase?                     ║                            
-                          │ ║                                                              ║                            
-                          │ ║ The credentials of the host move into the vault and are      ║                            
-                          │ ║ removed unencrypted. The recovery key is shown once. Keep it ║                            
-                          │ ║ where the server does not hold it.                           ║                            
-                          │ ║ $ sudo qhost vault setup --stdin --output json               ║                            
-                          │ ║                                                              ║                            
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◈ Back║  ⌕ Search…                                                                                       ║          
+  ▸ ◷ Moni║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▦ Soft║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
+  ▸ ◌ Netw║   General          │                                                                             ║          
+  ▾ ▤ Depl║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+       [St║ > Host channels    │ │   ▾ ⚠ Credentials of the host lie unencrypted.                           │║          
+        Ch║   Storage          │ │     Credentials without a vault: 2. $ sets up a vault that encrypts      │║          
+        Ru║   Areas         ╔═ Set up the vault ═══════════════════════════════════════ × ═╗                │║          
+        Co║                 ║ Passphrase                                                   ║                │║          
+        Pr║                 ║  (entered, hidden)                                           ║────────────────╯║          
+        Cr║                 ╔═ Change the vault ═══════════════════════════════════════ × ═╗                 ║          
+        Ma║                 ║ ⚠ Set up the vault with this passphrase?                     ║                 ║          
+        No║                 ║                                                              ║                 ║          
+        We║                 ║ The credentials of the host move into the vault and are      ║                 ║          
+        Ba║                 ║ removed unencrypted. The recovery key is shown once. Keep it ║                 ║          
+        Li║                 ║ where the server does not hold it.                           ║                 ║          
+          ║                 ║ $ sudo qhost vault setup --stdin --output json               ║                 ║          
+          ║                 ║                                                              ║                 ║          
+          ║                 ║                               > cancel <  [ yes, with sudo ] ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                 ║                                        [ discard ]  [ save ] ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+    ⚙ Settings            │                                                                                             
+  « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

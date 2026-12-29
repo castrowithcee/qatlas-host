@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Host channels        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                        ↯ actions  ⍰ help 
-  ◎  │  Open the vault                                  
-  ▣  │                                                  
-  ◈  │Open with                                         
-  ◷  │ recovery key                                  ▾  
-  ▦  │───────────────────────────────────────────────── 
-  ◌  │Passphrase or recovery key                        
-  ▤  │ ••••••••••••••••••••••••_                        
- [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-     │hidden, pasted here and never stored on the       
-     │server                                            
+  ◉  │ + add  ✐ edit  close           ↯ actions  ⍰ help 
+  ◎  │Settings                                        × 
+  ▣  │ ⌕ Search…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ╔═ Open the vault ═════════════════════════════ × ═╗as
+  ║ Open with                                        ║  
+  ║  recovery key                                 ▾  ║  
+ [║ ──────────────────────────────────────────────── ║  
+  ║ Passphrase or recovery key                       ║  
+  ║  ••••••••••••••••••••••••_                       ║─╮
+  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║ │
+  ║ hidden, pasted here and never stored on the      ║─╯
+  ║ server                                           ║  
+  ║                                                  ║  
+  ║                            [ discard ]  [ save ] ║  
+  ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-  »  │● not saved yet              [ discard ]  [ save ]
+─────│                                                  
+  ⚙  │                                                  
+  »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

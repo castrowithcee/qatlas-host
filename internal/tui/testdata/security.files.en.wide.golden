@@ -15,7 +15,7 @@
   ▸ ▦ Software            │  2026-10-28 07:30  login from a new place  alice  192.0.2.44                yes             
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │  Last check of the system files: 2026-10-30 03:40, complete, 4321 files compared, 12 changes
                           │  explained.                                                                                 
-                          │                                                                                             
-                          │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
+──────────────────────────│                                                                                             
+    ⚙ Settings            │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
   « Collapse              │  cron jobs every few minutes and compares the program files once a day.                     
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

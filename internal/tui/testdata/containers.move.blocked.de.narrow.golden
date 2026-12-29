@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │    Ordner: /srv/demo-foreign                                             
  [▤] │    Quelle: /srv/stacks-example                                           
-  ⚙  │    Zielordner: /srv/stacks-example/demo-foreign                          
+     │    Zielordner: /srv/stacks-example/demo-foreign                          
      │    Projekt: legacy-blog                                                  
      │    Engine: system                                                        
      │                                                                          
@@ -33,8 +33,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

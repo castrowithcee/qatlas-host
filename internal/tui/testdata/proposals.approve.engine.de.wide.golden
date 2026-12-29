@@ -19,7 +19,7 @@
         Webhooks          │    Nichts verschiebt sie.                                                                  ▐
         Backups           │    Eigentümer: root, Gruppe: root, Modus: 0755                                             ▐
         Limits            │    der Dienst kann ihn schreiben: nein                                                     ▐
-  ▸ ⚙ Einstellungen       │    Rechte werden gesetzt: ja                                                               ▐
+                          │    Rechte werden gesetzt: ja                                                               ▐
                           │                                                                                            ▐
                           │  Dateien des ersten Commits (2)                                                            ▐
                           │    demo/.env                                                                               ▐
@@ -33,8 +33,8 @@
                           │    demo (Ordner demo)                                                                      ▕
                           │      funktioniert: deploy                                                                  ▕
                           │      funktioniert nicht: backup                                                            ▕
-                          │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
-                          │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▕
+──────────────────────────│      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
+    ⚙ Einstellungen       │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▕
   « Einklappen            │      .env                                                                                  ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

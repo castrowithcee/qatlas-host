@@ -19,8 +19,8 @@
   ╚══════════════════════════════════════════════════╝…▕
      │  [x] new-003  apps/new-003  cannot start: name …▕
      │> [x] new-004  apps/new-004  starts              ▕
-     │  [ ] new-005  apps/new-005  starts              ▕
-     │  [ ] new-006  apps/new-006  starts              ▕
+─────│  [ ] new-005  apps/new-005  starts              ▕
+  ⚙  │  [ ] new-006  apps/new-006  starts              ▕
   »  │  [ ] new-007  apps/new-007  starts              ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

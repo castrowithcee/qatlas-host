@@ -9,16 +9,16 @@
         Ch║   General          │                                                                             ║          
         Lo║ > Host             │  Keep raw values                                  1d                       ▕║          
         Up║   Schedule         │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
-        Co║   Areas            │                                                                            ▕║          
-        Se║                    │  Keep minutes                                     7d                       ▕║          
-        Pr║                    │  values per minute, 1d to 90d, at least as long as raw values              ▕║          
+        Co║   Host channels    │                                                                            ▕║          
+        Se║   Storage          │  Keep minutes                                     7d                       ▕║          
+        Pr║   Areas            │  values per minute, 1d to 90d, at least as long as raw values              ▕║          
   ▸ ▣ Secu║                    │                                                                            ▕║          
   ▸ ◈ Back║                    │  Keep hours                                     > 365d_                    ▕║          
   ▸ ◷ Moni║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▕║          
   ▸ ▦ Soft║                    │                                                                            ▐║          
   ▸ ◌ Netw║                    │  Keep container metrics                           the settings file        ▐║          
   ▸ ▤ Depl║                    │                                                   /var/lib/qhost/container ▐║          
-  ▸ ⚙ Sett║                    │                                                   -metrics.json of the     ▐║          
+          ║                    │                                                   -metrics.json of the     ▐║          
           ║                    │                                                   container metrics cannot ▐║          
           ║                    │                                                   be used (invalid). Fix   ▐║          
           ║                    │                                                   or remove the file;      ▐║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

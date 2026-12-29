@@ -8,7 +8,7 @@
   ▦  │  mit ihren Befehlen. Vor deiner Antwort auf jenes Blatt ändert sich     ▐
   ◌  │  nichts.                                                                ▐
   ▤  │  Begründung: The new web hosts.                                         ▐
-  ⚙  │                                                                         ▐
+     │                                                                         ▐
      │  von          Leitstelle office                                         ▐
      │  eingereicht  10-30 09:00                                               ▐
      │  läuft ab     11-13 09:00                                               ▐
@@ -17,8 +17,8 @@
      │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                ▐
      │    > format: 1                                                          ▐
      │    > # web hosts                                                        ▐
-     │    > ssh:                                                               ▕
-     │    >   harden: true                                                     ▕
+─────│    > ssh:                                                               ▕
+  ⚙  │    >   harden: true                                                     ▕
   »  │    >   port: 40222                                                      ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

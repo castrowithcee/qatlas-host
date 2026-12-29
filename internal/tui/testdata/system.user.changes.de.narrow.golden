@@ -8,7 +8,7 @@
   ▦  │> Zum Administrator machen                                                
   ◌  │  Zugang zu Docker geben                                                  
   ▤  │  Zu Gruppen hinzufügen                                                   
-  ⚙  │  Aus Gruppen entfernen                                                   
+     │  Aus Gruppen entfernen                                                   
      │  Neues Passwort setzen                                                   
      │  SSH-Schlüssel hinzufügen                                                
      │  SSH-Schlüssel entfernen                                                 
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

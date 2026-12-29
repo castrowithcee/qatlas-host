@@ -8,7 +8,7 @@
   ▦  │deiner Bestätigung mit sudo wird etwas gesendet.                          
   ◌  │                                                                          
   ▤  │Token                                                                    ▐
-  ⚙  │ _                                                                       ▐
+     │ _                                                                       ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Die ganze Zeile, die mit qhost-pair- beginnt.                            ▐
      │Person in qrelay                                                         ▐
@@ -17,8 +17,8 @@
      │Rechner in qrelay                                                        ▕
      │ leer                                                                    ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

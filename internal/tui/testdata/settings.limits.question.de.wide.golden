@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│  Grenzen für neue Stacks                                                                    
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
-  ▸ ◷ Überwachung        ▐│starten.                                                                                     
-  ▸ ▦ Software           ▐│ ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
-  ▸ ◌ Netzwerk           ▐│●║ ⚠ Die Grenzen für neue Stacks ändern?                        ║                            
-  ▾ ▤ Deployment         ▐│ ║                                                              ║               vorher: 256  
-        Stacks           ▐│─║ Danach starten 300 Stacks.                                   ║─────────────────────────── 
-        Änderungen       ▐│●║ Stacks insgesamt: 256 -> 400                                 ║                            
-        Läufe            ▐│ ║ Neue Stacks auf einmal: 10 -> 300                            ║                vorher: 10  
-        Container        ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Vorschläge       ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║ Voreinstellung 10          
-        Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│                                                                                             
+  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▕│  Grenzen für neue Stacks                                                                    
+  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▦ Software           ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
+  ▸ ◌ Netzwerk           ▐│starten.                                                                                     
+  ▾ ▤ Deployment         ▐│ ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
+        Stacks           ▐│●║ ⚠ Die Grenzen für neue Stacks ändern?                        ║                            
+        Änderungen       ▐│ ║                                                              ║               vorher: 256  
+        Läufe            ▐│─║ Danach starten 300 Stacks.                                   ║─────────────────────────── 
+        Container        ▐│●║ Stacks insgesamt: 256 -> 400                                 ║                            
+        Vorschläge       ▐│ ║ Neue Stacks auf einmal: 10 -> 300                            ║                vorher: 10  
+        Zugangsdaten     ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Wartungsfenster  ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║ Voreinstellung 10          
+        Benachrichtigung…▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Webhooks         ▐│                                                                                             
         Backups          ▐│                                                                                             
-       [Limits]          ▕│                                                                                             
+       [Limits]          ▐│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

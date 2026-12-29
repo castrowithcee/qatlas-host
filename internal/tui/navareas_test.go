@@ -34,7 +34,6 @@ var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaMonitoring: {"usage", "logs", "resources"},
 	areaDeployment: {"stacks", "changes", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
 		"backups", "limits"},
-	areaPlatform: {"general", "host", "schedule", "hostnotifications", "storage", "areas"},
 	areaOverview: {"overview", "proposals"},
 	areaSecurity: {"assess", "ssh", "firewall", "anomalies", "setup"},
 	areaSoftware: {"software", "routes"},
@@ -71,9 +70,6 @@ func TestEveryPageOpensUnderItsArea(t *testing.T) {
 	m := areaNavModels(t)["with deployment"]
 	for area, tabs := range pagePlaces {
 		for _, tab := range tabs {
-			if _, window := paneTabs[settingsPage(tab)]; window {
-				continue // a section of the settings and no page
-			}
 			m.enter(areaOverview)
 			send(m, "tab:"+string(area)+"/"+string(tab))
 			if m.tabArea() != area || m.activeTab() != tab || m.page() != string(area)+"/"+string(tab) {

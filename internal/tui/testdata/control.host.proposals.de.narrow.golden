@@ -9,7 +9,7 @@
   ◌  ││ Über qrelay                             -     │▕
   ▤  ││ Zuletzt genutzter Weg                   -     │▕
  [⌖] ││ Typ des Host-Keys                       ssh-… │▕
-  ⚙  ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
+     ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
      ││ Rolle                                   anfr… │▕
      ││ Gekoppelt seit                          2026… │▕
      ││ Gruppe                                  -     │▕
@@ -37,8 +37,8 @@
      ││   maintenance window.                         │▐
      ││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
      ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
-     ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
-     ││ Host selbst.                                  │▐
+─────││ Warum eine Änderung fehlschlug, zeigt nur der │▐
+  ⚙  ││ Host selbst.                                  │▐
   »  │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

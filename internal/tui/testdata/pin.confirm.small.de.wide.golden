@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│ ╔═ pin ════════════════════════════════════════════════════ × ═╗AND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│ ║ ⚠ demo-stack pinnen?                                         ║─────────────────           
-  ▸ ◈ Backups            ▐│>║                                                              ║oyt   1 Warnung             
-  ▸ ◷ Überwachung        ▕│ ║ Wartungsfenster und update lassen die Image-Versionen des    ║n     keine                 
-  ▸ ▦ Software           ▕│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║ernt  keine                 
-  ▸ ◌ Netzwerk           ▕│ ║                                                              ║back  1 Fehler              
-  ▾ ▤ Deployment         ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║t     keine                 
-       [Stacks]          ▕│ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
+  ▸ ▣ Sicherheit         ▕│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▐│ ╔═ pin ════════════════════════════════════════════════════ × ═╗AND   BEFUNDE               
+  ▸ ◷ Überwachung        ▐│ ║ ⚠ demo-stack pinnen?                                         ║─────────────────           
+  ▸ ▦ Software           ▐│>║                                                              ║oyt   1 Warnung             
+  ▸ ◌ Netzwerk           ▕│ ║ Wartungsfenster und update lassen die Image-Versionen des    ║n     keine                 
+  ▾ ▤ Deployment         ▕│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║ernt  keine                 
+       [Stacks]          ▕│ ║                                                              ║back  1 Fehler              
+──────────────────────────│ ║                             > abbrechen <  [ ja, ausführen ] ║t     keine                 
+    ⚙ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

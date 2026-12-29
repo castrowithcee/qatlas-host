@@ -10,7 +10,7 @@
         Routen            │                                                                                             
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ⚙ Einstellungen       │ ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║                            
+                          │ ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║                            
                           │ ║                                                              ║                            
                           │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
                           │ ║ machen.                                                      ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -12,13 +12,13 @@
          [Übersicht]     ▐│─║ Das offene Formular hat Änderungen, die nicht gespeichert    ║─────────────────────────── 
           Update-Regeln  ▐│ ║ sind. Sie gehen verloren.                                    ║                            
           Backup         ▐│ ║                                                              ║                            
-          Compose        ▐│ ║                                     > Bleiben <  [!Beenden ] ║                            
-          Prüfung        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+          Compose        ▕│ ║                                     > Bleiben <  [!Beenden ] ║                            
+          Prüfung        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Änderungen       ▕│                                                                                             
         Läufe            ▕│                                                                                             
         Container        ▕│                                                                                             
-        Vorschläge       ▕│                                                                                             
-        Zugangsdaten     ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

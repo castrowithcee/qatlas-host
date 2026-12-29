@@ -15,10 +15,10 @@
         Proposals        ▐││ the container exited                                                                      │
         Credentials      ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Maintenance wind…▐│  Log of run 20261031T100100Z-mail-relay                                                     
-        Notifications    ▐│  step   run mail-relay at 222222222222 (commit)                                             
-        Webhooks         ▐│  result rolled-back                                                                         
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Notifications    ▕│  step   run mail-relay at 222222222222 (commit)                                             
+        Webhooks         ▕│  result rolled-back                                                                         
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 1-2 of 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                       ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  ● uncommitted

@@ -6,9 +6,9 @@
   ║   Al║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║     ║  
   ║ > Ho║                                                              ║    ▕║  
   ║   Ze║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║er  ▕║  
-  ║   Be║ schreibt er nicht mehr, und vorhandene Daten werden          ║    ▕║  
-  ║     ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║    ▕║  
-  ║     ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║    ▕║  
+  ║   Ho║ schreibt er nicht mehr, und vorhandene Daten werden          ║    ▕║  
+  ║   Sp║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║    ▕║  
+  ║   Be║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║    ▕║  
   ║     ║ Stunde. Das läuft mit sudo.                                  ║ge  ▕║  
   ║     ║ Verlauf der Auslastung: an -> aus                            ║    ▐║  
   ║     ║ Stunden behalten: 365d -> 730d                               ║    ▐║  
@@ -17,7 +17,7 @@
   ║     ║                                                              ║ange▐║ │
   ║     ║                              > abbrechen <  [ ja, mit sudo ] ║    ▐║ │
   ║     ╚══════════════════════════════════════════════════════════════╝     ║ │
-  ║ ● 2 ungespeicherte Änderungen               [ Verwerfen ]  [ Speichern ] ║ │
+──║ ● 2 ungespeicherte Änderungen               [ Verwerfen ]  [ Speichern ] ║ │
   ║                                                                          ║ │
   ║ esc Schließen                                                            ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

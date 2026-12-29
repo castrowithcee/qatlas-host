@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │  ZEIT                 STUFE   DIENST                MELDUNG              
   ▤  │  ─────────────────────────────────────────────────────────────────────── 
-  ⚙  │> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.servic… 
+     │> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.servic… 
      │  2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.servic… 
      │                                                                          
      │╭─ demo-failing.service ─────────────────────────── 2026-03-02 09:00:00 ─╮
@@ -17,8 +17,8 @@
      ││ Ein Dienst ist fehlgeschlagen                                          │
      ││ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit  │
      ││ einem Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das    │
-     ││ Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es  │
-     ││ antwortete nicht rechtzeitig) oder start-limit-hit (es scheiterte      │
+─────││ Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es  │
+  ⚙  ││ antwortete nicht rechtzeitig) oder start-limit-hit (es scheiterte      │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

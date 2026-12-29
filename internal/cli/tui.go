@@ -72,8 +72,8 @@ func newTUICommand() *cobra.Command {
 			"where it opened; Runs lists the runs, and enter opens the log of a run, which follows a run in progress;\n" +
 			"Containers lists every container of the host; Proposals lists the proposals of agents; behind them stand\n" +
 			"the settings of the deploy service instances: Credentials, Maintenance window, Notifications, Webhooks\n" +
-			"and Backups. Settings holds what applies to the whole host or this device: General (the preferences of\n" +
-			"this device and the display name of the host), Schedule, Host channels, Storage and Areas. Host lists the users and groups of the host,\n" +
+			"and Backups. Settings, at the end of the sidebar, opens a window over the page with a search over all its sections:\n" +
+			"Appearance and General for this device, Host, Schedule, Host channels, Storage and Areas for the whole host. Host lists the users and groups of the host,\n" +
 			"its latest changes and the action log of the host service and of each deploy service (I chooses the\n" +
 			"service, A saves its entries).\n" +
 			"? opens the help, R reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
-  ▸ ◎ Host                │  Open the vault                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Open with                                                                                    
-  ▸ ◷ Monitoring          │ recovery key                                                                             ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Network             │Passphrase or recovery key                                                                   
-  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
-  ▾ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        General           │hidden, pasted here and never stored on the server                                           
-        Schedule          │                                                                                             
-       [Host channels]    │                                                                                             
-        Storage           │                                                                                             
-        Areas             │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Over║  ⌕ Search…                                                                                       ║s  ⍰ help 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Secu║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
+  ▸ ◈ Back║   General          │                                                                             ║          
+  ▸ ◷ Moni║   Schedule      ╔═ Open the vault ═════════════════════════════════════════ × ═╗────────────────╮║          
+  ▸ ▦ Soft║ > Host channels ║ Open with                                                    ║                │║          
+  ▸ ◌ Netw║   Storage       ║  recovery key                                             ▾  ║annot be used,  │║          
+  ▾ ▤ Depl║   Areas         ║ ──────────────────────────────────────────────────────────── ║phrase or the   │║          
+       [St║                 ║ Passphrase or recovery key                                   ║                │║          
+        Ch║                 ║  ••••••••••••••••••••••••_                                   ║                │║          
+        Ru║                 ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║────────────────╯║          
+        Co║                 ║ hidden, pasted here and never stored on the server           ║                 ║          
+        Pr║                 ║                                                              ║                 ║          
+        Cr║                 ║                                        [ discard ]  [ save ] ║                 ║          
+        Ma║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+        No║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Sett║                                                                                                  ║          
+  « Collap║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                      ⠋ Run web-shop 0:42

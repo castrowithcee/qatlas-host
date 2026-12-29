@@ -8,7 +8,7 @@
   ▦  ││ Password of root locked: done                                         │ 
   ◌  ││ SSH port (optional): 24680                                            │ 
   ▤  ││ Firewall: on (ufw)                                                    │ 
-  ⚙  ││ Restore from a backup: open                                           │ 
+     ││ Restore from a backup: open                                           │ 
      ││ Automatic security updates: switched on                               │ 
      ││ Blocking of failed logins: fail2ban                                   │ 
      ││ Parts of Qatlas Host: chosen                                          │ 
@@ -17,8 +17,8 @@
      │  Next step                                                               
      │                                                                          
      │  Does this server replace another one? Then restore its backup first,    
-     │  else skip this.                                                         
-     │                                                                          
+─────│  else skip this.                                                         
+  ⚙  │                                                                          
   »  │  The backup brings back accounts, data, stacks and settings.             
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

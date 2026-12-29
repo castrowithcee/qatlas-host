@@ -8,7 +8,7 @@
   ▦  │Besitzer, Gruppe und allen anderen hinzu.                                 
   ◌  │                                                                          
   ▤  │Gilt für                                                                 ▐
-  ⚙  │ diesen Ordner                                                         ▾ ▐
+     │ diesen Ordner                                                         ▾ ▐
      │─────────────────────────────────────────────────────────────────────────▐
      │Benutzer oder Gruppe                                                     ▐
      │ Benutzer ben                                                          ▾ ▐
@@ -17,8 +17,8 @@
      │Darf                                                                     ▐
      │ lesen                                                                 ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

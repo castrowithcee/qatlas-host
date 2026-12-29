@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                
-  ▸ ▣ Sicherheit          │  ───────────────────────────────────────────────────────────────────────────                
-  ▸ ◈ Backups             │> Host           Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel                
-  ▸ ◷ Überwachung         │  Host           Host change records  4.0 KiB  -                 keine                       
-  ▸ ▦ Software            │  Deploy system  Action log           2.0 KiB  2026-10-05 03:04  90d                         
-  ▸ ◌ Netzwerk            │  Deploy system  Run history             10 B  -                 50 Einträge                 
-  ▸ ▤ Deployment          │                                                                                             
-  ▾ ⚙ Einstellungen       │                                                                                             
-        Allgemein         │                                                                                             
-        Zeitplan          │                                                                                             
-        Host-Kanäle       │                                                                                             
-       [Speicher]         │                                                                                             
-        Bereiche          │ ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                            
-                          │ ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║                            
-                          │ ║                                                              ║                            
-                          │ ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║                            
-                          │ ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║                            
-                          │ ║ 1.0M free, the file needs 3.0M)                              ║                            
-                          │ ║ Deploy system, Action log: 1.0 KiB freigegeben               ║                            
-                          │ ║                                                              ║                            
-                          │ ║                                                > schließen < ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◈ Back║  ⌕ Suchen…                                                                                       ║          
+  ▸ ◷ Über║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▦ Soft║   Aussehen         │ [ aufräumen ]                                                               ║          
+  ▸ ◌ Netz║   Allgemein        │                                                                             ║          
+  ▾ ▤ Depl║   Zeitplan         │       NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG          ║          
+       [St║   Host-Kanäle      │       ────────────────────────────────────────────────────────────          ║          
+        Än║ > Speicher         │   ▾ Host                                                                    ║          
+        Lä║   Bereiche         │ >     Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel          ║          
+        Co║                    │       Host change records  4.0 KiB  -                 keine                 ║          
+        Vo║                    │   ▾ Deploy system                                                           ║          
+        Zu║                 ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                 ║          
+        Wa║                 ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║nträge           ║          
+        Be║                 ║                                                              ║                 ║          
+        We║                 ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║                 ║          
+        Ba║                 ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║                 ║          
+        Li║                 ║ 1.0M free, the file needs 3.0M)                              ║                 ║          
+          ║                 ║ Deploy system, Action log: 1.0 KiB freigegeben               ║                 ║          
+          ║                 ║                                                              ║                 ║          
+          ║                 ║                                                > schließen < ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

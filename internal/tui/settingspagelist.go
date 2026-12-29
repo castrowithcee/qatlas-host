@@ -2,23 +2,17 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// settingsPage is one page of the Settings screen, shown under its entry of Deployment, Host or Settings.
+// settingsPage is one page of the Settings screen, shown under its entry of Deployment or Host.
 type settingsPage string
 
 const (
-	pageGeneral    settingsPage = "general"
-	pageHost       settingsPage = "host"
-	pageCreds      settingsPage = "credentials"
-	pageSchedule   settingsPage = "schedule"
-	pageWindow     settingsPage = "window"
-	pageNotify     settingsPage = "notifications"
-	pageHooks      settingsPage = "webhooks"
-	pageBackups    settingsPage = "backups"
-	pageHostNotify settingsPage = "hostnotifications"
-	pageStorage    settingsPage = "storage"
-	pageAreas      settingsPage = "areas"
-	pageProfiles   settingsPage = "profiles"
-	pageLimits     settingsPage = "limits"
+	pageCreds    settingsPage = "credentials"
+	pageWindow   settingsPage = "window"
+	pageNotify   settingsPage = "notifications"
+	pageHooks    settingsPage = "webhooks"
+	pageBackups  settingsPage = "backups"
+	pageProfiles settingsPage = "profiles"
+	pageLimits   settingsPage = "limits"
 )
 
 type settingsEntry struct {
@@ -26,20 +20,13 @@ type settingsEntry struct {
 	title kittui.TextID
 }
 
-// settingsPages are the pages in the order of the sidebar under Deployment, Host and Settings, with the text of
-// their title.
+// settingsPages are the pages in the order of the sidebar under Deployment and Host, with the text of their title.
 var settingsPages = []settingsEntry{
-	{pageGeneral, textPageGeneral},
-	{pageHost, textPageHostSettings},
 	{pageCreds, textPageCreds},
-	{pageSchedule, textPageSchedule},
 	{pageWindow, textPageWindow},
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
 	{pageLimits, textPageLimits},
-	{pageHostNotify, textPageHostNotify},
-	{pageStorage, textPageStorage},
-	{pageAreas, textPageAreas},
 	{pageProfiles, textPageProfiles},
 }

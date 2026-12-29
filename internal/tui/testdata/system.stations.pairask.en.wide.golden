@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ otherwise it stops before it sends anything. It then sends   ║                            
   ▸ ◌ Network             │ ║ the public half of its own permanent key, made on first use, ║                            
   ▸ ▤ Deployment          │ ║ and a second public key that only the backup keys are        ║                            
-  ▸ ⚙ Settings            │ ║ encrypted to, made on first use as well. It keeps the        ║                            
+                          │ ║ encrypted to, made on first use as well. It keeps the        ║                            
                           │ ║ address, port, host key, id and role if the other host       ║                            
                           │ ║ accepts it. No secret is kept. The token works once.         ║                            
                           │ ║ Expected host key: ssh-ed25519 SHA256:demoDemoDemo           ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

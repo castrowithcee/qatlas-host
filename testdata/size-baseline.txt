@@ -298,7 +298,7 @@ file internal/tui/backend.go 542
 file internal/tui/fakebackend_test.go 1190
 file internal/tui/folders.go 738
 file internal/tui/model.go 1109
-file internal/tui/settings.go 756
+file internal/tui/settings.go 754
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/systemproposals.go 537
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data
@@ -341,7 +341,7 @@ len internal/cli/source_move_run_test.go:startMove 109
 len internal/cli/source_remote.go:compareFields 83
 len internal/cli/stack_datadir.go:runDatadir 66
 len internal/cli/tools_calls.go:init 79
-len internal/cli/tui.go:newTUICommand 102
+len internal/cli/tui.go:newTUICommand 101
 len internal/cli/window.go:newWindowCommand 116
 len internal/compose/datadirs.go:Executor.MissingDataDirs 84
 len internal/compose/exec_linux.go:ExecRunner.Run 62
@@ -440,7 +440,7 @@ len internal/tui/detailtext.go:detailEnglish permanent: text catalog of the term
 len internal/tui/detailtext.go:detailGerman permanent: text catalog of the terminal interface, pure data
 len internal/tui/enginesections.go:Model.fillSections 68
 len internal/tui/fakebackend_test.go:demoBackend 94
-len internal/tui/general.go:Model.relocalize 64
+len internal/tui/general.go:Model.relocalize 63
 len internal/tui/keys.go:keyTable 73
 len internal/tui/model.go:Model.dispatch 97
 len internal/tui/model.go:Model.key 194

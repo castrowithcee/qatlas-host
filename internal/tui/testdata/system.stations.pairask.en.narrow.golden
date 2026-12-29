@@ -8,7 +8,7 @@
   ▦  │  ║ This host connects over SSH with the single-use key of the   ║        
   ◌  │  ║ token and accepts only a host with exactly the key above,    ║        
   ▤  │  ║ otherwise it stops before it sends anything. It then sends   ║        
-  ⚙  │  ║ the public half of its own permanent key, made on first use, ║        
+     │  ║ the public half of its own permanent key, made on first use, ║        
      │  ║ and a second public key that only the backup keys are        ║        
      │  ║ encrypted to, made on first use as well. It keeps the        ║        
      │  ║ address, port, host key, id and role if the other host       ║        
@@ -17,8 +17,8 @@
      │  ║ The token ends at 2026-10-30 16:00:42 UTC.                   ║        
      │  ║ $ sudo qhost control redeem --stdin --output json            ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [ yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║                               > cancel <  [ yes, with sudo ] ║        
+  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

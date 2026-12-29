@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 14:00                                               ▐
   ◌  │  Zustand      offen                                                     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Vorgeschlagen                                                          ▐
+     │  Vorgeschlagen                                                          ▐
      │    from: "qhost@example.test"                                           ▐
      │    host: "mail.long-label.long-label.long-label.long-label.long-        ▐
      │    label.long-label.long-label.long-label.long-label.long-label.long-   ▐
@@ -17,8 +17,8 @@
      │    port: 2525                                                           ▐
      │    security: "tls"                                                      ▐
      │    to[0]: "ops@example.test"                                            ▕
-     │    to[1]: "dev@example.test"                                            ▕
-     │    type: "smtp"                                                         ▕
+─────│    to[1]: "dev@example.test"                                            ▕
+  ⚙  │    type: "smtp"                                                         ▕
   »  │    user: "qd"                                                           ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

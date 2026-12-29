@@ -8,7 +8,6 @@
   ▦  │  VARIABLE     REPOSITORY                                                 
   ◌  │  ──────────────────────────────────────                                  
  [▤] │> APP_VERSION  example/app  (suggestion)                                  
-  ⚙  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │  The repository is named by the image label of the running version. e    
+─────│                                                                          
+  ⚙  │  The repository is named by the image label of the running version. e    
   »  │  takes it over as an entry. It counts only once the form is saved.       
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

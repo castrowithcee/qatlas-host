@@ -8,7 +8,7 @@
   ▦  ││ ║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║      │ 
   ◌  ││ ║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║ vorb │ 
   ▤  │╰─║                                                              ║──────╯ 
-  ⚙  │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ ufw    
+     │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ ufw    
      │  ║ machen.                                                      ║ Jeder  
      │  ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║rund    
      │  ║   Docker'                                                    ║n für   
@@ -17,8 +17,8 @@
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║chst du 
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║        
      │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
-     ││ ║                                                              ║      │ 
-     ││ ║                              > abbrechen <  [ ja, mit sudo ] ║      │ 
+─────││ ║                                                              ║      │ 
+  ⚙  ││ ║                              > abbrechen <  [ ja, mit sudo ] ║      │ 
   »  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

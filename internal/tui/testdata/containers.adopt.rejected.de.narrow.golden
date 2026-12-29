@@ -8,7 +8,7 @@
   ▦  │    Ordner: /srv/demo-foreign                                             
   ◌  │                                                                          
  [▤] │  Fremdes Projekt                                                         
-  ⚙  │    Projekt: legacy-blog                                                  
+     │    Projekt: legacy-blog                                                  
      │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml              
      │    Env-Dateien (Labels): /srv/elsewhere/blog.env                         
      │    Grund: /srv/elsewhere/blog.env liegt außerhalb des                    
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

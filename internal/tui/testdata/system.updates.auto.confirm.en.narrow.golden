@@ -8,7 +8,7 @@
   ▦  ││ ║ and can be undone.                                           ║       │
   ◌  │╰─║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║───────╯
   ▤  │  ║ of the host" of the schedule.                               ▐║        
-  ⚙  │  ║ Qatlas Host writes three files of its own. Files of the     ▐║        
+     │  ║ Qatlas Host writes three files of its own. Files of the     ▐║        
      │  ║ system, such as the settings of the package, stay as they   ▐║        
      │  ║ are:                                                        ▐║        
      │  ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▕║──      
@@ -17,8 +17,8 @@
      │  ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║es      
      │  ║   onf                                                       ▕║        
      │  ║ The package unattended-upgrades is not installed. It is     ▕║        
-     │  ║ installed now, from the package sources of this host.       ▕║        
-     │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
+─────│  ║ installed now, from the package sources of this host.       ▕║        
+  ⚙  │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
   »  │  ║                                                              ║        
 ─────┴──║                               > cancel <  [!yes, with sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

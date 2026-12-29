@@ -8,7 +8,7 @@
  [▦] ││ sich selbst und richtet seinen Dienst selbst ein.                     │ 
   ◌  ││                                                                       │ 
   ▤  ││ Installiert und von Qatlas Host geführt. Entfernen entfernt nur das   │ 
-  ⚙  ││ Programm und die Handbuchseite, die Qatlas Host installiert hat. Das  │ 
+     ││ Programm und die Handbuchseite, die Qatlas Host installiert hat. Das  │ 
      ││ Werkzeug aktualisiert sich selbst.                                    │ 
      ││                                                                       │ 
      ││ Repository: castrowithcee/qatlas-argus                                │ 
@@ -17,8 +17,8 @@
      │╰───────────────────────────────────────────────────────────────────────╯ 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

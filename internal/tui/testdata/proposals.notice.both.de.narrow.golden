@@ -8,7 +8,7 @@
   ▦  │      [ ] demo-stack               1.4.2    1.5.0      deployt  1 Warnung 
   ◌  │      [ ] mail-relay               3.1      aktuell    offen    keine     
 >[▤] │      [ ] old-tool                 -        ungeprüft  entfer…  keine     
-  ⚙  │      [ ] photo-album              2.0.1    Fehler     Rollba…  1 Fehler  
+     │      [ ] photo-album              2.0.1    Fehler     Rollba…  1 Fehler  
      │      [ ] web-shop                 5.2.0,…  6.0.0 (n…  läuft    keine     
      │      [ ] wiki                     1.41.0   ungeprüft  gepinnt  2 Warnun… 
      │                                                                          
@@ -17,8 +17,8 @@
      │                               ╭────────────────────────────────────────╮ 
      │                               │ ● 5 offene Vorschläge warten auf dich. │ 
      │                               │   Öffne Übersicht > Vorschläge im Menü │ 
-     │                               │   (m), um sie zu prüfen.               │ 
-     │                               │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+─────│                               │   (m), um sie zu prüfen.               │ 
+  ⚙  │                               │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │                               ╰────────────────────────────────────────╯ 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

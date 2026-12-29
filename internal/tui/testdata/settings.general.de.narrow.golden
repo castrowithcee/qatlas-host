@@ -5,9 +5,9 @@
   ║   Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.          ║  
   ║ > Allgemein        │                                                     ║  
   ║   Zeitplan         │  Sprache                > English                ▾ ▐║  
-  ║   Bereiche         │  Die Sprache der Oberfläche. System folgt diesem   ▐║  
-  ║                    │  Gerät.                                            ▐║  
-  ║                    │                                                    ▐║  
+  ║   Host-Kanäle      │  Die Sprache der Oberfläche. System folgt diesem   ▐║  
+  ║   Speicher         │  Gerät.                                            ▐║  
+  ║   Bereiche         │                                                    ▐║  
   ║                    │  Startansicht             Deployment             ▾ ▐║  
   ║                    │  Die Ansicht, mit der das Programm öffnet. Sie gilt▕║  
   ║                    │  ab dem nächsten Start.                            ▕║  
@@ -17,7 +17,7 @@
   ║                    │  Maus dem Terminal. Die Tasten gehen immer.        ▕║ │
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
-  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
   ║                                                                          ║ │
   ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

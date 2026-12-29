@@ -8,7 +8,7 @@
   ▦  │  ║                                                             ▐║        
   ◌  │  ║ db.example.org:2222 (Leitstelle office): Keine Verbindung   ▐║        
   ▤  │  ║ zum Host.                                                   ▐║        
-  ⚙  │  ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen,▐║        
+     │  ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen,▐║        
      │  ║ solange der Zweckbereich Leitstelle an ist, oder beim       ▐║        
      │  ║ nächsten Tausch des Schlüssels.                             ▐║        
      │  ║                                                             ▐║        
@@ -17,8 +17,8 @@
      │  ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile ▐║        
      │  ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin  ▕║        
      │  ║ dieses Hosts entfernt die Leitstelle, danach koppelst du mit▕║        
-     │  ║ einem neuen Token neu.                                      ▕║        
-     │  ║                                                             ▕║        
+─────│  ║ einem neuen Token neu.                                      ▕║        
+  ⚙  │  ║                                                             ▕║        
   »  │  ║                                                              ║        
 ─────┴──║                                                > schließen < ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

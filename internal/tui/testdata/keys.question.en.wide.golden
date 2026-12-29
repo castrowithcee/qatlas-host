@@ -19,7 +19,7 @@
         Webhooks    ║ > ⊗ cancel           Declines the question.                            n/esc ║                    
         Backups     ║     open or confirm  Gives the preselected answer of the               enter ║                    
         Limits      ║                      question.                                               ║                    
-  ▸ ⚙ Settings      ║     yes, do it       Confirms the question.                                y ║                    
+                    ║     yes, do it       Confirms the question.                                y ║                    
                     ║                                                                              ║                    
                     ║ Everywhere                                                                   ║                    
                     ║   ⍰ help             Opens the help with topics and the                 ?/F9 ║                    
@@ -40,8 +40,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

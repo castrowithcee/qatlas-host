@@ -9,7 +9,7 @@
   ◌  │╰───────────────────────────────────────────────╯▐
   ▤  │╭─ Readings ────────────────────────────────────╮▐
  [⌖] ││ Version               v1.4.0                  │▐
-  ⚙  ││ CPU                   12 %                    │▐
+     ││ CPU                   12 %                    │▐
      ││ Cores                 4                       │▐
      ││ Load 1/5/15 min       0.50 / 0.40 / 0.30      │▐
      ││ Memory                2.0 GiB / 8.0 GiB  25 % │▐
@@ -53,8 +53,8 @@
      ││ Address                         web.example.… │▕
      ││ Port                            22            │▕
      ││ Over qrelay                     -             │▕
-     ││ Way used last                   -             │▕
-     ││ Host key type                   ssh-ed25519   │▕
+─────││ Way used last                   -             │▕
+  ⚙  ││ Host key type                   ssh-ed25519   │▕
   »  ││ ID of this station on the host  office        │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

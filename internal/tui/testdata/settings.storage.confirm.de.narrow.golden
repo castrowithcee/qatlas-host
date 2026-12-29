@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Speicher        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  DIENST         NAME         GRÖßE  AUFBEWAHRUNG 
-  ▣  │  ─────────────────────────────────────────────── 
-  ╔═ Gespeicherte Daten aufräumen ═══════════════ × ═╗l 
+  ◉  │ Details  Schließen           ↯ Aktionen  ⍰ Hilfe 
+  ◎  │Einstellungen                                   × 
+  ▣  │ ⌕ Suchen…                                        
+  ╔═ Gespeicherte Daten aufräumen ═══════════════ × ═╗─ 
   ║ ⚠ Alles löschen, was in einem Speicher älter ist ║  
   ║   als seine Aufbewahrung, und den Platz          ║  
   ║   zurückgeben?                                   ║  
-  ║                                                  ║  
- [║ Nur Abgelaufenes wird gelöscht, und es ist       ║  
+ [║                                                  ║  
+  ║ Nur Abgelaufenes wird gelöscht, und es ist       ║  
   ║ endgültig weg. Ein Speicher ohne Aufbewahrung    ║  
   ║ behält alles. Backups eines Stacks folgen weiter ║  
   ║ den Regeln ihres Stacks.                         ║  
@@ -17,8 +17,8 @@
   ║                  > abbrechen <  [!ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

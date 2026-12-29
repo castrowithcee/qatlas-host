@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║                                                              ║                            
   ▸ ◌ Netzwerk            │ ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║                            
   ▸ ▤ Deployment          │ ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║                            
-  ▸ ⚙ Einstellungen       │ ║ $ userdel -r cleo                                            ║                            
+                          │ ║ $ userdel -r cleo                                            ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           ││ Primäre Gruppe: cleo                                                                      │
                           ││ Weitere Gruppen: media                                                                    │
                           ││ Zugang: kein Administrator                                                                │
-                          ││ Login: unbekannt                                                                          │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────────────────────││ Login: unbekannt                                                                          │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

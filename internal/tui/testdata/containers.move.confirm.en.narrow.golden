@@ -8,7 +8,7 @@
   ▦  │  same file system, committed (and pushed when the source has a remote)   
   ◌  │  and deployed there. Data is never copied or deleted. A failed step      
  [▤] │  takes everything back.                                                  
-  ⚙  │                                                                          
+     │                                                                          
      │    folder: /srv/demo-foreign                                             
      │    source: /srv/stacks-example                                           
      │    target folder: /srv/stacks-example/demo-foreign                       
@@ -33,8 +33,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

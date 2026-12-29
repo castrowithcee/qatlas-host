@@ -9,12 +9,12 @@
   ▸ ◌ Netzwerk           ▐│ ║                                                              ║back  1 Fehler              
   ▾ ▤ Deployment         ▐│ ║ Stoppt die Container des Stacks, ohne sie zu entfernen. Der  ║t     keine                 
        [Stacks]          ▐│ ║ Stack bleibt gestoppt, bis er gestartet wird: Commits, das   ║nnt   2 Warnungen           
-        Änderungen       ▐│ ║ Wartungsfenster und Updates lassen ihn aus.                  ║                            
-        Läufe            ▐│ ║                                                              ║                            
+        Änderungen       ▕│ ║ Wartungsfenster und Updates lassen ihn aus.                  ║                            
+        Läufe            ▕│ ║                                                              ║                            
         Container        ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
         Vorschläge       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-        Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

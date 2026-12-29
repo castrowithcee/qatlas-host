@@ -8,7 +8,7 @@
   ▦  │  from       ana (1001)                                                   
   ◌  │  submitted  10-30 15:00                                                  
  [▤] │  expires    11-13 15:00                                                  
-  ⚙  │  state      open                                                         
+     │  state      open                                                         
      │                                                                          
      │  Proposed                                                                
      │    No further content: the proposal asks to delete the expired data of   
@@ -17,8 +17,8 @@
      │  Effect if applied now                                                   
      │    Expired logs and history entries of the deploy service of this engine 
      │    (action log, service log, release note cache) are deleted for good,   
-     │    as each store would delete them itself at its next write. Entries     
-     │    inside their retention are kept. A deleted entry cannot be restored.  
+─────│    as each store would delete them itself at its next write. Entries     
+  ⚙  │    inside their retention are kept. A deleted entry cannot be restored.  
   »  │    Backups, run history, channels and settings are not touched.          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

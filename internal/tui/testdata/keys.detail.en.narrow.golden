@@ -40,7 +40,7 @@
   ║     grant                                      z▕║│▕
   ║     Allows a user or a control station to run an▕║│▕
   ║     action on the stack.                        ▕║│▕
-  ║     move check                                 X▕║╯▕
+──║     move check                                 X▕║╯▕
   ║     Shows what moving the stack to another host ▕║╮▕
   ║                                                  ║│▕
 ──║ enter run  esc/F4 close                          ║──

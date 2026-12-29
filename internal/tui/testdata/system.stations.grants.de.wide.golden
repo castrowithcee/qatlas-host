@@ -18,7 +18,7 @@
   ▸ ▦ Software            │  updates                             aus                  -                                 
   ▸ ◌ Netzwerk            │  Zugang                              nie                  -                                 
   ▸ ▤ Deployment          │  shop: Stack neu starten (system)    an                   ohne Ende                         
-  ▸ ⚙ Einstellungen       │  wiki: Stack aktualisieren (system)  Schlüssel getauscht  ohne Ende                         
+                          │  wiki: Stack aktualisieren (system)  Schlüssel getauscht  ohne Ende                         
                           │  gone: Updates prüfen (system)       Stack fehlt          ohne Ende                         
                           │> alle Stacks von rootless:demo       aus                  -                                 
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

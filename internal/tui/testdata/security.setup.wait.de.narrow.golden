@@ -8,7 +8,7 @@
   ▦  ││ Passwort von root gesperrt: offen             │ 
   ◌  ││ SSH-Port (optional): 22                       │ 
   ▤  │╰───────────────────────────────────────────────╯ 
-  ⚙  │                                                  
+     │                                                  
      │  Nächster Schritt                                
      │                                                  
      │  Teste jetzt die Anmeldung: Öffne auf deinem     
@@ -25,8 +25,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

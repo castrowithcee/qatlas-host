@@ -8,7 +8,7 @@
  [▦] ││ packages Qatlas Host installed.                                       │ 
   ◌  ││                                                                       │ 
   ▤  ││ Correction of this release                                            │ 
-  ⚙  ││ The tool keeps its log for a week.                                    │ 
+     ││ The tool keeps its log for a week.                                    │ 
      ││ Restarts: demo-tool.service                                           │ 
      ││                                                                       │ 
      ││ Packages: demo-tool                                                   │ 
@@ -17,8 +17,8 @@
      ││                                                                       │ 
      ││ Settings                                                              │ 
      ││ Greeting (greeting): hi                                               │ 
-     ││ Mode (mode): loud                                                     │ 
-     ││ Token (token): secret, kept in the vault and never shown              │ 
+─────││ Mode (mode): loud                                                     │ 
+  ⚙  ││ Token (token): secret, kept in the vault and never shown              │ 
   »  │╰───────────────────────────────────────────────────────────────────────╯ 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

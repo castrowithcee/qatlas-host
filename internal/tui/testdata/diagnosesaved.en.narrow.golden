@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ search  ► follow  back       ↯ actions  ⍰ help 
-  ◎  │  Service log                           all levels
-  ▣  │  INFO╭─────────────────────────────────────────╮ 
-  ◈  │  DEBU│ ✓ Diagnostic package saved to           │ 
-  ◷  │  WARN│   /home/demo/qhost/qhost-diagnose-demo- │ 
-  ▦  │  ERRO│   20261030-170000.tar.gz. It holds the  │ 
-  ◌  │      │   host name and paths: check it before  │ 
- [▤] │      │   you pass it on.                       │ 
+  ◎ ▕│ ⌕ search  ► follow  back       ↯ actions  ⍰ help 
+  ▣ ▐│  Service log                           all levels
+  ◈ ▐│  INFO╭─────────────────────────────────────────╮ 
+  ◷ ▐│  DEBU│ ✓ Diagnostic package saved to           │ 
+  ▦ ▐│  WARN│   /home/demo/qhost/qhost-diagnose-demo- │ 
+  ◌ ▐│  ERRO│   20261030-170000.tar.gz. It holds the  │ 
+ [▤]▐│      │   host name and paths: check it before  │ 
+─────│      │   you pass it on.                       │ 
   ⚙  │      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │[ foll╰─────────────────────────────────────────╯4
 ─────┴──────────────────────────────────────────────────

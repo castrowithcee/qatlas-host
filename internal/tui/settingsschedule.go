@@ -53,7 +53,7 @@ type scheduleDone struct{ ScheduleInfo }
 func (d scheduleDone) finish(m *Model, done func(string, ...string)) tea.Cmd {
 	m.set.sched, m.set.window = d.ScheduleInfo, part{}
 	done(m.text.Lookup(textDoneWindow))
-	return tea.Batch(m.loadPage(true), m.reloadNow())
+	return tea.Batch(onPage(m, func() tea.Cmd { return m.loadPage(false) }), m.reloadNow())
 }
 
 // scheduleReadable says whether there is a schedule to show and to change.

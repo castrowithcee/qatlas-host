@@ -8,7 +8,7 @@
   ▦  │  ╔═ Update rules of a stack ════════════════════════════════ × ═╗        
   ◌  │ M║ ⚠ Save the update rules of the stack demo-stack?             ║       ▐
  [▤] │ a║                                                              ║     ▾ ▐
-  ⚙  │──║ A commit with the new rules is created in the stack          ║───────▐
+     │──║ A commit with the new rules is created in the stack          ║───────▐
      │●C║ repository and pushed to its remote. The rules act on the    ║       ▐
      │ m║ next update.                                                 ║ patch ▕
      │━━║ ! update.ceiling: "patch" -> "major"                         ║━━━━━━━▕
@@ -17,8 +17,8 @@
      │ i╚══════════════════════════════════════════════════════════════╝       ▕
      │ Major jump                                                              ▕
      │ direct                                                                ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                          
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

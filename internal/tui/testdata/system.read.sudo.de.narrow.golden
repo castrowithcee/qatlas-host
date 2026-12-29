@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │  ╔═ Als root lesen ═════════════════════════════════════════ × ═╗        
   ▤  │  ║ ⚠ Nur root darf /etc/secret-demo lesen. Mit sudo lesen?      ║        
-  ⚙  │  ║                                                              ║        
+     │  ║                                                              ║        
      │  ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║        
      │  ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║        
      │  ║                                                              ║        
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

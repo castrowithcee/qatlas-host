@@ -6,9 +6,9 @@
   ║   General          │                                                     ║  
   ║ > Host             │  Keep minutes             7d                       ▕║  
   ║   Schedule         │  values per minute, 1d to 90d, at least as long as ▕║  
-  ║   Areas            │  raw values                                        ▕║  
-  ║                    │                                                    ▕║  
-  ║                    │  Keep hours               365d                     ▕║  
+  ║   Host channels    │  raw values                                        ▕║  
+  ║   Storage          │                                                    ▕║  
+  ║   Areas            │  Keep hours               365d                     ▕║  
   ║                    │  values per hour, 7d to 1825d, at least as long as ▕║  
   ║                    │  minutes                                           ▕║  
   ║                    │                                                    ▐║  
@@ -17,7 +17,7 @@
   ║                    │  container, 7d to 1825d, such as 90d. Minute values▐║ │
   ║                    │  always stay 48 hours                              ▐║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ esc close                                                                ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

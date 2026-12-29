@@ -9,16 +9,16 @@
         Ch║   General          │                                                                             ║          
         Lo║ > Host             │  Usage history                                    on                     ▾ ▕║          
         Up║   Schedule         │  records the load of the host. With off, recording stops and existing data ▕║          
-        Co║   Areas            │  ages out                                                                  ▕║          
-        Se║                    │                                                                            ▕║          
-        Pr║                    │  Keep raw values                                  1d                       ▕║          
+        Co║   Host channels    │  ages out                                                                  ▕║          
+        Se║   Storage          │                                                                            ▕║          
+        Pr║   Areas            │  Keep raw values                                  1d                       ▕║          
   ▸ ▣ Secu║                    │  10-second values, 1h to 7d, such as 24h or 1d                             ▕║          
   ▸ ◈ Back║                    │                                                                            ▐║          
   ▸ ◷ Moni║                    │  Keep minutes                                     7d                       ▐║          
   ▸ ▦ Soft║                    │  values per minute, 1d to 90d, at least as long as raw values              ▐║          
   ▸ ◌ Netw║                    │                                                                            ▐║          
   ▸ ▤ Depl║                    │  Keep hours                                       365d                     ▐║          
-  ▸ ⚙ Sett║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▐║          
+          ║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▐║          
           ║                    │                                                                            ▐║          
           ║                    │  Keep container metrics (system)                > 90d_                     ▐║          
           ║                    │  hourly values of CPU, memory and processes per container, 7d to 1825d,    ▐║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

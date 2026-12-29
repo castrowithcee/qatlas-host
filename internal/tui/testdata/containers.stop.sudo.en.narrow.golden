@@ -8,7 +8,7 @@
   ▦  │  ║                                                              ║        
   ◌  │  ║ Signals the container to end and kills it after 10 seconds.  ║r] (1)  
  [▤] │  ║ Whatever it serves is unavailable until it is started again. ║4       
-  ⚙  │  ║ The stack is not marked as stopped: a run of the stack       ║        
+     │  ║ The stack is not marked as stopped: a run of the stack       ║        
      │> ║ (deploy, update or the maintenance window) can start the     ║        
      │  ║ container again.                                             ║        
      │  ║ State: ok (running)                                          ║        
@@ -17,8 +17,8 @@
      │  ║                                                              ║        
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

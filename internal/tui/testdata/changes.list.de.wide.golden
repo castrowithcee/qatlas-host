@@ -15,10 +15,10 @@
         Vorschläge       ▐│  [ ] ▸ shop, shop-worker          /srv/stacks-example  1        bereit                      
         Zugangsdaten     ▐│  [ ] ▸ wiki                       /srv/stacks-example  1        Lauf im Gang                
         Wartungsfenster  ▐│  [ ] ▸ Andere Dateien             /srv/stacks-example  1        bereit                      
-        Benachrichtigung…▐│╭─ demo-stack ───────────────────────────────────────────────────────────────────── bereit ─╮
-        Webhooks         ▐││ /srv/stacks-example                                                                       │
-        Backups          ▐││ + committet diese Dateien als einen Commit, pusht ihn bei einem Ordner mit Remote und     │
-        Limits           ▕││ rollt den Stack aus.                                                                      │
+        Benachrichtigung…▕│╭─ demo-stack ───────────────────────────────────────────────────────────────────── bereit ─╮
+        Webhooks         ▕││ /srv/stacks-example                                                                       │
+──────────────────────────││ + committet diese Dateien als einen Commit, pusht ihn bei einem Ordner mit Remote und     │
+    ⚙ Einstellungen       ││ rollt den Stack aus.                                                                      │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                              ⠋ Lauf web-shop 19:00:30  ● nicht committet

@@ -8,7 +8,7 @@
   ▦  │  findings  1 warning                                                    ▐
   ◌  │                                                                         ▕
  [▤] │╭─ Image versions ──────────────────────────────────────────────────────╮▕
-  ⚙  ││ APP_VERSION  example/app                                              │▕
+     ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  update available                                    │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Containers ──────────────────────────────────────────────────────────╮▕
@@ -17,8 +17,8 @@
      ││   shell command: curl --fail --silent --show-error http://localhost:… │▕
      ││   last result 2030-01-02 03:04:06, exit code 1: line 1                │▕
      ││ demo-stack-db-1  unhealthy                                            │▕
-     ││   example.invalid/db:16  1m                                           │▕
-     ││   command: pg_isready -h localhost                                    │▕
+─────││   example.invalid/db:16  1m                                           │▕
+  ⚙  ││   command: pg_isready -h localhost                                    │▕
   »  ││   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no … │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

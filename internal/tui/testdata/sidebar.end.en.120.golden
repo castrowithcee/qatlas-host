@@ -1,7 +1,8 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ + add  remove  zone  menu  ⇄ reload  ✕ quit                               ↯ actions  ⍰ help 
-  ▸ ▣ Security           ▐│  No credentials stored, so registries and GitHub are queried without login. n adds one.     
+  ▸ ◉ Overview           ▐│ + add  remove  zone  menu  ⇄ reload  ✕ quit                               ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  No credentials stored, so registries and GitHub are queried without login. n adds one.     
+  ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│                                                                                             
   ▸ ◷ Monitoring         ▐│                                                                                             
   ▸ ▦ Software           ▐│                                                                                             
@@ -14,11 +15,10 @@
         Proposals        ▐│                                                                                             
        [Credentials]     ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
-        Notifications    ▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▐│                                                                                             
-> ▸ ⚙ Settings           ▐│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+>   ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

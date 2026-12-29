@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
   ◌  │  ║   (restart)?                                                 ║        
  [▤] │> ║                                                              ║        
-  ⚙  │  ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
+     │  ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
      │  ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
      │  ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
      │  ║ nicht erreichbar.                                            ║rdner]… 
@@ -17,8 +17,8 @@
      │  ║                             > abbrechen <  [ ja, ausführen ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

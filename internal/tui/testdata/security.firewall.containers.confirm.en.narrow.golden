@@ -8,7 +8,7 @@
   ▦  ││ ║   ufw. Ports that containers publish later stay closed until ║      │ 
   ◌  ││ ║   you open them.                                             ║h pas │ 
   ▤  │╰─║                                                              ║──────╯ 
-  ⚙  │  ║ Runs with sudo, goes into the journal and can be undone.     ║so ufw  
+     │  ║ Runs with sudo, goes into the journal and can be undone.     ║so ufw  
      │  ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║        
      │  ║   Docker'                                                    ║ed by   
      │  ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║R-USER  
@@ -17,8 +17,8 @@
      │  ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║        
      │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
      ││ ║                                                              ║      │ 
-     ││ ║                               > cancel <  [ yes, with sudo ] ║      │ 
-     │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
+─────││ ║                               > cancel <  [ yes, with sudo ] ║      │ 
+  ⚙  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

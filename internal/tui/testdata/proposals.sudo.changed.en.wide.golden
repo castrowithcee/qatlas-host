@@ -19,7 +19,7 @@
         Webhooks          │ ║ you reviewed the proposal. Nothing was applied.              ║                            
         Backups           │ ║                                                              ║                            
         Limits            │ ║ Approve the proposal again to review it as it is now.        ║                            
-  ▸ ⚙ Settings            │ ║                                                              ║                            
+                          │ ║                                                              ║                            
                           │ ║                                                    > close < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││     nftables off. If you do not log in anew and confirm within 10m,   │▐
   ◌  ││     Qatlas Host takes the step back. Each step can also be undone on  │▐
   ▤  ││     Host > Changes.                                                   │▐
-  ⚙  ││     [ take over firewall (n) ]                                        │▐
+     ││     [ take over firewall (n) ]                                        │▐
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
      ││ Firewall: nftables                                                    │▐
@@ -17,8 +17,8 @@
      ││ Docker uses: Docker is not installed                                  │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Taking the firewall over into ufw ──── every rule can be taken over ─╮▕
-     ││ nftables inet filter input (both): tcp dport 22 accept                │▕
-     ││   -> ufw allow 22/tcp                                                 │▕
+─────││ nftables inet filter input (both): tcp dport 22 accept                │▕
+  ⚙  ││   -> ufw allow 22/tcp                                                 │▕
   »  ││ nftables inet filter input (both): tcp dport 443 accept               │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese         
         Backups           │    Oberfläche als root oder führe sudo qhost source diff aus.                               
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json     
+                          │    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json     
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

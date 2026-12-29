@@ -19,8 +19,8 @@
         Webhooks          │  step   pull                                                                               ▐
         Backups           │  info   pulling example/app:1.5.0                                                          ▐
         Limits            │  info   half a line                                                                        ▐
-  ▸ ⚙ Einstellungen       │  step   up                                                                                 ▐
-                          │  result succeeded                                                                          ▐
+──────────────────────────│  step   up                                                                                 ▐
+    ⚙ Einstellungen       │  result succeeded                                                                          ▐
   « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 3-9 von 9
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                 ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

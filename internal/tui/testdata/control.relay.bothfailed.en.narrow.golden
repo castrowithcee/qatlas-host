@@ -9,7 +9,7 @@
   ◌  ││     the right or the access to the client of   │
   ▤  ││     qrelay. qrelay said: no right assigned to  │
  [⌖] ││     this user                                  │
-  ⚙  ││     Next step: The host service connects as    │
+     ││     Next step: The host service connects as    │
      ││     the user qhost, which may not use qrelay,  │
      ││     and Qatlas Host cannot grant that from     │
      ││     here. An administrator of this server puts │
@@ -37,8 +37,8 @@
      │╭─ Stacks ──────────────────────────────────────╮▕
      ││ The host did not answer, so its stacks are    │▕
      ││ not known.                                    │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Pairing ─────────────────────────────────────╮▕
+─────│╰───────────────────────────────────────────────╯▕
+  ⚙  │╭─ Pairing ─────────────────────────────────────╮▕
   »  ││ Address                         db.example.o… │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

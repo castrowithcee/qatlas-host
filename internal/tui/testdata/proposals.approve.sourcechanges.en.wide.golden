@@ -19,7 +19,6 @@
         Webhooks          │    as root, or run sudo qhost source diff.                                                  
         Backups           │                                                                                             
         Limits            │    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json     
-  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       ⠋ Run web-shop 0:42  ● uncommitted

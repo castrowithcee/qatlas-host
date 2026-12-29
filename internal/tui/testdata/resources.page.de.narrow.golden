@@ -8,7 +8,7 @@
   ▦  │  ─────────────────────────────────────────────────                       
   ◌  │> Plattenplatz                85 %      95 %     5m                       
   ▤  │  Inodes                      85 %      95 %     5m                       
-  ⚙  │  Speicher mit Swap           90 %      95 %    10m                       
+     │  Speicher mit Swap           90 %      95 %    10m                       
      │  CPU-Last                    1.5x        2x    15m                       
      │  Plattenvorhersage  unter 7 Tagen         -      -                       
      │                                                                          
@@ -17,8 +17,8 @@
      │╭─ Plattenplatz ─────────────────────────────────────────────────────────╮
      ││ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine    │
      ││ volle Platte hindert Datenbanken und Container am Schreiben. Warnung   │
-     ││ und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an  │
-     ││ der Schwelle oder darüber blieb.                                       │
+─────││ und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an  │
+  ⚙  ││ der Schwelle oder darüber blieb.                                       │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

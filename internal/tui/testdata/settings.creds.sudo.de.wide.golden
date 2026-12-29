@@ -19,7 +19,7 @@
         Webhooks          │ ║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║                            
         Backups           │ ║ Zugangsdaten gleichen Namens werden ersetzt.                 ║                            
         Limits            │ ║ $ sudo qhost credential set --output json --                 ║                            
-  ▸ ⚙ Einstellungen       │ ║   registry.registry.example.test-5000                        ║                            
+                          │ ║   registry.registry.example.test-5000                        ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

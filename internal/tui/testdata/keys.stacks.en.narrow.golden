@@ -40,7 +40,7 @@
   ║     Searches the text or list in view.          ▕║  
   ║     tick                                   space▕║  
   ║     Ticks or unticks the selected entry.        ▕║  
-  ║   ► unpause                                    P▕║  
+──║   ► unpause                                    P▕║  
   ║     Lets the stack be updated again.            ▕║  
   ║                                                  ║  
 ──║ enter run  esc/F4 close                          ║──

@@ -8,7 +8,7 @@
   ▦  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
   ◌  │> ║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║        
   ▤  │  ║                                                              ║        
-  ⚙  │  ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║        
+     │  ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║        
      │  ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║        
      │  ║ $ userdel -r cleo                                            ║        
      │  ║                                                              ║        
@@ -17,8 +17,8 @@
      ││ Primäre Gruppe: cleo                                                   │
      ││ Weitere Gruppen: media                                                 │
      ││ Zugang: kein Administrator                                             │
-     ││ Login: unbekannt                                                       │
-     ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
+─────││ Login: unbekannt                                                       │
+  ⚙  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

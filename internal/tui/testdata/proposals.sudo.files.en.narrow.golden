@@ -8,7 +8,7 @@
   ▦  │                                                 ▐
   ◌  │  Yes marks the proposal as approved and then    ▐
  [▤] │  makes the changes shown, the way adding the    ▐
-  ⚙  │  folder by hand makes them. Right before that   ▐
+     │  folder by hand makes them. Right before that   ▐
      │  the proposal and its effect are read again, and▐
      │  nothing is applied if either differs from what ▐
      │  you saw. The result is kept on the proposal.   ▐
@@ -33,8 +33,8 @@
      │                                                 ▕
      │  Stacks (1)                                     ▕
      │    demo (folder demo)                           ▕
-     │      works: deploy                              ▕
-     │      does not work: backup                      ▕
+─────│      works: deploy                              ▕
+  ⚙  │      does not work: backup                      ▕
   »  │      warning secrets-env-not-ignored:           ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

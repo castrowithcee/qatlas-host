@@ -15,10 +15,10 @@
         Proposals        ▐│                                                                                             
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
-        Notifications    ▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│  A commit takes all files of the list. secrets.env, data folders and new files below a bind 
-        Limits           ▕│  mount that holds data belong to the host and are never part of it. New files in a read-only
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│  A commit takes all files of the list. secrets.env, data folders and new files below a bind 
+    ⚙ Settings            │  mount that holds data belong to the host and are never part of it. New files in a read-only
   « Collapse              │  mounted configuration folder are part of it.                                               
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       ⠋ Run web-shop 0:42  ● uncommitted

@@ -10,7 +10,7 @@
        [Routen]           │Domain                                                                                       
   ▸ ◌ Netzwerk            │ _                                                                                           
   ▸ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │Zum Beispiel app.example.org. Nur ASCII, kein Platzhalter.                                   
+                          │Zum Beispiel app.example.org. Nur ASCII, kein Platzhalter.                                   
                           │Ziel                                                                                         
                           │ ein Dienst eines Stacks                                                                  ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

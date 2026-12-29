@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ time that SSH enforces and a command that can only register  ║                            
   ▸ ◌ Network             │ ║ the permanent key of the station. The token with the private ║                            
   ▸ ▤ Deployment          │ ║ half is shown once on the next screen and kept nowhere. The  ║                            
-  ▸ ⚙ Settings            │ ║ page Changes takes the invitation back. The station can also ║                            
+                          │ ║ page Changes takes the invitation back. The station can also ║                            
                           │ ║ keep the keys of the backups of this host, each encrypted so ║                            
                           │ ║ that only the station reads it. A station that pairs without ║                            
                           │ ║ this stays without them.                                     ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 14:00                                                
   ◌  │  Zustand      offen                                                      
  [▤] │                                                                          
-  ⚙  │  Vorgeschlagen                                                           
+     │  Vorgeschlagen                                                           
      │    Stack: demo                                                           
      │    Aktion: resume                                                        
      │    Grund: freeze before the release                                      
@@ -17,8 +17,8 @@
      │    Stack demo: Die Pause nach einem gescheiterten Rollback und der Stopp 
      │    der automatischen Reparatur werden aufgehoben. Nichts wird gestartet, 
      │    der gescheiterte Commit bleibt markiert.                              
-     │    Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf          
-     │    20261029T031000Z-0000000a)                                            
+─────│    Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf          
+  ⚙  │    20261029T031000Z-0000000a)                                            
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

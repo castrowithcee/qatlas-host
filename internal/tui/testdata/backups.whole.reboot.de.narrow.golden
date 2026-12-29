@@ -8,7 +8,7 @@
   ▦  │  ║   Personen werden getrennt. Sie starten von allein wieder,   ║        
   ◌  │  ║   sobald der Host oben ist.                                  ║        
   ▤  │  ║                                                              ║        
-  ⚙  │  ║ Läuft mit sudo. Der Host startet eine Minute nach Ihrer      ║        
+     │  ║ Läuft mit sudo. Der Host startet eine Minute nach Ihrer      ║        
      │  ║ Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher    ║        
      │  ║ ab. Das lässt sich nicht rückgängig machen. Melde dich       ║        
      │  ║ danach neu an, starte Qatlas Host und öffne Backups > Host   ║        
@@ -17,8 +17,8 @@
      │  ║   updates'                                                   ║        
      │  ║                                                              ║        
      │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

@@ -8,7 +8,7 @@
   ▦  │                                                  
   ◌  │    folder: /srv/repo-example                     
  [▤] │    case: local (a repository without a remote,   
-  ⚙  │    deployed as it is)                            
+     │    deployed as it is)                            
      │    owner: qhost, group: qhost, mode: 0755        
      │    the service can write it: yes                 
      │    permissions are set: no                       
@@ -33,8 +33,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -6,9 +6,9 @@
   ║   General          │                                                     ║  
   ║ > Host             │  Keep container metrics > 90d_                     ▕║  
   ║   Schedule         │  (system)               >                          ▕║  
-  ║   Areas            │  hourly values of CPU, memory and processes per    ▕║  
-  ║                    │  container, 7d to 1825d, such as 90d. Minute values▕║  
-  ║                    │  always stay 48 hours                              ▕║  
+  ║   Host channels    │  hourly values of CPU, memory and processes per    ▕║  
+  ║   Storage          │  container, 7d to 1825d, such as 90d. Minute values▕║  
+  ║   Areas            │  always stay 48 hours                              ▕║  
   ║                    │                                                    ▕║  
   ║                    │  Keep container metrics   30d                      ▕║  
   ║                    │  (rootless:alice)                                  ▕║  
@@ -17,7 +17,7 @@
   ║                    │  always stay 48 hours                              ▐║ │
   ║                    │                                                    ▐║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ esc close                                                                ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

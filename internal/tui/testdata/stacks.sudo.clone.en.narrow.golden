@@ -8,7 +8,7 @@
   ▦  │  listed below are made.                          
   ◌  │    host: example.test                            
  [▤] │    key type: ssh-ed25519                         
-  ⚙  │    fingerprint:                                  
+     │    fingerprint:                                  
      │    SHA256:ExampleFingerprintForTestsOnly00000000 
      │    00                                            
      │    folder: /srv/new-example                      
@@ -33,8 +33,8 @@
      │      -- /srv/new-example                         
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

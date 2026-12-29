@@ -5,9 +5,9 @@
   ║   Appearance       │ Each change applies at once, without saving.        ║─ 
   ║ > General          │                                                     ║  
   ║   Schedule         │  language               > English                ▾ ▐║  
-  ║   Areas            │  The language of the interface. System follows this▐║  
-  ║                    │  device.                                           ▐║  
-  ║                    │                                                    ▐║  
+  ║   Host channels    │  The language of the interface. System follows this▐║  
+  ║   Storage          │  device.                                           ▐║  
+  ║   Areas            │                                                    ▐║  
   ║                    │  start view               Deployment             ▾ ▐║  
   ║                    │  The view the program opens on. It applies from the▕║  
   ║                    │  next start.                                       ▕║  
@@ -17,7 +17,7 @@
   ║                    │  the mouse to the terminal. The keys always work.  ▕║ │
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
-  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
   ║                                                                          ║ │
   ║ enter choose  / search  esc close                                        ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

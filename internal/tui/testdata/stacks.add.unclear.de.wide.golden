@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                            ▕
         Zugangsdaten     ▐│  Dateien des ersten Commits (2)                                                            ▕
         Wartungsfenster  ▐│    demo/.env                                                                               ▕
-        Benachrichtigung…▐│    demo/compose.yaml                                                                       ▕
-        Webhooks         ▐│                                                                                            ▕
-        Backups          ▐│  Unklare Dateien (2), Daten oder ein Secret können darin liegen                            ▕
-        Limits           ▕│    Sie bleiben draußen, solange du sie nicht wählst. Die Wahl plant den Ordner neu. Eine   ▕
+        Benachrichtigung…▕│    demo/compose.yaml                                                                       ▕
+        Webhooks         ▕│                                                                                            ▕
+──────────────────────────│  Unklare Dateien (2), Daten oder ein Secret können darin liegen                            ▕
+    ⚙ Einstellungen       │    Sie bleiben draußen, solange du sie nicht wählst. Die Wahl plant den Ordner neu. Eine   ▕
   « Einklappen            │    gewählte Datei mit Secret-Inhalt wird vor jedem Push weiter geprüft.                    ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

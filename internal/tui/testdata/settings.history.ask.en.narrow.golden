@@ -6,9 +6,9 @@
   ║   Ge╔═ Usage history ══════════════════════════════════════════ × ═╗     ║  
   ║ > Ho║ ⚠ Change the settings of the usage history?                  ║    ▕║  
   ║   Sc║                                                              ║    ▕║  
-  ║   Ar║ The host service follows at once. Turned off, it stops       ║    ▕║  
-  ║     ║ measuring and writing, and existing data is deleted as it    ║    ▕║  
-  ║     ║ ages past its retention. A shorter retention deletes the     ║ as ▕║  
+  ║   Ho║ The host service follows at once. Turned off, it stops       ║    ▕║  
+  ║   St║ measuring and writing, and existing data is deleted as it    ║    ▕║  
+  ║   Ar║ ages past its retention. A shorter retention deletes the     ║ as ▕║  
   ║     ║ surplus within the hour. Runs with sudo.                     ║    ▕║  
   ║     ║ Usage history: on -> off                                     ║    ▐║  
   ║     ║ Keep hours: 365d -> 730d                                     ║65d ▐║  
@@ -17,7 +17,7 @@
   ║     ║                                                              ║    ▐║ │
   ║     ║                               > cancel <  [ yes, with sudo ] ║    ▐║ │
   ║     ╚══════════════════════════════════════════════════════════════╝     ║ │
-  ║ ● 2 unsaved changes                                [ discard ]  [ save ] ║ │
+──║ ● 2 unsaved changes                                [ discard ]  [ save ] ║ │
   ║                                                                          ║ │
   ║ esc close                                                                ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

@@ -15,10 +15,10 @@
         Vorschläge       ▐│ ║ verloren.                                                    ║                            
         Zugangsdaten     ▐│ ║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                            
         Wartungsfenster  ▐│ ║ migrierte Daten womöglich nicht.                             ║                            
-        Benachrichtigung…▐│ ║                                                              ║                            
-        Webhooks         ▐│ ║                [ nur Version ]  > abbrechen <  [!mit Daten ] ║                            
-        Backups          ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│ ║                                                              ║                            
+        Webhooks         ▕│ ║                [ nur Version ]  > abbrechen <  [!mit Daten ] ║                            
+──────────────────────────│ ╚══════════════════════════════════════════════════════════════╝                            
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

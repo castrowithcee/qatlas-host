@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Speicher                                
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  DIENST         NAME                   GRÖßE  AUFBEWAHRUNG               
-  ▣  │  ─────────────────────────────────────────────────────────               
-  ◈  │> Host           Usage history        3.0 MiB  eigene Regel               
-  ◷  │  Host           Host change records  4.0 KiB  keine                      
-  ▦  │  ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗        
-  ◌  │  ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║        
-  ▤  │  ║                                                              ║        
- [⚙] │  ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║        
-     │  ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║        
-     │  ║ 1.0M free, the file needs 3.0M)                              ║        
-     │  ║ Deploy system, Action log: 1.0 KiB freigegeben               ║        
-     │  ║                                                              ║        
-     │  ║                                                > schließen < ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
+──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Suchen…                                                               ║e 
+  ║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Aussehen         │ [ aufräumen ]                                       ║  
+  ║   Allgemein        │                                                     ║  
+  ║   Zeitplan         │       NAME                   GRÖßE  AUFBEWAHRUNG    ║  
+  ║   Ho╔═ Erledigt ═══════════════════════════════════════════════ × ═╗─    ║  
+  ║ > Sp║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║     ║  
+ [║   Be║                                                              ║l    ║  
+  ║     ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║     ║  
+  ║     ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║     ║  
+  ║     ║ 1.0M free, the file needs 3.0M)                              ║     ║  
+  ║     ║ Deploy system, Action log: 1.0 KiB freigegeben               ║     ║  
+  ║     ║                                                              ║     ║  
+  ║     ║                                                > schließen < ║     ║  
+  ║     ╚══════════════════════════════════════════════════════════════╝     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+──║                    │                                                     ║  
+  ║                                                                          ║  
+  ║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen         ║  
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                             ⠋ Lauf web-shop 0:42

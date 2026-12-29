@@ -8,7 +8,7 @@
   ▦  ││ Password of root locked: open                 │ 
   ◌  ││ SSH port (optional): 22                       │ 
   ▤  │╰───────────────────────────────────────────────╯ 
-  ⚙  │                                                  
+     │                                                  
      │  Next step                                       
      │                                                  
      │  Test the login now: open a new terminal on your 
@@ -25,8 +25,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

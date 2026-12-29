@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  Compare again (step 3) to see possible conflicts here.                                     
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │          ENTRY                          WHAT TO KNOW                                        
-  ▸ ⚙ Settings            │          ─────────────────────────────────────────────────────                              
+                          │          ─────────────────────────────────────────────────────                              
                           │ ╔═ Restore this step ══════════════════════════════════════ × ═╗                            
                           │>║ ⚠ Open ports of the firewall: restore the ticked entries     ║                            
                           │ ║   (1)?                                                       ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │  open on the old server                                                                     
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

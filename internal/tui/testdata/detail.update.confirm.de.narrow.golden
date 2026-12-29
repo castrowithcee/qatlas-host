@@ -8,7 +8,7 @@
   ▦  │  ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
   ◌  │ M║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║       ▐
  [▤] │ a║                                                              ║     ▾ ▐
-  ⚙  │──║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────▐
+     │──║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────▐
      │●O║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║       ▐
      │ m║ Update.                                                      ║ patch ▕
      │━━║ ! update.ceiling: "patch" -> "major"                         ║━━━━━━━▕
@@ -17,8 +17,8 @@
      │ S╚══════════════════════════════════════════════════════════════╝       ▕
      │ Major-Sprung                                                            ▕
      │ direct                                                                ▾ ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                          
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

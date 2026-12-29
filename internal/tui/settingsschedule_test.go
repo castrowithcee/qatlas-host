@@ -97,12 +97,12 @@ func TestScheduleThatCannotBeReadShowsTheReasonAndNoField(t *testing.T) {
 	}
 }
 
-func TestHiddenDeploymentKeepsTheSchedulePageAndHidesTheWindowPage(t *testing.T) {
+func TestHiddenDeploymentKeepsTheScheduleAndHidesTheWindowPage(t *testing.T) {
 	d := instanceDeploy()
 	d.hidden = true
 	m, _ := deployModel(t, i18n.English, d, 1000, wideWidth, goldenRows, true)
-	if m.pageHidden(pageSchedule) || !m.pageHidden(pageWindow) {
-		t.Fatalf("schedule hidden %v, window hidden %v", m.pageHidden(pageSchedule), m.pageHidden(pageWindow))
+	if !m.pageHidden(pageWindow) {
+		t.Fatal("the page of the window is not hidden")
 	}
 	send(m, toSchedule...)
 	screen := m.render()

@@ -8,7 +8,7 @@
   ▦  ││     Ausführungen dort fehlen.                                          │
   ◌  ││     [ Neu laden (R) ]                                                  │
   ▤  │╰────────────────────────────────────────────────────────────────────────╯
-  ⚙  │  Berechtigungen der Leitstelle lab                                       
+     │  Berechtigungen der Leitstelle lab                                       
      │                                                                          
      │  BERECHTIGUNG                        ZUSTAND              BIS            
      │  ──────────────────────────────────────────────────────────────────      
@@ -17,8 +17,8 @@
      │                                                                          
      │    Einschalten, damit diese Leitstelle alle Aktionen an allen Stacks von 
      │    rootless:demo, auch späteren, ohne Freigabe ausführen darf. Das       
-     │    erlaubt nur ein Admin mit sudo auf diesem Host.                       
-     │                                                                          
+─────│    erlaubt nur ein Admin mit sudo auf diesem Host.                       
+  ⚙  │                                                                          
   »  │  Ohne Freigabe ausgeführt                                                
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

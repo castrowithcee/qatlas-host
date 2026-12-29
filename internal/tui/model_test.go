@@ -44,7 +44,7 @@ func TestPrefsSchemaAcceptsTheAreas(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if schema.DefaultArea != string(areaOverview) || len(schema.Areas) != len(areas()) || len(schema.Themes) == 0 {
+	if schema.DefaultArea != string(areaOverview) || len(schema.Areas) != len(areas())-1 || len(schema.Themes) == 0 {
 		t.Fatalf("schema = %+v", schema)
 	}
 }

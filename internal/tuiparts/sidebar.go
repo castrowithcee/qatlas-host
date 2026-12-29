@@ -8,9 +8,14 @@ import (
 // Navigations are the navigation forms an interface offers: the sidebar alone.
 func Navigations() []string { return []string{uiprefs.NavigationSidebar} }
 
-// DropNavigation takes the stored navigation out of the preferences, so a file with a form of an earlier version loads
-// on the sidebar without a warning.
-func DropNavigation(raw map[string]any) { delete(raw, "navigation") }
+// RewritePrefs lets a file of an earlier version load without a warning in every interface that reads it: it drops the
+// stored navigation, and a start in the settings, which are a window now, becomes the default start.
+func RewritePrefs(raw map[string]any) {
+	delete(raw, "navigation")
+	if start := raw["start"]; start == "settings" || start == "platform" {
+		delete(raw, "start")
+	}
+}
 
 // SidebarAction collapses the sidebar and expands it, on every page. The key b the kit suggests belongs to actions of
 // qhost, so it has the sign of the line beside the sidebar.

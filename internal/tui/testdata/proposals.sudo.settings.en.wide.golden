@@ -19,7 +19,7 @@
         Webhooks          │       https://backup.example.test/upload/end-of-the-command"                                
         Backups           │       backup.paths[0]                                                                       
         Limits            │       - before: -                                                                           
-  ▸ ⚙ Settings            │       + after:  "data"                                                                      
+                          │       + after:  "data"                                                                      
                           │       update.mode                                                                           
                           │       - before: "manual"                                                                    
                           │       + after:  "automatic"                                                                 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││ ║ machen. Programme, die aktualisiert werden, starten          ║       │
   ◌  │╰─║ eventuell neu. Manche Updates wirken erst nach einem         ║───────╯
   ▤  │  ║ Neustart des Hosts, das sagt diese Seite danach. Die Ausgabe ║grades. 
-  ⚙  │  ║ der Paketverwaltung erscheint hier, während sie läuft. Läuft ║        
+     │  ║ der Paketverwaltung erscheint hier, während sie läuft. Läuft ║        
      │  ║ gerade ein anderes Update, wartet sie bis zu 10 Minuten      ║        
      │  ║ darauf.                                                      ║        
      │  ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║─────── 
@@ -17,8 +17,8 @@
      │  ║   Dpkg::Options::=--force-confdef -o                         ║e vert… 
      │  ║   Dpkg::Options::=--force-confold install --only-upgrade     ║        
      │  ║   libdemo1                                                   ║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
+─────│  ║                                                              ║        
+  ⚙  │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
   »  │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

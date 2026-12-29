@@ -15,10 +15,10 @@
         Proposals        ▐│                                                                                            ▕
         Credentials      ▐│  Files of the first commit (3)                                                             ▕
         Maintenance wind…▐│    demo/.env                                                                               ▕
-        Notifications    ▐│    demo/acme.json                                                                          ▕
-        Webhooks         ▐│    demo/compose.yaml                                                                       ▕
-        Backups          ▐│                                                                                            ▕
-        Limits           ▕│  Unclear files (2), data or a secret may be in them                                        ▕
+        Notifications    ▕│    demo/acme.json                                                                          ▕
+        Webhooks         ▕│    demo/compose.yaml                                                                       ▕
+──────────────────────────│                                                                                            ▕
+    ⚙ Settings            │  Unclear files (2), data or a secret may be in them                                        ▕
   « Collapse              │    They stay out unless you choose them. Choosing replans the folder. A chosen file with   ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

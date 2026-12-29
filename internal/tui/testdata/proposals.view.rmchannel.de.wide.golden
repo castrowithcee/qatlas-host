@@ -19,7 +19,6 @@
         Webhooks          │    zurückholen. Er sendete an: die im Zugangsspeicher abgelegte Adresse, die hier nicht     
         Backups           │    angezeigt wird. Ein Mensch kann den Kanal wieder anlegen.                                
         Limits            │    WARNUNG: Danach erreichen diese Ereignisse keinen Kanal mehr: failed.                    
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

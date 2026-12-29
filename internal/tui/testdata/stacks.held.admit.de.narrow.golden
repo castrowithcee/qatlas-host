@@ -19,8 +19,8 @@
   ╚══════════════════════════════════════════════════╝…▕
      │  [ ] new-002  apps/new-002  kann nicht starten:…▕
      │  [x] new-003  apps/new-003  kann nicht starten:…▕
-     │> [x] new-004  apps/new-004  startet             ▕
-     │  [ ] new-005  apps/new-005  startet             ▕
+─────│> [x] new-004  apps/new-004  startet             ▕
+  ⚙  │  [ ] new-005  apps/new-005  startet             ▕
   »  │  [ ] new-006  apps/new-006  startet             ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

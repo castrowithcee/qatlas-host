@@ -24,7 +24,7 @@
         Webhooks          ││     - fixes the upload limit                                                             │▐
         Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▐
         Limits            ││   more at https://example.invalid/app/releases                                           │▐
-  ▸ ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
                           ││╔═ Add a webhook ══════════════════════════════════════════ × ═╗                          │▐
                           ││║ ⚠ Give the stack demo-stack a webhook?                       ║                          │▐
@@ -57,8 +57,8 @@
                           ││ Update  works, automatic                                                                 │▕
                           ││   the maintenance window updates APP_VERSION by itself                                   │▕
                           ││ Rollback with data  works                                                                │▕
-                          ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
-                          ││   the change                                                                             │▕
+──────────────────────────││   a failed run goes back to the previous commit and restores the backup it made before   │▕
+    ⚙ Settings            ││   the change                                                                             │▕
   « Collapse              ││ Backup  works                                                                            │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

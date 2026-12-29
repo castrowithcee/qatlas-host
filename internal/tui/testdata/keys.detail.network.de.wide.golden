@@ -24,7 +24,7 @@
         Webhooks    ║                         läuft.                                              ▕║                  │▐
         Backups     ║     Dateien             Öffnet die Dateien des                             I▕║                  │▐
         Limits      ║                         Stack-Ordners.                                      ▕║──────────────────╯▐
-  ▸ ⚙ Einstellungen ║   + hinzufügen          Legt einen neuen Eintrag an.                       n▕║──────────────────╮▕
+                    ║   + hinzufügen          Legt einen neuen Eintrag an.                       n▕║──────────────────╮▕
                     ║     entfernen           Löscht den gewählten Eintrag nach           delete/d▕║                  │▕
                     ║                         einer Rückfrage.                                    ▕║                  │▕
                     ║     Backup einspielen   Stellt die Daten einer Sicherung                   o▕║                  │▕
@@ -40,8 +40,8 @@
                     ║                         einen anderen Host zu ziehen: fragt                 ▕║                  │▕
                     ║                         nach der Datei, prüft den Stack,                    ▕║──────────────────╯▕
                     ║                         zeigt einmal eine Passphrase und                    ▕║──────────────────╮▕
-                    ║                         fragt nach ihrer letzten Gruppe,                    ▕║ooks ein.         │▕
-                    ║                         dann fragt es nochmals. Der Stack                   ▕║──────────────────╯▕
+────────────────────║                         fragt nach ihrer letzten Gruppe,                    ▕║ooks ein.         │▕
+    ⚙ Einstellungen ║                         dann fragt es nochmals. Der Stack                   ▕║──────────────────╯▕
   « Einklappen      ║                                                                              ║──────────────────╮▕
 ────────────────────║ enter ausführen  esc/F4 Schließen                                            ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝⠋ Lauf web-shop 0:42

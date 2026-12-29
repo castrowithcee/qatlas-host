@@ -9,7 +9,7 @@
   ◌  │dafür kann sudo dein Passwort verlangen.          
   ▤  │Vorgeschlagen wird erst, wenn du bestätigst.      
  [⌖] │                                                  
-  ⚙  │Neues Gerät                                       
+     │Neues Gerät                                       
      │ laptop                                           
      │───────────────────────────────────────────────── 
      │Sein Schlüssel                                    
@@ -43,8 +43,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

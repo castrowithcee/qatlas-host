@@ -8,7 +8,7 @@
   ▦  │  von          ana (1001)                                                ▐
   ◌  │  eingereicht  10-30 18:00                                               ▐
  [▤] │  läuft ab     11-13 18:00                                               ▐
-  ⚙  │  Zustand      offen                                                     ▐
+     │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
      │    Stack: demo-stack                                                    ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  Wirkung bei Anwendung jetzt                                            ▕
      │    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-   ▕
-     │    Regeln würden sie von allein nicht nehmen.                           ▕
-     │    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut ▕
+─────│    Regeln würden sie von allein nicht nehmen.                           ▕
+  ⚙  │    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut ▕
   »  │    oder konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes   ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

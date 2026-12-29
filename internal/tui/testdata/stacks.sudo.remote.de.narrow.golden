@@ -8,7 +8,7 @@
   ▦  │    Branch: main                                 ▕
   ◌  │    Commit: 111111111111                         ▕
  [▤] │                                                 ▕
-  ⚙  │  Abweichende Pfade (12)                         ▕
+     │  Abweichende Pfade (12)                         ▕
      │    demo/compose.yaml                            ▐
      │    demo/.env                                    ▐
      │    wiki/compose.yaml                            ▐
@@ -33,8 +33,8 @@
      │      0000 --expect-state different              ▐
      │      --expect-commit                            ▐
      │      1111111111111111111111111111111111111111   ▐
-     │      --yes --output json -- /srv/local-example  ▐
-     │      ssh://git.example.test/ops/local-example.gi▐
+─────│      --yes --output json -- /srv/local-example  ▐
+  ⚙  │      ssh://git.example.test/ops/local-example.gi▐
   »  │      t                                          ▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

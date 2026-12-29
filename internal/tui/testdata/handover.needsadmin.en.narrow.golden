@@ -8,7 +8,7 @@
   ▦  │  station          office                                                ▐
   ◌  │  state            needs-admin                                           ▐
  [▤] │  key fingerprint  SHA256:demodemodemodemodemodemodemodemodemodemodem    ▐
-  ⚙  │  SHA-256          ababababababababababababababababababababababababababa…▐
+     │  SHA-256          ababababababababababababababababababababababababababa…▐
      │    abababababababababababababababababababababababababababababababab     ▐
      │  received         2.0 KiB of 2.0 KiB                                    ▐
      │  created          10-30 08:00                                           ▐
@@ -17,8 +17,8 @@
      │  Compare the fingerprint and the checksum with what the other host shows▐
      │  in Deployment > Proposals or in 'qhost stack handover list'. They must ▐
      │  be the same.                                                           ▕
-     │                                                                         ▕
-     │  Note: the import broke off                                             ▕
+─────│                                                                         ▕
+  ⚙  │  Note: the import broke off                                             ▕
   »  │                                                                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││ Password of root locked: done                 │ 
   ◌  ││ SSH port (optional): 24680                    │ 
   ▤  ││ Firewall: open                                │ 
-  ⚙  ││ Automatic security updates: open              │ 
+     ││ Automatic security updates: open              │ 
      ││ Blocking of failed logins: open               │ 
      ││ Parts of Qatlas Host: open                    │ 
      │╰───────────────────────────────────────────────╯ 
@@ -25,8 +25,8 @@
      │  after 10m.                                      
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

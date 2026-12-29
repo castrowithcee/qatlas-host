@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │          EINTRAG  GUT ZU WISSEN                                                             
-  ▸ ⚙ Einstellungen       │          ────────────────────────────────────────────────────────────────────               
+                          │          ────────────────────────────────────────────────────────────────────               
                           │  ▾ Stacks                                                                                   
                           │      [x] shop     ist hier gestoppt                                                         
                           │>     [ ] blog     läuft hier schon: Die Wiederherstellung ERSETZT seine Daten               
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │  ausgelassen, wenn du es nicht anhakst                                                      
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │  ausgelassen, wenn du es nicht anhakst                                                      
   « Einklappen            │  läuft hier schon: Die Wiederherstellung ERSETZT seine Daten                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

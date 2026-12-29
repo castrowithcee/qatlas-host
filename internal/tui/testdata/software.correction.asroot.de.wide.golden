@@ -10,7 +10,7 @@
         Routen            ││ Korrektur dieses Release                                                                 │ 
   ▸ ◌ Netzwerk            ││ Erst root kann prüfen, ob dieses Release hier etwas korrigiert, weil nur root            │ 
   ▸ ▤ Deployment          ││ /etc/demo/demo.repo lesen darf. Gibt es nichts zu korrigieren, ändert sich nichts.       │ 
-  ▸ ⚙ Einstellungen       ││ Startet neu: demo-tool.service                                                           │ 
+                          ││ Startet neu: demo-tool.service                                                           │ 
                           ││                                                                                          │ 
                           ││ Pakete: demo-tool                                                                        │ 
                           ││ Installiert: demo-tool 1.0-1                                                             │ 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

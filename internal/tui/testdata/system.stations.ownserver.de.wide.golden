@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ profiles: Ein Profil zuweisen und Updates, Rezepte und       ║                            
   ▸ ◌ Netzwerk            │ ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,    ║                            
   ▸ ▤ Deployment          │ ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.    ║                            
-  ▸ ⚙ Einstellungen       │ ║ recipes: Software aus einer festen Liste mit root-Rechten    ║                            
+                          │ ║ recipes: Software aus einer festen Liste mit root-Rechten    ║                            
                           │ ║ installieren und einstellen. Nie mit einem Geheimnis, kein   ║                            
                           │ ║ Port wird geöffnet.                                          ║                            
                           │ ║ services: Dienste neu starten, außer denen für Zugang und    ║                            
@@ -33,8 +33,8 @@
                           │ ║   --expires=1h --id=camp --role=propose                      ║                            
                           │ ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
                           │ ║   --keep-backup-keys=true                                    ║                            
-                          │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+──────────────────────────│ ║                                                              ║                            
+    ⚙ Einstellungen       │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
   « Einklappen            │ ╚══════════════════════════════════════════════════════════════╝                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

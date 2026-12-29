@@ -9,7 +9,7 @@
   ◌  │╰───────────────────────────────────────────────╯▐
   ▤  │╭─ Messwerte ───────────────────────────────────╮▐
  [⌖] ││ Version                  v1.4.0               │▐
-  ⚙  ││ CPU                      12 %                 │▐
+     ││ CPU                      12 %                 │▐
      ││ Kerne                    4                    │▐
      ││ Last 1/5/15 min          0.50 / 0.40 / 0.30   │▐
      ││ Speicher                 2.0 GiB / 8.0 GiB  … │▐
@@ -53,8 +53,8 @@
      ││ Update auf jenem Host und lade sie dort neu   │▐
      ││ ein.                                          │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Vorschläge ──────────────────────────────────╮▕
-     ││ Diese Leitstelle hat auf dem Host die Rolle   │▕
+─────│╭─ Vorschläge ──────────────────────────────────╮▕
+  ⚙  ││ Diese Leitstelle hat auf dem Host die Rolle   │▕
   »  ││ lesen und kann nur zusehen. Für Vorschläge    │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

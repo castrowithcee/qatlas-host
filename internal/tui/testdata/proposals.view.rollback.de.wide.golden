@@ -19,7 +19,7 @@
         Webhooks          │    Diese Versionen würden gesetzt:                                                          
         Backups           │       APP_VERSION: 2.0.0 -> 1.9.0                                                           
         Limits            │       DB_VERSION: 16.2 -> 16.1                                                              
-  ▸ ⚙ Einstellungen       │    Danach ist der Stack auf diesen Versionen festgehalten: Kein Update und kein             
+                          │    Danach ist der Stack auf diesen Versionen festgehalten: Kein Update und kein             
                           │    Wartungsfenster bewegt ihn weiter, bis du ihn freigibst.                                 
                           │    Du wählst bei der Freigabe, was mit den Daten geschieht. Der Vorschlag enthält keine     
                           │    Wahl, und keine ist vorgewählt.                                                          
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

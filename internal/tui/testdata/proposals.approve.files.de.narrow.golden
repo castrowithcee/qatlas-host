@@ -8,7 +8,7 @@
   ▦  │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten ▐
   ◌  │  Änderungen vor, so wie das Hinzufügen des Ordners von Hand. Direkt     ▐
  [▤] │  davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts   ▐
-  ⚙  │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▕
+     │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▕
      │  Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits,  ▕
      │  ein Deploy würde daher doppelte Container erzeugen und deren Ports     ▕
      │  doppelt belegen. Qatlas Host warnt nur.                                ▕
@@ -17,8 +17,8 @@
      │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die    ▕
      │    aufgeführten Dateien)                                                ▕
      │    Eigentümer: root, Gruppe: root, Modus: 0755                          ▕
-     │    der Dienst kann ihn schreiben: nein                                  ▕
-     │    Rechte werden gesetzt: ja                                            ▕
+─────│    der Dienst kann ihn schreiben: nein                                  ▕
+  ⚙  │    Rechte werden gesetzt: ja                                            ▕
   »  │                                                                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

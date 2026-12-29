@@ -10,7 +10,7 @@
   ▸ ▦ Software            │      ────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◌ Netzwerk            │> [ ] Host                 Host-Änderung    ada  -                   11-13 09:00  offen      
   ▸ ▤ Deployment          │  [ ] Deployment (system)  Wartungsfenster  ana  -                   11-13 12:00  offen      
-  ▸ ⚙ Einstellungen       │  [ ] Host                 Host-Änderung    ben  Cleo needs to bui…  11-13 16:00  offen      
+                          │  [ ] Host                 Host-Änderung    ben  Cleo needs to bui…  11-13 16:00  offen      
                           │  [ ] Host                 Host-Änderung    ada  -                   11-12 12:00  angewendet 
                           │  [ ] Host                 Host-Änderung    ben  -                   11-11 08:00  abgelehnt  
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

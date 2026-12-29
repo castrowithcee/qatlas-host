@@ -9,7 +9,7 @@
   ◌  │    web.example.org: takes the profile as a proposal                     ▐
   ▤  │    spare.example.org: takes the profile as a proposal                   ▐
  [⌖] │    far.example.org: takes the profile as a proposal                     ▐
-  ⚙  │                                                                         ▐
+     │                                                                         ▐
      │  Text of the profile                                                    ▐
      │    format: 1                                                            ▐
      │                                                                         ▐
@@ -17,8 +17,8 @@
      │      - docker                                                           ▕
      │      - traefik                                                          ▕
      │      - fail2ban                                                         ▕
-     │                                                                         ▕
-     │    firewall:                                                            ▕
+─────│                                                                         ▕
+  ⚙  │    firewall:                                                            ▕
   »  │      ports:                                                             ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

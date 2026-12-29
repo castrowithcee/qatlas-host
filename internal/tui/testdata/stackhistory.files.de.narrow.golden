@@ -8,7 +8,7 @@
   ▦  │╰────────────────────────────────────────────────╯
   ◌  │  Dateien des Commits 111111111111: Add the demo …
  [▤] │                                                  
-  ⚙  │  DATEI                    ART                    
+     │  DATEI                    ART                    
      │  ─────────────────────────────────               
      │> demo-stack/compose.yaml  neu                    
      │  demo-stack/old.txt       gelöscht               
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

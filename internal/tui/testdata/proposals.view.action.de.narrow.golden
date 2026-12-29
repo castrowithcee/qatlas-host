@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 11:00                                               ▐
   ◌  │  Zustand      offen                                                     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Vorgeschlagen                                                          ▐
+     │  Vorgeschlagen                                                          ▐
      │    Stack: demo                                                          ▐
      │    Aktion: cancel                                                       ▐
      │    Grund: after the import                                              ▐
@@ -17,8 +17,8 @@
      │    Achtung, Stack demo: Der laufende Lauf wird beendet. Ein Lauf, der   ▐
      │    noch wartet oder Images lädt, endet als gescheitert und der Stack    ▐
      │    läuft unverändert weiter. Ein Lauf, der den Stack schon gestoppt hat ▐
-     │    oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem      ▐
-     │    Backup des Laufs wiederhergestellt, und ein Commit, der den Stack-   ▕
+─────│    oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem      ▐
+  ⚙  │    Backup des Laufs wiederhergestellt, und ein Commit, der den Stack-   ▕
   »  │    Ordner zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt   ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

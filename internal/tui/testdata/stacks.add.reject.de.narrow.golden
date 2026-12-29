@@ -8,7 +8,7 @@
   ▦  │                                                  
   ◌  │    Ordner: /srv/reject-example                   
  [▤] │    Fall: reject (der Ordner kann nicht           
-  ⚙  │    übernommen werden)                            
+     │    übernommen werden)                            
      │    Grund: the folder is a repository whose       
      │    origin is no SSH address                      
      │    Lösung: Set an SSH origin, or choose another  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

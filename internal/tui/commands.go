@@ -23,6 +23,10 @@ func (m *Model) commands() []kittui.Command {
 	cmds := make([]kittui.Command, 0, len(shown)+len(commandRows))
 	for _, a := range shown {
 		title := m.text.Lookup(a.Title)
+		if a.Window {
+			cmds = append(cmds, m.settingsCommands(a.ID, strings.ToLower(title))...)
+			continue
+		}
 		cmds = append(cmds, kittui.Command{Name: strings.ToLower(title), Kind: kittui.CommandGo, Description: textCmdArea,
 			DescriptionArgs: []any{title}, Area: a.ID, Available: kittui.Always})
 	}
@@ -40,6 +44,25 @@ func (m *Model) commands() []kittui.Command {
 			Action: r.id, Available: m.commandAvailable(r.id, r.home)})
 	}
 	return append(cmds, m.usageCommand())
+}
+
+// settingsCommands open the settings where the person left them and at each section.
+func (m *Model) settingsCommands(area kittui.AreaID, name string) []kittui.Command {
+	cmds := []kittui.Command{{Name: name, Kind: kittui.CommandGo, Description: textCmdSettings, Area: area, Available: kittui.Always}}
+	sections, err := m.paneSections()
+	if err != nil {
+		m.fail(err.Error())
+	}
+	for _, s := range sections {
+		title := m.text.Lookup(s.Title)
+		var aliases []string
+		if s.ID == sectionChannels {
+			aliases = strings.Split(m.text.Lookup(textCmdVault), "|")
+		}
+		cmds = append(cmds, kittui.Command{Aliases: aliases, Name: name + " " + strings.ToLower(title), Kind: kittui.CommandGo, Description: textCmdSection,
+			DescriptionArgs: []any{title}, Area: area, Tab: kittui.TabID(s.ID), Available: kittui.Always})
+	}
+	return cmds
 }
 
 // goActions are the actions whose command only opens something, where the others trigger or switch.
@@ -92,7 +115,7 @@ func (m *Model) homePlace(home kittui.AreaID) (string, bool) {
 }
 
 // commandHints are the hints the help lists and two keys the screens leave out: the detail of a stack takes the
-// versions of another stack, and the lists of the Settings area search, each on its key without a hint.
+// versions of another stack, and the lists of the Settings pages search, each on its key without a hint.
 func (m *Model) commandHints() []kittui.Hint {
 	hints := m.helpScreen()
 	if _, ok := m.detailStack(); ok && m.area == areaDetail && m.pick == nil && m.set.form == nil && m.modal == nil {

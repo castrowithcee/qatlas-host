@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │          EINTRAG                        GUT ZU WISSEN                                       
-  ▸ ⚙ Einstellungen       │          ─────────────────────────────────────────────────────────────                      
+                          │          ─────────────────────────────────────────────────────────────                      
                           │ ╔═ Schritt wiederherstellen ═══════════════════════════════ × ═╗                            
                           │>║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║ offen                      
                           │ ║   wiederherstellen?                                          ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │  war auf dem alten Server offen                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

@@ -8,7 +8,7 @@
   ▦  ││     bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu │▐
   ◌  ││     an und bestätigst innerhalb von 10m, nimmt Qatlas Host den        │▐
   ▤  ││     Schritt zurück. Jeden Schritt kannst du auch unter Host >         │▐
-  ⚙  ││     Änderungen rückgängig machen.                                     │▐
+     ││     Änderungen rückgängig machen.                                     │▐
      ││     [ Firewall übernehmen (n) ]                                       │▐
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
@@ -17,8 +17,8 @@
      ││ Regeln: gelesen                                                       │▕
      ││ Docker nutzt: Docker ist nicht installiert                            │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
-     │╭─ Firewall nach ufw übernehmen ───── jede Regel lässt sich übernehmen ─╮▕
-     ││ nftables inet filter input (both): tcp dport 22 accept                │▕
+─────│╭─ Firewall nach ufw übernehmen ───── jede Regel lässt sich übernehmen ─╮▕
+  ⚙  ││ nftables inet filter input (both): tcp dport 22 accept                │▕
   »  ││   -> ufw allow 22/tcp                                                 │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

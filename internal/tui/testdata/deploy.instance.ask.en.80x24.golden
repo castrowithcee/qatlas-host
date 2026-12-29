@@ -8,7 +8,7 @@
   ▦  │  ║ It runs as demo_ops with its own unit, channel and state,    ║        
   ◌  │  ║ uses only that user's engine and starts at boot. No user is  ║        
  [▤] │  ║ created and no group changes.                                ║        
-  ⚙  │  ║ ! demo_ops is an administrator: the damage of a taken-over   ║s       
+     │  ║ ! demo_ops is an administrator: the damage of a taken-over   ║s       
      │  ║   instance is not limited.                                   ║        
      │  ║ These steps run as root:                                     ║        
      │  ║ $ loginctl enable-linger demo_ops                            ║        
@@ -17,8 +17,8 @@
      │  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
      │  ║                                                              ║        
      │  ║                                   > cancel <  [ yes, do it ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

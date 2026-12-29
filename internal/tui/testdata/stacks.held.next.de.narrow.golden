@@ -8,7 +8,7 @@
   ▦  ││     14:00 angehalten, keiner davon läuft. Über │
   ◌  ││     der Grenze: 256 Stacks insgesamt, 10 neue  │
  [▤] ││     Stacks auf einmal.                         │
-  ⚙  │╰────────────────────────────────────────────────╯
+     │╰────────────────────────────────────────────────╯
      │  Angehaltene neue Stacks in /home/alice/stacks-e…
      │  Lass sie einmalig starten, hebe die Grenze an   
      │  oder lass sie, wie sie sind. Die übrigen Stacks 
@@ -19,8 +19,8 @@
      │  [ ] alle (12)                                  ▐
      │> [ ] new-001  apps/new-001  kann nicht starten:…▐
      │  [ ] new-002  apps/new-002  kann nicht starten:…▐
-     │  [ ] new-003  apps/new-003  kann nicht starten:…▕
-     │  [ ] new-004  apps/new-004  startet             ▕
+─────│  [ ] new-003  apps/new-003  kann nicht starten:…▕
+  ⚙  │  [ ] new-004  apps/new-004  startet             ▕
   »  │  [ ] new-005  apps/new-005  startet             ▕
 ─────┴──────────────────────────────────────────────────
                                                         

@@ -15,10 +15,10 @@
         Proposals        ▐│  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready  [ ] check-failed      
         Credentials      ▐│  [ ] resource-limit-near  [ ] recurring-failure  [ ] proposal-submitted                     
         Maintenance wind…▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-       [Notifications]   ▐│space ticks. None ticked means all but proposal-submitted                                    
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Notifications]   ▕│space ticks. None ticked means all but proposal-submitted                                    
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

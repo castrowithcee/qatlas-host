@@ -8,7 +8,7 @@
  [▦] ││ up its service itself.                                                │ 
   ◌  ││                                                                       │ 
   ▤  ││ Installed and led by Qatlas Host. Removing it removes only the        │ 
-  ⚙  ││ program and manual page Qatlas Host installed. The tool updates       │ 
+     ││ program and manual page Qatlas Host installed. The tool updates       │ 
      ││ itself.                                                               │ 
      ││                                                                       │ 
      ││ Repository: castrowithcee/qatlas-argus                                │ 
@@ -17,8 +17,8 @@
      │╰───────────────────────────────────────────────────────────────────────╯ 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -24,7 +24,7 @@
         Webhooks          ││     - fixes the upload limit                                                             │▕
         Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▕
         Limits            ││   mehr unter https://example.invalid/app/releases                                        │▕
-  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
                           ││ API_SIGNING_KEY                                                                          │▕
                           ││ DB_PASSWORD                                                                              │▕
@@ -33,8 +33,8 @@
                           ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unt╭─────────────────────────────────────╮▕
                           │╰────────────────────────────────────────────────────│ ● Der Stack demo-stack hat keine    │▕
                           │╭─ Freigaben ────────────────────────────────────────│   Einstellungen. Er ist schon nur   │▕
-                          ││ Eine Freigabe gilt für den Benutzer und für jeden A│   Deploy. Es wurde nichts entfernt. │▕
-                          ││ arbeitet.                                          │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+──────────────────────────││ Eine Freigabe gilt für den Benutzer und für jeden A│   Deploy. Es wurde nichts entfernt. │▕
+    ⚙ Einstellungen       ││ arbeitet.                                          │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
   « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktio╰─────────────────────────────────────╯▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

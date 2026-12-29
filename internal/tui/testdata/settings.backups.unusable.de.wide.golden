@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit         ▐││   ▾ ✗ Der Backup-Schalter dieses Hosts ist nicht nutzbar.                                 │
-  ▸ ◈ Backups            ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. Die  │
-  ▸ ◷ Überwachung        ▐││     Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.                         │
-  ▸ ▦ Software           ▐││     [ Neu laden (R) ]                                                                     │
-  ▸ ◌ Netzwerk           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-        Stacks           ▐││ Die Wahl lässt sich hier nicht ändern.                                                    │
-        Änderungen       ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Läufe            ▐│                                                                                             
+  ▸ ◎ Host               ▕│ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
+  ▸ ▣ Sicherheit         ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups            ▐││   ▾ ✗ Der Backup-Schalter dieses Hosts ist nicht nutzbar.                                 │
+  ▸ ◷ Überwachung        ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. Die  │
+  ▸ ▦ Software           ▐││     Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.                         │
+  ▸ ◌ Netzwerk           ▐││     [ Neu laden (R) ]                                                                     │
+  ▾ ▤ Deployment         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Stacks           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+        Änderungen       ▐││ Die Wahl lässt sich hier nicht ändern.                                                    │
+        Läufe            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Container        ▐│                                                                                             
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
         Benachrichtigung…▐│                                                                                             
         Webhooks         ▐│                                                                                             
-       [Backups]         ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Backups]         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

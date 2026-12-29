@@ -10,7 +10,7 @@
         Routen            │ Traefik                                                                                  ▾  
   ▸ ◌ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ▸ ▤ Deployment          │Der Proxy leitet jede Domain per HTTPS zu einer deiner Apps. Traefik und Caddy leisten       
-  ▸ ⚙ Einstellungen       │dasselbe und brauchen dieselben Ports 80 und 443, deshalb wird nur einer eingerichtet. Seine 
+                          │dasselbe und brauchen dieselben Ports 80 und 443, deshalb wird nur einer eingerichtet. Seine 
                           │Einstellungen werden danach abgefragt.                                                       
                           │E-Mail für Let's Encrypt                                                                     
                           │ leer                                                                                        
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

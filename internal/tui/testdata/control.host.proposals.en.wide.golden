@@ -9,7 +9,7 @@
   ▸ ◌ Network             ││ blog  rootless:alice  paused                                                             │▕
   ▸ ▤ Deployment          ││ mail  rootless:alice  blocked                                                            │▕
     ⌖[Control]            ││   4.1                                                                                    │▕
-  ▸ ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Pairing ────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Address                         web.example.org                                          │▕
                           ││ Port                            22                                                       │▕
@@ -37,8 +37,8 @@
                           ││ 10-26 09:00  rejected: Install the recipe fail2ban                                       │▐
                           ││   Reason of the administrator: Not before the maintenance window.                        │▐
                           ││ 10-25 09:00  withdrawn: Install all available updates                                    │▐
-                          ││ 10-24 09:00  failed: Restart the service worker.service                                  │▐
-                          ││ Why a change failed is shown on that host only.                                          │▐
+──────────────────────────││ 10-24 09:00  failed: Restart the service worker.service                                  │▐
+    ⚙ Settings            ││ Why a change failed is shown on that host only.                                          │▐
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,9 +8,9 @@
         Vo║ > Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.                                  ║          
         Än║   Allgemein        │                                                                             ║          
         Pr║   Zeitplan         │  Theme                                          > terminal               ▾  ║          
-        Up║   Bereiche         │  Farben der Oberfläche. Der Wert terminal übernimmt die Ihres Terminals.    ║          
-        Le║                    │                                                                             ║          
-        Di║                    │  Symbole                                          Unicode                ▾  ║          
+        Up║   Host-Kanäle      │  Farben der Oberfläche. Der Wert terminal übernimmt die Ihres Terminals.    ║          
+        Le║   Speicher         │                                                                             ║          
+        Di║   Bereiche         │  Symbole                                          Unicode                ▾  ║          
         Pr║                    │  Nerd Font braucht eine gepatchte Schrift. Ein Terminal ohne UTF-8 zeigt    ║          
   ▸ ▣ Sich║                    │  keine Symbole.                                                             ║          
   ▸ ◈ Back║                    │                                                                             ║          
@@ -18,7 +18,7 @@
   ▸ ▦ Soft║                    │  Die Auslastung dieses Rechners.                                            ║          
   ▸ ◌ Netz║                    │                                                                             ║          
   ▸ ▤ Depl║                    │  Statusangaben                                    unten                  ▾  ║          
-  ▸ ⚙ Eins║                    │  Wo Zustände, Meldungen, Auslastung und der Hinweis auf ein Release stehen. ║          
+          ║                    │  Wo Zustände, Meldungen, Auslastung und der Hinweis auf ein Release stehen. ║          
           ║                    │  Unten bilden sie eine Statusleiste.                                        ║          
           ║                    │                                                                             ║          
           ║                    │  Fußzeile                                         bis zu zwei Zeilen     ▾  ║          
@@ -33,8 +33,8 @@
           ║                    │                                                                             ║         │
           ║                                                                                                  ║         │
           ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

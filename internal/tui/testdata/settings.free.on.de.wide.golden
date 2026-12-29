@@ -9,16 +9,16 @@
         Än║   Allgemein        │                                                                             ║          
         Pr║ > Host             │  Anzeigename                                      leer                      ║          
         Up║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
-        Le║   Bereiche         │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
-        Di║                    │                                                                             ║          
-        Pr║                    │  Freie Vorschläge                               > an                     ▾  ║          
+        Le║   Host-Kanäle      │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
+        Di║   Speicher         │                                                                             ║          
+        Pr║   Bereiche         │  Freie Vorschläge                               > an                     ▾  ║          
   ▸ ▣ Sich║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht  ║          
   ▸ ◈ Back║                    │  rückgängig machen kann                                                     ║          
   ▸ ◷ Über║                    │                                                                             ║          
   ▸ ▦ Soft║                    │                                                                             ║          
   ▸ ◌ Netz║                    │                                                                             ║          
   ▸ ▤ Depl║                    │                                                                             ║          
-  ▸ ⚙ Eins║                    │                                                                             ║          
+          ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
           ║                    │                                                                             ║          
@@ -33,8 +33,8 @@
           ║                                                                                                  ║         │
           ║                                                                                                  ║         │
           ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

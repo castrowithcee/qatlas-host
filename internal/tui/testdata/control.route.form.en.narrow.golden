@@ -9,7 +9,7 @@
   ◌  │qrelay when no connection comes about. The host   
   ▤  │key is checked on each way, and a wrong key never 
  [⌖] │leads to the other way. Nothing is sent to the    
-  ⚙  │host.                                             
+     │host.                                             
      │                                                  
      │Change                                           ▐
      │ set the ways                                  ▾ ▐
@@ -27,8 +27,8 @@
      │─────────────────────────────────────────────────▐
      │Only over qrelay                                 ▕
      │ no                                            ▾ ▕
-     │─────────────────────────────────────────────────▕
-     │                                                  
+─────│─────────────────────────────────────────────────▕
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

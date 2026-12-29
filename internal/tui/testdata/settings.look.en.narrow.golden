@@ -5,9 +5,9 @@
   ║ > Appearance       │ Each change applies at once, without saving.        ║─ 
   ║   General          │                                                     ║  
   ║   Schedule         │  theme                  > terminal               ▾ ▐║  
-  ║   Areas            │  Interface colors. The value terminal uses those of▐║  
-  ║                    │  your terminal.                                    ▐║  
-  ║                    │                                                    ▐║  
+  ║   Host channels    │  Interface colors. The value terminal uses those of▐║  
+  ║   Storage          │  your terminal.                                    ▐║  
+  ║   Areas            │                                                    ▐║  
   ║                    │  icons                    Unicode                ▾ ▐║  
   ║                    │  Nerd Font needs a patched font. A terminal without▐║  
   ║                    │  UTF-8 shows no icons.                             ▐║  
@@ -17,7 +17,7 @@
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
-  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
   ║                                                                          ║ │
   ║ enter choose  / search  esc close                                        ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                
-  ▸ ▣ Sicherheit          │  ───────────────────────────────────────────────────────────────────────────                
-  ▸ ◈ Backups             │> Host           Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel                
-  ▸ ◷ Überwachung         │ ╔═ Gespeicherte Daten aufräumen ═══════════════════════════ × ═╗keine                       
-  ▸ ▦ Software            │ ║ ⚠ Alles löschen, was in einem Speicher älter ist als seine   ║90d                         
-  ▸ ◌ Netzwerk            │ ║   Aufbewahrung, und den Platz zurückgeben?                   ║50 Einträge                 
-  ▸ ▤ Deployment          │ ║                                                              ║                            
-  ▾ ⚙ Einstellungen       │ ║ Nur Abgelaufenes wird gelöscht, und es ist endgültig weg.    ║                            
-        Allgemein         │ ║ Ein Speicher ohne Aufbewahrung behält alles. Backups eines   ║                            
-        Zeitplan          │ ║ Stacks folgen weiter den Regeln ihres Stacks.                ║                            
-        Host-Kanäle       │ ║ $ sudo qhost storage clean --yes --output json               ║                            
-       [Speicher]         │ ║                                                              ║                            
-        Bereiche          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ [ aufräumen ]                                                               ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║   Zeitplan      ╔═ Gespeicherte Daten aufräumen ═══════════════════════════ × ═╗WAHRUNG          ║          
+  ▸ ▦ Soft║   Host-Kanäle   ║ ⚠ Alles löschen, was in einem Speicher älter ist als seine   ║───────          ║          
+  ▸ ◌ Netz║ > Speicher      ║   Aufbewahrung, und den Platz zurückgeben?                   ║                 ║          
+  ▾ ▤ Depl║   Bereiche      ║                                                              ║e Regel          ║          
+       [St║                 ║ Nur Abgelaufenes wird gelöscht, und es ist endgültig weg.    ║                 ║          
+        Än║                 ║ Ein Speicher ohne Aufbewahrung behält alles. Backups eines   ║                 ║          
+        Lä║                 ║ Stacks folgen weiter den Regeln ihres Stacks.                ║                 ║          
+        Co║                 ║ $ sudo qhost storage clean --yes --output json               ║nträge           ║          
+        Vo║                 ║                                                              ║                 ║          
+        Zu║                 ║                              > abbrechen <  [!ja, mit sudo ] ║                 ║          
+        Wa║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

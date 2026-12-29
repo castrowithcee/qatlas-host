@@ -19,7 +19,7 @@
         Webhooks          │                                                                                             
         Backups           │  Wirkung bei Anwendung jetzt                                                                
         Limits            │    betroffene Stacks: demo-stack                                                            
-  ▸ ⚙ Einstellungen       │    Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen Dateien neu aus.        
+                          │    Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen Dateien neu aus.        
                           │    Der Commit wird nach einer Prüfung auf Secrets ins Remote des Ordners gepusht, falls er  
                           │    eines hat.                                                                               
                           │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese         
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

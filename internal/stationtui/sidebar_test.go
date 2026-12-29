@@ -36,6 +36,23 @@ func TestEveryStoredNavigationLoadsAsTheSidebar(t *testing.T) {
 	}
 }
 
+// The settings are a window, so a start stored in them begins on the default start, without a warning.
+func TestAStoredStartInTheSettingsLoadsAsTheDefault(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, start := range []string{"settings", "platform"} {
+		path := filepath.Join(t.TempDir(), "tui.yaml")
+		if err := os.WriteFile(path, []byte("start: "+start+"\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if got, warnings := uiprefs.Load(path, schema); len(warnings) != 0 || got.Start != "overview" {
+			t.Errorf("%s: start %q, warnings %v", start, got.Start, warnings)
+		}
+	}
+}
+
 // room is where the content starts, right of the sidebar.
 func room(u person) int { m := u.model(); return m.frame().Workspace(m.frameSpec()).X }
 

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security           ▐││   ▾ ✗ The backup switch of this host cannot be used.                                      │
-  ▸ ◈ Backups            ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. The  │
-  ▸ ◷ Monitoring         ▐││     file is left as it is. Fix it or move it aside.                                       │
-  ▸ ▦ Software           ▐││     [ reload (R) ]                                                                        │
-  ▸ ◌ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-        Stacks           ▐││ The choice cannot be changed here.                                                        │
-        Changes          ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Runs             ▐│                                                                                             
+  ▸ ◎ Host               ▕│ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
+  ▸ ▣ Security           ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups            ▐││   ▾ ✗ The backup switch of this host cannot be used.                                      │
+  ▸ ◷ Monitoring         ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. The  │
+  ▸ ▦ Software           ▐││     file is left as it is. Fix it or move it aside.                                       │
+  ▸ ◌ Network            ▐││     [ reload (R) ]                                                                        │
+  ▾ ▤ Deployment         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Stacks           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+        Changes          ▐││ The choice cannot be changed here.                                                        │
+        Runs             ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Containers       ▐│                                                                                             
         Proposals        ▐│                                                                                             
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
         Notifications    ▐│                                                                                             
         Webhooks         ▐│                                                                                             
-       [Backups]         ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Backups]         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

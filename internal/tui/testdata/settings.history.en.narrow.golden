@@ -6,9 +6,9 @@
   ║   General          │                                                     ║  
   ║ > Host             │  Free proposals           off                    ▾ ▕║  
   ║   Schedule         │  agents may propose commands that Qatlas Host does ▕║  
-  ║   Areas            │  not check and cannot undo                         ▐║  
-  ║                    │                                                    ▐║  
-  ║                    │  Usage history          > on                     ▾ ▐║  
+  ║   Host channels    │  not check and cannot undo                         ▐║  
+  ║   Storage          │                                                    ▐║  
+  ║   Areas            │  Usage history          > on                     ▾ ▐║  
   ║                    │  records the load of the host. With off, recording ▐║  
   ║                    │  stops and existing data ages out                  ▐║  
   ║                    │                                                    ▐║  
@@ -17,7 +17,7 @@
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
   ║                                                                          ║ │
-  ║                                                                          ║ │
+──║                                                                          ║ │
   ║                                                                          ║ │
   ║ enter choose  / search  esc close                                        ║─╯
 ──╚══════════════════════════════════════════════════════════════════════════╝──

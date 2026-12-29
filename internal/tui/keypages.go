@@ -12,7 +12,6 @@ import (
 const (
 	onDeploy        = string(areaDeployment) + "/"
 	onHost          = string(areaHost) + "/"
-	onPlatform      = string(areaPlatform) + "/"
 	onStacks        = onDeploy + string(areaStacks)
 	onDetail        = string(areaDetail)
 	onChanges       = onDeploy + string(areaChanges)
@@ -23,8 +22,6 @@ const (
 	onWindow        = onDeploy + string(pageWindow)
 	onNotify        = onDeploy + string(pageNotify)
 	onLimits        = onDeploy + string(pageLimits)
-	onHostNotify    = onPlatform + string(pageHostNotify)
-	onStorage       = onPlatform + string(pageStorage)
 	onProfiles      = onHost + string(pageProfiles)
 	onUsers         = onHost + string(pageUsers)
 	onGroups        = onHost + string(pageGroups)
@@ -100,7 +97,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actRollback:       {onDetail, onRuns},
 	actStackDetail:    {onContainers, onRuns},
 	actRestore:        {onDetail},
-	actVault:          {onHostNotify},
+	actVault:          {onSettings},
 	actNotesCollapse:  {onDetail},
 	actNotesExpand:    {onDetail},
 	actHookAdd:        {onDetail},
@@ -136,9 +133,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actPair: {onStations}, actStationRekey: {onStations}, actStationAccess: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
 	actInstance: {onCreds, onWindow, onNotify, onLimits, onHostLog},
-	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
-	// Cleaning up acts on the Storage page only.
-	actStorageClean: {onStorage},
+	actTest:     {onCreds, onWindow, onNotify, onSettings},
+	// Cleaning up acts on the section Storage of the settings only.
+	actStorageClean: {onSettings},
 	// The actions of the profile source act on the Profiles page only.
 	actProfileSource: {onProfiles}, actProfileSourceRemove: {onProfiles}, actProfileTake: {onProfiles},
 	actProfileCompare: {onProfiles}, actProfileExport: {onProfiles},

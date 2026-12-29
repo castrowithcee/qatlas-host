@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║   lesen?                                                     ║                            
   ▸ ◌ Netzwerk            │ ║                                                              ║                            
   ▸ ▤ Deployment          │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
-  ▸ ⚙ Einstellungen       │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
+                          │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
                           │ ║   demo-web.service                                           ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

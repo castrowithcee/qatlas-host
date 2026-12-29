@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │Fingerprint of the station key                                            
   ▤  │ _                                                                        
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Read it on the control station itself: station_key in the output of       
      │'qhost control allowed'. Do not take it from this host, whose stored key  
      │could have been swapped.                                                  
@@ -17,8 +17,8 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

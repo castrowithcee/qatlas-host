@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
   ◌  │  ║                                                              ║        
  [▤] │  ║ Dafür werden die Registries der Images angefragt, die        ║        
-  ⚙  │  ║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║en      
+     │  ║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║en      
      │  ║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║        
      │  ║ ändert nichts an den Stacks.                                 ║        
      │  ║ $ sudo qhost stack updates --refresh --output json           ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

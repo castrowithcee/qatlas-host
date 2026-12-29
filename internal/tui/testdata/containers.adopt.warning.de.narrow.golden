@@ -8,7 +8,7 @@
   ▦  │    Ordner: /srv/demo-foreign                                            ▐
   ◌  │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Fremdes Projekt                                                        ▐
+     │  Fremdes Projekt                                                        ▐
      │    Projekt: legacy-blog                                                 ▐
      │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml             ▐
      │    Env-Dateien (Labels): /srv/demo-foreign/.env                         ▕
@@ -17,8 +17,8 @@
      │    Projektname: Die laufenden Container gehören zu legacy-blog, ein     ▕
      │    Deploy nähme blog                                                    ▕
      │    Compose-Dateien: Die laufenden Container nutzen /srv/demo-           ▕
-     │    foreign/compose.yaml, ein Deploy übergäbe /srv/demo-                 ▕
-     │    foreign/compose.yml                                                  ▕
+─────│    foreign/compose.yaml, ein Deploy übergäbe /srv/demo-                 ▕
+  ⚙  │    foreign/compose.yml                                                  ▕
   »  │    Env-Dateien: Die laufenden Container nutzen /srv/demo-foreign/.env,  ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

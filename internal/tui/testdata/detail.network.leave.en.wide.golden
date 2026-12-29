@@ -12,13 +12,13 @@
          [Overview]      ▐││║ the network immediately, and the network is removed. The     ║                          │▕
           Update rules   ▐│╰║ service keeps its other networks.                            ║──────────────────────────╯▕
           Backup         ▐│╭║                                                              ║──────────────────────────╮▕
-          Compose        ▐││║                                   > cancel <  [!yes, do it ] ║                          │▕
-          Check          ▐│╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
+          Compose        ▕││║                                   > cancel <  [!yes, do it ] ║                          │▕
+          Check          ▕│╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
         Changes          ▕│╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▕
         Runs             ▕││ qhost-proxy-demo-stack  Qatlas Host file                                                 │▕
         Containers       ▕││ Services: app                                                                            │▕
-        Proposals        ▕││ File: /var/lib/qhost/join/demo-stack.yaml                                                │▕
-        Credentials      ▕││ To keep the join in the compose file instead, merge these lines into it:                 │▕
+──────────────────────────││ File: /var/lib/qhost/join/demo-stack.yaml                                                │▕
+    ⚙ Settings            ││ To keep the join in the compose file instead, merge these lines into it:                 │▕
   « Collapse              ││   services:                                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

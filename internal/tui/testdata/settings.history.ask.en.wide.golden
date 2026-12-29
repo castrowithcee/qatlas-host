@@ -9,16 +9,16 @@
         Ch║   General          │                                                                             ║          
         Lo║ > Host          ●  │  Display name                                     empty                     ║          
         Up║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
-        Co║   Areas            │  name in messages. Changing it needs sudo                                   ║          
-        Se║                    │                                                                             ║          
-        Pr║                 ╔═ Usage history ══════════════════════════════════════════ × ═╗              ▾  ║          
+        Co║   Host channels    │  name in messages. Changing it needs sudo                                   ║          
+        Se║   Storage          │                                                                             ║          
+        Pr║   Areas         ╔═ Usage history ══════════════════════════════════════════ × ═╗              ▾  ║          
   ▸ ▣ Secu║                 ║ ⚠ Change the settings of the usage history?                  ║k and cannot     ║          
   ▸ ◈ Back║                 ║                                                              ║                 ║          
   ▸ ◷ Moni║                 ║ The host service follows at once. Turned off, it stops       ║                 ║          
   ▸ ▦ Soft║                 ║ measuring and writing, and existing data is deleted as it    ║     ▾  was: on  ║          
   ▸ ◌ Netw║                 ║ ages past its retention. A shorter retention deletes the     ║d existing data  ║          
   ▸ ▤ Depl║                 ║ surplus within the hour. Runs with sudo.                     ║                 ║          
-  ▸ ⚙ Sett║                 ║ Usage history: on -> off                                     ║                 ║          
+          ║                 ║ Usage history: on -> off                                     ║                 ║          
           ║                 ║ Keep hours: 365d -> 730d                                     ║                 ║          
           ║                 ║ $ sudo qhost host usage-history-settings set --enabled=false ║                 ║          
           ║                 ║   --hours 730d --output json                                 ║                 ║          
@@ -33,8 +33,8 @@
           ║ ● 2 unsaved changes                                                        [ discard ]  [ save ] ║         │
           ║                                                                                                  ║         │
           ║ esc close                                                                                        ║         │
-          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
-                          ││ Login state and SSH keys are shown to root only.                                          │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42
