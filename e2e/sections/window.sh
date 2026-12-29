@@ -402,7 +402,7 @@ scenario_tui() {
 	step 'the command line runs update stacks by name and asks as u does; n cancels'
 	tui_cursor_to demo-cache
 	tui_send -l :
-	tui_wait 'search or run a command' 10
+	tui_wait '═ Commands ═' 10
 	tui_send -l 'update stacks'
 	tui_send Enter
 	tui_wait 'Update demo-cache?' 15
@@ -696,7 +696,7 @@ scenario_tui() {
 	tui_send C-s
 	sleep 1
 	tui_wait 'demo tick' 10
-	tui_screen | grep -qE 'T (period: )?all' && fail "the log still shows no period after the choice: $(tui_screen)"
+	tui_screen | grep -qF 'period: all' && fail "the log still shows no period after the choice: $(tui_screen)"
 	tui_send /
 	tui_type 'demo tick'
 	tui_send Enter
@@ -848,7 +848,7 @@ scenario_tui() {
 	# The language names stand only in the language field, so they are matched without its frame.
 	tui_wait 'English' 10
 	tui_send Tab
-	tui_wait '> language' 10
+	tui_wait language 10 tui_setting_focused
 	tui_next_choice
 	tui_wait 'Deutsch' 10
 	tui_wait 'Start und Bedienung' 10
@@ -871,7 +871,7 @@ scenario_tui() {
 	tui_area platform/general
 	tui_wait 'Start und Bedienung' 10
 	tui_send Tab
-	tui_wait '> Sprache' 10
+	tui_wait Sprache 10 tui_setting_focused
 	tui_prev_choice
 	tui_wait 'English' 10
 	tui_wait 'Start and controls' 10
@@ -884,7 +884,7 @@ scenario_tui() {
 
 	step 'the menu leads to a page, with the focus in its content'
 	tui_area_menu platform/general
-	tui_wait '> theme' 10
+	tui_wait theme 10 tui_setting_focused
 	tui_send Escape
 	tui_wait_action menu 10
 	tui_send q
