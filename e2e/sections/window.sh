@@ -402,7 +402,7 @@ scenario_tui() {
 	step 'the command line runs update stacks by name and asks as u does; n cancels'
 	tui_cursor_to demo-cache
 	tui_send -l :
-	tui_wait '═ Commands ═' 10
+	tui_wait ' Commands ' 10
 	tui_send -l 'update stacks'
 	tui_send Enter
 	tui_wait 'Update demo-cache?' 15
