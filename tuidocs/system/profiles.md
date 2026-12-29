@@ -6,7 +6,7 @@ screens: ["host/profiles", "title:title.profileassign", "title:title.profileremo
 ---
 # Profiles
 
-A profile says what a host should look like. It belongs to one of three layers, and the layer says where a part of the wanted state comes from: base is what every host needs, role is the purpose of the host, and deviation is what only this host has differently or additionally. This tab shows the profile source, then the three layers with whether each has a profile, and below them the wanted state per building block with the layer it comes from.
+A profile says what a host should look like. It belongs to one of three layers, and the layer says where a part of the wanted state comes from: base is what every host needs, role is the purpose of the host, and deviation is what only this host has differently or additionally. This page shows the profile source, then the three layers with whether each has a profile, and below them the wanted state per building block with the layer it comes from.
 
 - {new} asks for a layer and the path of a profile file, checks the file, then asks with the exact command before it assigns the profile. A layer has one profile, so assigning replaces the one it has.
 - {delete} asks for a layer that has a profile and, after the question with the command, removes it. The journal on Host > Changes can undo it.

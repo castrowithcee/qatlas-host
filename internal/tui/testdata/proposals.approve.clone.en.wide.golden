@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can deploy them.” Approve proposal p-0004 and apply 
-    these changes to /srv/new-example?                                                                                  
-                                                                                                                        
-  Yes marks the proposal as approved and then makes the changes shown, the way adding the folder by hand makes them.    
-  Right before that the proposal and its effect are read again, and nothing is applied if either differs from what you  
-  saw. The result is kept on the proposal.                                                                              
-    host: example.test                                                                                                  
-    key type: ssh-ed25519                                                                                               
-    fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000                                                        
-    folder: /srv/new-example                                                                                            
-                                                                                                                        
-  Changes after yes                                                                                                     
-    The folder is created with owner root:root and mode 0755.                                                           
-    The host key is stored and the repository is cloned into the folder.                                                
-    No permission changes: the service can write already.                                                               
-    The folder is added to the systemd drop-in of the service, which restarts once.                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can deploy them.”        
+  ▸ ▣ Security            │    Approve proposal p-0004 and apply these changes to /srv/new-example?                     
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  Yes marks the proposal as approved and then makes the changes shown, the way adding the    
+  ▸ ▦ Software            │  folder by hand makes them. Right before that the proposal and its effect are read again,   
+  ▸ ◌ Network             │  and nothing is applied if either differs from what you saw. The result is kept on the      
+  ▾ ▤ Deployment          │  proposal.                                                                                  
+        Stacks            │    host: example.test                                                                       
+        Changes           │    key type: ssh-ed25519                                                                    
+        Runs              │    fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000                             
+        Containers        │    folder: /srv/new-example                                                                 
+       [Proposals]        │                                                                                             
+        Credentials       │  Changes after yes                                                                          
+        Maintenance wind… │    The folder is created with owner root:root and mode 0755.                                
+        Notifications     │    The host key is stored and the repository is cloned into the folder.                     
+        Webhooks          │    No permission changes: the service can write already.                                    
+        Backups           │    The folder is added to the systemd drop-in of the service, which restarts once.          
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

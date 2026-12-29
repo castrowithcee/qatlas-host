@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- adopt • details • search • log • start • stop • back            actions • help 
-      NAME               STATE       IMAGE                     UPTIME  RESTARTS 
-      ───────────────────────────────────────────────────────────────────────── 
-> ▸ ■ foreign project legacy-blog (2)                                           
-  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)        
-      wiki-app-1         restarting  example.invalid/wiki:1    -       14       
-  ▾ ■ own stack demo-stack (2)                                                  
-      demo-stack-app-1   ok          example.invalid/app:1.4…  3h2m    0        
-      demo-stack-db-1    unhealthy   example.invalid/db:16     1m      2        
-  ▾ ■ single containers (1)                                                     
-      example-cache      ok          example.invalid/cache:7   45s     0        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ adopt • details • search • log • start • stop • back      actions • help 
+  ◎  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │> ▸ ■ foreign project legacy-blog (2)                                     
+  ◷  │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)  
+  ▦  │      wiki-app-1         restarting  example.invalid/w…  -       14       
+  ◌  │  ▾ ■ own stack demo-stack (2)                                            
+ [▤] │      demo-stack-app-1   ok          example.invalid/a…  3h2m    0        
+  ⚙  │      demo-stack-db-1    unhealthy   example.invalid/d…  1m      2        
+     │  ▾ ■ single containers (1)                                               
+     │      example-cache      ok          example.invalid/c…  45s     0        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

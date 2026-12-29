@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-  (Ziele)  Regelmäßiges Backup   Host wiederherstellen                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Schlüssel des Repositorys von old                                                                                     
-                                                                                                                        
-Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert hast. Qatlas Host öffnet das Repository  
-damit, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn hier nie an. Passt er nicht, wird nichts eingerichtet.   
-                                                                                                                        
-            ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Schlüssel ║ _                                                                                                       ║ 
-            ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-            der Schlüssel mit allen Gruppen und Bindestrichen                                                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                           [ Verwerfen ]  [ speichern ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schlüssel des Repositorys von old                                                          
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▾ ◈ Backups             │Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys gesichert hast. Qatlas  
+       [Ziele]            │Host öffnet das Repository damit, legt ihn verschlüsselt auf diesem Host ab und zeigt ihn    
+        Regelmäßiges Bac… │hier nie an. Passt er nicht, wird nichts eingerichtet.                                       
+        Host wiederherst… │                                                                                             
+  ▸ ◷ Überwachung         │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▦ Software            │> Schlüssel ║ _                                                                            ║ 
+  ▸ ◌ Netzwerk            │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ▤ Deployment          │            der Schlüssel mit allen Gruppen und Bindestrichen                                
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 

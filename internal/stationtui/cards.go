@@ -22,7 +22,7 @@ func (m *model) cardsOver(list *kittui.List, cards []tuiparts.Card, width, heigh
 		return draw(height)
 	}
 	c := &m.cards
-	look := tuiparts.CardLook{Styles: m.styles, Keys: m.pageKeys(), Text: m.text, Width: width, Focused: !m.onNav()}
+	look := tuiparts.CardLook{Styles: m.styles, Keys: m.pageKeys(), Text: m.text, Width: width, Focused: !m.onSidebar()}
 	head := c.cards.Above(look, &c.marks, cards, max(height-tuiparts.MinListRows, 0), 0)
 	if list != nil && c.marks.Current(nil) >= 0 {
 		list.SetFocused(false)
@@ -51,7 +51,7 @@ func (m *model) cardClick(res kittui.MouseResult) (tea.Cmd, bool) {
 // cardKey is a key while a title line is marked: up and down move between them, enter folds the marked one.
 func (m *model) cardKey(msg tea.KeyPressMsg) bool {
 	marks := &m.cards.marks
-	if m.onNav() || marks.Current(nil) < 0 {
+	if m.onSidebar() || marks.Current(nil) < 0 {
 		return false
 	}
 	id, ok := m.pageKeys().Match(msg, kittui.InputNavigation)
@@ -77,7 +77,7 @@ func (m *model) cardKey(msg tea.KeyPressMsg) bool {
 
 // cardHints are hints with enter as the key that folds, while a card is marked.
 func (m *model) cardHints(hints []kittui.Hint) []kittui.Hint {
-	if m.onNav() || m.cards.marks.Current(nil) < 0 {
+	if m.onSidebar() || m.cards.marks.Current(nil) < 0 {
 		return hints
 	}
 	out := []kittui.Hint{{Action: tuiparts.ActEnter, Label: kittui.TextSectionsFold, Priority: 1}}

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups(Folders)Proposals Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-╭─ /srv/╔═ Change the host ════════════════════════════════════════ × ═╗───────╮
-│ Type: ║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║       │
-│ Owner ║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║       │
-│ Group ║   ).                                                         ║       │
-│ Everyo║                                                              ║       │
-│ Mode: ║ If the entry needs more than the group level allows now, the ║       │
-│ Extra ║ group level is raised to match. It is never lowered. Runs    ║       │
-│ User b║ with sudo, goes into the journal and can be undone.          ║ts     │
-│ this t║ $ [builtin] folder-acl-edit /srv/media once                  ║       │
-│ Group ║   access:user:ben=---                                        ║       │
-│ New fi║                                                              ║       │
-│ User a║                               > cancel <  [ yes, with sudo ] ║       │
-│ With a╚══════════════════════════════════════════════════════════════╝an     │
-│ grant more than the group level, and the group itself is held to it too.     │
-╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Folders                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ▣  ││ Type: folder                                                           │
+  ◈  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
+  ◷  ││ ║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║       │
+  ▦  ││ ║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║       │
+  ◌  ││ ║   ).                                                         ║       │
+  ▤  ││ ║                                                              ║       │
+  ⚙  ││ ║ If the entry needs more than the group level allows now, the ║l      │
+     ││ ║ group level is raised to match. It is never lowered. Runs    ║       │
+     ││ ║ with sudo, goes into the journal and can be undone.          ║       │
+     ││ ║ $ [builtin] folder-acl-edit /srv/media once                  ║       │
+     ││ ║   access:user:ben=---                                        ║       │
+     ││ ║                                                              ║here   │
+     ││ ║                               > cancel <  [ yes, with sudo ] ║d to   │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
+     │╰────────────────────────────────────────────────────────────────────────╯
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

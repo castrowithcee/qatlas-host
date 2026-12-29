@@ -1,12 +1,12 @@
 ---
 title: Settings of this device
 order: 10
-keywords: [settings, theme, language, navigation, icons, mouse, right click, context menu, tooltips, footer, general]
+keywords: [settings, theme, language, sidebar, icons, mouse, right click, context menu, tooltips, footer, general]
 screens: [platform, "title:title.selfupdate"]
 ---
 # Settings of this device
 
-These settings change only how qhost looks and answers on this device: the theme, the language, the form of the navigation, the icons, the mouse, the right click, the tooltips and the height of the footer. They reach no host and no control station, and they need no passphrase.
+These settings change only how qhost looks and answers on this device: the theme, the language, the icons, the mouse, the right click, the tooltips and the height of the footer. They reach no host and no control station, and they need no passphrase.
 
 Each confirmed choice is stored and applies at once, so there is nothing to save. {back} leaves the form. If the choice cannot be stored, the form says why under the field and the earlier value stays in force.
 

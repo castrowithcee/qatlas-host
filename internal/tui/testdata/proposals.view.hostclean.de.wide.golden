@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- schließen • freigeben                                                                                 Aktionen • Hilfe 
-  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                                           
-                                                                                                                        
-  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den Vorschlag und das, worauf er  
-  wirkt, noch einmal und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht eines von beiden vom          
-  Gezeigten ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.                                                     
-  Begründung: disk is filling up                                                                                        
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 15:00                                                                                              
-  läuft ab     11-13 15:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Kein weiterer Inhalt: Der Vorschlag bittet darum, die abgelaufenen Daten des Host-Dienstes zu löschen.              
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Abgelaufene Protokolle und Verlaufseinträge des Host-Dienstes (Lastverlauf, Aktionsprotokoll, abgeschlossene        
-    Vorschläge) werden endgültig gelöscht, so wie jeder Speicher sie bei seinem nächsten Schreiben selbst löschen       
-    würde. Einträge innerhalb ihrer Aufbewahrung bleiben. Ein gelöschter Eintrag lässt sich nicht wiederherstellen. Der 
-    Lastverlauf wird danach verdichtet, das braucht freien Platz so groß wie seine Datei. Backups, Kanäle und           
-    Einstellungen bleiben unberührt.                                                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ schließen • freigeben                                                      Aktionen • Hilfe 
+  ▾ ◎ Host                │  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                
+        Benutzer          │                                                                                             
+        Gruppen           │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den    
+        Ordner            │  Vorschlag und das, worauf er wirkt, noch einmal und führt dann denselben Befehl aus wie    
+       [Vorschläge]       │  Qatlas Host von Hand. Weicht eines von beiden vom Gezeigten ab, geschieht nichts. Das      
+        Änderungen        │  Ergebnis bleibt am Vorschlag.                                                              
+        Protokoll         │  Begründung: disk is filling up                                                             
+        Updates           │                                                                                             
+        Leitstellen       │  von          ana (1001)                                                                    
+        Dienste           │  eingereicht  10-30 15:00                                                                   
+        Profile           │  läuft ab     11-13 15:00                                                                   
+  ▸ ▣ Sicherheit          │  Zustand      offen                                                                         
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Vorgeschlagen                                                                              
+  ▸ ▦ Software            │    Kein weiterer Inhalt: Der Vorschlag bittet darum, die abgelaufenen Daten des Host-       
+  ▸ ◌ Netzwerk            │    Dienstes zu löschen.                                                                     
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │  Wirkung bei Anwendung jetzt                                                                
+                          │    Abgelaufene Protokolle und Verlaufseinträge des Host-Dienstes (Lastverlauf,              
+                          │    Aktionsprotokoll, abgeschlossene Vorschläge) werden endgültig gelöscht, so wie jeder     
+                          │    Speicher sie bei seinem nächsten Schreiben selbst löschen würde. Einträge innerhalb      
+                          │    ihrer Aufbewahrung bleiben. Ein gelöschter Eintrag lässt sich nicht wiederherstellen.    
+                          │    Der Lastverlauf wird danach verdichtet, das braucht freien Platz so groß wie seine       
+                          │    Datei. Backups, Kanäle und Einstellungen bleiben unberührt.                              
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

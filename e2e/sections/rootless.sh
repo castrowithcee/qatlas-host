@@ -374,7 +374,7 @@ scenario_tui_engine_choice() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait "Engine $tc_engine" 30
 	tui_send n
@@ -821,7 +821,7 @@ scenario_tui_engine() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait "Engine $te_engine" 30
 	tui_wait 'demo-rootless' 30
@@ -883,7 +883,7 @@ scenario_tui_containers_engine() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/containers
 	tui_wait containers 10 tui_page_shown
 	tui_wait "Engine $tc_engine" 30

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                           
- [Übersicht]Host Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-   Übersicht  (Vorschläge (3))                                                  
-────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • filtern • Details • Suchen • Zurück    Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ Nicht jeder Dienst liefert seine Vorschläge.                           │
-│     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge       │
-│     fehlen: no answer                                                        │
-│     [ Neu laden (R) ]                                                        │
-╰──────────────────────────────────────────────────────────────────────────────╯
-      BEREICH              ART         VON  BEGRÜNDUNG    LÄUFT AB    ZUSTAND   
-      ───────────────────────────────────────────────────────────────────────── 
-> [ ] Host                 Host-Ände…  ada  -             11-13 09:…  offen     
-  [ ] Deployment (system)  Wartungsf…  ana  -             11-13 12:…  offen     
-  [ ] Host                 Host-Ände…  ben  Cleo needs …  11-13 16:…  offen     
-  [ ] Host                 Host-Ände…  ada  -             11-12 12:…  angewend… 
-  [ ] Host                 Host-Ände…  ben  -             11-11 08:…  abgelehnt 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Übersicht › Vorschläge (3)                              
+─────┬──────────────────────────────────────────────────────────────────────────
+ [◉] │ freigeben • ablehnen • filtern • Details • Zurück       Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ Nicht jeder Dienst liefert seine Vorschläge.                     │
+  ◈  ││     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge │
+  ◷  ││     fehlen: no answer                                                  │
+  ▦  ││     [ Neu laden (R) ]                                                  │
+  ◌  │╰────────────────────────────────────────────────────────────────────────╯
+  ▤  │      BEREICH              ART       VON  BEGRÜNDUNG    LÄUFT AB  ZUSTAND 
+  ⚙  │      ─────────────────────────────────────────────────────────────────── 
+     │> [ ] Host                 Host-Än…  ada  -             11-13 0…  offen   
+     │  [ ] Deployment (system)  Wartung…  ana  -             11-13 1…  offen   
+     │  [ ] Host                 Host-Än…  ben  Cleo needs …  11-13 1…  offen   
+     │  [ ] Host                 Host-Än…  ada  -             11-12 1…  angewe… 
+     │  [ ] Host                 Host-Än…  ben  -             11-11 0…  abgele… 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

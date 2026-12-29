@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- mit Remote • abbrechen • ja, ausführen                                                                Aktionen • Hilfe 
-  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                                                   ▐
-                                                                                                                       ▐
-  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn seine Liste unverändert    ▐
-  ist. Container dieser Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und deren Ports      ▐
-  doppelt belegen. Qatlas Host warnt nur.                                                                              ▐
-                                                                                                                       ▐
-    Ordner: /srv/files-example                                                                                         ▐
-    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                            ▐
-    Eigentümer: root, Gruppe: root, Modus: 0755                                                                        ▐
-    der Dienst kann ihn schreiben: nein                                                                                ▐
-    Rechte werden gesetzt: ja                                                                                          ▕
-                                                                                                                       ▕
-  Dateien des ersten Commits (2)                                                                                       ▕
-    demo/.env                                                                                                          ▕
-    demo/compose.yaml                                                                                                  ▕
-                                                                                                                       ▕
-  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen                                  ▕
-    demo/data: bind-mount (Stack demo)                                                                                 ▕
-    demo/notes.txt: not-referenced                                                                                     ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ mit Remote • abbrechen • ja, ausführen                                     Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
+  ▸ ▣ Sicherheit          │                                                                                            ▐
+  ▸ ◈ Backups             │  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
+  ▸ ◷ Überwachung         │  seine Liste unverändert ist. Container dieser Stacks laufen bereits, ein Deploy würde     ▐
+  ▸ ▦ Software            │  daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur. ▐
+  ▸ ◌ Netzwerk            │                                                                                            ▐
+  ▾ ▤ Deployment          │    Ordner: /srv/files-example                                                              ▐
+       [Stacks]           │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien) ▐
+        Änderungen        │    Eigentümer: root, Gruppe: root, Modus: 0755                                             ▐
+        Läufe             │    der Dienst kann ihn schreiben: nein                                                     ▐
+        Container         │    Rechte werden gesetzt: ja                                                               ▐
+        Vorschläge        │                                                                                            ▐
+        Zugangsdaten      │  Dateien des ersten Commits (2)                                                            ▕
+        Wartungsfenster   │    demo/.env                                                                               ▕
+        Benachrichtigung… │    demo/compose.yaml                                                                       ▕
+        Webhooks          │                                                                                            ▕
+        Backups           │  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen       ▕
+        Limits            │    demo/data: bind-mount (Stack demo)                                                      ▕
+  ▸ ⚙ Einstellungen       │    demo/notes.txt: not-referenced                                                          ▕
+                          │                                                                                            ▕
+  « Einklappen            │  Stacks (1)                                                                                ▕

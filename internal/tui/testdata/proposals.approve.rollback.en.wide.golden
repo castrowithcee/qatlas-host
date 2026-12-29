@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  rollback                                                                                                       p-0030 
-                                                                                                                        
-  why proposed: The update of the demo app broke the login.                                                             
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 18:00                                                                                                
-  expires    11-13 18:00    ╔═ Approve a proposal ═════════════════════════════════════ × ═╗                            
-  state      open           ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
-                            ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
-  Proposed                  ║   back?                                                      ║                            
-    stack: demo             ║                                                              ║                            
-    update run: r-0001      ║ Choose what happens to the data. Cancel changes nothing.     ║                            
-                            ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
-  Effect if applied now     ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
-    The stack demo would go ║ Keep data: the data stays as it is. The older version may    ║                            
-    These versions would be ║ not understand data that a newer one migrated.               ║                            
-       APP_VERSION: 2.0.0 ->║ Restore data: the stack is stopped, its current data is      ║                            
-       DB_VERSION: 16.2 -> 1║ backed up if it has backup rules, and the backup of that     ║                            
-    Afterwards the stack is ║ update is put back.                                          ║ves it on until you release 
-    it.                     ║ !! Restoring discards everything written to the data since   ║                            
-    You choose what happens ║ that update. This cannot be undone.                          ║none is preselected.        
-                            ║                                                              ║                            
-                            ║                  [ Keep data ]  > cancel <  [!Restore data ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  rollback                                                                            p-0030 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  why proposed: The update of the demo app broke the login.                                  
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  from       ana (1001)                                                                      
+  ▸ ◌ Network             │  submitted  10-30 18:00                                                                     
+  ▾ ▤ Deployment          │  expires    11-13 18:00                                                                     
+        Stacks            │  state      open                                                                            
+        Changes           │ ╔═ Approve a proposal ═════════════════════════════════════ × ═╗                            
+        Runs              │ ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
+        Containers        │ ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
+       [Proposals]        │ ║   back?                                                      ║                            
+        Credentials       │ ║                                                              ║                            
+        Maintenance wind… │ ║ Choose what happens to the data. Cancel changes nothing.     ║                            
+        Notifications     │ ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║un r-0001.                  
+        Webhooks          │ ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+        Backups           │ ║ Keep data: the data stays as it is. The older version may    ║                            
+        Limits            │ ║ not understand data that a newer one migrated.               ║                            
+  ▸ ⚙ Settings            │ ║ Restore data: the stack is stopped, its current data is      ║nd no maintenance window    
+                          │ ║ backed up if it has backup rules, and the backup of that     ║                            
+                          │ ║ update is put back.                                          ║posal holds no choice, and  
+                          │ ║ !! Restoring discards everything written to the data since   ║                            
+                          │ ║ that update. This cannot be undone.                          ║                            
+                          │ ║                                                              ║                            
+                          │ ║                  [ Keep data ]  > cancel <  [!Restore data ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

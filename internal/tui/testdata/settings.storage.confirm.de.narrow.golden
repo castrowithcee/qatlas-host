@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  Allgemein Zeitplan Host-Kanäle(Speicher)Bereiche      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  ╔═ Gespeicherte Daten aufräumen ═══════════════ × ═╗G 
-  ║ ⚠ Alles löschen, was in einem Speicher älter ist ║─ 
-> ║   als seine Aufbewahrung, und den Platz          ║l 
+◆ Qatlas Host  v1.2.3   Speicher    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  DIENST         NAME         GRÖßE  AUFBEWAHRUNG 
+  ▣  │  ─────────────────────────────────────────────── 
+  ╔═ Gespeicherte Daten aufräumen ═══════════════ × ═╗l 
+  ║ ⚠ Alles löschen, was in einem Speicher älter ist ║  
+  ║   als seine Aufbewahrung, und den Platz          ║  
   ║   zurückgeben?                                   ║  
   ║                                                  ║  
-  ║ Nur Abgelaufenes wird gelöscht, und es ist       ║  
+ [║ Nur Abgelaufenes wird gelöscht, und es ist       ║  
   ║ endgültig weg. Ein Speicher ohne Aufbewahrung    ║  
   ║ behält alles. Backups eines Stacks folgen weiter ║  
   ║ den Regeln ihres Stacks.                         ║  
@@ -16,9 +16,9 @@
   ║                                                  ║  
   ║                  > abbrechen <  [!ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

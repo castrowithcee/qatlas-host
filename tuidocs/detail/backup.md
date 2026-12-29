@@ -18,7 +18,7 @@ This form sets what is saved in a backup of the stack and how long backups are k
 - Keep (number): the newest backups kept, at least 1. Maximum age (days): older backups are removed, at least 1.
 - {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
 - {yes} commits the new settings in the stack folder and pushes where the folder has a remote. {no} or {enter} cancels.
-- {back} discards the changes and leads to the sub-tab line. With changes it asks first, as does a change of page or area.
+- {back} discards the changes and leads to the sidebar. With changes it asks first, as does a change of page or area.
 - In an editor, {new} adds an entry, {edit} changes the one under the cursor, {delete} removes it and {back} closes the editor. In the command, {moveup} and {movedown} move the entry. {save} applies an entry and {back} discards it.
 
 A stack without a backup setting starts with the default filled in, marked by a note above the fields. Saving stores it as the stack's own setting.

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+7 Benachrichtigungen(Webhooks)Backups Limits        
-────────────────────────────────────────────────────────
- verwerfen                             Aktionen • Hilfe 
-╭─ Webhooks ─────────────────────────────────── läuft ─╮
-│ Hooks: 2                                             │
-╰──────────────────────────────────────────────────────╯
-                                                        
-           ╔══════════════════════════════════════════╗ 
- > Adresse ║ 127.0.0.1:8480_                          ║ 
-           ╚══════════════════════════════════════════╝ 
-           host:port mit einem Port über 1024.          
-           127.0.0.1 erreicht nur diesen Host.          
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                           [ Verwerfen ]  [ speichern ] 
+◆ Qatlas Host  v1.2.3   Webhooks    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◎  │╭─ Webhooks ───────────────────────────── läuft ─╮
+  ▣  ││ Hooks: 2                                       │
+  ◈  │╰────────────────────────────────────────────────╯
+  ◷  │                                                  
+  ▦  │           ╔════════════════════════════════════╗ 
+  ◌  │ > Adresse ║ 127.0.0.1:8480_                    ║ 
+ [▤] │           ╚════════════════════════════════════╝ 
+  ⚙  │           host:port mit einem Port über 1024.    
+     │           127.0.0.1 erreicht nur diesen Host.    
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                     [ Verwerfen ]  [ speichern ] 

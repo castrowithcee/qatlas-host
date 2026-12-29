@@ -333,7 +333,7 @@ func (m *Model) filesTyped(v *fileView, msg tea.KeyPressMsg) (tea.Cmd, bool) {
 }
 
 // foldersBack is esc on the folders page: it closes the permissions or the preview, clears a filter or a search,
-// goes up one folder, and at the root leads to the sub-tab line.
+// goes up one folder, and at the root leads to the sidebar.
 func (m *Model) foldersBack(msg tea.KeyPressMsg) tea.Cmd {
 	p := &m.sys.fold
 	if p.asked != "" {
@@ -344,7 +344,7 @@ func (m *Model) foldersBack(msg tea.KeyPressMsg) tea.Cmd {
 	if cmd, handled := m.filesBack(m.hostFiles(), msg); handled {
 		return cmd
 	}
-	m.setZone(m.above())
+	m.leaveContent()
 	return nil
 }
 

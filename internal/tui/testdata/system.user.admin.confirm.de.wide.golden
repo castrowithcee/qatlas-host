@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                                             
-      ─────────────────────────────────────────────────────────────────────                                             
-  ▾ ■ Benutzer (3)                                                                                                      
-      ada           1000   ja                    ja      unbekannt                                                      
-      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                                                      
->     cleo          1002   nein                  nein    unbekannt  media                                               
-  ▾ ■ Systemkonten (3)                                                                                                  
-      root          0      nein                  nein    unbekannt                                                      
-      daemon        1      nein                  nein    unbekannt                                                      
-      nobody        65534  nein                  nein    unbekannt                                                      
-                            ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║                            
-                            ║                                                              ║                            
-                            ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
-                            ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            
-                            ║ rückgängig machen.                                           ║                            
-                            ║ $ usermod -aG sudo,qhost cleo                                ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ cleo ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Home: /home/cleo                                                                                                     │
-│ Primäre Gruppe: cleo                                                                                                 │
-│ Weitere Gruppen: media                                                                                               │
-│ Zugang: kein Administrator                                                                                           │
-│ Login: unbekannt                                                                                                     │
-│ Login-Zustand und SSH-Schlüssel sieht nur root.                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+       [Benutzer]         │      ─────────────────────────────────────────────────────────────────────                  
+        Gruppen           │  ▾ ■ Benutzer (3)                                                                           
+        Ordner            │      ada           1000   ja                    ja      unbekannt                           
+        Vorschläge        │      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                           
+        Änderungen        │>     cleo          1002   nein                  nein    unbekannt  media                    
+        Protokoll         │  ▾ ■ Systemkonten (3)                                                                       
+        Updates           │      root          0      nein                  nein    unbekannt                           
+        Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
+        Dienste           │      nobody        65534  nein                  nein    unbekannt                           
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
+  ▸ ▤ Deployment          │ ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            
+  ▸ ⚙ Einstellungen       │ ║ rückgängig machen.                                           ║                            
+                          │ ║ $ usermod -aG sudo,qhost cleo                                ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ cleo ────────────────────────────────────────────────────────────────────────────────────╮
+                          ││ Home: /home/cleo                                                                          │
+                          ││ Primäre Gruppe: cleo                                                                      │
+                          ││ Weitere Gruppen: media                                                                    │
+                          ││ Zugang: kein Administrator                                                                │
+                          ││ Login: unbekannt                                                                          │
+                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯

@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  web.example.org                                                                                                      ▐
-                                                                                                                       ▐
-╭─ Zustand ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Zustand            erreichbar                                                                                       │▐
-│ Zuletzt abgefragt  2026-10-28 09:30:00                                                                              │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Messwerte ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Version                  v1.4.0                                                                                     │▐
-│ CPU                      12 %                                                                                       │▐
-│ Kerne                    4                                                                                          │▐
-│ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                         │▐
-│ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                    │▐
-│ Swap                     0╔═ Dienst neu starten ═════════════════════════════════════ × ═╗                          │▐
-│ Alarme                   2║ ⚠ Den Dienst demo-app.service auf web.example.org jetzt neu  ║                          │▐
-│ Letztes Backup           2║   starten?                                                   ║                          │▐
-│ Offene Updates           7║                                                              ║                          │▐
-│ Neustart nötig           j║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                          │▐
-│ Paketliste aktualisiert  2║ Es wird genau einmal gesendet.                               ║                          │▐
-╰───────────────────────────║ $ sudo qhost control propose restart-service                 ║──────────────────────────╯▐
-╭─ Dateisysteme ────────────║   demo-app.service --host=web.example.org --confirm --output ║──────────────────────────╮▐
-│ /  40.0 GiB / 100.0 GiB  4║   json                                                       ║                          │▕
-╰───────────────────────────║                                                              ║──────────────────────────╯▕
-╭─ Alarme: Speicher voll, le║                              > abbrechen <  [ ja, mit sudo ] ║──────────────────────────╮▕
-│ 2026-10-28 03:40:00  worke╚══════════════════════════════════════════════════════════════╝                          │▕
-│ 2026-10-27 22:15:00  demo (demo-app.service)                                                                        │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Stacks ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ shop  gestört                                                                                                       │▕
-│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2, letzter Lauf: failed 10-28 03:05                                 │▕
-│ web  läuft                                                                                                          │▕
-│   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28 03:05                                                             │▕
-│ blog  rootless:alice  pausiert                                                                                      │▕
-│ mail  rootless:alice  gesperrt                                                                                      │▕
-│   4.1                                                                                                               │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Kopplung ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Adresse                                 web.example.org                                                             │▕
-│ Port                                    22                                                                          │▕
-│ Über qrelay                             -                                                                           │▕
-│ Zuletzt genutzter Weg                   -                                                                           │▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  web.example.org                                                                           ▐
+  ▸ ▣ Sicherheit          │                                                                                            ▐
+  ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◷ Überwachung         ││ Zustand            erreichbar                                                            │▐
+  ▸ ▦ Software            ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
+  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▸ ▤ Deployment          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
+    ⌖[Leitstelle]         ││ Version                  v1.4.0                                                          │▐
+  ▸ ⚙ Einstellungen       ││ CPU                      12 %                                                            │▐
+                          ││ Kerne                    4                                                               │▐
+                          ││ Last 1/5/15 min          0.50 / 0.40 / 0.30                                              │▐
+                          ││ Speicher                 2.0 GiB / 8.0 GiB  25 %                                         │▐
+                          ││ Swap                     0 B / 2.0 GiB  0 %                                              │▐
+                          ││╔═ Dienst neu starten ═════════════════════════════════════ × ═╗                          │▐
+                          ││║ ⚠ Den Dienst demo-app.service auf web.example.org jetzt neu  ║                          │▐
+                          ││║   starten?                                                   ║                          │▐
+                          ││║                                                              ║                          │▐
+                          ││║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                          │▐
+                          │╰║ Es wird genau einmal gesendet.                               ║──────────────────────────╯▐
+                          │╭║ $ sudo qhost control propose restart-service                 ║──────────────────────────╮▐
+                          ││║   demo-app.service --host=web.example.org --confirm --output ║                          │▐
+                          │╰║   json                                                       ║──────────────────────────╯▕
+                          │╭║                                                              ║──────────────────────────╮▕
+                          ││║                              > abbrechen <  [ ja, mit sudo ] ║                          │▕
+                          ││╚══════════════════════════════════════════════════════════════╝                          │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ shop  gestört                                                                            │▕
+                          ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update auf 16.2, letzter Lauf: failed 10-28 03:05      │▕
+                          ││ web  läuft                                                                               │▕
+                          ││   1.2.3, Update auf 1.3.0, letzter Lauf: ok 10-28 03:05                                  │▕
+                          ││ blog  rootless:alice  pausiert                                                           │▕
+                          ││ mail  rootless:alice  gesperrt                                                           │▕
+                          ││   4.1                                                                                    │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Adresse                                 web.example.org                                  │▕
+                          ││ Port                                    22                                               │▕
+                          ││ Über qrelay                             -                                                │▕
+                          ││ Zuletzt genutzter Weg                   -                                                │▕
+  « Einklappen            ││ Typ des Host-Keys                       ssh-ed25519                                      │▕

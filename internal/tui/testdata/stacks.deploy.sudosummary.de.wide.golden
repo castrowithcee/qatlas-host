@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                             ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- schließen • Log zeigen                                                                                Aktionen • Hilfe 
-  deploy beendet: 1 ok, 0 fehlgeschlagen                                                                                
-                                                                                                                        
-  demo-stack  ok                                                                                                        
-    Lauf 20261030T160000Z-0123abcd bei Commit 0123456789ab gestartet                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ schließen • Log zeigen                                                     Aktionen • Hilfe 
+  ▸ ◎ Host                │  deploy beendet: 1 ok, 0 fehlgeschlagen                                                     
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  demo-stack  ok                                                                             
+  ▸ ◷ Überwachung         │    Lauf 20261030T160000Z-0123abcd bei Commit 0123456789ab gestartet                         
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▾ ▤ Deployment          │                                                                                             
+       [Stacks]           │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

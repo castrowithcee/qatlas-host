@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   Update rules   ▸Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-  Backup╔═ Backup of a stack ══════════════════════════════════════ × ═╗        
-        ║ ⚠ Save the backup of the stack demo-stack?                   ║        
-  Backup║                                                              ║stay as 
-  they a║ A commit with the new settings is created in the stack       ║        
-        ║ repository and pushed to its remote. The backup acts on the  ║        
-        ║ next update, the setting for another database on the next    ║──────╮▕
-   Other║ regular backup.                                              ║    ▾ │▕
-        ║ backup.retention.keep: 3 -> 4                                ║──────╯▕
-        ║                                                              ║══════╗▕
-●> Keep ║                                   > cancel <  [ yes, do it ] ║as: 3 ║▕
-        ╚══════════════════════════════════════════════════════════════╝══════╝▕
-                          the newest backups kept, at least 1. Empty keeps 7   ▐
-                          unless an age is set                                 ▐
-                          ╭───────────────────────────────────────────────────╮▐
-   Maximum age (days)     │ 30                                                │▐
-                          ╰───────────────────────────────────────────────────╯▐
-                                                                                
-● 1 unsaved change                                         [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup         ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  Backup of a stack                                                       
+  ▣  │                                                                          
+  ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
+  ◷  │  ╔═ Backup of a stack ══════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Save the backup of the stack demo-stack?                   ║        
+  ◌  │  ║                                                              ║──────╮▕
+ [▤] │  ║ A commit with the new settings is created in the stack       ║      │▕
+  ⚙  │  ║ repository and pushed to its remote. The backup acts on the  ║──────╯▕
+     │  ║ next update, the setting for another database on the next    ║──────╮▕
+     │  ║ regular backup.                                              ║    ▾ │▕
+     │  ║ backup.retention.keep: 3 -> 4                                ║──────╯▕
+     │  ║                                                              ║══════╗▐
+     │●>║                                   > cancel <  [ yes, do it ] ║as: 3 ║▐
+     │  ╚══════════════════════════════════════════════════════════════╝══════╝▐
+     │                          the newest backups kept, at least 1. Empty     ▐
+     │                          keeps 7 unless an age is set                   ▐
+     │                          ╭─────────────────────────────────────────────╮▐
+     │   Maximum age (days)     │ 30                                          │▐
+     │                          ╰─────────────────────────────────────────────╯▐
+     │                                                                          
+  »  │● 1 unsaved change                                   [ discard ]  [ save ]

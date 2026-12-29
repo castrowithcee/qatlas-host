@@ -16,7 +16,7 @@ func (m *Model) pageButtons() []kittui.Hint {
 	// The form of a tab page is the page itself and leaves the buttons of its tab while it has no focus.
 	tabPage := m.area == areaSettings && m.formShown() && m.set.form.tabPage()
 	switch {
-	case m.modal != nil, m.doctorShown(), m.clogShown(), m.formShown() && !tabPage, m.formFocused(),
+	case m.modal != nil, m.sidebarOpen(), m.doctorShown(), m.clogShown(), m.formShown() && !tabPage, m.formFocused(),
 		m.input() == kittui.InputText, m.shownBrowser() != nil:
 		return nil
 	case m.area == areaControl:
@@ -48,7 +48,7 @@ func (m *Model) footerHints() []kittui.Hint {
 // the stacks leads nowhere back.
 func (m *Model) withBack(hints []kittui.Hint) []kittui.Hint {
 	covered := m.clogShown() || m.doctorShown() || m.pageFormArea() && m.set.form != nil || m.set.keyOpen || m.stackViewShown()
-	if m.modal != nil || m.area == areaStacks && !covered || tuiparts.KeepBack(hints) {
+	if !m.backActs() || m.modal != nil || m.sidebarOpen() || m.area == areaStacks && !covered || tuiparts.KeepBack(hints) {
 		return hints
 	}
 	at := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actMenu || h.Action == actReload })
@@ -56,6 +56,23 @@ func (m *Model) withBack(hints []kittui.Hint) []kittui.Hint {
 		at = len(hints)
 	}
 	return slices.Insert(hints, at, kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Kind: kittui.HintAlways})
+}
+
+// backActs reports whether the way back does something: on the sidebar only where a view covers the page of the entry.
+func (m *Model) backActs() bool {
+	switch {
+	case !m.onSidebar(), m.sidebarOpen(), m.clogShown(), m.doctorShown(), m.set.keyOpen, m.stackViewShown():
+		return true
+	case m.area == areaContainers:
+		return m.ctv.open || m.adm.open
+	case m.area == areaRuns:
+		return m.log.open
+	case m.proposalsPage():
+		return m.pv.open
+	case m.area == areaControl:
+		return m.ctl.Open()
+	}
+	return m.area == areaDetail
 }
 
 // areaButtons are the actions of the area's own screen, once no page covers it.

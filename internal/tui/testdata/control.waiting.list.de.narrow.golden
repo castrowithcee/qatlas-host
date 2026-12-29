@@ -1,22 +1,22 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
-────────────────────────────────────────────────────────
- Gruppe • Weg • Zurück                 Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│     ⚠ Ein Host hat diese Leitstelle noch nicht       │
-│       zugelassen.                                    │
-│     Seine Ansicht zeigt den nächsten Schritt.        │
-│     [ Neu laden (R) ]                                │
-╰──────────────────────────────────────────────────────╯
-  HOST                 ZUSTAND          SCHLÜSSELTAUSCH 
-  ───────────────────────────────────────────────────── 
-> web.example.org      erreichbar       -               
-  db.example.org:2222  wartet auf Zul…  -               
-  new.example.org      nicht erreichb…  -               
-                                                        
-                                                        
-                                                        
-                                                        
-  Dieser Host stellt jedem Host der Liste alle 5 Minuten
-  per SSH nur feste Lesefragen und ändert von sich aus  
-  nichts.                                               
+◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ Gruppe • Weg • Zurück           Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││     ⚠ Ein Host hat diese Leitstelle noch nicht │
+  ◈  ││       zugelassen.                              │
+  ◷  ││     Seine Ansicht zeigt den nächsten Schritt.  │
+  ▦  ││     [ Neu laden (R) ]                          │
+  ◌  │╰────────────────────────────────────────────────╯
+  ▤  │  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
+ [⌖] │  ─────────────────────────────────────────────── 
+  ⚙  │> web.example.org      erreichb…  -               
+     │  db.example.org:2222  wartet a…  -               
+     │  new.example.org      nicht er…  -               
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │  Dieser Host stellt jedem Host der Liste alle 5  
+     │  Minuten per SSH nur feste Lesefragen und ändert 
+  »  │  von sich aus nichts.                            

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche                                                             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-    Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem Neustart selbst.              
-  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                                                         
-  ─────────────────────────────────────────────                                                                         
-> host-hook  webhook  failed╔═ Benachrichtigungen ═════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Eine Testnachricht über host-hook senden?                  ║                            
-                            ║                                                              ║                            
-                            ║ Eine kurze Nachricht geht einmal an den Kanal, ohne          ║                            
-                            ║ Wiederholung.                                                ║                            
-                            ║                                                              ║                            
-                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │    Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem    
+  ▸ ▣ Sicherheit          │    Neustart selbst.                                                                         
+  ▸ ◈ Backups             │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                              
+  ▸ ◷ Überwachung         │  ─────────────────────────────────────────────                                              
+  ▸ ▦ Software            │> host-hook  webhook  failed      täglich  -                                                 
+  ▸ ◌ Netzwerk            │ ╔═ Benachrichtigungen ═════════════════════════════════════ × ═╗                            
+  ▸ ▤ Deployment          │ ║ ⚠ Eine Testnachricht über host-hook senden?                  ║                            
+  ▾ ⚙ Einstellungen       │ ║                                                              ║                            
+        Allgemein         │ ║ Eine kurze Nachricht geht einmal an den Kanal, ohne          ║                            
+        Zeitplan          │ ║ Wiederholung.                                                ║                            
+       [Host-Kanäle]      │ ║                                                              ║                            
+        Speicher          │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Bereiche          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

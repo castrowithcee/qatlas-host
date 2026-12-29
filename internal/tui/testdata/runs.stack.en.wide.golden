@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- back to before update • service log • all stacks • log • search • stack detail • menu • reload • back • actions • help 
-  Runs of demo-stack only. f shows all stacks.                                                                          
-  STACK       STARTED      RESULT     TRIGGER  DURATION  RUN                        TAG                                 
-  ─────────────────────────────────────────────────────────────────────────────────────                                 
-> demo-stack  10-30 14:02  succeeded  update   48s       20261030T140200Z-0000000c  -                                   
-  demo-stack  10-29 02:00  failed     poll     850ms     20261029T020000Z-00000010  -                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ back to before update • service log • all stacks • log • search • back       actions • help 
+  ▸ ◎ Host               ▐│  Runs of demo-stack only. f shows all stacks.                                               
+  ▸ ▣ Security           ▐│  STACK       STARTED      RESULT     TRIGGER  DURATION  RUN                        TAG      
+  ▸ ◈ Backups            ▐│  ─────────────────────────────────────────────────────────────────────────────────────      
+  ▸ ◷ Monitoring         ▐│> demo-stack  10-30 14:02  succeeded  update   48s       20261030T140200Z-0000000c  -        
+  ▸ ▦ Software           ▐│  demo-stack  10-29 02:00  failed     poll     850ms     20261029T020000Z-00000010  -        
+  ▸ ◌ Network            ▕│                                                                                             
+  ▾ ▤ Deployment         ▕│                                                                                             
+        Stacks           ▕│                                                                                             
+        Changes          ▕│                                                                                             
+       [Runs]            ▕│                                                                                             
+  « Collapse              │                                                                                             

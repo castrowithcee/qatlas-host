@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Schritt 13 von 18: Offene Ports der Firewall                                                                          
-  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein Port wird geschlossen, und dein SSH-Zugang      
-  bleibt.                                                                                                               
-                                                                                                                        
-  Mache besser zuerst diese Schritte:                                                                                   
-    Aufträge, eigene Units und Systemwerte                                                                              
-    Stacks mit ihren Daten                                                                                              
-  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                                                   
-                                                                                                                        
-          EINTRAG           ╔═ Schritt wiederherstellen ═══════════════════════════════ × ═╗                            
-          ──────────────────║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║                            
-  ▾ Ports                   ║   wiederherstellen?                                          ║                            
->     [x] 443/tcp  web of th║                                                              ║                            
-  ▾ Schon hier, bleibt unver║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║                            
-      [ ] 80/tcp            ║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║                            
-                            ║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║                            
-                            ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║                            
-                            ║   json --confirm                                             ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  war auf dem alten Server offen                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schritt 13 von 18: Offene Ports der Firewall                                               
+  ▸ ▣ Sicherheit          │  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein Port wird            
+  ▾ ◈ Backups             │  geschlossen, und dein SSH-Zugang bleibt.                                                   
+        Ziele             │                                                                                             
+        Regelmäßiges Bac… │  Mache besser zuerst diese Schritte:                                                        
+       [Host wiederhers…] │    Aufträge, eigene Units und Systemwerte                                                   
+  ▸ ◷ Überwachung         │    Stacks mit ihren Daten                                                                   
+  ▸ ▦ Software            │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │          EINTRAG                        GUT ZU WISSEN                                       
+  ▸ ⚙ Einstellungen       │          ─────────────────────────────────────────────────────────────                      
+                          │ ╔═ Schritt wiederherstellen ═══════════════════════════════ × ═╗                            
+                          │>║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║ offen                      
+                          │ ║   wiederherstellen?                                          ║                            
+                          │ ║                                                              ║                            
+                          │ ║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║                            
+                          │ ║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║                            
+                          │ ║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║                            
+                          │ ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║                            
+                          │ ║   json --confirm                                             ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │  war auf dem alten Server offen                                                             

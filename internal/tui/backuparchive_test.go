@@ -87,7 +87,7 @@ func TestRegularBackupExportAsksWithTheFileAndSaysWhatTheArchiveHolds(t *testing
 
 func TestRegularBackupImportShowsWhatTheArchiveHoldsThenAsksTheRestore(t *testing.T) {
 	file := testArchive(t, "etc/hosts", "srv/app/a")
-	m, f := regularModel(t, i18n.English, wideWidth, 40, regularOn())
+	m, f := regularModel(t, i18n.English, pageWidth, 40, regularOn())
 	standInArchive(t, m, nil)
 	f.report = appliedReport(hostchange.ActionBackupImportFiles)
 	send(m, "I")

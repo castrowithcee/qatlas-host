@@ -56,7 +56,7 @@ func TestWindowPageWithOneInstanceStaysPlainWithItsOrigin(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toWindow...)
 	screen := m.render()
-	if !strings.Contains(screen, "Maintenance window") || strings.Contains(screen, "Instance:") || strings.Contains(screen, "own window ─") {
+	if m.set.page != pageWindow || strings.Contains(screen, "Instance:") || strings.Contains(screen, "own window ─") {
 		t.Fatalf("not a plain page:\n%s", screen)
 	}
 }

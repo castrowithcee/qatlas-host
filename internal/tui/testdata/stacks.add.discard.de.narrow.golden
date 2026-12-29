@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  Stack-Ordner hinzufügen                               
-                                                        
-         ╔════════════════════════════════════════════╗ 
-> ╔═ Änderungen verwerfen ═══════════════════════ × ═╗║ 
-  ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║╝ 
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Stack-Ordner hinzufügen                         
+  ▣  │                                                  
+  ◈  │         ╔══════════════════════════════════════╗ 
+  ◷  │> Ordner ║ /srv/stacks-example_                 ║ 
+  ▦  │         ╚══════════════════════════════════════╝ 
+  ╔═ Änderungen verwerfen ═══════════════════════ × ═╗r 
+ [║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║  
+  ║                                                  ║╮ 
+  ║ Die Änderungen, die Sie hier gemacht haben,      ║│ 
+  ║ gehen verloren.                                  ║╯ 
   ║                                                  ║  
-  ║ Die Änderungen, die Sie hier gemacht haben,      ║  
-  ║ gehen verloren.                                  ║╮ 
-  ║                                                  ║│ 
-  ║                 > abbrechen <  [!ja, ausführen ] ║╯ 
+  ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │● noch nicht gespeichert                          
+  »  │                      [ Verwerfen ]  [ speichern ]

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  ‹+2 Or╔═ Host ändern ════════════════════════════════════════════ × ═╗ Profile
-────────║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: lesen,     ║────────
-        ║   gültig für 1h)?                                            ║• Hilfe 
-  KENNUN║                                                              ║IFF     
-  ──────║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║─────── 
-> office║ öffentlichen Teil in /var/lib/qhost-                         ║9:30:00 
-  lab   ║ control/.ssh/authorized_keys ein, mit einer Endzeit, die SSH ║        
-        ║ durchsetzt, und einem Befehl, der nur den dauerhaften        ║        
-        ║ Schlüssel der Leitstelle anmelden kann. Das Token mit dem    ║        
-        ║ privaten Teil erscheint einmal auf dem nächsten Bildschirm   ║        
-        ║ und wird nirgends gespeichert. Der Reiter Änderungen nimmt   ║        
-        ║ die Einladung zurück. Die Leitstelle kann außerdem die       ║        
-        ║ Schlüssel der Backups dieses Hosts verwahren, jeden so       ║        
-        ║ verschlüsselt, dass nur sie ihn liest. Koppelt sie ohne      ║        
-        ║ dies, bleibt sie ohne die Schlüssel.                         ║        
-        ║ $ sudo qhost control invite --confirm --output json          ║        
-        ║   --expires=1h --id=camp --keep-backup-keys=true             ║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [ ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Leitstellen                  ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗• Hilfe 
+ [◎] │  ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: lesen,     ║IFF     
+  ▣  │  ║   gültig für 1h)?                                            ║─────── 
+  ◈  │> ║                                                              ║9:30:00 
+  ◷  │  ║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║        
+  ▦  │  ║ öffentlichen Teil in /var/lib/qhost-                         ║        
+  ◌  │  ║ control/.ssh/authorized_keys ein, mit einer Endzeit, die SSH ║        
+  ▤  │  ║ durchsetzt, und einem Befehl, der nur den dauerhaften        ║        
+  ⚙  │  ║ Schlüssel der Leitstelle anmelden kann. Das Token mit dem    ║        
+     │  ║ privaten Teil erscheint einmal auf dem nächsten Bildschirm   ║        
+     │  ║ und wird nirgends gespeichert. Die Seite Änderungen nimmt    ║        
+     │  ║ die Einladung zurück. Die Leitstelle kann außerdem die       ║        
+     │  ║ Schlüssel der Backups dieses Hosts verwahren, jeden so       ║        
+     │  ║ verschlüsselt, dass nur sie ihn liest. Koppelt sie ohne      ║        
+     │  ║ dies, bleibt sie ohne die Schlüssel.                         ║        
+     │  ║ $ sudo qhost control invite --confirm --output json          ║        
+     │  ║   --expires=1h --id=camp --keep-backup-keys=true             ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+  »  │                                                                          

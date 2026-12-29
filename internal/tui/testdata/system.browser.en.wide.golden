@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups  (Folders)  Proposals   Changes   Log   Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- edit • new • rename • copy • delete • permissions • open • search • menu • reload • quit • back         actions • help 
-  root / etc                                                                                                            
-  NAME                         SIZE  MODIFIED          RIGHTS     OWNER                                                 
-  ─────────────────────────────────────────────────────────────────────                                                 
-> demo-app/                          2026-11-02 09:00  rwxr-xr-x  root                                                  
-  hosts                        20 B  2026-11-02 09:00  rw-r--r--  root                                                  
-  motd -> /srv/media/motd.txt        2026-11-02 09:00  rwxrwxrwx  root                                                  
-  secret-demo                  21 B  2026-11-02 09:00  rw-------  root                                                  
-  vault-demo/                        2026-11-02 09:00  rwx------  root                                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ edit • new • rename • copy • delete • permissions • open • search • back     actions • help 
+  ▾ ◎ Host                │  root / etc                                                                                 
+        Users             │  NAME                         SIZE  MODIFIED          RIGHTS     OWNER                      
+        Groups            │  ─────────────────────────────────────────────────────────────────────                      
+       [Folders]          │> demo-app/                          2026-11-02 09:00  rwxr-xr-x  root                       
+        Proposals         │  hosts                        20 B  2026-11-02 09:00  rw-r--r--  root                       
+        Changes           │  motd -> /srv/media/motd.txt        2026-11-02 09:00  rwxrwxrwx  root                       
+        Log               │  secret-demo                  21 B  2026-11-02 09:00  rw-------  root                       
+        Updates           │  vault-demo/                        2026-11-02 09:00  rwx------  root                       
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -16,7 +16,7 @@ Dieses Formular legt fest, was ein Backup des Stacks sichert und wie lange Backu
 - Aufbewahren (Anzahl): so viele neueste Backups bleiben, mindestens 1. Höchstalter (Tage): ältere Backups werden entfernt, mindestens 1.
 - {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
 - {yes} committet die neuen Einstellungen im Stack-Ordner und pusht, wo der Ordner ein Remote hat. {no} oder {enter} bricht ab.
-- {back} verwirft die Änderungen und führt zur Unterreiter-Zeile. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
+- {back} verwirft die Änderungen und führt zur Seitenleiste. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
 - In einem Editor fügt {new} einen Eintrag hinzu, {edit} ändert den unter dem Cursor, {delete} entfernt ihn und {back} schließt den Editor. Beim Befehl verschieben {moveup} und {movedown} den Eintrag. {save} übernimmt einen Eintrag und {back} verwirft ihn.
 
 Ein Stack ohne Backup-Einstellung startet mit dem Standard vorbelegt, markiert durch einen Hinweis über den Feldern. Das Speichern legt ihn als eigene Einstellung des Stacks ab.

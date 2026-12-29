@@ -442,7 +442,7 @@ func (m *View) Footer(common []kittui.Hint) []kittui.Hint {
 	return tuiparts.ListHints(m.list, len(m.byID), tuiparts.TextKeyDetails, append(hints, common...))
 }
 
-// Scroll moves the open view by a scroll key; it leads to the tab line from the top.
+// Scroll moves the open view by a scroll key; it leads to the sidebar from the top.
 func (m *View) Scroll(id kittui.ActionID) {
 	at := &m.scroll
 	if u := m.mv; u != nil {

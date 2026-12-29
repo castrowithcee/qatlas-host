@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche                                                             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Tresor öffnen                                                                                                         
-                                                                                                                        
-                                          ╭───────────────────────────────────────────────────────────────────────────╮ 
-  Öffnen mit                              │ Wiederherstellungsschlüssel                                             ▾ │ 
-                                          ╰───────────────────────────────────────────────────────────────────────────╯ 
-                                          ╔═══════════════════════════════════════════════════════════════════════════╗ 
-> Passphrase oder                         ║ ••••••••••••••••••••••••_                                                 ║ 
-  Wiederherstellungsschlüssel             ║                                                                           ║ 
-                                          ╚═══════════════════════════════════════════════════════════════════════════╝ 
-                                          verborgen, hier eingefügt und nie auf dem Server gespeichert                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Tresor öffnen                                                                              
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                                 ╭─────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Öffnen mit                     │ Wiederherstellungsschlüssel                           ▾ │ 
+  ▸ ▦ Software            │                                 ╰─────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │                                 ╔═════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Passphrase oder                ║ ••••••••••••••••••••••••_                               ║ 
+  ▾ ⚙ Einstellungen       │  Wiederherstellungsschlüssel    ║                                                         ║ 
+        Allgemein         │                                 ╚═════════════════════════════════════════════════════════╝ 
+        Zeitplan          │                                 verborgen, hier eingefügt und nie auf dem Server            
+       [Host-Kanäle]      │                                 gespeichert                                                 
+        Speicher          │                                                                                             
+        Bereiche          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

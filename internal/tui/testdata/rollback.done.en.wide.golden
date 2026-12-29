@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                                                     
-  ──────────────────────────╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
-  web-shop     10-30 15:00  ║ Stack demo-stack is back on the versions before the update   ║                            
-> demo-stack   10-30 14:02  ║ run 20261030T140200Z-0000000c.                               ║                            
-  web-shop     10-30 12:00  ║                                                              ║                            
-  photo-album  10-29 03:10  ║ Versions: APP_VERSION 2.0.0 -> 1.9.0                         ║                            
-  demo-stack   10-29 02:00  ║ The stack is pinned on these versions: the maintenance       ║                            
-  mail-relay   10-28 03:10  ║ window, the update check and webhooks leave it alone.        ║                            
-  wiki         10-27 03:10  ║ Release it with unpin in Stacks.                             ║                            
-                            ║                                                              ║                            
-                            ║                                                    > close < ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
+  ▸ ▣ Security            │  ───────────────────────────────────────────────────────────────────────────────────────    
+  ▸ ◈ Backups             │  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
+  ▸ ◷ Monitoring          │>╔═ Done ═══════════════════════════════════════════════════ × ═╗0261030T140200Z-0000000c    
+  ▸ ▦ Software            │ ║ Stack demo-stack is back on the versions before the update   ║0261030T120000Z-0000000d    
+  ▸ ◌ Network             │ ║ run 20261030T140200Z-0000000c.                               ║0261029T031000Z-0000000a    
+  ▾ ▤ Deployment          │ ║                                                              ║0261029T020000Z-00000010    
+        Stacks            │ ║ Versions: APP_VERSION 2.0.0 -> 1.9.0                         ║0261028T031000Z-0000000e    
+        Changes           │ ║ The stack is pinned on these versions: the maintenance       ║0261027T031000Z-0000000f    
+       [Runs]             │ ║ window, the update check and webhooks leave it alone.        ║                            
+        Containers        │ ║ Release it with unpin in Stacks.                             ║                            
+        Proposals         │ ║                                                              ║                            
+        Credentials       │ ║                                                    > close < ║                            
+        Maintenance wind… │ ╚══════════════════════════════════════════════════════════════╝                            
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

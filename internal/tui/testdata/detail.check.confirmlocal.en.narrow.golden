@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   Update rules   Backup   Compose   ▸Check                          
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-  Check of a stack                                                              
-        ╔═ Check of a stack ═══════════════════════════════════════ × ═╗        
-  Check ║ ⚠ Save the check of the stack demo-stack?                    ║stay as 
-  they a║                                                              ║        
-        ║ A commit with the new settings is created in the local stack ║        
-        ║ folder. The check acts on the next deployment, the           ║══════╗▐
-●> Conta║ comparison on the next promotion.                            ║s: on ║▐
-        ║ check.containers: true -> false                              ║══════╝▐
-        ║                                                              ║ all   ▕
-        ║                                   > cancel <  [ yes, do it ] ║       ▕
-        ╚══════════════════════════════════════════════════════════════╝──────╮▕
-   HTTP check                 │ on                                          ▾ │▕
-                              ╰───────────────────────────────────────────────╯▕
-                              ╭───────────────────────────────────────────────╮▕
-   Address (URL)              │ http://localhost:8080/health                  │▕
-                              ╰───────────────────────────────────────────────╯▕
-                                                                                
-● 1 unsaved change                                         [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check          ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  Check of a stack                                                        
+  ▣  │                                                                          
+  ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
+  ◷  │  stay as they are.                                                       
+  ▦  │  ╔═ Check of a stack ═══════════════════════════════════════ × ═╗        
+  ◌  │  ║ ⚠ Save the check of the stack demo-stack?                    ║══════╗▐
+ [▤] │●>║                                                              ║s: on ║▐
+  ⚙  │  ║ A commit with the new settings is created in the local stack ║══════╝▐
+     │  ║ folder. The check acts on the next deployment, the           ║hile   ▐
+     │  ║ comparison on the next promotion.                            ║       ▐
+     │  ║ check.containers: true -> false                              ║──────╮▕
+     │  ║                                                              ║    ▾ │▕
+     │  ║                                   > cancel <  [ yes, do it ] ║──────╯▕
+     │  ╚══════════════════════════════════════════════════════════════╝──────╮▕
+     │   Address (URL)            │ http://localhost:8080/health              │▕
+     │                            ╰───────────────────────────────────────────╯▕
+     │                            ╭───────────────────────────────────────────╮▕
+     │   Service                  │ empty                                     │▕
+     │                            ╰───────────────────────────────────────────╯▕
+     │                                                                          
+  »  │● 1 unsaved change                                   [ discard ]  [ save ]

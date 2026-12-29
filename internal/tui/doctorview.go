@@ -71,7 +71,7 @@ func (m *Model) doctorConfirming() bool { return m.doctorShown() && m.dv.view.Co
 // coverInput is the input focus of a view that covers the area: a container log, the findings or a form of the
 // Backups, the Security or the Control area, and of the pages with an input of their own.
 func (m *Model) coverInput() (kittui.InputFocus, bool) {
-	if m.msgs.window != nil {
+	if m.msgs.window != nil || m.sidebarOpen() {
 		return kittui.InputNavigation, true
 	}
 	switch {
@@ -198,7 +198,7 @@ func (m *Model) doctorKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	case actBack:
 		m.dv.open = false
 	case actUp:
-		m.setZone(kittui.ZoneTabs)
+		m.setZone(kittui.ZoneSidebar)
 	}
 	return nil, true
 }

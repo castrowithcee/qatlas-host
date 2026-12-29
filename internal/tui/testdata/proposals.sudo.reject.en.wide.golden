@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Reject a proposal                                                                                                     
-                                                                                                                        
-         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> reason ║ not this host_                                                                                             ║ 
-         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-         optional, at most 300 characters. The submitter reads it with qhost proposal show                              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Reject a proposal ══════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Reject proposal p-0005?                                    ║                            
-                            ║                                                              ║                            
-                            ║ The proposal is closed as rejected and nothing on the host   ║                            
-                            ║ changes. The reason, if you give one, is shown to the        ║                            
-                            ║ submitter.                                                   ║                            
-                            ║ $ sudo qhost proposal reject p-0005 --reason 'not this host' ║                            
-                            ║   --output json                                              ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Reject a proposal                                                                          
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Monitoring          │> reason ║ not this host_                                                                  ║ 
+  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Network             │         optional, at most 300 characters. The submitter reads it with qhost proposal show   
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+       [Proposals]        │ ╔═ Reject a proposal ══════════════════════════════════════ × ═╗                            
+        Credentials       │ ║ ⚠ Reject proposal p-0005?                                    ║                            
+        Maintenance wind… │ ║                                                              ║                            
+        Notifications     │ ║ The proposal is closed as rejected and nothing on the host   ║                            
+        Webhooks          │ ║ changes. The reason, if you give one, is shown to the        ║                            
+        Backups           │ ║ submitter.                                                   ║                            
+        Limits            │ ║ $ sudo qhost proposal reject p-0005 --reason 'not this host' ║                            
+  ▸ ⚙ Settings            │ ║   --output json                                              ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

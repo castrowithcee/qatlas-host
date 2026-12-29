@@ -2,36 +2,103 @@
 # Helpers of the e2e scenario for the terminal interface driven in a tmux pane.
 # Sourced by run.sh; defines only functions and constants.
 
-# The terminal interface is driven in a tmux pane of the administrator, 120 columns by 40 rows. The command
-# keeps the pane after qhost ends, so the exit code can be read from the screen.
-# The icons of the tab line in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
+# The terminal interface is driven in a tmux pane of the administrator, whose content has 120 columns by 40 rows beside
+# the sidebar. The command keeps the pane after qhost ends, so the exit code can be read from the screen.
+# The icons of the main points in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
 # stands before the name.
 tui_icon_overview='◉'
-tui_icon_host='◎'
-tui_icon_security='▣'
-tui_icon_backups='◈'
-tui_icon_monitoring='◷'
-tui_icon_software='▦'
-tui_icon_network='◌'
 tui_icon_deployment='▤'
-tui_icon_platform='⚙'
 
-# tui_line_click clicks the text $2 on the line $1 rows under the main point line (0 is that line, 1 the sub-tab
-# line, 2 the section line of the stack detail); the usage line may stand between the header and the main point
-# line. $3 names the line in the failure. Columns count as in tui_click.
-tui_line_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$2" -v d="$1" '
-		!n && /Overview|Übersicht/ { n = NR }
-		n && NR == n + d { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }')
-	[ -n "$cell" ] || fail "cannot click the $3 '$2', it is not on its line: $(tui_screen)"
-	set -- $cell
-	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+# tui_side_columns are the columns of the sidebar with its names and of the line beside it, in the default width.
+tui_side_columns=27
+
+# tui_awk is the awk code that parts a line of the screen, for LC_ALL=C and one line after the other: part() sets left
+# to the cells of the sidebar, right to the content beside it and off to the columns before right. The rule under the
+# header tells where the sidebar ends, also for the strip it collapses to. The lines up to that rule, those that a
+# window lies over up to the sidebar, and a screen without a sidebar are right as a whole.
+tui_awk='
+	function part(    i, n) {
+		left = ""; right = $0; off = 0
+		if (!side) {
+			if (NR <= 4 && match($0, /^(─)+┬/)) side = RLENGTH / 3
+			return
+		}
+		if (match($0, /^(─)+┴/)) { side = 0; return }
+		for (i = 1; i <= length($0); i++) if (substr($0, i, 1) !~ /[\200-\277]/ && ++n == side) break
+		if (substr($0, i, 3) !~ /│|║/ || substr($0, 1, i - 1) ~ /│|║|╭|╮|╰|╯|╔|╗|╚|╝/) return
+		left = substr($0, 1, i - 1); right = substr($0, i + 3); off = side
+	}
+	function cells(s) { gsub(/[\200-\277]/, "", s); return length(s) }'
+
+# tui_side prints the lines of the sidebar, nothing where none stands.
+tui_side() {
+	tui_full | LC_ALL=C awk "$tui_awk"' { part() } off { print left }'
+}
+
+# tui_side_has tells whether the sidebar shows the text $1.
+tui_side_has() {
+	tui_side | grep -qF -- "$1"
+}
+
+# tui_side_focused tells whether the sidebar has the focus, which draws its mark '>' before a row.
+tui_side_focused() {
+	tui_side | grep -q '^>'
+}
+
+# tui_side_marked tells whether the marked row of the sidebar on the input is the main point $1.
+tui_side_marked() {
+	grep -qE "^> (▾|▸| ) [^ ]+ $1 *(▐|▕)?\$"
+}
+
+# tui_side_click clicks the entry $2 of the sidebar, whose kind $1 is main, page or section; a page and a section stand
+# below the main point that is open. The count of open proposals after a name is left out, and a name that is too long
+# for the sidebar ends with an ellipsis.
+tui_side_click() {
+	cell=$(tui_full | LC_ALL=C awk -v kind="$1" -v name="$2" "$tui_awk"'
+		{ part() }
+		!off { next }
+		{
+			s = substr(left, 2)
+			sub(/ *(▐|▕)? *$/, "", s)
+			match(s, /^ */)
+			at = 1 + RLENGTH
+			# Without colour the current entry stands in brackets, the first one in place of a blank.
+			if (sub(/\]$/, "", s) && sub(/\[/, " ", s) && at > 4) at++
+			depth = at == 8 ? "page" : at == 10 ? "section" : "main"
+			if (depth == "main") {
+				if (s !~ /^ (▾|▸| ) [^ ]+ /) next
+				match(s, /^ (▾|▸| ) [^ ]+ /)
+				at = 1 + cells(substr(s, 1, RLENGTH)); s = substr(s, RLENGTH + 1)
+			} else s = substr(s, at)
+			sub(/ \([0-9]+\)$/, "", s)
+			same = s == name
+			if (sub(/…$/, "", s)) same = index(name, s) == 1
+			if (depth == kind && same) { print at + 1, NR; exit }
+		}')
+	[ -n "$cell" ] || fail "cannot click the $1 '$2', it is not in the sidebar: $(tui_full)"
+	tui_press $cell
 	sleep 0.4
 }
 
-# tui_subtab_click clicks the text $1 on the sub-tab line, the line under the main point line. $2 names it.
-tui_subtab_click() {
-	tui_line_click 1 "$1" "$2"
+# tui_press presses and releases the left mouse button in the column $1 of the row $2, as a terminal reports it (SGR,
+# 1-based).
+tui_press() {
+	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+}
+
+# tui_started waits until the interface stands with its sidebar.
+tui_started() {
+	tui_wait "$tui_icon_overview Overview" 30 tui_side_has
+}
+
+# tui_into_list leads the focus from the sidebar to the first row of the list beside it, and changes nothing while the
+# list has the focus: a step that closed a view or left a search may leave it in either.
+tui_into_list() {
+	tui_side_focused || return 0
+	tui_send Tab
+	sleep 0.3
+	tui_send Home
+	sleep 0.3
 }
 
 # tui_area_marked tells whether the marked row of the open menu holds the area title matched by the pattern $1; the
@@ -52,28 +119,28 @@ tui_menu_open() {
 	tui_screen | grep -qE 'All areas|Alle Bereiche'
 }
 
-# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, overview/proposals, security,
+# tui_place sets the title of the main point and of the page of the place $1, which is overview, overview/proposals, security,
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
 # groups, folders, proposals, changes, log, updates, stations, services or profiles; monitoring/ usage, logs or
 # resources; deployment/ stacks, changes, runs, containers, proposals, creds, window, notify, hooks, backups or limits;
-# platform/ general, schedule, hostnotify, storage or areas. The titles are those of the language on the screen: the main point line shows
-# Übersicht in German.
+# platform/ general, schedule, hostnotify, storage or areas. The titles are those of the language on the screen: the sidebar
+# shows Übersicht in German.
 tui_place() {
 	tp_de=
-	tui_has Übersicht && tp_de=1
+	tui_side_has Übersicht && tp_de=1
 	tp_page=${1#*/}
 	case $1 in
-	overview | overview/*) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' ;;
-	security) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' tp_page= ;;
-	security/anomalies) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' ;;
-	backups/*) tp_icon=$tui_icon_backups tp_title=Backups ;;
-	software) tp_icon=$tui_icon_software tp_title=Software tp_page= ;;
-	network) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' tp_page= ;;
-	network/addresses) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' ;;
-	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
-	monitoring/*) tp_icon=$tui_icon_monitoring tp_title='Monitoring|Überwachung' ;;
-	deployment/*) tp_icon=$tui_icon_deployment tp_title=Deployment ;;
-	platform/*) tp_icon=$tui_icon_platform tp_title='Settings|Einstellungen' ;;
+	overview | overview/*) tp_title='Overview|Übersicht' ;;
+	security) tp_title='Security|Sicherheit' tp_page= ;;
+	security/anomalies) tp_title='Security|Sicherheit' ;;
+	backups/*) tp_title=Backups ;;
+	software) tp_title=Software tp_page= ;;
+	network) tp_title='Network|Netzwerk' tp_page= ;;
+	network/addresses) tp_title='Network|Netzwerk' ;;
+	host/*) tp_title=Host ;;
+	monitoring/*) tp_title='Monitoring|Überwachung' ;;
+	deployment/*) tp_title=Deployment ;;
+	platform/*) tp_title='Settings|Einstellungen' ;;
 	*) fail "tui_place: unknown place '$1'" ;;
 	esac
 	case $1 in
@@ -120,22 +187,21 @@ tui_place() {
 	fi
 }
 
-# tui_area opens the place $1, see tui_place, by clicks on the main point line and the sub-tab line and leads the
-# focus into the content. A main point opens on the sub-tab it showed last, so the click on the sub-tab follows
-# at once. In the stack detail the click leaves the detail.
+# tui_area opens the place $1, see tui_place, by clicks on the main point and on the page in the sidebar and leads the
+# focus into the content. A main point opens on the page it showed last, so the click on the page follows at once. In
+# the stack detail the click leaves the detail.
 tui_area() {
 	tui_place "$1"
-	tui_tab_click "$tp_click_title"
-	# The sub-tab line below is that of the old main point until the click has drawn the new one. The active tab
-	# is marked by its style alone, so the line under the main point line tells which main point is shown.
-	tui_wait "${1%%/*}" 10 tui_main_shown
-	[ -z "$tp_page" ] || tui_subtab_click "$tp_click_sub" sub-tab
-	tui_send Down
+	tui_side_click main "$tp_click_title"
+	# The entries below are those of the old main point until the click has drawn the new one.
+	tui_wait "$tp_click_title" 10 tui_main_shown
+	[ -z "$tp_page" ] || tui_side_click page "$tp_click_sub"
+	tui_send Tab
 	sleep 0.3
 }
 
 # tui_page_shown tells whether the page $1 (containers, stacks or the changes of Deployment) is shown, by the head row
-# of its list in either language: the selected sub-tab is marked by its style alone. Without a change the page of the
+# of its list in either language: the sidebar marks the page by its style alone. Without a change the page of the
 # changes has no list but a sentence.
 tui_page_shown() {
 	case $1 in
@@ -146,41 +212,13 @@ tui_page_shown() {
 	esac
 }
 
-# tui_main_shown tells whether the main point $1 (overview, host, security, monitoring, deployment, backups or platform; any
-# other has no sub-tab line) is shown, by the line under the main point line: the sub-tab line of that main point,
-# which names its first two pages, or the rule under the main point line where the main point has no sub-tabs.
+# tui_main_shown tells whether the main point $1 is shown: it alone has its pages open below it in the sidebar.
 tui_main_shown() {
-	case $1 in
-	overview) tm_want='(Overview|Übersicht) .*(Proposals|Vorschläge)' ;;
-	host) tm_want='(Users|Benutzer) .*(Groups|Gruppen)' ;;
-	security) tm_want='SSH .*Firewall' ;;
-	monitoring) tm_want='Logs .*(Alerts|Alarme)' ;;
-	deployment) tm_want='Stacks.*(Runs|Läufe)' ;;
-	backups) tm_want='(Targets|Ziele) .*(Regular backup|Regelmäßiges Backup)' ;;
-	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
-	software) tm_want='(Recipes|Rezepte) .*(Routes|Routen)' ;;
-	network) tm_want='VPN .*(Addresses|Adressen)' ;;
-	*) tm_want='^─' ;;
-	esac
-	tui_screen | awk '!n && /Overview|Übersicht/ { n = NR; next } n { print; exit }' |
-		sed 's/^ *//' | grep -qE "$tm_want"
-}
-
-# tui_tab_click clicks the main point whose title is $1, on its first letter. The main point line is found by the
-# title of the overview, not its icon, here and in tui_line_click and tui_main_shown, as a main point line that is
-# too wide drops its icons, which the German one does with Network shown at 120 columns.
-tui_tab_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$1" '
-		!n && /Overview|Übersicht/ { n = NR }
-		n && NR == n { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }')
-	[ -n "$cell" ] || fail "cannot click the main point '$1', it is not on the main point line: $(tui_screen)"
-	set -- $cell
-	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
-	sleep 0.4
+	tui_side | grep -qE "^[> ] ▾ [^ ]+[ [](${1})[] ]"
 }
 
 # tui_area_menu opens the place $1, see tui_place, from the menu: m opens it, Home goes to its first row and Down
-# walks to the title of the main point and then to the title of the sub-tab below it, both unfolded in the menu.
+# walks to the title of the main point and then to the title of the page below it, both unfolded in the menu.
 # Enter chooses it. The menu must be gone afterwards, and the focus ends in the content. The detail of a stack
 # shows its sections for the Stacks entry, so the detail is left with Escape before.
 tui_area_menu() {
@@ -201,7 +239,7 @@ tui_area_menu() {
 	if [ -n "$tp_page" ]; then
 		tui_send Down
 		sleep 0.3
-		tui_walk_down "the sub-tab $1 in the menu" tui_area_marked "$tp_sub"
+		tui_walk_down "the page $1 in the menu" tui_area_marked "$tp_sub"
 	fi
 	tui_send Enter
 	i=0
@@ -210,29 +248,41 @@ tui_area_menu() {
 		[ "$i" -lt 20 ] || fail "the menu stays open after the choice of $1: $(tui_screen)"
 		sleep 0.25
 	done
-	# The choice leaves the focus on the main point line or the sub-tab line; down leads it into the content.
-	tui_send Down
+	# The choice leaves the focus on the sidebar.
+	tui_send Tab
 	sleep 0.3
 }
 
-# tui_page clicks the sub-tab $1 of the main point that is open and leads the focus into its content.
+# tui_page clicks the page $1 of the main point that is open and leads the focus into its content.
 tui_page() {
-	tui_subtab_click "$1" sub-tab
-	tui_send Down
+	tui_side_click page "$1"
+	tui_send Tab
 	sleep 0.3
 }
 
-# tui_tmux runs tmux as the user of the interface. tmux 3.2 of Rocky Linux 9 gives a detached session 80 columns
-# whatever new-session asks for, so a session started as 'new-session -d -s qdtui -x <columns> -y <rows>' is sized again.
+# tui_tmux runs tmux as the user of the interface. A session is started as 'new-session -d -s qdtui -x <columns> -y <rows>'
+# and gets the columns of the sidebar on top, so the columns are those of the content. tmux 3.2 of Rocky Linux 9 gives a
+# detached session 80 columns whatever new-session asks for, so it is sized again.
 tui_tmux() {
-	docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui "$@" || return
-	[ "$1" != new-session ] || docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui resize-window -t qdtui -x "$6" -y "$8"
+	if [ "$1" != new-session ]; then
+		docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui "$@"
+		return
+	fi
+	tui_x=$(($6 + tui_side_columns)) tui_y=$8
+	shift 8
+	docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui new-session -d -s qdtui -x "$tui_x" -y "$tui_y" "$@" || return
+	docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui resize-window -t qdtui -x "$tui_x" -y "$tui_y"
 }
 
-# tui_screen prints the screen and appends it to the capture log, which the first-setup section searches for
+# tui_full prints the whole screen and appends it to the capture log, which the first-setup section searches for
 # masked values at its end.
-tui_screen() {
+tui_full() {
 	tui_tmux capture-pane -p -t qdtui | tee -a "${tui_log:-/dev/null}" 2>/dev/null
+}
+
+# tui_screen prints the screen without the sidebar: the header and beside the sidebar the content, line by line.
+tui_screen() {
+	tui_full | LC_ALL=C awk "$tui_awk"' { part(); print right }'
 }
 
 # tui_send sends Escape as its CSI u sequence: a lone ESC byte waits for a following key and merges with it into
@@ -314,11 +364,6 @@ tui_has_action() {
 		grep -qE -- "(^ |• |\[[ !]|> )($1)( •|  | \]| <|\$)"
 }
 
-# tui_tabs_focused tells whether the main point line has the focus, which marks its start with '>'.
-tui_tabs_focused() {
-	tui_screen | grep -m 1 -E 'Overview|Übersicht' | grep -q '^>'
-}
-
 # tui_next_choice and tui_prev_choice take the next or the previous value of the focused choice field from its list,
 # which opens on the value in force and does not wrap. The arrows left and right change no choice.
 tui_next_choice() {
@@ -345,11 +390,9 @@ tui_keep_engine() {
 	tui_send C-s
 }
 
-# tui_cursor_on_screen tells whether a list draws its cursor row; a list draws none while a line above it has the
-# focus. Only the rows under the rule below the navigation lines count: a navigation line with the focus starts
-# with the same mark.
+# tui_cursor_on_screen tells whether a list draws its cursor row; a list draws none while the sidebar has the focus.
 tui_cursor_on_screen() {
-	tui_screen | awk '!r && /^─/ { r = 1; next } r' | grep -qE '(^|[│║] )> '
+	tui_screen | grep -qE '(^|[│║] )> '
 }
 
 # tui_cursor_shown waits up to ten seconds for the cursor row of a list.
@@ -387,22 +430,23 @@ tui_wait_action() {
 }
 
 # tui_walk_down presses Down until the command $2..., which reads the screen on its input, succeeds; $1 names the
-# target in the failure. The cursor rows count with their screen lines, so rows of the same text stay apart. After
-# each key it waits up to two seconds for them to change, as a pending redraw cannot be told from the end of the list
-# otherwise. The end of the list ends the walk with a failure, and so do cursor rows seen twice: a list that wraps.
+# target in the failure. The screen is that of the function in tui_walk_on, by default the content. The cursor rows
+# count with their screen lines, so rows of the same text stay apart. After each key it waits up to two seconds for
+# them to change, as a pending redraw cannot be told from the end of the list otherwise. The end of the list ends the
+# walk with a failure, and so do cursor rows seen twice: a list that wraps.
 tui_walk_down() {
 	tw_target=$1
 	shift
 	tw_sep=$(printf '\037')
 	tw_seen=$tw_sep
-	tw_screen=$(tui_screen)
+	tw_screen=$("${tui_walk_on:-tui_screen}")
 	while ! printf '%s\n' "$tw_screen" | "$@"; do
 		tw_cursor=$(printf '%s\n' "$tw_screen" | grep -nE '(^|^ |^●|[│║] )> ' || true)
 		tui_send Down
 		tw_n=0
 		while :; do
 			sleep 0.1
-			tw_screen=$(tui_screen)
+			tw_screen=$("${tui_walk_on:-tui_screen}")
 			tw_now=$(printf '%s\n' "$tw_screen" | grep -nE '(^|^ |^●|[│║] )> ' || true)
 			[ "$tw_now" != "$tw_cursor" ] && break
 			tw_n=$((tw_n + 1))
@@ -424,32 +468,38 @@ tui_adopt_own() {
 }
 
 # tui_cursor_to moves the cursor of the Stacks list to the stack $1. The list draws no cursor without the focus, so
-# the focus must be in the list.
+# the focus goes into it first.
 tui_cursor_to() {
+	tui_into_list
 	tui_walk_down "$1" grep -Eq "^(│ |║ )?> .*\[.\] $1 "
 }
 
 # tui_folder_to moves the cursor of the Stacks list to the group row of the stack folder $1. The mark before the path
 # is a symbol in a terminal.
 tui_folder_to() {
+	tui_into_list
 	tui_send Home
 	tui_walk_down "the folder $1" grep -Eq "^(│ |║ )?> .*\[.\] [^ ]* $1 \("
 }
 
-# tui_click presses and releases the left mouse button at the first cell of the text $1 on the screen, as a
-# terminal reports it (SGR, 1-based), and fails when the text is not on the screen. awk counts bytes in the C
-# locale, so the continuation bytes of the icons before the text are taken off; an icon is one cell wide.
+# tui_cell prints the column and the row of the first cell of the text $1 in the content, 1-based, and nothing where it
+# does not stand. awk counts bytes in the C locale, so the continuation bytes of the icons before the text are taken
+# off; an icon is one cell wide.
+tui_cell() {
+	tui_full | LC_ALL=C awk -v t="$1" "$tui_awk"' { part() } i = index(right, t) { print off + cells(substr(right, 1, i - 1)) + 1, NR; exit }'
+}
+
+# tui_click clicks the first cell of the text $1 in the content and fails when the text is not there.
 tui_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$1" 'i = index($0, t) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR; exit }')
+	cell=$(tui_cell "$1")
 	[ -n "$cell" ] || fail "cannot click '$1', it is not on the screen: $(tui_screen)"
-	set -- $cell
-	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+	tui_press $cell
 }
 
 # tui_pointer reports the mouse event $1 (SGR button code, 2 is the right button, 35 a motion without a button) at
-# the first cell of the text $2 on the screen.
+# the first cell of the text $2 in the content.
 tui_pointer() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$2" 'i = index($0, t) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR; exit }')
+	cell=$(tui_cell "$2")
 	[ -n "$cell" ] || fail "cannot point at '$2', it is not on the screen: $(tui_screen)"
 	set -- "$1" $cell
 	tui_send -l "$(printf '\033[<%d;%d;%dM' "$1" "$2" "$3")"
@@ -458,13 +508,12 @@ tui_pointer() {
 # tui_click_last clicks the word $1 at the end of the lowest line that ends with it, such as the main button of the
 # save bar. A button with a colour has no brackets.
 tui_click_last() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$1" '
-		{ sub(/ *$/, ""); sub(/ \]$/, "") }
-		substr($0, length($0) - length(t)) == " " t { p = substr($0, 1, length($0) - length(t)); gsub(/[\200-\277]/, "", p); c = length(p) + 1; r = NR }
+	cell=$(tui_full | LC_ALL=C awk -v t="$1" "$tui_awk"'
+		{ part(); sub(/ *$/, "", right); sub(/ \]$/, "", right); n = length(right) - length(t) }
+		n > 0 && substr(right, n) == " " t { c = off + cells(substr(right, 1, n)) + 1; r = NR }
 		END { if (r) print c, r }')
 	[ -n "$cell" ] || fail "cannot click '$1', no line of the screen ends with it: $(tui_screen)"
-	set -- $cell
-	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+	tui_press $cell
 }
 
 # tui_click_row clicks the stack $1 in the Stacks list and waits until the cursor marks it.
@@ -492,6 +541,7 @@ tui_ct_cursor_on() {
 
 # tui_ct_cursor_to moves the cursor of the Containers list to the container $1.
 tui_ct_cursor_to() {
+	tui_into_list
 	tui_walk_down "$1" grep -Eq "^(│ |║ )?> *$1 "
 }
 
@@ -534,7 +584,7 @@ prop_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_wait '1 open proposal waits for you' 30
 }
 
@@ -557,10 +607,10 @@ tui_clear() {
 	tui_send BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace
 }
 
-# tui_detail_tab clicks the page $1 of the stack detail on its section line, the third line under the main point
-# line. The focus stays on that line, outside the form of the page.
+# tui_detail_tab clicks the page $1 of the stack detail, which stands below Stacks in the sidebar. The focus stays in the
+# sidebar, outside the form of the page.
 tui_detail_tab() {
-	tui_line_click 2 "$1" page
+	tui_side_click section "$1"
 }
 
 # tui_key_generate runs the form of the deploy key view and chooses to generate; the question is answered with y,

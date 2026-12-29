@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- save log • search • follow • period • wrap lines • timestamps • menu • reload • quit • back             actions • help 
-  web-shop                                                                            running  20261030T150000Z-0000000b
-  step check                                                                                                            
-  info compose file is valid                                                                                            
-  step backup                                                                                                           
-  info backup 20261030T150001Z-0123abcd, 48.0 MiB                                                                       
-  step deploy                                                                                                           
-  info pull example/shop:5.2.0                                                                                          
-                                                                                                                        
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]                        lines 1-6 of 6
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ save log • search • follow • period • wrap lines • timestamps • back         actions • help 
+  ▸ ◎ Host               ▐│  web-shop                                                 running  20261030T150000Z-0000000b
+  ▸ ▣ Security           ▐│  step check                                                                                 
+  ▸ ◈ Backups            ▐│  info compose file is valid                                                                 
+  ▸ ◷ Monitoring         ▐│  step backup                                                                                
+  ▸ ▦ Software           ▐│  info backup 20261030T150001Z-0123abcd, 48.0 MiB                                            
+  ▸ ◌ Network            ▕│  step deploy                                                                                
+  ▾ ▤ Deployment         ▕│  info pull example/shop:5.2.0                                                               
+        Stacks           ▕│                                                                                             
+        Changes          ▕│                                                                                             
+       [Runs]            ▕│                                                                                             
+  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-6 of 6

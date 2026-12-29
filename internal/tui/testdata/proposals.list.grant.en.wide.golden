@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- details • search • tick • menu • reload • quit • back                                                   actions • help 
-      KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE                                                     
-      ─────────────────────────────────────────────────────────────                                                     
-> [ ] standing grant  ana   -       10-30 18:00  11-13 18:00  open                                                      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ details • search • tick • menu • reload • quit • back                        actions • help 
+  ▸ ◎ Host                │      KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE                          
+  ▸ ▣ Security            │      ─────────────────────────────────────────────────────────────                          
+  ▸ ◈ Backups             │> [ ] standing grant  ana   -       10-30 18:00  11-13 18:00  open                           
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+       [Proposals]        │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

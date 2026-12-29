@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Geheimnis setzen                                                                                                      
-                                                                                                                        
-       ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Name │ SERVICE_TOKEN                                                                                                │ 
-       ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-       ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Wert ║ ••••••••••••••••••••••••_                                                                                    ║ 
-       ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-       verborgen, 4 bis 8192 Zeichen                                                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗                            
-                            ║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║                            
-                            ║                                                              ║                            
-                            ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║                            
-                            ║                                                              ║                            
-                            ║                             > abbrechen <  [!ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Geheimnis setzen                                                                           
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │       ╭───────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Name │ SERVICE_TOKEN                                                                     │ 
+  ▸ ▦ Software            │       ╰───────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │       ╔═══════════════════════════════════════════════════════════════════════════════════╗ 
+  ▾ ▤ Deployment          │> Wert ║ ••••••••••••••••••••••••_                                                         ║ 
+        Stacks            │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
+         [Übersicht]      │       verborgen, 4 bis 8192 Zeichen                                                         
+          Update-Regeln   │                                                                                             
+          Backup          │                                                                                             
+          Compose         │                                                                                             
+          Prüfung         │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │ ╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗                            
+        Wartungsfenster   │ ║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║                            
+        Benachrichtigung… │ ║                                                              ║                            
+        Webhooks          │ ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║                            
+        Backups           │ ║                                                              ║                            
+        Limits            │ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+  ▸ ⚙ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

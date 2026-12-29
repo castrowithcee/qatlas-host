@@ -242,7 +242,7 @@ func (m *Model) sectionBack(msg tea.KeyPressMsg) tea.Cmd {
 	if l := m.securityList(); l != nil {
 		m.back(l, msg)
 	} else if m.fwSectionsShown() && m.focus() == kittui.ZoneRows {
-		m.setZone(m.above())
+		m.leaveContent()
 	}
 	return nil
 }

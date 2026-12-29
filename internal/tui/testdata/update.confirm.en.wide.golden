@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Update demo-stack?                                                                                                  
-                                                                                                                        
-  Each stack is backed up, committed and deployed step by step, one stack after another. A failed step is rolled back.  
-  The versions shown are from the last check, the service asks the registries again.                                    
-                                                                                                                        
-  demo-stack                                                                                                            
-    APP_VERSION  example/app                                                                                            
-      1.4.2 -> 1.5.0  update available                                                                                  
-                                                                                                                        
-  Changelog                                                                                                             
-    APP_VERSION  1.4.2 -> 1.5.0                                                                                         
-      source example/app                                                                                                
-      1.5.0  Spring release  2026-10-29                                                                                 
-        Adds a dark theme.                                                                                              
-                                                                                                                        
-        - faster start                                                                                                  
-        - fixes the upload limit                                                                                        
-      1.4.3  2026-10-20                                                                                                 
-        Fixes a crash on empty input.                                                                                   
-      more at https://example.invalid/app/releases                                                                      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Update demo-stack?                                                                       
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Each stack is backed up, committed and deployed step by step, one stack after another. A   
+  ▸ ◷ Monitoring          │  failed step is rolled back. The versions shown are from the last check, the service asks   
+  ▸ ▦ Software            │  the registries again.                                                                      
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │  demo-stack                                                                                 
+       [Stacks]           │    APP_VERSION  example/app                                                                 
+        Changes           │      1.4.2 -> 1.5.0  update available                                                       
+        Runs              │                                                                                             
+        Containers        │  Changelog                                                                                  
+        Proposals         │    APP_VERSION  1.4.2 -> 1.5.0                                                              
+        Credentials       │      source example/app                                                                     
+        Maintenance wind… │      1.5.0  Spring release  2026-10-29                                                      
+        Notifications     │        Adds a dark theme.                                                                   
+        Webhooks          │                                                                                             
+        Backups           │        - faster start                                                                       
+        Limits            │        - fixes the upload limit                                                             
+  ▸ ⚙ Settings            │      1.4.3  2026-10-20                                                                      
+                          │        Fixes a crash on empty input.                                                        
+                          │      more at https://example.invalid/app/releases                                           
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

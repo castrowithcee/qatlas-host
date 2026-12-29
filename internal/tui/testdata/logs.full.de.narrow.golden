@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups[Überwachung]Software Netzwerk Deployment +1›
-   Auslastung  (Logs)  Alarme                                                   
-────────────────────────────────────────────────────────────────────────────────
- Filter • nächste Seite • Suchen • Menü • Zusammenfassung      Aktionen • Hilfe 
-  Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere: alle,
-  seit: 24h, bis: jetzt, Text: -.                                               
-  Gelesen mit: sudo qhost logs --full --service=demo-failing.service --page=1 --
-  page-size=100 --output json                                                   
-                                                                                
-  ZEIT                 STUFE   DIENST                MELDUNG                    
-  ───────────────────────────────────────────────────────────────────────────── 
-> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.service: Fai… 
-  2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.service: Mai… 
-                                                                                
-╭─ demo-failing.service ───────────────────────────────── 2026-03-02 09:00:00 ─╮
-│ Fehler: demo-failing.service: Failed with result 'exit-code'.                │
-│                                                                              │
-│ Ein Dienst ist fehlgeschlagen                                                │
-│ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit einem  │
-│ Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das Programm brach │
-│ mit Fehler ab), signal (es wurde beendet), timeout (es antwortete nicht      │
-│ rechtzeitig) oder start-limit-hit (es scheiterte wiederholt, und systemd     │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Überwachung › Logs                  ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Filter • nächste Seite • Suchen • Zusammenfassung       Aktionen • Hilfe 
+  ◎  │  Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere:
+  ▣  │  alle, seit: 24h, bis: jetzt, Text: -.                                   
+  ◈  │  Gelesen mit: sudo qhost logs --full --service=demo-failing.service --   
+ [◷] │  page=1 --page-size=100 --output json                                    
+  ▦  │                                                                          
+  ◌  │  ZEIT                 STUFE   DIENST                MELDUNG              
+  ▤  │  ─────────────────────────────────────────────────────────────────────── 
+  ⚙  │> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.servic… 
+     │  2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.servic… 
+     │                                                                          
+     │╭─ demo-failing.service ─────────────────────────── 2026-03-02 09:00:00 ─╮
+     ││ Fehler: demo-failing.service: Failed with result 'exit-code'.          │
+     ││                                                                        │
+     ││ Ein Dienst ist fehlgeschlagen                                          │
+     ││ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit  │
+     ││ einem Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das    │
+     ││ Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es  │
+     ││ antwortete nicht rechtzeitig) oder start-limit-hit (es scheiterte      │
+     ││ wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im  │
+     ││ Log des Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status     │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

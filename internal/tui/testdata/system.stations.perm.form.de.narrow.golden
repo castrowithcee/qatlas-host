@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  ‹+2 Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste Profile
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  Berechtigung einschalten                                                      
-                                                                                
-Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne        
-Freigabe ausführen. Erst nach deiner Bestätigung mit sudo passiert etwas.       
-                                                                                
-                             ╔════════════════════════════════════════════════╗ 
-> Fingerabdruck des Station- ║ _                                              ║ 
-  Schlüssels                 ║                                                ║ 
-                             ╚════════════════════════════════════════════════╝ 
-                             Lies ihn auf der Leitstelle selbst ab: station_key 
-                             in der Ausgabe von 'qhost control allowed'. Nimm   
-                             ihn nicht von diesem Host, dessen hinterlegter     
-                             Schlüssel getauscht sein könnte.                   
-                             ╭────────────────────────────────────────────────╮ 
-  Letzter Tag                │ leer                                           │ 
-                             ╰────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Host › Leitstellen                  ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+ [◎] │  Berechtigung einschalten                                                
+  ▣  │                                                                          
+  ◈  │Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne  
+  ◷  │Freigabe ausführen. Erst nach deiner Bestätigung mit sudo passiert etwas. 
+  ▦  │                                                                          
+  ◌  │                           ╔════════════════════════════════════════════╗ 
+  ▤  │> Fingerabdruck des        ║ _                                          ║ 
+  ⚙  │  Station-Schlüssels       ║                                            ║ 
+     │                           ╚════════════════════════════════════════════╝ 
+     │                           Lies ihn auf der Leitstelle selbst ab:         
+     │                           station_key in der Ausgabe von 'qhost control  
+     │                           allowed'. Nimm ihn nicht von diesem Host,      
+     │                           dessen hinterlegter Schlüssel getauscht sein   
+     │                           könnte.                                        
+     │                           ╭────────────────────────────────────────────╮ 
+     │  Letzter Tag              │ leer                                       │ 
+     │                           ╰────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

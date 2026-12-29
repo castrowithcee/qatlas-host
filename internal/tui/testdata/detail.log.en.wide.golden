@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   ▸Overview   Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • follow • period • wrap lines • timestamps • save log • menu • reload • quit • back             actions • help 
-  demo-stack                                                                                              all containers
-  demo-stack-app-1 app started on port 8080                                                                             
-  demo-stack-db-1  database system is ready                                                                             
-  demo-stack-app-1 GET /health 200                                                                                      
-  demo-stack-db-1  checkpoint complete                                                                                  
-  demo-stack-app-1 token is ***                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]                        lines 1-5 of 5
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ search • follow • period • wrap lines • timestamps • save log • back         actions • help 
+  ▸ ◎ Host                │  demo-stack                                                                   all containers
+  ▸ ▣ Security            │  demo-stack-app-1 app started on port 8080                                                  
+  ▸ ◈ Backups             │  demo-stack-db-1  database system is ready                                                  
+  ▸ ◷ Monitoring          │  demo-stack-app-1 GET /health 200                                                           
+  ▸ ▦ Software            │  demo-stack-db-1  checkpoint complete                                                       
+  ▸ ◌ Network             │  demo-stack-app-1 token is ***                                                              
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │                                                                                             
+         [Overview]       │                                                                                             
+          Update rules    │                                                                                             
+          Backup          │                                                                                             
+          Compose         │                                                                                             
+          Check           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-5 of 5

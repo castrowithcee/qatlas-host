@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
-   Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche                     
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-  Tresor einrichten                                                             
-        ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗        
-        ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║──────╮ 
-  Passph║                                                              ║      │ 
-        ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║──────╯ 
-        ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║══════╗ 
-> Passph║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║      ║ 
-        ║ nicht hat.                                                   ║══════╝ 
-        ║ $ sudo qhost vault setup --stdin --output json               ║ndern.  
-        ║                                                              ║ wenn   
-        ║                              > abbrechen <  [ ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝──────╮ 
-  Öffnet nach einem Neustart │ Maschinenschlüssel                           ▾ │ 
-                             ╰────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Einstellungen › Host-Kanäle         ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │  Tresor einrichten                                                       
+  ▣  │                                                                          
+  ◈  │                           ╭────────────────────────────────────────────╮ 
+  ◷  │  ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗      │ 
+  ▦  │  ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║──────╯ 
+  ◌  │  ║                                                              ║══════╗ 
+  ▤  │> ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║      ║ 
+ [⚙] │  ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║══════╝ 
+     │  ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║zu      
+     │  ║ nicht hat.                                                   ║ öffnet 
+     │  ║ $ sudo qhost vault setup --stdin --output json               ║        
+     │  ║                                                              ║──────╮ 
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║    ▾ │ 
+     │  ╚══════════════════════════════════════════════════════════════╝      │ 
+     │                           ╰────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

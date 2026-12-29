@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- schließen                             Aktionen • Hilfe 
-  pin beendet: 2 ok, 1 fehlgeschlagen                   
-                                                        
-  demo-stack  ok                                        
-    gepinnt                                             
-                                                        
-  mail-relay  fehlgeschlagen                            
-    der Dienst hat die Anfrage abgelehnt: the stack has 
-    local changes                                       
-                                                        
-  wiki  ok                                              
-    gepinnt                                             
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ schließen                       Aktionen • Hilfe 
+  ◎  │  pin beendet: 2 ok, 1 fehlgeschlagen             
+  ▣  │                                                  
+  ◈  │  demo-stack  ok                                  
+  ◷  │    gepinnt                                       
+  ▦  │                                                  
+  ◌  │  mail-relay  fehlgeschlagen                      
+ [▤] │    der Dienst hat die Anfrage abgelehnt: the     
+  ⚙  │    stack has local changes                       
+     │                                                  
+     │  wiki  ok                                        
+     │    gepinnt                                       
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

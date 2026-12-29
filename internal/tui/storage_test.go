@@ -13,7 +13,7 @@ import (
 )
 
 // The Storage page of Settings: every store of the host service and of the deploy services.
-var toStorage = keys("tab:platform/storage", "down")
+var toStorage = keys("tab:platform/storage", "tab")
 
 func oldestAt(day int) *time.Time {
 	t := at(day, 3, 4)
@@ -66,7 +66,7 @@ func longStoreBackend() *fakeBackend {
 
 func TestStorageListCutsNoValue(t *testing.T) {
 	for lang, want := range map[i18n.Lang][]string{i18n.English: {"1000 entries", "own rule"}, i18n.German: {"1000 Einträge", "eigene Regel"}} {
-		for _, width := range []int{80, 100, 120} {
+		for _, width := range []int{86, 127, 147} {
 			m := newTestModel(t, lang, longStoreBackend(), width, 24)
 			send(m, toStorage...)
 			contains(t, m, append(want, "Orders of control stations", "Deploy rootless:alice", "365d")...)

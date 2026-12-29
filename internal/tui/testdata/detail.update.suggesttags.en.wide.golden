@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   ▸Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add • edit • remove • done                                                                              actions • help 
-  Tag filters                                                                                                           
-  Only tags that match the pattern are offered as updates of the variable.                                              
-                                                                                                                        
-  VARIABLE     PATTERN                                                                                                  
-  ───────────────────────────────────────────────────                                                                   
-> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (suggestion)                                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  Allows tags like 1.4.2: three numbers and nothing else. e takes it over as an entry. It counts only once the form is  
-  saved.                                                                                                                
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add • edit • remove • done                                                   actions • help 
+  ▸ ◎ Host                │  Tag filters                                                                                
+  ▸ ▣ Security            │  Only tags that match the pattern are offered as updates of the variable.                   
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  VARIABLE     PATTERN                                                                       
+  ▸ ▦ Software            │  ───────────────────────────────────────────────────                                        
+  ▸ ◌ Network             │> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (suggestion)                                        
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │                                                                                             
+          Overview        │                                                                                             
+         [Update rules]   │                                                                                             
+          Backup          │                                                                                             
+          Compose         │                                                                                             
+          Check           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  Allows tags like 1.4.2: three numbers and nothing else. e takes it over as an entry. It    
+  « Collapse              │  counts only once the form is saved.                                                        

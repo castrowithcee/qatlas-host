@@ -80,7 +80,7 @@ func importBlocked() stackimport.Preview {
 // stackImportModel is the Stacks page of an empty host, run as the user ada without root, with the form of the import open.
 func stackImportModel(t *testing.T, lang i18n.Lang, b *fakeBackend) (*Model, *fakeRoot) {
 	t.Helper()
-	m := newTestModel(t, lang, b, wideWidth, 40)
+	m := newTestModel(t, lang, b, pageWidth, 40)
 	m.euid = func() int { return 1000 }
 	f := &fakeRoot{report: appliedReport(hostchange.ActionStackImport)}
 	m.root = f.hook()

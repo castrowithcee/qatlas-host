@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Host ändern ════════════════════════════════════════════ × ═╗        ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicher║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║  Einstellungen             
-   Benutzer   Gruppen   Ordn║   mit Neustart, wenn ein Update ihn braucht?                 ║   Dienste   Profile        
-────────────────────────────║                                                              ║────────────────────────────
-                            ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║           Aktionen • Hilfe 
-╭───────────────────────────║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║───────────────────────────╮
-│   ▾ ⚠ Der Host braucht ein║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║                           │
-│     1 Paket wirkt erst nac║ steht im Journal und lässt sich rückgängig machen.           ║rücke p, um zu sehen,      │
-│     welche Pakete das sind║ Sie starten jeden Sonntag um 05:00 (UTC), im Platz „Updates ▐║                           │
-│     [ Host neu starten (B)║ des Hosts“ des Zeitplans.                                   ▐║                           │
-╰───────────────────────────║ Qatlas Host schreibt drei eigene Dateien. Dateien des       ▐║───────────────────────────╯
-  Automatische Updates sind ║ Systems, etwa die Einstellungen des Pakets, bleiben         ▐║                            
-  Paketliste vor 2 Tagen auf║ unverändert:                                                ▐║                            
-                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║                            
-  PAKET        INSTALLIERT  ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
-  ──────────────────────────║   f                                                         ▐║                            
-> libdemo1     1.2.3-1      ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║                            
-  demo-tools   2.0-1        ║   onf                                                       ▐║                            
-  demo-server  3.1-2        ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▐║                            
-                            ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▐║                            
-                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
-                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                  ▐║                            
-                            ║   Dpkg::Options::=--force-confdef -o                        ▐║                            
-                            ║   Dpkg::Options::=--force-confold install --no-upgrade --   ▐║                            
-                            ║   unattended-upgrades                                       ▐║                            
-                            ║ $ mkdir -p -- /etc/apt/apt.conf.d                           ▐║                            
-                            ║ $ mkdir -p -- /etc/systemd/system/apt-daily-upgrade.timer.d ▐║                            
-                            ║ $ mkdir -p --                                               ▐║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.service.d           ▐║                            
-                            ║ $ [builtin] file-write                                      ▐║                            
-                            ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades <         ▐║                            
-                            ║   <content>                                                 ▐║                            
-                            ║ $ [builtin] file-write                                      ▐║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║                            
-                            ║   f < <content>                                             ▕║                            
-                            ║ $ [builtin] file-write                                      ▕║                            
-                            ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
+──────────────────────────┬─║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║────────────────────────────
+  ▸ ◉ Übersicht           │ ║   mit Neustart, wenn ein Update ihn braucht?                 ║           Aktionen • Hilfe 
+  ▾ ◎ Host                │╭║                                                              ║───────────────────────────╮
+        Benutzer          ││║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║                           │
+        Gruppen           ││║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║e alten Versionen weiter.  │
+        Ordner            ││║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║                           │
+        Vorschläge        ││║ steht im Journal und lässt sich rückgängig machen.           ║                           │
+        Änderungen        │╰║ Sie starten jeden Sonntag um 05:00 (UTC), im Platz „Updates ▐║───────────────────────────╯
+        Protokoll         │ ║ des Hosts“ des Zeitplans.                                   ▐║                            
+       [Updates]          │ ║ Qatlas Host schreibt drei eigene Dateien. Dateien des       ▐║.                           
+        Leitstellen       │ ║ Systems, etwa die Einstellungen des Pakets, bleiben         ▐║                            
+        Dienste           │ ║ unverändert:                                                ▐║                            
+        Profile           │ ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║───────────                 
+  ▸ ▣ Sicherheit          │>║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
+  ▸ ◈ Backups             │ ║   f                                                         ▐║                            
+  ▸ ◷ Überwachung         │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║se verteilt                 
+  ▸ ▦ Software            │ ║   onf                                                       ▐║                            
+  ▸ ◌ Netzwerk            │ ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▐║                            
+  ▸ ▤ Deployment          │ ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▐║                            
+  ▸ ⚙ Einstellungen       │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
+                          │ ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                  ▐║                            
+                          │ ║   Dpkg::Options::=--force-confdef -o                        ▐║                            
+                          │ ║   Dpkg::Options::=--force-confold install --no-upgrade --   ▐║                            
+                          │ ║   unattended-upgrades                                       ▐║                            
+                          │ ║ $ mkdir -p -- /etc/apt/apt.conf.d                           ▐║                            
+                          │ ║ $ mkdir -p -- /etc/systemd/system/apt-daily-upgrade.timer.d ▐║                            
+                          │ ║ $ mkdir -p --                                               ▐║                            
+                          │ ║   /etc/systemd/system/apt-daily-upgrade.service.d           ▐║                            
+                          │ ║ $ [builtin] file-write                                      ▐║                            
+                          │ ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades <         ▐║                            
+                          │ ║   <content>                                                 ▐║                            
+                          │ ║ $ [builtin] file-write                                      ▐║                            
+                          │ ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║                            
+                          │ ║   f < <content>                                             ▕║                            
+                          │ ║ $ [builtin] file-write                                      ▕║                            
+                          │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+  « Einklappen            │ ╚══════════════════════════════════════════════════════════════╝                            

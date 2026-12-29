@@ -17,7 +17,7 @@ Dieses Formular legt fest, wann der Stack nach einem Deploy als gesund gilt. Das
 - Vorgeschlagene Prüfung: Für einen Stack ohne HTTP-Prüfung listet das Formular Vorschläge für einen Dienst mit Port, gekennzeichnet als nicht gespeichert. Ein Vorschlag aus der Liste bekannter Images nennt einen Pfad und Texte, die zeigen, dass die Anwendung bereit ist. Einer für ein unbekanntes Image prüft nur, dass etwas antwortet, und ist als schwach gekennzeichnet. Wähle ihn im letzten Feld, um die Felder darüber zu füllen. Er wird erst durch Speichern zur Prüfung. {checkprobe} fragt den Container des Stacks einmal mit dem gewählten Vorschlag ab und zeigt nur den Status und ob die Texte gefunden wurden, nie die Antwort.
 - {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
 - {yes} committet die neuen Einstellungen im Stack-Ordner und pusht, wo der Ordner ein Remote hat. {no} oder {enter} bricht ab.
-- {back} verwirft die Änderungen und führt zur Unterreiter-Zeile. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
+- {back} verwirft die Änderungen und führt zur Seitenleiste. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
 
 Was die HTTP-Prüfung für die Beobachtung nach einem Major-Update bedeutet, steht beim Feld Beobachtung im Formular Update-Regeln.
 

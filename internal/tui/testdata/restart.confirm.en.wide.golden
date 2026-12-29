@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      STACK        CURRENT  ╔═ restart ════════════════════════════════════════════════ × ═╗        FINDINGS            
-      ──────────────────────║ ⚠ Restart demo-stack?                                        ║──────────────────          
-> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
-  [ ] mail-relay   3.1      ║ Restarts the containers of the stack and checks the stack. A ║        none                
-  [ ] old-tool     -        ║ stack stopped through Qatlas Host is refused. Start it       ║        none                
-  [ ] photo-album  2.0.1    ║ instead.                                                     ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
-  [ ] wiki         1.41.0   ║                                   > cancel <  [ yes, do it ] ║        2 warnings          
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups            ▐│>╔═ restart ════════════════════════════════════════════════ × ═╗oyed  1 warning             
+  ▸ ◷ Monitoring         ▐│ ║ ⚠ Restart demo-stack?                                        ║ped   none                  
+  ▸ ▦ Software           ▐│ ║                                                              ║ved   none                  
+  ▸ ◌ Network            ▐│ ║ Restarts the containers of the stack and checks the stack. A ║back  1 error               
+  ▾ ▤ Deployment         ▐│ ║ stack stopped through Qatlas Host is refused. Start it       ║ing   none                  
+       [Stacks]          ▐│ ║ instead.                                                     ║ed    2 warnings            
+        Changes          ▐│ ║                                                              ║                            
+        Runs             ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Containers       ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▕│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+  « Collapse              │                                                                                             

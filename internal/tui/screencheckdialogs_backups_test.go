@@ -37,7 +37,7 @@ func backupsOpen(state func(*testing.T) backuptarget.State, regular *control.Hos
 		if regular != nil {
 			res := *regular
 			m.bk.reg.src = regularSource(res)
-			send(m, "tab:backups/regular", "down")
+			send(m, "tab:backups/regular", "tab")
 		}
 		steps(t, m)
 	}

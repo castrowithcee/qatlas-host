@@ -12,7 +12,7 @@ Dieses Formular legt fest, wie der Stack aktualisiert wird: Modus, Obergrenze, M
 - Tag-Filter, Changelog-Repositories und Release-Linien sind Listen. {enter} oder ein Klick im Feld öffnet ihren Editor.
 - {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
 - {yes} committet die neuen Regeln im Stack-Ordner und pusht, wo der Ordner ein Remote hat. Währenddessen zeigt das Formular, was es tut, mit den bisherigen Sekunden, und nimmt außer Strg+C keine Eingabe an. {no} oder {enter} bricht ab.
-- {back} verwirft die Änderungen und führt zur Unterreiter-Zeile. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
+- {back} verwirft die Änderungen und führt zur Seitenleiste. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
 
 Im Editor:
 

@@ -69,7 +69,7 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textAskStationInvite: "Invite a control station (id: %s, role: %s, valid for %s)?",
 		textStationIDMade:    "made for you",
 		textWhatStationInvite: ("This host makes a single-use key and adds its public half to %s, with an end time that SSH enforces and a command that can only register the permanent key of the station. " +
-			"The token with the private half is shown once on the next screen and kept nowhere. The Changes tab takes the invitation back."),
+			"The token with the private half is shown once on the next screen and kept nowhere. The page Changes takes the invitation back."),
 		textStationTokenFor:     "Token for the control station %s",
 		textStationTokenOnce:    "It is shown only now and does not appear again. Copy it before closing, then paste it on the other host under Pair with a host or into 'sudo qhost control redeem'.",
 		textStationTokenEnds:    "It works once and ends at %s UTC. The station will connect to %s port %d.",
@@ -108,7 +108,7 @@ func stationPairGerman() map[kittui.TextID]string {
 		textAskStationInvite: "Eine Leitstelle einladen (Kennung: %s, Rolle: %s, gültig für %s)?",
 		textStationIDMade:    "wird erzeugt",
 		textWhatStationInvite: ("Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen öffentlichen Teil in %s ein, mit einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur den dauerhaften Schlüssel der Leitstelle anmelden kann. " +
-			"Das Token mit dem privaten Teil erscheint einmal auf dem nächsten Bildschirm und wird nirgends gespeichert. Der Reiter Änderungen nimmt die Einladung zurück."),
+			"Das Token mit dem privaten Teil erscheint einmal auf dem nächsten Bildschirm und wird nirgends gespeichert. Die Seite Änderungen nimmt die Einladung zurück."),
 		textStationTokenFor:     "Token für die Leitstelle %s",
 		textStationTokenOnce:    "Es erscheint nur jetzt und nicht wieder. Kopiere es vor dem Schließen und füge es dann auf dem anderen Host unter Mit Host koppeln oder in 'sudo qhost control redeem' ein.",
 		textStationTokenEnds:    "Es gilt einmal und endet um %s UTC. Die Leitstelle verbindet sich mit %s, Port %d.",

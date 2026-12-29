@@ -53,20 +53,20 @@ func TestTheWheelScrollsTheDetailTextsByNotchesAndStopsAtTheEnds(t *testing.T) {
 				t.Fatalf("the text does not scroll enough: %d lines", end)
 			}
 			zone := m.focus()
-			wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelDown)
+			wheelAt(m, 40, wheelRows/2+2, tea.MouseWheelDown)
 			if top := offsetOf(m, at); top != kittui.WheelTextLines {
 				t.Fatalf("one notch moved to %d, want %d", top, kittui.WheelTextLines)
 			}
-			wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelUp)
+			wheelAt(m, 40, wheelRows/2+2, tea.MouseWheelUp)
 			if top := offsetOf(m, at); top != 0 {
 				t.Fatalf("back up: %d", top)
 			}
-			wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelUp)
+			wheelAt(m, 40, wheelRows/2+2, tea.MouseWheelUp)
 			if top := offsetOf(m, at); top != 0 {
 				t.Fatalf("above the start: %d", top)
 			}
 			for range 100 {
-				wheelAt(m, 10, wheelRows/2+2, tea.MouseWheelDown)
+				wheelAt(m, 40, wheelRows/2+2, tea.MouseWheelDown)
 			}
 			m.render()
 			if top := offsetOf(m, at); top != end {
@@ -85,7 +85,7 @@ func TestTheWheelOnASettingsTextPageMovesNothingAndKeepsTheZone(t *testing.T) {
 	send(m, toHooks...)
 	m.render()
 	zone, before := m.focus(), m.render()
-	wheelAt(m, 10, 6, tea.MouseWheelDown)
+	wheelAt(m, 40, 6, tea.MouseWheelDown)
 	if m.focus() != zone || m.render() != before {
 		t.Fatalf("the wheel changed the page or the zone:\n%s", m.render())
 	}
@@ -113,13 +113,13 @@ func TestTheWheelScrollsTheRunLogAndTheContainerLog(t *testing.T) {
 				t.Fatal("not following")
 			}
 			before := m.render()
-			wheelAt(m, 10, 8, tea.MouseWheelUp)
+			wheelAt(m, 40, 8, tea.MouseWheelUp)
 			if v.Following() || m.render() == before {
 				t.Fatalf("the wheel did not scroll the log:\n%s", m.render())
 			}
 			zone := m.focus()
 			for range 200 {
-				wheelAt(m, 10, 8, tea.MouseWheelDown)
+				wheelAt(m, 40, 8, tea.MouseWheelDown)
 			}
 			if !v.Following() || m.focus() != zone {
 				t.Fatalf("following %v, zone %s", v.Following(), m.focus())
@@ -145,7 +145,7 @@ func TestAClickOnALogButtonActsLikeItsKey(t *testing.T) {
 			m.mouseOn = true
 			fillLog(v, 80)
 			m.render()
-			wheelAt(m, 10, 8, tea.MouseWheelUp)
+			wheelAt(m, 40, 8, tea.MouseWheelUp)
 			if v.Following() {
 				t.Fatal("still following")
 			}
@@ -192,7 +192,7 @@ func TestTheWheelUnderAnOpenQuestionScrollsNoLog(t *testing.T) {
 	m.render()
 	m.ask(textAnswerYes, "Remove the thing?", "It is gone.", nil, false, func() tea.Cmd { return nil })
 	m.render()
-	wheelAt(m, 10, 8, tea.MouseWheelUp)
+	wheelAt(m, 40, 8, tea.MouseWheelUp)
 	if !m.log.view.Following() {
 		t.Fatal("the wheel scrolled the run log beneath a question")
 	}
@@ -203,7 +203,7 @@ func TestTheWheelUnderAnOpenQuestionScrollsNoLog(t *testing.T) {
 	m.render()
 	m.ask(textAnswerYes, "Remove the thing?", "It is gone.", nil, false, func() tea.Cmd { return nil })
 	m.render()
-	wheelAt(m, 10, 8, tea.MouseWheelDown)
+	wheelAt(m, 40, 8, tea.MouseWheelDown)
 	if top := offsetOf(m, &m.detail.scroll); top != 0 {
 		t.Fatalf("the wheel scrolled the detail beneath a question: %d", top)
 	}

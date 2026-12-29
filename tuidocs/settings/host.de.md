@@ -4,12 +4,12 @@ keywords: [Host, Freie Vorschläge, Verlauf der Auslastung, Container-Metriken, 
 ---
 # Host
 
-Dieser Reiter ist ein Formular mit den Einstellungen des ganzen Hosts, nicht dieses Geräts: der Anzeigename, Freie Vorschläge, der Verlauf der Auslastung und die Aufbewahrung der Container-Metriken jedes Deploy-Dienstes. Ein Feld erscheint, sobald die Datei oder der Dienst dahinter geantwortet hat. Solange kein Dienst erreichbar ist, fehlt der Reiter.
+Diese Seite ist ein Formular mit den Einstellungen des ganzen Hosts, nicht dieses Geräts: der Anzeigename, Freie Vorschläge, der Verlauf der Auslastung und die Aufbewahrung der Container-Metriken jedes Deploy-Dienstes. Ein Feld erscheint, sobald die Datei oder der Dienst dahinter geantwortet hat. Solange kein Dienst erreichbar ist, fehlt die Seite.
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - {enter} öffnet die Liste eines Felds mit Auswahl, darin markieren {up} und {down} einen Wert und {enter} übernimmt ihn. Textfelder nehmen Eingaben.
 - {save} stellt je geänderter Einstellung eine Frage und führt jede mit sudo aus: {yes} ändert sie, {no} lässt sie, wie sie war.
-- {back} verwirft die Änderungen und führt zur Reiterzeile zurück. Bei ungespeicherten Änderungen fragt es vorher, und {yes} wirft sie weg.
+- {back} verwirft die Änderungen und führt zur Seitenleiste zurück. Bei ungespeicherten Änderungen fragt es vorher, und {yes} wirft sie weg.
 
 Anzeigename ist ein kurzer Name für Menschen, etwa Shop production, höchstens 64 Zeichen ohne Steuerzeichen, standardmäßig leer. Nachrichten des Hosts und jedes Deploy-Dienstes nennen ihn neben dem Hostnamen, der sich nie ändert, die Übersicht zeigt ihn, und eine Leitstelle, die diesen Host abfragt, führt den Host unter ihm. Speichern einer geänderten Eingabe fragt nach und läuft mit `sudo qhost host display-name set` oder `clear`, nach den anderen Fragen. Ein Dienst folgt sofort. Ohne sudo zeigt das Formular den Wert, und die Rückfrage verlangt sudo. Ist die Datei nicht nutzbar, zeigt das Feld nur die Meldung.
 Freie Vorschläge lässt Agenten Befehle vorschlagen, die Qatlas Host nicht prüft und nicht rückgängig machen kann. Speichern mit geändertem Wert fragt nach und läuft mit sudo: {yes} schaltet um, {no} lässt es, wie es war.

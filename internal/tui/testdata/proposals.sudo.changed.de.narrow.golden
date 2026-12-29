@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +5›     
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  Stack-Ordner                                   p-0005 
-                                                        
-  Begründung: The demo stacks live in this folder and   
-  should be deployed from it.                           
-                                                        
-  von          ana (1001)                               
-  eingereicht  10-30 16:00                              
-  läuft ab     11-13 16:00                              
-  Zustand      offen                                    
-                                                        
+◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Stack-Ordner                             p-0005 
+  ▣  │                                                  
+  ◈  │  Begründung: The demo stacks live in this folder 
+  ◷  │  and should be deployed from it.                 
+  ▦  │                                                  
+  ◌  │  von          ana (1001)                         
+ [▤] │  eingereicht  10-30 16:00                        
+  ⚙  │  läuft ab     11-13 16:00                        
+     │  Zustand      offen                              
+     │                                                  
+     │  Vorgeschlagen                                   
+     │    Pfad: /srv/files-example                      
   ╔═ Vorschlag freigeben ════════════════════════ × ═╗  
   ║ Der Ordner /srv/files-example oder sein Remote   ║  
   ║ hat sich seit der Prüfung des Vorschlags         ║  
   ║ geändert. Es wurde nichts angewendet.            ║  
   ║                                                  ║  
-  ║ Gib den Vorschlag erneut frei, um ihn im         ║e 
+  ║ Gib den Vorschlag erneut frei, um ihn im         ║  
   ║ aktuellen Stand zu prüfen.                       ║  
   ║                                                  ║  
   ║                                    > schließen < ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

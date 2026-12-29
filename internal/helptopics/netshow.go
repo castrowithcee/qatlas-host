@@ -11,7 +11,7 @@ const netShowShort = `qhost shows the network of this host and checks its domain
 - qhost network show lists the interfaces with IPv4 and IPv6 addresses, the routes, the public address and, for each domain, whether its DNS record points to this host and when its certificate expires.
 - The domains are those of your routes plus the ones you add with sudo qhost network domain add.
 - The public address is asked from an outside service only after you run sudo qhost network public on. That tells the service the address of this host.
-- In the terminal interface the main item Network has the tab Addresses with the same, and the Overview names a domain that is not as it should be.
+- In the terminal interface the main point Network has the page Addresses with the same, and the Overview names a domain that is not as it should be.
 
 Example:
 - qhost network show

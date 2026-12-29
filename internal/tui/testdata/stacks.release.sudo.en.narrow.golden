@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-                                         actions • help 
-          STACK                    CURRENT  AVAILABLE  S
-  ╔═ Stack folders ══════════════════════════════ × ═╗─ 
-> ║ ⚠ Release the stack folder /srv/stacks-example?  ║… 
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │          STACK                    CURRENT  AVAILA
+  ▣  │          ─────────────────────────────────────── 
+  ◈  │> ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
+  ╔═ Stack folders ══════════════════════════════ × ═╗… 
+  ║ ⚠ Release the stack folder /srv/stacks-example?  ║… 
   ║                                                  ║… 
-  ║ Qatlas Host no longer deploys from it. Nothing   ║… 
+ [║ Qatlas Host no longer deploys from it. Nothing   ║… 
   ║ is deleted and no container is stopped. The      ║… 
   ║ permissions, the systemd drop-in entry and the   ║… 
-  ║ deploy key stay.                                 ║… 
-  ║ $ sudo qhost source remove --yes --output json   ║… 
+  ║ deploy key stay.                                 ║  
+  ║ $ sudo qhost source remove --yes --output json   ║  
   ║   -- /srv/stacks-example                         ║  
   ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-╭─ /srv/stacks-example ────────────────────────────────╮
-│ address: ssh://git.example.test/ops/stacks.git       │
-│ last poll: Fri 2026-10-30 14:30                      │
-╰──────────────────────────────────────────────────────╯
+     │                                                  
+     │                                                  
+     │╭─ /srv/stacks-example ──────────────────────────╮
+     ││ address: ssh://git.example.test/ops/stacks.git │
+     ││ last poll: Fri 2026-10-30 14:30                │
+  »  │╰────────────────────────────────────────────────╯

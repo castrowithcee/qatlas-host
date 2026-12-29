@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
-   Rezepte  (Routen)                                                            
-────────────────────────────────────────────────────────────────────────────────
- Route anlegen • Route stattdessen • Menü • Zurück             Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Nicht jede Route ließ sich lesen.                                      │
-│     the stacks could not be read: no answer                                  │
-│     [ Neu laden (R) ]                                                        │
-╰──────────────────────────────────────────────────────────────────────────────╯
-  DOMAIN              ZIEL                     ZERTIFIKAT         STAND         
-  ───────────────────────────────────────────────────────────────────────────── 
-  app.example.org     Dienst web von Stack s…  vom Proxy erzeugt               ▐
-  blog.example.org    Dienst web von Stack b…  Let's Encrypt      ersetzt      ▐
-  blog.example.org    Labels von blog/web                         aktiv        ▐
-  files.example.org   Labels von files/web                        nicht prüfbar▐
-> legacy.example.org  Labels von legacy/web                       nicht aktiv  ▕
-                                                                                
-╭─ legacy.example.org ─────────────────────────────────────────────────────────╮
-│ Labels von legacy/web. Gefunden in: laufender Container legacy-web-1         │
-│ Regel: Host(`legacy.example.org`)                                            │
-│ · das Label traefik.enable=true fehlt                                        │
-│ Du kannst stattdessen eine Route in Qatlas Host anlegen.                     │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Software › Routen                   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Route anlegen • Route entfernen • Zone • Menü           Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────────────────────────────╮
+  ▣  ││     ⚠ Nicht jede Route ließ sich lesen.                                │
+  ◈  ││     the stacks could not be read: no answer                            │
+  ◷  ││     [ Neu laden (R) ]                                                  │
+ [▦] │╰────────────────────────────────────────────────────────────────────────╯
+  ◌  │  DOMAIN              ZIEL               ZERTIFIKAT         STAND         
+  ▤  │  ─────────────────────────────────────────────────────────────────────── 
+> ⚙  │  app.example.org     Dienst web von S…  vom Proxy erzeugt                
+     │  blog.example.org    Dienst web von S…  Let's Encrypt      ersetzt       
+     │  blog.example.org    Labels von blog/…                     aktiv         
+     │  files.example.org   Labels von files…                     nicht prüfbar 
+     │  legacy.example.org  Labels von legac…                     nicht aktiv   
+     │  wiki.example.org    Labels von wiki/…                     aktiv         
+     │                                                                          
+     │                                                                          
+     │  Routen aus Labels stammen von den Stacks und Containern selbst, und     
+     │  Qatlas Host lässt sie in Ruhe.                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

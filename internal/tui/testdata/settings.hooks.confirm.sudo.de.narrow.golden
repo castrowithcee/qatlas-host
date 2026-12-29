@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+7 Benachrichtigungen(Webhooks)Backups Limits        
-────────────────────────────────────────────────────────
-  ╔═ Webhook-Empfänger ══════════════════════════ × ═╗e 
-╭─║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480         ║─╮
-│ ║   lauschen lassen?                               ║ │
-╰─║                                                  ║─╯
-  ║ Der Empfänger startet auf der neuen Adresse neu. ║  
-  ║ Die Hooks bleiben, wie sie sind. Die Adresse ist ║╗ 
-●>║ nicht lokal und der Empfänger spricht            ║║ 
-  ║ unverschlüsseltes HTTP: Ein Reverse Proxy sollte ║╝ 
+◆ Qatlas Host  v1.2.3   Webhooks    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │╭─ Webhooks ───────────────────────────── läuft ─╮
+  ╔═ Webhook-Empfänger ══════════════════════════ × ═╗ │
+  ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480         ║─╯
+  ║   lauschen lassen?                               ║  
+  ║                                                  ║╗ 
+  ║ Der Empfänger startet auf der neuen Adresse neu. ║║ 
+ [║ Die Hooks bleiben, wie sie sind. Die Adresse ist ║║ 
+  ║ nicht lokal und der Empfänger spricht            ║╝ 
+  ║ unverschlüsseltes HTTP: Ein Reverse Proxy sollte ║  
   ║ HTTPS bieten.                                    ║  
   ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480          ║  
   ║ $ sudo qhost hook-service setup --listen         ║  
@@ -17,8 +17,8 @@
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                           [ Verwerfen ]  [ speichern ] 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                     [ Verwerfen ]  [ speichern ] 

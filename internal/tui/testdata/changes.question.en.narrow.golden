@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3            ⠋ Run web-shop 19:00:30
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  Stacks(Changes)Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- cancel • yes, do it                     actions • help 
-  ⚠ Commit 4 changes one after the other and roll each ▐
-    out?                                               ▐
-                                                       ▐
-  Each entry gets a commit of its own, which is pushed ▐
-  where the folder has a remote. The next one starts   ▐
-  when its run has ended. A stack that fails is taken  ▐
-  back and the rest goes on. After a push that fails   ▐
-  the rest of that folder does not start. An entry that▐
-  changed meanwhile is left out.                       ▐
-                                                       ▐
-  demo-stack  /srv/stacks-example                      ▐
-    demo-stack/.env  modified                          ▕
-    demo-stack/compose.yaml  modified                  ▕
-                                                       ▕
-  mail-relay  /srv/stacks-example                      ▕
-    mail-relay/.env  modified                          ▕
-                                                       ▕
-  shop, shop-worker  /srv/stacks-example               ▕
-    shared/app.env  modified                           ▕
+◆ Qatlas Host  v1.2.3   Changes           ⠋ Run web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ cancel • yes, do it               actions • help 
+  ◎  │  ⚠ Commit 4 changes one after the other and roll▐
+  ▣  │    each out?                                    ▐
+  ◈  │                                                 ▐
+  ◷  │  Each entry gets a commit of its own, which is  ▐
+  ▦  │  pushed where the folder has a remote. The next ▐
+  ◌  │  one starts when its run has ended. A stack that▐
+ [▤] │  fails is taken back and the rest goes on. After▐
+  ⚙  │  a push that fails the rest of that folder does ▐
+     │  not start. An entry that changed meanwhile is  ▐
+     │  left out.                                      ▐
+     │                                                 ▐
+     │  demo-stack  /srv/stacks-example                ▐
+     │    demo-stack/.env  modified                    ▕
+     │    demo-stack/compose.yaml  modified            ▕
+     │                                                 ▕
+     │  mail-relay  /srv/stacks-example                ▕
+     │    mail-relay/.env  modified                    ▕
+     │                                                 ▕
+     │  shop, shop-worker  /srv/stacks-example         ▕
+     │    shared/app.env  modified                     ▕
+  »  │                                                 ▕

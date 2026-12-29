@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- search • follow • period • wrap lines • timestamps • back       actions • help 
-  demo-stack-app-1                                                              
-╭──────────────────────────────────────────────────────────────────────────────╮
-│     ✗ The log cannot be read.                                                │
-│     error: the container engine is not reachable. Start it, then press R     │
-│     [ reload (R) ]                                                           │
-╰──────────────────────────────────────────────────────────────────────────────╯
-No lines yet.                                                                   
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                  
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ search • follow • period • wrap lines • back              actions • help 
+  ◎  │  demo-stack-app-1                                                        
+  ▣  │╭────────────────────────────────────────────────────────────────────────╮
+  ◈  ││   ▾ ✗ The log cannot be read.                                          │
+  ◷  ││     error: the container engine is not reachable. Start it, then press │
+  ▦  ││     R                                                                  │
+  ◌  ││     [ reload (R) ]                                                     │
+ [▤] │╰────────────────────────────────────────────────────────────────────────╯
+  ⚙  │No lines yet.                                                             
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]            

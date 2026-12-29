@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
-────────────────────────────────────────────────────────
- Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ✗ Der Backup-Schalter dieses Hosts ist nicht     │
-│       nutzbar.                                       │
-│     the host backup file cannot be used: /etc/qhost- │
-│     deploy/backup.json is malformed. Die Datei       │
-│     bleibt, wie sie ist. Behebe das oder lege sie    │
-│     beiseite.                                        │
-│     [ Neu laden (R) ]                                │
-╰──────────────────────────────────────────────────────╯
-╭─ Backups ────────────────────────────────────────────╮
-│ Die Wahl lässt sich hier nicht ändern.               │
-╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Backups     ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ Menü • Neu laden • Zurück       Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ Der Backup-Schalter dieses Hosts ist     │
+  ◈  ││       nicht nutzbar.                           │
+  ◷  ││     the host backup file cannot be used:       │
+  ▦  ││     /etc/qhost-deploy/backup.json is           │
+  ◌  ││     malformed. Die Datei bleibt, wie sie ist.  │
+ [▤] ││     Behebe das oder lege sie beiseite.         │
+  ⚙  ││     [ Neu laden (R) ]                          │
+     │╰────────────────────────────────────────────────╯
+     │╭─ Backups ──────────────────────────────────────╮
+     ││ Die Wahl lässt sich hier nicht ändern.         │
+     │╰────────────────────────────────────────────────╯
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

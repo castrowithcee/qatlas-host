@@ -22,7 +22,7 @@ import (
 // only things it writes are the list of domains entered by hand and the switch of the lookup of the public address,
 // both as a question of a root action, like every change of the host.
 
-// netPage is a sub-tab of the Network area: its tab ID.
+// netPage is a page of the Network area: its tab ID.
 type netPage string
 
 const (
@@ -114,10 +114,10 @@ func (msg netShowMsg) step(m *Model) tea.Cmd {
 	return nil
 }
 
-// selectNetTab shows the page of a sub-tab and reads what it shows.
+// selectNetTab shows the page of an entry of the sidebar and reads what it shows.
 func (m *Model) selectNetTab(tab kittui.TabID) tea.Cmd {
 	m.ts.nw.page = netPageOf(tab)
-	m.setZone(kittui.ZoneSubtabs)
+	m.setZone(kittui.ZoneSidebar)
 	return m.readOwnArea()
 }
 
@@ -279,14 +279,14 @@ func (m *Model) netShowKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bo
 	}
 	if !p.loaded || p.list == nil {
 		if id == actBack || id == actUp {
-			m.setZone(m.above())
+			m.leaveContent()
 			return nil, true
 		}
 		return nil, false
 	}
 	_, handled := p.list.Update(msg)
 	if !handled && (id == actUp || id == actBack) {
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	return nil, handled

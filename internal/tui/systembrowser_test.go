@@ -174,7 +174,7 @@ func TestBrowserStartsAtTheRootAndGoesUpWithEsc(t *testing.T) {
 		t.Fatalf("esc went to %v, want the root", got)
 	}
 	send(m, "esc")
-	if m.focus() != kittui.ZoneSubtabs {
+	if m.focus() != kittui.ZoneSidebar {
 		t.Fatalf("esc at the root left the focus on %v", m.focus())
 	}
 }

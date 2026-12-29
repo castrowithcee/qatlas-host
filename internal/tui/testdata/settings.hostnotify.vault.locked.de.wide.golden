@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche                                                             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- hinzufügen • ändern • Test senden • entfernen • Tresor • Menü • Neu laden • Beenden • Zurück          Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ✗ Der Tresor ist gesperrt.                                                                                       │
-│     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht nutzbar, seine Kanäle können nicht senden. $    │
-│     öffnet ihn mit Passphrase oder Wiederherstellungsschlüssel.                                                      │
-│     [ Tresor ($) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                                                         
-  ─────────────────────────────────────────────                                                                         
-> host-hook  webhook  failed      täglich  -                                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ hinzufügen • ändern • Test senden • entfernen • Tresor • Menü • Zurück     Aktionen • Hilfe 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││   ▾ ✗ Der Tresor ist gesperrt.                                                            │
+  ▸ ◈ Backups             ││     nur ein Mensch öffnet ihn. Die Zugangsdaten des Hosts sind nicht nutzbar, seine       │
+  ▸ ◷ Überwachung         ││     Kanäle können nicht senden. $ öffnet ihn mit Passphrase oder                          │
+  ▸ ▦ Software            ││     Wiederherstellungsschlüssel.                                                          │
+  ▸ ◌ Netzwerk            ││     [ Tresor ($) ]                                                                        │
+  ▸ ▤ Deployment          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ⚙ Einstellungen       │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                              
+        Allgemein         │  ─────────────────────────────────────────────                                              
+        Zeitplan          │> host-hook  webhook  failed      täglich  -                                                 
+       [Host-Kanäle]      │                                                                                             
+        Speicher          │                                                                                             
+        Bereiche          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

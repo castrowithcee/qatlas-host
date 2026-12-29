@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Log • update • zurück auf Stand davor • Einstellungen entfernen • Registries prüfen • Zurück          Aktionen • Hilfe 
-  demo-stack                                                                                                           ▐
-                                                                                                                       ▐
-  Modus    automatisch                                                                                                 ▐
-  Zustand  deployt                                                                                                     ▐
-  Befunde  1 Warnung                                                                                                   ▐
-                                                                                                                       ▐
-╭─ Image-Versionen ───────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  example/app                                                                                            │▐
-│   1.4.2 -> 1.5.0  Update verfügbar                                                                                  │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Container ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Keine Container dieses Stacks. Sein Deploy legt sie an.                                                             │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Netz ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Kein Beitritt: Kein Dienst dieses Stacks teilt ein Netz mit dem Reverse-Proxy.                                      │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▐
-│   Quelle example/app                                                                                                │▐
-│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▐
-│     Adds a dark theme.                                                                                              │▐
-│                                                                                                                     │▐
-│     - faster start                                                                                                  │▐
-│     - fixes the upload limit                                                                                        │▐
-│   ▸ 1.4.3  2026-10-20                                                                                               │▐
-│   mehr unter https://example.invalid/app/releases                                                                   │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Geheimnisse ───────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ API_SIGNING_KEY                                                                                                     │▕
-│ DB_PASSWORD                                                                                                         │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Webhooks ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.                                    │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Freigaben ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                         │▕
-│ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                                                   │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Backups ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ 20261030T140100Z-0123abcd                                                                                           │▕
-│   10-30 14:01  12.0 MiB                                                                                             │▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◎ Host                │  demo-stack                                                                                ▐
+  ▸ ▣ Sicherheit          │                                                                                            ▐
+  ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
+  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
+  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◌ Netzwerk            │                                                                                            ▐
+  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+        Stacks            ││ APP_VERSION  example/app                                                                 │▐
+         [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Backup          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Änderungen        │╭─ Netz ───────────────────────────────────────────────────────────────────────────────────╮▐
+        Läufe             ││ Kein Beitritt: Kein Dienst dieses Stacks teilt ein Netz mit dem Reverse-Proxy.           │▐
+        Container         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Vorschläge        │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Zugangsdaten      ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+        Wartungsfenster   ││   Quelle example/app                                                                     │▐
+        Benachrichtigung… ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
+        Webhooks          ││     Adds a dark theme.                                                                   │▐
+        Backups           ││                                                                                          │▐
+        Limits            ││     - faster start                                                                       │▐
+  ▸ ⚙ Einstellungen       ││     - fixes the upload limit                                                             │▐
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▐
+                          ││   mehr unter https://example.invalid/app/releases                                        │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ API_SIGNING_KEY                                                                          │▕
+                          ││ DB_PASSWORD                                                                              │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
+                          ││ arbeitet.                                                                                │▕
+                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ 20261030T140100Z-0123abcd                                                                │▕
+                          ││   10-30 14:01  12.0 MiB                                                                  │▕
+                          ││ 20261023T031000Z-4567cdef                                                                │▕
+  « Einklappen            ││   10-23 03:10  11.0 MiB                                                                  │▕

@@ -273,8 +273,8 @@ func TestServiceTextIsEscaped(t *testing.T) {
 }
 
 func TestStateWordsAreTranslated(t *testing.T) {
-	// At 120 cells the German row takes the short state words; 160 cells hold the long ones.
-	m := newTestModel(t, i18n.German, demoBackend(), 160, goldenRows)
+	// Beside the sidebar 120 cells take the short state words of the German row; 160 cells hold the long ones.
+	m := newTestModel(t, i18n.German, demoBackend(), 187, goldenRows)
 	screen := m.render()
 	for _, want := range []string{"pausiert nach Rollback", "läuft", "gepinnt", "entfernt", "ausstehend", "deployt"} {
 		if !strings.Contains(screen, want) {

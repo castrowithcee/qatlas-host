@@ -9,8 +9,8 @@ import (
 )
 
 // The Firewall tab has two sections on the third level of the navigation: what the firewall is and which ports it
-// lets through, and the addresses that fail2ban and CrowdSec block. The section line stands only while the tab is
-// shown, as in the stack detail.
+// lets through, and the addresses that fail2ban and CrowdSec block. Both stand
+// in the sidebar under Firewall.
 
 const (
 	fwSecRules kittui.NavSectionID = "rules"
@@ -22,7 +22,7 @@ func fwSections() []kittui.NavSection {
 	return []kittui.NavSection{{ID: fwSecRules, Title: textFwSecRules}, {ID: fwSecBans, Title: textFwSecBans}}
 }
 
-// fwSectionsShown says that the Firewall tab, with its section line, is the page shown.
+// fwSectionsShown says that the Firewall page with its sections is shown.
 func (m *Model) fwSectionsShown() bool { return m.area == areaSecurity && m.sec.page == secFirewall }
 
 // bansShown says that the section of the blocked addresses is shown.
@@ -36,7 +36,7 @@ func (m *Model) fwActiveSection() kittui.NavSectionID {
 	return fwSecRules
 }
 
-// selectFwSection shows a section of the Firewall tab and gives the focus to the section line. Unsaved changes of
+// selectFwSection shows a section of the Firewall tab and gives the focus to the sidebar. Unsaved changes of
 // the form shown are asked about first.
 func (m *Model) selectFwSection(id kittui.NavSectionID) tea.Cmd {
 	if !slices.ContainsFunc(fwSections(), func(s kittui.NavSection) bool { return s.ID == id }) {
@@ -45,14 +45,9 @@ func (m *Model) selectFwSection(id kittui.NavSectionID) tea.Cmd {
 	return m.leaveForm(func() tea.Cmd {
 		m.dropForm()
 		m.sec.fwSec = id
-		m.setZone(m.sectionZone())
+		m.setZone(kittui.ZoneSidebar)
 		return m.showFirewall()
 	})
-}
-
-// stepFwSection shows the section step places after the one shown, with wrap-around.
-func (m *Model) stepFwSection(step int) tea.Cmd {
-	return m.selectFwSection(kittui.StepSection(kittui.Tab{Sections: fwSections()}, m.fwActiveSection(), step))
 }
 
 // showBansList opens the Firewall tab on the blocked addresses, with the focus in the list: the way from the number

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks(Backups)Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Backups on this host are off for all stacks, so a rollback restores only the commit.                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                            ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
-                            ║ ⚠ Switch the backups of all stacks on this host on again?    ║                            
-                            ║                                                              ║                            
-                            ║ A run that changes a stack saves its data first again,       ║                            
-                            ║ unless the stack switched its own backups off.               ║                            
-                            ║                                                              ║                            
-                            ║                                   > cancel <  [ yes, do it ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││ Backups on this host are off for all stacks, so a rollback restores only the commit.      │
+  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │ ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
+  ▾ ▤ Deployment          │ ║ ⚠ Switch the backups of all stacks on this host on again?    ║                            
+        Stacks            │ ║                                                              ║                            
+        Changes           │ ║ A run that changes a stack saves its data first again,       ║                            
+        Runs              │ ║ unless the stack switched its own backups off.               ║                            
+        Containers        │ ║                                                              ║                            
+        Proposals         │ ║                                   > cancel <  [ yes, do it ] ║                            
+        Credentials       │ ╚══════════════════════════════════════════════════════════════╝                            
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+       [Backups]          │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

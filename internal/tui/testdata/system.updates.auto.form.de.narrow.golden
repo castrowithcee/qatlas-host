@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  ‹+2 Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste Profile
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-  Automatische Updates                                                          
-                                                                                
-Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim Übernehmen   
-bleibt der Dienst, und Qatlas Host ergänzt seine Einstellungen. Nach dem        
-Einrichten starten sie jeden Sonntag um 05:00 (UTC), im Platz „Updates des      
-Hosts“ des Zeitplans. Vor Qatlas Host eingestellt: Der tägliche Lauf ist        
-eingeschaltet, der Timer apt-daily-upgrade.timer ist active.                    
-                                                                                
-                             ╔════════════════════════════════════════════════╗ 
-> Installieren               ║ nur Sicherheitsupdates                       ▾ ║ 
-                             ╚════════════════════════════════════════════════╝ 
-                             Sicherheitsupdates schließen bekannte Lücken und   
-                             ändern selten, wie sich Software verhält. Alle     
-                             Updates bringen auch neue Versionen.               
-                             ╭────────────────────────────────────────────────╮ 
-  Host von selbst neu        │ nein                                         ▾ │ 
-  starten                    │                                                │ 
-                             ╰────────────────────────────────────────────────╯ 
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Host › Updates                      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+ [◎] │  Automatische Updates                                                    
+  ▣  │                                                                          
+  ◈  │Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim        
+  ◷  │Übernehmen bleibt der Dienst, und Qatlas Host ergänzt seine               
+  ▦  │Einstellungen. Nach dem Einrichten starten sie jeden Sonntag um 05:00     
+  ◌  │(UTC), im Platz „Updates des Hosts“ des Zeitplans. Vor Qatlas Host        
+  ▤  │eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer               
+  ⚙  │apt-daily-upgrade.timer ist active.                                       
+     │                                                                          
+     │                           ╔════════════════════════════════════════════╗ 
+     │> Installieren             ║ nur Sicherheitsupdates                   ▾ ║ 
+     │                           ╚════════════════════════════════════════════╝ 
+     │                           Sicherheitsupdates schließen bekannte Lücken   
+     │                           und ändern selten, wie sich Software verhält.  
+     │                           Alle Updates bringen auch neue Versionen.      
+     │                           ╭────────────────────────────────────────────╮ 
+     │  Host von selbst neu      │ nein                                     ▾ │ 
+     │  starten                  │                                            │ 
+     │                           ╰────────────────────────────────────────────╯ 
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

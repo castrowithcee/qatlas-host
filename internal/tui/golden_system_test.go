@@ -41,8 +41,8 @@ func TestGoldenSystemUsers(t *testing.T) {
 
 func TestGoldenSystemGroups(t *testing.T) {
 	goldenSystem(t, "system.groups", func(_ *testing.T, m *Model) {
-		m.setZone(kittui.ZoneSubtabs)
-		send(m, "right", "down")
+		m.setZone(kittui.ZoneSidebar)
+		send(m, "next", "tab")
 	})
 }
 

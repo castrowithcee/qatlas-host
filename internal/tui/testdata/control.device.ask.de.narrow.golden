@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
-──╔═ Gerät den Hosts vorschlagen ════════════════ × ═╗──
-  ║ ⚠ Das Gerät laptop mit der Rolle lesen           ║e 
-  ║   vorschlagen? Hosts, die den Vorschlag          ║H 
-  ║   bekommen: 2.                                   ║─ 
+◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ╔═ Gerät den Hosts vorschlagen ════════════════ × ═╗e 
+  ║ ⚠ Das Gerät laptop mit der Rolle lesen           ║SC
+  ║   vorschlagen? Hosts, die den Vorschlag          ║─ 
+  ║   bekommen: 2.                                   ║  
   ║                                                  ║  
-> ║ Ein Vorschlag gibt keinen Zugang: Ein Admin      ║  
+  ║ Ein Vorschlag gibt keinen Zugang: Ein Admin      ║  
   ║ jedes Hosts entscheidet dort. Danach erscheint   ║  
   ║ die Liste der Hosts, mit Adressen, Host-         ║  
-  ║ Schlüsseln und Gruppen und ohne Geheimnis.       ║  
+ [║ Schlüsseln und Gruppen und ohne Geheimnis.       ║  
   ║ Berechtigungen und verwahrte Backup-Schlüssel    ║  
   ║ dieser Leitstelle gehen nicht mit.               ║  
   ║ Schlüssel des Geräts:                            ║  
@@ -45,6 +45,6 @@
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-  Dieser Host stellt jedem Host der Liste alle 5 Minuten
-  per SSH nur feste Lesefragen und ändert von sich aus  
-  nichts.                                               
+     │  Dieser Host stellt jedem Host der Liste alle 5  
+     │  Minuten per SSH nur feste Lesefragen und ändert 
+  »  │  von sich aus nichts.                            

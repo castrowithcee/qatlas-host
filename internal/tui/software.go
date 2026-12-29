@@ -64,7 +64,7 @@ type softwareState struct {
 	open    string
 	// view scrolls the open recipe or collection.
 	view *kittui.ScrollArea
-	// page is the sub-tab shown; the zero value is the recipes.
+	// page is the page shown; the zero value is the recipes.
 	page softwarePage
 	// rt is the Routes page.
 	rt routeState
@@ -273,7 +273,7 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 	case p.open != "":
 		return nil, m.recipeViewKey(id)
 	case id == actBack:
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	case !p.read || p.list == nil:
 		return nil, false
@@ -284,7 +284,7 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 		return nil, true
 	}
 	if !handled && id == actUp {
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	return nil, handled

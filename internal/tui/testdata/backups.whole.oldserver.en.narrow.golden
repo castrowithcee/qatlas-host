@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
-  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
-   Targets   Regular backup  (Restore a host)                                   
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-  Step 4 of 18: Make sure that the old server is off                            
-  Two se╔═ Old server ═════════════════════════════════════════════ × ═╗ther.   
-  Switch║ ⚠ Is the old server switched off for good?                   ║        
-        ║                                                              ║        
-        ║ Two servers with the same stacks, VPN keys and SSH keys      ║        
-        ║ disturb each other. Qatlas Host cannot check it and only     ║        
-        ║ notes your answer.                                           ║        
-        ║ $ sudo qhost backup restore-host done old-server-off         ║        
-        ║   --output json                                              ║        
-        ║                                                              ║        
-        ║                               > cancel <  [ yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  Step 4 of 18: Make sure that the old server is off                      
+  ▣  │  Two servers with the same stacks, VPN keys and SSH keys disturb each    
+ [◈] │  other. Switch the old one off before you go on.                         
+  ◷  │  ╔═ Old server ═════════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Is the old server switched off for good?                   ║        
+  ◌  │  ║                                                              ║        
+  ▤  │  ║ Two servers with the same stacks, VPN keys and SSH keys      ║        
+  ⚙  │  ║ disturb each other. Qatlas Host cannot check it and only     ║        
+     │  ║ notes your answer.                                           ║        
+     │  ║ $ sudo qhost backup restore-host done old-server-off         ║        
+     │  ║   --output json                                              ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

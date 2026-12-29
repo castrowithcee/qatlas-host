@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Den Klon /srv/clone-example mit der Adresse ssh://git.example.test/ops/stacks.git übernehmen?                       
-                                                                                                                        
-  Erst jetzt wird der Hostschlüssel gespeichert, und die unten aufgeführten Änderungen werden vorgenommen. Das          
-  überschreitet die Grenze für Stacks insgesamt (21, höchstens 20). Du kannst es trotzdem bestätigen.                   
-    Host: example.test                                                                                                  
-    Schlüsseltyp: ssh-ed25519                                                                                           
-    Fingerabdruck: SHA256:ExampleFingerprintForTestsOnly0000000000                                                      
-    Ordner: /srv/clone-example                                                                                          
-                                                                                                                        
-  Änderungen nach Ja                                                                                                    
-    Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.                                      
-    9 paths get the group of the service account with group write; the owner stays                                      
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Den Klon /srv/clone-example mit der Adresse ssh://git.example.test/ops/stacks.git        
+  ▸ ▣ Sicherheit          │    übernehmen?                                                                              
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Erst jetzt wird der Hostschlüssel gespeichert, und die unten aufgeführten Änderungen       
+  ▸ ▦ Software            │  werden vorgenommen. Das überschreitet die Grenze für Stacks insgesamt (21, höchstens 20).  
+  ▸ ◌ Netzwerk            │  Du kannst es trotzdem bestätigen.                                                          
+  ▾ ▤ Deployment          │    Host: example.test                                                                       
+       [Stacks]           │    Schlüsseltyp: ssh-ed25519                                                                
+        Änderungen        │    Fingerabdruck: SHA256:ExampleFingerprintForTestsOnly0000000000                           
+        Läufe             │    Ordner: /srv/clone-example                                                               
+        Container         │                                                                                             
+        Vorschläge        │  Änderungen nach Ja                                                                         
+        Zugangsdaten      │    Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.           
+        Wartungsfenster   │    9 paths get the group of the service account with group write; the owner stays           
+        Benachrichtigung… │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

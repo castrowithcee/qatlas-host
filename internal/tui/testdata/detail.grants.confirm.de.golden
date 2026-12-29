@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-  Aktion freigeben                                                              
-        ╔═ Aktion freigeben ═══════════════════════════════════════ × ═╗        
-        ║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║══════╗ 
-> Wer   ║                                                              ║    ▾ ║ 
-        ║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║══════╝ 
-        ║ Die Freigabe läuft nicht ab.                                 ║e mit   
-        ║ $ sudo qhost grant add --confirm --output json -- ada        ║        
-        ║   stack.restart demo-stack                                   ║──────╮ 
-  Aktion║                                                              ║    ▾ │ 
-        ║                              > abbrechen <  [ ja, mit sudo ] ║──────╯ 
-        ╚══════════════════════════════════════════════════════════════╝──────╮ 
-  Letzter Tag │ leer                                                          │ 
-              ╰───────────────────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht     ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │  Aktion freigeben                                                        
+  ▣  │                                                                          
+  ◈  │              ╔═════════════════════════════════════════════════════════╗ 
+  ◷  │> Wer         ║ ada                                                   ▾ ║ 
+  ▦  │  ╔═ Aktion freigeben ═══════════════════════════════════════ × ═╗══════╝ 
+  ◌  │  ║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║tstelle 
+ [▤] │  ║                                                              ║        
+  ⚙  │  ║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║──────╮ 
+     │  ║ Die Freigabe läuft nicht ab.                                 ║    ▾ │ 
+     │  ║ $ sudo qhost grant add --confirm --output json -- ada        ║──────╯ 
+     │  ║   stack.restart demo-stack                                   ║──────╮ 
+     │  ║                                                              ║      │ 
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║──────╯ 
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

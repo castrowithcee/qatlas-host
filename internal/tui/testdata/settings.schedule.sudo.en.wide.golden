@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General  (Schedule)  Host channels   Storage   Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-    Schedule of the host: anchor 01:00, gap 2h, time zone UTC                                                           
-      Backup: 01:00, sun, not set up yet                                                                                
-      Deployment: 03:00, sun╔═ Change the schedule ════════════════════════════════════ × ═╗                            
-      Updates of the host: 0║ ⚠ Change the schedule of the host?                           ║                            
-                            ║                                                              ║                            
-             ╔══════════════║ The maintenance window follows the deployment place within   ║══════════════════════════╗▐
-●> Anchor    ║ 02:30_       ║ seconds.                                                     ║               was: 01:00 ║▐
-             ╚══════════════║ Anchor: 01:00 -> 02:30                                       ║══════════════════════════╝▐
-             HH:MM, the star║ $ sudo qhost schedule set --anchor 02:30 --output json       ║                           ▐
-             ╭──────────────║                                                              ║──────────────────────────╮▐
-   Gap       │ 2h           ║                               > cancel <  [ yes, with sudo ] ║                          │▐
-             ╰──────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▐
-             ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Days      │ sun                                                                                                    │▕
-             ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-                                                                                                                       ▕
-                                                                                                                       ▕
-                                                                                                                        
-● 1 unsaved change                                                                                 [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │    Schedule of the host: anchor 01:00, gap 2h, time zone UTC                                
+  ▸ ▣ Security            │      Backup: 01:00, sun, not set up yet                                                     
+  ▸ ◈ Backups             │      Deployment: 03:00, sun, duration: 2h                                                   
+  ▸ ◷ Monitoring          │      Updates of the host: 05:00, sun, not set up yet                                        
+  ▸ ▦ Software            │ ╔═ Change the schedule ════════════════════════════════════ × ═╗                            
+  ▸ ◌ Network             │ ║ ⚠ Change the schedule of the host?                           ║══════════════════════════╗▐
+  ▸ ▤ Deployment          │●║                                                              ║               was: 01:00 ║▐
+  ▾ ⚙ Settings            │ ║ The maintenance window follows the deployment place within   ║══════════════════════════╝▐
+        General           │ ║ seconds.                                                     ║es follow                  ▐
+       [Schedule]         │ ║ Anchor: 01:00 -> 02:30                                       ║──────────────────────────╮▐
+        Host channels     │ ║ $ sudo qhost schedule set --anchor 02:30 --output json       ║                          │▐
+        Storage           │ ║                                                              ║──────────────────────────╯▐
+        Areas             │ ║                               > cancel <  [ yes, with sudo ] ║──────────────────────────╮▐
+                          │ ╚══════════════════════════════════════════════════════════════╝                          │▐
+                          │             ╰─────────────────────────────────────────────────────────────────────────────╯▐
+                          │             ╭─────────────────────────────────────────────────────────────────────────────╮▐
+                          │   Duration  │ 2h                                                                          │▕
+                          │             ╰─────────────────────────────────────────────────────────────────────────────╯▕
+                          │                                                                                            ▕
+                          │                                                                                             
+  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]

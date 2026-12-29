@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                            ╔═ Stack-Ordner hinzufügen ════════════════════════════════ × ═╗           Aktionen • Hilfe 
-          STACK             ║ ⚠ Diesem Hostschlüssel für                                   ║DE                          
-          ──────────────────║   ssh://git.example.test/ops/stacks.git vertrauen?           ║─────────────────────────── 
-  ▾ [ ] ■ /srv/local-example║                                                              ║ fehlgeschlagen: the worki… 
-  ▾ [ ] ■ /srv/stacks-exampl║ Vergleiche den Fingerabdruck zuerst mit der Git-Plattform.   ║ufen 2026-10-30 14:30       
->     [ ] demo-stack        ║ Noch wird nichts gespeichert. Der Schlüssel wird erst nach   ║nung                        
-      [ ] mail-relay        ║ der letzten Frage weitergegeben.                             ║                            
-      [ ] old-tool          ║ Host: example.test                                           ║                            
-      [ ] photo-album       ║ Schlüsseltyp: ssh-ed25519                                    ║ler                         
-      [ ] web-shop          ║ Fingerabdruck:                                               ║                            
-      [ ] wiki              ║ SHA256:ExampleFingerprintForTestsOnly0000000000              ║nungen                      
-                            ║ Ordner: /srv/clone-example                                   ║                            
-                            ║                                                              ║                            
-                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▣ Sicherheit          │ ╔═ Stack-Ordner hinzufügen ════════════════════════════════ × ═╗─────────────────────────── 
+  ▸ ◈ Backups             │ ║ ⚠ Diesem Hostschlüssel für                                   ║        Abruf fehlgeschlag… 
+  ▸ ◷ Überwachung         │ ║   ssh://git.example.test/ops/stacks.git vertrauen?           ║        abgerufen 2026-10-… 
+  ▸ ▦ Software            │>║                                                              ║ployt   1 Warnung           
+  ▸ ◌ Netzwerk            │ ║ Vergleiche den Fingerabdruck zuerst mit der Git-Plattform.   ║fen     keine               
+  ▾ ▤ Deployment          │ ║ Noch wird nichts gespeichert. Der Schlüssel wird erst nach   ║tfernt  keine               
+       [Stacks]           │ ║ der letzten Frage weitergegeben.                             ║llback  1 Fehler            
+        Änderungen        │ ║ Host: example.test                                           ║uft     keine               
+        Läufe             │ ║ Schlüsseltyp: ssh-ed25519                                    ║pinnt   2 Warnungen         
+        Container         │ ║ Fingerabdruck:                                               ║                            
+        Vorschläge        │ ║ SHA256:ExampleFingerprintForTestsOnly0000000000              ║                            
+        Zugangsdaten      │ ║ Ordner: /srv/clone-example                                   ║                            
+        Wartungsfenster   │ ║                                                              ║                            
+        Benachrichtigung… │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Webhooks          │ ╚══════════════════════════════════════════════════════════════╝                            
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

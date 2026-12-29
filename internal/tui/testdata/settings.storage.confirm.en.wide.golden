@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule   Host channels  (Storage)  Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                                              
-  ──────────────────────────╔═ Clean up stored data ═══════════════════════════════════ × ═╗                            
-> Host           Usage histo║ ⚠ Delete everything that is older than its retention in      ║                            
-  Host           Host change║   every store, and give the space back?                      ║                            
-  Deploy system  Action log ║                                                              ║                            
-  Deploy system  Run history║ Only expired data goes, and it is gone for good. A store     ║                            
-                            ║ with no retention keeps all it has. Backups of a stack keep  ║                            
-                            ║ following the rules of their stack.                          ║                            
-                            ║ $ sudo qhost storage clean --yes --output json               ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                   
+  ▸ ▣ Security            │  ─────────────────────────────────────────────────────────────────────────                  
+  ▸ ◈ Backups             │> Host           Usage history        3.0 MiB  2026-10-02 03:04  own rule                    
+  ▸ ◷ Monitoring          │ ╔═ Clean up stored data ═══════════════════════════════════ × ═╗none                        
+  ▸ ▦ Software            │ ║ ⚠ Delete everything that is older than its retention in      ║90d                         
+  ▸ ◌ Network             │ ║   every store, and give the space back?                      ║50 entries                  
+  ▸ ▤ Deployment          │ ║                                                              ║                            
+  ▾ ⚙ Settings            │ ║ Only expired data goes, and it is gone for good. A store     ║                            
+        General           │ ║ with no retention keeps all it has. Backups of a stack keep  ║                            
+        Schedule          │ ║ following the rules of their stack.                          ║                            
+        Host channels     │ ║ $ sudo qhost storage clean --yes --output json               ║                            
+       [Storage]          │ ║                                                              ║                            
+        Areas             │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -1,20 +1,20 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-                                         actions • help 
-  ╔═ restart ════════════════════════════════════ × ═╗  
-  ║ ⚠ Restart demo-stack?                            ║─ 
-> ║                                                  ║g 
-  ║ Restarts the containers of the stack and checks  ║  
-  ║ the stack. A stack stopped through Qatlas Host   ║  
-  ║ is refused. Start it instead.                    ║  
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ▣  │      ─────────────────────────────────────────── 
+  ╔═ restart ════════════════════════════════════ × ═╗… 
+  ║ ⚠ Restart demo-stack?                            ║… 
+  ║                                                  ║… 
+  ║ Restarts the containers of the stack and checks  ║… 
+ [║ the stack. A stack stopped through Qatlas Host   ║… 
+  ║ is refused. Start it instead.                    ║… 
   ║                                                  ║  
-  ║                       > cancel <  [ yes, do it ] ║… 
+  ║                       > cancel <  [ yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

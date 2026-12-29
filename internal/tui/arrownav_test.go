@@ -9,74 +9,72 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// startedModel is a model as the terminal interface opens it: the focus is still on the tab line.
+// startedModel is a model as the terminal interface opens it: the focus is still on the sidebar.
 func startedModel(t *testing.T, b Backend, width, height int) *Model {
 	t.Helper()
 	m := newTestModel(t, i18n.English, b, width, height)
-	m.setZone(kittui.ZoneTabs)
+	m.setZone(kittui.ZoneSidebar)
 	return m
 }
 
-func TestTheInterfaceStartsOnTheTabLine(t *testing.T) {
+func TestTheInterfaceStartsOnTheSidebar(t *testing.T) {
 	m, err := newModel(config{backend: demoBackend(), lang: i18n.English, start: areaHost})
 	if err != nil {
 		t.Fatal(err)
 	}
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.area != areaSystem {
 		t.Fatalf("area %s", m.area)
 	}
 	m = startedModel(t, demoBackend(), wideWidth, goldenRows)
-	send(m, "right")
-	if m.area != areaSettings || m.tabArea() != areaPlatform {
-		t.Fatalf("right after the start: area %s", m.area)
+	send(m, "next")
+	if m.area != areaChanges || m.tabArea() != areaDeployment {
+		t.Fatalf("the entry below the first page: area %s", m.area)
 	}
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 }
 
-func TestUpOnTheTabLineLeavesTheListAlone(t *testing.T) {
+func TestTheArrowsOnTheSidebarLeaveTheListAlone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "down", "down")
 	before, _ := m.list.Selected()
-	m.setZone(kittui.ZoneTabs)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
-	if after, _ := m.list.Selected(); after != before {
-		t.Fatalf("up on the tab line moved the list from %s to %s", before, after)
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "up", "down", "down", "home", "end")
+	wantZone(t, m, kittui.ZoneSidebar)
+	if after, _ := m.list.Selected(); after != before || m.area != areaStacks {
+		t.Fatalf("the arrows moved the list from %s to %s in %s", before, after, m.area)
 	}
 }
 
-func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
-	for _, key := range []string{"down", "enter"} {
+// Enter on the page shown leads into every kind of view, as tab does.
+func TestEnterAndTabLeadFromTheSidebarIntoEveryKindOfView(t *testing.T) {
+	for _, key := range []string{"enter", "tab"} {
 		for name, v := range map[string]struct {
 			keys []string
 			zone kittui.FocusZone
 		}{
-			"list": {nil, kittui.ZoneRows},
-			// The detail of a stack, back to the tab line; its pages stand on the section line below the sub-tabs.
-			"text": {[]string{"down", "down", "enter", "tab"}, kittui.ZoneDetail},
-			"log":  {[]string{"go:runs"}, kittui.ZoneRows},
+			"list":    {nil, kittui.ZoneRows},
+			"text":    {[]string{"tab", "enter"}, kittui.ZoneDetail},
+			"log":     {[]string{"go:runs", "enter"}, kittui.ZoneRows},
+			"section": {[]string{"tab:security/firewall"}, kittui.ZoneRows},
+			"form":    {[]string{"tab:platform/general"}, kittui.ZoneForm},
 		} {
-			m := startedModel(t, demoBackend(), wideWidth, detailRows)
-			send(m, v.keys...)
-			if name == "log" {
-				send(m, "down", "enter", "tab") // open a run log, back to the tab line
-			}
-			wantZone(t, m, kittui.ZoneTabs)
-			// The sub-tab line (and in the detail the section line) lies between the tab line and the content.
-			send(m, key)
-			wantZone(t, m, kittui.ZoneSubtabs)
-			if name == "text" {
+			t.Run(name+"."+key, func(t *testing.T) {
+				m := startedModel(t, demoBackend(), wideWidth, detailRows)
+				send(m, v.keys...)
+				m.setZone(kittui.ZoneSidebar)
+				area, tab := m.area, m.activeTab()
 				send(m, key)
-				wantZone(t, m, kittui.ZoneSections)
-			}
-			send(m, key)
-			wantZone(t, m, v.zone)
+				wantZone(t, m, v.zone)
+				if m.area != area || m.activeTab() != tab {
+					t.Fatalf("%s left %s/%s for %s/%s", key, area, tab, m.area, m.activeTab())
+				}
+			})
 		}
 	}
 }
 
-func TestUpInTheFirstRowLeadsToTheTabLine(t *testing.T) {
+func TestUpInTheFirstRowLeadsToTheSidebar(t *testing.T) {
 	for name, keys := range map[string][]string{
 		"stacks":     {"go:stacks"},
 		"runs":       {"go:runs"},
@@ -94,38 +92,31 @@ func TestUpInTheFirstRowLeadsToTheTabLine(t *testing.T) {
 			for i := 0; i < 3 && m.focus() == kittui.ZoneRows; i++ {
 				send(m, "up")
 			}
-			wantZone(t, m, kittui.ZoneSubtabs)
-			send(m, "up")
-			wantZone(t, m, kittui.ZoneTabs)
+			wantZone(t, m, kittui.ZoneSidebar)
 		})
 	}
 }
 
-func TestUpInASettingsListLeadsToTheSubtabLineAndUpAgainToTheTabLine(t *testing.T) {
+func TestUpInASettingsListLeadsToTheSidebar(t *testing.T) {
 	m := newTestModel(t, i18n.English, settingsBackend(), wideWidth, goldenRows)
 	send(m, toCreds...)
-	if m.set.page != pageCreds {
-		t.Fatalf("page %q", m.set.page)
-	}
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.set.page != pageCreds {
 		t.Fatalf("page %q", m.set.page)
 	}
 }
 
-func TestUpInAnEmptyListLeadsToTheSubtabLine(t *testing.T) {
+func TestUpInAnEmptyListLeadsToTheSidebar(t *testing.T) {
 	b := containersBackend()
 	b.containers = control.ContainerListResult{}
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
 	send(m, "go:containers", "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 }
 
-func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
+func TestUpAtTheTopOfATextLeadsToTheSidebar(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "enter")
 	wantZone(t, m, kittui.ZoneDetail)
@@ -135,13 +126,8 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 	}
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneDetail)
-	// The pages of the detail stand on the section line between the text and the sub-tab line.
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneSections)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 
 	m = newTestModel(t, i18n.English, containersBackend(), ctWide, goldenRows)
 	send(m, "go:containers", "enter")
@@ -155,57 +141,50 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneDetail)
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if !m.ctv.open {
 		t.Fatal("the container view closed")
 	}
 }
 
-func TestUpInASettingsTextPageLeadsToTheSubtabLine(t *testing.T) {
+func TestUpInASettingsFormPageLeadsToTheSidebar(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, toSchedule...)
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.set.page != pageSchedule {
 		t.Fatalf("page %q", m.set.page)
 	}
 }
 
-func TestEscInAnAreaListLeadsToTheTabLineAndStaysInTheArea(t *testing.T) {
+func TestEscInAnAreaListLeadsToTheSidebarAndStaysInTheArea(t *testing.T) {
 	for name, area := range map[string]struct {
 		key  string
 		area kittui.AreaID
 	}{"stacks": {"go:stacks", areaStacks}, "runs": {"go:runs", areaRuns}, "containers": {"go:containers", areaContainers}, "settings": {"go:settings", areaSettings}} {
 		t.Run(name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
-			send(m, area.key, "esc")
-			// The sub-tab line lies between the content and the tab line.
-			wantZone(t, m, kittui.ZoneSubtabs)
-			send(m, "esc")
-			wantZone(t, m, kittui.ZoneTabs)
-			if m.area != area.area {
-				t.Fatalf("area %s", m.area)
-			}
-			send(m, "esc")
-			wantZone(t, m, kittui.ZoneTabs)
-			if m.area != area.area {
-				t.Fatalf("esc on the tab line: area %s", m.area)
+			send(m, area.key)
+			for range 2 { // esc on the sidebar does nothing more
+				send(m, "esc")
+				wantZone(t, m, kittui.ZoneSidebar)
+				if m.area != area.area {
+					t.Fatalf("area %s", m.area)
+				}
 			}
 		})
 	}
 }
 
-func TestEscClearsAFilterBeforeItLeadsToTheSubtabLine(t *testing.T) {
+func TestEscClearsAFilterBeforeItLeadsToTheSidebar(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "go:runs", "/", "x", "enter")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "esc")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "esc")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.area != areaRuns {
 		t.Fatalf("area %s", m.area)
 	}

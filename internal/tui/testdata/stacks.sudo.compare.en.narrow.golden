@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-                                         actions • help 
-          STACK                    CURRENT  AVAILABLE  S
-          ───────────────────────────────────────────── 
-> ▾ [ ] ■ /srv/local-example (0)   local              … 
-  ▾ [ ] ■ /srv/stacks-example (6)  clone              … 
-      [ ] demo-stack               1.4.2    1.5.0     … 
-      [ ] mail-relay               3.1      up to da… … 
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │          STACK                    CURRENT  AVAILA
+  ▣  │          ─────────────────────────────────────── 
+  ◈  │> ▾ [ ] ■ /srv/local-example (0)   local        … 
+  ◷  │  ▾ [ ] ■ /srv/stacks-example (6)  clone        … 
+  ▦  │      [ ] demo-stack               1.4.2    1.5.… 
+  ◌  │      [ ] mail-relay               3.1      up t… 
+ [▤] │      [ ] old-tool                 -        unch… 
+  ⚙  │      [ ] photo-album              2.0.1    erro… 
   ╔═ Add a remote ═══════════════════════════════ × ═╗… 
   ║ ⚠ Compare /srv/local-example with the repository ║… 
-  ║   at ssh://git.example.test/ops/local-           ║… 
-  ║   example.git?                                   ║… 
+  ║   at ssh://git.example.test/ops/local-           ║  
+  ║   example.git?                                   ║  
   ║                                                  ║  
   ║ This asks the git server of the address, so the  ║  
   ║ request leaves the host. Nothing in the folder   ║  
@@ -26,15 +26,15 @@
   ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-╭─ /srv/local-example ─────────────────────────────────╮
-│ last poll: Fri 2026-10-30 14:25                      │
-│ poll failed: the working copy has uncommitted        │
-│ changes in demo/compose.yaml                         │
-╰──────────────────────────────────────────────────────╯
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │╭─ /srv/local-example ───────────────────────────╮
+     ││ last poll: Fri 2026-10-30 14:25                │
+     ││ poll failed: the working copy has uncommitted  │
+     ││ changes in demo/compose.yaml                   │
+  »  │╰────────────────────────────────────────────────╯

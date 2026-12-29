@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Clone ssh://git.example.test/ops/stacks.git into /srv/new-example?                                                  
-                                                                                                                        
-  Only now the host key is stored and the changes listed below are made.                                                
-    host: example.test                                                                                                  
-    key type: ssh-ed25519                                                                                               
-    fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000                                                        
-    folder: /srv/new-example                                                                                            
-                                                                                                                        
-  Changes after yes                                                                                                     
-    The folder is created with owner root:root and mode 0755.                                                           
-    The host key is stored and the repository is cloned into the folder.                                                
-    No permission changes: the service can write already.                                                               
-    The folder is added to the systemd drop-in of the service, which restarts once.                                     
-                                                                                                                        
-    $ sudo qhost source add --url ssh://git.example.test/ops/stacks.git --fingerprint                                   
-      SHA256:ExampleFingerprintForTestsOnly0000000000 --expect-effect                                                   
-      sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json -- /srv/new-example         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Clone ssh://git.example.test/ops/stacks.git into /srv/new-example?                       
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Only now the host key is stored and the changes listed below are made.                     
+  ▸ ◷ Monitoring          │    host: example.test                                                                       
+  ▸ ▦ Software            │    key type: ssh-ed25519                                                                    
+  ▸ ◌ Network             │    fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000                             
+  ▾ ▤ Deployment          │    folder: /srv/new-example                                                                 
+       [Stacks]           │                                                                                             
+        Changes           │  Changes after yes                                                                          
+        Runs              │    The folder is created with owner root:root and mode 0755.                                
+        Containers        │    The host key is stored and the repository is cloned into the folder.                     
+        Proposals         │    No permission changes: the service can write already.                                    
+        Credentials       │    The folder is added to the systemd drop-in of the service, which restarts once.          
+        Maintenance wind… │                                                                                             
+        Notifications     │    $ sudo qhost source add --url ssh://git.example.test/ops/stacks.git --fingerprint        
+        Webhooks          │      SHA256:ExampleFingerprintForTestsOnly0000000000 --expect-effect                        
+        Backups           │      sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json  
+        Limits            │      -- /srv/new-example                                                                    
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

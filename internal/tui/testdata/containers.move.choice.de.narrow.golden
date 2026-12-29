@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen • Zurück                                Aktionen • Hilfe 
-  Fremdes Projekt übernehmen                                                    
-                                                                                
-                 ╔════════════════════════════════════════════════════════════╗ 
-> Übernehmen als ║ eigene Quelle                                            ▾ ║ 
-                 ╚════════════════════════════════════════════════════════════╝ 
-                 ╔════════════════════════════════════════════════╗hoben, wobei 
-                 ║ > eigene Quelle                                ║             
-                 ║   in die Quelle /srv/stacks-example verschoben ║             
-                 ╚════════════════════════════════════════════════╝             
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                   [ Verwerfen ]  [ speichern ] 
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen • Zurück                          Aktionen • Hilfe 
+  ◎  │  Fremdes Projekt übernehmen                                              
+  ▣  │                                                                          
+  ◈  │                 ╔══════════════════════════════════════════════════════╗ 
+  ◷  │> Übernehmen als ║ eigene Quelle                                      ▾ ║ 
+  ▦  │                 ╚══════════════════════════════════════════════════════╝ 
+  ◌  │                 ╔════════════════════════════════════════════════╗hoben, 
+ [▤] │                 ║ > eigene Quelle                                ║       
+  ⚙  │                 ║   in die Quelle /srv/stacks-example verschoben ║       
+     │                 ╚════════════════════════════════════════════════╝       
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                             [ Verwerfen ]  [ speichern ] 

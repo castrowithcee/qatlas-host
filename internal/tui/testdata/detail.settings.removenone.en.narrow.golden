@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   ▸Overview   Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- log • update • back to before update • clear settings • back    actions • help 
-  demo-stack                                                                   ▐
-                                                                               ▐
-  mode      automatic                                                          ▐
-  state     deployed                                                           ▐
-  findings  1 warning                                                          ▐
-                                                                               ▕
-╭─ Image versions ────────────────────────────────────────────────────────────╮▕
-│ APP_VERSION  example/app                                                    │▕
-│   1.4.2 -> 1.5.0  update available                                          │▕
-╰─────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Containers ────────────────────────────────────────────────────────────────╮▕
-│ No containers of this stack. Deploying it creates them.                     │▕
-╰──────────────────────────────────╭──────────────────────────────────────────╮▕
-╭─ Changelog ──────────────────────│ ● The stack demo-stack has no settings.  │▕
-│ APP_VERSION  1.4.2 -> 1.5.0      │   It is already deploy only. Nothing was │▕
-│   source example/app             │   removed.                               │▕
-│   ▾ 1.5.0  Spring release  2026-1│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-│     Adds a dark theme.           ╰──────────────────────────────────────────╯▕
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ log • update • back to before update • back               actions • help 
+  ◎  │  demo-stack                                                             ▐
+  ▣  │                                                                         ▐
+  ◈  │  mode      automatic                                                    ▐
+  ◷  │  state     deployed                                                     ▐
+  ▦  │  findings  1 warning                                                    ▐
+  ◌  │                                                                         ▐
+ [▤] │╭─ Image versions ──────────────────────────────────────────────────────╮▕
+  ⚙  ││ APP_VERSION  example/app                                              │▕
+     ││   1.4.2 -> 1.5.0  update available                                    │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
+     │╭─ Containers ──────────────────────────────────────────────────────────╮▕
+     ││ No containers of this stack. Deploying it creates them.               │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
+     │╭─ Changelog ───────────────────────────────────────────────────────────╮▕
+     ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
+     ││   source example/app       ╭──────────────────────────────────────────╮▕
+     ││   ▾ 1.5.0  Spring release  │ ● The stack demo-stack has no settings.  │▕
+     ││     Adds a dark theme.     │   It is already deploy only. Nothing was │▕
+     ││                            │   removed.                               │▕
+     ││     - faster start         │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  »  ││     - fixes the upload limi╰──────────────────────────────────────────╯▕

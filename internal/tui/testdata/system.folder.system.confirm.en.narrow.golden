@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups(Folders)Proposals Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-╭─ /etc/╔═ Change the host ════════════════════════════════════════ × ═╗───────╮
-│ Type: ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
-│ Owner ║   read and write, the group read, everyone else nothing.     ║       │
-│ Group ║                                                              ║       │
-│ Everyo║ This is a system path: wrong owners or permissions here can  ║       │
-│ Mode: ║ stop services and block logins on this host. Runs with sudo, ║       │
-│ This i║ goes into the journal and can be undone.                     ║host.  │
-╰───────║ $ chown -- cleo:media /etc/demo                              ║───────╯
-        ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
-        ║ $ [builtin] folder-acl-group /etc/demo once                  ║        
-        ║                                                              ║        
-        ║                               > cancel <  [!yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Folders                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │╭─ /etc/demo ────────────────────────────────────────────────────────────╮
+  ▣  ││ Type: folder                                                           │
+  ◈  ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │
+  ◷  ││ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║       │
+  ▦  ││ ║   read and write, the group read, everyone else nothing.     ║       │
+  ◌  ││ ║                                                              ║       │
+  ▤  ││ ║ This is a system path: wrong owners or permissions here can  ║k the… │
+  ⚙  │╰─║ stop services and block logins on this host. Runs with sudo, ║───────╯
+     │  ║ goes into the journal and can be undone.                     ║        
+     │  ║ $ chown -- cleo:media /etc/demo                              ║        
+     │  ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
+     │  ║ $ [builtin] folder-acl-group /etc/demo once                  ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • continue                                                                                       actions • help 
-  ⚠ Export the stack shop for the host host-b? Read the whole effect below.                                             
-                                                                                                                        
-  The stack stands still from the export until it runs on the other host or the handover ends. All of it goes into the  
-  archive, with its secrets and data. Compare the fingerprint of the key first.                                         
-                                                                                                                        
-  Fingerprint of the key of the other host                                                                              
-    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                                                                  
-    Compare it with the fingerprint the other host shows. If they differ, reject the proposal: the archive would be for 
-    another host.                                                                                                       
-                                                                                                                        
-  Proposal p-0030, kind stack-handover-export, from station office, submitted 2026-10-30 15:00, expires 2026-11-06      
-  15:00:                                                                                                                
-    handover: m-00000000000000000000000000000001                                                                        
-    stack:    shop                                                                                                      
-    station:  office leads the handover and carries the archive, which it cannot read                                   
-    target:   host-b (the name the control station gives it; nothing proves it)                                         
-  Move check:                                                                                                           
-    data: ok, 2 volumes                                                                                                 
-    ports: ok                                                                                                           
-  Effect: the stack stops, is exported for that key and stays stopped until it runs on the target.                      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • continue                                                            actions • help 
+  ▸ ◎ Host                │  ⚠ Export the stack shop for the host host-b? Read the whole effect below.                  
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  The stack stands still from the export until it runs on the other host or the handover     
+  ▸ ◷ Monitoring          │  ends. All of it goes into the archive, with its secrets and data. Compare the fingerprint  
+  ▸ ▦ Software            │  of the key first.                                                                          
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │  Fingerprint of the key of the other host                                                   
+        Stacks            │    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                                       
+        Changes           │    Compare it with the fingerprint the other host shows. If they differ, reject the         
+        Runs              │    proposal: the archive would be for another host.                                         
+        Containers        │                                                                                             
+       [Proposals]        │  Proposal p-0030, kind stack-handover-export, from station office, submitted 2026-10-30     
+        Credentials       │  15:00, expires 2026-11-06 15:00:                                                           
+        Maintenance wind… │    handover: m-00000000000000000000000000000001                                             
+        Notifications     │    stack:    shop                                                                           
+        Webhooks          │    station:  office leads the handover and carries the archive, which it cannot read        
+        Backups           │    target:   host-b (the name the control station gives it; nothing proves it)              
+        Limits            │  Move check:                                                                                
+  ▸ ⚙ Settings            │    data: ok, 2 volumes                                                                      
+                          │    ports: ok                                                                                
+                          │  Effect: the stack stops, is exported for that key and stays stopped until it runs on the   
+                          │  target.                                                                                    
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

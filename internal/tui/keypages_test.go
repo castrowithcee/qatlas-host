@@ -58,7 +58,7 @@ func TestEveryOwnActionHasItsPages(t *testing.T) {
 			kit[a.ID] = true
 		}
 	}
-	kit[kittui.ActionInbox] = true
+	kit[kittui.ActionInbox], kit[actSidebar] = true, true
 	table := map[kittui.ActionID]bool{}
 	for _, a := range keyTable() {
 		table[a.ID] = true

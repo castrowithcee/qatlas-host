@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
-  (Rezepte)  Routen                                                             
-────────╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
-        ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║• Hilfe 
-  REZEPT║                                                              ║        
-  ──────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║─────── 
-  Demo-B║ machen.                                                      ║r die … 
-  Testst║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║er als… 
-> Testwe║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║ Nur f… 
-        ║ sind.                                                        ║        
-        ║   Das Werkzeug behält sein Log eine Woche.                   ║        
-        ║   Startet neu: demo-tool.service                             ║        
-        ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║        
-        ║   <content>                                                  ║        
-        ║ $ systemctl try-restart -- demo-tool.service                 ║        
-        ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
-        ║   state>                                                     ║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [ ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Software › Rezepte                  ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ▣  │  ║ ⚠ Die Korrektur für Testwerkzeug anwenden?                   ║─────── 
+  ◈  │  ║                                                              ║eug fü… 
+  ◷  │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ontain… 
+ [▦] │> ║ machen.                                                      ║paket.… 
+  ◌  │  ║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║        
+  ▤  │  ║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║        
+  ⚙  │  ║ sind.                                                        ║        
+     │  ║   Das Werkzeug behält sein Log eine Woche.                   ║        
+     │  ║   Startet neu: demo-tool.service                             ║        
+     │  ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║        
+     │  ║   <content>                                                  ║        
+     │  ║ $ systemctl try-restart -- demo-tool.service                 ║        
+     │  ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
+     │  ║   state>                                                     ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

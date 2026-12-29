@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- wählen • Menü • Neu laden • Beenden • Zurück                                                          Aktionen • Hilfe 
-  Dem Proxy-Netz beitreten                                                                                              
-                                                                                                                        
-  DIENST   HINWEIS                                                                                                      
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> app                                                                                                                   
-  sniffer  Kann nicht beitreten: service sniffer of stack demo-stack uses network_mode: host, so it has no network of … 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│ wählen • Menü • Neu laden • Beenden • Zurück                               Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│  Dem Proxy-Netz beitreten                                                                   
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  DIENST   HINWEIS                                                                           
+  ▸ ◷ Überwachung        ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▦ Software           ▐│> app                                                                                        
+  ▸ ◌ Netzwerk           ▐│  sniffer  Kann nicht beitreten: service sniffer of stack demo-stack uses network_mode: hos… 
+  ▾ ▤ Deployment         ▐│                                                                                             
+        Stacks           ▐│                                                                                             
+         [Übersicht]     ▐│                                                                                             
+          Update-Regeln  ▐│                                                                                             
+          Backup         ▐│                                                                                             
+          Compose        ▐│                                                                                             
+          Prüfung        ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▕│                                                                                             
+        Wartungsfenster  ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+  « Einklappen            │                                                                                             

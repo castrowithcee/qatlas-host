@@ -79,7 +79,7 @@ func screenCases() []screenCase {
 	return withWatch(withRoutePage(withRestoreOffer(append(cases, screenCase{id: tuiparts.MessagesScreen, window: true, open: pressKeys("!")}))))
 }
 
-// openPlace leads the model to the area or the sub-tab the screen ID of a page names.
+// openPlace leads the model to the area or the page the screen ID of a page names.
 func openPlace(id string) func(*testing.T, *Model) {
 	area, tab, found := splitScreen(id)
 	return func(_ *testing.T, m *Model) {

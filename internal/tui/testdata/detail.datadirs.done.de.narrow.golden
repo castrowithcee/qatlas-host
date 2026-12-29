@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-  ▸Übersicht Update-Regeln Backup Compose Prüfung       
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  ╔═ Erledigt ═══════════════════════════════════ × ═╗ ▐
-  ║ Datenordner für den Stack demo-stack angelegt.   ║ ▐
-╭─║                                                  ║╮▐
-│ ║ angelegt: data/db                                ║│▐
-│ ║ Elternordner: data                               ║│▕
-│ ║ bereits vorhanden: data/files                    ║│▕
-│ ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║│▕
-│ ║ 222222222222 gestartet                           ║│▕
-│ ║                                                  ║│▕
-│ ║                                    > schließen < ║│▕
-╰─╚══════════════════════════════════════════════════╝╯▕
-  Modus    automatisch                                 ▕
-  Zustand  Datenordner fehlen                          ▕
-  Befunde  1 Warnung                                   ▕
-                                                       ▕
-╭─ Image-Versionen ───────────────────────────────────╮▕
-│ APP_VERSION  example/app                            │▕
-│   1.4.2 -> 1.5.0  Update verfügbar                  │▕
+◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  demo-stack                                     ▐
+  ▣  │                                                 ▐
+  ◈  │╭───────────────────────────────────────────────╮▐
+  ╔═ Erledigt ═══════════════════════════════════ × ═╗│▐
+  ║ Datenordner für den Stack demo-stack angelegt.   ║│▐
+  ║                                                  ║│▕
+ [║ angelegt: data/db                                ║│▕
+  ║ Elternordner: data                               ║│▕
+  ║ bereits vorhanden: data/files                    ║│▕
+  ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║│▕
+  ║ 222222222222 gestartet                           ║│▕
+  ║                                                  ║╯▕
+  ║                                    > schließen < ║ ▕
+  ╚══════════════════════════════════════════════════╝ ▕
+     │  Befunde  1 Warnung                             ▕
+     │                                                 ▕
+     │╭─ Image-Versionen ─────────────────────────────╮▕
+     ││ APP_VERSION  example/app                      │▕
+     ││   1.4.2 -> 1.5.0  Update verfügbar            │▕
+     │╰───────────────────────────────────────────────╯▕
+  »  │╭─ Container ───────────────────────────────────╮▕

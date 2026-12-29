@@ -59,13 +59,13 @@ func newTUICommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface",
-		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Monitoring, Network (only\n" +
-			"where a Tailscale or NetBird client is found), Deployment and Settings, switched with the left and right keys on the tab line,\n" +
-			"where the interface starts, or with the menu (m) or the command line (:). It starts by default in\n" +
-			"Overview (Settings > General changes the start point). Down or enter lead into the content; up in the first\n" +
-			"row or at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two as well. " + tuiLongOverview +
+		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Backups, Monitoring,\n" +
+			"Software, Network, Deployment and Control (each once it is switched on) and Settings. They stand in a sidebar at the\n" +
+			"left, where the interface starts, with their pages below them; the menu (m) and the command line (:) lead there too. It starts by\n" +
+			"default in Overview (Settings > General changes the start point). Up and down move in the sidebar, left and right\n" +
+			"fold a main point, enter shows a page, and tab or enter again leads into it; esc leads back to the sidebar. " + tuiLongOverview +
 			"Deployment (shown only where a deploy service is wanted) holds the stacks and what belongs to them, on\n" +
-			"sub-tabs below the tab line: Stacks lists every stack with its current and available version, update\n" +
+			"pages below it: Stacks lists every stack with its current and available version, update\n" +
 			"mode, state, last run and findings, under a row for each stack folder with its kind and last poll, and\n" +
 			"enter opens the detail of a stack with its image versions, changelog, backups and last runs, as sections\n" +
 			"under Stacks, which a also opens on its container in Containers or its run in Runs, and esc leaves for\n" +
@@ -77,11 +77,10 @@ func newTUICommand() *cobra.Command {
 			"its latest changes and the action log of the host service and of each deploy service (I chooses the\n" +
 			"service, A saves its entries).\n" +
 			"? opens the help, R reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +
-			"The sub-tabs of an area are a second line under the tab line. From the tab line, down leads to it, and\n" +
-			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
-			"tab lead into the content, and up in its first row or field, at the top of a text, or esc lead back to\n" +
-			"the sub-tab line, and up or esc again to the tab line. Leaving a form with unsaved changes\n" +
-			"first asks whether to discard them; General saves each change at once. Click a sub-tab to choose it.\n\n" +
+			"The key | collapses the sidebar to a strip of icons and expands it; on the strip enter opens the list of the pages\n" +
+			"of a main point. Drag the line beside the sidebar to set its width. Both are kept on this device. Below 100\n" +
+			"columns only the strip stands, and | lays the names over the page. Leaving a form with unsaved changes first\n" +
+			"asks whether to discard them; General saves each change at once.\n\n" +
 			"In Deployment > Stacks the keys act on the stack under the cursor, or on the stacks ticked with space, one stack\n" +
 			"after another: u update, a deploy, p pause, P unpause, y pin, Y unpin, g resume (only for a stack paused\n" +
 			"after a failed rollback), G asking the registries about the stack and K about all stacks. Every action first asks:\n" +
@@ -109,7 +108,7 @@ func newTUICommand() *cobra.Command {
 			"shows the exact sudo qhost source add or source remote with the confirmed fingerprint. That command\n" +
 			"changes nothing and says so when the folder or its remote changed since it was shown.\n\n" +
 			"Host lists the local users and groups of the host, read from its account files, so it works without the\n" +
-			"deploy service; Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations and Services are its sub-tabs. On Users, n creates a user with an initial\n" +
+			"deploy service; Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations, Services and Profiles are its pages. On Users, n creates a user with an initial\n" +
 			"password that must be changed at the first login, e or enter offers the changes of the marked user\n" +
 			"(administrator, Docker, groups, password, SSH keys, lock and unlock) and d deletes it, keeping its home\n" +
 			"unless deleting it is chosen. On Groups, n creates a group, e or enter adds and removes members of the\n" +
@@ -134,9 +133,9 @@ func newTUICommand() *cobra.Command {
 			"explanations of known patterns, and all entries with filters (see qhost help host-tui). Only root may read it,\n" +
 			"so without sudo the page reads nothing before R, which runs sudo qhost logs.\n\n" +
 			"The actions of a page stand in the action bar at the top; its buttons name no key, and k opens the overview of\n" +
-			"actions with their keys. The mouse works too: click a tab, an action or a button, or a row, and turn the wheel\n" +
+			"actions with their keys. The mouse works too: click a page in the sidebar, an action or a button, or a row, and turn the wheel\n" +
 			"to scroll. One click opens an Overview entry; a right click, alt+click or long press opens a list entry's menu. A click does what the key does, so every action still asks first. Hover highlights, a tooltip names effect and key. With the mouse on (the default), hold Shift to select text. Settings > General switches it off.\n\n" +
-			"A small icon stands before the product name and before each area on the tab line. Settings > General\n" +
+			"A small icon stands before the product name and before each main point in the sidebar. Settings > General\n" +
 			"chooses them under Icons: unicode (the default), nerdfont (needs a Nerd Font patched terminal font) or\n" +
 			"none. A terminal without Unicode shows no icons.\n\n" +
 			"It needs a terminal on both standard input and output. Root and administrators in\n" +

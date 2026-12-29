@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Neue Gruppe                                                                                                           
-                                                                                                                        
-Das System gibt der Gruppe eine reguläre Gruppennummer.                                                                 
-                                                                                                                        
-       ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Name ║ crew_                                                                                                        ║ 
-       ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-       Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                           [ Verwerfen ]  [ speichern ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▾ ◎ Host                │  Neue Gruppe                                                                                
+        Benutzer          │                                                                                             
+       [Gruppen]          │Das System gibt der Gruppe eine reguläre Gruppennummer.                                      
+        Ordner            │                                                                                             
+        Vorschläge        │       ╔═══════════════════════════════════════════════════════════════════════════════════╗ 
+        Änderungen        │> Name ║ crew_                                                                             ║ 
+        Protokoll         │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
+        Updates           │       Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                                      
+        Leitstellen       │                                                                                             
+        Dienste           │                                                                                             
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 

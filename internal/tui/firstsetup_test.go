@@ -110,7 +110,7 @@ func TestFirstSetupCreatesTheAdministratorAndWaitsForItsLogin(t *testing.T) {
 		t.Fatal(err)
 	}
 	h := &fakeSetup{st: freshHost(), keys: []hostchange.Key{key}}
-	m, f := setupModel(t, i18n.English, wideWidth, 40, 0, h)
+	m, f := setupModel(t, i18n.English, pageWidth, 40, 0, h)
 	lacks(t, "page", shown(m), "Administrator with SSH key: open", "Password of root locked: open", "create administrator")
 	send(m, "enter")
 	if m.set.form == nil || m.set.form.kind != formFsAdmin {

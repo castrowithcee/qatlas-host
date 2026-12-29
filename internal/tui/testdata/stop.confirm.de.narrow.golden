@@ -1,20 +1,20 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-  ╔═ stop ═══════════════════════════════════════ × ═╗e 
-  ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, ║E 
-  ║   bis er gestartet wird?                         ║─ 
-> ║                                                  ║… 
-  ║ Stoppt die Container des Stacks, ohne sie zu     ║  
-  ║ entfernen. Der Stack bleibt gestoppt, bis er     ║  
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ╔═ stop ═══════════════════════════════════════ × ═╗─ 
+  ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, ║… 
+  ║   bis er gestartet wird?                         ║… 
+  ║                                                  ║… 
+  ║ Stoppt die Container des Stacks, ohne sie zu     ║… 
+ [║ entfernen. Der Stack bleibt gestoppt, bis er     ║… 
   ║ gestartet wird: Commits, das Wartungsfenster und ║… 
   ║ Updates lassen ihn aus.                          ║  
-  ║                                                  ║… 
+  ║                                                  ║  
   ║                 > abbrechen <  [ ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3           ⠋ Lauf web-shop 19:00:30
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  Stacks(Änderungen)Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- committen • alle bereiten • Zurück    Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ✗ Nicht jeder Ordner liefert seine Änderungen.   │
-│     Die Änderungen von /srv/local-example waren      │
-│     nicht lesbar: cannot open the repository         │
-│     [ Neu laden (R) ]                                │
-╰──────────────────────────────────────────────────────╯
-      STACK                DATEIEN  ZUSTAND             
-      ──────────────────────────────────────────        
-  [ ] ▸ demo-stack         2        bereit              
-  [ ] ▸ mail-relay         1        bereit              
-  [ ] ▸ shop, shop-worker  1        bereit              
-> [ ] ▸ wiki               1        Lauf im Gang        
-  [ ] ▸ Andere Dateien     1        bereit              
-╭─ wiki ──────────────────────────────── Lauf im Gang ─╮
-│ /srv/stacks-example                                  │
-│ invented detail of run-active                        │
-│ N öffnet den Ordner. Dort lässt sich eine Änderung   │
-│ verwerfen und ein Konflikt lösen.                    │
-╰──────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ committen • Zurück              Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
+  ◈  ││       Änderungen.                              │
+  ◷  ││     Die Änderungen von /srv/local-example      │
+  ▦  ││     waren nicht lesbar: cannot open the        │
+  ◌  ││     repository                                 │
+ [▤] ││     [ Neu laden (R) ]                          │
+  ⚙  │╰────────────────────────────────────────────────╯
+     │      STACK                DATEIEN  ZUSTAND       
+     │      ──────────────────────────────────────────  
+     │  [ ] ▸ demo-stack         2        bereit        
+     │  [ ] ▸ mail-relay         1        bereit        
+     │  [ ] ▸ shop, shop-worker  1        bereit        
+     │> [ ] ▸ wiki               1        Lauf im Gang  
+     │  [ ] ▸ Andere Dateien     1        bereit        
+     │╭─ wiki ────────────────────────── Lauf im Gang ─╮
+     ││ /srv/stacks-example                            │
+     ││ invented detail of run-active                  │
+     ││ N öffnet den Ordner. Dort lässt sich eine      │
+     ││ Änderung verwerfen und ein Konflikt lösen.     │
+  »  │╰────────────────────────────────────────────────╯

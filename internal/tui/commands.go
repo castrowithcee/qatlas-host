@@ -76,7 +76,7 @@ func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(ki
 	}
 }
 
-// homePlace names the place an action acts: an area of the tab line, or a list of Deployment under it.
+// homePlace names the place an action acts: an area of the sidebar, or a list of Deployment under it.
 func (m *Model) homePlace(home kittui.AreaID) (string, bool) {
 	for _, a := range areas() {
 		if a.ID == home {

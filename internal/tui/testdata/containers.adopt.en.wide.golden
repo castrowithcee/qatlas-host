@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?                                                 
-                                                                                                                        
-  Yes makes the changes listed below.                                                                                   
-                                                                                                                        
-    folder: /srv/demo-foreign                                                                                           
-    case: local (a repository without a remote, deployed as it is)                                                      
-                                                                                                                        
-  Foreign project                                                                                                       
-    project: legacy-blog                                                                                                
-    compose files (labels): /srv/demo-foreign/compose.yaml                                                              
-    env files (labels): /srv/demo-foreign/.env                                                                          
-                                                                                                                        
-    owner: root, group: root, mode: 0755                                                                                
-    the service can write it: yes                                                                                       
-    permissions are set: no                                                                                             
-                                                                                                                        
-  Stacks (1)                                                                                                            
-    legacy-blog (folder .)                                                                                              
-      works: deploy                                                                                                     
-      does not work: backup                                                                                             
-                                                                                                                        
-  Changes after yes                                                                                                     
-    The repository is taken over as a local stack folder.                                                               
-    No permission changes: the service can write already.                                                               
-    The folder is added to the systemd drop-in of the service, which restarts once.                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?                      
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Yes makes the changes listed below.                                                        
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │    folder: /srv/demo-foreign                                                                
+  ▸ ◌ Network             │    case: local (a repository without a remote, deployed as it is)                           
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Foreign project                                                                            
+        Changes           │    project: legacy-blog                                                                     
+        Runs              │    compose files (labels): /srv/demo-foreign/compose.yaml                                   
+       [Containers]       │    env files (labels): /srv/demo-foreign/.env                                               
+        Proposals         │                                                                                             
+        Credentials       │    owner: root, group: root, mode: 0755                                                     
+        Maintenance wind… │    the service can write it: yes                                                            
+        Notifications     │    permissions are set: no                                                                  
+        Webhooks          │                                                                                             
+        Backups           │  Stacks (1)                                                                                 
+        Limits            │    legacy-blog (folder .)                                                                   
+  ▸ ⚙ Settings            │      works: deploy                                                                          
+                          │      does not work: backup                                                                  
+                          │                                                                                             
+                          │  Changes after yes                                                                          
+                          │    The repository is taken over as a local stack folder.                                    
+                          │    No permission changes: the service can write already.                                    
+                          │    The folder is added to the systemd drop-in of the service, which restarts once.          
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

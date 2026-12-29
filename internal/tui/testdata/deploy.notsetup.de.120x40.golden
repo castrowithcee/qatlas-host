@@ -1,40 +1,40 @@
 ◆ Qatlas Host                                                                                                           
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Deploy-Dienst einrichten • Menü • Neu laden • Beenden                                                 Aktionen • Hilfe 
-  Der Deploy-Dienst ist noch nicht eingerichtet. O richtet ihn ein.                                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Deploy-Dienst einrichten • Menü • Neu laden • Beenden                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Der Deploy-Dienst ist noch nicht eingerichtet. O richtet ihn ein.                          
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▾ ▤ Deployment          │                                                                                             
+       [Stacks]           │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

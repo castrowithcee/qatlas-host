@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups(Folders)Proposals Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-  /etc/secret-demo                                                              
-  Reading /etc/secret-demo...                                                   
-                                                                                
-        ╔═ Read as root ═══════════════════════════════════════════ × ═╗        
-        ║ ⚠ Only root may read /etc/secret-demo. Read it with sudo?    ║        
-        ║                                                              ║        
-        ║ sudo asks for your password. Nothing is changed.             ║        
-        ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║        
-        ║                                                              ║        
-        ║                               > cancel <  [ yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Folders                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │  /etc/secret-demo                                                        
+  ▣  │  Reading /etc/secret-demo...                                             
+  ◈  │                                                                          
+  ◷  │                                                                          
+  ▦  │                                                                          
+  ◌  │  ╔═ Read as root ═══════════════════════════════════════════ × ═╗        
+  ▤  │  ║ ⚠ Only root may read /etc/secret-demo. Read it with sudo?    ║        
+  ⚙  │  ║                                                              ║        
+     │  ║ sudo asks for your password. Nothing is changed.             ║        
+     │  ║ $ sudo qhost host file --output json -- /etc/secret-demo     ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

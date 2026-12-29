@@ -1,28 +1,28 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Update demo-stack?                                                                                                  
-                                                                                                                        
-  Each stack is backed up, committed and deployed step by step, one stack after another. A failed step is rolled back.  
-  The versions shown are from the last check, the service asks the registries again.                                    
-                                                                                                                        
-  demo-stack                                                                                                            
-    APP_VERSION  example/app                                                                                            
-      1.4.2 -> 1.5.0  update available                                                                                  
-                                                                                                                        
-  Changelog         ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
-    APP_VERSION  1.4║ / search…                                                                    ║                    
-      source example║                                                                              ║                    
-      1.5.0  Spring ║ This screen                                                                  ║                    
-        Adds a dark ║ > n/esc   cancel           Declines the question.                            ║                    
-                    ║   enter   open or confirm  Gives the preselected answer of the question.     ║                    
-        - faster sta║   y       yes, do it       Confirms the question.                            ║                    
-        - fixes the ║                                                                              ║                    
-      1.4.3  2026-10║ Everywhere                                                                   ║                    
-        Fixes a cras║   ?/F9    help             Opens the help with topics and the keys of this   ║                    
-      more at https:║                            screen.                                           ║                    
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Update demo-stack?                                                                       
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Each stack is backed up, committed and deployed step by step, one stack after another. A   
+  ▸ ◷ Monitoring          │  failed step is rolled back. The versions shown are from the last check, the service asks   
+  ▸ ▦ Software            │  the registries again.                                                                      
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │  demo-stack                                                                                 
+       [Stacks]           │    APP_VERSION  example/app                                                                 
+        Changes           │      1.4.2 -> 1.5.0  update available                                                       
+        Runs              │                                                                                             
+        Containers        │  Changelog                                                                                  
+        Proposals   ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
+        Credentials ║ / search…                                                                    ║                    
+        Maintenance ║                                                                              ║                    
+        Notification║ This screen                                                                  ║                    
+        Webhooks    ║ > n/esc   cancel           Declines the question.                            ║                    
+        Backups     ║   enter   open or confirm  Gives the preselected answer of the question.     ║                    
+        Limits      ║   y       yes, do it       Confirms the question.                            ║                    
+  ▸ ⚙ Settings      ║                                                                              ║                    
+                    ║ Everywhere                                                                   ║                    
+                    ║   ?/F9    help             Opens the help with topics and the keys of this   ║                    
+                    ║                            screen.                                           ║                    
                     ║   ctrl+c  quit             Ends the program at once, without asking.         ║                    
                     ║   k/F4    actions          Lists the actions of this screen and those that   ║                    
                     ║                            work everywhere, each with its key and a          ║                    
@@ -30,18 +30,18 @@
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                             ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

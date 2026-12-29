@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
-  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
-   Targets   Regular backup  (Restore a host)                                   
-────────────────────────────────────────────────────────────────────────────────
- discard progress • menu • reload • quit • back                  actions • help 
-  The noted progress of the restore cannot be used.                             
-                                                                                
-  Qatlas Host reported: the progress of the guided restore cannot be used: it is
-  damaged                                                                       
-                                                                                
-  Discard it and begin again. What is restored stays, and each step finds out   
-  what is left.                                                                 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ discard progress • menu • reload • quit • back            actions • help 
+  ◎  │  The noted progress of the restore cannot be used.                       
+  ▣  │                                                                          
+ [◈] │  Qatlas Host reported: the progress of the guided restore cannot be used:
+  ◷  │  it is damaged                                                           
+  ▦  │                                                                          
+  ◌  │  Discard it and begin again. What is restored stays, and each step finds 
+  ▤  │  out what is left.                                                       
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-   ▸Overview   Update rules   Backup   Compose   Check  
-────────────────────────────────────────────────────────
- choose • menu • reload • quit • back    actions • help 
-  Restore a backup                                      
-                                                        
-  BACKUP                     CREATED      SIZE          
-  ────────────────────────────────────────────────      
-> 20261023T031000Z-4567cdef  10-23 03:10  11.0 MiB      
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ choose • menu • reload • back     actions • help 
+  ◎  │  Restore a backup                                
+  ▣  │                                                  
+  ◈  │  BACKUP                     CREATED      SIZE    
+  ◷  │  ─────────────────────────────────────────────── 
+  ▦  │> 20261023T031000Z-4567cdef  10-23 03:10  11.0 M… 
+  ◌  │                                                  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

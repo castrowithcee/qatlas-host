@@ -1,40 +1,40 @@
 ◆ Qatlas Host                                                                                                           
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  The deploy service is not set up yet. O sets it up.                                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Set up the deploy service now?                             ║                            
-                            ║                                                              ║                            
-                            ║ It creates its channel and its unit and starts the service   ║                            
-                            ║ as root, locked down by systemd to the stack folders and its ║                            
-                            ║ own state. The host service gets no access to Docker. These  ║                            
-                            ║ steps run as root:                                           ║                            
-                            ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║                            
-                            ║   /run/qhost-deploy 2750 root qhost -                        ║                            
-                            ║ $ systemd-tmpfiles --create                                  ║                            
-                            ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║                            
-                            ║ $ systemctl enable --now qhost-deploy                        ║                            
-                            ║ $ sudo qhost deploy-service setup --confirm --yes --output   ║                            
-                            ║   json                                                       ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  The deploy service is not set up yet. O sets it up.                                        
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │                                                                                             
+       [Stacks]           │                                                                                             
+        Changes           │ ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
+        Runs              │ ║ ⚠ Set up the deploy service now?                             ║                            
+        Containers        │ ║                                                              ║                            
+        Proposals         │ ║ It creates its channel and its unit and starts the service   ║                            
+        Credentials       │ ║ as root, locked down by systemd to the stack folders and its ║                            
+        Maintenance wind… │ ║ own state. The host service gets no access to Docker. These  ║                            
+        Notifications     │ ║ steps run as root:                                           ║                            
+        Webhooks          │ ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║                            
+        Backups           │ ║   /run/qhost-deploy 2750 root qhost -                        ║                            
+        Limits            │ ║ $ systemd-tmpfiles --create                                  ║                            
+  ▸ ⚙ Settings            │ ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║                            
+                          │ ║ $ systemctl enable --now qhost-deploy                        ║                            
+                          │ ║ $ sudo qhost deploy-service setup --confirm --yes --output   ║                            
+                          │ ║   json                                                       ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

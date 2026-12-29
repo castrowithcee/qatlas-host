@@ -300,7 +300,7 @@ func (m *Model) assessKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, boo
 		return nil, false
 	}
 	if id == actBack {
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	if !s.read || s.list == nil {

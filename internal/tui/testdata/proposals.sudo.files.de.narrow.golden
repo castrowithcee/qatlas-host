@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +5›     
-────────────────────────────────────────────────────────
- mit Remote • abbrechen • ja, ausfü… • Aktionen • Hilfe 
-  ⚠ Begründung: „The demo stacks live in this folder   ▐
-    and should be deployed from it.“ Vorschlag p-0005  ▐
-    freigeben und diese Änderungen an /srv/files-      ▐
-    example anwenden?                                  ▐
-                                                       ▐
-  Ja markiert den Vorschlag als freigegeben und nimmt  ▐
-  dann die gezeigten Änderungen vor, so wie das        ▐
-  Hinzufügen des Ordners von Hand. Direkt davor werden ▐
-  der Vorschlag und seine Wirkung neu gelesen, und     ▐
-  nichts wird angewendet, wenn eines von beiden vom    ▐
-  Gezeigten abweicht. Das Ergebnis bleibt am Vorschlag.▐
-  Container dieser Stacks laufen bereits, ein Deploy   ▐
-  würde daher doppelte Container erzeugen und deren    ▐
-  Ports doppelt belegen. Qatlas Host warnt nur.        ▐
-                                                       ▐
-    Ordner: /srv/files-example                         ▐
-    Fall: files (Dateien ohne Repository: ein erster   ▐
-    Commit nimmt die aufgeführten Dateien)             ▐
-    Eigentümer: root, Gruppe: root, Modus: 0755        ▐
-    der Dienst kann ihn schreiben: nein                ▐
-    Rechte werden gesetzt: nein                        ▐
-                                                       ▕
-  Dateien des ersten Commits (2)                       ▕
-    demo/.env                                          ▕
-    demo/compose.yaml                                  ▕
-                                                       ▕
-  Ausgelassen (2), von den Stacks nicht gebraucht, per…▕
-    demo/data: bind-mount (Stack demo)                 ▕
-    demo/notes.txt: not-referenced                     ▕
-                                                       ▕
-  Stacks (1)                                           ▕
-    demo (Ordner demo)                                 ▕
-      funktioniert: deploy                             ▕
-      funktioniert nicht: backup                       ▕
-      warning secrets-env-not-ignored: secrets.env is  ▕
+◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ mit Re… • abbrech… • ja, aus… • Aktionen • Hilfe 
+  ◎  │  ⚠ Begründung: „The demo stacks live in this    ▐
+  ▣  │    folder and should be deployed from it.“      ▐
+  ◈  │    Vorschlag p-0005 freigeben und diese         ▐
+  ◷  │    Änderungen an /srv/files-example anwenden?   ▐
+  ▦  │                                                 ▐
+  ◌  │  Ja markiert den Vorschlag als freigegeben und  ▐
+ [▤] │  nimmt dann die gezeigten Änderungen vor, so wie▐
+  ⚙  │  das Hinzufügen des Ordners von Hand. Direkt    ▐
+     │  davor werden der Vorschlag und seine Wirkung   ▐
+     │  neu gelesen, und nichts wird angewendet, wenn  ▐
+     │  eines von beiden vom Gezeigten abweicht. Das   ▐
+     │  Ergebnis bleibt am Vorschlag. Container dieser ▐
+     │  Stacks laufen bereits, ein Deploy würde daher  ▐
+     │  doppelte Container erzeugen und deren Ports    ▐
+     │  doppelt belegen. Qatlas Host warnt nur.        ▐
+     │                                                 ▐
+     │    Ordner: /srv/files-example                   ▐
+     │    Fall: files (Dateien ohne Repository: ein    ▐
+     │    erster Commit nimmt die aufgeführten Dateien)▐
+     │    Eigentümer: root, Gruppe: root, Modus: 0755  ▐
+     │    der Dienst kann ihn schreiben: nein          ▐
+     │    Rechte werden gesetzt: nein                  ▕
+     │                                                 ▕
+     │  Dateien des ersten Commits (2)                 ▕
+     │    demo/.env                                    ▕
+     │    demo/compose.yaml                            ▕
+     │                                                 ▕
+     │  Ausgelassen (2), von den Stacks nicht gebrauch…▕
+     │    demo/data: bind-mount (Stack demo)           ▕
+     │    demo/notes.txt: not-referenced               ▕
+     │                                                 ▕
+     │  Stacks (1)                                     ▕
+     │    demo (Ordner demo)                           ▕
+     │      funktioniert: deploy                       ▕
+     │      funktioniert nicht: backup                 ▕
+     │      warning secrets-env-not-ignored:           ▕
+  »  │      secrets.env is not listed in .gitignore    ▕

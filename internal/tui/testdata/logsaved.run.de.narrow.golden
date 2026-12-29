@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3            ⠋ Lauf web-shop 3:00:00
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  Stacks Änderungen(Läufe)Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- Log speichern • Suchen • Zurück       Aktionen • Hilfe 
-  demo-stack      erfolgreich  20261030T140200Z-0000000c
-  step backup                                          ▕
-  info backup ╭───────────────────────────────────────╮▕
-  step deploy │ ✓ Log gespeichert unter               │▐
-  info pull ex│   /home/demo/qhost/qhost-run-         │▐
-  info up -d f│   20261030T140200Z-0000000c-20261030- │▐
-  step verify │   180000.log                          │▐
-  info all ser│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
-[ mitlaufend ]╰───────────────────────────────────────╯9
+◆ Qatlas Host  v1.2.3   Läufe    ⠋ Lauf web-shop 3:00:00
+─────┬──────────────────────────────────────────────────
+  ◉  │ Log speichern • Zurück          Aktionen • Hilfe 
+  ◎  │  demo-stack                                      
+  ▣  │  step check                                      
+  ◈  │  info compose file is valid                      
+  ◷  │  step backup                                     
+  ▦  │  info b╭───────────────────────────────────────╮ 
+  ◌  │  step d│ ✓ Log gespeichert unter               │ 
+ [▤] │  info p│   /home/demo/qhost/qhost-run-         │ 
+  ⚙  │  info u│   20261030T140200Z-0000000c-20261030- │ 
+     │  step v│   180000.log                          │ 
+     │  info a│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  »  │[ mitlau╰───────────────────────────────────────╯9

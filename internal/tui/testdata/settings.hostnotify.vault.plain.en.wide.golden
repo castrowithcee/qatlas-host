@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule  (Host channels)  Storage   Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add • edit • send test • remove • vault • menu • reload • quit • back                                   actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Credentials of the host lie unencrypted.                                                                       │
-│     Credentials without a vault: 2. $ sets up a vault that encrypts them.                                            │
-│     [ vault ($) ]                                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
-  ──────────────────────────────────────────                                                                            
-> host-hook  webhook  failed  daily   -                                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add • edit • send test • remove • vault • menu • reload • quit • back        actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ⚠ Credentials of the host lie unencrypted.                                            │
+  ▸ ◈ Backups             ││     Credentials without a vault: 2. $ sets up a vault that encrypts them.                 │
+  ▸ ◷ Monitoring          ││     [ vault ($) ]                                                                         │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │  NAME       TYPE     EVENTS  REPORT  TARGET                                                 
+  ▸ ▤ Deployment          │  ──────────────────────────────────────────                                                 
+  ▾ ⚙ Settings            │> host-hook  webhook  failed  daily   -                                                      
+        General           │                                                                                             
+        Schedule          │                                                                                             
+       [Host channels]    │                                                                                             
+        Storage           │                                                                                             
+        Areas             │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

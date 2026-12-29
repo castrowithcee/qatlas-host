@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   Update rules   Backup   Compose   ▸Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Check of a stack                                                                                                      
-                                                                                                                        
-  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.                               
-                                                                                                                        
-                               ╔══════════════════════════════════════════════════════════════════════════════════════╗▐
-●> Container check             ║ off                                                                       ▾  was: on ║▐
-                               ╚══════════════════════════════════════════════════════════════════════════════════════╝▐
-                               On: the stack counts as healthy only while all its containers run.                      ▐
-                               ╭──────────────────────────────────────────────────────────────────────────────────────╮▐
-   HTTP check               ╔═ Check of a stack ═══════════════════════════════════════ × ═╗                        ▾ │▐
-                            ║ ⚠ Save the check of the stack demo-stack?                    ║──────────────────────────╯▐
-                            ║                                                              ║──────────────────────────╮▐
-   Address (URL)            ║ A commit with the new settings is created in the stack       ║                          │▐
-                            ║ repository and pushed to its remote. The check acts on the   ║──────────────────────────╯▐
-                            ║ next deployment, the comparison on the next promotion.       ║──────────────────────────╮▐
-   Service                  ║ check.containers: true -> false                              ║                          │▐
-                            ║                                                              ║──────────────────────────╯▐
-                            ║                                   > cancel <  [ yes, do it ] ║──────────────────────────╮▐
-   Port of the service      ╚══════════════════════════════════════════════════════════════╝                          │▐
-                               ╰──────────────────────────────────────────────────────────────────────────────────────╯▐
-                               ╭──────────────────────────────────────────────────────────────────────────────────────╮▐
-   Path                        │ /                                                                                    │▐
-                               ╰──────────────────────────────────────────────────────────────────────────────────────╯▐
-                               ╭──────────────────────────────────────────────────────────────────────────────────────╮▐
-   Scheme                      │ http                                                                               ▾ │▐
-                               ╰──────────────────────────────────────────────────────────────────────────────────────╯▕
-                               ╭──────────────────────────────────────────────────────────────────────────────────────╮▕
-   Expected status             │ 200                                                                                  │▕
-                               ╰──────────────────────────────────────────────────────────────────────────────────────╯▕
-                               ╭──────────────────────────────────────────────────────────────────────────────────────╮▕
-   Ready within                │ 5m                                                                                   │▕
-                               ╰──────────────────────────────────────────────────────────────────────────────────────╯▕
-                                                                                                                        
-● 1 unsaved change                                                                                 [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Check of a stack                                                                           
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                               ╔═══════════════════════════════════════════════════════════╗▐
+  ▸ ◌ Network             │●> Container check             ║ off                                            ▾  was: on ║▐
+  ▾ ▤ Deployment          │                               ╚═══════════════════════════════════════════════════════════╝▐
+        Stacks            │                               On: the stack counts as healthy only while all its containers▐
+          Overview        │                               run.                                                         ▐
+          Update rules    │                               ╭───────────────────────────────────────────────────────────╮▐
+          Backup          │   HTTP check                  │ on                                                      ▾ │▐
+          Compose         │                               ╰───────────────────────────────────────────────────────────╯▐
+         [Check]          │ ╔═ Check of a stack ═══════════════════════════════════════ × ═╗──────────────────────────╮▐
+        Changes           │ ║ ⚠ Save the check of the stack demo-stack?                    ║                          │▐
+        Runs              │ ║                                                              ║──────────────────────────╯▐
+        Containers        │ ║ A commit with the new settings is created in the stack       ║──────────────────────────╮▐
+        Proposals         │ ║ repository and pushed to its remote. The check acts on the   ║                          │▐
+        Credentials       │ ║ next deployment, the comparison on the next promotion.       ║──────────────────────────╯▐
+        Maintenance wind… │ ║ check.containers: true -> false                              ║──────────────────────────╮▐
+        Notifications     │ ║                                                              ║                          │▐
+        Webhooks          │ ║                                   > cancel <  [ yes, do it ] ║──────────────────────────╯▐
+        Backups           │ ╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
+        Limits            │   Path                        │ /                                                         │▐
+  ▸ ⚙ Settings            │                               ╰───────────────────────────────────────────────────────────╯▐
+                          │                               ╭───────────────────────────────────────────────────────────╮▐
+                          │   Scheme                      │ http                                                    ▾ │▐
+                          │                               ╰───────────────────────────────────────────────────────────╯▐
+                          │                               ╭───────────────────────────────────────────────────────────╮▐
+                          │   Expected status             │ 200                                                       │▕
+                          │                               ╰───────────────────────────────────────────────────────────╯▕
+                          │                               ╭───────────────────────────────────────────────────────────╮▕
+                          │   Ready within                │ 5m                                                        │▕
+                          │                               ╰───────────────────────────────────────────────────────────╯▕
+                          │                                                                                            ▕
+                          │                                                                                            ▕
+                          │                                                                                             
+  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]

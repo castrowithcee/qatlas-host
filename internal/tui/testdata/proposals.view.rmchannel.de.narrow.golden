@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                           
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
-────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Kanal entfernen                                                        p-0050 
-                                                                                
-  Begründung: the channel is not read any more                                  
-                                                                                
-  von          ana (1001)                                                       
-  eingereicht  10-30 15:00                                                      
-  läuft ab     11-13 15:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Vorgeschlagen                                                                 
-    Kanal: ops                                                                  
-                                                                                
-  Wirkung bei Anwendung jetzt                                                   
-    Der Kanal ops (webhook) wird entfernt, zusammen mit den Zugangsdaten, die   
-    für ihn gespeichert sind, etwa einer Adresse oder einem Token. Sie lassen   
-    sich nicht zurückholen. Er sendete an: die im Zugangsspeicher abgelegte     
-    Adresse, die hier nicht angezeigt wird. Ein Mensch kann den Kanal wieder    
-    anlegen.                                                                    
-    WARNUNG: Danach erreichen diese Ereignisse keinen Kanal mehr: failed.       
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◎  │  Kanal entfernen                                                  p-0050 
+  ▣  │                                                                          
+  ◈  │  Begründung: the channel is not read any more                            
+  ◷  │                                                                          
+  ▦  │  von          ana (1001)                                                 
+  ◌  │  eingereicht  10-30 15:00                                                
+ [▤] │  läuft ab     11-13 15:00                                                
+  ⚙  │  Zustand      offen                                                      
+     │                                                                          
+     │  Vorgeschlagen                                                           
+     │    Kanal: ops                                                            
+     │                                                                          
+     │  Wirkung bei Anwendung jetzt                                             
+     │    Der Kanal ops (webhook) wird entfernt, zusammen mit den Zugangsdaten, 
+     │    die für ihn gespeichert sind, etwa einer Adresse oder einem Token.    
+     │    Sie lassen sich nicht zurückholen. Er sendete an: die im              
+     │    Zugangsspeicher abgelegte Adresse, die hier nicht angezeigt wird. Ein 
+     │    Mensch kann den Kanal wieder anlegen.                                 
+     │    WARNUNG: Danach erreichen diese Ereignisse keinen Kanal mehr: failed. 
+     │                                                                          
+  »  │                                                                          

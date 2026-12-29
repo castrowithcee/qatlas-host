@@ -9,7 +9,7 @@ screens: [host/folders]
 The browser shows the whole host from the root: name, size, change time, permissions and owner.
 
 - {up} and {down} mark an entry, {enter} opens a folder or shows a file.
-- {back} goes up one folder. At the root it leads to the tab line.
+- {back} goes up one folder. At the root it leads to the sidebar.
 - {search} filters the folder. A filter that starts with * searches below the shown folder.
 - {info} shows the permissions of the marked entry.
 - {edit} edits a file in your editor.

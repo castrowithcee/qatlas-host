@@ -1,40 +1,40 @@
 ◆ Qatlas Host                                                                                                           
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [⚙ Settings]                   
->  General   Schedule   Host channels   Storage  (Areas)                                                                
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- previous page • next page • show • menu • reload • quit • back                                          actions • help 
-╭─ Deployment ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Deployment is hidden, but a deploy service that is set up keeps deploying on its schedule, and nothing is removed.   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ show • zone • menu • reload • quit                                           actions • help 
+  ▸ ◎ Host                │╭─ Deployment ──────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││ Deployment is hidden, but a deploy service that is set up keeps deploying on its          │
+  ▸ ◈ Backups             ││ schedule, and nothing is removed.                                                         │
+  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▾ ⚙ Settings            │                                                                                             
+        General           │                                                                                             
+        Schedule          │                                                                                             
+        Host channels     │                                                                                             
+        Storage           │                                                                                             
+>      [Areas]            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

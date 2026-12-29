@@ -45,7 +45,7 @@ func multiPreview(dir string, mod func(*control.SourceMoveResult)) control.Sourc
 // one with it.
 func multiModel(t *testing.T, lang i18n.Lang, previews []control.SourceMoveResult, outcome string) (*Model, *fakeRoot) {
 	t.Helper()
-	return multiModelSized(t, lang, wideWidth, 40, previews, outcome)
+	return multiModelSized(t, lang, pageWidth, 40, previews, outcome)
 }
 
 func multiModelSized(t *testing.T, lang i18n.Lang, width, rows int, previews []control.SourceMoveResult, outcome string) (*Model, *fakeRoot) {

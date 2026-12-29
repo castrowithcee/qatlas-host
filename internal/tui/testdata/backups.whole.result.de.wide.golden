@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- nächster Schritt • noch einmal • Menü • Neu laden • Beenden • Zurück                                  Aktionen • Hilfe 
-  Schritt 5 von 18: Paketquellen und Pakete                                                                             
-  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen Quellen.                       
-                                                                                                                        
-  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.                                        
-                                                                                                                        
-  EINTRAG            ERGEBNIS             GUT ZU WISSEN                                                                 
-  ─────────────────────────────────────────────────────────────────────────────────────                                 
-> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers bietet es an                                 
-  source:demo.list   ✓ wiederhergestellt                                                                                
-  package:restic       war schon da       dieser Server hat es schon                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  keine Paketquelle dieses Servers bietet es an                                                                         
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ nächster Schritt • noch einmal • Menü • Neu laden • Beenden • Zurück       Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schritt 5 von 18: Paketquellen und Pakete                                                  
+  ▸ ▣ Sicherheit          │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
+  ▾ ◈ Backups             │  Quellen.                                                                                   
+        Ziele             │                                                                                             
+        Regelmäßiges Bac… │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.             
+       [Host wiederhers…] │                                                                                             
+  ▸ ◷ Überwachung         │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                                      
+  ▸ ▦ Software            │  ─────────────────────────────────────────────────────────────────────────────────────      
+  ▸ ◌ Netzwerk            │> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers bietet es an      
+  ▸ ▤ Deployment          │  source:demo.list   ✓ wiederhergestellt                                                     
+  ▸ ⚙ Einstellungen       │  package:restic       war schon da       dieser Server hat es schon                         
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │  keine Paketquelle dieses Servers bietet es an                                              

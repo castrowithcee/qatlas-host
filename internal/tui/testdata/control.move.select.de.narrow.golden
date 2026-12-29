@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
-────────────────────────────────────────────────────────────────────────────────
- Ziel wählen • anhaken • Suchen • Menü • Neu laden • Zurück    Aktionen • Hilfe 
-  Stacks von web.example.org umziehen                                           
-                                                                                
-  Hake die Stacks an, die umziehen, und wähle dann das Ziel.                    
-  2 angehakt                                                                    
-                                                                                
-      STACK  ZUSTAND   ENGINE          VERSION                                  
-      ───────────────────────────────────────────────────────────────────────── 
-  [x] shop   gestört                   APP_IMAGE 2.0.1, DB_IMAGE 16.1, Update … 
-> [x] web    läuft                     1.2.3, Update auf 1.3.0                  
-  [ ] blog   pausiert  rootless:alice                                           
-  [ ] mail   gesperrt  rootless:alice  4.1                                      
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Leitstelle                          ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Ziel wählen • anhaken • Suchen • Menü • Zurück          Aktionen • Hilfe 
+  ◎  │  Stacks von web.example.org umziehen                                     
+  ▣  │                                                                          
+  ◈  │  Hake die Stacks an, die umziehen, und wähle dann das Ziel.              
+  ◷  │  2 angehakt                                                              
+  ▦  │                                                                          
+  ◌  │      STACK  ZUSTAND   ENGINE          VERSION                            
+  ▤  │      ─────────────────────────────────────────────────────────────────── 
+ [⌖] │  [x] shop   gestört                   APP_IMAGE 2.0.1, DB_IMAGE 16.1, U… 
+  ⚙  │> [x] web    läuft                     1.2.3, Update auf 1.3.0            
+     │  [ ] blog   pausiert  rootless:alice                                     
+     │  [ ] mail   gesperrt  rootless:alice  4.1                                
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

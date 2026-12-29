@@ -6,12 +6,12 @@ screens: ["platform/host", "title:title.freeswitch", "title:title.history", "tit
 ---
 # Host
 
-This tab is one form with the settings of the whole host, not of this device: the display name, Free proposals, the usage history and the retention of the container metrics of each deploy service. A field appears once the file or the service behind it has answered. While no service can be reached, the tab is missing.
+This page is one form with the settings of the whole host, not of this device: the display name, Free proposals, the usage history and the retention of the container metrics of each deploy service. A field appears once the file or the service behind it has answered. While no service can be reached, the page is missing.
 
 - {next} and {prev} move between the fields.
 - {enter} opens the list of a field with choices, where {up} and {down} mark a value and {enter} takes it. Text fields take typing.
 - {save} asks one question per changed setting and runs each with sudo: {yes} changes it, {no} leaves it as it was.
-- {back} discards the changes and returns to the tab line. With unsaved changes it asks first, and {yes} drops them.
+- {back} discards the changes and returns to the sidebar. With unsaved changes it asks first, and {yes} drops them.
 
 Display name is a short name for people, such as Shop production, at most 64 characters without control characters, empty by default. Messages of the host and of every deploy service show it next to the host name, which never changes, the Overview shows it, and a control station that asks this host lists the host under it. Saving a changed value asks and runs `sudo qhost host display-name set` or `clear`, after the other questions; a service follows at once. Without sudo the form shows the value and the question asks for it. If the file cannot be used, the field only shows the message.
 Free proposals lets agents propose commands that Qatlas Host does not check and cannot undo. Saving a changed value asks and runs with sudo: {yes} switches it, {no} leaves it as it was.

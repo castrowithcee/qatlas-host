@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  KENNUNG  ROLLE     FINGERA╔═ Host ═══════════════════════════════════════════════════ × ═╗ LETZTER ZUGRIFF            
-  ──────────────────────────║ Schlüssel ersetzt                                            ║────────────────────        
-> office   lesen     SHA256:║                                                              ║ 2026-10-28 09:30:00        
-  lab      anfragen  SHA256:║ Der neue Schlüssel ist auf 1 von 3 gekoppelten Hosts.        ║ nie                        
-                            ║                                                              ║                            
-                            ║ 2 Hosts nehmen noch nur den älteren Schlüssel an, den dieser ║                            
-                            ║ Host für sie behält:                                         ║                            
-                            ║                                                              ║                            
-                            ║ db.example.org:2222 (Leitstelle office): Keine Verbindung    ║                            
-                            ║ zum Host.                                                    ║                            
-                            ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen, ║                            
-                            ║ solange der Zweckbereich Leitstelle an ist, oder beim        ║                            
-                            ║ nächsten Tausch des Schlüssels.                              ║                            
-                            ║                                                              ║                            
-                            ║ old.example.org (Leitstelle office): Der Host hat den Tausch ║                            
-                            ║ abgelehnt.                                                   ║                            
-                            ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile  ║                            
-                            ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin   ║                            
-                            ║ dieses Hosts entfernt die Leitstelle, danach koppelst du mit ║                            
-                            ║ einem neuen Token neu.                                       ║                            
-                            ║                                                              ║                            
-                            ║ Bei Verlust des Schlüssels oder Verdacht auf fremde Hände    ║                            
-                            ║ hilft der Tausch nicht, denn wer den alten Schlüssel hat,    ║                            
-                            ║ könnte ihn ebenfalls tauschen. Entferne dann diese           ║                            
-                            ║ Leitstelle auf jedem gekoppelten Host und koppele jeden mit  ║                            
-                            ║ einem neuen Token neu.                                       ║                            
-                            ║                                                              ║                            
-                            ║                                                > schließen < ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
+        Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Gruppen           │>╔═ Host ═══════════════════════════════════════════════════ × ═╗        2026-10-28 09:30:00 
+        Ordner            │ ║ Schlüssel ersetzt                                            ║        nie                 
+        Vorschläge        │ ║                                                              ║                            
+        Änderungen        │ ║ Der neue Schlüssel ist auf 1 von 3 gekoppelten Hosts.        ║                            
+        Protokoll         │ ║                                                              ║                            
+        Updates           │ ║ 2 Hosts nehmen noch nur den älteren Schlüssel an, den dieser ║                            
+       [Leitstellen]      │ ║ Host für sie behält:                                         ║                            
+        Dienste           │ ║                                                              ║                            
+        Profile           │ ║ db.example.org:2222 (Leitstelle office): Keine Verbindung    ║                            
+  ▸ ▣ Sicherheit          │ ║ zum Host.                                                    ║                            
+  ▸ ◈ Backups             │ ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen, ║                            
+  ▸ ◷ Überwachung         │ ║ solange der Zweckbereich Leitstelle an ist, oder beim        ║                            
+  ▸ ▦ Software            │ ║ nächsten Tausch des Schlüssels.                              ║                            
+  ▸ ◌ Netzwerk            │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ old.example.org (Leitstelle office): Der Host hat den Tausch ║                            
+  ▸ ⚙ Einstellungen       │ ║ abgelehnt.                                                   ║                            
+                          │ ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile  ║                            
+                          │ ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin   ║                            
+                          │ ║ dieses Hosts entfernt die Leitstelle, danach koppelst du mit ║                            
+                          │ ║ einem neuen Token neu.                                       ║                            
+                          │ ║                                                              ║                            
+                          │ ║ Bei Verlust des Schlüssels oder Verdacht auf fremde Hände    ║                            
+                          │ ║ hilft der Tausch nicht, denn wer den alten Schlüssel hat,    ║                            
+                          │ ║ könnte ihn ebenfalls tauschen. Entferne dann diese           ║                            
+                          │ ║ Leitstelle auf jedem gekoppelten Host und koppele jeden mit  ║                            
+                          │ ║ einem neuen Token neu.                                       ║                            
+                          │ ║                                                              ║                            
+                          │ ║                                                > schließen < ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

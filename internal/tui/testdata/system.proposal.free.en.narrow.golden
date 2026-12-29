@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups Folders(Proposals)Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
- close • run                                                     actions • help 
-  ⚠ Proposal h-0005 from ben                                                    
-                                                                                
-  Yes goes on to the question that names the number of commands. Nothing runs   
-  before you answer that one.                                                   
-  ⚠ unchecked, no computed effect, no undo                                      
-                                                                                
-  from       ben (1001)                                                         
-  submitted  10-30 18:00                                                        
-  expires    11-13 18:00                                                        
-  state      open                                                               
-                                                                                
-  Reason of the submitter, as written                                           
-    > Restart the demo app after the config change.                             
-                                                                                
-  Commands of the submitter, as written                                         
-     1. systemctl restart demo-app.service                                      
-     2. echo cleanup done                                                       
-     3. rm -f /var/tmp/demo-cache.tmp                                           
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Proposals                     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ close • run                                               actions • help 
+ [◎] │  ⚠ Proposal h-0005 from ben                                              
+  ▣  │                                                                          
+  ◈  │  Yes goes on to the question that names the number of commands. Nothing  
+  ◷  │  runs before you answer that one.                                        
+  ▦  │  ⚠ unchecked, no computed effect, no undo                                
+  ◌  │                                                                          
+  ▤  │  from       ben (1001)                                                   
+  ⚙  │  submitted  10-30 18:00                                                  
+     │  expires    11-13 18:00                                                  
+     │  state      open                                                         
+     │                                                                          
+     │  Reason of the submitter, as written                                     
+     │    > Restart the demo app after the config change.                       
+     │                                                                          
+     │  Commands of the submitter, as written                                   
+     │     1. systemctl restart demo-app.service                                
+     │     2. echo cleanup done                                                 
+     │     3. rm -f /var/tmp/demo-cache.tmp                                     
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

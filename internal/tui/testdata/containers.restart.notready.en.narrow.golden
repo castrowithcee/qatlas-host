@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3    ⠋ Run web-shop 0:42  ● Restart demo-stack-app-1: failed
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- close                                                           actions • help 
-  restart finished: 0 ok, 1 failed                                              
-                                                                                
-  demo-stack-app-1  failed                                                      
-    restarted, but the container is not ready: its health check fails           
-    State afterwards: stopped (exited)                                          
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ close                                                     actions • help 
+  ◎  │  restart finished: 0 ok, 1 failed                                        
+  ▣  │                                                                          
+  ◈  │  demo-stack-app-1  failed                                                
+  ◷  │    restarted, but the container is not ready: its health check fails     
+  ▦  │    State afterwards: stopped (exited)                                    
+  ◌  │                                                                          
+ [▤] │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

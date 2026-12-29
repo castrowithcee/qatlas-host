@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Log • update • zurück auf Stand davor • Einstellungen entfernen • Registries prüfen • Zurück          Aktionen • Hilfe 
-  demo-stack                                                                                                           ▐
-                                                                                                                       ▐
-╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│     ✗ Teile des Stacks lassen sich nicht lesen.                                                                     │▐
-│     Backups: Fehler: der Dienst hat die Anfrage abgelehnt: the service is busy                                      │▐
-│     [ Neu laden (R) ]                                                                                               │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-  Modus    automatisch                                                                                                 ▐
-  Zustand  deployt                                                                                                     ▐
-  Befunde  1 Warnung                                                                                                   ▐
-                                                                                                                       ▐
-╭─ Image-Versionen ───────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  example/app                                                                                            │▐
-│   1.4.2 -> 1.5.0  Update verfügbar                                                                                  │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Container ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Keine Container dieses Stacks. Sein Deploy legt sie an.                                                             │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▐
-│   Quelle example/app                                                                                                │▐
-│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▐
-│     Adds a dark theme.                                                                                              │▐
-│                                                                                                                     │▐
-│     - faster start                                                                                                  │▐
-│     - fixes the upload limit                                                                                        │▐
-│   ▸ 1.4.3  2026-10-20                                                                                               │▕
-│   mehr unter https://example.invalid/app/releases                                                                   │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Geheimnisse ───────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ API_SIGNING_KEY                                                                                                     │▕
-│ DB_PASSWORD                                                                                                         │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Webhooks ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.                                    │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Freigaben ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                         │▕
-│ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                                                   │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Backups ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◎ Host                │  demo-stack                                                                                ▐
+  ▸ ▣ Sicherheit          │                                                                                            ▐
+  ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◷ Überwachung         ││     ✗ Teile des Stacks lassen sich nicht lesen.                                          │▐
+  ▸ ▦ Software            ││     Backups: Fehler: der Dienst hat die Anfrage abgelehnt: the service is busy           │▐
+  ▸ ◌ Netzwerk            ││     [ Neu laden (R) ]                                                                    │▐
+  ▾ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Stacks            │  Modus    automatisch                                                                      ▐
+         [Übersicht]      │  Zustand  deployt                                                                          ▐
+          Update-Regeln   │  Befunde  1 Warnung                                                                        ▐
+          Backup          │                                                                                            ▐
+          Compose         │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+          Prüfung         ││ APP_VERSION  example/app                                                                 │▐
+        Änderungen        ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+        Läufe             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Container         │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Vorschläge        ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+        Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Wartungsfenster   │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Benachrichtigung… ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+        Webhooks          ││   Quelle example/app                                                                     │▐
+        Backups           ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
+        Limits            ││     Adds a dark theme.                                                                   │▐
+  ▸ ⚙ Einstellungen       ││                                                                                          │▐
+                          ││     - faster start                                                                       │▐
+                          ││     - fixes the upload limit                                                             │▐
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▐
+                          ││   mehr unter https://example.invalid/app/releases                                        │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ API_SIGNING_KEY                                                                          │▕
+                          ││ DB_PASSWORD                                                                              │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
+                          ││ arbeitet.                                                                                │▕
+                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Nicht gelesen.                                                                           │▕
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕

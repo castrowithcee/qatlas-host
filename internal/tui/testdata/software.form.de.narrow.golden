@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
-  (Rezepte)  Routen                                                             
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  Einstellungen von Testwerkzeug                                                
-                                                                                
-Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was   
-sich ändert, und die genauen Befehle, bevor etwas läuft. Ein Geheimnis wird nie 
-angezeigt: Lass sein Feld leer, um zu behalten, was der Tresor hält.            
-                                                                                
-            ╔═════════════════════════════════════════════════════════════════╗ 
-> Begrüßung ║ hello_                                                          ║ 
-            ╚═════════════════════════════════════════════════════════════════╝ 
-            Ein Wort, das das Werkzeug zeigt.                                   
-            ╭─────────────────────────────────────────────────────────────────╮ 
-  Modus     │ quiet                                                         ▾ │ 
-            ╰─────────────────────────────────────────────────────────────────╯ 
-            ╭─────────────────────────────────────────────────────────────────╮ 
-  Token     │ leer                                                            │ 
-            ╰─────────────────────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Software › Rezepte                  ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◎  │  Einstellungen von Testwerkzeug                                          
+  ▣  │                                                                          
+  ◈  │Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, 
+  ◷  │was sich ändert, und die genauen Befehle, bevor etwas läuft. Ein          
+ [▦] │Geheimnis wird nie angezeigt: Lass sein Feld leer, um zu behalten, was    
+  ◌  │der Tresor hält.                                                          
+  ▤  │                                                                          
+  ⚙  │            ╔═══════════════════════════════════════════════════════════╗ 
+     │> Begrüßung ║ hello_                                                    ║ 
+     │            ╚═══════════════════════════════════════════════════════════╝ 
+     │            Ein Wort, das das Werkzeug zeigt.                             
+     │            ╭───────────────────────────────────────────────────────────╮ 
+     │  Modus     │ quiet                                                   ▾ │ 
+     │            ╰───────────────────────────────────────────────────────────╯ 
+     │            ╭───────────────────────────────────────────────────────────╮ 
+     │  Token     │ leer                                                      │ 
+     │            ╰───────────────────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
-        ╔═ stop ═══════════════════════════════════════════════════ × ═╗• Hilfe 
-      NA║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║USTARTS 
-      ──║   stoppen (stop)?                                            ║─────── 
-  ▾ ■ ei║                                                              ║        
->     de║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
-      de║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
-  ▾ ■ ei║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
-      ex║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
-  ▾ ■ fr║ update oder das Wartungsfenster) kann den Container wieder   ║        
-      le║ starten.                                                     ║        
-      le║ Zustand: ok (running)                                        ║        
-  ▾ ■ fr║ $ sudo qhost container stop --yes --output json --           ║ (1)    
-      wi║   0123456789ab                                               ║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [ ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ▣  │  ╔═ stop ═══════════════════════════════════════════════════ × ═╗─────── 
+  ◈  │  ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
+  ◷  │> ║   stoppen (stop)?                                            ║        
+  ▦  │  ║                                                              ║        
+  ◌  │  ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
+ [▤] │  ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
+  ⚙  │  ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
+     │  ║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
+     │  ║ update oder das Wartungsfenster) kann den Container wieder   ║        
+     │  ║ starten.                                                     ║rdner]… 
+     │  ║ Zustand: ok (running)                                        ║        
+     │  ║ $ sudo qhost container stop --yes --output json --           ║        
+     │  ║   0123456789ab                                               ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

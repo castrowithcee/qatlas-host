@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  web.example.org                                                                                                      ▐
-                                                                                                                       ▐
-╭─ State ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ State         reachable                                                                                             │▐
-│ Last checked  2026-10-28 09:30:00                                                                                   │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Readings ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Version               v1.4.0                                                                                        │▐
-│ CPU                   12 %                                                                                          │▐
-│ Cores                 4                                                                                             │▐
-│ Load 1/5/15 min       0.50╔═ Settings of a recipe ═══════════════════════════════════ × ═╗                          │▐
-│ Memory                2.0 ║ ⚠ Set up the recipe caddy on web.example.org now?            ║                          │▐
-│ Swap                  0 B ║                                                              ║                          │▐
-│ Alerts                2   ║ It runs directly on web.example.org, without an approval     ║                          │▐
-│ Last backup           2026║ there. It is sent once.                                      ║                          │▐
-│ Open updates          7 (2║ acme-email: empty                                            ║                          │▐
-│ Restart needed        yes ║ These values replace every setting on the host, whatever is  ║                          │▐
-│ Package list updated  2026║ set there now. Secrets stay as they are.                     ║                          │▐
-╰───────────────────────────║ It needs 80/tcp, 443/tcp open on the host. No port is        ║──────────────────────────╯▕
-╭─ File systems ────────────║ opened.                                                      ║──────────────────────────╮▕
-│ /  40.0 GiB / 100.0 GiB  4║ $ sudo qhost control propose recipe caddy acme-email=        ║                          │▕
-╰───────────────────────────║   --configure --host=web.example.org --confirm --output json ║──────────────────────────╯▕
-╭─ Alerts: out of memory, la║                                                              ║──────────────────────────╮▕
-│ 2026-10-28 03:40:00  worke║                               > cancel <  [ yes, with sudo ] ║                          │▕
-│ 2026-10-27 22:15:00  demo ╚══════════════════════════════════════════════════════════════╝                          │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Stacks ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ shop  failing                                                                                                       │▕
-│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05                                      │▕
-│ web  running                                                                                                        │▕
-│   1.2.3, update to 1.3.0, last run: ok 10-28 03:05                                                                  │▕
-│ blog  rootless:alice  paused                                                                                        │▕
-│ mail  rootless:alice  blocked                                                                                       │▕
-│   4.1                                                                                                               │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Pairing ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Address                         web.example.org                                                                     │▕
-│ Port                            22                                                                                  │▕
-│ Over qrelay                     -                                                                                   │▕
-│ Way used last                   -                                                                                   │▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  web.example.org                                                                           ▐
+  ▸ ▣ Security            │                                                                                            ▐
+  ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◷ Monitoring          ││ State         reachable                                                                  │▐
+  ▸ ▦ Software            ││ Last checked  2026-10-28 09:30:00                                                        │▐
+  ▸ ◌ Network             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▸ ▤ Deployment          │╭─ Readings ───────────────────────────────────────────────────────────────────────────────╮▐
+    ⌖[Control]            ││ Version               v1.4.0                                                             │▐
+  ▸ ⚙ Settings            ││ CPU                   12 %                                                               │▐
+                          ││ Cores                 4                                                                  │▐
+                          ││ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                 │▐
+                          ││╔═ Settings of a recipe ═══════════════════════════════════ × ═╗                          │▐
+                          ││║ ⚠ Set up the recipe caddy on web.example.org now?            ║                          │▐
+                          ││║                                                              ║                          │▐
+                          ││║ It runs directly on web.example.org, without an approval     ║                          │▐
+                          ││║ there. It is sent once.                                      ║                          │▐
+                          ││║ acme-email: empty                                            ║                          │▐
+                          ││║ These values replace every setting on the host, whatever is  ║                          │▐
+                          │╰║ set there now. Secrets stay as they are.                     ║──────────────────────────╯▕
+                          │╭║ It needs 80/tcp, 443/tcp open on the host. No port is        ║──────────────────────────╮▕
+                          ││║ opened.                                                      ║                          │▕
+                          │╰║ $ sudo qhost control propose recipe caddy acme-email=        ║──────────────────────────╯▕
+                          │╭║   --configure --host=web.example.org --confirm --output json ║──────────────────────────╮▕
+                          ││║                                                              ║                          │▕
+                          ││║                               > cancel <  [ yes, with sudo ] ║                          │▕
+                          │╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
+                          │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ shop  failing                                                                            │▕
+                          ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05           │▕
+                          ││ web  running                                                                             │▕
+                          ││   1.2.3, update to 1.3.0, last run: ok 10-28 03:05                                       │▕
+                          ││ blog  rootless:alice  paused                                                             │▕
+                          ││ mail  rootless:alice  blocked                                                            │▕
+                          ││   4.1                                                                                    │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Pairing ────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Address                         web.example.org                                          │▕
+                          ││ Port                            22                                                       │▕
+                          ││ Over qrelay                     -                                                        │▕
+                          ││ Way used last                   -                                                        │▕
+  « Collapse              ││ Host key type                   ssh-ed25519                                              │▕

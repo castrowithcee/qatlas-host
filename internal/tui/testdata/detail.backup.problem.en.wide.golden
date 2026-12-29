@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   Update rules   ▸Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- edit • discard                                                                                          actions • help 
-  Backup of a stack                                                                                                     
-                                                                                                                        
-  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.                               
-                                                                                                                        
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Backups for this stack │ on                                                                                      ▾ │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╔═══════════════════════════════════════════════════════════════════════════════════════════╗ 
- > Data directories       ║ none                                                                                      ║ 
-                          ╚═══════════════════════════════════════════════════════════════════════════════════════════╝ 
-                          folders below the stack folder that are saved                                                 
-                          [!] A backup needs at least one data directory, volume or command. Correct the field.         
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Volumes                │ none in the compose files (named volumes of the compose files. Space ticks)               │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Command                │ none                                                                                      │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Other database         │ none: files as they are                                                                 ▾ │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Keep (number)          │ 7                                                                                         │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Maximum age (days)     │ empty                                                                                     │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ edit • discard                                                               actions • help 
+  ▸ ◎ Host                │  Backup of a stack                                                                          
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮ 
+  ▸ ◌ Network             │   Backups for this stack │ on                                                           ▾ │ 
+  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯ 
+        Stacks            │                          ╔════════════════════════════════════════════════════════════════╗ 
+          Overview        │ > Data directories       ║ none                                                           ║ 
+          Update rules    │                          ╚════════════════════════════════════════════════════════════════╝ 
+         [Backup]         │                          folders below the stack folder that are saved                      
+          Compose         │                          [!] A backup needs at least one data directory, volume or command. 
+          Check           │                          Correct the field.                                                 
+        Changes           │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Runs              │   Volumes                │ none in the compose files (named volumes of the compose files. │ 
+        Containers        │                          │ Space ticks)                                                   │ 
+        Proposals         │                          ╰────────────────────────────────────────────────────────────────╯ 
+        Credentials       │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Maintenance wind… │   Command                │ none                                                           │ 
+        Notifications     │                          ╰────────────────────────────────────────────────────────────────╯ 
+        Webhooks          │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Backups           │   Other database         │ none: files as they are                                      ▾ │ 
+        Limits            │                          ╰────────────────────────────────────────────────────────────────╯ 
+  ▸ ⚙ Settings            │                          ╭────────────────────────────────────────────────────────────────╮ 
+                          │   Keep (number)          │ 7                                                              │ 
+                          │                          ╰────────────────────────────────────────────────────────────────╯ 
+                          │                          ╭────────────────────────────────────────────────────────────────╮ 
+                          │   Maximum age (days)     │ empty                                                          │ 
+                          │                          ╰────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

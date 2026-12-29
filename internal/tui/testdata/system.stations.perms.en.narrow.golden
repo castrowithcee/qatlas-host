@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+2 Folders Proposals Changes Log Updates(Control stations)Services Profiles  
-────────────────────────────────────────────────────────────────────────────────
- turn on • menu • reload • quit • back                           actions • help 
-  Permissions of the control station lab                                        
-                                                                                
-  PERMISSION  STATE  UNTIL                                                      
-  ────────────────────────                                                      
-> profiles    off    -                                                          
-  recipes     off    -                                                          
-  services    off    -                                                          
-  stacks      off    -                                                          
-  updates     off    -                                                          
-  Access      never  -                                                          
-                                                                                
-    Assign a profile and, as root, match updates, recipes and areas to it       
-    without an approval, also with recipes off. Never admins, SSH or the        
-    firewall.                                                                   
-                                                                                
-  Run without an approval                                                       
-    2026-10-27 08:15  service.restart  done                                     
-    2026-10-26 08:15  service.restart  unclear                                  
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ turn on • menu • reload • quit • back                     actions • help 
+ [◎] │  Permissions of the control station lab                                  
+  ▣  │                                                                          
+  ◈  │  PERMISSION  STATE  UNTIL                                                
+  ◷  │  ────────────────────────                                                
+  ▦  │> profiles    off    -                                                    
+  ◌  │  recipes     off    -                                                    
+  ▤  │  services    off    -                                                    
+  ⚙  │  stacks      off    -                                                    
+     │  updates     off    -                                                    
+     │  Access      never  -                                                    
+     │                                                                          
+     │    Assign a profile and, as root, match updates, recipes and areas to it 
+     │    without an approval, also with recipes off. Never admins, SSH or the  
+     │    firewall.                                                             
+     │                                                                          
+     │  Run without an approval                                                 
+     │    2026-10-27 08:15  service.restart  done                               
+     │    2026-10-26 08:15  service.restart  unclear                            
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

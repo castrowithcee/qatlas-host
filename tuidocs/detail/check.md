@@ -19,7 +19,7 @@ This form sets when the stack counts as healthy after a deployment. Saving chang
 - Suggested check: for a stack without an HTTP check the form lists suggestions for a service with a port, marked as not saved. A suggestion from the list of known images names a path and texts that show the application is ready. One for an unknown image only checks that something answers and is marked weak. Choose it in the last field to fill the fields above. It becomes the check only when you save. {checkprobe} asks the container of the stack once for the chosen suggestion and shows only the status and whether the texts were found, never the answer.
 - {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
 - {yes} commits the new settings in the stack folder and pushes where the folder has a remote. {no} or {enter} cancels.
-- {back} discards the changes and leads to the sub-tab line. With changes it asks first, as does a change of page or area.
+- {back} discards the changes and leads to the sidebar. With changes it asks first, as does a change of page or area.
 
 What the HTTP check means for the observation after a major update is explained at Observation in the update rules form.
 

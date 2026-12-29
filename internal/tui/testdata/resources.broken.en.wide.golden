@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Usage   Logs  (Alerts)                                                                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- change • search • menu • reload • quit • back                                                           actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ✗ The resources cannot be read.                                                                                  │
-│     the settings file /var/lib/qhost/resource-alerts.json of the resource alerts cannot be used (invalid). Fix or    │
-│     remove the file; until then the watch for scarce resources does not run                                          │
-│     [ reload (R) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ change • search • menu • reload • quit • back                                actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││   ▾ ✗ The resources cannot be read.                                                       │
+  ▸ ◈ Backups             ││     the settings file /var/lib/qhost/resource-alerts.json of the resource alerts cannot   │
+  ▾ ◷ Monitoring          ││     be used (invalid). Fix or remove the file; until then the watch for scarce resources  │
+        Usage             ││     does not run                                                                          │
+        Logs              ││     [ reload (R) ]                                                                        │
+       [Alerts]           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Datenordner anlegen                                                                                                   
-                                                                                                                        
-  Fehlend unter /srv/stacks/demo-stack:                                                                                 
-    data/db                                                                                                             
-    data/files                                                                                                          
-                                                                                                                        
-           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Besitzer ║ 1000:1000_                                                                                               ║ 
-           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-           UID:GID des Benutzers, als der der Container läuft, z. B. 1000:1000                                          
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Modus    │ 0750                                                                                                     │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│  Datenordner anlegen                                                                        
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  Fehlend unter /srv/stacks/demo-stack:                                                      
+  ▸ ◷ Überwachung        ▐│    data/db                                                                                  
+  ▸ ▦ Software           ▐│    data/files                                                                               
+  ▸ ◌ Netzwerk           ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
+        Stacks           ▐│> Besitzer ║ 1000:1000_                                                                    ║ 
+         [Übersicht]     ▐│           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
+          Update-Regeln  ▐│           UID:GID des Benutzers, als der der Container läuft, z. B. 1000:1000               
+          Backup         ▐│           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+          Compose        ▐│  Modus    │ 0750                                                                          │ 
+          Prüfung        ▐│           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▕│                                                                                             
+        Wartungsfenster  ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

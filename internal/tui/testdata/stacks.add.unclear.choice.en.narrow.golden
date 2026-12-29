@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- toggle • discard                        actions • help 
-  Choose unclear files                                  
-                                                        
-                ╔═════════════════════════════════════╗ 
-> Files to take ║ >[x] demo/acme.json (writable-file) ║ 
-                ║  [ ] demo/secrets/db.txt (secrets-f ║ 
-                ╚═════════════════════════════════════╝ 
-                space ticks a file. Ticked files go     
-                into the first commit, the others stay  
-                out                                     
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                  [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ toggle • discard                  actions • help 
+  ◎  │  Choose unclear files                            
+  ▣  │                                                  
+  ◈  │                ╔═══════════════════════════════╗ 
+  ◷  │> Files to take ║ >[x] demo/acme.json (writable ║ 
+  ▦  │                ║  [ ] demo/secrets/db.txt (sec ║ 
+  ◌  │                ╚═══════════════════════════════╝ 
+ [▤] │                space ticks a file. Ticked files  
+  ⚙  │                go into the first commit, the     
+     │                others stay out                   
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                            [ discard ]  [ save ] 

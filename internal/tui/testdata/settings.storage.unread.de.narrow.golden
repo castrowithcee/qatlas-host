@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  Allgemein Zeitplan Host-Kanäle(Speicher)Bereiche      
-────────────────────────────────────────────────────────
- aufräumen • Details • Menü • Zurück • Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ⚠ Ein Dienst ließ sich nicht lesen.              │
-│     Deploy rootless:alice: keine Verbindung zum      │
-│     Dienst: not running. Seine Speicher werden nicht │
-│     gezeigt.                                         │
-│     [ Neu laden (R) ]                                │
-╰──────────────────────────────────────────────────────╯
-  DIENST  NAME             GRÖßE  AUFBEWAHRUNG          
-  ────────────────────────────────────────────          
-> Host    Usage history  1.0 KiB  keine                 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Speicher    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ aufräumen • Details • Zurück    Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ Ein Dienst ließ sich nicht lesen.        │
+  ◈  ││     Deploy rootless:alice: keine Verbindung    │
+  ◷  ││     zum Dienst: not running. Seine Speicher    │
+  ▦  ││     werden nicht gezeigt.                      │
+  ◌  ││     [ Neu laden (R) ]                          │
+  ▤  │╰────────────────────────────────────────────────╯
+ [⚙] │  DIENST  NAME             GRÖßE  AUFBEWAHRUNG    
+     │  ────────────────────────────────────────────    
+     │> Host    Usage history  1.0 KiB  keine           
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)  Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-╭─ demo-web.service ───────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Beschreibung: Demo web server                                                                                        │
-│ Zustand: läuft (systemd: active, running)                                                                            │
-│ Seit: 2023-11-14 22:13                                                                                               │
-│ Startet beim Hochfahren: ja                                                                                          │
-│                                                                                                                      │
-│ Letzte Logzeilen                                                                                                     │
-│ Das Log wird gelesen...                                                                                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                            ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║                            
-                            ║   lesen?                                                     ║                            
-                            ║                                                              ║                            
-                            ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
-                            ║ $ sudo qhost host service --output json --lines 20 --        ║                            
-                            ║   demo-web.service                                           ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
+        Benutzer          ││ Beschreibung: Demo web server                                                             │
+        Gruppen           ││ Zustand: läuft (systemd: active, running)                                                 │
+        Ordner            ││ Seit: 2023-11-14 22:13                                                                    │
+        Vorschläge        ││ Startet beim Hochfahren: ja                                                               │
+        Änderungen        ││                                                                                           │
+        Protokoll         ││ Letzte Logzeilen                                                                          │
+        Updates           ││ Das Log wird gelesen...                                                                   │
+        Leitstellen       │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+       [Dienste]          │                                                                                             
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║                            
+  ▸ ▦ Software            │ ║   lesen?                                                     ║                            
+  ▸ ◌ Netzwerk            │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
+  ▸ ⚙ Einstellungen       │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
+                          │ ║   demo-web.service                                           ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
->  Bewer╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-   ▸Rege║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║        
-────────║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║────────
-        ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║• Hilfe 
-╭─ Firew║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║──────╮ 
-│ Firewa║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║      │ 
-│ Wer si║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║      │ 
-│ Regeln║                                                              ║      │ 
-│ Docker║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
-│ Firewa║ machen.                                                      ║i dur │ 
-╰───────║ $ ufw allow '<port>/<protocol>' comment 'published by        ║──────╯ 
-  Docker║   Docker'                                                    ║orbei,  
-  darum ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║en      
-  Contai║   < <content>                                                ║by      
-  Docker║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║ER-USER 
-  lassen║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║ ufw    
-  erlaub║ $ ufw reload                                                 ║ bis du 
-  ihn öf║                                                              ║        
-╭─ Errei║                              > abbrechen <  [ ja, mit sudo ] ║── 2 ─╮ 
-│ 22/tcp╚══════════════════════════════════════════════════════════════╝      │ 
-│ 8080/tcp  0.0.0.0         Container web (docker)  durchgelassen             │ 
-╰─────────────────────────────────────────────────────────────────────────────╯ 
+◆ Qatlas Host  v1.2.3   Regeln und Ports                    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗• Hilfe 
+  ◎  │╭─║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║──────╮ 
+>[▣] ││ ║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║      │ 
+  ◈  ││ ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║      │ 
+  ◷  ││ ║   Host schreibt Regeln für die Kette DOCKER-USER in die      ║      │ 
+  ▦  ││ ║   Dateien von ufw und lädt ufw neu. Ports, die Container     ║      │ 
+  ◌  ││ ║   später veröffentlichen, bleiben zu, bis du sie öffnest.    ║ vorb │ 
+  ▤  │╰─║                                                              ║──────╯ 
+  ⚙  │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ ufw    
+     │  ║ machen.                                                      ║ Jeder  
+     │  ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║rund    
+     │  ║   Docker'                                                    ║n für   
+     │  ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║ eines  
+     │  ║   < <content>                                                ║päter   
+     │  ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║chst du 
+     │  ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║        
+     │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
+     ││ ║                                                              ║      │ 
+     ││ ║                              > abbrechen <  [ ja, mit sudo ] ║      │ 
+     │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
+     │                                                                          
+  »  │                                                                          

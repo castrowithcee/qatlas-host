@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                           ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Suchen • Log • mitlaufen • Zeilen umbrechen • Zeitstempel • Menü • Neu laden • Beenden • schließen    Aktionen • Hilfe 
-  Update von 2 Stacks                                                                    beendet: 2 ok, 0 fehlgeschlagen
-                                                                                                                        
-  demo-stack  ok                                                                                                        
-    APP_VERSION 1.4.2 -> 1.5.0  erfolgreich                                                                             
-      data-dirs  1s                                                                                                     
-      backup  9s                                                                                                        
-      pull  30s                                                                                                         
-      up  12s                                                                                                           
-    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                                            
-  mail-relay  ok                                                                                                        
-    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                                            
-                                                                                                                        
-  Log des Laufs 20261031T100000Z-demo-stack                                                                             
-  step   backup                                                                                                        ▕
-  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                    ▕
-  step   pull                                                                                                          ▐
-  info   pulling example/app:1.5.0                                                                                     ▐
-  info   half a line                                                                                                   ▐
-  step   up                                                                                                            ▐
-  result succeeded                                                                                                     ▐
-[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]                               Zeilen 3-9 von 9
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Suchen • Log • mitlaufen • Zeilen umbrechen • Zeitstempel • schließen      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Update von 2 Stacks                                         beendet: 2 ok, 0 fehlgeschlagen
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  demo-stack  ok                                                                             
+  ▸ ◷ Überwachung         │    APP_VERSION 1.4.2 -> 1.5.0  erfolgreich                                                  
+  ▸ ▦ Software            │      data-dirs  1s                                                                          
+  ▸ ◌ Netzwerk            │      backup  9s                                                                             
+  ▾ ▤ Deployment          │      pull  30s                                                                              
+       [Stacks]           │      up  12s                                                                                
+        Änderungen        │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
+        Läufe             │  mail-relay  ok                                                                             
+        Container         │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │  Log des Laufs 20261031T100000Z-demo-stack                                                  
+        Wartungsfenster   │  step   run demo-stack at 0123456789ab (update APP_VERSION 1.4.2 -> 1.5.0)                  
+        Benachrichtigung… │  step   data-dirs                                                                           
+        Webhooks          │  step   backup                                                                              
+        Backups           │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                          
+        Limits            │  step   pull                                                                                
+  ▸ ⚙ Einstellungen       │  info   pulling example/app:1.5.0                                                           
+                          │  info   half a line                                                                         
+                          │  step   up                                                                                  
+                          │  result succeeded                                                                           
+  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 1-9 von 9

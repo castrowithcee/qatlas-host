@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- log • start • adopt • details • search • stop • back            actions • help 
-╔═ Engine system ══════════════════════════════════════════════════════════════╗
-║       NAME               STATE       IMAGE                 UPTIME  RESTARTS  ║
-║       ─────────────────────────────────────────────────────────────────────  ║
-║   ▾ ■ foreign project legacy-blog (2)                                      ▐ ║
-║ >     legacy-blog-db-1   stopped     example.invalid/db:…  -       0       ▕ ║
-║       legacy-blog-web-1  ok          example.invalid/blo…  5d1h    0       ▕ ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-╭─ Engine rootless:alice ──────────────────────────────────────────────────────╮
-│       NAME               STATE  IMAGE                      UPTIME  RESTARTS  │
-│       ─────────────────────────────────────────────────────────────────────  │
-│       photo-album-web-1  ok     example.invalid/photo:3    10m     0       ▐ │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Engine rootless:carol, read-only ───────────────────────────────────────────╮
-│ This engine has no deploy service: its containers are only shown, and no key │
-│ acts on them.                                                                │
-│       NAME            STATE    IMAGE                    UPTIME  RESTARTS     │
-│       ──────────────────────────────────────────────────────────────────     │
-│       old-shop-web-1  stopped  example.invalid/shop:1   -       0          ▐ │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ log • start • adopt • details • search • stop • back      actions • help 
+  ◎  │╔═ Engine system ════════════════════════════════════════════════════════╗
+  ▣  │║       NAME               STATE       IMAGE           UPTIME  RESTARTS  ║
+  ◈  │║       ───────────────────────────────────────────────────────────────  ║
+  ◷  │║   ▾ ■ foreign project legacy-blog (2)                                ▐ ║
+  ▦  │║ >     legacy-blog-db-1   stopped     example.inval…  -       0       ▐ ║
+  ◌  │║       legacy-blog-web-1  ok          example.inval…  5d1h    0       ▐ ║
+ [▤] │║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder]…▕ ║
+  ⚙  │║       wiki-app-1         restarting  example.inval…  -       14      ▕ ║
+     │╚════════════════════════════════════════════════════════════════════════╝
+     │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
+     ││       NAME               STATE  IMAGE                UPTIME  RESTARTS  │
+     ││       ───────────────────────────────────────────────────────────────  │
+     ││       photo-album-web-1  ok     example.invalid/ph…  10m     0       ▐ │
+     │╰────────────────────────────────────────────────────────────────────────╯
+     │╭─ Engine rootless:carol, read-only ─────────────────────────────────────╮
+     ││ This engine has no deploy service: its containers are only shown, and  │
+     ││ no key acts on them.                                                   │
+     ││       NAME            STATE    IMAGE                 UPTIME  RESTARTS  │
+     ││       ───────────────────────────────────────────────────────────────  │
+     ││       old-shop-web-1  stopped  example.invalid/sho…  -       0       ▐ │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

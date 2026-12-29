@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  Stacks Änderungen(Läufe)Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- zurück auf Stand davor • Zurück       Aktionen • Hilfe 
-  Nur Läufe von demo-stack. f zeigt alle Stacks.        
-  STACK       START        ERGEBNIS        AUSLÖSER     
-  ─────────────────────────────────────────────────     
-> demo-stack  10-30 14:02  erfolgreich     update       
-  demo-stack  10-29 02:00  fehlgeschlagen  poll         
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Läufe       ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ Zurück                          Aktionen • Hilfe 
+  ◎  │  Nur Läufe von demo-stack. f zeigt alle Stacks.  
+  ▣  │  STACK       START        ERGEBNIS               
+  ◈  │  ───────────────────────────────────────         
+  ◷  │> demo-stack  10-30 14:02  erfolgreich            
+  ▦  │  demo-stack  10-29 02:00  fehlgeschlagen         
+  ◌  │                                                  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

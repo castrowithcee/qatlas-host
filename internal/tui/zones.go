@@ -6,28 +6,28 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// screenZones are the focus zones of the screen in their fixed order: the tab line and the content.
-func (m *Model) screenZones() []kittui.FocusZone {
+// zones are the focus zones of the screen in their fixed order: the sidebar and the content.
+func (m *Model) zones() []kittui.FocusZone {
 	switch {
 	case m.formShown() && m.set.form.isPage():
-		// A page is its form, and the focus can leave it for the lines above.
-		return m.set.form.pageZones()
+		// A page is its form, and the focus can leave it for the sidebar.
+		return []kittui.FocusZone{kittui.ZoneSidebar, kittui.ZoneForm}
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
 	case m.area == areaControl && m.ctl.Open():
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
+		return []kittui.FocusZone{kittui.ZoneSidebar, kittui.ZoneDetail}
 	case m.area == areaControl:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
+		return []kittui.FocusZone{kittui.ZoneSidebar, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneSections, kittui.ZoneDetail}
+		return []kittui.FocusZone{kittui.ZoneSidebar, kittui.ZoneDetail}
 	case m.area == areaSettings && m.set.activeList() == nil,
 		m.area == areaStacks && m.set.keyOpen,
 		m.area == areaContainers && m.ctv.open,
 		m.proposalsPage() && m.pv.open:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
+		return []kittui.FocusZone{kittui.ZoneSidebar, kittui.ZoneDetail}
 	}
-	return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneRows}
+	return []kittui.FocusZone{kittui.ZoneSidebar, kittui.ZoneRows}
 }
 
 // focus is the zone that has the focus: the chosen one, or the content when the screen has no such zone.
@@ -39,7 +39,7 @@ func (m *Model) focus() kittui.FocusZone {
 	return zones[len(zones)-1]
 }
 
-// setZone moves the focus; a list shows its marked row as focused only outside the tab and sub-tab lines.
+// setZone moves the focus; a list shows its marked row as focused only while the sidebar has not the focus.
 func (m *Model) setZone(z kittui.FocusZone) {
 	m.zone = z
 	m.cards.marks.Mark("")
@@ -53,7 +53,7 @@ func (m *Model) setZone(z kittui.FocusZone) {
 	if m.pick != nil {
 		lists = append(lists, m.pick.list)
 	}
-	inside := z != kittui.ZoneTabs && z != kittui.ZoneSubtabs && z != kittui.ZoneSections
+	inside := z != kittui.ZoneSidebar
 	for _, l := range lists {
 		if l != nil {
 			l.SetFocused(inside)

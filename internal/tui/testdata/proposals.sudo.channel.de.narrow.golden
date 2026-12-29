@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +5›     
-────────────────────────────────────────────────────────
- abbrechen • ja, ausführen             Aktionen • Hilfe 
-  ⚠ Vorschlag p-0013 freigeben und den Kanal deploy-    
-    hook (webhook) anlegen?                             
-                                                        
-  Ja führt den gezeigten Befehl aus. Er markiert den    
-  Vorschlag als freigegeben und legt dann den Kanal mit 
-  den eingegebenen geheimen Teilen an, so wie qhost     
-  notify add ihn anlegt. Die geheimen Teile gehen nur   
-  über die Standardeingabe an den Befehl, nie in die    
-  Befehlszeile, und bleiben nie am Vorschlag. Er lehnt  
-  ab und wendet nichts an, wenn der Vorschlag nicht der 
-  gezeigte ist.                                         
-    Der Kanal würde angelegt, einen Kanal dieses Namens 
-    gibt es jetzt nicht. Der Vorschlag enthält keine    
-    geheimen Teile: Du gibst sie bei der Freigabe ein.  
-                                                        
-    $ sudo qhost proposal approve p-0013 --fingerprint  
-      fp-p-0013 --confirm --output json                 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
+  ◎  │  ⚠ Vorschlag p-0013 freigeben und den Kanal      
+  ▣  │    deploy-hook (webhook) anlegen?                
+  ◈  │                                                  
+  ◷  │  Ja führt den gezeigten Befehl aus. Er markiert  
+  ▦  │  den Vorschlag als freigegeben und legt dann den 
+  ◌  │  Kanal mit den eingegebenen geheimen Teilen an,  
+ [▤] │  so wie qhost notify add ihn anlegt. Die         
+  ⚙  │  geheimen Teile gehen nur über die               
+     │  Standardeingabe an den Befehl, nie in die       
+     │  Befehlszeile, und bleiben nie am Vorschlag. Er  
+     │  lehnt ab und wendet nichts an, wenn der         
+     │  Vorschlag nicht der gezeigte ist.               
+     │    Der Kanal würde angelegt, einen Kanal dieses  
+     │    Namens gibt es jetzt nicht. Der Vorschlag     
+     │    enthält keine geheimen Teile: Du gibst sie    
+     │    bei der Freigabe ein.                         
+     │                                                  
+     │    $ sudo qhost proposal approve p-0013          
+     │      --fingerprint fp-p-0013 --confirm --output  
+     │      json                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

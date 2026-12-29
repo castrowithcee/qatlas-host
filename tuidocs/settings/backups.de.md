@@ -4,7 +4,7 @@ keywords: [Backups, Host, einschalten, Rollback, automatisch]
 ---
 # Backups
 
-Dieser Reiter zeigt den Schalter des Hosts für die automatischen Backups: an, aus oder Datei nicht nutzbar.
+Diese Seite zeigt den Schalter des Hosts für die automatischen Backups: an, aus oder Datei nicht nutzbar.
 
 - {edit} fragt, ob die Backups des Hosts ausgeschaltet werden sollen, oder wieder eingeschaltet, wenn sie aus sind. Die Frage nennt, was dann nicht mehr geschieht. {yes} bestätigt, {no} bricht ab. Eine Änderung braucht root, deshalb folgt eine weitere Frage, wenn du nicht root bist.
 - {reload} liest den Schalter neu.

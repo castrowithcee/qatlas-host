@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (╔═ Hilfe ══════════════════════════════════════ × ═╗  
-──║ backup_                                          ║──
- D║ ▸ Stack-Details › [Backup] eines Stacks         ▐║e 
-  ║   [Backup] eines Stacks                         ▕║E 
-  ║                                                 ▕║─ 
-> ║   Stack-Details › [Backup] einspielen           ▕║… 
-  ║   [Backup] wiederherstellen                     ▕║  
-  ║                                                  ║  
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ╔═ Hilfe ══════════════════════════════════════ × ═╗e 
+  ║ backup_                                          ║BE
+  ║ ▸ Stack-Details › [Backup] eines Stacks         ▐║─ 
+  ║   [Backup] eines Stacks                         ▕║… 
+  ║                                                 ▕║… 
+  ║   Stack-Details › [Backup] einspielen           ▕║… 
+  ║   [Backup] wiederherstellen                     ▕║… 
+ [║                                                  ║… 
   ║ enter Auswählen  esc Zurück                      ║… 
   ╚══════════════════════════════════════════════════╝  
-  [ ] wiki         1.41.0   ungeprüft  gepinnt  2 Warn… 
-                                                        
+     │                                                  
+  »  │                                                  

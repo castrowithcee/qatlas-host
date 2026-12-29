@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+3 Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen 
-────────────────────────────────────────────────────────────────────────────────
- wählen • Suchen • Menü • Neu laden • Beenden • Zurück         Aktionen • Hilfe 
-  Profil wählen. Angehakte Hosts: 1                                             
-                                                                                
-  Du siehst seinen Inhalt, bevor etwas gesendet wird.                           
-                                                                                
-  PROFIL            QUELLE          EBENE      BESCHREIBUNG                     
-  ───────────────────────────────────────────────────────────────────────────── 
-> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes … 
-  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik… 
-  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: … 
-  test-server       mitgeliefert    Rolle      Testserver: führt die Tests dei… 
-  roles/web.yaml    Git-Repository  -                                           
-  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: it hol… 
-  Andere Datei      Datei           -          Eine Datei, deren Pfad du angib… 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Leitstelle                          ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ wählen • Suchen • Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
+  ◎  │  Profil wählen. Angehakte Hosts: 1                                       
+  ▣  │                                                                          
+  ◈  │  Du siehst seinen Inhalt, bevor etwas gesendet wird.                     
+  ◷  │                                                                          
+  ▦  │  PROFIL            QUELLE          EBENE      BESCHREIBUNG               
+  ◌  │  ─────────────────────────────────────────────────────────────────────── 
+  ▤  │> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehär… 
+ [⌖] │  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und T… 
+  ⚙  │  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und C… 
+     │  test-server       mitgeliefert    Rolle      Testserver: führt die Tes… 
+     │  roles/web.yaml    Git-Repository  -                                     
+     │  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: … 
+     │  Andere Datei      Datei           -          Eine Datei, deren Pfad du… 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

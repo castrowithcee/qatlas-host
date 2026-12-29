@@ -1,24 +1,24 @@
 ◆ Qatlas╔═ Host ═══════════════════════════════════════════════════ × ═╗hop 0:42
-  Übersi║ Schlüssel ersetzt                                            ║ment +1›
-  ‹+2 Or║                                                              ║ Profile
-────────║ Der neue Schlüssel ist auf 1 von 3 gekoppelten Hosts.       ▐║────────
-        ║                                                             ▐║• Hilfe 
-  KENNUN║ 2 Hosts nehmen noch nur den älteren Schlüssel an, den dieser▐║IFF     
-  ──────║ Host für sie behält:                                        ▐║─────── 
-> office║                                                             ▐║9:30:00 
-  lab   ║ db.example.org:2222 (Leitstelle office): Keine Verbindung   ▐║        
-        ║ zum Host.                                                   ▐║        
-        ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen,▐║        
-        ║ solange der Zweckbereich Leitstelle an ist, oder beim       ▐║        
-        ║ nächsten Tausch des Schlüssels.                             ▐║        
-        ║                                                             ▐║        
-        ║ old.example.org (Leitstelle office): Der Host hat den Tausch▐║        
-        ║ abgelehnt.                                                  ▐║        
-        ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile ▐║        
-        ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin  ▕║        
-        ║ dieses Hosts entfernt die Leitstelle, danach koppelst du mit▕║        
-        ║ einem neuen Token neu.                                      ▕║        
-        ║                                                             ▕║        
-        ║                                                              ║        
-        ║                                                > schließen < ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+─────┬──║ Schlüssel ersetzt                                            ║────────
+  ◉  │  ║                                                              ║• Hilfe 
+ [◎] │  ║ Der neue Schlüssel ist auf 1 von 3 gekoppelten Hosts.       ▐║IFF     
+  ▣  │  ║                                                             ▐║─────── 
+  ◈  │> ║ 2 Hosts nehmen noch nur den älteren Schlüssel an, den dieser▐║9:30:00 
+  ◷  │  ║ Host für sie behält:                                        ▐║        
+  ▦  │  ║                                                             ▐║        
+  ◌  │  ║ db.example.org:2222 (Leitstelle office): Keine Verbindung   ▐║        
+  ▤  │  ║ zum Host.                                                   ▐║        
+  ⚙  │  ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen,▐║        
+     │  ║ solange der Zweckbereich Leitstelle an ist, oder beim       ▐║        
+     │  ║ nächsten Tausch des Schlüssels.                             ▐║        
+     │  ║                                                             ▐║        
+     │  ║ old.example.org (Leitstelle office): Der Host hat den Tausch▐║        
+     │  ║ abgelehnt.                                                  ▐║        
+     │  ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile ▐║        
+     │  ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin  ▕║        
+     │  ║ dieses Hosts entfernt die Leitstelle, danach koppelst du mit▕║        
+     │  ║ einem neuen Token neu.                                      ▕║        
+     │  ║                                                             ▕║        
+     │  ║                                                              ║        
+     │  ║                                                > schließen < ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        

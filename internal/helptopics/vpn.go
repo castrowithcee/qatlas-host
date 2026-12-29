@@ -15,7 +15,7 @@ const vpnShort = `The VPN connects your own hosts and devices through a WireGuar
 - Your devices, such as a phone, get their configuration on the hub: qhost vpn devices add <name> shows it once as a QR code for the WireGuard app.
 - qhost vpn detect shows the VPNs on this host, also those set up without qhost, and qhost vpn take-over <interface> makes a WireGuard that is there the hub or a member.
 - The DNS name must already point to this host; qhost sets no DNS record. ufw or firewalld must be on as the firewall.
-- In the terminal interface the main item Network has the tab VPN with the same.
+- In the terminal interface the main point Network has the page VPN with the same.
 
 Example:
 - sudo qhost vpn hub setup vpn.example.org

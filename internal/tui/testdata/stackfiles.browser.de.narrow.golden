@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- bearbeiten • Neu • Zurück             Aktionen • Hilfe 
-  /srv/stacks-example                                   
-  NAME         GRÖßE  GEÄNDERT          RECHTE          
-  ───────────────────────────────────────────────       
-> .git/               2026-11-02 09:00  rwxrwxr-x       
-  .qatlas/            2026-11-02 09:00  rwxrwxr-x       
-  demo-stack/         2026-11-02 09:00  rwxrwxr-x       
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ bearbeiten • Neu • Zurück       Aktionen • Hilfe 
+  ◎  │  /srv/stacks-example                             
+  ▣  │  NAME         GRÖßE  GEÄNDERT          RECHTE    
+  ◈  │  ─────────────────────────────────────────────── 
+  ◷  │> .git/               2026-11-02 09:00  rwxrwxr-x 
+  ▦  │  .qatlas/            2026-11-02 09:00  rwxrwxr-x 
+  ◌  │  demo-stack/         2026-11-02 09:00  rwxrwxr-x 
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

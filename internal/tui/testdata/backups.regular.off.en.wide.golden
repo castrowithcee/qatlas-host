@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Targets  (Regular backup)  Restore a host                                                                            
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- switch on • import file • menu • reload • quit • back                                                   actions • help 
-╭─ Regular backup ────────────────────────────────────────────────────────────────────────────────────── switched off ─╮
-│ Target: none chosen yet                                                                                              │
-│ Time: sun 01:00 UTC (the backup place of the schedule)                                                               │
-│ Last run: none yet                                                                                                   │
-│ Every backup saves: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-deploy*, │
-│ /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,               │
-│ /var/lib/qhost-control-propose/.ssh/authorized_keys. It also saves a description of the host (host.json: system,     │
-│ hardware, software, accounts, network and the setup of Qatlas Host, never a secret) and the list of installed        │
-│ packages. Of /usr/local it leaves out the files of Qatlas Host.                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at first) change with: sudo qhost backup  
-  settings --help.                                                                                                      
-  No snapshot listed yet. The list fills after a run.                                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ switch on • import file • menu • reload • quit • back                        actions • help 
+  ▸ ◎ Host                │╭─ Regular backup ─────────────────────────────────────────────────────────── switched off ─╮
+  ▸ ▣ Security            ││ Target: none chosen yet                                                                   │
+  ▾ ◈ Backups             ││ Time: sun 01:00 UTC (the backup place of the schedule)                                    │
+        Targets           ││ Last run: none yet                                                                        │
+       [Regular backup]   ││ Every backup saves: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes,              │
+        Restore a host    ││ /var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal, /usr/local,          │
+  ▸ ◷ Monitoring          ││ /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys, /var/lib/qhost-control-     │
+  ▸ ▦ Software            ││ propose/.ssh/authorized_keys. It also saves a description of the host (host.json: system, │
+  ▸ ◌ Network             ││ hardware, software, accounts, network and the setup of Qatlas Host, never a secret) and   │
+  ▸ ▤ Deployment          ││ the list of installed packages. Of /usr/local it leaves out the files of Qatlas Host.     │
+  ▸ ⚙ Settings            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │                                                                                             
+                          │  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at first)      
+                          │  change with: sudo qhost backup settings --help.                                            
+                          │  No snapshot listed yet. The list fills after a run.                                        
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

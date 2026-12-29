@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users(Groups)Folders Proposals Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
- new group • members • rename • delete • search • menu • back    actions • help 
-      NAME        GID    MEMBERS                                                
-      ──────────────────────────                                                
-  ▾ ■ Groups (5)                                                                
->     ada         1000   ada                                                    
-      ben         1001   ben                                                    
-      cleo        1002   cleo                                                   
-      media       1003   cleo                                                   
-      backup-ops  1004                                                          
-  ▾ ■ System groups (8)                                                         
-      root        0      root                                                   
-      daemon      1      daemon                                                 
-      adm         4                                                             
-      sudo        27     ada,ben                                                
-      users       100                                                           
-      qhost       998    ada                                                    
-      docker      999    ada                                                    
-      nogroup     65534  nobody                                                 
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Groups                        ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ new group • members • rename • delete • search • back     actions • help 
+ [◎] │      NAME        GID    MEMBERS                                          
+  ▣  │      ──────────────────────────                                          
+  ◈  │  ▾ ■ Groups (5)                                                          
+  ◷  │>     ada         1000   ada                                              
+  ▦  │      ben         1001   ben                                              
+  ◌  │      cleo        1002   cleo                                             
+  ▤  │      media       1003   cleo                                             
+  ⚙  │      backup-ops  1004                                                    
+     │  ▾ ■ System groups (8)                                                   
+     │      root        0      root                                             
+     │      daemon      1      daemon                                           
+     │      adm         4                                                       
+     │      sudo        27     ada,ben                                          
+     │      users       100                                                     
+     │      qhost       998    ada                                              
+     │      docker      999    ada                                              
+     │      nogroup     65534  nobody                                           
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

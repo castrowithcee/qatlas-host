@@ -131,7 +131,7 @@ func TestRegistryCheckWithGrant(t *testing.T) {
 
 // The page offers both checks, and the open stack offers its own.
 func TestRegistryCheckIsInTheFooter(t *testing.T) {
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
+	m := newTestModel(t, i18n.English, demoBackend(), pageWidth, 40)
 	m.mouseOn = true
 	screen := m.render()
 	for _, want := range []string{" check registries ", " check all "} {

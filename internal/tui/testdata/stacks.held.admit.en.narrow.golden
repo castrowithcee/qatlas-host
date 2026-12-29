@@ -1,26 +1,26 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-                                         actions • help 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ⚠ New stacks wait for your decision.             │
-│ ╔═ Let new stacks start ═══════════════════════ × ═╗ │
-│ ║ ⚠ Let 2 new stacks in past the limit?            ║ │
-│ ║                                                  ║ │
-╰─║ After this 1 stack starts. 1 of them cannot      ║─╯
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ New stacks wait for your decision.       │
+  ◈  ││     300 new stacks are held back since Fri     │
+  ◷  ││     2026-10-30 14:00, none of them runs. Over  │
+  ╔═ Let new stacks start ═══════════════════════ × ═╗ │
+  ║ ⚠ Let 2 new stacks in past the limit?            ║─╯
+ [║                                                  ║  
+  ║ After this 1 stack starts. 1 of them cannot      ║  
   ║ start yet, the list of stacks then says why. 298 ║  
-  ║ stacks stay held back. The limits stay as they   ║s 
+  ║ stacks stay held back. The limits stay as they   ║  
   ║ are.                                             ║  
   ║ new-003                                          ║  
-  ║ new-004                                          ║  
-  ║                                                  ║─ 
-  ║                       > cancel <  [ yes, do it ] ║ ▐
-  ╚══════════════════════════════════════════════════╝e▕
-  [ ] new-002  apps/new-002  cannot start: uncommitted…▕
-  [x] new-003  apps/new-003  cannot start: name alread…▕
-> [x] new-004  apps/new-004  starts                    ▕
-  [ ] new-005  apps/new-005  starts                    ▕
-  [ ] new-006  apps/new-006  starts                    ▕
-  [ ] new-007  apps/new-007  starts                    ▕
-  [ ] new-008  apps/new-008  starts                    ▕
+  ║ new-004                                          ║─ 
+  ║                                                  ║ ▐
+  ║                       > cancel <  [ yes, do it ] ║…▕
+  ╚══════════════════════════════════════════════════╝…▕
+     │  [x] new-003  apps/new-003  cannot start: name …▕
+     │> [x] new-004  apps/new-004  starts              ▕
+     │  [ ] new-005  apps/new-005  starts              ▕
+     │  [ ] new-006  apps/new-006  starts              ▕
+     │  [ ] new-007  apps/new-007  starts              ▕
+     │  [ ] new-008  apps/new-008  starts              ▕
+  »  │  [ ] new-009  apps/new-009  starts              ▕

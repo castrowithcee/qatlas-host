@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+2 Folders Proposals Changes Log Updates Control stations(Services)Profiles  
-────────────────────────────────────────────────────────────────────────────────
- open • search • menu • reload • quit • back                     actions • help 
-  SERVICE             STATE    AT BOOT      DESCRIPTION                         
-  ───────────────────────────────────────────────────────────────────────────── 
-  demo-batch.service  failed   when needed  Demo nightly batch job              
-  demo-web.service    running  yes          Demo web server                     
-> qhost-hook.service  running  yes          managed by Qatlas Host, Webhook re… 
-  ssh.service         running  yes          OpenBSD Secure Shell server         
-  demo-idle.service   stopped  no           Demo idle service                   
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-  qhost-hook.service is a service of Qatlas Host, which manages it itself, so   
-  this page offers no action for it.                                            
+◆ Qatlas Host  v1.2.3   Host › Services                      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ open • search • menu • reload • quit • back               actions • help 
+ [◎] │  SERVICE             STATE    AT BOOT      DESCRIPTION                   
+  ▣  │  ─────────────────────────────────────────────────────────────────────── 
+  ◈  │  demo-batch.service  failed   when needed  Demo nightly batch job        
+  ◷  │  demo-web.service    running  yes          Demo web server               
+  ▦  │> qhost-hook.service  running  yes          managed by Qatlas Host, Webh… 
+  ◌  │  ssh.service         running  yes          OpenBSD Secure Shell server   
+  ▤  │  demo-idle.service   stopped  no           Demo idle service             
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │  qhost-hook.service is a service of Qatlas Host, which manages it itself,
+  »  │  so this page offers no action for it.                                   

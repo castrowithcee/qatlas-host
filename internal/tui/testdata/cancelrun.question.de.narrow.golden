@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-      STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
-      ───────────────────────────────────────────────── 
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ▣  │      ─────────────────────────────────────────── 
+  ◈  │  [ ] demo-stack   1.4.2    1.5.0      deployt  … 
+  ◷  │  [ ] mail-relay   3.1      aktuell    offen    … 
   ╔═ Lauf abbrechen ═════════════════════════════ × ═╗… 
-  ║ ⚠ Den Lauf des Stacks web-shop abbrechen?        ║  
-  ║                                                  ║  
+  ║ ⚠ Den Lauf des Stacks web-shop abbrechen?        ║… 
+ [║                                                  ║… 
   ║ Der Lauf endet als abgebrochen. Der Stack wird   ║… 
-> ║ zurückgerollt, falls der Lauf ihn schon          ║  
-  ║ verändert hat, und seine Daten werden aus dem    ║… 
+  ║ zurückgerollt, falls der Lauf ihn schon          ║  
+  ║ verändert hat, und seine Daten werden aus dem    ║  
   ║ Backup des Laufs wiederhergestellt.              ║  
   ║                                                  ║  
   ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

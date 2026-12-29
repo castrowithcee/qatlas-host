@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- wählen • Menü • Neu laden • Beenden • Zurück                                                          Aktionen • Hilfe 
-  cleo ändern                                                                                                           
-                                                                                                                        
-  ÄNDERUNG                                                                                                              
-  ────────────────────────                                                                                              
-> Zum Administrator machen                                                                                              
-  Zugang zu Docker geben                                                                                                
-  Zu Gruppen hinzufügen                                                                                                 
-  Aus Gruppen entfernen                                                                                                 
-  Neues Passwort setzen                                                                                                 
-  SSH-Schlüssel hinzufügen                                                                                              
-  SSH-Schlüssel entfernen                                                                                               
-  Sperren                                                                                                               
-  Entsperren                                                                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ wählen • Menü • Neu laden • Beenden • Zurück                               Aktionen • Hilfe 
+  ▾ ◎ Host                │  cleo ändern                                                                                
+       [Benutzer]         │                                                                                             
+        Gruppen           │  ÄNDERUNG                                                                                   
+        Ordner            │  ────────────────────────                                                                   
+        Vorschläge        │> Zum Administrator machen                                                                   
+        Änderungen        │  Zugang zu Docker geben                                                                     
+        Protokoll         │  Zu Gruppen hinzufügen                                                                      
+        Updates           │  Aus Gruppen entfernen                                                                      
+        Leitstellen       │  Neues Passwort setzen                                                                      
+        Dienste           │  SSH-Schlüssel hinzufügen                                                                   
+        Profile           │  SSH-Schlüssel entfernen                                                                    
+  ▸ ▣ Sicherheit          │  Sperren                                                                                    
+  ▸ ◈ Backups             │  Entsperren                                                                                 
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

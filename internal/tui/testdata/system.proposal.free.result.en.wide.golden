@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- close                                                                                                   actions • help 
-  Proposal h-0005: command 2 of 3 did not succeed, 1 did not run.                                                       
-                                                                                                                        
-  Nothing was undone and the commands after the failed one did not run. Journal entry 20261102T090000-0007.             
-                                                                                                                        
-     1. systemctl restart demo-app.service                                                                              
-        exit code 0                                                                                                     
-        no output                                                                                                       
-                                                                                                                        
-     2. echo cleanup done                                                                                               
-        exit code 3                                                                                                     
-        cleanup failed: demo-cache busy                                                                                 
-                                                                                                                        
-     3. rm -f /var/tmp/demo-cache.tmp                                                                                   
-        did not run                                                                                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ close                                                                        actions • help 
+  ▾ ◎ Host                │  Proposal h-0005: command 2 of 3 did not succeed, 1 did not run.                            
+        Users             │                                                                                             
+        Groups            │  Nothing was undone and the commands after the failed one did not run. Journal entry        
+        Folders           │  20261102T090000-0007.                                                                      
+       [Proposals]        │                                                                                             
+        Changes           │     1. systemctl restart demo-app.service                                                   
+        Log               │        exit code 0                                                                          
+        Updates           │        no output                                                                            
+        Control stations  │                                                                                             
+        Services          │     2. echo cleanup done                                                                    
+        Profiles          │        exit code 3                                                                          
+  ▸ ▣ Security            │        cleanup failed: demo-cache busy                                                      
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ▦ Software            │        did not run                                                                          
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   ▸Overview   Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-  demo-stack                                                                   ▐
-        ╔═ Remove the settings of a stack ═════════════════════════ × ═╗       ▐
-  mode  ║ ⚠ Remove all settings of the stack demo-stack?               ║       ▐
-  state ║                                                              ║       ▐
-  findin║ A commit deletes the settings file of the stack, with update ║       ▐
-        ║ rules, backup, compose files and check, and is pushed to its ║       ▕
-╭─ Image║ remote. Afterwards the stack is deployed but never updated.  ║──────╮▕
-│ APP_VE║                                                              ║      │▕
-│   1.4.║                                   > cancel <  [!yes, do it ] ║      │▕
-╰───────╚══════════════════════════════════════════════════════════════╝──────╯▕
-╭─ Containers ────────────────────────────────────────────────────────────────╮▕
-│ No containers of this stack. Deploying it creates them.                     │▕
-╰─────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Changelog ─────────────────────────────────────────────────────────────────╮▕
-│ APP_VERSION  1.4.2 -> 1.5.0                                                 │▕
-│   source example/app                                                        │▕
-│   ▾ 1.5.0  Spring release  2026-10-29                                       │▕
-│     Adds a dark theme.                                                      │▕
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  demo-stack                                                             ▐
+  ▣  │                                                                         ▐
+  ◈  │  mode      automatic                                                    ▐
+  ◷  │  state     deployed                                                     ▐
+  ▦  │  ╔═ Remove the settings of a stack ═════════════════════════ × ═╗       ▐
+  ◌  │  ║ ⚠ Remove all settings of the stack demo-stack?               ║       ▐
+ [▤] │╭─║                                                              ║──────╮▕
+  ⚙  ││ ║ A commit deletes the settings file of the stack, with update ║      │▕
+     ││ ║ rules, backup, compose files and check, and is pushed to its ║      │▕
+     │╰─║ remote. Afterwards the stack is deployed but never updated.  ║──────╯▕
+     │╭─║                                                              ║──────╮▕
+     ││ ║                                   > cancel <  [!yes, do it ] ║      │▕
+     │╰─╚══════════════════════════════════════════════════════════════╝──────╯▕
+     │╭─ Changelog ───────────────────────────────────────────────────────────╮▕
+     ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
+     ││   source example/app                                                  │▕
+     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+     ││     Adds a dark theme.                                                │▕
+     ││                                                                       │▕
+     ││     - faster start                                                    │▕
+  »  ││     - fixes the upload limit                                          │▕

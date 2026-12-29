@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
-   Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung               
-────────────────────────────────────────────────────────────────────────────────
- als bekannt markieren • Systemdateien prüfen • Zurück         Aktionen • Hilfe 
-  ZEIT              WAS GESCHAH        BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
-  ───────────────────────────────────────────────────────────────────────────── 
-> 2026-10-30 09:45  geänderte System…            /etc (2 Dateie…               ▐
-                      Datei                      /etc/hosts                    ▐
-                      Datei                      /etc/demo.conf                ▐
-  2026-10-29 02:00  neue Systemdatei…            /usr/local/bin…               ▐
-                      Datei                      /usr/local/bin…               ▐
-                                                 und 6 weitere …               ▕
-  2026-10-30 09:05  viele fehlgeschl…            203.0.113.9 12…  nein         ▕
-  Automatische Reaktion: aus.                                                   
-                                                                                
-  geänderte Systemdateien: /etc (2 Dateien)                                     
-                                                                                
-  Letzte Prüfung der Systemdateien: 2026-10-30 03:40, vollständig, 4321 Dateien 
-  verglichen, 12 Änderungen erklärt.                                            
-                                                                                
-  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen       
-  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht  
-  die Programmdateien einmal am Tag.                                            
+◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten        ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ als bekannt markieren • Systemdateien prüfen • Zurück • Aktionen • Hilfe 
+  ◎  │  ZEIT              WAS GESCHAH  BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
+ [▣] │  ─────────────────────────────────────────────────────────────────────── 
+  ◈  │> 2026-10-30 09:45  geänderte …            /etc (2 Dateie…               ▐
+  ◷  │                      Datei                /etc/hosts                    ▐
+  ▦  │                      Datei                /etc/demo.conf                ▐
+  ◌  │  2026-10-29 02:00  neue Syste…            /usr/local/bin…               ▐
+  ▤  │                      Datei                /usr/local/bin…               ▐
+  ⚙  │                                           und 6 weitere …               ▐
+     │  2026-10-30 09:05  viele fehl…            203.0.113.9 12…  nein         ▐
+     │  2026-10-30 08:40  Anmeldung …  ben       198.51.100.7     nein         ▐
+     │  2026-10-29 17:02  neuer offe…            tcp/8443                      ▕
+     │  Automatische Reaktion: aus.                                             
+     │                                                                          
+     │  geänderte Systemdateien: /etc (2 Dateien)                               
+     │                                                                          
+     │  Letzte Prüfung der Systemdateien: 2026-10-30 03:40, vollständig, 4321   
+     │  Dateien verglichen, 12 Änderungen erklärt.                              
+     │                                                                          
+     │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen 
+     │  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und       
+  »  │  vergleicht die Programmdateien einmal am Tag.                           

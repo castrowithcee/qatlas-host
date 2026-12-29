@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
-  ────────────────────────────────────────────────────────────────────────────────────────────────────                  
-> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
-  lab      propose  SHA256:Z╔═ Change the host ════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Replace the key of this host as a control station on every ║                            
-                            ║   coupled host?                                              ║                            
-                            ║                                                              ║                            
-                            ║ This host makes a new key and saves it first, keeping the    ║                            
-                            ║ old one. Then it logs in to each coupled host with the old   ║                            
-                            ║ key over the usual connection, checks the host key against   ║                            
-                            ║ the pairing and sends the public half of the new key,        ║                            
-                            ║ nothing else. The host replaces the old key with the new one ║                            
-                            ║ in the line of this station, and this host confirms it by    ║                            
-                            ║ logging in with the new key. A host that cannot be reached   ║                            
-                            ║ keeps the old key, which still works there, until it is      ║                            
-                            ║ moved at its next contact while the purpose area control is  ║                            
-                            ║ on, or by the next replacement. No new token is needed. This ║                            
-                            ║ can take several minutes if a host hangs.                    ║                            
-                            ║ If the key is lost or may be in other hands, replacing it    ║                            
-                            ║ does not help, because whoever holds the old key could       ║                            
-                            ║ replace it too. Then remove this control station on every    ║                            
-                            ║ coupled host and pair again with a new token from each.      ║                            
-                            ║ $ sudo qhost control rekey --confirm --output json           ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
+        Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
+        Folders           │  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210…  no         never               
+        Proposals         │                                                                                             
+        Changes           │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+        Log               │ ║ ⚠ Replace the key of this host as a control station on every ║                            
+        Updates           │ ║   coupled host?                                              ║                            
+       [Control stations] │ ║                                                              ║                            
+        Services          │ ║ This host makes a new key and saves it first, keeping the    ║                            
+        Profiles          │ ║ old one. Then it logs in to each coupled host with the old   ║                            
+  ▸ ▣ Security            │ ║ key over the usual connection, checks the host key against   ║                            
+  ▸ ◈ Backups             │ ║ the pairing and sends the public half of the new key,        ║                            
+  ▸ ◷ Monitoring          │ ║ nothing else. The host replaces the old key with the new one ║                            
+  ▸ ▦ Software            │ ║ in the line of this station, and this host confirms it by    ║                            
+  ▸ ◌ Network             │ ║ logging in with the new key. A host that cannot be reached   ║                            
+  ▸ ▤ Deployment          │ ║ keeps the old key, which still works there, until it is      ║                            
+  ▸ ⚙ Settings            │ ║ moved at its next contact while the purpose area control is  ║                            
+                          │ ║ on, or by the next replacement. No new token is needed. This ║                            
+                          │ ║ can take several minutes if a host hangs.                    ║                            
+                          │ ║ If the key is lost or may be in other hands, replacing it    ║                            
+                          │ ║ does not help, because whoever holds the old key could       ║                            
+                          │ ║ replace it too. Then remove this control station on every    ║                            
+                          │ ║ coupled host and pair again with a new token from each.      ║                            
+                          │ ║ $ sudo qhost control rekey --confirm --output json           ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

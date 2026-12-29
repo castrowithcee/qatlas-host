@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- close                                   actions • help 
-  pin finished: 2 ok, 1 failed                          
-                                                        
-  demo-stack  ok                                        
-    pinned                                              
-                                                        
-  mail-relay  failed                                    
-    the service refused the request: the stack has      
-    local changes                                       
-                                                        
-  wiki  ok                                              
-    pinned                                              
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ close                             actions • help 
+  ◎  │  pin finished: 2 ok, 1 failed                    
+  ▣  │                                                  
+  ◈  │  demo-stack  ok                                  
+  ◷  │    pinned                                        
+  ▦  │                                                  
+  ◌  │  mail-relay  failed                              
+ [▤] │    the service refused the request: the stack    
+  ⚙  │    has local changes                             
+     │                                                  
+     │  wiki  ok                                        
+     │    pinned                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

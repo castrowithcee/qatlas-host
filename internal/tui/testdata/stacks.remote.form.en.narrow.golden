@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- discard                                 actions • help 
-  Add a remote                                          
-                                                        
-          ╔═══════════════════════════════════════════╗ 
-> SSH URL ║ _                                         ║ 
-          ╚═══════════════════════════════════════════╝ 
-          address of the repository for the marked      
-          stack folder. It is compared before anything  
-          changes                                       
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                  [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ discard                           actions • help 
+  ◎  │  Add a remote                                    
+  ▣  │                                                  
+  ◈  │          ╔═════════════════════════════════════╗ 
+  ◷  │> SSH URL ║ _                                   ║ 
+  ▦  │          ╚═════════════════════════════════════╝ 
+  ◌  │          address of the repository for the       
+ [▤] │          marked stack folder. It is compared     
+  ⚙  │          before anything changes                 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                            [ discard ]  [ save ] 

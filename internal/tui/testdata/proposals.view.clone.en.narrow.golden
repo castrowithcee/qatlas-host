@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                  actions • help 
-  stack folder                                                           p-0004▐
-                                                                               ▐
-  why proposed: Clone the shared demo stacks \x1b[31mso the team can deploy    ▐
-  them.                                                                        ▐
-                                                                               ▐
-  from       ben (1002)                                                        ▐
-  submitted  10-30 09:00                                                       ▐
-  expires    11-13 09:00                                                       ▐
-  state      open                                                              ▐
-                                                                               ▐
-  Proposed                                                                     ▐
-    path: /srv/new-example                                                     ▐
-    address: ssh://git.example.test/demo/stacks.git                            ▕
-                                                                               ▕
-  Effect if applied now                                                        ▕
-                                                                               ▕
-    folder: /srv/new-example                                                   ▕
-    case: clone (the folder is missing or empty and gets a clone of a          ▕
-    repository)                                                                ▕
+◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◎  │  stack folder                                                     p-0004▐
+  ▣  │                                                                         ▐
+  ◈  │  why proposed: Clone the shared demo stacks \x1b[31mso the team can     ▐
+  ◷  │  deploy them.                                                           ▐
+  ▦  │                                                                         ▐
+  ◌  │  from       ben (1002)                                                  ▐
+ [▤] │  submitted  10-30 09:00                                                 ▐
+  ⚙  │  expires    11-13 09:00                                                 ▐
+     │  state      open                                                        ▐
+     │                                                                         ▐
+     │  Proposed                                                               ▐
+     │    path: /srv/new-example                                               ▐
+     │    address: ssh://git.example.test/demo/stacks.git                      ▐
+     │                                                                         ▐
+     │  Effect if applied now                                                  ▐
+     │                                                                         ▕
+     │    folder: /srv/new-example                                             ▕
+     │    case: clone (the folder is missing or empty and gets a clone of a    ▕
+     │    repository)                                                          ▕
+     │    the folder is missing. The nearest existing folder is /srv           ▕
+  »  │    owner: root, group: root, mode: 0755                                 ▕

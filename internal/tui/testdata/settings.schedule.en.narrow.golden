@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network Deployment[Settings]  
-   General  (Schedule)  Host channels   Storage   Areas 
-────────────────────────────────────────────────────────
- discard                                 actions • help 
-    Schedule of the host: anchor 01:00, gap 2h, time zo…
-      Backup: 01:00, sun, not set up yet                
-      Deployment: 03:00, sun, duration: 2h              
-      Updates of the host: 05:00, sun, not set up yet   
-                                                        
-             ╔════════════════════════════════════════╗▐
- > Anchor    ║ 01:00_                                 ║▐
-             ╚════════════════════════════════════════╝▐
-             HH:MM, the start of the backup. Deployment▐
-             and updates follow                        ▐
-             ╭────────────────────────────────────────╮▐
-   Gap       │ 2h                                     │▐
-             ╰────────────────────────────────────────╯▐
-             ╭────────────────────────────────────────╮▕
-   Days      │ sun                                    │▕
-             ╰────────────────────────────────────────╯▕
-                                                       ▕
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Schedule     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ discard                           actions • help 
+  ◎  │    Schedule of the host: anchor 01:00, gap 2h, t…
+  ▣  │      Backup: 01:00, sun, not set up yet          
+  ◈  │      Deployment: 03:00, sun, duration: 2h        
+  ◷  │      Updates of the host: 05:00, sun, not set up…
+  ▦  │                                                  
+  ◌  │             ╔══════════════════════════════════╗▐
+  ▤  │ > Anchor    ║ 01:00_                           ║▐
+ [⚙] │             ╚══════════════════════════════════╝▐
+     │             HH:MM, the start of the backup.     ▐
+     │             Deployment and updates follow       ▐
+     │             ╭──────────────────────────────────╮▐
+     │   Gap       │ 2h                               │▐
+     │             ╰──────────────────────────────────╯▐
+     │             ╭──────────────────────────────────╮▐
+     │   Days      │ sun                              │▐
+     │             ╰──────────────────────────────────╯▐
+     │             ╭──────────────────────────────────╮▐
+     │   Duration  │ 2h                               │▕
+     │             ╰──────────────────────────────────╯▕
+     │                                                  
+  »  │                                                  

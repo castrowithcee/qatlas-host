@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- log • start • adopt • stop • restart • menu • reload • back     actions • help 
-  legacy-blog-db-1                                                             ▐
-                                                                               ▐
-  group                             foreign project legacy-blog                ▐
-  state                             stopped (exited)                           ▐
-  image                             example.invalid/db:15                      ▐
-  uptime                            -                                          ▐
-  restarts                          0                                          ▐
-  restarts by Qatlas Host (7 days)  -                                          ▐
-  folder                            /srv/demo-foreign                          ▐
-                                                                               ▐
-╭─ Compose files ─────────────────────────────────────────────────────────────╮▐
-│ /srv/demo-foreign/compose.yaml                                              │▕
-╰─────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Env files ─────────────────────────────────────────────────────────────────╮▕
-│ /srv/demo-foreign/.env                                                      │▕
-╰─────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Health check ──────────────────────────────────────────────────────────────╮▕
-│ no health check                                                             │▕
-╰─────────────────────────────────────────────────────────────────────────────╯▕
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ log • start • adopt • stop • restart • menu • back        actions • help 
+  ◎  │  legacy-blog-db-1                                                       ▐
+  ▣  │                                                                         ▐
+  ◈  │  group                             foreign project legacy-blog          ▐
+  ◷  │  state                             stopped (exited)                     ▐
+  ▦  │  image                             example.invalid/db:15                ▐
+  ◌  │  uptime                            -                                    ▐
+ [▤] │  restarts                          0                                    ▐
+  ⚙  │  restarts by Qatlas Host (7 days)  -                                    ▐
+     │  folder                            /srv/demo-foreign                    ▐
+     │                                                                         ▐
+     │╭─ Compose files ───────────────────────────────────────────────────────╮▐
+     ││ /srv/demo-foreign/compose.yaml                                        │▐
+     │╰───────────────────────────────────────────────────────────────────────╯▐
+     │╭─ Env files ───────────────────────────────────────────────────────────╮▕
+     ││ /srv/demo-foreign/.env                                                │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
+     │╭─ Health check ────────────────────────────────────────────────────────╮▕
+     ││ no health check                                                       │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
+     │╭─ Ports ───────────────────────────────────────────────────────────────╮▕
+  »  ││ none                                                                  │▕

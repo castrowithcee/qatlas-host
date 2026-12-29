@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                actions • help 
-  Add a stack folder                                                            
-                                                                                
-         ╔════════════════════════════════════════════════════════════════════╗ 
-> Engine ║ rootless:alice (2 containers of the folder run here)             ▾ ║ 
-         ╚════════════════════════════════════════════════════════════════════╝ 
-         preselected is the engine where containers of the folder run. The      
-         folder is inspected again for another one                              
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                          [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • discard                                          actions • help 
+  ◎  │  Add a stack folder                                                      
+  ▣  │                                                                          
+  ◈  │         ╔══════════════════════════════════════════════════════════════╗ 
+  ◷  │> Engine ║ rootless:alice (2 containers of the folder run here)       ▾ ║ 
+  ▦  │         ╚══════════════════════════════════════════════════════════════╝ 
+  ◌  │         preselected is the engine where containers of the folder run.    
+ [▤] │         The folder is inspected again for another one                    
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                    [ discard ]  [ save ] 

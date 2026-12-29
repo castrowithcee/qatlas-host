@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Install or set up a recipe                                                                                            
-                                                                                                                        
-Proposes to install a software recipe, or to set up the one that is installed on the host.                              
-                                                                                                                        
-                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Recipe            ║ aide                                                                                          ▾ ║ 
-                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                    Only recipes that can be installed or set up from here are offered.                                 
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Action            │ install                                                                                       ▾ │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Reason (optional) │ empty                                                                                           │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  Install or set up a recipe                                                                 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │Proposes to install a software recipe, or to set up the one that is installed on the host.   
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                    ╔══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◌ Network             │> Recipe            ║ aide                                                               ▾ ║ 
+  ▸ ▤ Deployment          │                    ╚══════════════════════════════════════════════════════════════════════╝ 
+    ⌖[Control]            │                    Only recipes that can be installed or set up from here are offered.      
+  ▸ ⚙ Settings            │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+                          │  Action            │ install                                                            ▾ │ 
+                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+                          │  Reason (optional) │ empty                                                                │ 
+                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

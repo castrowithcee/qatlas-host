@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups  (Folders)  Proposals   Changes   Log   Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- change • access list • menu • reload • quit • back                                                      actions • help 
-╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Type: folder                                                                                                         │
-│ Owner cleo may: read and write                                                                                       │
-│ Group media may: read                                                                                                │
-│ Everyone else may: nothing                                                                                           │
-│ Mode: 0750                                                                                                           │
-│ Extra rights (ACL) for single users and groups:                                                                      │
-│ User ben is given read, write, execute (rwx), but the group level limits this to: read, execute (r-x)                │
-│ Group dev may: read, execute (r-x)                                                                                   │
-│ New files and folders inside get these extra rights:                                                                 │
-│ User ada may: read, execute (r-x)                                                                                    │
-│ With an ACL, the group level above is the upper limit: no entry here can grant more than the group level, and the    │
-│ group itself is held to it too.                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ change • access list • menu • reload • quit • back                           actions • help 
+  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+        Users             ││ Type: folder                                                                              │
+        Groups            ││ Owner cleo may: read and write                                                            │
+       [Folders]          ││ Group media may: read                                                                     │
+        Proposals         ││ Everyone else may: nothing                                                                │
+        Changes           ││ Mode: 0750                                                                                │
+        Log               ││ Extra rights (ACL) for single users and groups:                                           │
+        Updates           ││ User ben is given read, write, execute (rwx), but the group level limits this to: read,   │
+        Control stations  ││ execute (r-x)                                                                             │
+        Services          ││ Group dev may: read, execute (r-x)                                                        │
+        Profiles          ││ New files and folders inside get these extra rights:                                      │
+  ▸ ▣ Security            ││ User ada may: read, execute (r-x)                                                         │
+  ▸ ◈ Backups             ││ With an ACL, the group level above is the upper limit: no entry here can grant more than  │
+  ▸ ◷ Monitoring          ││ the group level, and the group itself is held to it too.                                  │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

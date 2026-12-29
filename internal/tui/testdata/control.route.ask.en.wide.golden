@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  HOST                 STATE                       KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /               
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────               
-> web.example.org      reachable                   -         not available  v1.4.0   12 %    25 %    40 %               
-  db.example.org:2222  unreachable: qrelay denied  -         not available  -           -       -       -               
-  new.example.org      not checked yet             -         not available  -           -       -       -               
-  laptop (alice)       reachable                   -         not available  -           -       -       -               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Way to the host ════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Take the way over qrelay away from the host                ║                            
-                            ║   web.example.org?                                           ║                            
-                            ║                                                              ║                            
-                            ║ This only changes how this control station reaches the host. ║                            
-                            ║ Nothing is sent to it. With both ways the direct one is      ║                            
-                            ║ tried first, for 5 seconds, and qrelay when no connection    ║                            
-                            ║ comes about. The host key is checked on each way, and a      ║                            
-                            ║ wrong key never leads to the other way.                      ║                            
-                            ║ $ sudo qhost control route clear --output json               ║                            
-                            ║   --host=web.example.org                                     ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
-  own.                                                                                                                  
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  HOST                 STATE                       KEY SWAP        FAILING  VERSION   CPU    
+  ▸ ▣ Security            │  ───────────────────────────────────────────────────────────────────────────────────────    
+  ▸ ◈ Backups             │> web.example.org      reachable                   -         not available  v1.4.0   12 %    
+  ▸ ◷ Monitoring          │  db.example.org:2222  unreachable: qrelay denied  -         not available  -           -    
+  ▸ ▦ Software            │  new.example.org      not checked yet             -         not available  -           -    
+  ▸ ◌ Network             │  laptop (alice)       reachable                   -         not available  -           -    
+  ▸ ▤ Deployment          │                                                                                             
+    ⌖[Control]            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │ ╔═ Way to the host ════════════════════════════════════════ × ═╗                            
+                          │ ║ ⚠ Take the way over qrelay away from the host                ║                            
+                          │ ║   web.example.org?                                           ║                            
+                          │ ║                                                              ║                            
+                          │ ║ This only changes how this control station reaches the host. ║                            
+                          │ ║ Nothing is sent to it. With both ways the direct one is      ║                            
+                          │ ║ tried first, for 5 seconds, and qrelay when no connection    ║                            
+                          │ ║ comes about. The host key is checked on each way, and a      ║                            
+                          │ ║ wrong key never leads to the other way.                      ║                            
+                          │ ║ $ sudo qhost control route clear --output json               ║                            
+                          │ ║   --host=web.example.org                                     ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+  « Collapse              │  and changes nothing on its own.                                                            

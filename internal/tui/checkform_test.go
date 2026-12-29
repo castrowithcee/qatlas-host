@@ -268,8 +268,8 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	if m.set.form == nil || m.set.form.kind != formCheck {
 		t.Fatal("the click did not open the check form")
 	}
-	// Esc leaves the form for the sub-tab line, where right wraps to the overview and its bar.
-	send(m, "esc", "right")
+	// Esc leaves the form for the sidebar, where home and enter lead to an entry; the overview of the stack has its bar.
+	send(m, "esc", "prev", "prev", "prev", "prev")
 	m.render()
 	x, y = cellOf(t, m, "clear settings")
 	clickAt(m, x, y)

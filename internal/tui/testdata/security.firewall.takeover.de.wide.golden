@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
->  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
-   ▸Regeln und Ports   Gesperrte Adressen                                                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Firewall übernehmen • Port-Grund • Menü • Neu laden • Beenden • Zurück                                Aktionen • Hilfe 
-╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                                                        │ 
-│     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit den Regeln unten ein,       │ 
-│     während nftables an bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und bestätigst         │ 
-│     innerhalb von 10m, nimmt Qatlas Host den Schritt zurück. Jeden Schritt kannst du auch unter Host > Änderungen   │ 
-│     rückgängig machen.                                                                                              │ 
-│     [ Firewall übernehmen (n) ]                                                                                     │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Firewall: nftables                                                                                                  │ 
-│ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur                                         │ 
-│ Regeln: gelesen                                                                                                     │ 
-│ Docker nutzt: Docker ist nicht installiert                                                                          │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-╭─ Firewall nach ufw übernehmen ─────────────────────────────────────────────────── jede Regel lässt sich übernehmen ─╮ 
-│ nftables inet filter input (both): tcp dport 22 accept                                                              │ 
-│   -> ufw allow 22/tcp                                                                                               │ 
-│ nftables inet filter input (both): tcp dport 443 accept                                                             │ 
-│   -> ufw allow 443/tcp                                                                                              │ 
-│ nftables inet filter input (both): ct state established accept                                                      │ 
-│   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch                                              │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-  Qatlas Host führt diese Firewall nicht und öffnet oder schließt darum keine Ports. Du kannst aber festhalten, warum   
-  ein Port offen ist: Qatlas Host bewahrt die Notiz in einer eigenen Datei auf.                                         
-╭─ Erreichbare Ports ───────────────────────────────────────────────────────────────────────────────────────────── 1 ─╮ 
-│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                          │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Firewall übernehmen • Port-Grund • Zone • Menü • Neu laden • Beenden       Aktionen • Hilfe 
+  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▣ Sicherheit          ││   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                             │ 
+        Bewertung         ││     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit  │ 
+        SSH               ││     den Regeln unten ein, während nftables an bleibt. Schritt 2 schaltet nftables ab.    │ 
+        Firewall          ││     Meldest du dich nicht neu an und bestätigst innerhalb von 10m, nimmt Qatlas Host den │ 
+>        [Regeln und Po…] ││     Schritt zurück. Jeden Schritt kannst du auch unter Host > Änderungen rückgängig      │ 
+          Gesperrte Adre… ││     machen.                                                                              │ 
+        Auffälligkeiten   ││     [ Firewall übernehmen (n) ]                                                          │ 
+        Ersteinrichtung   │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         ││ Firewall: nftables                                                                       │ 
+  ▸ ▦ Software            ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet sie nur              │ 
+  ▸ ◌ Netzwerk            ││ Regeln: gelesen                                                                          │ 
+  ▸ ▤ Deployment          ││ Docker nutzt: Docker ist nicht installiert                                               │ 
+  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │╭─ Firewall nach ufw übernehmen ──────────────────────── jede Regel lässt sich übernehmen ─╮ 
+                          ││ nftables inet filter input (both): tcp dport 22 accept                                   │ 
+                          ││   -> ufw allow 22/tcp                                                                    │ 
+                          ││ nftables inet filter input (both): tcp dport 443 accept                                  │ 
+                          ││   -> ufw allow 443/tcp                                                                   │ 
+                          ││ nftables inet filter input (both): ct state established accept                           │ 
+                          ││   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch                   │ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │  Qatlas Host führt diese Firewall nicht und öffnet oder schließt darum keine Ports. Du      
+                          │  kannst aber festhalten, warum ein Port offen ist: Qatlas Host bewahrt die Notiz in einer   
+                          │  eigenen Datei auf.                                                                         
+                          │╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────── 1 ─╮ 
+                          ││ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                               │ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

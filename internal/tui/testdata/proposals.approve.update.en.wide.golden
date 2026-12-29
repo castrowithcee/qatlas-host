@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Why proposed: “The new major version fixes the export we need.” Approve proposal p-0030 and update the stack demo-  
-    stack to this version?                                                                                              
-                                                                                                                        
-  Yes runs the command shown. It checks the version and the commit again, marks the proposal as approved and then runs  
-  the update, the way qhost stack update --version does. It refuses and applies nothing if the proposal is not the one  
-  you see. The result is kept on the proposal.                                                                          
-    stack: demo-stack                                                                                                   
-    variable: APP_VERSION                                                                                               
-    move: 1.4.0 -> 2.1.0                                                                                                
-    !! This version is above the ceiling of the stack. The update rules would not take it on their own.                 
-    !! Qatlas Host does not detect changes in how the app is built or configured, such as new settings, renamed volumes 
-    or a changed database. Read the release notes before you approve.                                                   
-    Steps: the new version is pulled, the stack is stopped and backed up if it has backup rules, the change of the .env 
-    file is committed and pushed, then the stack is started and checked. A step that fails is rolled back.              
-    release notes: https://example.invalid/app/releases                                                                 
-                                                                                                                        
-    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Why proposed: “The new major version fixes the export we need.” Approve proposal p-0030  
+  ▸ ▣ Security            │    and update the stack demo-stack to this version?                                         
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  Yes runs the command shown. It checks the version and the commit again, marks the proposal 
+  ▸ ▦ Software            │  as approved and then runs the update, the way qhost stack update --version does. It        
+  ▸ ◌ Network             │  refuses and applies nothing if the proposal is not the one you see. The result is kept on  
+  ▾ ▤ Deployment          │  the proposal.                                                                              
+        Stacks            │    stack: demo-stack                                                                        
+        Changes           │    variable: APP_VERSION                                                                    
+        Runs              │    move: 1.4.0 -> 2.1.0                                                                     
+        Containers        │    !! This version is above the ceiling of the stack. The update rules would not take it on 
+       [Proposals]        │    their own.                                                                               
+        Credentials       │    !! Qatlas Host does not detect changes in how the app is built or configured, such as    
+        Maintenance wind… │    new settings, renamed volumes or a changed database. Read the release notes before you   
+        Notifications     │    approve.                                                                                 
+        Webhooks          │    Steps: the new version is pulled, the stack is stopped and backed up if it has backup    
+        Backups           │    rules, the change of the .env file is committed and pushed, then the stack is started    
+        Limits            │    and checked. A step that fails is rolled back.                                           
+  ▸ ⚙ Settings            │    release notes: https://example.invalid/app/releases                                      
+                          │                                                                                             
+                          │    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json     
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

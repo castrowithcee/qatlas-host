@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗ ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Ho║ / search…                                                                    ║nt]  ⚙ Settings     
- (Stacks)Changes Run║                                                                              ║ackups Limits       
-   ▸Overview   Updat║ This screen                                                                 ▐║                    
-────────────────────║ > l          log                 Shows the output of the container, or of   ▐║────────────────────
- log • update • back║ >                                the whole stack.                           ▐║     actions • help 
-  demo-stack        ║   u          update              Moves the stack to the newest versions its ▐║                   ▐
-                    ║                                  rules allow.                               ▐║                   ▐
-  mode      automati║   B          back to before up…  Returns the stack to the state before its  ▐║                   ▐
-  state     deployed║                                  last update.                               ▐║                   ▐
-  findings  1 warnin║   s          clear settings      Removes all settings of the stack after    ▐║                   ▐
-                    ║                                  asking.                                    ▐║                   ▐
-╭─ Image versions ──║   G          check registries    Looks for newer images of the stack at the ▐║──────────────────╮▐
-│ APP_VERSION  examp║                                  registries.                                ▐║                  │▐
-│   1.4.2 -> 1.5.0  ║   e          edit                Edits the selected item.                   ▐║                  │▐
-╰───────────────────║   b          backup              Opens the backup settings of the stack.    ▐║──────────────────╯▐
-╭─ Containers ──────║   p          compose             Opens the compose file settings of the     ▐║──────────────────╮▐
-│ No containers of t║                                  stack.                                     ▐║                  │▐
-╰───────────────────║   H          checks              Opens the checks that decide whether the   ▐║──────────────────╯▐
-╭─ Network ─────────║                                  stack runs well.                           ▐║──────────────────╮▐
-│ qhost-proxy-demo-s║   I          files               Opens the files of the stack folder.       ▐║                  │▐
-│ Services: app     ║   n          add                 Creates a new item.                        ▐║                  │▐
-│ File: /var/lib/qho║   delete/d   remove              Deletes the selected item, after asking.   ▐║                  │▐
-│ To keep the join i║   o          restore backup      Brings back the data of a backup of the    ▐║                  │▐
-│   services:       ║                                  stack.                                     ▐║                  │▐
-│     app:          ║   z          grant               Allows a user or a control station to run  ▕║                  │▐
-│       networks:   ║                                  an action on the stack.                    ▕║                  │▐
-│         - qhost-pr║   X          move check          Shows what moving the stack to another host▕║                  │▐
-╰───────────────────║                                  takes along and what stops it. It only     ▕║──────────────────╯▕
-╭─ Changelog ───────║                                  reads.                                     ▕║──────────────────╮▕
-│ APP_VERSION  1.4.2║   Q          export              Writes the stack into one new encrypted    ▕║                  │▕
-│   source example/a║                                  file, to move it to another host: asks for ▕║                  │▕
-│   ▾ 1.5.0  Spring ║                                  the file, checks the stack, shows a        ▕║                  │▕
-│     Adds a dark th║                                  passphrase once and asks for its last      ▕║                  │▕
-│                   ║                                  group, then asks again. The stack stops    ▕║                  │▕
-│     - faster start║                                  unless you keep it running.                ▕║                  │▕
-│     - fixes the up║   enter      open or confirm     Folds or unfolds the release notes of the  ▕║                  │▕
-│   ▸ 1.4.3  2026-10║                                  marked version.                            ▕║                  │▕
-│   more at https://║   -          Collapse all        Folds the release notes of every version in▕║                  │▕
-╰───────────────────║                                  the detail.                                ▕║──────────────────╯▕
-╭─ Secrets ─────────║   *          Expand all          Unfolds the release notes of every version ▕║──────────────────╮▕
-│ API_SIGNING_KEY   ║                                  in the detail.                             ▕║                  │▕
-│ DB_PASSWORD       ║   tab        next field          Moves the focus to the next part of the    ▕║                  │▕
-╰───────────────────║                                  screen.                                    ▕║──────────────────╯▕
-╭─ Webhooks ────────║                                                                              ║──────────────────╮▕
-│ No webhook receive║ enter run  / search  esc/k close                                             ║                  │▕
-╰───────────────────╚══════════════════════════════════════════════════════════════════════════════╝──────────────────╯▕
+────────────────────║ / search…                                                                    ║────────────────────
+  ▸ ◉ Overview      ║                                                                              ║     actions • help 
+  ▸ ◎ Host          ║ This screen                                                                 ▐║                   ▐
+  ▸ ▣ Security      ║ > l          log                 Shows the output of the container, or of   ▐║                   ▐
+  ▸ ◈ Backups       ║ >                                the whole stack.                           ▐║                   ▐
+  ▸ ◷ Monitoring    ║   u          update              Moves the stack to the newest versions its ▐║                   ▐
+  ▸ ▦ Software      ║                                  rules allow.                               ▐║                   ▐
+  ▸ ◌ Network       ║   B          back to before up…  Returns the stack to the state before its  ▐║                   ▐
+  ▾ ▤ Deployment    ║                                  last update.                               ▐║──────────────────╮▐
+        Stacks      ║   s          clear settings      Removes all settings of the stack after    ▐║                  │▐
+         [Overview] ║                                  asking.                                    ▐║                  │▐
+          Update rul║   G          check registries    Looks for newer images of the stack at the ▐║──────────────────╯▐
+          Backup    ║                                  registries.                                ▐║──────────────────╮▐
+          Compose   ║   e          edit                Edits the selected item.                   ▐║                  │▐
+          Check     ║   b          backup              Opens the backup settings of the stack.    ▐║──────────────────╯▐
+        Changes     ║   p          compose             Opens the compose file settings of the     ▐║──────────────────╮▐
+        Runs        ║                                  stack.                                     ▐║                  │▐
+        Containers  ║   H          checks              Opens the checks that decide whether the   ▐║                  │▐
+        Proposals   ║                                  stack runs well.                           ▐║                  │▐
+        Credentials ║   I          files               Opens the files of the stack folder.       ▐║:                 │▐
+        Maintenance ║   n          add                 Creates a new item.                        ▐║                  │▐
+        Notification║   delete/d   remove              Deletes the selected item, after asking.   ▐║                  │▐
+        Webhooks    ║   o          restore backup      Brings back the data of a backup of the    ▐║                  │▐
+        Backups     ║                                  stack.                                     ▐║                  │▐
+        Limits      ║   z          grant               Allows a user or a control station to run  ▕║──────────────────╯▐
+  ▸ ⚙ Settings      ║                                  an action on the stack.                    ▕║──────────────────╮▐
+                    ║   X          move check          Shows what moving the stack to another host▕║                  │▐
+                    ║                                  takes along and what stops it. It only     ▕║                  │▕
+                    ║                                  reads.                                     ▕║                  │▕
+                    ║   Q          export              Writes the stack into one new encrypted    ▕║                  │▕
+                    ║                                  file, to move it to another host: asks for ▕║                  │▕
+                    ║                                  the file, checks the stack, shows a        ▕║                  │▕
+                    ║                                  passphrase once and asks for its last      ▕║                  │▕
+                    ║                                  group, then asks again. The stack stops    ▕║                  │▕
+                    ║                                  unless you keep it running.                ▕║                  │▕
+                    ║   enter      open or confirm     Folds or unfolds the release notes of the  ▕║──────────────────╯▕
+                    ║                                  marked version.                            ▕║──────────────────╮▕
+                    ║   -          Collapse all        Folds the release notes of every version in▕║                  │▕
+                    ║                                  the detail.                                ▕║                  │▕
+                    ║   *          Expand all          Unfolds the release notes of every version ▕║──────────────────╯▕
+                    ║                                  in the detail.                             ▕║──────────────────╮▕
+                    ║   tab        next field          Moves the focus to the next part of the    ▕║                  │▕
+                    ║                                  screen.                                    ▕║──────────────────╯▕
+                    ║                                                                              ║──────────────────╮▕
+                    ║ enter run  / search  esc/k close                                             ║t of the user.    │▕
+  « Collapse        ╚══════════════════════════════════════════════════════════════════════════════╝                  │▕

@@ -1,44 +1,44 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
- choose • discard                        actions • help 
-  Install or set up a recipe                            
-                                                        
-Installs a software recipe or sets up the one on the    
-host. Recipes marked as direct run without an approval, 
-every other one becomes a proposal.                     
-                                                        
-                    ╔═════════════════════════════════╗ 
-> Recipe            ║ borg (direct)                 ▾ ║ 
-                    ╚═════════════════════════════════╝ 
-                    Only recipes that can be installed  
-                    or set up from here are offered.    
-                    ╭─────────────────────────────────╮ 
-  Action            │ install                       ▾ │ 
-                    ╰─────────────────────────────────╯ 
-                    ╭─────────────────────────────────╮ 
-  Reason (optional) │ empty                           │ 
-                    ╰─────────────────────────────────╯ 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● not saved yet                    [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ choose • discard                  actions • help 
+  ◎  │  Install or set up a recipe                      
+  ▣  │                                                  
+  ◈  │Installs a software recipe or sets up the one on  
+  ◷  │the host. Recipes marked as direct run without an 
+  ▦  │approval, every other one becomes a proposal.     
+  ◌  │                                                  
+  ▤  │                   ╔════════════════════════════╗ 
+ [⌖] │> Recipe           ║ borg (direct)            ▾ ║ 
+  ⚙  │                   ╚════════════════════════════╝ 
+     │                   Only recipes that can be       
+     │                   installed or set up from here  
+     │                   are offered.                   
+     │                   ╭────────────────────────────╮ 
+     │  Action           │ install                  ▾ │ 
+     │                   ╰────────────────────────────╯ 
+     │                   ╭────────────────────────────╮ 
+     │  Reason           │ empty                      │ 
+     │  (optional)       │                            │ 
+     │                   ╰────────────────────────────╯ 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │● not saved yet              [ discard ]  [ save ]

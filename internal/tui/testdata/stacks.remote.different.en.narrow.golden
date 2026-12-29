@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- cancel • put and push                   actions • help 
-  ⚠ Put the state of the host in /srv/local-example as ▐
-    one commit on branch main of                       ▐
-    ssh://git.example.test/ops/local-example.git and   ▐
-    push it?                                           ▐
-                                                       ▐
-  The files differ. Yes adds one commit with the files ▐
-  of the host on top of the remote history and pushes  ▐
-  it. The remote history is kept and never overwritten.▐
-                                                       ▐
-    folder: /srv/local-example                         ▐
-    address: ssh://git.example.test/ops/local-         ▐
-    example.git                                        ▕
-    branch: main                                       ▕
-    commit: 111111111111                               ▕
-                                                       ▕
-  Paths that differ (12)                               ▕
-    demo/compose.yaml                                  ▕
-    demo/.env                                          ▕
-    wiki/compose.yaml                                  ▕
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ cancel • put and push             actions • help 
+  ◎  │  ⚠ Put the state of the host in /srv/local-     ▐
+  ▣  │    example as one commit on branch main of      ▐
+  ◈  │    ssh://git.example.test/ops/local-example.git ▐
+  ◷  │    and push it?                                 ▐
+  ▦  │                                                 ▐
+  ◌  │  The files differ. Yes adds one commit with the ▐
+ [▤] │  files of the host on top of the remote history ▐
+  ⚙  │  and pushes it. The remote history is kept and  ▐
+     │  never overwritten.                             ▐
+     │                                                 ▐
+     │    folder: /srv/local-example                   ▐
+     │    address: ssh://git.example.test/ops/local-   ▐
+     │    example.git                                  ▐
+     │    branch: main                                 ▕
+     │    commit: 111111111111                         ▕
+     │                                                 ▕
+     │  Paths that differ (12)                         ▕
+     │    demo/compose.yaml                            ▕
+     │    demo/.env                                    ▕
+     │    wiki/compose.yaml                            ▕
+  »  │    wiki/data                                    ▕

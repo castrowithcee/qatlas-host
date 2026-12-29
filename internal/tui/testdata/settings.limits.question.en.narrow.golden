@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  ‹+7 Notifications Webhooks Backups(Limits)            
-────────────────────────────────────────────────────────
-                                         actions • help 
-  Limits for new stacks                                 
-                                                        
-30╔═ Change limits ══════════════════════════════ × ═╗  
-yo║ ⚠ Change the limits for new stacks?              ║  
-  ║                                                  ║  
-  ║ After this 300 stacks start.                     ║╮ 
-● ║ Stacks in total: 256 -> 400                      ║│ 
-  ║ New stacks at once: 10 -> 300                    ║╯ 
-  ║                                                  ║╗ 
-●>║                       > cancel <  [ yes, do it ] ║║ 
-  ╚══════════════════════════════════════════════════╝╝ 
-                      new stacks one fetch finds, with  
-                      those still held back, 1 to 2000, 
-                      default 10                        
-                                                        
-                                                        
-                                                        
-                                                        
-● 2 unsaved changes                [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Limits       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  Limits for new stacks                           
+  ▣  │                                                  
+  ◈  │300 new stacks are held back. Before anything     
+  ◷  │changes you see how many of them start.           
+  ╔═ Change limits ══════════════════════════════ × ═╗  
+  ║ ⚠ Change the limits for new stacks?              ║╮ 
+ [║                                                  ║│ 
+  ║ After this 300 stacks start.                     ║╯ 
+  ║ Stacks in total: 256 -> 400                      ║╗ 
+  ║ New stacks at once: 10 -> 300                    ║║ 
+  ║                                                  ║║ 
+  ║                       > cancel <  [ yes, do it ] ║╝ 
+  ╚══════════════════════════════════════════════════╝  
+     │                    with those still held back, 1 
+     │                    to 2000, default 10           
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │● 2 unsaved changes          [ discard ]  [ save ]

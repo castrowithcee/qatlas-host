@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add • fetch now • deploy key • release • details • search • tick • history • files • import • menu      actions • help 
-          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
-          ───────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy h… 
-> ▾ [ ] ■ /srv/stacks-example (6)  clone                                               polled 2026-10-30 14:30          
-      [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning                        
-      [ ] mail-relay               3.1          up to date     man · major   pending   none                             
-      [ ] old-tool                 -            unchecked      -             removed   none                             
-      [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
-      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
-      [ ] wiki                     1.41.0       unchecked      none          pinned    2 warnings                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ address: ssh://git.example.test/ops/stacks.git                                                                       │
-│ last poll: Fri 2026-10-30 14:30                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add • fetch now • deploy key • release • details • search • tick • history • actions • help 
+  ▸ ◎ Host                │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▣ Security            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
+  ▸ ◷ Monitoring          │> ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
+  ▸ ▦ Software            │      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+  ▸ ◌ Network             │      [ ] mail-relay               3.1          up to date     pending   none                
+  ▾ ▤ Deployment          │      [ ] old-tool                 -            unchecked      removed   none                
+       [Stacks]           │      [ ] photo-album              2.0.1        error          rollback  1 error             
+        Changes           │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
+        Runs              │      [ ] wiki                     1.41.0       unchecked      pinned    2 warnings          
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
+  ▸ ⚙ Settings            ││ address: ssh://git.example.test/ops/stacks.git                                            │
+                          ││ last poll: Fri 2026-10-30 14:30                                                           │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

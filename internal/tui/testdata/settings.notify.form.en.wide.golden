@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- toggle • discard                                                                                        actions • help 
-  Add a notification channel                                                                                            
-                                                                                                                        
-         ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Name   │ deploy-hook                                                                                                │ 
-         ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-         ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Type   │ webhook                                                                                                  ▾ │ 
-         ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered      ║ 
-         ║  [ ] recovery-failed  [ ] stopped-outside  [ ] stacks-held  [ ] update-available  [ ] patch-available      ║ 
-         ║  [ ] not-ready  [ ] ready  [ ] check-failed  [ ] resource-limit-near  [ ] recurring-failure                ║ 
-         ║  [ ] proposal-submitted                                                                                    ║ 
-         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-         space ticks. None ticked means all but proposal-submitted                                                      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ toggle • discard                                                             actions • help 
+  ▸ ◎ Host                │  Add a notification channel                                                                 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Name   │ deploy-hook                                                                     │ 
+  ▸ ▦ Software            │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │  Type   │ webhook                                                                       ▾ │ 
+        Stacks            │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
+        Changes           │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
+        Runs              │> Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed                ║ 
+        Containers        │         ║  [ ] container-failed  [ ] recovered  [ ] recovery-failed  [ ] stopped-outside  ║ 
+        Proposals         │         ║  [ ] stacks-held  [ ] update-available  [ ] patch-available  [ ] not-ready      ║ 
+        Credentials       │         ║  [ ] ready  [ ] check-failed  [ ] resource-limit-near  [ ] recurring-failure    ║ 
+        Maintenance wind… │         ║  [ ] proposal-submitted                                                         ║ 
+       [Notifications]    │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
+        Webhooks          │         space ticks. None ticked means all but proposal-submitted                           
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

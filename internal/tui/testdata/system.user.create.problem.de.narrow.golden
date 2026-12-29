@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
- (Benutzer)Gruppen Ordner Vorschläge Änderungen Protokoll Updates +3›           
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  Neuer Benutzer                                                                
-                                                                                
-Der Benutzer muss das Startpasswort beim ersten Login ändern.                   
-                                                                                
-                  ╔═══════════════════════════════════════════════════════════╗▐
-> Name            ║ cleo_                                                     ║▐
-                  ╚═══════════════════════════════════════════════════════════╝▐
-                  Kleinbuchstaben, Ziffern, _ und -, höchstens 32.             ▐
-                  [!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen.▐
-                  Korrigiere das Feld.                                         ▕
-                  ╭───────────────────────────────────────────────────────────╮▕
-  Startpasswort   │ (eingegeben, verborgen)                                   │▕
-                  ╰───────────────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                               ▕
-                                                                               ▕
-                                                                               ▕
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Host › Benutzer                     ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+ [◎] │  Neuer Benutzer                                                          
+  ▣  │                                                                          
+  ◈  │Der Benutzer muss das Startpasswort beim ersten Login ändern.             
+  ◷  │                                                                          
+  ▦  │                  ╔═════════════════════════════════════════════════════╗▐
+  ◌  │> Name            ║ cleo_                                               ║▐
+  ▤  │                  ╚═════════════════════════════════════════════════════╝▐
+  ⚙  │                  Kleinbuchstaben, Ziffern, _ und -, höchstens 32.       ▐
+     │                  [!] Diesen Benutzer gibt es schon. Wähle einen anderen ▐
+     │                  Namen. Korrigiere das Feld.                            ▐
+     │                  ╭─────────────────────────────────────────────────────╮▐
+     │  Startpasswort   │ (eingegeben, verborgen)                             │▐
+     │                  ╰─────────────────────────────────────────────────────╯▕
+     │                  ╭─────────────────────────────────────────────────────╮▕
+     │  Wiederholen     │ (eingegeben, verborgen)                             │▕
+     │                  ╰─────────────────────────────────────────────────────╯▕
+     │                  [!] Die beiden Passwörter sind verschieden. Korrigiere ▕
+     │                  das Feld.                                              ▕
+     │                                                                         ▕
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

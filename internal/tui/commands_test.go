@@ -30,22 +30,21 @@ func commandStates() []commandState {
 		{"container log", clogBackend, []string{"go:containers", "l"}, false},
 		{"proposals", proposalBackend, []string{"go:proposals"}, false}, {"proposal", proposalBackend, []string{"go:proposals", "enter"}, false},
 	}
-	// The tab line and the sub-tab line have the focus.
-	states = append(states, commandState{"stacks tabs", foldersBackend, []string{"up"}, false},
-		commandState{"runs tabs", svcBackend, []string{"go:runs", "up"}, false},
-		commandState{"system sub-tabs", demoBackend, []string{"go:system", "up"}, false},
-		commandState{"system tabs", demoBackend, []string{"go:system", "up", "up"}, false},
-		commandState{"settings sub-tabs", settingsBackend, []string{"go:settings", "up", "right"}, false})
+	// The sidebar has the focus.
+	states = append(states, commandState{"stacks sidebar", foldersBackend, []string{"tab"}, false},
+		commandState{"runs sidebar", svcBackend, []string{"go:runs", "esc"}, false},
+		commandState{"system sidebar", demoBackend, []string{"go:system", "esc"}, false},
+		commandState{"settings sidebar", settingsBackend, []string{"go:settings", "esc", "next"}, false})
 	for area, backend := range map[string]func() *fakeBackend{"settings": settingsBackend, "system": demoBackend} {
 		for _, page := range []int{1, 2} {
-			keys := append([]string{"go:" + area, "up"}, slices.Repeat([]string{"right"}, page)...)
-			// The schedule page of Settings is a form: down gives it the text focus.
+			keys := append([]string{"go:" + area, "esc"}, slices.Repeat([]string{"next"}, page)...)
+			// The schedule page of Settings is a form: tab gives it the text focus.
 			text := area == "settings" && page == 1
-			states = append(states, commandState{"page " + area + "/" + string(rune('0'+page)), backend, append(keys, "down"), text})
+			states = append(states, commandState{"page " + area + "/" + string(rune('0'+page)), backend, append(keys, "tab"), text})
 		}
 	}
 	// The file browser of Host > Folders and the preview of a text file, over the invented tree.
-	browser := []string{"go:system", "esc", "right", "right", "down"}
+	browser := []string{"go:system", "esc", "next", "next", "tab"}
 	preview := slices.Clone(browser)
 	for _, name := range []string{"etc", "demo-app", "app.yaml"} {
 		preview = append(append(append(preview, "/"), typed(name)...), "enter", "enter")
@@ -242,7 +241,7 @@ func TestGoldenCommandLine(t *testing.T) {
 	goldenScreens(t, "commandline.typed", goldenRows, demoBackend, ":", "r", "e", "s")
 }
 
-// subTabs are the sub-tabs of the areas that are shown; the area Network is hidden in a model without a source of the hub.
+// subTabs are the pages of the areas that are shown; the area Network is hidden in a model without a source of the hub.
 func subTabs(m *Model) (tabs []kittui.Tab) {
 	for _, a := range m.shownAreas() {
 		tabs = append(tabs, a.Tabs...)
@@ -278,7 +277,7 @@ func TestCommandsCarryAKindAndThePrefixFilters(t *testing.T) {
 	}
 }
 
-// Every sub-tab is a go target that opens its page, with no key in its key column, and only while its area is
+// Every page is a go target that opens its page, with no key in its key column, and only while its area is
 // shown. Every area is run in both languages.
 // Every page has a go command that opens it from each area and from the detail of a stack.
 func TestSubTabCommandsOpenThePage(t *testing.T) {
@@ -299,7 +298,7 @@ func TestSubTabCommandsOpenThePage(t *testing.T) {
 	release(en, de)
 }
 
-// openEveryTab runs the command of every sub-tab of the shown areas, each after start has shown the place to leave.
+// openEveryTab runs the command of every page of the shown areas, each after start has shown the place to leave.
 func openEveryTab(t *testing.T, m *Model, from string, start func()) {
 	t.Helper()
 	for _, c := range tabCommands(m) {
@@ -313,7 +312,7 @@ func openEveryTab(t *testing.T, m *Model, from string, start func()) {
 	}
 }
 
-// tabCommands are the commands of the sub-tabs, one for every sub-tab of the shown areas.
+// tabCommands are the commands of the pages, one for every page of the shown areas.
 func tabCommands(m *Model) []kittui.Command {
 	var out []kittui.Command
 	for _, c := range m.commands() {
@@ -328,7 +327,7 @@ func tabCommands(m *Model) []kittui.Command {
 func TestSubTabCommandAsksBeforeItDropsAForm(t *testing.T) {
 	m := newTestModel(t, i18n.English, detailGrantBackend(), wideWidth, 30)
 	drain(m, m.openTab(areaPlatform, kittui.TabID(pageSchedule)))
-	send(m, "down", "9")
+	send(m, "tab", "9")
 	if m.set.form == nil || !m.set.form.form.Changed() {
 		t.Fatalf("the form holds no input:\n%s", m.render())
 	}
@@ -348,7 +347,7 @@ func TestShowBansOnlyOpens(t *testing.T) {
 	}
 }
 
-// No command opens a main point of the tab line that no longer exists: a page is named after its area.
+// No command opens a main point of the sidebar that no longer exists: a page is named after its area.
 func TestNoCommandNamesAFormerMainPoint(t *testing.T) {
 	former := []string{"stacks", "runs", "läufe", "containers", "container", "proposals", "vorschläge", "system"}
 	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {

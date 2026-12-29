@@ -16,10 +16,11 @@ var listScreens = []string{"start", "start/locked", "control", "control/group", 
 
 // rightClickRows right-clicks down the screen until a context menu opens, and reports whether one did.
 func rightClickRows(p *tuitest.Program) (x, y int, opened bool) {
+	x = kittui.SidebarDefaultWidth + 6 // in the content, right of the sidebar
 	for y := 0; y < english.Height; y++ {
-		p.Send(tea.MouseClickMsg{X: 6, Y: y, Button: tea.MouseRight})
+		p.Send(tea.MouseClickMsg{X: x, Y: y, Button: tea.MouseRight})
 		if p.Model().(*model).menuOpen() {
-			return 6, y, true
+			return x, y, true
 		}
 	}
 	return 0, 0, false

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups  [Überwachung]  Software   Netzwerk   Deployment   Einstellungen             
-   Auslastung   Logs  (Alarme)                                                                                          
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ändern • Suchen • Menü • Neu laden • Beenden • Zurück                                                 Aktionen • Hilfe 
-  Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb, wie unter Dauer steht.                       
-                                                                                                                        
-  ÜBERWACHT                WARNUNG  KRITISCH  DAUER                                                                     
-  ─────────────────────────────────────────────────                                                                     
-> Plattenplatz                85 %      95 %     5m                                                                     
-  Inodes                      85 %      95 %     5m                                                                     
-  Speicher mit Swap           90 %      95 %    10m                                                                     
-  CPU-Last                    1.5x        2x    15m                                                                     
-  Plattenvorhersage  unter 7 Tagen         -      -                                                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ Plattenplatz ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine volle Platte hindert Datenbanken und Container   │
-│ am Schreiben. Warnung und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an der Schwelle oder        │
-│ darüber blieb.                                                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ ändern • Suchen • Menü • Neu laden • Beenden • Zurück                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb, wie unter Dauer   
+  ▸ ▣ Sicherheit          │  steht.                                                                                     
+  ▸ ◈ Backups             │                                                                                             
+  ▾ ◷ Überwachung         │  ÜBERWACHT                WARNUNG  KRITISCH  DAUER                                          
+        Auslastung        │  ─────────────────────────────────────────────────                                          
+        Logs              │> Plattenplatz                85 %      95 %     5m                                          
+       [Alarme]           │  Inodes                      85 %      95 %     5m                                          
+  ▸ ▦ Software            │  Speicher mit Swap           90 %      95 %    10m                                          
+  ▸ ◌ Netzwerk            │  CPU-Last                    1.5x        2x    15m                                          
+  ▸ ▤ Deployment          │  Plattenvorhersage  unter 7 Tagen         -      -                                          
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ Plattenplatz ────────────────────────────────────────────────────────────────────────────╮
+                          ││ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine volle Platte hindert  │
+                          ││ Datenbanken und Container am Schreiben. Warnung und kritisch gelten je, sobald der Anteil │
+                          ││ so lange wie unter Dauer an der Schwelle oder darüber blieb.                              │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯

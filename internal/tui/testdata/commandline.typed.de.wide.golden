@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗        ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicher║ : res_                                                       ║  Einstellungen             
- (Stacks)Änderungen Läufe Co║                                                              ║ngen Webhooks Backups Limits
-────────────────────────────║ > do wiederaufnehmen      Die markierten oder angeha…      g ║────────────────────────────
- deploy • update • pause • R║   do stack neu starten    Die Container der markiert… ctrl+r ║           Aktionen • Hilfe 
-      STACK        VERSION  ║   do backup einspielen    Ein Backup des Stacks zum …      o ║                BEFUNDE     
-      ──────────────────────║   do auslastung zeitraum  Den Zeitraum der gezeigten…      W ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║   go netzwerk adressen    Die Seite Adressen des Ber…        ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║   do tresor               Den Tresor der Host-Zugang…      $ ║10              keine       
-  [ ] old-tool     -        ║   do ihres nehmen         Die markierte Konfliktdate…      > ║                keine       
-  [ ] photo-album  2.0.1    ║                                                              ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ enter Öffnen oder bestätigen  esc Zurück                     ║2:00            keine       
-  [ ] wiki         1.41.0   ╚══════════════════════════════════════════════════════════════╝10              2 Warnungen 
-                                                                                                                        
+──────────────────────────┬─║ : res_                                                       ║────────────────────────────
+  ▸ ◉ Übersicht          ▐│ ║                                                              ║ils        Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│ ║ > do wiederaufnehmen      Die markierten oder angeha…      g ║AND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│ ║   do stack neu starten    Die Container der markiert… ctrl+r ║─────────────────           
+  ▸ ◈ Backups            ▐│>║   do backup einspielen    Ein Backup des Stacks zum …      o ║oyt   1 Warnung             
+  ▸ ◷ Überwachung        ▐│ ║   do auslastung zeitraum  Den Zeitraum der gezeigten…      W ║n     keine                 
+  ▸ ▦ Software           ▐│ ║   go netzwerk adressen    Die Seite Adressen des Ber…        ║ernt  keine                 
+  ▸ ◌ Netzwerk           ▕│ ║   do tresor               Den Tresor der Host-Zugang…      $ ║back  1 Fehler              
+  ▾ ▤ Deployment         ▕│ ║   do ihres nehmen         Die markierte Konfliktdate…      > ║t     keine                 
+       [Stacks]          ▕│ ║                                                              ║nnt   2 Warnungen           
+        Änderungen       ▕│ ║ enter Öffnen oder bestätigen  esc Zurück                     ║                            
+        Läufe            ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+  « Einklappen            │                                                                                             

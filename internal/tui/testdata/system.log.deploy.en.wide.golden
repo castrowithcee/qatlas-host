@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes  (Log)  Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- save log • service • search • menu • reload • quit • back                                               actions • help 
-  Service: deploy, engine system                                                                                        
-                                                                                                                        
-  TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN  CALLER                                        
-  ──────────────────────────────────────────────────────────────────────────────────────────                            
-> 2026-11-02 09:05:00  ada   stacks.deploy  web    success        tui     terminal                                      
-  2026-11-02 09:04:00  4242  stacks.update  db     failure: busy  mcp     no terminal, agent                            
-  2026-11-02 09:03:00  root  log.list       -      success        cli     -                                             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ save log • service • search • menu • reload • quit • back                    actions • help 
+  ▾ ◎ Host                │  Service: deploy, engine system                                                             
+        Users             │                                                                                             
+        Groups            │  TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN  CALLER             
+        Folders           │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Proposals         │> 2026-11-02 09:05:00  ada   stacks.deploy  web    success        tui     terminal           
+        Changes           │  2026-11-02 09:04:00  4242  stacks.update  db     failure: busy  mcp     no terminal, agent 
+       [Log]              │  2026-11-02 09:03:00  root  log.list       -      success        cli     -                  
+        Updates           │                                                                                             
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -19,7 +19,7 @@ func guideOpen(report string, id guided.ID, keys ...string) func(*testing.T, *Mo
 		m.loc, m.now = time.UTC, func() time.Time { return regularNow }
 		st := testBackupTargets(t)
 		m.bk.src = func() (backuptarget.State, error) { return st, nil }
-		send(m, "tab:backups/whole", "down", "enter")
+		send(m, "tab:backups/whole", "tab", "enter")
 		if id != "" {
 			openStep(m, id)
 		}

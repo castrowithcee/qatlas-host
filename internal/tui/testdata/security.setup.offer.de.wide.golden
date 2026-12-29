@@ -1,32 +1,32 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Firewall einschalten • überspringen • Einrichtungsdatei • Profil von Qatlas Host • Menü • Zurück      Aktionen • Hilfe 
-╭─ Ersteinrichtung ───────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Administrator mit SSH-Schlüssel: demo-admin                                                                         │ 
-│ Anmeldung mit dem Schlüssel getestet: erledigt                                                                      │ 
-│ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                                              │ 
-│ Passwort von root gesperrt: erledigt                                                                                │ 
-│ SSH-Port (optional): 24680                                                                                          │ 
-│ Firewall: offen                                                                                                     │ 
-│ Automatische Sicherheitsupdates: offen                                                                              │ 
-│ Sperre bei Fehlanmeldungen: offen                                                                                   │ 
-│ Bereiche von Qatlas Host: offen                                                                                     │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-  Nächster Schritt                                                                                                      
-                                                                                                                        
-  Schalte die Firewall ufw ein. Sie blockiert jede eingehende Verbindung außer den Ports, die du öffnest. Qatlas Host   
-  öffnet zuerst SSH auf Port 24680, damit deine Anmeldung weiter klappt.                                                
-                                                                                                                        
-  Bestätige sie danach aus einer neuen SSH-Anmeldung. Ohne das schaltet Qatlas Host die Firewall nach 10m wieder aus.   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Firewall einschalten • überspringen • Einrichtungsdatei • Zurück           Aktionen • Hilfe 
+  ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
+        Bewertung         ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 
+        SSH               ││ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                   │ 
+        Firewall          ││ Passwort von root gesperrt: erledigt                                                     │ 
+          Regeln und Por… ││ SSH-Port (optional): 24680                                                               │ 
+          Gesperrte Adre… ││ Firewall: offen                                                                          │ 
+        Auffälligkeiten   ││ Automatische Sicherheitsupdates: offen                                                   │ 
+       [Ersteinrichtung]  ││ Sperre bei Fehlanmeldungen: offen                                                        │ 
+  ▸ ◈ Backups             ││ Bereiche von Qatlas Host: offen                                                          │ 
+  ▸ ◷ Überwachung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │  Nächster Schritt                                                                           
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │  Schalte die Firewall ufw ein. Sie blockiert jede eingehende Verbindung außer den Ports,    
+                          │  die du öffnest. Qatlas Host öffnet zuerst SSH auf Port 24680, damit deine Anmeldung weiter 
+                          │  klappt.                                                                                    
+                          │                                                                                             
+                          │  Bestätige sie danach aus einer neuen SSH-Anmeldung. Ohne das schaltet Qatlas Host die      
+                          │  Firewall nach 10m wieder aus.                                                              
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

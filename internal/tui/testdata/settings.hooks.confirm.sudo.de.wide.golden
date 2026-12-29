@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen(Webhooks)Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-╭─ Webhooks ────────────────╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗─────────────────── läuft ─╮
-│ Hooks: 2                  ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-                            ║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║                            
-           ╔════════════════║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║══════════════════════════╗ 
-●> Adresse ║ 0.0.0.0:8480_  ║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║   vorher: 127.0.0.1:8480 ║ 
-           ╚════════════════║ sollte HTTPS bieten.                                         ║══════════════════════════╝ 
-           host:port mit ein║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
-                            ║ $ sudo qhost hook-service setup --listen 0.0.0.0:8480        ║                            
-                            ║   --confirm --yes --output json                              ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                           [ Verwerfen ]  [ speichern ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
+  ▸ ▣ Sicherheit          ││ Hooks: 2                                                                                  │
+  ▸ ◈ Backups             │╰╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗───────────────────────────╯
+  ▸ ◷ Überwachung         │ ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║                            
+  ▸ ▦ Software            │ ║                                                              ║══════════════════════════╗ 
+  ▸ ◌ Netzwerk            │●║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║   vorher: 127.0.0.1:8480 ║ 
+  ▾ ▤ Deployment          │ ║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║══════════════════════════╝ 
+        Stacks            │ ║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║ nur diesen Host.           
+        Änderungen        │ ║ sollte HTTPS bieten.                                         ║                            
+        Läufe             │ ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
+        Container         │ ║ $ sudo qhost hook-service setup --listen 0.0.0.0:8480        ║                            
+        Vorschläge        │ ║   --confirm --yes --output json                              ║                            
+        Zugangsdaten      │ ║                                                              ║                            
+        Wartungsfenster   │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Benachrichtigung… │ ╚══════════════════════════════════════════════════════════════╝                            
+       [Webhooks]         │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 

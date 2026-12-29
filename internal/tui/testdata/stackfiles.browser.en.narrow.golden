@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- edit • new • rename • copy • back       actions • help 
-  /srv/stacks-example                                   
-  NAME         SIZE  MODIFIED          RIGHTS     OWNER 
-  ───────────────────────────────────────────────────── 
-> .git/              2026-11-02 09:00  rwxrwxr-x  ada   
-  .qatlas/           2026-11-02 09:00  rwxrwxr-x  ada   
-  demo-stack/        2026-11-02 09:00  rwxrwxr-x  ada   
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ edit • new • rename • back        actions • help 
+  ◎  │  /srv/stacks-example                             
+  ▣  │  NAME         SIZE  MODIFIED          RIGHTS     
+  ◈  │  ──────────────────────────────────────────────  
+  ◷  │> .git/              2026-11-02 09:00  rwxrwxr-x  
+  ▦  │  .qatlas/           2026-11-02 09:00  rwxrwxr-x  
+  ◌  │  demo-stack/        2026-11-02 09:00  rwxrwxr-x  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

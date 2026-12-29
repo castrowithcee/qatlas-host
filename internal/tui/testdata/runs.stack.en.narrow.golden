@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  Stacks Changes(Runs)Containers Proposals +6›          
-────────────────────────────────────────────────────────
- back to before update • back            actions • help 
-  Runs of demo-stack only. f shows all stacks.          
-  STACK       STARTED      RESULT     TRIGGER  DURATION 
-  ───────────────────────────────────────────────────── 
-> demo-stack  10-30 14:02  succeeded  update   48s      
-  demo-stack  10-29 02:00  failed     poll     850ms    
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Runs         ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ back to before update • back      actions • help 
+  ◎  │  Runs of demo-stack only. f shows all stacks.    
+  ▣  │  STACK       STARTED      RESULT     TRIGGER     
+  ◈  │  ───────────────────────────────────────────     
+  ◷  │> demo-stack  10-30 14:02  succeeded  update      
+  ▦  │  demo-stack  10-29 02:00  failed     poll        
+  ◌  │                                                  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

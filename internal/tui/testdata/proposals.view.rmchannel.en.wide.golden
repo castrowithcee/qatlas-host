@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  channel removal                                                                                                p-0050 
-                                                                                                                        
-  why proposed: the channel is not read any more                                                                        
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 15:00                                                                                                
-  expires    11-13 15:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    channel: ops                                                                                                        
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The channel ops (webhook) is removed together with the credentials stored for it, such as an address or a token.    
-    They cannot be brought back. It sent to: the address kept in the credential store, which is not shown here. A       
-    person can add the channel again.                                                                                   
-    WARNING: Afterwards these events reach no channel: failed.                                                          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  channel removal                                                                     p-0050 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  why proposed: the channel is not read any more                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  from       ana (1001)                                                                      
+  ▸ ◌ Network             │  submitted  10-30 15:00                                                                     
+  ▾ ▤ Deployment          │  expires    11-13 15:00                                                                     
+        Stacks            │  state      open                                                                            
+        Changes           │                                                                                             
+        Runs              │  Proposed                                                                                   
+        Containers        │    channel: ops                                                                             
+       [Proposals]        │                                                                                             
+        Credentials       │  Effect if applied now                                                                      
+        Maintenance wind… │    The channel ops (webhook) is removed together with the credentials stored for it, such   
+        Notifications     │    as an address or a token. They cannot be brought back. It sent to: the address kept in   
+        Webhooks          │    the credential store, which is not shown here. A person can add the channel again.       
+        Backups           │    WARNING: Afterwards these events reach no channel: failed.                               
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

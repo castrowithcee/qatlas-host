@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Gruppe • Weg • Profil senden • Gerät hinzufügen • Details • Suchen • Umzüge • Menü • Zurück           Aktionen • Hilfe 
-  Schlüsseltausch offen: Ein Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle an. Er wird beim nächsten    
-  Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, oder beim nächsten Tausch des Schlüssels unter Host >
-  Leitstellen.                                                                                                          
-                                                                                                                        
-  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU  SPEICHER   
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────   
-> web.example.org      erreichbar                           offen            nicht verfügbar  v1.4.0   12 %      25 %   
-  db.example.org:2222  nicht erreichbar: Host-Key geändert  -                nicht verfügbar  -           -         -   
-  new.example.org      noch nicht abgefragt                 -                nicht verfügbar  -           -         -   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.   
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Gruppe • Weg • Profil senden • Gerät hinzufügen • Details • Zurück         Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schlüsseltausch offen: Ein Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle   
+  ▸ ▣ Sicherheit          │  an. Er wird beim nächsten Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, 
+  ▸ ◈ Backups             │  oder beim nächsten Tausch des Schlüssels unter Host > Leitstellen.                         
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT 
+  ▸ ◌ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▤ Deployment          │> web.example.org      erreichbar                           offen            nicht verfügbar 
+    ⌖[Leitstelle]         │  db.example.org:2222  nicht erreichbar: Host-Key geändert  -                nicht verfügbar 
+  ▸ ⚙ Einstellungen       │  new.example.org      noch nicht abgefragt                 -                nicht verfügbar 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+  « Einklappen            │  ändert von sich aus nichts.                                                                

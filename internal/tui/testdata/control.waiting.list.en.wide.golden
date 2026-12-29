@@ -1,22 +1,22 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- group • way • send a profile • add device • details • search • moves • menu • reload • quit • back      actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ A host has not let this control station in yet.                                                                │
-│     Its view shows the next step.                                                                                    │
-│     [ reload (R) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  HOST                 STATE                        KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /              
-  ────────────────────────────────────────────────────────────────────────────────────────────────────────              
-> web.example.org      reachable                    -                     1  v1.4.0   12 %    25 %    40 %              
-  db.example.org:2222  waiting for admission: open  -         not available  -           -       -       -              
-  new.example.org      unreachable: no connection   -         not available  -           -       -       -              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
-  own.                                                                                                                  
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ group • way • send a profile • add device • details • search • back          actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ⚠ A host has not let this control station in yet.                                     │
+  ▸ ◈ Backups             ││     Its view shows the next step.                                                         │
+  ▸ ◷ Monitoring          ││     [ reload (R) ]                                                                        │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │  HOST                 STATE                        KEY SWAP        FAILING  VERSION   CPU   
+  ▸ ▤ Deployment          │  ────────────────────────────────────────────────────────────────────────────────────────   
+    ⌖[Control]            │> web.example.org      reachable                    -                     1  v1.4.0   12 %   
+  ▸ ⚙ Settings            │  db.example.org:2222  waiting for admission: open  -         not available  -           -   
+                          │  new.example.org      unreachable: no connection   -         not available  -           -   
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+  « Collapse              │  and changes nothing on its own.                                                            

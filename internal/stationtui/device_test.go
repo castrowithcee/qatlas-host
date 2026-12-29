@@ -67,10 +67,19 @@ func newStation(t *testing.T) person {
 	return u
 }
 
+// content is the screen without the columns of the sidebar.
+func (u person) content() string {
+	lines := strings.Split(ansi.Strip(u.p.View()), "\n")
+	for i, line := range lines {
+		lines[i] = ansi.TruncateLeft(line, room(u), "")
+	}
+	return strings.Join(lines, "\n")
+}
+
 // reads is sees for texts a window wraps.
 func (u person) reads(texts ...string) {
 	u.Helper()
-	screen := strings.Join(strings.Fields(strings.ReplaceAll(ansi.Strip(u.p.View()), "║", " ")), " ")
+	screen := strings.Join(strings.Fields(strings.ReplaceAll(u.content(), "║", " ")), " ")
 	for _, text := range texts {
 		if !strings.Contains(screen, text) {
 			u.Fatalf("the screen does not read %q:\n%s", text, u.p.View())
@@ -87,7 +96,7 @@ func (u person) copies() string {
 	}
 	text := fmt.Sprint(cmd())
 	// The text is also there to be marked, and stays.
-	if shown := strings.Join(strings.Fields(ansi.Strip(u.p.View())), ""); !strings.Contains(shown, text) {
+	if shown := strings.Join(strings.Fields(u.content()), ""); !strings.Contains(shown, text) {
 		u.Fatalf("the screen does not show the text %q:\n%s", text, u.p.View())
 	}
 	return text

@@ -8,7 +8,7 @@ screens: [monitoring]
 
 Monitoring watches the host. Its page Usage draws the load of the host in large charts, live and from the stored history. Its page Logs shows the system log of the host, the journal, in plain words: the errors and warnings of a period grouped by service, with explanations of known patterns, and all entries with filters. Its page Alerts sets when the host service warns that disk space, inodes, memory or CPU load run short.
 
-- {left} and {right} step through the main points on the tab line, and {down} enters the page.
+- {up} and {down} move through the sidebar, {enter} shows a page, and {next} or {enter} once more leads into it.
 - {reload} reads the page again.
 
 Logs only reads. Alerts changes the settings of the host service, and only through `sudo`, after a question that shows the command.

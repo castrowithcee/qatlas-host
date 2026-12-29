@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Install or set up a recipe                                                                                            
-                                                                                                                        
-Installs a software recipe or sets up the one on the host. Recipes marked as direct run without an approval, every      
-other one becomes a proposal.                                                                                           
-                                                                                                                        
-                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Recipe            ║ borg (direct)                                                                                 ▾ ║ 
-                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                    Only recipes that can be installed or set up from here are offered.                                 
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Action            │ install                                                                                       ▾ │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Reason (optional) │ empty                                                                                           │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  Install or set up a recipe                                                                 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │Installs a software recipe or sets up the one on the host. Recipes marked as direct run      
+  ▸ ◷ Monitoring          │without an approval, every other one becomes a proposal.                                     
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Recipe            ║ borg (direct)                                                      ▾ ║ 
+    ⌖[Control]            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Settings            │                    Only recipes that can be installed or set up from here are offered.      
+                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+                          │  Action            │ install                                                            ▾ │ 
+                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+                          │  Reason (optional) │ empty                                                                │ 
+                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                     ⠋ Run mail-relay 1:42 +2  ● Maintenance active
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Contai╔═ Running work ═══════════════════════════════════════════ × ═╗bhooks Backups Limits       
-────────────────────────────║ 3 running                                                    ║────────────────────────────
-                            ║                                                              ║             actions • help 
-      STACK        CURRENT  ║ Run mail-relay 1:42                                          ║        FINDINGS            
-      ──────────────────────║ Run web-shop 0:42                                            ║──────────────────          
-> [ ] demo-stack   1.4.2    ║ Maintenance window 5:00                                      ║        1 warning           
-  [ ] mail-relay   3.1      ║                                                              ║        none                
-  [ ] old-tool     -        ║                                                    > close < ║        none                
-  [ ] photo-album  2.0.1    ╚══════════════════════════════════════════════════════════════╝ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
-  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ ╔═ Running work ═══════════════════════════════════════════ × ═╗             actions • help 
+  ▸ ◎ Host               ▐│ ║ 3 running                                                    ║E     FINDINGS              
+  ▸ ▣ Security           ▐│ ║                                                              ║────────────────            
+  ▸ ◈ Backups            ▐│>║ Run mail-relay 1:42                                          ║oyed  1 warning             
+  ▸ ◷ Monitoring         ▐│ ║ Run web-shop 0:42                                            ║ing   none                  
+  ▸ ▦ Software           ▐│ ║ Maintenance window 5:00                                      ║ved   none                  
+  ▸ ◌ Network            ▕│ ║                                                              ║back  1 error               
+  ▾ ▤ Deployment         ▕│ ║                                                    > close < ║ing   none                  
+       [Stacks]          ▕│ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
+        Changes          ▕│                                                                                             
+        Runs             ▕│                                                                                             
+  « Collapse              │                                                                                             

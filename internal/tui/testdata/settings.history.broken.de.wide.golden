@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein  (Host)  Zeitplan   Host-Kanäle   Speicher   Bereiche                                                      
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-╭──────────────────────────────╮ ╔═════════════════════════════════════════════════════════════════════════════════════╗
-│   1 Name                     │ ║ Verlauf der Auslastung                                                              ║
-│   2 Vorschläge               │ ║                                                                                     ║
-│ > 3 Verlauf der Auslastung   │ ║                           ╭───────────────────────────────────────────────────────╮ ║
-╰──────────────────────────────╯ ║    Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-history.json   │ ║
-                                 ║                           │ of the usage history cannot be used (invalid). Fix or │ ║
-                                 ║                           │ remove the file; until then the host service runs     │ ║
-                                 ║                           │ without a history (die Einstellungsdatei ist nicht    │ ║
-                                 ║                           │ nutzbar, daher gibt es keinen Verlauf und hier keine  │ ║
-                                 ║                           │ Änderung)                                             │ ║
-                                 ║                           ╰───────────────────────────────────────────────────────╯ ║
-                                 ╚═════════════════════════════════════════════════════════════════════════════════════╝
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │Name                                                                                         
+  ▸ ▣ Sicherheit          │               ╭───────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◈ Backups             │   Anzeigename │ leer                                                                      │ 
+  ▸ ◷ Überwachung         │               ╰───────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │Vorschläge                                                                                   
+  ▸ ◌ Netzwerk            │                    ╔══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │ > Freie Vorschläge ║ aus                                                                ▾ ║ 
+  ▾ ⚙ Einstellungen       │                    ╚══════════════════════════════════════════════════════════════════════╝ 
+        Allgemein         │                    Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und      
+       [Host]             │                    nicht rückgängig machen kann                                             
+        Zeitplan          │Verlauf der Auslastung                                                                       
+        Host-Kanäle       │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Speicher          │   Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-history.json of the     │ 
+        Bereiche          │                          │ usage history cannot be used (invalid). Fix or remove the      │ 
+                          │                          │ file; until then the host service runs without a history (die  │ 
+                          │                          │ Einstellungsdatei ist nicht nutzbar, daher gibt es keinen      │ 
+                          │                          │ Verlauf und hier keine Änderung)                               │ 
+                          │                          ╰────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

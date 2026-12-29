@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-   ▸Overview   Update rules   Backup   Compose   Check  
-────────────────────────────────────────────────────────
- discard                                 actions • help 
-  Create data directories                               
-                                                        
-  Missing below /srv/stacks/demo-stack:                 
-    data/db                                             
-    data/files                                          
-                                                        
-        ╔═════════════════════════════════════════════╗ 
-> Owner ║ 1000:1000_                                  ║ 
-        ╚═════════════════════════════════════════════╝ 
-        UID:GID of the user the container runs as, for  
-        example 1000:1000                               
-        ╭─────────────────────────────────────────────╮ 
-  Mode  │ 0750                                        │ 
-        ╰─────────────────────────────────────────────╯ 
-                                                        
-                                                        
-                                                        
-● not saved yet                    [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ discard                           actions • help 
+  ◎  │  Create data directories                         
+  ▣  │                                                  
+  ◈  │  Missing below /srv/stacks/demo-stack:           
+  ◷  │    data/db                                       
+  ▦  │    data/files                                    
+  ◌  │                                                  
+ [▤] │        ╔═══════════════════════════════════════╗ 
+  ⚙  │> Owner ║ 1000:1000_                            ║ 
+     │        ╚═══════════════════════════════════════╝ 
+     │        UID:GID of the user the container runs    
+     │        as, for example 1000:1000                 
+     │        ╭───────────────────────────────────────╮ 
+     │  Mode  │ 0750                                  │ 
+     │        ╰───────────────────────────────────────╯ 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │● not saved yet              [ discard ]  [ save ]

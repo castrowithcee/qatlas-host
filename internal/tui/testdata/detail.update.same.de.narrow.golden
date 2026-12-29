@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-  Update-Regeln eines Stacks                                                    
-                                                                                
-  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
-  unverändert.                                                                  
-                                                                                
-[!] Nichts weicht von den gespeicherten Einstellungen ab. Korrigiere das Feld.  
-                           ╔══════════════════════════════════════════════════╗▐
- > Modus                   ║ automatisch                                    ▾ ║▐
-                           ╚══════════════════════════════════════════════════╝▕
-                           automatisch aktualisiert im Wartungsfenster, manuell▕
-                           nur auf Anforderung                                 ▕
-                           ╭──────────────────────────────────────────────────╮▕
-   Obergrenze              │ patch                                          ▾ │▕
-                           ╰──────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                               ▕
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │  Update-Regeln eines Stacks                                              
+  ▣  │                                                                          
+  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ◷  │  bleiben unverändert.                                                    
+  ▦  │                                                                          
+  ◌  │[!] Nichts weicht von den gespeicherten Einstellungen ab. Korrigiere das  
+ [▤] │Feld.                                                                     
+  ⚙  │                           ╔════════════════════════════════════════════╗▐
+     │ > Modus                   ║ automatisch                              ▾ ║▐
+     │                           ╚════════════════════════════════════════════╝▐
+     │                           automatisch aktualisiert im Wartungsfenster,  ▐
+     │                           manuell nur auf Anforderung                   ▕
+     │                           ╭────────────────────────────────────────────╮▕
+     │   Obergrenze              │ patch                                    ▾ │▕
+     │                           ╰────────────────────────────────────────────╯▕
+     │                           ╭────────────────────────────────────────────╮▕
+     │   Major-Sprung            │ direct                                   ▾ │▕
+     │                           ╰────────────────────────────────────────────╯▕
+     │                                                                         ▕
+     │                                                                          
+  »  │                                                                          

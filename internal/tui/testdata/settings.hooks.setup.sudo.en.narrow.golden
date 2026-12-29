@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-> ‹+7 Notifications(Webhooks)Backups Limits             
-────────────────────────────────────────────────────────
-                                         actions • help 
-╭─ Webhooks ───────────────────────────────────────────╮
-│ ╔═ Webhook receiver ═══════════════════════════ × ═╗ │
-│ ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
-│ ║                                                  ║ │
-│ ║ This creates the system user qhost-hook, its     ║ │
-│ ║ configuration and the unit qhost-hook.service    ║ │
-╰─║ and starts it. It changes nothing for the        ║─╯
-  ║ stacks.                                          ║  
-  ║ $ sudo qhost hook-service setup --confirm --yes  ║╮ 
-  ║   --output json                                  ║│ 
-  ║                                                  ║╯ 
+◆ Qatlas Host  v1.2.3   Webhooks     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │╭─ Webhooks ─────────────────────────────────────╮
+  ▣  ││ The webhook receiver is not set up. It lets a  │
+  ◈  ││ call of a secret address make Qatlas Host      │
+  ╔═ Webhook receiver ═══════════════════════════ × ═╗ │
+  ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
+  ║                                                  ║ │
+>[║ This creates the system user qhost-hook, its     ║─╯
+  ║ configuration and the unit qhost-hook.service    ║  
+  ║ and starts it. It changes nothing for the        ║╮ 
+  ║ stacks.                                          ║│ 
+  ║ $ sudo qhost hook-service setup --confirm --yes  ║╯ 
+  ║   --output json                                  ║  
+  ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                  [ discard ]  [ save ] 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                            [ discard ]  [ save ] 

@@ -77,7 +77,7 @@ func (m *Model) overviewKey(id kittui.ActionID) (tea.Cmd, bool) {
 	s := &m.ov
 	if len(s.items) == 0 || id == actBack {
 		if id == actUp || id == actBack {
-			m.setZone(m.above())
+			m.leaveContent()
 			return nil, true
 		}
 		return nil, false
@@ -94,7 +94,7 @@ func (m *Model) overviewKey(id kittui.ActionID) (tea.Cmd, bool) {
 		if i := s.neighbour(to[0], to[1]); i >= 0 {
 			s.pick(i)
 		} else if id == actUp {
-			m.setZone(m.above())
+			m.leaveContent()
 		}
 	default:
 		return nil, false
@@ -159,16 +159,16 @@ func (m *Model) overviewClick(res kittui.MouseResult) tea.Cmd {
 }
 
 // keyFromOverview presses a key and, when it is esc that led from the content of the area opened from the overview
-// to the tab line or the sub-tab line, shows the overview instead, so esc leads back to where the person came from.
+// to the sidebar, shows the overview instead, so esc leads back to where the person came from.
 func (m *Model) keyFromOverview(msg tea.KeyPressMsg) tea.Cmd {
 	from := m.ov.from
 	if from == "" || m.area != from {
 		return m.key(msg)
 	}
 	id, ok := m.pageKeys().Match(msg, m.input())
-	onNav := m.onNavLine()
+	onNav := m.onSidebar()
 	cmd := m.key(msg)
-	if ok && id == actBack && !onNav && m.area == from && m.onNavLine() {
+	if ok && id == actBack && !onNav && m.area == from && m.onSidebar() {
 		return tea.Batch(cmd, m.enter(areaOverview))
 	}
 	return cmd

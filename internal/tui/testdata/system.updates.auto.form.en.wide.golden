@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Automatic updates                                                                                                     
-                                                                                                                        
-Already running here without Qatlas Host, through unattended-upgrades. Taking them over keeps it and adds Qatlas Host's 
-settings. Once set up, they start on Sunday at 05:00 (UTC), in the schedule place "Updates of the host". Set before     
-Qatlas Host: the daily run is switched on, the timer apt-daily-upgrade.timer is active.                                 
-                                                                                                                        
-                             ╔════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Install                    ║ security updates only                                                                ▾ ║ 
-                             ╚════════════════════════════════════════════════════════════════════════════════════════╝ 
-                             Security updates fix known holes and rarely change how software behaves. All updates also  
-                             bring new versions.                                                                        
-                             ╭────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Restart the host by itself │ no                                                                                   ▾ │ 
-                             ╰────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▾ ◎ Host                │  Automatic updates                                                                          
+        Users             │                                                                                             
+        Groups            │Already running here without Qatlas Host, through unattended-upgrades. Taking them over      
+        Folders           │keeps it and adds Qatlas Host's settings. Once set up, they start on Sunday at 05:00 (UTC),  
+        Proposals         │in the schedule place "Updates of the host". Set before Qatlas Host: the daily run is        
+        Changes           │switched on, the timer apt-daily-upgrade.timer is active.                                    
+        Log               │                                                                                             
+       [Updates]          │                             ╔═════════════════════════════════════════════════════════════╗ 
+        Control stations  │> Install                    ║ security updates only                                     ▾ ║ 
+        Services          │                             ╚═════════════════════════════════════════════════════════════╝ 
+        Profiles          │                             Security updates fix known holes and rarely change how software 
+  ▸ ▣ Security            │                             behaves. All updates also bring new versions.                   
+  ▸ ◈ Backups             │                             ╭─────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Restart the host by itself │ no                                                        ▾ │ 
+  ▸ ▦ Software            │                             ╰─────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

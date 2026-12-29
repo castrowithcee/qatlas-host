@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- clone a repository • cancel • create empty                                                              actions • help 
-  ⚠ Create /srv/empty-example as an empty stack folder, or clone a repository into it?                                  
-                                                                                                                        
-  Yes makes the changes listed below and sets no remote. Add one later on its row. The other answer asks for the SSH    
-  address and shows the host key first. Nothing changes before the last question.                                       
-                                                                                                                        
-    folder: /srv/empty-example                                                                                          
-    case: empty (the folder is missing or empty, and it becomes an empty stack folder without a remote or gets a clone) 
-    the folder is missing. The nearest existing folder is /srv                                                          
-    owner: root, group: root, mode: 0755                                                                                
-    the service can write it: no                                                                                        
-    permissions are set: no                                                                                             
-                                                                                                                        
-  Changes after yes                                                                                                     
-    The folder is created with owner root:root and mode 0755.                                                           
-    A git repository is started in the folder on branch main with one commit over an empty tree and no remote, and      
-    bound as a local stack folder. No file is written.                                                                  
-    No permission changes: the service can write already.                                                               
-    The folder is added to the systemd drop-in of the service, which restarts once.                                     
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ clone a repository • cancel • create empty                                   actions • help 
+  ▸ ◎ Host                │  ⚠ Create /srv/empty-example as an empty stack folder, or clone a repository into it?       
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Yes makes the changes listed below and sets no remote. Add one later on its row. The other 
+  ▸ ◷ Monitoring          │  answer asks for the SSH address and shows the host key first. Nothing changes before the   
+  ▸ ▦ Software            │  last question.                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │    folder: /srv/empty-example                                                               
+       [Stacks]           │    case: empty (the folder is missing or empty, and it becomes an empty stack folder        
+        Changes           │    without a remote or gets a clone)                                                        
+        Runs              │    the folder is missing. The nearest existing folder is /srv                               
+        Containers        │    owner: root, group: root, mode: 0755                                                     
+        Proposals         │    the service can write it: no                                                             
+        Credentials       │    permissions are set: no                                                                  
+        Maintenance wind… │                                                                                             
+        Notifications     │  Changes after yes                                                                          
+        Webhooks          │    The folder is created with owner root:root and mode 0755.                                
+        Backups           │    A git repository is started in the folder on branch main with one commit over an empty   
+        Limits            │    tree and no remote, and bound as a local stack folder. No file is written.               
+  ▸ ⚙ Settings            │    No permission changes: the service can write already.                                    
+                          │    The folder is added to the systemd drop-in of the service, which restarts once.          
+  « Collapse              │                                                                                             

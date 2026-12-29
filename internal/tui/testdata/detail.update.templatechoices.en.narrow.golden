@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   ▸Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- choose • discard • back                                         actions • help 
-  Tag filters                                                                   
-                                                                                
-           ╔══════════════════════════════╗───────────────────────────────────╮ 
-  Variable ║ > choose to fill the pattern▐║                                 ▾ │ 
-           ║   SemVer (1.2.3)            ▐║───────────────────────────────────╯ 
-           ║   CalVer (2025.11.2)        ▐║───────────────────────────────────╮ 
-  Pattern  ║   With prefix (v1.2.3)      ▕║                                   │ 
-           ╚══════════════════════════════╝───────────────────────────────────╯ 
-           ╔══════════════════════════════════════════════════════════════════╗ 
-> Template ║ choose to fill the pattern                                     ▾ ║ 
-           ╚══════════════════════════════════════════════════════════════════╝ 
-           fills the pattern, which you can edit afterwards                     
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                         [ discard ]  [ apply ] 
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • discard • back                                   actions • help 
+  ◎  │  Tag filters                                                             
+  ▣  │                                                                          
+  ◈  │           ╭────────────────────────────────────────────────────────────╮ 
+  ◷  │  Variable │ APP_VERSION                                              ▾ │ 
+  ▦  │           ╰────────────────────────────────────────────────────────────╯ 
+  ◌  │           ╭────────────────────────────────────────────────────────────╮ 
+ [▤] │  Pattern  │ empty                                                      │ 
+  ⚙  │           ╰────────────────────────────────────────────────────────────╯ 
+     │           ╔════════════════════════════════════════════════════════════╗ 
+     │> Template ║ choose to fill the pattern                               ▾ ║ 
+     │           ╚════════════════════════════════════════════════════════════╝ 
+     │           ╔══════════════════════════════╗ edit afterwards               
+     │           ║ > choose to fill the pattern ║                               
+     │           ║   SemVer (1.2.3)             ║                               
+     │           ║   CalVer (2025.11.2)         ║                               
+     │           ║   With prefix (v1.2.3)       ║                               
+     │           ║   With ending (1.2.3-alpine) ║                               
+     │           ╚══════════════════════════════╝                               
+     │                                                                          
+     │                                                                          
+  »  │                                                   [ discard ]  [ apply ] 

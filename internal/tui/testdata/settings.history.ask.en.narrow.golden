@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  ‹+1 Host Security Backups Monitoring Software Network Deployment[Settings]    
-   General  (Host)  Schedule   Host channels   Storage   Areas                  
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-Usage history                                                                  ▕
-        ╔═ Usage history ══════════════════════════════════════════ × ═╗──────╮▕
-   Usage║ ⚠ Change the settings of the usage history?                  ║    ▾ │▕
-        ║                                                              ║──────╯▕
-        ║ The host service follows at once. Turned off, it stops       ║──────╮▕
-   Keep ║ measuring and writing, and existing data is deleted as it    ║      │▕
-        ║ ages past its retention. A shorter retention deletes the     ║──────╯▐
-        ║ surplus within the hour. Runs with sudo.                     ║──────╮▐
-   Keep ║ $ sudo qhost host usage-history-settings set --enabled=false ║      │▐
-        ║   --hours 730d --output json                                 ║──────╯▐
-        ║                                                              ║══════╗▐
- > Keep ║                               > cancel <  [ yes, with sudo ] ║      ║▐
-        ╚══════════════════════════════════════════════════════════════╝══════╝▐
-                   values per hour, 7d to 1825d, at least as long as minutes   ▐
-                                                                               ▐
-                                                                               ▐
-                                                                               ▐
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Settings › Host                      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │Proposals                                                                ▕
+  ▣  │                  ╭─────────────────────────────────────────────────────╮▕
+  ◈  │   Free proposals │ off                                               ▾ │▕
+  ◷  │  ╔═ Usage history ══════════════════════════════════════════ × ═╗──────╯▐
+  ▦  │Us║ ⚠ Change the settings of the usage history?                  ║       ▐
+  ◌  │  ║                                                              ║──────╮▐
+  ▤  │  ║ The host service follows at once. Turned off, it stops       ║    ▾ │▐
+ [⚙] │  ║ measuring and writing, and existing data is deleted as it    ║──────╯▐
+     │  ║ ages past its retention. A shorter retention deletes the     ║──────╮▐
+     │  ║ surplus within the hour. Runs with sudo.                     ║      │▐
+     │  ║ $ sudo qhost host usage-history-settings set --enabled=false ║──────╯▐
+     │  ║   --hours 730d --output json                                 ║──────╮▐
+     │  ║                                                              ║      │▐
+     │  ║                               > cancel <  [ yes, with sudo ] ║──────╯▐
+     │  ╚══════════════════════════════════════════════════════════════╝══════╗▐
+     │ > Keep hours      ║ 730d_                                              ║▐
+     │                   ╚════════════════════════════════════════════════════╝▐
+     │                   values per hour, 7d to 1825d, at least as long as     ▐
+     │                   minutes                                               ▐
+     │                                                                          
+  »  │                                                                          

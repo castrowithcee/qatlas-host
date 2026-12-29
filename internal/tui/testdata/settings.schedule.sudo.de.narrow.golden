@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  Allgemein(Zeitplan)Host-Kanäle Speicher Bereiche      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzo…
-  ╔═ Zeitplan ändern ════════════════════════════ × ═╗  
+◆ Qatlas Host  v1.2.3   Zeitplan    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, …
+  ▣  │      Backup: 01:00, so, noch nicht eingerichtet  
+  ◈  │      Deployment: 03:00, so, Dauer: 2h            
+  ╔═ Zeitplan ändern ════════════════════════════ × ═╗i…
   ║ ⚠ Den Zeitplan des Hosts ändern?                 ║  
-  ║                                                  ║c…
-  ║ Das Wartungsfenster folgt dem Platz des          ║  
-  ║ Deployments innerhalb von Sekunden.              ║╗▐
-●>║ Anker: 01:00 -> 02:30                            ║║▐
-  ║ $ sudo qhost schedule set --anchor 02:30         ║╝▐
-  ║   --output json                                  ║ ▐
-  ║                                                  ║ ▐
-  ║                  > abbrechen <  [ ja, mit sudo ] ║╮▐
-  ╚══════════════════════════════════════════════════╝│▐
-            ╰─────────────────────────────────────────╯▕
-            ╭─────────────────────────────────────────╮▕
-   Tage     │ sun                                     │▕
-            ╰─────────────────────────────────────────╯▕
-                                                        
-● 1 ungespeicherte Änderung                             
-                            [ Verwerfen ]  [ speichern ]
+  ║                                                  ║╗▐
+  ║ Das Wartungsfenster folgt dem Platz des          ║║▐
+ [║ Deployments innerhalb von Sekunden.              ║╝▐
+  ║ Anker: 01:00 -> 02:30                            ║t▐
+  ║ $ sudo qhost schedule set --anchor 02:30         ║ ▐
+  ║   --output json                                  ║╮▐
+  ║                                                  ║│▐
+  ║                  > abbrechen <  [ ja, mit sudo ] ║╯▐
+  ╚══════════════════════════════════════════════════╝╮▕
+     │   Tage     │ sun                               │▕
+     │            ╰───────────────────────────────────╯▕
+     │                                                 ▕
+     │                                                 ▕
+     │                                                  
+     │● 1 ungespeicherte Änderung                       
+  »  │                      [ Verwerfen ]  [ speichern ]

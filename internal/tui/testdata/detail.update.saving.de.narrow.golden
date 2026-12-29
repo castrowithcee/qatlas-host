@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3            ⠋ Speichert und pusht nach example.test 0:03 +1
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-  Update-Regeln eines Stacks                                                    
-                                                                                
-  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
-  unverändert.                                                                  
-                                                                                
-  Speichert und pusht nach example.test … 3 s                                   
-                                                                                
-                           ╔══════════════════════════════════════════════════╗▐
-●> Modus                   ║ manuell                   ▾  vorher: automatisch ║▐
-                           ╚══════════════════════════════════════════════════╝▕
-                           automatisch aktualisiert im Wartungsfenster, manuell▕
-                           nur auf Anforderung                                 ▕
-                           ╭──────────────────────────────────────────────────╮▕
-   Obergrenze              │ patch                                          ▾ │▕
-                           ╰──────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                               ▕
-● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln          ⠋ 2 laufend
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │  Update-Regeln eines Stacks                                              
+  ▣  │                                                                          
+  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ◷  │  bleiben unverändert.                                                    
+  ▦  │                                                                          
+  ◌  │  Speichert und pusht nach example.test … 3 s                             
+ [▤] │                                                                          
+  ⚙  │                           ╔════════════════════════════════════════════╗▐
+     │●> Modus                   ║ manuell             ▾  vorher: automatisch ║▐
+     │                           ╚════════════════════════════════════════════╝▐
+     │                           automatisch aktualisiert im Wartungsfenster,  ▐
+     │                           manuell nur auf Anforderung                   ▕
+     │                           ╭────────────────────────────────────────────╮▕
+     │   Obergrenze              │ patch                                    ▾ │▕
+     │                           ╰────────────────────────────────────────────╯▕
+     │                           ╭────────────────────────────────────────────╮▕
+     │   Major-Sprung            │ direct                                   ▾ │▕
+     │                           ╰────────────────────────────────────────────╯▕
+     │                                                                         ▕
+     │                                                                          
+  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- close                                                                                                   actions • help 
-  Proposal h-0005 from ben                                                                                              
-                                                                                                                        
-  Running is off: turn on Free proposals under Settings > Host.                                                         
-  ⚠ unchecked, no computed effect, no undo                                                                              
-                                                                                                                        
-  from       ben (1001)                                                                                                 
-  submitted  10-30 18:00                                                                                                
-  expires    11-13 18:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Reason of the submitter, as written                                                                                   
-    > Restart the demo app after the config change.                                                                     
-                                                                                                                        
-  Commands of the submitter, as written                                                                                 
-     1. systemctl restart demo-app.service                                                                              
-     2. echo cleanup done                                                                                               
-     3. rm -f /var/tmp/demo-cache.tmp                                                                                   
-                                                                                                                        
-  Running is off: turn on Free proposals under Settings > Host.                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ close                                                                        actions • help 
+  ▾ ◎ Host                │  Proposal h-0005 from ben                                                                   
+        Users             │                                                                                             
+        Groups            │  Running is off: turn on Free proposals under Settings > Host.                              
+        Folders           │  ⚠ unchecked, no computed effect, no undo                                                   
+       [Proposals]        │                                                                                             
+        Changes           │  from       ben (1001)                                                                      
+        Log               │  submitted  10-30 18:00                                                                     
+        Updates           │  expires    11-13 18:00                                                                     
+        Control stations  │  state      open                                                                            
+        Services          │                                                                                             
+        Profiles          │  Reason of the submitter, as written                                                        
+  ▸ ▣ Security            │    > Restart the demo app after the config change.                                          
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  Commands of the submitter, as written                                                      
+  ▸ ▦ Software            │     1. systemctl restart demo-app.service                                                   
+  ▸ ◌ Network             │     2. echo cleanup done                                                                    
+  ▸ ▤ Deployment          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ⚙ Settings            │                                                                                             
+                          │  Running is off: turn on Free proposals under Settings > Host.                              
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

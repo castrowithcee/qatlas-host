@@ -15,7 +15,7 @@ const sshHardJSON = `{"password_authentication":"no","kbd_interactive_authentica
 
 func securityModel(t *testing.T, lang i18n.Lang, read string) (*Model, *fakeRoot) {
 	t.Helper()
-	m := newTestModel(t, lang, demoBackend(), wideWidth, 40)
+	m := newTestModel(t, lang, demoBackend(), pageWidth, 40)
 	m.euid = func() int { return 1000 }
 	f := &fakeRoot{report: appliedReport(hostchange.ActionSSHHarden)}
 	f.reports = func(argv []string) string {

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
-   Assessment   SSH   Firewall   Unusual activity  (First setup)                
-────────────────────────────────────────────────────────────────────────────────
- restore from a backup • skip • setup file • back                actions • help 
-╭─ First setup ───────────────────────────────────────────────────────────────╮ 
-│ Administrator with SSH key: demo-admin                                      │ 
-│ Login with the key tested: done                                             │ 
-│ SSH: keys only, no login as root: done                                      │ 
-│ Password of root locked: done                                               │ 
-│ SSH port (optional): 24680                                                  │ 
-│ Firewall: on (ufw)                                                          │ 
-│ Restore from a backup: open                                                 │ 
-│ Automatic security updates: switched on                                     │ 
-│ Blocking of failed logins: fail2ban                                         │ 
-│ Parts of Qatlas Host: chosen                                                │ 
-╰─────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                
-  Next step                                                                     
-                                                                                
-  Does this server replace another one? Then restore its backup first, else     
-  skip this.                                                                    
-                                                                                
-  The backup brings back accounts, data, stacks and settings.                   
+◆ Qatlas Host  v1.2.3   Security › First setup               ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ restore from a backup • skip • setup file • back          actions • help 
+  ◎  │╭─ First setup ─────────────────────────────────────────────────────────╮ 
+ [▣] ││ Administrator with SSH key: demo-admin                                │ 
+  ◈  ││ Login with the key tested: done                                       │ 
+  ◷  ││ SSH: keys only, no login as root: done                                │ 
+  ▦  ││ Password of root locked: done                                         │ 
+  ◌  ││ SSH port (optional): 24680                                            │ 
+  ▤  ││ Firewall: on (ufw)                                                    │ 
+  ⚙  ││ Restore from a backup: open                                           │ 
+     ││ Automatic security updates: switched on                               │ 
+     ││ Blocking of failed logins: fail2ban                                   │ 
+     ││ Parts of Qatlas Host: chosen                                          │ 
+     │╰───────────────────────────────────────────────────────────────────────╯ 
+     │                                                                          
+     │  Next step                                                               
+     │                                                                          
+     │  Does this server replace another one? Then restore its backup first,    
+     │  else skip this.                                                         
+     │                                                                          
+     │  The backup brings back accounts, data, stacks and settings.             
+     │                                                                          
+  »  │                                                                          

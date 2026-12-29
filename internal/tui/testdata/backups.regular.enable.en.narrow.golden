@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:00
-  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
-   Targets  (Regular backup)  Restore a host                                    
-────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                actions • help 
-  Switch on the regular backup                                                  
-                                                                                
-Choose the target the backups go to. They run at the time of the backup place   
-of the schedule. Choosing another target later moves the backups there. The     
-snapshots at the old target stay.                                               
-                                                                                
-         ╔════════════════════════════════════════════════════════════════════╗ 
-> Target ║ disk                                                             ▾ ║ 
-         ╚════════════════════════════════════════════════════════════════════╝ 
-         one of the targets of the Targets page                                 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                          [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Backups › Regular backup             ⠋ Run web-shop 0:00
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • discard                                          actions • help 
+  ◎  │  Switch on the regular backup                                            
+  ▣  │                                                                          
+ [◈] │Choose the target the backups go to. They run at the time of the backup   
+  ◷  │place of the schedule. Choosing another target later moves the backups    
+  ▦  │there. The snapshots at the old target stay.                              
+  ◌  │                                                                          
+  ▤  │         ╔══════════════════════════════════════════════════════════════╗ 
+  ⚙  │> Target ║ disk                                                       ▾ ║ 
+     │         ╚══════════════════════════════════════════════════════════════╝ 
+     │         one of the targets of the Targets page                           
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                    [ discard ]  [ save ] 

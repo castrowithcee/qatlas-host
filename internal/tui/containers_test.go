@@ -238,13 +238,13 @@ func TestContainerDetailRefreshesAndNamesOnly(t *testing.T) {
 	if b.called("container") != reads+1 {
 		t.Errorf("the open detail was not read again")
 	}
-	// Esc closes the detail, a second esc leads to the sub-tab line and stays in the area.
+	// Esc closes the detail, a second esc leads to the sidebar and stays in the area.
 	send(m, "esc")
 	if m.ctv.open || m.area != areaContainers {
 		t.Fatalf("open %v, area %s", m.ctv.open, m.area)
 	}
 	send(m, "esc")
-	if m.area != areaContainers || m.focus() != kittui.ZoneSubtabs {
+	if m.area != areaContainers || m.focus() != kittui.ZoneSidebar {
 		t.Fatalf("area %s, zone %s", m.area, m.focus())
 	}
 }

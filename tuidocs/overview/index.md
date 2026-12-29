@@ -6,7 +6,7 @@ screens: [overview, overview/overview]
 ---
 # Overview
 
-The first area and the start screen of the interface, with the sub-tabs Overview and Proposals. The name Proposals carries the number of open proposals. It shows how the host is doing and starts nothing itself: every card and line only leads to where it belongs.
+The first area and the start screen of the interface, with the pages Overview and Proposals. The name Proposals carries the number of open proposals. It shows how the host is doing and starts nothing itself: every card and line only leads to where it belongs.
 
 The screen has one section per area that has something to show, each under the title of the area, in the order of the areas: Host, Monitoring and, while it is switched on, Deployment. Deployment has no section while it is switched off. An area that gains something to show joins the screen in its place. From top to bottom:
 
@@ -26,6 +26,6 @@ The groups of the sections:
 
 A small terminal gives up groups in a fixed order, whichever section they belong to: first the recent runs, then the services, then the cards and the host lines. The load, a change that waits for confirmation and attention stay the longest, and a section whose groups are all given up loses its title too.
 
-- {enter} on a card or line opens the page of its area. The lines on proposals open Overview > Proposals. On a stack or a run it opens the stack detail. {back} leads from there to the overview again, on the same line, and in an area that you opened from a card at the point where it would lead to the tab line. Changing the area in any other way forgets where you came from.
-- {up}, {down}, {left}, {right}, {first} and {last} move the selection, which is marked with ">" and a frame. {up} on the first line leads to the sub-tab line, and {down} leads from the tab line over it to the content. A click on a card or line opens it.
+- {enter} on a card or line opens the page of its area. The lines on proposals open Overview > Proposals. On a stack or a run it opens the stack detail. {back} leads from there to the overview again, on the same line, and in an area that you opened from a card at the point where it would lead to the sidebar. Changing the area in any other way forgets where you came from.
+- {up}, {down}, {left}, {right}, {first} and {last} move the selection, which is marked with ">" and a frame. {up} on the first line leads to the sidebar, and {next} or {enter} on the page shown leads back into the content. A click on a card or line opens it.
 - {reload} reads the service again, {menu} switches the area.

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Set a credential                                                                                                      
-                                                                                                                        
-                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Credential    │ registry login                                                                                    ▾ │ 
-                ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Registry host │ Registry.Example.test:5000                                                                          │ 
-                ╰─────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Registry user │ alice                                                                                               │ 
-                ╰───────────╔═ Set a credential ═══════════════════════════════════════ × ═╗──────────────────────────╯ 
-                ╔═══════════║ ⚠ Store the credential registry.registry.example.test-5000?  ║══════════════════════════╗ 
-> Token         ║ ••••••••••║                                                              ║                          ║ 
-                ╚═══════════║ The service stores the value and never shows it again. A     ║══════════════════════════╝ 
-                hidden: the ║ credential of that name is replaced.                         ║                            
-                            ║ $ sudo qhost credential set --output json --                 ║                            
-                            ║   registry.registry.example.test-5000                        ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Set a credential                                                                           
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Credential    │ registry login                                                         ▾ │ 
+  ▸ ▦ Software            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │  Registry host │ Registry.Example.test:5000                                               │ 
+        Stacks            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+        Changes           │                ╭──────────────────────────────────────────────────────────────────────────╮ 
+        Runs              │  Registry user │ alice                                                                    │ 
+        Containers        │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+        Proposals         │                ╔══════════════════════════════════════════════════════════════════════════╗ 
+       [Credentials]      │>╔═ Set a credential ═══════════════════════════════════════ × ═╗                          ║ 
+        Maintenance wind… │ ║ ⚠ Store the credential registry.registry.example.test-5000?  ║══════════════════════════╝ 
+        Notifications     │ ║                                                              ║                            
+        Webhooks          │ ║ The service stores the value and never shows it again. A     ║                            
+        Backups           │ ║ credential of that name is replaced.                         ║                            
+        Limits            │ ║ $ sudo qhost credential set --output json --                 ║                            
+  ▸ ⚙ Settings            │ ║   registry.registry.example.test-5000                        ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

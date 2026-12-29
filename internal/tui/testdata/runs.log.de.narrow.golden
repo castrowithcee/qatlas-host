@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  Stacks Änderungen(Läufe)Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- Log speichern • Suchen • Zurück       Aktionen • Hilfe 
-  demo-stack      erfolgreich  20261030T140200Z-0000000c
-  step backup                                          ▕
-  info backup 20261030T140100Z-0123abcd, 12.0 MiB      ▕
-  step deploy                                          ▐
-  info pull example/app:1.4.2                          ▐
-  info up -d finished                                  ▐
-  step verify                                          ▐
-  info all services healthy                            ▐
-[ mitlaufend ]  [ Suchen ]              Zeilen 3-9 von 9
+◆ Qatlas Host  v1.2.3   Läufe       ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ Log speichern • Zurück          Aktionen • Hilfe 
+  ◎  │  demo-stack                                      
+  ▣  │  step check                                      
+  ◈  │  info compose file is valid                      
+  ◷  │  step backup                                     
+  ▦  │  info backup 20261030T140100Z-0123abcd, 12.0 MiB 
+  ◌  │  step deploy                                     
+ [▤] │  info pull example/app:1.4.2                     
+  ⚙  │  info up -d finished                             
+     │  step verify                                     
+     │  info all services healthy                       
+  »  │[ mitlaufend ]  [ Suchen ]        Zeilen 1-9 von 9

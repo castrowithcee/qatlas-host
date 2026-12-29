@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche                                                             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Tresor ändern                                                                                                         
-                                                                                                                        
-                         ╔════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Ändern                 ║ streng an: nur ein Mensch öffnet ihn                                                     ▾ ║ 
-                         ╚════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                         jede Änderung fragt die Passphrase ab. Passphrase und Wiederherstellungsschlüssel werden nicht 
-                         auf dem Server gespeichert                                                                     
-                         ╭────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Passphrase             │ leer                                                                                       │ 
-                         ╰────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                         ╭────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Neue Passphrase        │ leer                                                                                       │ 
-                         ╰────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                         ╭────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Passphrase wiederholen │ leer                                                                                       │ 
-                         ╰────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Tresor ändern                                                                              
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                         ╔═════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Überwachung         │> Ändern                 ║ streng an: nur ein Mensch öffnet ihn                          ▾ ║ 
+  ▸ ▦ Software            │                         ╚═════════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Netzwerk            │                         jede Änderung fragt die Passphrase ab. Passphrase und               
+  ▸ ▤ Deployment          │                         Wiederherstellungsschlüssel werden nicht auf dem Server gespeichert 
+  ▾ ⚙ Einstellungen       │                         ╭─────────────────────────────────────────────────────────────────╮ 
+        Allgemein         │  Passphrase             │ leer                                                            │ 
+        Zeitplan          │                         ╰─────────────────────────────────────────────────────────────────╯ 
+       [Host-Kanäle]      │                         ╭─────────────────────────────────────────────────────────────────╮ 
+        Speicher          │  Neue Passphrase        │ leer                                                            │ 
+        Bereiche          │                         ╰─────────────────────────────────────────────────────────────────╯ 
+                          │                         ╭─────────────────────────────────────────────────────────────────╮ 
+                          │  Passphrase wiederholen │ leer                                                            │ 
+                          │                         ╰─────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

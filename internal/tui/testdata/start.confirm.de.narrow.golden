@@ -1,20 +1,20 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-  ╔═ start ══════════════════════════════════════ × ═╗e 
-  ║ ⚠ mail-relay starten (start)?                    ║E 
-  ║                                                  ║─ 
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ╔═ start ══════════════════════════════════════ × ═╗─ 
+  ║ ⚠ mail-relay starten (start)?                    ║… 
+  ║                                                  ║… 
   ║ Startet die Container des Stacks, hebt die       ║… 
-> ║ Markierung „gestoppt“ auf und prüft den Stack.   ║  
-  ║ Fehlende Container werden aus dem letzten        ║  
+  ║ Markierung „gestoppt“ auf und prüft den Stack.   ║… 
+ [║ Fehlende Container werden aus dem letzten        ║… 
   ║ Rollout angelegt, ohne Update und ohne Backup.   ║… 
   ║ Ein nie ausgerollter Stack braucht ein deploy.   ║  
-  ║                                                  ║… 
+  ║                                                  ║  
   ║                 > abbrechen <  [ ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

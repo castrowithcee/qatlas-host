@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      NAME               STATE       IMAGE                     UPTIME  RESTARTS 
-      ──╔═ restart ════════════════════════════════════════════════ × ═╗─────── 
-  ▾ ■ fo║ ⚠ Restart container example-cache (single container)?        ║        
-      le║                                                              ║        
-      le║ Stops the container as stop does, starts it again and waits  ║        
-  ▾ ■ fo║ up to a minute until it runs and, if it has a health check,  ║        
-      wi║ is healthy. Whatever it serves is unavailable meanwhile.     ║4       
-  ▾ ■ ow║ State: ok (running)                                          ║        
-      de║ $ sudo qhost container restart --yes --output json --        ║        
-      de║   feedfacecafe                                               ║        
-  ▾ ■ si║                                                              ║        
->     ex║                               > cancel <  [ yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ▾ ■ foreign project legacy-blog (2)                                     
+  ◷  │  ╔═ restart ════════════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Restart container example-cache (single container)?        ║        
+  ◌  │  ║                                                              ║r] (1)  
+ [▤] │  ║ Stops the container as stop does, starts it again and waits  ║4       
+  ⚙  │  ║ up to a minute until it runs and, if it has a health check,  ║        
+     │  ║ is healthy. Whatever it serves is unavailable meanwhile.     ║        
+     │  ║ State: ok (running)                                          ║        
+     │  ║ $ sudo qhost container restart --yes --output json --        ║        
+     │> ║   feedfacecafe                                               ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

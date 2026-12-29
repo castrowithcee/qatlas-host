@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Gruppe des Hosts                                                                                                      
-                                                                                                                        
-Eine Gruppe ordnet nur die Liste dieser Leitstelle. Sie geht nie an den Host und gibt niemandem ein Recht. Eine Gruppe  
-besteht, solange ihr ein Host zugeordnet ist.                                                                           
-                                                                                                                        
-                        ╔═════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Gruppe                ║ keine Gruppe                                                                              ▾ ║ 
-                        ╚═════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                        Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.                                          
-                        ╭─────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Name der neuen Gruppe │ leer                                                                                        │ 
-                        ╰─────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Gruppe des Hosts                                                                           
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │Eine Gruppe ordnet nur die Liste dieser Leitstelle. Sie geht nie an den Host und gibt        
+  ▸ ◷ Überwachung         │niemandem ein Recht. Eine Gruppe besteht, solange ihr ein Host zugeordnet ist.               
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                        ╔══════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Gruppe                ║ keine Gruppe                                                   ▾ ║ 
+    ⌖[Leitstelle]         │                        ╚══════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Einstellungen       │                        Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.               
+                          │                        ╭──────────────────────────────────────────────────────────────────╮ 
+                          │  Name der neuen Gruppe │ leer                                                             │ 
+                          │                        ╰──────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Log speichern • Menü • Zurück        Aktionen • Hilfe 
-  demo-stack                                                                                              alle Container
-  demo-stack-app-1 app started on port 8080                                                                             
-  demo-stack-db-1  database system is ready                                                                             
-  demo-stack-app-1 GET /health 200                                                                                      
-  demo-stack-db-1  checkpoint complete                                                                                  
-  demo-stack-app-1 token is ***                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]           Zeilen 1-5 von 5
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Zurück    Aktionen • Hilfe 
+  ▸ ◎ Host                │  demo-stack                                                                   alle Container
+  ▸ ▣ Sicherheit          │  demo-stack-app-1 app started on port 8080                                                  
+  ▸ ◈ Backups             │  demo-stack-db-1  database system is ready                                                  
+  ▸ ◷ Überwachung         │  demo-stack-app-1 GET /health 200                                                           
+  ▸ ▦ Software            │  demo-stack-db-1  checkpoint complete                                                       
+  ▸ ◌ Netzwerk            │  demo-stack-app-1 token is ***                                                              
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │                                                                                             
+         [Übersicht]      │                                                                                             
+          Update-Regeln   │                                                                                             
+          Backup          │                                                                                             
+          Compose         │                                                                                             
+          Prüfung         │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-5 von 5

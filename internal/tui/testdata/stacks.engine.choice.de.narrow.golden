@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-  Stack-Ordner hinzufügen                                                       
-                                                                                
-         ╔════════════════════════════════════════════════════════════════════╗ 
-> Engine ║ rootless:alice (hier laufen 2 Container des Ordners)             ▾ ║ 
-         ╚════════════════════════════════════════════════════════════════════╝ 
-         vorgewählt ist die Engine, in der Container des Ordners laufen. Für    
-         eine andere wird der Ordner neu geprüft                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                   [ Verwerfen ]  [ speichern ] 
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                 ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │  Stack-Ordner hinzufügen                                                 
+  ▣  │                                                                          
+  ◈  │         ╔══════════════════════════════════════════════════════════════╗ 
+  ◷  │> Engine ║ rootless:alice (hier laufen 2 Container des Ordners)       ▾ ║ 
+  ▦  │         ╚══════════════════════════════════════════════════════════════╝ 
+  ◌  │         vorgewählt ist die Engine, in der Container des Ordners laufen.  
+ [▤] │         Für eine andere wird der Ordner neu geprüft                      
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                             [ Verwerfen ]  [ speichern ] 

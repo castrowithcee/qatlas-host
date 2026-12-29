@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                             ⠋ Run web-shop 19:00:30  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- commit • all ready • folder • files • search • tick • menu • reload • quit • back                       actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ✗ Not every folder gives its changes.                                                                            │
-│     The changes of /srv/local-example could not be read: cannot open the repository                                  │
-│     [ reload (R) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-      STACK                        FOLDER               FILES  STATE                                                    
-      ──────────────────────────────────────────────────────────────────────                                            
-> [x] ▾ demo-stack                 /srv/stacks-example  2      ready                                                    
-  [x]     demo-stack/.env                                      modified                                                 
-  [x]     demo-stack/compose.yaml                              modified                                                 
-  [ ] ▸ mail-relay                 /srv/stacks-example  1      ready                                                    
-  [ ] ▸ shop, shop-worker          /srv/stacks-example  1      ready                                                    
-  [ ] ▸ wiki                       /srv/stacks-example  1      run under way                                            
-  [ ] ▸ Other files                /srv/stacks-example  1      ready                                                    
-                                                                                                                        
-╭─ demo-stack ───────────────────────────────────────────────────────────────────────────────────────────────── ready ─╮
-│ /srv/stacks-example                                                                                                  │
-│ + commits these files as one commit, pushes it where the folder has a remote, and rolls the stack out.               │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ commit • all ready • folder • files • search • tick • menu • reload • back • actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ✗ Not every folder gives its changes.                                                 │
+  ▸ ◈ Backups             ││     The changes of /srv/local-example could not be read: cannot open the repository       │
+  ▸ ◷ Monitoring          ││     [ reload (R) ]                                                                        │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │      STACK                        FOLDER               FILES  STATE                         
+  ▾ ▤ Deployment          │      ──────────────────────────────────────────────────────────────────────                 
+        Stacks            │> [x] ▾ demo-stack                 /srv/stacks-example  2      ready                         
+       [Changes]          │  [x]     demo-stack/.env                                      modified                      
+        Runs              │  [x]     demo-stack/compose.yaml                              modified                      
+        Containers        │  [ ] ▸ mail-relay                 /srv/stacks-example  1      ready                         
+        Proposals         │  [ ] ▸ shop, shop-worker          /srv/stacks-example  1      ready                         
+        Credentials       │  [ ] ▸ wiki                       /srv/stacks-example  1      run under way                 
+        Maintenance wind… │  [ ] ▸ Other files                /srv/stacks-example  1      ready                         
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │╭─ demo-stack ────────────────────────────────────────────────────────────────────── ready ─╮
+        Limits            ││ /srv/stacks-example                                                                       │
+  ▸ ⚙ Settings            ││ + commits these files as one commit, pushes it where the folder has a remote, and rolls   │
+                          ││ the stack out.                                                                            │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

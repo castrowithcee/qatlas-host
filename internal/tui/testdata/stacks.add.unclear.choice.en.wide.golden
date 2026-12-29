@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- toggle • discard                                                                                        actions • help 
-  Choose unclear files                                                                                                  
-                                                                                                                        
-                ╔═════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Files to take ║ >[x] demo/acme.json (writable-file)  [ ] demo/secrets/db.txt (secrets-file)                         ║ 
-                ╚═════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                space ticks a file. Ticked files go into the first commit, the others stay out                          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ toggle • discard                                                             actions • help 
+  ▸ ◎ Host                │  Choose unclear files                                                                       
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                ╔══════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Monitoring          │> Files to take ║ >[x] demo/acme.json (writable-file)                                      ║ 
+  ▸ ▦ Software            │                ║  [ ] demo/secrets/db.txt (secrets-file)                                  ║ 
+  ▸ ◌ Network             │                ╚══════════════════════════════════════════════════════════════════════════╝ 
+  ▾ ▤ Deployment          │                space ticks a file. Ticked files go into the first commit, the others stay   
+       [Stacks]           │                out                                                                          
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

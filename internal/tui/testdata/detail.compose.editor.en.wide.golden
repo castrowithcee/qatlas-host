@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   Update rules   Backup   ▸Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add • edit • remove • move up • move down • done                                                        actions • help 
-  Compose files                                                                                                         
-  A later file overrides an earlier one, and K and J change the order.                                                  
-                                                                                                                        
-  FILE                                                                                                                  
-  ─────────────────                                                                                                     
-> compose.yaml                                                                                                          
-  compose.prod.yaml                                                                                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add • edit • remove • move up • move down • done                             actions • help 
+  ▸ ◎ Host                │  Compose files                                                                              
+  ▸ ▣ Security            │  A later file overrides an earlier one, and K and J change the order.                       
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  FILE                                                                                       
+  ▸ ▦ Software            │  ─────────────────                                                                          
+  ▸ ◌ Network             │> compose.yaml                                                                               
+  ▾ ▤ Deployment          │  compose.prod.yaml                                                                          
+        Stacks            │                                                                                             
+          Overview        │                                                                                             
+          Update rules    │                                                                                             
+          Backup          │                                                                                             
+         [Compose]        │                                                                                             
+          Check           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

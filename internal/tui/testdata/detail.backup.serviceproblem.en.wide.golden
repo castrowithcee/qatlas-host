@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   Update rules   ▸Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- toggle • discard                                                                                        actions • help 
-  Backup of a stack                                                                                                     
-                                                                                                                        
-  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.                               
-                                                                                                                        
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Backups for this stack │ on                                                                                      ▾ │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Data directories       │ data/db                                                                                   │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╔═══════════════════════════════════════════════════════════════════════════════════════════╗ 
- > Volumes                ║ >[x] app-data  [x] old-volume (!)  [ ] db-data                                            ║ 
-                          ╚═══════════════════════════════════════════════════════════════════════════════════════════╝ 
-                          (!) is saved but not in the compose files. Space ticks                                        
-                          [!] the service refused the request: stack settings: backup.volumes[1]: "old volume" is not a 
-                          volume name: Correct the field.                                                               
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Command                │ pg_dump, --clean                                                                          │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Other database         │ none: files as they are                                                                 ▾ │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-●  Keep (number)          │ 4                                                                                  was: 3 │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Maximum age (days)     │ 30                                                                                        │ 
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● 1 unsaved change                                                                                 [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ toggle • discard                                                             actions • help 
+  ▸ ◎ Host                │  Backup of a stack                                                                          
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮ 
+  ▸ ◌ Network             │   Backups for this stack │ on                                                           ▾ │ 
+  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯ 
+        Stacks            │                          ╭────────────────────────────────────────────────────────────────╮ 
+          Overview        │   Data directories       │ data/db                                                        │ 
+          Update rules    │                          ╰────────────────────────────────────────────────────────────────╯ 
+         [Backup]         │                          ╔════════════════════════════════════════════════════════════════╗ 
+          Compose         │ > Volumes                ║ >[x] app-data  [x] old-volume (!)  [ ] db-data                 ║ 
+          Check           │                          ╚════════════════════════════════════════════════════════════════╝ 
+        Changes           │                          (!) is saved but not in the compose files. Space ticks             
+        Runs              │                          [!] the service refused the request: stack settings:               
+        Containers        │                          backup.volumes[1]: "old volume" is not a volume name: Correct the  
+        Proposals         │                          field.                                                             
+        Credentials       │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Maintenance wind… │   Command                │ pg_dump, --clean                                               │ 
+        Notifications     │                          ╰────────────────────────────────────────────────────────────────╯ 
+        Webhooks          │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Backups           │   Other database         │ none: files as they are                                      ▾ │ 
+        Limits            │                          ╰────────────────────────────────────────────────────────────────╯ 
+  ▸ ⚙ Settings            │                          ╭────────────────────────────────────────────────────────────────╮ 
+                          │●  Keep (number)          │ 4                                                       was: 3 │ 
+                          │                          ╰────────────────────────────────────────────────────────────────╯ 
+                          │                          ╭────────────────────────────────────────────────────────────────╮ 
+                          │   Maximum age (days)     │ 30                                                             │ 
+                          │                          ╰────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]

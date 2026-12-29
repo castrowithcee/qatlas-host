@@ -398,13 +398,13 @@ func TestLogKeys(t *testing.T) {
 	if m.log.view.Query() != "" || !m.log.open {
 		t.Fatal("esc did not clear the search first")
 	}
-	// Esc leaves the log, then leads to the sub-tab line.
+	// Esc leaves the log, then leads to the sidebar.
 	press(m, "esc")
 	if m.log.open || m.area != areaRuns {
 		t.Fatalf("open %v, area %s", m.log.open, m.area)
 	}
 	press(m, "esc")
-	if m.area != areaRuns || m.focus() != kittui.ZoneSubtabs {
+	if m.area != areaRuns || m.focus() != kittui.ZoneSidebar {
 		t.Fatalf("area %s, zone %s", m.area, m.focus())
 	}
 	send(m, "go:runs", "enter")
@@ -515,7 +515,7 @@ func TestDetailSectionsStandInClosedPanelsAndTheOffsetFollowsTheScroll(t *testin
 	}
 	// The wheel takes the whole area, a border row included.
 	send(m, "home")
-	wheelAt(m, 10, 6, tea.MouseWheelDown)
+	wheelAt(m, 40, 6, tea.MouseWheelDown)
 	if top := offsetOf(m, &m.detail.scroll); top != kittui.WheelTextLines {
 		t.Fatalf("wheel moved to %d", top)
 	}

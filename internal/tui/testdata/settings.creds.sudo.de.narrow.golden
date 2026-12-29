@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+3 Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen +3›
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-  Zugangsdaten setzen                                                           
-        ╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗        
-        ║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║──────╮ 
-  Zugang║   speichern?                                                 ║    ▾ │ 
-        ║                                                              ║──────╯ 
-        ║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║──────╮ 
-  Regist║ Zugangsdaten gleichen Namens werden ersetzt.                 ║      │ 
-        ║ $ sudo qhost credential set --output json --                 ║──────╯ 
-        ║   registry.registry.example.test-5000                        ║──────╮ 
-  Regist║                                                              ║      │ 
-        ║                              > abbrechen <  [ ja, mit sudo ] ║──────╯ 
-        ╚══════════════════════════════════════════════════════════════╝══════╗ 
-> Token             ║ ••••••••••••••••••••••••_                               ║ 
-                    ╚═════════════════════════════════════════════════════════╝ 
-                    verborgen: das Registry-Token oder das GitHub-Token         
-                                                                                
-                                                                                
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten           ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │  Zugangsdaten setzen                                                     
+  ▣  │                                                                          
+  ◈  │                    ╭───────────────────────────────────────────────────╮ 
+  ◷  │  ╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗    ▾ │ 
+  ▦  │  ║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║──────╯ 
+  ◌  │  ║   speichern?                                                 ║──────╮ 
+ [▤] │  ║                                                              ║      │ 
+  ⚙  │  ║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║──────╯ 
+     │  ║ Zugangsdaten gleichen Namens werden ersetzt.                 ║──────╮ 
+     │  ║ $ sudo qhost credential set --output json --                 ║      │ 
+     │  ║   registry.registry.example.test-5000                        ║──────╯ 
+     │  ║                                                              ║══════╗ 
+     │> ║                              > abbrechen <  [ ja, mit sudo ] ║      ║ 
+     │  ╚══════════════════════════════════════════════════════════════╝══════╝ 
+     │                    verborgen: das Registry-Token oder das GitHub-Token   
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

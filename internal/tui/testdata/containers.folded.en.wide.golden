@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- adopt • details • search • log • start • stop • restart • adopt several • menu • reload • quit • back • actions • help 
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                   
-      ───────────────────────────────────────────────────────────────────────────────────────────────                   
-> ▸ ■ foreign project legacy-blog (2)                                                                                   
-  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                                                
-      wiki-app-1         restarting  example.invalid/wiki:1     -       14        -                                     
-  ▾ ■ own stack demo-stack (2)                                                                                          
-      demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0         0                                     
-      demo-stack-db-1    unhealthy   example.invalid/db:16      1m      2         2                                     
-  ▾ ■ single containers (1)                                                                                             
-      example-cache      ok          example.invalid/cache:7    45s     0         -                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ adopt • details • search • log • start • stop • restart • back               actions • help 
+  ▸ ◎ Host                │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │> ▸ ■ foreign project legacy-blog (2)                                                        
+  ▸ ◷ Monitoring          │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+  ▸ ▦ Software            │      wiki-app-1         restarting  example.invalid…  -       14        -                   
+  ▸ ◌ Network             │  ▾ ■ own stack demo-stack (2)                                                               
+  ▾ ▤ Deployment          │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
+        Stacks            │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
+        Changes           │  ▾ ■ single containers (1)                                                                  
+        Runs              │      example-cache      ok          example.invalid…  45s     0         -                   
+       [Containers]       │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

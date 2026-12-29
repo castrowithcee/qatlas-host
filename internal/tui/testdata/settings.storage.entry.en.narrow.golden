@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network Deployment[Settings]  
-   General   Schedule   Host channels  (Storage)  Areas 
-────────────────────────────────────────────────────────
-                                         actions • help 
+◆ Qatlas Host  v1.2.3   Storage      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  SERVICE                NAME  SIZE  RETENTION    
+  ▣  │  ─────────────────────────────────────────────── 
   ╔═ Stored data ════════════════════════════════ × ═╗  
-  ║ What this store holds and how long it keeps it.  ║─ 
-> ║                                                  ║  
-  ║ Service       Host                               ║s 
+  ║ What this store holds and how long it keeps it.  ║s 
+  ║                                                  ║  
+  ║ Service       Host                               ║  
   ║ Name          Usage history                      ║  
-  ║ Size          3.0 MiB                            ║  
+ [║ Size          3.0 MiB                            ║  
   ║ Oldest entry  2026-10-02 03:04                   ║  
   ║ Retention     365d                               ║  
   ║               1000 entries                       ║  
@@ -16,9 +16,9 @@
   ║                                                  ║  
   ║                          > close <  [ clean up ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

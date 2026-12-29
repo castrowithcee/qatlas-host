@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Targets)  Regular backup   Restore a host                                                                            
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- discard                                                                                                 actions • help 
-  Key of the repository of old                                                                                          
-                                                                                                                        
-Type the key of the backups you saved when the repository was made. Qatlas Host opens the repository with it, keeps it  
-encrypted on this host and never shows it here. If it does not fit, nothing is set up.                                  
-                                                                                                                        
-      ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Key ║ _                                                                                                             ║ 
-      ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-      the key with all its groups and dashes                                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◎ Host                │  Key of the repository of old                                                               
+  ▸ ▣ Security            │                                                                                             
+  ▾ ◈ Backups             │Type the key of the backups you saved when the repository was made. Qatlas Host opens the    
+       [Targets]          │repository with it, keeps it encrypted on this host and never shows it here. If it does not  
+        Regular backup    │fit, nothing is set up.                                                                      
+        Restore a host    │                                                                                             
+  ▸ ◷ Monitoring          │      ╔════════════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▦ Software            │> Key ║ _                                                                                  ║ 
+  ▸ ◌ Network             │      ╚════════════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ▤ Deployment          │      the key with all its groups and dashes                                                 
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

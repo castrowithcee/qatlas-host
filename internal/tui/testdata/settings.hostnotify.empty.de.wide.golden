@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche                                                             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- hinzufügen • Tresor • ändern • Test senden • entfernen • Menü • Neu laden • Beenden • Zurück          Aktionen • Hilfe 
-    Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem Neustart selbst.              
-  Keine Benachrichtigungskanäle. n legt einen an.                                                                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ hinzufügen • Tresor • ändern • Test senden • entfernen • Menü • Zurück     Aktionen • Hilfe 
+  ▸ ◎ Host                │    Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem    
+  ▸ ▣ Sicherheit          │    Neustart selbst.                                                                         
+  ▸ ◈ Backups             │  Keine Benachrichtigungskanäle. n legt einen an.                                            
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▾ ⚙ Einstellungen       │                                                                                             
+        Allgemein         │                                                                                             
+        Zeitplan          │                                                                                             
+       [Host-Kanäle]      │                                                                                             
+        Speicher          │                                                                                             
+        Bereiche          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

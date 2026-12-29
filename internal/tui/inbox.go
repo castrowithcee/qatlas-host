@@ -17,7 +17,7 @@ import (
 // area: a proposal of a deploy service in the view of Deployment > Proposals, one of the host in the sheet of
 // Host > Proposals with the keys of its list.
 
-// areaInbox is the screen of the sub-tab Proposals of the Overview.
+// areaInbox is the screen of the page Proposals of the Overview.
 const areaInbox kittui.AreaID = "inbox"
 
 // formPropFilter is the choice of what the page of all proposals shows.

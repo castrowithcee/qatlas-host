@@ -226,7 +226,7 @@ func (m *Model) openKeyPage(dir string) tea.Cmd {
 	m.enter(areaStacks)
 	s.keyOpen, s.keyFor, s.key, s.noKey = true, dir, part{}, false
 	m.openForm(m.keyPageForm())
-	m.setZone(kittui.ZoneTabs)
+	m.setZone(kittui.ZoneSidebar)
 	return m.loadKey()
 }
 

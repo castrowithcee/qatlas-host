@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  stack promote                                                                                                  p-0020 
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 15:00                                                                                                
-  expires    11-13 15:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    stack: demo                                                                                                         
-    source: mail-relay                                                                                                  
-    reason: release the tested version                                                                                  
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The versions are read from the commit 89abcdef0123456789abcdef0123456789abcdef that the source mail-relay deployed  
-    last, not from its working copy. If it deploys another commit before the approval runs, nothing is applied.         
-    APP_VERSION: 1.4.2 -> 1.5.0                                                                                         
-    The image fingerprints are not compared (setting promote.compare_images is off).                                    
-    Stack demo: a run starts that sets these versions. The new images are pulled first while the stack keeps running. A 
-    stack with backup rules is then stopped and its data backed up, which takes it offline for that time. All versions  
-    are committed to its .env in one commit and pushed, the stack is started and checked. If a step fails, the run is   
-    rolled back and the data restored from the backup of the run.                                                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  stack promote                                                                       p-0020 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ana (1001)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-30 15:00                                                                     
+  ▸ ▦ Software            │  expires    11-13 15:00                                                                     
+  ▸ ◌ Network             │  state      open                                                                            
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Proposed                                                                                   
+        Changes           │    stack: demo                                                                              
+        Runs              │    source: mail-relay                                                                       
+        Containers        │    reason: release the tested version                                                       
+       [Proposals]        │                                                                                             
+        Credentials       │  Effect if applied now                                                                      
+        Maintenance wind… │    The versions are read from the commit 89abcdef0123456789abcdef0123456789abcdef that the  
+        Notifications     │    source mail-relay deployed last, not from its working copy. If it deploys another commit 
+        Webhooks          │    before the approval runs, nothing is applied.                                            
+        Backups           │    APP_VERSION: 1.4.2 -> 1.5.0                                                              
+        Limits            │    The image fingerprints are not compared (setting promote.compare_images is off).         
+  ▸ ⚙ Settings            │    Stack demo: a run starts that sets these versions. The new images are pulled first while 
+                          │    the stack keeps running. A stack with backup rules is then stopped and its data backed   
+                          │    up, which takes it offline for that time. All versions are committed to its .env in one  
+                          │    commit and pushed, the stack is started and checked. If a step fails, the run is rolled  
+                          │    back and the data restored from the backup of the run.                                   
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -47,11 +47,11 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 	if !m.areaHidden(areaProposals) {
 		t.Error("the proposals of the stacks are shown")
 	}
-	// The arrow keys follow the areas that are shown.
-	m.setZone(kittui.ZoneTabs)
-	send(m, "right")
+	// The sidebar holds the areas that are shown.
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "down", "down", "enter")
 	if m.area != areaSystem {
-		t.Fatalf("right opens %q", m.area)
+		t.Fatalf("the area below opens %q", m.area)
 	}
 	screen := m.render()
 	for _, hidden := range []string{"Deployment", "Stacks", "Runs", "Containers", "Credentials", "Webhooks", "Maintenance window"} {

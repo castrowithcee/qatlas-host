@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- with a remote • cancel • yes, do it                                                                     actions • help 
-  ⚠ Start a git repository in /srv/files-example and take it over?                                                     ▐
-                                                                                                                       ▐
-  Yes looks at the folder once more and makes the changes listed below only if its list is unchanged. The folder       ▐
-  belongs to the engine rootless:alice. Containers of these stacks already run, so deploying would create duplicate    ▐
-  containers and take their ports twice. Qatlas Host only warns.                                                       ▐
-                                                                                                                       ▐
-    folder: /srv/files-example                                                                                         ▐
-    case: files (files without a repository: a first commit takes the listed files)                                    ▐
-    engine: rootless:alice                                                                                             ▐
-    owner: root, group: root, mode: 0755                                                                               ▐
-    the service can write it: no                                                                                       ▐
-    permissions are set: yes                                                                                           ▐
-                                                                                                                       ▐
-  Files of the first commit (2)                                                                                        ▐
-    demo/.env                                                                                                          ▐
-    demo/compose.yaml                                                                                                  ▐
-                                                                                                                       ▐
-  Left out (2), not needed by the stacks, kept out of git by .gitignore                                                ▐
-    demo/data: bind-mount (stack demo)                                                                                 ▐
-    demo/notes.txt: not-referenced                                                                                     ▐
-                                                                                                                       ▐
-  Stacks (1)                                                                                                           ▐
-    demo (folder demo)                                                                                                 ▐
-      works: deploy                                                                                                    ▐
-      does not work: backup                                                                                            ▐
-      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                         ▐
-      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                           ▐
-      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the engine system              ▐
-                                                                                                                       ▐
-  Changes after yes                                                                                                    ▐
-    A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a▐
-    local stack folder.                                                                                                ▐
-    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and the first commit holds it. ▐
-    No other file in the folder is written.                                                                            ▐
-    3 paths get the group of the service account with group write; the owner stays                                     ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ with a remote • cancel • yes, do it                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Start a git repository in /srv/files-example and take it over?                          ▐
+  ▸ ▣ Security            │                                                                                            ▐
+  ▸ ◈ Backups             │  Yes looks at the folder once more and makes the changes listed below only if its list is  ▐
+  ▸ ◷ Monitoring          │  unchanged. The folder belongs to the engine rootless:alice. Containers of these stacks    ▐
+  ▸ ▦ Software            │  already run, so deploying would create duplicate containers and take their ports twice.   ▐
+  ▸ ◌ Network             │  Qatlas Host only warns.                                                                   ▐
+  ▾ ▤ Deployment          │                                                                                            ▐
+       [Stacks]           │    folder: /srv/files-example                                                              ▐
+        Changes           │    case: files (files without a repository: a first commit takes the listed files)         ▐
+        Runs              │    engine: rootless:alice                                                                  ▐
+        Containers        │    owner: root, group: root, mode: 0755                                                    ▐
+        Proposals         │    the service can write it: no                                                            ▐
+        Credentials       │    permissions are set: yes                                                                ▐
+        Maintenance wind… │                                                                                            ▐
+        Notifications     │  Files of the first commit (2)                                                             ▐
+        Webhooks          │    demo/.env                                                                               ▐
+        Backups           │    demo/compose.yaml                                                                       ▐
+        Limits            │                                                                                            ▐
+  ▸ ⚙ Settings            │  Left out (2), not needed by the stacks, kept out of git by .gitignore                     ▐
+                          │    demo/data: bind-mount (stack demo)                                                      ▐
+                          │    demo/notes.txt: not-referenced                                                          ▐
+                          │                                                                                            ▐
+                          │  Stacks (1)                                                                                ▐
+                          │    demo (folder demo)                                                                      ▐
+                          │      works: deploy                                                                         ▐
+                          │      does not work: backup                                                                 ▐
+                          │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▐
+                          │      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env▐
+                          │      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the ▐
+                          │      engine system                                                                         ▐
+                          │                                                                                            ▐
+                          │  Changes after yes                                                                         ▐
+                          │    A git repository is started with branch main and a first commit of the listed files as  ▐
+                          │    qhost. It is taken over as a local stack folder.                                        ▐
+                          │    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and ▐
+                          │    the first commit holds it. No other file in the folder is written.                      ▐
+  « Collapse              │    3 paths get the group of the service account with group write; the owner stays          ▕

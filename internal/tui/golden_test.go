@@ -41,6 +41,8 @@ func TestMain(m *testing.M) {
 const (
 	narrowWidth = 56
 	wideWidth   = 120
+	// pageWidth leaves a page beside the sidebar the width of a whole wide screen.
+	pageWidth = wideWidth + kittui.SidebarDefaultWidth + 1
 	// footerWidth holds every hint of the busiest footers in the one line the footer has.
 	footerWidth = 240
 	goldenRows  = 14
@@ -79,7 +81,7 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 	m.Update(tea.WindowSizeMsg{Width: width, Height: height})
 	fixTimers(t, m)
 	load(t, m)
-	// The model starts on the tab line; most tests act on the content.
+	// The model starts on the sidebar; most tests act on the content.
 	m.setZone(kittui.ZoneRows)
 	return m
 }
@@ -194,12 +196,21 @@ func pressKey(m *Model, k string) tea.Cmd {
 		_, after := m.Update(nil) // what every key press does after it: the syncs of the screen
 		return tea.Batch(cmd, after)
 	}
-	// "tab:<area>/<tab>" opens a sub-tab as a click on it does.
+	// "tab:<area>/<tab>" opens a page as a click on its entry does.
 	if place, ok := strings.CutPrefix(k, "tab:"); ok {
 		area, tab, _ := strings.Cut(place, "/")
 		cmd := m.openTab(kittui.AreaID(area), kittui.TabID(tab))
 		_, after := m.Update(nil)
 		return tea.Batch(cmd, after)
+	}
+	// "next" and "prev" open the entry of the sidebar below and above the marked one, which is that of the page shown.
+	// On the strip of a narrow terminal the pages of the area stand in a list, which enter opens.
+	if step, ok := map[string]string{"next": "down", "prev": "up"}[k]; ok {
+		if m.width < kittui.SidebarMinWidth && !m.sidebarOpen() {
+			m.Update(keyMsg("enter"))
+		}
+		m.Update(keyMsg(step))
+		k = "enter"
 	}
 	// "pick:next" and "pick:prev" take the next or the previous value from the list of a choice field.
 	if step, ok := strings.CutPrefix(k, "pick:"); ok {

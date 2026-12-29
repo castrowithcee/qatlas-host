@@ -137,7 +137,7 @@ func TestOverviewEntriesHaveATooltip(t *testing.T) {
 	m := pointerModel(t, &savedPrefs{})
 	send(m, "go:overview")
 	m.View()
-	x, y := targetCell(t, m, func(r kittui.MouseResult) bool { return r.Item != "" })
+	x, y := targetCell(t, m, func(r kittui.MouseResult) bool { return r.Item != "" && r.Zone != kittui.ZoneSidebar })
 	cmd := move(m, x, y)
 	if cmd == nil {
 		t.Fatal("no tooltip on an entry of the overview")

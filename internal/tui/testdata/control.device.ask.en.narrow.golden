@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
-                                         actions • help 
-  ╔═ Propose the device to the hosts ════════════ × ═╗P 
-  ║ ⚠ Propose the device laptop with the role read?  ║─ 
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │      HOST                 STATE         KEY SWAP 
+  ╔═ Propose the device to the hosts ════════════ × ═╗─ 
+  ║ ⚠ Propose the device laptop with the role read?  ║  
   ║   Hosts that get the proposal: 2.                ║  
-> ║                                                  ║  
+  ║                                                  ║  
   ║ A proposal gives no access: an administrator of  ║  
   ║ each host decides there. Then the list of the    ║  
-  ║ hosts appears, with addresses, host keys and     ║  
+ [║ hosts appears, with addresses, host keys and     ║  
   ║ groups and no secret. Permissions and kept       ║  
   ║ backup keys of this control station do not go    ║  
   ║ along.                                           ║  
@@ -44,7 +44,7 @@
   ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-  This host asks every host in the list over SSH every 5
-  minutes only fixed read questions and changes nothing 
-  on its own.                                           
+     │                                                  
+     │  This host asks every host in the list over SSH  
+     │  every 5 minutes only fixed read questions and   
+  »  │  changes nothing on its own.                     

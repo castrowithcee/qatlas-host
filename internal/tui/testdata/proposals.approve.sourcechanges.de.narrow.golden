@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                    ⠋ Lauf web-shop 0:42  ● nicht committet
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
-────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                     Aktionen • Hilfe 
-  ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-  ▐
-    0030 freigeben und die lokalen Änderungen dieser Dateien LÖSCHEN?          ▐
-                                                                               ▐
-  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben ▐
-  und löscht dann die lokalen Änderungen genau dieser Dateien, so wie qhost    ▐
-  source discard es tut. Sie lassen sich nicht zurückholen. Er lehnt ab und    ▐
-  ändert nichts, wenn Head oder eine Datei nicht mehr so ist wie beim          ▐
-  Einreichen.                                                                  ▐
-    Ordner: /srv/stacks-example                                                ▐
-    Aktion: lokale Änderungen dieser Dateien VERWERFEN                         ▐
-    Dateien (2):                                                               ▐
-      demo-stack/.env                                                          ▐
-      demo-stack/compose.yaml                                                  ▐
-    betroffene Stacks: demo-stack                                              ▐
-    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen sich  ▐
-    nicht zurückholen.                                                         ▐
-    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne ▐
-    diese Oberfläche als root oder führe sudo qhost source diff aus.           ▕
-                                                                               ▕
+◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop 0:42  ● nicht committet
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ abbrechen • ja, ausführen                               Aktionen • Hilfe 
+  ◎  │  ⚠ Begründung: „Our bot changed the version of the demo stack.“         ▐
+  ▣  │    Vorschlag p-0030 freigeben und die lokalen Änderungen dieser Dateien ▐
+  ◈  │    LÖSCHEN?                                                             ▐
+  ◷  │                                                                         ▐
+  ▦  │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als       ▐
+  ◌  │  freigegeben und löscht dann die lokalen Änderungen genau dieser        ▐
+ [▤] │  Dateien, so wie qhost source discard es tut. Sie lassen sich nicht     ▐
+  ⚙  │  zurückholen. Er lehnt ab und ändert nichts, wenn Head oder eine Datei  ▐
+     │  nicht mehr so ist wie beim Einreichen.                                 ▐
+     │    Ordner: /srv/stacks-example                                          ▐
+     │    Aktion: lokale Änderungen dieser Dateien VERWERFEN                   ▐
+     │    Dateien (2):                                                         ▐
+     │      demo-stack/.env                                                    ▐
+     │      demo-stack/compose.yaml                                            ▐
+     │    betroffene Stacks: demo-stack                                        ▐
+     │    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen ▐
+     │    sich nicht zurückholen.                                              ▐
+     │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. ▐
+     │    Öffne diese Oberfläche als root oder führe sudo qhost source diff    ▐
+     │    aus.                                                                 ▕
+  »  │                                                                         ▕

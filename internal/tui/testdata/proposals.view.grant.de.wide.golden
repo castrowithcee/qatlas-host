@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Ablauf • Menü • Neu laden • Beenden • Zurück                                   Aktionen • Hilfe 
-  Dauerfreigabe                                                                                                  p-0020 
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 18:00                                                                                              
-  läuft ab     11-13 18:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.                                
-    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                                                                  
-    Begründung des Einreichers, wie geschrieben                                                                         
-    > Our deploy bot restarts the demo app after each release.                                                          
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Ablauf der Freigabe: nach Ende von 2030-01-31 (UTC)                                                                 
-    Backup des Stacks: eingerichtet                                                                                     
-    Prüfung des Stacks: nicht eingerichtet                                                                              
-    !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die Quelle des Stacks.                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Ablauf • Menü • Neu laden • Beenden • Zurück        Aktionen • Hilfe 
+  ▸ ◎ Host                │  Dauerfreigabe                                                                       p-0020 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  von          ana (1001)                                                                    
+  ▸ ◷ Überwachung         │  eingereicht  10-30 18:00                                                                   
+  ▸ ▦ Software            │  läuft ab     11-13 18:00                                                                   
+  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Vorgeschlagen                                                                              
+        Änderungen        │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.     
+        Läufe             │    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                                       
+        Container         │    Begründung des Einreichers, wie geschrieben                                              
+       [Vorschläge]       │    > Our deploy bot restarts the demo app after each release.                               
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │  Wirkung bei Anwendung jetzt                                                                
+        Benachrichtigung… │    Ablauf der Freigabe: nach Ende von 2030-01-31 (UTC)                                      
+        Webhooks          │    Backup des Stacks: eingerichtet                                                          
+        Backups           │    Prüfung des Stacks: nicht eingerichtet                                                   
+        Limits            │    !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die Quelle des    
+  ▸ ⚙ Einstellungen       │    Stacks.                                                                                  
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

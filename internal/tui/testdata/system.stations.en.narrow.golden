@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+2 Folders Proposals Changes Log Updates(Control stations)Services Profiles  
-────────────────────────────────────────────────────────────────────────────────
- invite station • pair with a host • replace key • back          actions • help 
-  STATION  ROLE     KEY FINGERPRINT              KEYS KEPT  LAST ACCESS         
-  ───────────────────────────────────────────────────────────────────────────── 
-> office   read     SHA256:AbCdEf0123456789AbC…  no         2026-10-28 09:30:00 
-  lab      propose  SHA256:ZyXwVu9876543210ZyX…  no         never               
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ invite station • pair with a host • replace key • back    actions • help 
+ [◎] │  STATION  ROLE     KEY FINGERPRINT        KEYS KEPT  LAST ACCESS         
+  ▣  │  ─────────────────────────────────────────────────────────────────────── 
+  ◈  │> office   read     SHA256:AbCdEf0123456…  no         2026-10-28 09:30:00 
+  ◷  │  lab      propose  SHA256:ZyXwVu9876543…  no         never               
+  ▦  │                                                                          
+  ◌  │                                                                          
+  ▤  │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

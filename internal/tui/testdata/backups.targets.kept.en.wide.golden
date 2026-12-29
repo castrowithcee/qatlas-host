@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Targets)  Regular backup   Restore a host                                                                            
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add target • keep keys • check • snapshots • show key • remove • menu • reload • quit • back            actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Copies of keys are missing.                                                                                    │
-│     Some control stations have no copy of a backup key yet.                                                          │
-│     [ keep keys (v) ]                                                                                                │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-  NAME     KIND    TOOL    REPOSITORY                   LOGIN     KEYS KEPT BY                                          
-  ────────────────────────────────────────────────────────────────────────────────────────────                          
-> disk     folder  restic  /mnt/backup/restic           none      kept by office, open for lab                          
-  offsite  SFTP    restic  sftp:u100@192.0.2.10:restic  password  kept by office, lab                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add target • keep keys • check • snapshots • show key • remove • back        actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ⚠ Copies of keys are missing.                                                         │
+  ▾ ◈ Backups             ││     Some control stations have no copy of a backup key yet.                               │
+       [Targets]          ││     [ keep keys (v) ]                                                                     │
+        Regular backup    │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Restore a host    │                                                                                             
+  ▸ ◷ Monitoring          │  NAME     KIND    TOOL    REPOSITORY                 LOGIN     KEYS KEPT BY                 
+  ▸ ▦ Software            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │> disk     folder  restic  /mnt/backup/restic         none      kept by office, open for lab 
+  ▸ ▤ Deployment          │  offsite  SFTP    restic  sftp:u100@192.0.2.10:res…  password  kept by office, lab          
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

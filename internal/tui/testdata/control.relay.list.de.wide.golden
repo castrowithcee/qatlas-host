@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Gruppe • Weg • Profil senden • Gerät hinzufügen • Details • Suchen • Umzüge • Menü • Zurück           Aktionen • Hilfe 
-  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU  SPEICHER   
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────   
-> web.example.org      erreichbar                           -                nicht verfügbar  v1.4.0   12 %      25 %   
-  db.example.org:2222  nicht erreichbar: qrelay verweigert  -                nicht verfügbar  -           -         -   
-  new.example.org      noch nicht abgefragt                 -                nicht verfügbar  -           -         -   
-  laptop (alice)       erreichbar                           -                nicht verfügbar  -           -         -   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und ändert von sich aus nichts.   
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Gruppe • Weg • Profil senden • Gerät hinzufügen • Details • Zurück         Aktionen • Hilfe 
+  ▸ ◎ Host                │  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT 
+  ▸ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │> web.example.org      erreichbar                           -                nicht verfügbar 
+  ▸ ◷ Überwachung         │  db.example.org:2222  nicht erreichbar: qrelay verweigert  -                nicht verfügbar 
+  ▸ ▦ Software            │  new.example.org      noch nicht abgefragt                 -                nicht verfügbar 
+  ▸ ◌ Netzwerk            │  laptop (alice)       erreichbar                           -                nicht verfügbar 
+  ▸ ▤ Deployment          │                                                                                             
+    ⌖[Leitstelle]         │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+  « Einklappen            │  ändert von sich aus nichts.                                                                

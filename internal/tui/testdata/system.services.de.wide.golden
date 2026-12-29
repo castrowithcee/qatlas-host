@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)  Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- start • restart • öffnen • Suchen • Menü • Neu laden • Beenden • Zurück                               Aktionen • Hilfe 
-  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                                                     
-  ─────────────────────────────────────────────────────────────────────────────────────────────────────────             
-> demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                                           
-  demo-web.service    läuft           ja               Demo web server                                                  
-  qhost-hook.service  läuft           ja               von Qatlas Host verwaltet, Webhook receiver of qhost             
-  ssh.service         läuft           ja               OpenBSD Secure Shell server                                      
-  demo-idle.service   gestoppt        nein             Demo idle service                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ start • restart • öffnen • Suchen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
+  ▾ ◎ Host                │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
+        Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Gruppen           │> demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                
+        Ordner            │  demo-web.service    läuft           ja               Demo web server                       
+        Vorschläge        │  qhost-hook.service  läuft           ja               von Qatlas Host verwaltet, Webhook r… 
+        Änderungen        │  ssh.service         läuft           ja               OpenBSD Secure Shell server           
+        Protokoll         │  demo-idle.service   gestoppt        nein             Demo idle service                     
+        Updates           │                                                                                             
+        Leitstellen       │                                                                                             
+       [Dienste]          │                                                                                             
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

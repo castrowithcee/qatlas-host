@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
-   ▸Regeln und Ports   Gesperrte Adressen                                                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Port schließen                                                                                                        
-                                                                                                                        
-Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der Port des SSH-Servers wird nie geschlossen.    
-                                                                                                                        
-                     ╔════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Port zum Schließen ║ 8443/tcp: web server of the demo shop                                                        ▾ ║ 
-                     ╚════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                     Ports, die die Firewall durchlässt, mit ihrem Grund.                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                           [ Verwerfen ]  [ speichern ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Port schließen                                                                             
+  ▾ ▣ Sicherheit          │                                                                                             
+        Bewertung         │Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der Port des           
+        SSH               │SSH-Servers wird nie geschlossen.                                                            
+        Firewall          │                                                                                             
+         [Regeln und Po…] │                     ╔═════════════════════════════════════════════════════════════════════╗ 
+          Gesperrte Adre… │> Port zum Schließen ║ 8443/tcp: web server of the demo shop                             ▾ ║ 
+        Auffälligkeiten   │                     ╚═════════════════════════════════════════════════════════════════════╝ 
+        Ersteinrichtung   │                     Ports, die die Firewall durchlässt, mit ihrem Grund.                    
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 

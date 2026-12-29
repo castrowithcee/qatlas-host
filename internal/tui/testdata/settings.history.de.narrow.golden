@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
-   Allgemein  (Host)  Zeitplan   Host-Kanäle   Speicher   Bereiche              
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-Vorschläge                                                                     ▕
-                    ╭─────────────────────────────────────────────────────────╮▕
-   Freie Vorschläge │ aus                                                   ▾ │▕
-                    ╰─────────────────────────────────────────────────────────╯▐
-Verlauf der Auslastung                                                         ▐
-                          ╔═══════════════════════════════════════════════════╗▐
- > Verlauf der Auslastung ║ an                                              ▾ ║▐
-                          ╚═══════════════════════════════════════════════════╝▐
-                          zeichnet die Last des Hosts auf. Mit aus endet das   ▐
-                          Aufzeichnen, vorhandene Daten altern aus             ▐
-                          ╭───────────────────────────────────────────────────╮▐
-   Rohwerte behalten      │ 1d                                                │▐
-                          ╰───────────────────────────────────────────────────╯▐
-                          ╭───────────────────────────────────────────────────╮▐
-   Minuten behalten       │ 7d                                                │▐
-                          ╰───────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Einstellungen › Host                ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │Vorschläge                                                               ▕
+  ▣  │                    ╭───────────────────────────────────────────────────╮▕
+  ◈  │   Freie Vorschläge │ aus                                             ▾ │▕
+  ◷  │                    ╰───────────────────────────────────────────────────╯▐
+  ▦  │Verlauf der Auslastung                                                   ▐
+  ◌  │                          ╔═════════════════════════════════════════════╗▐
+  ▤  │ > Verlauf der Auslastung ║ an                                        ▾ ║▐
+ [⚙] │                          ╚═════════════════════════════════════════════╝▐
+     │                          zeichnet die Last des Hosts auf. Mit aus endet ▐
+     │                          das Aufzeichnen, vorhandene Daten altern aus   ▐
+     │                          ╭─────────────────────────────────────────────╮▐
+     │   Rohwerte behalten      │ 1d                                          │▐
+     │                          ╰─────────────────────────────────────────────╯▐
+     │                          ╭─────────────────────────────────────────────╮▐
+     │   Minuten behalten       │ 7d                                          │▐
+     │                          ╰─────────────────────────────────────────────╯▐
+     │                          ╭─────────────────────────────────────────────╮▐
+     │   Stunden behalten       │ 365d                                        │▐
+     │                          ╰─────────────────────────────────────────────╯▐
+     │                                                                          
+  »  │                                                                          

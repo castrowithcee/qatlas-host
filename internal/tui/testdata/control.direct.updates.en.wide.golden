@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Install updates                                                                                                       
-                                                                                                                        
-Installs updates directly, because the host permits it. The reason only goes with a proposal.                           
-                                                                                                                        
-                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Updates           ║ all updates                                                                                   ▾ ║ 
-                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                    The host is never restarted.                                                                        
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Reason (optional) │ empty                                                                                           │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  Install updates                                                                            
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │Installs updates directly, because the host permits it. The reason only goes with a          
+  ▸ ◷ Monitoring          │proposal.                                                                                    
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Updates           ║ all updates                                                        ▾ ║ 
+    ⌖[Control]            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Settings            │                    The host is never restarted.                                             
+                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+                          │  Reason (optional) │ empty                                                                │ 
+                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                   
-      ───────────────────────────────────────────────────────────────────────────────────────────────                   
-  ▾ ■ foreign project legacy-blog (2)                                                                                   
->     legacy-blog-db-1   stopped     example.invalid/db:15      -       0         -                                     
-      legacy-blog-web-1  ok          example.invalid/blog:2     5d1h    0         -                                     
-  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                                                
-      wiki-app-1         restarting  example.invalid/wiki:1     -       14        -                                     
-  ▾ ■ own stack demo-stack (2)                                                                                          
-      demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0         0                                     
-      demo-stack-db-1    unh╔═ start ══════════════════════════════════════════════════ × ═╗                            
-  ▾ ■ single containers (1) ║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║                            
-      example-cache      ok ║   blog)?                                                     ║                            
-                            ║                                                              ║                            
-                            ║ Starts the container and waits up to a minute until it runs  ║                            
-                            ║ and, if it has a health check, is healthy. A container that  ║                            
-                            ║ already runs is left as it is.                               ║                            
-                            ║ State: stopped (exited)                                      ║                            
-                            ║                                                              ║                            
-                            ║                                   > cancel <  [ yes, do it ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
+  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │  ▾ ■ foreign project legacy-blog (2)                                                        
+  ▸ ◷ Monitoring          │>     legacy-blog-db-1   stopped     example.invalid…  -       0         -                   
+  ▸ ▦ Software            │      legacy-blog-web-1  ok          example.invalid…  5d1h    0         -                   
+  ▸ ◌ Network             │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                     
+  ▾ ▤ Deployment          │      wiki-app-1         restarting  example.invalid…  -       14        -                   
+        Stacks            │  ▾ ■ own stack demo-stack (2)                                                               
+        Changes           │      demo-stack-app-1   ok          example.invalid…  3h2m    0         0                   
+        Runs              │      demo-stack-db-1    unhealthy   example.invalid…  1m      2         2                   
+       [Containers]       │  ▾ ■ single containers (1)                                                                  
+        Proposals         │ ╔═ start ══════════════════════════════════════════════════ × ═╗        -                   
+        Credentials       │ ║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║                            
+        Maintenance wind… │ ║   blog)?                                                     ║                            
+        Notifications     │ ║                                                              ║                            
+        Webhooks          │ ║ Starts the container and waits up to a minute until it runs  ║                            
+        Backups           │ ║ and, if it has a health check, is healthy. A container that  ║                            
+        Limits            │ ║ already runs is left as it is.                               ║                            
+  ▸ ⚙ Settings            │ ║ State: stopped (exited)                                      ║                            
+                          │ ║                                                              ║                            
+                          │ ║                                   > cancel <  [ yes, do it ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Update auf eine Version                                                                                        p-0030 
-                                                                                                                        
-  Begründung: The new major version fixes the export we need.                                                           
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 18:00                                                                                              
-  läuft ab     11-13 18:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Stack: demo-stack                                                                                                   
-    Variable: APP_VERSION                                                                                               
-    Wechsel: 1.4.0 -> 2.1.0                                                                                             
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von allein nicht nehmen.        
-    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert ist, etwa neue               
-    Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die Release Notes, bevor du freigibst.        
-    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er Backup-Regeln hat, die       
-    Änderung der .env-Datei wird committet und gepusht, dann wird der Stack gestartet und geprüft. Ein Schritt, der     
-    fehlschlägt, wird zurückgesetzt.                                                                                    
-    Release Notes: https://example.invalid/app/releases                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
+  ▸ ◎ Host                │  Update auf eine Version                                                             p-0030 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Begründung: The new major version fixes the export we need.                                
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │  von          ana (1001)                                                                    
+  ▸ ◌ Netzwerk            │  eingereicht  10-30 18:00                                                                   
+  ▾ ▤ Deployment          │  läuft ab     11-13 18:00                                                                   
+        Stacks            │  Zustand      offen                                                                         
+        Änderungen        │                                                                                             
+        Läufe             │  Vorgeschlagen                                                                              
+        Container         │    Stack: demo-stack                                                                        
+       [Vorschläge]       │    Variable: APP_VERSION                                                                    
+        Zugangsdaten      │    Wechsel: 1.4.0 -> 2.1.0                                                                  
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │  Wirkung bei Anwendung jetzt                                                                
+        Webhooks          │    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von  
+        Backups           │    allein nicht nehmen.                                                                     
+        Limits            │    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert   
+  ▸ ⚙ Einstellungen       │    ist, etwa neue Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die 
+                          │    Release Notes, bevor du freigibst.                                                       
+                          │    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er   
+                          │    Backup-Regeln hat, die Änderung der .env-Datei wird committet und gepusht, dann wird der 
+                          │    Stack gestartet und geprüft. Ein Schritt, der fehlschlägt, wird zurückgesetzt.           
+                          │    Release Notes: https://example.invalid/app/releases                                      
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                 ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • log • follow • wrap lines • timestamps • menu • reload • quit • close                          actions • help 
-  Commit and roll out                                                                       finished: 1 succeeded, 2 not
-                                                                                                                        
-  STACK        RESULT       REASON                                                                                      
-  ───────────────────────────────────────────────────────                                                               
-  demo-stack   succeeded                                                                                               ▐
-> mail-relay   rolled back  the container exited                                                                       ▐
-  shop         not started  changed since it was selected                                                              ▕
-╭─ mail-relay ─────────────────────────────────────────────────────────────────────────────────────────── rolled back ─╮
-│ /srv/stacks-example                                                                                                  │
-│ Commit 222222222222                                                                                                  │
-│ Run 20261031T100100Z-mail-relay                                                                                      │
-│ the container exited                                                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Log of run 20261031T100100Z-mail-relay                                                                                
-  step   run mail-relay at 222222222222 (commit)                                                                        
-  result rolled-back                                                                                                    
-                                                                                                                        
-                                                                                                                        
-[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]                                         lines 1-2 of 2
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ search • log • follow • wrap lines • timestamps • menu • reload • close      actions • help 
+  ▸ ◎ Host                │  Commit and roll out                                            finished: 1 succeeded, 2 not
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  STACK        RESULT       REASON                                                           
+  ▸ ◷ Monitoring          │  ───────────────────────────────────────────────────────                                    
+  ▸ ▦ Software            │  demo-stack   succeeded                                                                     
+  ▸ ◌ Network             │> mail-relay   rolled back  the container exited                                             
+  ▾ ▤ Deployment          │  shop         not started  changed since it was selected                                    
+        Stacks            │  shop-worker  not started  changed since it was selected                                    
+       [Changes]          │╭─ mail-relay ──────────────────────────────────────────────────────────────── rolled back ─╮
+        Runs              ││ /srv/stacks-example                                                                       │
+        Containers        ││ Commit 222222222222                                                                       │
+        Proposals         ││ Run 20261031T100100Z-mail-relay                                                           │
+        Credentials       ││ the container exited                                                                      │
+        Maintenance wind… │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Notifications     │  Log of run 20261031T100100Z-mail-relay                                                     
+        Webhooks          │  step   run mail-relay at 222222222222 (commit)                                             
+        Backups           │  result rolled-back                                                                         
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 1-2 of 2

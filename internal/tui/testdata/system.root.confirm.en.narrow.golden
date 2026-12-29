@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
- (Users)Groups Folders Proposals Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS       
-      ──╔═ Change the host ════════════════════════════════════════ × ═╗─       
-  ▾ ■ Us║ ⚠ Lock root: no login is possible any more, with a password  ║        
-      ad║   or an SSH key.                                             ║        
-      be║                                                              ║        
-      cl║ root is the account with all rights on this host. Running    ║        
-  ▾ ■ Sy║ sessions stay open until they end. Runs with sudo, goes into ║        
->     ro║ the journal and can be undone.                               ║        
-      da║ $ usermod -L root                                            ║        
-      no║                                                              ║        
-        ║                               > cancel <  [!yes, with sudo ] ║        
-╭─ root ╚══════════════════════════════════════════════════════════════╝───────╮
-│ Home: /root                                                                  │
-│ Primary group: root                                                          │
-│ Further groups: -                                                            │
-│ Access: no administrator                                                     │
-│ Login: unknown                                                               │
-│ Login state and SSH keys are shown to root only.                             │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ▾ ■ Users (3)                                                           
+  ◷  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Lock root: no login is possible any more, with a password  ║        
+  ◌  │  ║   or an SSH key.                                             ║ media  
+  ▤  │  ║                                                              ║        
+  ⚙  │> ║ root is the account with all rights on this host. Running    ║        
+     │  ║ sessions stay open until they end. Runs with sudo, goes into ║        
+     │  ║ the journal and can be undone.                               ║        
+     │  ║ $ usermod -L root                                            ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │╭─╚══════════════════════════════════════════════════════════════╝───────╮
+     ││ Home: /root                                                            │
+     ││ Primary group: root                                                    │
+     ││ Further groups: -                                                      │
+     ││ Access: no administrator                                               │
+     ││ Login: unknown                                                         │
+     ││ Login state and SSH keys are shown to root only.                       │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

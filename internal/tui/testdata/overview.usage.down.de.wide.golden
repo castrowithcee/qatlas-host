@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-  (Übersicht)  Vorschläge                                                                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- öffnen • Menü • Neu laden • Beenden • Zurück                                                          Aktionen • Hilfe 
-  Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> Host-Dienst    unerreichbar                                                                                           
-  Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection refused                         
-  Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Hinweise                                                                                                              
-  photo-album    Rollback                                                                                               
-  demo-stack     ⚠ Warnungen                                                                                            
-  wiki           ⚠ Warnungen                                                                                            
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▾ ◉ Übersicht           │ öffnen • Menü • Neu laden • Beenden • Zurück                               Aktionen • Hilfe 
+       [Übersicht]        │  Host ──────────────────────────────────────────────────────────────────────────────────────
+        Vorschläge        │> Host-Dienst    unerreichbar                                                                
+  ▸ ◎ Host                │  Vorschläge     -                                                                           
+  ▸ ▣ Sicherheit          │  Überwachung ───────────────────────────────────────────────────────────────────────────────
+  ▸ ◈ Backups             │  Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection      
+  ▸ ◷ Überwachung         │  refused                                                                                    
+  ▸ ▦ Software            │  Deployment ────────────────────────────────────────────────────────────────────────────────
+  ▸ ◌ Netzwerk            │  Hinweise                                                                                   
+  ▸ ▤ Deployment          │  photo-album    Rollback                                                                    
+  ▸ ⚙ Einstellungen       │  demo-stack     ⚠ Warnungen                                                                 
+  « Einklappen            │  wiki           ⚠ Warnungen                                                                 

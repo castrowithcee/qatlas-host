@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
-      ───────────────────────────────────────────────────────────────────                                               
-  ▾ ■ Users (3)                                                                                                         
-      ada        1000   yes                       yes     unknown                                                       
-      ben        1001   yes, without Qatlas Host  no      unknown                                                       
-      cleo       1002   no                        no      unknown  media                                                
-  ▾ ■ System accounts (3)                                                                                               
->     root       0      no                        no      unknown                                                       
-      daemon     1      no                        no      unknown                                                       
-      nobody     65534  no  ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Lock root: no login is possible any more, with a password  ║                            
-                            ║   or an SSH key.                                             ║                            
-                            ║                                                              ║                            
-                            ║ root is the account with all rights on this host. Running    ║                            
-                            ║ sessions stay open until they end. Runs with sudo, goes into ║                            
-                            ║ the journal and can be undone.                               ║                            
-                            ║ $ usermod -L root                                            ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ root ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Home: /root                                                                                                          │
-│ Primary group: root                                                                                                  │
-│ Further groups: -                                                                                                    │
-│ Access: no administrator                                                                                             │
-│ Login: unknown                                                                                                       │
-│ Login state and SSH keys are shown to root only.                                                                     │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+       [Users]            │      ───────────────────────────────────────────────────────────────────                    
+        Groups            │  ▾ ■ Users (3)                                                                              
+        Folders           │      ada        1000   yes                       yes     unknown                            
+        Proposals         │      ben        1001   yes, without Qatlas Host  no      unknown                            
+        Changes           │      cleo       1002   no                        no      unknown  media                     
+        Log               │  ▾ ■ System accounts (3)                                                                    
+        Updates           │>     root       0      no                        no      unknown                            
+        Control stations  │      daemon     1      no                        no      unknown                            
+        Services          │      nobody     65534  no                        no      unknown                            
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Lock root: no login is possible any more, with a password  ║                            
+  ▸ ◷ Monitoring          │ ║   or an SSH key.                                             ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ root is the account with all rights on this host. Running    ║                            
+  ▸ ▤ Deployment          │ ║ sessions stay open until they end. Runs with sudo, goes into ║                            
+  ▸ ⚙ Settings            │ ║ the journal and can be undone.                               ║                            
+                          │ ║ $ usermod -L root                                            ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ root ────────────────────────────────────────────────────────────────────────────────────╮
+                          ││ Home: /root                                                                               │
+                          ││ Primary group: root                                                                       │
+                          ││ Further groups: -                                                                         │
+                          ││ Access: no administrator                                                                  │
+                          ││ Login: unknown                                                                            │
+                          ││ Login state and SSH keys are shown to root only.                                          │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

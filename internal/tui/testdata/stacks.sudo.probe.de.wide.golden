@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Adresse des zu klonenden Repositorys                                                                                  
-                                                                                                                        
-          ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> SSH-URL ║ ssh://git.example.test/ops/stacks.git_                                                                    ║ 
-          ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-          user@host:pfad oder ssh://[user@]host[:port]/pfad                                                             
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Stack-Ordner hinzufügen ════════════════════════════════ × ═╗                            
-                            ║ ⚠ Den Hostschlüssel des Servers von                          ║                            
-                            ║   ssh://git.example.test/ops/stacks.git lesen?               ║                            
-                            ║                                                              ║                            
-                            ║ Dafür wird der Git-Server der Adresse angefragt, die Anfrage ║                            
-                            ║ verlässt also den Host. Es wird nichts gespeichert. Der      ║                            
-                            ║ Hostschlüssel wird danach zum Vergleichen und Bestätigen     ║                            
-                            ║ angezeigt.                                                   ║                            
-                            ║ $ sudo qhost repo probe --output json --                     ║                            
-                            ║   ssh://git.example.test/ops/stacks.git                      ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                           [ Verwerfen ]  [ speichern ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Adresse des zu klonenden Repositorys                                                       
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Überwachung         │> SSH-URL ║ ssh://git.example.test/ops/stacks.git_                                         ║ 
+  ▸ ▦ Software            │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Netzwerk            │          user@host:pfad oder ssh://[user@]host[:port]/pfad                                  
+  ▾ ▤ Deployment          │                                                                                             
+       [Stacks]           │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │ ╔═ Stack-Ordner hinzufügen ════════════════════════════════ × ═╗                            
+        Vorschläge        │ ║ ⚠ Den Hostschlüssel des Servers von                          ║                            
+        Zugangsdaten      │ ║   ssh://git.example.test/ops/stacks.git lesen?               ║                            
+        Wartungsfenster   │ ║                                                              ║                            
+        Benachrichtigung… │ ║ Dafür wird der Git-Server der Adresse angefragt, die Anfrage ║                            
+        Webhooks          │ ║ verlässt also den Host. Es wird nichts gespeichert. Der      ║                            
+        Backups           │ ║ Hostschlüssel wird danach zum Vergleichen und Bestätigen     ║                            
+        Limits            │ ║ angezeigt.                                                   ║                            
+  ▸ ⚙ Einstellungen       │ ║ $ sudo qhost repo probe --output json --                     ║                            
+                          │ ║   ssh://git.example.test/ops/stacks.git                      ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 

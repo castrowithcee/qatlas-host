@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-   ▸Overview   Update rules   Backup   Compose   Check  
-────────────────────────────────────────────────────────
- log • update • back                     actions • help 
-  demo-stack                                           ▐
-                                                       ▐
-╭─────────────────────────────────────────────────────╮▐
-│   ▾ ⚠ The stack is missing data directories.        │▐
-│     data/db  owner 1000:1000                        │▕
-│     data/files  owner 1000:1000                     │▕
-│     The stack waits until these directories exist.  │▕
-│     D creates them with an owner and mode you       │▕
-│     confirm, then deploys the stack.                │▕
-│     [ create data directories (D) ]                 │▕
-╰─────────────────────────────────────────────────────╯▕
-  mode      automatic                                  ▕
-  state     needs data dirs                            ▕
-  findings  1 warning                                  ▕
-                                                       ▕
-╭─ Image versions ────────────────────────────────────╮▕
-│ APP_VERSION  example/app                            │▕
-│   1.4.2 -> 1.5.0  update available                  │▕
+◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ log • update • back               actions • help 
+  ◎  │  demo-stack                                     ▐
+  ▣  │                                                 ▐
+  ◈  │╭───────────────────────────────────────────────╮▐
+  ◷  ││   ▾ ⚠ The stack is missing data directories.  │▐
+  ▦  ││     data/db  owner 1000:1000                  │▐
+  ◌  ││     data/files  owner 1000:1000               │▕
+ [▤] ││     The stack waits until these directories   │▕
+  ⚙  ││     exist. D creates them with an owner and   │▕
+     ││     mode you confirm, then deploys the stack. │▕
+     ││     [ create data directories (D) ]           │▕
+     │╰───────────────────────────────────────────────╯▕
+     │  mode      automatic                            ▕
+     │  state     needs data dirs                      ▕
+     │  findings  1 warning                            ▕
+     │                                                 ▕
+     │╭─ Image versions ──────────────────────────────╮▕
+     ││ APP_VERSION  example/app                      │▕
+     ││   1.4.2 -> 1.5.0  update available            │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Containers ──────────────────────────────────╮▕
+  »  ││ No containers of this stack. Deploying it     │▕

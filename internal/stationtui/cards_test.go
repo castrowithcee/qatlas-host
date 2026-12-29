@@ -6,6 +6,8 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -24,7 +26,7 @@ func (u person) click(text string) {
 // marked says whether the row of name carries the mark of the list.
 func (u person) marked(name string) bool {
 	for line := range strings.SplitSeq(ansi.Strip(u.p.View()), "\n") {
-		if strings.HasPrefix(strings.TrimSpace(line), ">") && strings.Contains(line, name) {
+		if strings.HasPrefix(strings.TrimSpace(ansi.TruncateLeft(line, room(u), "")), ">") && strings.Contains(line, name) {
 			return true
 		}
 	}
@@ -33,7 +35,9 @@ func (u person) marked(name string) bool {
 
 func TestTheCardOfAHostFoldsByKeyAndClickAndItsButtonReads(t *testing.T) {
 	st := demoStation()
-	u := person{t, start(t, english, testConfig(t, english, existingDir(t), st))}
+	env := english
+	env.Width += kittui.SidebarDefaultWidth + 1 // the hint of the card is cut where the sidebar takes its columns
+	u := person{t, start(t, env, testConfig(t, env, existingDir(t), st))}
 	paste(u.p, passphrase)
 	u.p.Press("ctrl+s")
 	// The mark goes down to the host with the changed key.

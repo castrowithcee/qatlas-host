@@ -1,28 +1,28 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Log • update • zurück auf Stand davor • Einstellungen entfernen • Registries prüfen • Zurück          Aktionen • Hilfe 
-╭─ Letzte Läufe ──────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ erfolgreich  10-30 14:02  update  48s                                                                               │▕
-│   20261030T140200Z-0000000c                                                                                         │▕
-│ fehlgeschlagen  10-29 02:00  poll  850ms                                                                            │▕
-│   20261029T020000Z-00000010                                                                                         │▕
-│   compose pull failed: registry unreachable                                                                         │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Funktionen ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Deploy  geht                                                                                                        │▕
-│   Compose starts the stack from compose.yaml                                                                        │▕
-│ Update  geht, automatisch                                                                                           │▕
-│   the maintenance window updates APP_VERSION by itself                                                              │▕
-│ Rollback mit Daten  geht                                                                                            │▕
-│   a failed run goes back to the previous commit and restores the backup it made before the change                   │▕
-│ Backup  geht                                                                                                        │▕
-│   a backup saves the data directories data/db                                                                       │▐
-│ Geheimnisse schwärzen  geht                                                                                         │▐
-│   the values of secrets.env (2 key(s)) are redacted in logs and messages                                            │▐
-│ secrets-env-not-ignored  Warnung                                                                                    │▐
-│   secrets.env is not listed in .gitignore                                                                           │▐
-│   Zu tun: Add the line 'secrets.env' to the .gitignore.                                                             │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◎ Host                ││   0 B  unvollständig                                                                     │▕
+  ▸ ▣ Sicherheit          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▸ ◈ Backups             │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ◷ Überwachung         ││ erfolgreich  10-30 14:02  update  48s                                                    │▕
+  ▸ ▦ Software            ││   20261030T140200Z-0000000c                                                              │▕
+  ▸ ◌ Netzwerk            ││ fehlgeschlagen  10-29 02:00  poll  850ms                                                 │▕
+  ▾ ▤ Deployment          ││   20261029T020000Z-00000010                                                              │▕
+        Stacks            ││   compose pull failed: registry unreachable                                              │▕
+         [Übersicht]      │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+          Update-Regeln   │╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▕
+          Backup          ││ Deploy  geht                                                                             │▕
+          Compose         ││   Compose starts the stack from compose.yaml                                             │▕
+          Prüfung         ││ Update  geht, automatisch                                                                │▕
+        Änderungen        ││   the maintenance window updates APP_VERSION by itself                                   │▕
+        Läufe             ││ Rollback mit Daten  geht                                                                 │▕
+        Container         ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
+        Vorschläge        ││   the change                                                                             │▐
+        Zugangsdaten      ││ Backup  geht                                                                             │▐
+        Wartungsfenster   ││   a backup saves the data directories data/db                                            │▐
+        Benachrichtigung… ││ Geheimnisse schwärzen  geht                                                              │▐
+        Webhooks          ││   the values of secrets.env (2 key(s)) are redacted in logs and messages                 │▐
+        Backups           ││ secrets-env-not-ignored  Warnung                                                         │▐
+        Limits            ││   secrets.env is not listed in .gitignore                                                │▐
+  ▸ ⚙ Einstellungen       ││   Zu tun: Add the line 'secrets.env' to the .gitignore.                                  │▐
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐

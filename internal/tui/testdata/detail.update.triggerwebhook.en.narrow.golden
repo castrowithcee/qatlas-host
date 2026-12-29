@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   ▸Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                actions • help 
-  Update rules of a stack                                                       
-                                                                                
-  Rules of the stack demo-stack. Backup, check and compose files stay as they   
-  are.                                                                          
-                                                                                
-                          ╭───────────────────────────────────────────────────╮▕
-   Run time limit         │ 30m                                               │▕
-                          ╰───────────────────────────────────────────────────╯▕
-                          ╔═══════════════════════════════════════════════════╗▕
- > Trigger                ║ Webhook only                                    ▾ ║▐
-                          ╚═══════════════════════════════════════════════════╝▐
-                          what makes Qatlas Host look for updates: the         ▐
-                          maintenance window, a regular poll or only a webhook ▕
-                          ╭───────────────────────────────────────────────────╮▕
-   Interval (seconds)     │ 60                                                │▕
-                          ╰───────────────────────────────────────────────────╯▕
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • discard                                          actions • help 
+  ◎  │  Update rules of a stack                                                 
+  ▣  │                                                                          
+  ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
+  ◷  │  they are.                                                               
+  ▦  │                                                                          
+  ◌  │                          ╭─────────────────────────────────────────────╮▕
+ [▤] │   Run time limit         │ 30m                                         │▕
+  ⚙  │                          ╰─────────────────────────────────────────────╯▕
+     │                          ╔═════════════════════════════════════════════╗▕
+     │ > Trigger                ║ Webhook only                              ▾ ║▕
+     │                          ╚═════════════════════════════════════════════╝▐
+     │                          what makes Qatlas Host look for updates: the   ▐
+     │                          maintenance window, a regular poll or only a   ▐
+     │                          webhook                                        ▐
+     │                          ╭─────────────────────────────────────────────╮▐
+     │   Interval (seconds)     │ 60                                          │▕
+     │                          ╰─────────────────────────────────────────────╯▕
+     │                                                                         ▕
+     │                                                                         ▕
+     │                                                                          
+  »  │                                                                          

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
-  (Ziele)  Regelmäßiges Backup   Host wiederherstellen                          
-────────────────────────────────────────────────────────────────────────────────
- Ziel hinzufügen • Schlüssel verwahren • prüfen • Zurück       Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Kopien von Schlüsseln fehlen.                                          │
-│     Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels.       │
-│     [ Schlüssel verwahren (v) ]                                              │
-╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
-  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG             
-  ─────────────────────────────────────────────────────────────────             
-> disk     Ordner  restic    /mnt/backup/restic           keine                 
-  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort              
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Backups › Ziele                     ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Ziel hinzufügen • Schlüssel verwahren • Zurück          Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────────────────────────────╮
+  ▣  ││     ⚠ Kopien von Schlüsseln fehlen.                                    │
+ [◈] ││     Manche Leitstellen haben noch keine Kopie eines Backup-Schlüssels. │
+  ◷  ││     [ Schlüssel verwahren (v) ]                                        │
+  ▦  │╰────────────────────────────────────────────────────────────────────────╯
+  ◌  │                                                                          
+  ▤  │  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG       
+  ⚙  │  ─────────────────────────────────────────────────────────────────       
+     │> disk     Ordner  restic    /mnt/backup/restic           keine           
+     │  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

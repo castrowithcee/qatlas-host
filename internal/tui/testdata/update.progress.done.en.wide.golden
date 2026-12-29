@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                              ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • log • follow • wrap lines • timestamps • menu • reload • quit • close                          actions • help 
-  Update of 2 stacks                                                                            finished: 2 ok, 0 failed
-                                                                                                                        
-  demo-stack  ok                                                                                                        
-    APP_VERSION 1.4.2 -> 1.5.0  succeeded                                                                               
-      data-dirs  1s                                                                                                     
-      backup  9s                                                                                                        
-      pull  30s                                                                                                         
-      up  12s                                                                                                           
-    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                                              
-  mail-relay  ok                                                                                                        
-    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                                              
-                                                                                                                        
-  Log of run 20261031T100000Z-demo-stack                                                                                
-  step   backup                                                                                                        ▕
-  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                    ▕
-  step   pull                                                                                                          ▐
-  info   pulling example/app:1.5.0                                                                                     ▐
-  info   half a line                                                                                                   ▐
-  step   up                                                                                                            ▐
-  result succeeded                                                                                                     ▐
-[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]                                         lines 3-9 of 9
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ search • log • follow • wrap lines • timestamps • menu • reload • close      actions • help 
+  ▸ ◎ Host                │  Update of 2 stacks                                                 finished: 2 ok, 0 failed
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  demo-stack  ok                                                                             
+  ▸ ◷ Monitoring          │    APP_VERSION 1.4.2 -> 1.5.0  succeeded                                                    
+  ▸ ▦ Software            │      data-dirs  1s                                                                          
+  ▸ ◌ Network             │      backup  9s                                                                             
+  ▾ ▤ Deployment          │      pull  30s                                                                              
+       [Stacks]           │      up  12s                                                                                
+        Changes           │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                   
+        Runs              │  mail-relay  ok                                                                             
+        Containers        │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                   
+        Proposals         │                                                                                             
+        Credentials       │  Log of run 20261031T100000Z-demo-stack                                                     
+        Maintenance wind… │  step   run demo-stack at 0123456789ab (update APP_VERSION 1.4.2 -> 1.5.0)                  
+        Notifications     │  step   data-dirs                                                                           
+        Webhooks          │  step   backup                                                                              
+        Backups           │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                          
+        Limits            │  step   pull                                                                                
+  ▸ ⚙ Settings            │  info   pulling example/app:1.5.0                                                           
+                          │  info   half a line                                                                         
+                          │  step   up                                                                                  
+                          │  result succeeded                                                                           
+  « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 1-9 of 9

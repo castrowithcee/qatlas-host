@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
-          ───────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy h… 
-  ▾ [ ] ■ /srv/stacks-example (6)  clone                                               polled 2026-10-30 14:30          
-      [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning                        
-      [ ] mail-relay               3.1          up to date     man · major   pending   none                             
-      [ ] old-tool                 -            unchecked      -             removed   none                             
-      [ ] photo-album       ╔═ Add a remote ═══════════════════════════════════════════ × ═╗or                          
-      [ ] web-shop          ║ ⚠ Compare /srv/local-example with the repository at          ║                            
-      [ ] wiki              ║   ssh://git.example.test/ops/local-example.git?              ║nings                       
-                            ║                                                              ║                            
-                            ║ This asks the git server of the address, so the request      ║                            
-                            ║ leaves the host. Nothing in the folder or the repository     ║                            
-                            ║ changes. Only the host key confirmed before is stored, and   ║                            
-                            ║ the comparison is shown afterwards.                          ║                            
-                            ║ $ sudo qhost source compare --fingerprint                    ║                            
-                            ║   SHA256:ExampleFingerprintForTestsOnly0000000000 --output   ║                            
-                            ║   json -- /srv/local-example                                 ║                            
-                            ║   ssh://git.example.test/ops/local-example.git               ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ /srv/local-example ─────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ last poll: Fri 2026-10-30 14:25                                                                                      │
-│ poll failed: the working copy has uncommitted changes in demo/compose.yaml                                           │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▣ Security            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │> ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
+  ▸ ◷ Monitoring          │  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
+  ▸ ▦ Software            │      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+  ▸ ◌ Network             │      [ ] mail-relay               3.1          up to date     pending   none                
+  ▾ ▤ Deployment          │      [ ] old-tool                 -            unchecked      removed   none                
+       [Stacks]           │      [ ] photo-album              2.0.1        error          rollback  1 error             
+        Changes           │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
+        Runs              │ ╔═ Add a remote ═══════════════════════════════════════════ × ═╗nned    2 warnings          
+        Containers        │ ║ ⚠ Compare /srv/local-example with the repository at          ║                            
+        Proposals         │ ║   ssh://git.example.test/ops/local-example.git?              ║                            
+        Credentials       │ ║                                                              ║                            
+        Maintenance wind… │ ║ This asks the git server of the address, so the request      ║                            
+        Notifications     │ ║ leaves the host. Nothing in the folder or the repository     ║                            
+        Webhooks          │ ║ changes. Only the host key confirmed before is stored, and   ║                            
+        Backups           │ ║ the comparison is shown afterwards.                          ║                            
+        Limits            │ ║ $ sudo qhost source compare --fingerprint                    ║                            
+  ▸ ⚙ Settings            │ ║   SHA256:ExampleFingerprintForTestsOnly0000000000 --output   ║                            
+                          │ ║   json -- /srv/local-example                                 ║                            
+                          │ ║   ssh://git.example.test/ops/local-example.git               ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
+                          ││ last poll: Fri 2026-10-30 14:25                                                           │
+                          ││ poll failed: the working copy has uncommitted changes in demo/compose.yaml                │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

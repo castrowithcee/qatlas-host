@@ -113,7 +113,7 @@ func TestSendAProfileToSeveralHosts(t *testing.T) {
 	h := demoProfileHosts()
 	h.profiles.before = map[string]control.ProfileHost{"far.example.org": {State: control.ProfileHostNotReached, Code: control.CodeCoupledUnreachable}}
 	h.profiles.after = map[string]control.ProfileHost{"spare.example.org": {State: control.ProfileHostUnclear, Code: control.CodeCoupledUnclear}}
-	m := movesModel(t, i18n.English, h, wideWidth, 60, "F")
+	m := movesModel(t, i18n.English, h, pageWidth, 60, "F")
 	contains(t, m, "1 ticked", "All that take a profile", "Group Family", "role read only", "needs "+control.StationProfileSince)
 	send(m, profileToPreview[1:]...)
 	contains(t, m, "Send web-host-traefik", "Role", "web.example.org: takes the profile", "far.example.org: not reached", "Text of the profile", "format: 1")

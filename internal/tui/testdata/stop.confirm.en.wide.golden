@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      STACK        CURRENT  ╔═ stop ═══════════════════════════════════════════════════ × ═╗        FINDINGS            
-      ──────────────────────║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║──────────────────          
-> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
-  [ ] mail-relay   3.1      ║ Stops the containers of the stack without removing them. The ║        none                
-  [ ] old-tool     -        ║ stack stays stopped until it is started: commits, the        ║        none                
-  [ ] photo-album  2.0.1    ║ maintenance window and updates leave it out.                 ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
-  [ ] wiki         1.41.0   ║                                   > cancel <  [ yes, do it ] ║        2 warnings          
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups            ▐│>╔═ stop ═══════════════════════════════════════════════════ × ═╗oyed  1 warning             
+  ▸ ◷ Monitoring         ▐│ ║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║ped   none                  
+  ▸ ▦ Software           ▐│ ║                                                              ║ved   none                  
+  ▸ ◌ Network            ▐│ ║ Stops the containers of the stack without removing them. The ║back  1 error               
+  ▾ ▤ Deployment         ▐│ ║ stack stays stopped until it is started: commits, the        ║ing   none                  
+       [Stacks]          ▐│ ║ maintenance window and updates leave it out.                 ║ed    2 warnings            
+        Changes          ▐│ ║                                                              ║                            
+        Runs             ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Containers       ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▕│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+  « Collapse              │                                                                                             

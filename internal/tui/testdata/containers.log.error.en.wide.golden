@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • follow • period • wrap lines • timestamps • save log • menu • reload • quit • back             actions • help 
-  demo-stack-app-1                                                                                                      
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ✗ The log cannot be read.                                                                                        │
-│     error: the container engine is not reachable. Start it, then press R                                             │
-│     [ reload (R) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-No lines yet.                                                                                                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]                                      
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ search • follow • period • wrap lines • timestamps • save log • back         actions • help 
+  ▸ ◎ Host                │  demo-stack-app-1                                                                           
+  ▸ ▣ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups             ││     ✗ The log cannot be read.                                                             │
+  ▸ ◷ Monitoring          ││     error: the container engine is not reachable. Start it, then press R                  │
+  ▸ ▦ Software            ││     [ reload (R) ]                                                                        │
+  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ▤ Deployment          │No lines yet.                                                                                
+        Stacks            │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+       [Containers]       │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]           

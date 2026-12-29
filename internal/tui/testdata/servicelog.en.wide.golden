@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • follow • period • wrap lines • timestamps • save log • level • diagnose • menu • back          actions • help 
-  Service log                                                                                                 all levels
-  INFO service started version=1.2.3                                                                                    
-  DEBUG poll tick                                                                                                       
-  WARN maintenance window without a bound source window="night shift"                                                   
-  ERROR registry unreachable                                                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]                        lines 1-4 of 4
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ search • follow • period • wrap lines • timestamps • save log • back         actions • help 
+  ▸ ◎ Host               ▐│  Service log                                                                      all levels
+  ▸ ▣ Security           ▐│  INFO service started version=1.2.3                                                         
+  ▸ ◈ Backups            ▐│  DEBUG poll tick                                                                            
+  ▸ ◷ Monitoring         ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▸ ▦ Software           ▐│  ERROR registry unreachable                                                                 
+  ▸ ◌ Network            ▕│                                                                                             
+  ▾ ▤ Deployment         ▕│                                                                                             
+        Stacks           ▕│                                                                                             
+        Changes          ▕│                                                                                             
+       [Runs]            ▕│                                                                                             
+  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-4 of 4

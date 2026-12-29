@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  demo-stack                ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                           ▐
-                            ║ Datenordner für den Stack demo-stack angelegt.               ║                           ▐
-╭───────────────────────────║                                                              ║──────────────────────────╮▐
-│   ▾ ⚠ Dem Stack fehlen Dat║ angelegt: data/db                                            ║                          │▐
-│     data/db  Besitzer 1000║ Elternordner: data                                           ║                          │▕
-│     data/files  Besitzer 1║ bereits vorhanden: data/files                                ║                          │▕
-│     Der Stack wartet, bis ║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║ und Modus an und rollt   │▕
-│     den Stack danach aus. ║ gestartet                                                    ║                          │▕
-│     [ Datenordner anlegen ║                                                              ║                          │▕
-╰───────────────────────────║                                                > schließen < ║──────────────────────────╯▕
-  Modus    automatisch      ╚══════════════════════════════════════════════════════════════╝                           ▕
-  Zustand  Datenordner fehlen                                                                                          ▕
-  Befunde  1 Warnung                                                                                                   ▕
-                                                                                                                       ▕
-╭─ Image-Versionen ───────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ APP_VERSION  example/app                                                                                            │▕
-│   1.4.2 -> 1.5.0  Update verfügbar                                                                                  │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
+  ▸ ▣ Sicherheit         ▐│                                                                                            ▐
+  ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◷ Überwachung        ▐││╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                          │▐
+  ▸ ▦ Software           ▐││║ Datenordner für den Stack demo-stack angelegt.               ║                          │▐
+  ▸ ◌ Netzwerk           ▐││║                                                              ║                          │▐
+  ▾ ▤ Deployment         ▐││║ angelegt: data/db                                            ║it dem bestätigten        │▕
+        Stacks           ▐││║ Elternordner: data                                           ║                          │▕
+         [Übersicht]     ▐││║ bereits vorhanden: data/files                                ║                          │▕
+          Update-Regeln  ▐│╰║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║──────────────────────────╯▕
+          Backup         ▐│ ║ gestartet                                                    ║                           ▕
+          Compose        ▐│ ║                                                              ║                           ▕
+          Prüfung        ▐│ ║                                                > schließen < ║                           ▕
+        Änderungen       ▐│ ╚══════════════════════════════════════════════════════════════╝                           ▕
+        Läufe            ▐│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
+        Container        ▐││ APP_VERSION  example/app                                                                 │▕
+        Vorschläge       ▐││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
+        Zugangsdaten     ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Wartungsfenster  ▕│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
+        Benachrichtigung…▕││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕

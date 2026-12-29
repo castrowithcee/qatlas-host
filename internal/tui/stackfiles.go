@@ -231,7 +231,7 @@ func (m *Model) stacksAction(id kittui.ActionID) (tea.Cmd, bool) {
 }
 
 // stacksBack is esc in the Stacks area: it leaves the changes; in the browser it closes the preview, clears a filter
-// and goes up, and at the root it leaves the browser; in the list it clears a search, then leads to the tab line.
+// and goes up, and at the root it leaves the browser; in the list it clears a search, then leads to the sidebar.
 func (m *Model) stacksBack(msg tea.KeyPressMsg) tea.Cmd {
 	if p := m.shownProgress(); p != nil {
 		m.progressBack(p, msg)

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Inhalt zeigen • Menü • Neu laden • Beenden • Zurück                            Aktionen • Hilfe 
-  Wartungsfenster                                                                                                p-0012 
-                                                                                                                        
-  Begründung: Quiet hours for the demo team.                                                                            
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 18:00                                                                                              
-  läuft ab     11-13 18:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Das Wartungsfenster des Hosts würde sich ändern:                                                                    
-       days                                                                                                             
-       - vorher:  "sun"                                                                                                 
-       + nachher: "mon,thu"                                                                                             
-       start                                                                                                            
-       - vorher:  "03:00"                                                                                               
-       + nachher: "02:30"                                                                                               
-                                                                                                                        
-  ▸ Vorgeschlagen, vollständiger Inhalt (3 Werte)                                                                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Inhalt zeigen • Menü • Neu laden • Zurück           Aktionen • Hilfe 
+  ▸ ◎ Host                │  Wartungsfenster                                                                     p-0012 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Begründung: Quiet hours for the demo team.                                                 
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │  von          ana (1001)                                                                    
+  ▸ ◌ Netzwerk            │  eingereicht  10-30 18:00                                                                   
+  ▾ ▤ Deployment          │  läuft ab     11-13 18:00                                                                   
+        Stacks            │  Zustand      offen                                                                         
+        Änderungen        │                                                                                             
+        Läufe             │  Wirkung bei Anwendung jetzt                                                                
+        Container         │    Das Wartungsfenster des Hosts würde sich ändern:                                         
+       [Vorschläge]       │       days                                                                                  
+        Zugangsdaten      │       - vorher:  "sun"                                                                      
+        Wartungsfenster   │       + nachher: "mon,thu"                                                                  
+        Benachrichtigung… │       start                                                                                 
+        Webhooks          │       - vorher:  "03:00"                                                                    
+        Backups           │       + nachher: "02:30"                                                                    
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │  ▸ Vorgeschlagen, vollständiger Inhalt (3 Werte)                                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

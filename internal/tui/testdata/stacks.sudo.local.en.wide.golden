@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Take over the repository /srv/repo-example as a local stack folder?                                                 
-                                                                                                                        
-  Yes makes the changes listed below.                                                                                   
-                                                                                                                        
-    folder: /srv/repo-example                                                                                           
-    case: local (a repository without a remote, deployed as it is)                                                      
-    owner: qhost, group: qhost, mode: 0755                                                                              
-    the service can write it: yes                                                                                       
-    permissions are set: no                                                                                             
-                                                                                                                        
-  Changes after yes                                                                                                     
-    The repository is taken over as a local stack folder.                                                               
-    No permission changes: the service can write already.                                                               
-    The folder is added to the systemd drop-in of the service, which restarts once.                                     
-                                                                                                                        
-    $ sudo qhost source add --expect-effect sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes     
-      --output json -- /srv/repo-example                                                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Take over the repository /srv/repo-example as a local stack folder?                      
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Yes makes the changes listed below.                                                        
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │    folder: /srv/repo-example                                                                
+  ▸ ◌ Network             │    case: local (a repository without a remote, deployed as it is)                           
+  ▾ ▤ Deployment          │    owner: qhost, group: qhost, mode: 0755                                                   
+       [Stacks]           │    the service can write it: yes                                                            
+        Changes           │    permissions are set: no                                                                  
+        Runs              │                                                                                             
+        Containers        │  Changes after yes                                                                          
+        Proposals         │    The repository is taken over as a local stack folder.                                    
+        Credentials       │    No permission changes: the service can write already.                                    
+        Maintenance wind… │    The folder is added to the systemd drop-in of the service, which restarts once.          
+        Notifications     │                                                                                             
+        Webhooks          │    $ sudo qhost source add --expect-effect                                                  
+        Backups           │      sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json  
+        Limits            │      -- /srv/repo-example                                                                   
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

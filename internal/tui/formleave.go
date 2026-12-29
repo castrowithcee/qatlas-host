@@ -29,7 +29,7 @@ func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 	return nil
 }
 
-// isPage says the form is the whole page of its tab or view, with the focus first outside it.
+// isPage says the form is the whole page or view, with the focus first outside it.
 func (f *settingsForm) isPage() bool {
 	return f.ownSettings() || f.kind == formKey || f.kind == formSchedule || f.kind == formHookListen || f.onDetailTab()
 }
@@ -67,17 +67,6 @@ func (m *Model) pageForm(kind formKind) *settingsForm {
 	return m.generalForm()
 }
 
-// pageZones are the focus zones of a page form: the lines above it and the form.
-func (f *settingsForm) pageZones() []kittui.FocusZone {
-	if f.kind == formKey {
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneForm}
-	}
-	if f.onDetailTab() {
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneSections, kittui.ZoneForm}
-	}
-	return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneForm}
-}
-
 // afterWrite closes the form a write answered; a page form starts again from the saved state.
 func (m *Model) afterWrite() {
 	switch f := m.set.form; {
@@ -107,9 +96,7 @@ func (m *Model) refreshPageForm(kind formKind) {
 	switch f := s.form; {
 	case f == nil:
 		s.form = m.pageForm(kind)
-		if m.zone != kittui.ZoneTabs {
-			m.setZone(kittui.ZoneSubtabs)
-		}
+		m.setZone(kittui.ZoneSidebar)
 	case f.kind == kind && !f.form.Changed():
 		s.form = m.pageForm(kind)
 	}

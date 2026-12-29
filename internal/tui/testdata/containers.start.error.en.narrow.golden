@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3      ⠋ Run web-shop 0:42  ● Start demo-stack-app-1: failed
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- close                                                           actions • help 
-  start finished: 0 ok, 1 failed                                                
-                                                                                
-  demo-stack-app-1  failed                                                      
-    a run of the stack is active: try again when it has finished                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ close                                                     actions • help 
+  ◎  │  start finished: 0 ok, 1 failed                                          
+  ▣  │                                                                          
+  ◈  │  demo-stack-app-1  failed                                                
+  ◷  │    a run of the stack is active: try again when it has finished          
+  ▦  │                                                                          
+  ◌  │                                                                          
+ [▤] │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

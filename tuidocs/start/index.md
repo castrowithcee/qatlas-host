@@ -18,11 +18,13 @@ The interface has a main point for each job on the host. Deployment and Control 
 - Control shows the hosts this host is coupled to, when it is a control station.
 - Settings holds what applies to the whole host and this device, such as language, schedule, storage and areas.
 
-- {left} and {right} on the tab line switch between the main points. {command} and the name of a main point opens it. Every command is either `go`, which only opens something such as a main point, a sub-tab or a view, or `do`, which triggers or switches something. The prefix is optional when you type: `go ` or `do ` before the text limits the list to that kind, and the bare name finds as before. `go` also opens every sub-tab from any screen, such as `go deployment credentials`, `go host users` or `go settings general`.
+- {command} and the name of a main point opens it. Every command is either `go`, which only opens something such as a main point, a page or a view, or `do`, which triggers or switches something. The prefix is optional when you type: `go ` or `do ` before the text limits the list to that kind, and the bare name finds as before. `go` also opens every page from any screen, such as `go deployment credentials`, `go host users` or `go settings general`.
+- The sidebar at the left holds the main points, and their pages fold out below them. {up} and {down} move the mark, {left} and {right} fold and unfold a main point, and {enter} shows the marked page. The focus stays on the sidebar: {next} or {enter} once more leads into the page, and {back} leads from the page back to the sidebar. A click shows a page, and the wheel scrolls the sidebar.
+- {sidebar} collapses the sidebar to a strip of icons and expands it, as does the button at its lower end. On the strip, {enter} or {right} on a main point opens the list of its pages. Drag the line beside the sidebar to set its width. Width and state are kept on this device. Below 100 columns only the strip stands, and {sidebar} lays the names over the page until you choose one or close them with {back} or a click beside them.
 - The detail of a stack stands under Deployment > Stacks, with its pages as sections: {enter} opens it in Stacks, {stackdetail} in Containers and Runs.
 - {help} or {help.f9} opens the help of the screen. Back closes it and returns to the screen you left.
 - {help.outline} opens the overview and {search} the search.
-- {menu} opens the menu with all main points and their pages in every navigation form.
+- {menu} opens the menu with all main points and their pages.
 - The actions of a page stand in the bar at the top, where a click runs one. What does not fit there stays in the action overview ({keys}).
 - In lists and tables a click marks a row and a double click opens it. In the Overview one click opens.
 - A right click, a click with Alt or a long press on an entry of a list, a table or the file browser marks it and opens its context menu with the actions that act on it now. Each of them stands in the action overview ({keys}) too. Settings > General switches the right click off for a terminal or multiplexer with a menu of its own; the other two ways stay.

@@ -6,7 +6,7 @@ screens: [security]
 ---
 # Security
 
-The main point for what protects the host from the outside. It has five pages, as tabs below the main point:
+The main point for what protects the host from the outside. It has five pages, below the main point in the sidebar:
 
 - **Assessment:** what needs attention on the host, most urgent first, with a score above the list. Findings can be fixed where Qatlas Host can, or accepted with a reason.
 - **SSH:** how people may log in to this host, and the button that allows SSH keys only.

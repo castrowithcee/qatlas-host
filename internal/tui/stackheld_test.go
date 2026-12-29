@@ -210,7 +210,7 @@ func TestLettingInWithoutRootBindsTheCommandToTheList(t *testing.T) {
 }
 
 func TestTheOverviewLeadsToTheHeldStacks(t *testing.T) {
-	m := newTestModel(t, i18n.English, heldBackend(), wideWidth, overviewRows)
+	m := newTestModel(t, i18n.English, heldBackend(), pageWidth, overviewRows)
 	send(m, "go:overview")
 	for range 40 {
 		if strings.HasPrefix(m.ov.key, heldPrefix) {

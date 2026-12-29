@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      STACK        CURRENT  ╔═ start ══════════════════════════════════════════════════ × ═╗        FINDINGS            
-      ──────────────────────║ ⚠ Start mail-relay?                                          ║──────────────────          
-  [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
-> [ ] mail-relay   3.1      ║ Starts the containers of the stack, removes the stopped mark ║        none                
-  [ ] old-tool     -        ║ and checks the stack. Missing containers are created from    ║        none                
-  [ ] photo-album  2.0.1    ║ the last rollout, without an update or a backup. A stack     ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ that was never deployed needs a deploy.                      ║00      none                
-  [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
-                            ║                                   > cancel <  [ yes, do it ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups            ▐│ ╔═ start ══════════════════════════════════════════════════ × ═╗oyed  1 warning             
+  ▸ ◷ Monitoring         ▐│>║ ⚠ Start mail-relay?                                          ║ped   none                  
+  ▸ ▦ Software           ▐│ ║                                                              ║ved   none                  
+  ▸ ◌ Network            ▐│ ║ Starts the containers of the stack, removes the stopped mark ║back  1 error               
+  ▾ ▤ Deployment         ▐│ ║ and checks the stack. Missing containers are created from    ║ing   none                  
+       [Stacks]          ▐│ ║ the last rollout, without an update or a backup. A stack     ║ed    2 warnings            
+        Changes          ▐│ ║ that was never deployed needs a deploy.                      ║                            
+        Runs             ▐│ ║                                                              ║                            
+        Containers       ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▕│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+  « Collapse              │                                                                                             

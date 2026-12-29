@@ -13,7 +13,7 @@ import (
 
 func folderModel(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
-	m := newTestModel(t, i18n.English, b, wideWidth, 40)
+	m := newTestModel(t, i18n.English, b, pageWidth, 40)
 	m.mouseOn = true
 	m.render()
 	return m
@@ -186,7 +186,7 @@ func TestTheMarkStaysOnTheFolderPathWhenTheListChanges(t *testing.T) {
 	}
 }
 
-func TestUpOnTheFirstFolderRowLeadsToTheSubtabLine(t *testing.T) {
+func TestUpOnTheFirstFolderRowLeadsToTheSidebar(t *testing.T) {
 	m := folderModel(t, threeFoldersBackend())
 	send(m, "home")
 	if _, ok := m.selectedFolder(); !ok {
@@ -194,10 +194,10 @@ func TestUpOnTheFirstFolderRowLeadsToTheSubtabLine(t *testing.T) {
 	}
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	// Esc in the folder rows leads there too.
-	send(m, "down", "esc")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	send(m, "tab", "esc")
+	wantZone(t, m, kittui.ZoneSidebar)
 }
 
 func TestTheKeyViewBelongsToTheStacksAreaAndLeavesWithEsc(t *testing.T) {
@@ -211,12 +211,12 @@ func TestTheKeyViewBelongsToTheStacksAreaAndLeavesWithEsc(t *testing.T) {
 	if m.set.keyOpen {
 		t.Fatal("esc left the key view open")
 	}
-	// The folder row is the first row, so up leads on to the tab line.
+	// The folder row is the first row, so up leads on to the sidebar.
 	if _, ok := m.selectedFolder(); !ok {
 		t.Fatal("the marked row is no longer the folder")
 	}
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 }
 
 // hintLabels are the labels of the key line, the ones a click can take.

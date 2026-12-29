@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+2 Folders Proposals Changes Log Updates(Control stations)Services Profiles  
-────────────────────────────────────────────────────────────────────────────────
- discard                                                         actions • help 
-  Turn on a permission                                                          
-                                                                                
-The control station may then run the actions of this group on this host without 
-an approval. Nothing happens until you confirm with sudo.                       
-                                                                                
-                             ╔════════════════════════════════════════════════╗ 
-> Fingerprint of the station ║ _                                              ║ 
-  key                        ║                                                ║ 
-                             ╚════════════════════════════════════════════════╝ 
-                             Read it on the control station itself: station_key 
-                             in the output of 'qhost control allowed'. Do not   
-                             take it from this host, whose stored key could     
-                             have been swapped.                                 
-                             ╭────────────────────────────────────────────────╮ 
-  Last day                   │ empty                                          │ 
-                             ╰────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-● not saved yet                                            [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ discard                                                   actions • help 
+ [◎] │  Turn on a permission                                                    
+  ▣  │                                                                          
+  ◈  │The control station may then run the actions of this group on this host   
+  ◷  │without an approval. Nothing happens until you confirm with sudo.         
+  ▦  │                                                                          
+  ◌  │                           ╔════════════════════════════════════════════╗ 
+  ▤  │> Fingerprint of the       ║ _                                          ║ 
+  ⚙  │  station key              ║                                            ║ 
+     │                           ╚════════════════════════════════════════════╝ 
+     │                           Read it on the control station itself:         
+     │                           station_key in the output of 'qhost control    
+     │                           allowed'. Do not take it from this host, whose 
+     │                           stored key could have been swapped.            
+     │                           ╭────────────────────────────────────────────╮ 
+     │  Last day                 │ empty                                      │ 
+     │                           ╰────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● not saved yet                                      [ discard ]  [ save ]

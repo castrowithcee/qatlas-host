@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule  (Host channels)  Storage   Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Credentials of the host lie unencrypted.                                                                       │
-│     Credentials without a vault: 2. $ sets up a vault that encrypts them.                                            │
-│     [ vault ($) ]                                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
-  ──────────────────────────────────────────                                                                            
-> host-hook  webhook  failed  daily   -                                                                                 
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
-                            ║ The vault is set up.                                         ║                            
-                            ║                                                              ║                            
-                            ║ Recovery key: recovery-demo-key-0123456789                   ║                            
-                            ║ It is shown only now. Keep it where the server does not hold ║                            
-                            ║ it.                                                          ║                            
-                            ║                                                              ║                            
-                            ║                                                    > close < ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ⚠ Credentials of the host lie unencrypted.                                            │
+  ▸ ◈ Backups             ││     Credentials without a vault: 2. $ sets up a vault that encrypts them.                 │
+  ▸ ◷ Monitoring          ││     [ vault ($) ]                                                                         │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │  NAME       TYPE     EVENTS  REPORT  TARGET                                                 
+  ▸ ▤ Deployment          │  ──────────────────────────────────────────                                                 
+  ▾ ⚙ Settings            │> host-hook  webhook  failed  daily   -                                                      
+        General           │                                                                                             
+        Schedule          │                                                                                             
+       [Host channels]    │                                                                                             
+        Storage           │                                                                                             
+        Areas             │ ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
+                          │ ║ The vault is set up.                                         ║                            
+                          │ ║                                                              ║                            
+                          │ ║ Recovery key: recovery-demo-key-0123456789                   ║                            
+                          │ ║ It is shown only now. Keep it where the server does not hold ║                            
+                          │ ║ it.                                                          ║                            
+                          │ ║                                                              ║                            
+                          │ ║                                                    > close < ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

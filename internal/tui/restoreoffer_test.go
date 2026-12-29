@@ -14,7 +14,7 @@ func pendingRestore() bool { return true }
 
 func TestAnUnfinishedRestoreStartsOnTheOverviewAndOneKeyGoesOn(t *testing.T) {
 	h := startedGuide(t, guided.StepCompare, guided.StepOldOff)
-	m, _ := backupModel(t, i18n.English, wideWidth, 40, testBackupTargets(t), placeholderBackupKey)
+	m, _ := backupModel(t, i18n.English, pageWidth, 40, testBackupTargets(t), placeholderBackupKey)
 	m.root, m.now = h.hook(), func() time.Time { return h.now }
 	m.offerRestore(pendingRestore)
 	has(t, m, "A restore of this host is not finished", "continue")

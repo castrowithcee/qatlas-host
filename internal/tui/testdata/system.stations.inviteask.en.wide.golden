@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
-  ────────────────────────────────────────────────────────────────────────────────────────────────────                  
-> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
-  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  no         never                                
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Invite a control station (id: camp, role: read, valid for  ║                            
-                            ║   1h)?                                                       ║                            
-                            ║                                                              ║                            
-                            ║ This host makes a single-use key and adds its public half to ║                            
-                            ║ /var/lib/qhost-control/.ssh/authorized_keys, with an end     ║                            
-                            ║ time that SSH enforces and a command that can only register  ║                            
-                            ║ the permanent key of the station. The token with the private ║                            
-                            ║ half is shown once on the next screen and kept nowhere. The  ║                            
-                            ║ Changes tab takes the invitation back. The station can also  ║                            
-                            ║ keep the keys of the backups of this host, each encrypted so ║                            
-                            ║ that only the station reads it. A station that pairs without ║                            
-                            ║ this stays without them.                                     ║                            
-                            ║ $ sudo qhost control invite --confirm --output json          ║                            
-                            ║   --expires=1h --id=camp --keep-backup-keys=true             ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
+        Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 
+        Folders           │  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210…  no         never               
+        Proposals         │                                                                                             
+        Changes           │                                                                                             
+        Log               │                                                                                             
+        Updates           │                                                                                             
+       [Control stations] │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+        Services          │ ║ ⚠ Invite a control station (id: camp, role: read, valid for  ║                            
+        Profiles          │ ║   1h)?                                                       ║                            
+  ▸ ▣ Security            │ ║                                                              ║                            
+  ▸ ◈ Backups             │ ║ This host makes a single-use key and adds its public half to ║                            
+  ▸ ◷ Monitoring          │ ║ /var/lib/qhost-control/.ssh/authorized_keys, with an end     ║                            
+  ▸ ▦ Software            │ ║ time that SSH enforces and a command that can only register  ║                            
+  ▸ ◌ Network             │ ║ the permanent key of the station. The token with the private ║                            
+  ▸ ▤ Deployment          │ ║ half is shown once on the next screen and kept nowhere. The  ║                            
+  ▸ ⚙ Settings            │ ║ page Changes takes the invitation back. The station can also ║                            
+                          │ ║ keep the keys of the backups of this host, each encrypted so ║                            
+                          │ ║ that only the station reads it. A station that pairs without ║                            
+                          │ ║ this stays without them.                                     ║                            
+                          │ ║ $ sudo qhost control invite --confirm --output json          ║                            
+                          │ ║   --expires=1h --id=camp --keep-backup-keys=true             ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -20,7 +20,7 @@ import (
 // and the file system of the host, not over a service, so it works while the deploy service is not set up.
 const areaSystem kittui.AreaID = "system"
 
-// systemPage is one page of the System area, shown under its sub-tab.
+// systemPage is one page of the System area, an entry of the sidebar.
 type systemPage string
 
 const (
@@ -41,7 +41,7 @@ type systemEntry struct {
 	title kittui.TextID
 }
 
-// systemPages are the pages in the order of the sub-tabs, with the text of their title.
+// systemPages are the pages in the order of the sidebar, with the text of their title.
 var systemPages = []systemEntry{
 	{pageUsers, textPageUsers},
 	{pageGroups, textPageGroups},
@@ -57,7 +57,7 @@ var systemPages = []systemEntry{
 	{pageResources, textPageResources},
 }
 
-// systemTabs are the sub-tabs of the System screen: those of the area Host, or with monitor those of Monitoring.
+// systemTabs are the pages of the System screen: those of the area Host, or with monitor those of Monitoring.
 func systemTabs(monitor bool) []kittui.Tab {
 	var tabs []kittui.Tab
 	for _, p := range systemPages {
@@ -72,7 +72,7 @@ func systemTabs(monitor bool) []kittui.Tab {
 // list puts that group last, under the title of ListSpec.NoGroup.
 const groupRegular = "regular"
 
-// systemState is what the System area holds. page is the sub-tab shown; it stays while the area is left. gen
+// systemState is what the System area holds. page is the page shown; it stays while the area is left. gen
 // separates the answer of a read that was overtaken from the current one.
 type systemState struct {
 	page            systemPage
@@ -294,7 +294,7 @@ func (m *Model) findUser(name string) (hostadmin.User, bool) {
 	return hostadmin.User{}, false
 }
 
-// selectSystemTab shows the page of a sub-tab and gives the focus to the sub-tab line.
+// selectSystemTab shows a page of the area and gives the focus to the sidebar.
 func (m *Model) selectSystemTab(id kittui.TabID) tea.Cmd {
 	page := systemPage(id)
 	if !slices.ContainsFunc(systemPages, func(e systemEntry) bool { return e.page == page }) {
@@ -302,7 +302,7 @@ func (m *Model) selectSystemTab(id kittui.TabID) tea.Cmd {
 	}
 	return m.leaveForm(func() tea.Cmd {
 		m.dropForm()
-		m.setZone(kittui.ZoneSubtabs)
+		m.setZone(kittui.ZoneSidebar)
 		m.sys.page, m.sys.changes = page, nil
 		return m.showSystemPage()
 	})
@@ -313,7 +313,7 @@ func (m *Model) systemInput() kittui.InputFocus {
 	if f := m.set.form; f != nil {
 		return f.input()
 	}
-	if f := m.focus(); f == kittui.ZoneTabs || f == kittui.ZoneSubtabs {
+	if m.onSidebar() {
 		return kittui.InputNavigation
 	}
 	if l := m.sys.activeList(); l != nil {

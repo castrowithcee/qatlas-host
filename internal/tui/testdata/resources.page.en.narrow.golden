@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups[Monitoring]Software Network Deployment Settings
-   Usage   Logs  (Alerts)                                                       
-────────────────────────────────────────────────────────────────────────────────
- change • search • menu • reload • quit • back                   actions • help 
-  A level applies only after a value stayed beyond its threshold for the time in
-  Held for.                                                                     
-                                                                                
-  WATCHED                WARNING  CRITICAL  HELD FOR                            
-  ──────────────────────────────────────────────────                            
-> Disk space                85 %      95 %        5m                            
-  Inodes                    85 %      95 %        5m                            
-  Memory with swap          90 %      95 %       10m                            
-  CPU load                  1.5x        2x       15m                            
-  Disk forecast     under 7 days         -         -                            
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-╭─ Disk space ─────────────────────────────────────────────────────────────────╮
-│ The used share of every file system, each on its own, such as /srv. A full   │
-│ disk stops databases and containers from writing. Warning and critical each  │
-│ apply once the share stayed at or above the threshold for the time held.     │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Monitoring › Alerts                  ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ change • search • menu • reload • quit • back             actions • help 
+  ◎  │  A level applies only after a value stayed beyond its threshold for the  
+  ▣  │  time in Held for.                                                       
+  ◈  │                                                                          
+ [◷] │  WATCHED                WARNING  CRITICAL  HELD FOR                      
+  ▦  │  ──────────────────────────────────────────────────                      
+  ◌  │> Disk space                85 %      95 %        5m                      
+  ▤  │  Inodes                    85 %      95 %        5m                      
+  ⚙  │  Memory with swap          90 %      95 %       10m                      
+     │  CPU load                  1.5x        2x       15m                      
+     │  Disk forecast     under 7 days         -         -                      
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │╭─ Disk space ───────────────────────────────────────────────────────────╮
+     ││ The used share of every file system, each on its own, such as /srv. A  │
+     ││ full disk stops databases and containers from writing. Warning and     │
+     ││ critical each apply once the share stayed at or above the threshold    │
+     ││ for the time held.                                                     │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

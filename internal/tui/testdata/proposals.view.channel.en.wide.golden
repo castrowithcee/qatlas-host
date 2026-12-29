@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  notification channel                                                                                           p-0014 
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 14:00                                                                                                
-  expires    11-13 14:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    from: "qhost@example.test"                                                                                          
-    host: "mail.long-label.long-label.long-label.long-label.long-label.long-label.long-label.long-label.long-           
-    label.long-label.long-label.long-label.example.test"                                                                
-    name: "alerts"                                                                                                      
-    port: 2525                                                                                                          
-    security: "tls"                                                                                                     
-    to[0]: "ops@example.test"                                                                                           
-    to[1]: "dev@example.test"                                                                                           
-    type: "smtp"                                                                                                        
-    user: "qd"                                                                                                          
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The channel would be added. No channel of this name exists now. The proposal holds no secret parts: you enter them  
-    on approving.                                                                                                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  notification channel                                                                p-0014 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ana (1001)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-30 14:00                                                                     
+  ▸ ▦ Software            │  expires    11-13 14:00                                                                     
+  ▸ ◌ Network             │  state      open                                                                            
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Proposed                                                                                   
+        Changes           │    from: "qhost@example.test"                                                               
+        Runs              │    host: "mail.long-label.long-label.long-label.long-label.long-label.long-label.long-      
+        Containers        │    label.long-label.long-label.long-label.long-label.long-label.example.test"               
+       [Proposals]        │    name: "alerts"                                                                           
+        Credentials       │    port: 2525                                                                               
+        Maintenance wind… │    security: "tls"                                                                          
+        Notifications     │    to[0]: "ops@example.test"                                                                
+        Webhooks          │    to[1]: "dev@example.test"                                                                
+        Backups           │    type: "smtp"                                                                             
+        Limits            │    user: "qd"                                                                               
+  ▸ ⚙ Settings            │                                                                                             
+                          │  Effect if applied now                                                                      
+                          │    The channel would be added. No channel of this name exists now. The proposal holds no    
+                          │    secret parts: you enter them on approving.                                               
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

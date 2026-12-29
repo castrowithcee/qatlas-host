@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
->  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
-   ▸Rules and ports   Blocked addresses                                         
-────────────────────────────────────────────────────────────────────────────────
- port reason • menu • reload • quit • back                       actions • help 
-╭─────────────────────────────────────────────────────────────────────────────╮▐
-│   ▾ ⚠ Qatlas Host does not take over the firewall of nftables.              │▐
-│     It would have to guess what the rules marked below mean, so nothing was │▐
-│     changed. Change those rules yourself, or keep the firewall as it is,    │▐
-│     then Qatlas Host only assesses it.                                      │▐
-╰─────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Firewall ──────────────────────────────────────────────────────────────────╮▐
-│ Firewall: nftables                                                          │▐
-│ Who leads it: another tool leads it, Qatlas Host only assesses it           │▐
-│ Rules: read                                                                 │▐
-│ Docker uses: Docker is not installed                                        │▐
-╰─────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Taking the firewall over into ufw ─────────────────────────────────────────╮▕
-│ nftables inet filter input (both): jump demo-chain                          │▕
-│   -> cannot be taken over: Qatlas Host cannot read this rule to the end,    │▕
-│   such as a jump to another chain or a match it does not know               │▕
-│ nftables inet filter input (both): tcp dport 22 accept                      │▕
-│   -> ufw allow 22/tcp                                                       │▕
+◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ port reason • zone • menu • reload • quit                 actions • help 
+  ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
+>[▣] ││   ▾ ⚠ Qatlas Host does not take over the firewall of nftables.        │▐
+  ◈  ││     It would have to guess what the rules marked below mean, so       │▐
+  ◷  ││     nothing was changed. Change those rules yourself, or keep the     │▐
+  ▦  ││     firewall as it is, then Qatlas Host only assesses it.             │▐
+  ◌  │╰───────────────────────────────────────────────────────────────────────╯▐
+  ▤  │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
+  ⚙  ││ Firewall: nftables                                                    │▐
+     ││ Who leads it: another tool leads it, Qatlas Host only assesses it     │▐
+     ││ Rules: read                                                           │▐
+     ││ Docker uses: Docker is not installed                                  │▐
+     │╰───────────────────────────────────────────────────────────────────────╯▐
+     │╭─ Taking the firewall over into ufw ───────────────────────────────────╮▐
+     ││ nftables inet filter input (both): jump demo-chain                    │▐
+     ││   -> cannot be taken over: Qatlas Host cannot read this rule to the   │▐
+     ││   end, such as a jump to another chain or a match it does not know    │▕
+     ││ nftables inet filter input (both): tcp dport 22 accept                │▕
+     ││   -> ufw allow 22/tcp                                                 │▕
+     ││ nftables inet filter input (both): tcp dport 443 accept               │▕
+     ││   -> ufw allow 443/tcp                                                │▕
+  »  ││ nftables inet filter input (both): ct state established accept        │▕

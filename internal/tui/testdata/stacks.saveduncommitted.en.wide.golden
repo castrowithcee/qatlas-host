@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                 ⠋ Run web-shop 0:42  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- deploy • update • changes • pause • check registries • check all • details • search • tick • commit     actions • help 
-          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
-          ───────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy h… 
-  ▾ [ ] ■ /srv/stacks-example (6)  clone                                               uncommitted                      
->     [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning, uncommitted           
-      [ ] mail-relay               3.1          up to date     man · major   pending   uncommitted                      
-      [ ] old-tool                 -            unchecked      -             removed   none                             
-      [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
-      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
-      [ ] wiki                     1.41.0       unchecked      none          pinned    2 warnings                       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                              ╭───────────────────────────────────────╮ 
-                                                                              │ ✓ Saved, not committed yet. + commits │ 
-                                                                              │   the folder.                         │ 
-                                                                              │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-                                                                              ╰───────────────────────────────────────╯ 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ deploy • update • changes • pause • check registries • check all • details • actions • help 
+  ▸ ◎ Host                │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▣ Security            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
+  ▸ ◷ Monitoring          │  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 uncommitted         
+  ▸ ▦ Software            │>     [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning, uncommi… 
+  ▸ ◌ Network             │      [ ] mail-relay               3.1          up to date     pending   uncommitted         
+  ▾ ▤ Deployment          │      [ ] old-tool                 -            unchecked      removed   none                
+       [Stacks]           │      [ ] photo-album              2.0.1        error          rollback  1 error             
+        Changes           │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
+        Runs              │      [ ] wiki                     1.41.0       unchecked      pinned    2 warnings          
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                   ╭───────────────────────────────────────╮ 
+        Limits            │                                                   │ ✓ Saved, not committed yet. + commits │ 
+  ▸ ⚙ Settings            │                                                   │   the folder.                         │ 
+                          │                                                   │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  « Collapse              │                                                   ╰───────────────────────────────────────╯ 

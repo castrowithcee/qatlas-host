@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • search • menu • reload • quit • back                                                           actions • help 
-  Choose the profile. Ticked hosts: 1                                                                                   
-                                                                                                                        
-  You see its text before anything is sent.                                                                             
-                                                                                                                        
-  PROFILE           FROM            LAYER  ABOUT                                                                        
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> secure-base       shipped         Base   Secure base host: hardened SSH, firewall with nothing more open, automatic … 
-  web-host-traefik  shipped         Role   Web host with Docker and Traefik: ports 22, 80 and 443                       
-  web-host-caddy    shipped         Role   Web host with Docker and Caddy: ports 22, 80 and 443                         
-  test-server       shipped         Role   Test server: runs the tests of your projects with Qatlas Argus, Git and Make 
-  roles/web.yaml    Git repository  -                                                                                   
-  roles/draft.yaml  Git repository  -      Cannot be sent: it holds a password                                          
-  Another file      file            -      A file you name by its path                                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • search • menu • reload • quit • back                                actions • help 
+  ▸ ◎ Host                │  Choose the profile. Ticked hosts: 1                                                        
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  You see its text before anything is sent.                                                  
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  PROFILE           FROM            LAYER  ABOUT                                             
+  ▸ ◌ Network             │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▤ Deployment          │> secure-base       shipped         Base   Secure base host: hardened SSH, firewall with no… 
+    ⌖[Control]            │  web-host-traefik  shipped         Role   Web host with Docker and Traefik: ports 22, 80 a… 
+  ▸ ⚙ Settings            │  web-host-caddy    shipped         Role   Web host with Docker and Caddy: ports 22, 80 and… 
+                          │  test-server       shipped         Role   Test server: runs the tests of your projects wit… 
+                          │  roles/web.yaml    Git repository  -                                                        
+                          │  roles/draft.yaml  Git repository  -      Cannot be sent: it holds a password               
+                          │  Another file      file            -      A file you name by its path                       
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

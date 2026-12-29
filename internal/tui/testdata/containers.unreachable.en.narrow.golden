@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- menu • reload • quit • back                                     actions • help 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│     ✗ The containers cannot be read.                                         │
-│     error: the container engine is not reachable. Start it, then press R     │
-│     [ reload (R) ]                                                           │
-╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ menu • reload • quit • back                               actions • help 
+  ◎  │╭────────────────────────────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ The containers cannot be read.                                   │
+  ◈  ││     error: the container engine is not reachable. Start it, then press │
+  ◷  ││     R                                                                  │
+  ▦  ││     [ reload (R) ]                                                     │
+  ◌  │╰────────────────────────────────────────────────────────────────────────╯
+ [▤] │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

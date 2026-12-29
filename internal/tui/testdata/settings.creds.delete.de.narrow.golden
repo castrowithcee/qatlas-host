@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+4 Vorschläge |(Zugangsdaten)Wartungsfenster +4›     
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  NAME                GESPEICHERT                       
-  ────────────────────────────────────                  
-> ╔═ Zugangsdaten ═══════════════════════════════ × ═╗  
+◆ Qatlas Host  v1.2.3   Zugangsdaten     ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  NAME                GESPEICHERT                 
+  ▣  │  ────────────────────────────────────            
+  ◈  │> registry.docker.io  2026-10-30 09:00            
+  ◷  │  github.com          2026-10-29 09:00            
+  ╔═ Zugangsdaten ═══════════════════════════════ × ═╗  
   ║ ⚠ Die Zugangsdaten registry.docker.io löschen?   ║  
-  ║                                                  ║  
+ [║                                                  ║  
   ║ Ohne sie fragt Qatlas Host diesen Dienst ohne    ║  
   ║ Anmeldung ab. Der Wert ist nicht                 ║  
   ║ wiederherstellbar.                               ║  
   ║                                                  ║  
   ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

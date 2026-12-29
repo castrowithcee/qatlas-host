@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   ▸Overview   Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
-  demo-stack                                                                                                           ▐
-                                                                                                                       ▐
-  mode      automatic                                                                                                  ▐
-  state     deployed                                                                                                   ▐
-  findings  1 warning                                                                                                  ▐
-                                                                                                                       ▐
-╭─ Image versions ────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  example/app                                                                                            │▐
-│   1.4.2 -> 1.5.0  update available                                                                                  │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Containers ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ No containers of this stack. Deploying it creates them.                                                             │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Network ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ No join: no service of this stack shares a network with the reverse proxy.                                          │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▐
-│   source example/app                                                                                                │▐
-│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▐
-│     Adds a dark theme.                                                                                              │▐
-│                                                                                                                     │▐
-│     - faster start                                                                                                  │▐
-│     - fixes the upload limit                                                                                        │▐
-│   ▸ 1.4.3  2026-10-20                                                                                               │▐
-│   more at https://example.invalid/app/releases                                                                      │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Secrets ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ API_SIGNING_KEY                                                                                                     │▕
-│ DB_PASSWORD                                                                                                         │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Webhooks ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ No webhook receiver is set up. Set it up under Deployment > Webhooks.                                               │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Grants ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ A grant applies to the user and to every agent working under the account of the user.                               │▕
-│ No grants for this stack. z grants an action on it.                                                                 │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Backups ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ 20261030T140100Z-0123abcd                                                                                           │▕
-│   10-30 14:01  12.0 MiB                                                                                             │▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◎ Host                │  demo-stack                                                                                ▐
+  ▸ ▣ Security            │                                                                                            ▐
+  ▸ ◈ Backups             │  mode      automatic                                                                       ▐
+  ▸ ◷ Monitoring          │  state     deployed                                                                        ▐
+  ▸ ▦ Software            │  findings  1 warning                                                                       ▐
+  ▸ ◌ Network             │                                                                                            ▐
+  ▾ ▤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+        Stacks            ││ APP_VERSION  example/app                                                                 │▐
+         [Overview]       ││   1.4.2 -> 1.5.0  update available                                                       │▐
+          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Backup          │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ No containers of this stack. Deploying it creates them.                                  │▐
+          Check           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Changes           │╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▐
+        Runs              ││ No join: no service of this stack shares a network with the reverse proxy.               │▐
+        Containers        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Proposals         │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Credentials       ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+        Maintenance wind… ││   source example/app                                                                     │▐
+        Notifications     ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
+        Webhooks          ││     Adds a dark theme.                                                                   │▐
+        Backups           ││                                                                                          │▐
+        Limits            ││     - faster start                                                                       │▐
+  ▸ ⚙ Settings            ││     - fixes the upload limit                                                             │▐
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▐
+                          ││   more at https://example.invalid/app/releases                                           │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ API_SIGNING_KEY                                                                          │▕
+                          ││ DB_PASSWORD                                                                              │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ A grant applies to the user and to every agent working under the account of the user.    │▕
+                          ││ No grants for this stack. z grants an action on it.                                      │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ 20261030T140100Z-0123abcd                                                                │▕
+                          ││   10-30 14:01  12.0 MiB                                                                  │▕
+                          ││ 20261023T031000Z-4567cdef                                                                │▕
+                          ││   10-23 03:10  11.0 MiB                                                                  │▕
+  « Collapse              ││ 20261016T031000Z-89abcdef                                                                │▕

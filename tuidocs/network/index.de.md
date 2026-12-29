@@ -4,7 +4,7 @@ keywords: [Netzwerk, Adressen, WireGuard, Zentrale, Teilnehmer, Einladung, Antwo
 ---
 # Netzwerk
 
-Der Reiter VPN zeigt dein eigenes WireGuard-Netz und die VPN-Clients dieses Hosts: zuerst die Zentrale, dann je ein Feld für Tailscale und NetBird, wo sie da sind, dann das Feld der gefundenen VPNs, die Qatlas Host nicht führt (Hilfeseite Auf diesem Host gefundene VPNs). Der Reiter Adressen zeigt die Schnittstellen, Adressen und Domains dieses Hosts und prüft sie. Der Bereich ist immer sichtbar, weil die Zentrale hier eingerichtet wird und die Adressen eines Hosts immer zu sehen sind. Lesen ändert nichts und braucht kein Root; die Seite liest alle paar Sekunden und mit {reload} neu.
+Die Seite VPN zeigt dein eigenes WireGuard-Netz und die VPN-Clients dieses Hosts: zuerst die Zentrale, dann je ein Feld für Tailscale und NetBird, wo sie da sind, dann das Feld der gefundenen VPNs, die Qatlas Host nicht führt (Hilfeseite Auf diesem Host gefundene VPNs). Die Seite Adressen zeigt die Schnittstellen, Adressen und Domains dieses Hosts und prüft sie. Der Bereich ist immer sichtbar, weil die Zentrale hier eingerichtet wird und die Adressen eines Hosts immer zu sehen sind. Lesen ändert nichts und braucht kein Root; die Seite liest alle paar Sekunden und mit {reload} neu.
 
 ## Dein eigenes VPN (WireGuard-Zentrale)
 

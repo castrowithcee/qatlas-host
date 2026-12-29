@@ -32,6 +32,7 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, tip
 	}
 	_, cmd := m.dispatch(msg)
+	m.closeSidebar()
 	return m, tea.Batch(tip, cmd, m.msgs.Cmd(msg, m.now()), m.sudoSeen(msg), m.pathCmd(), m.workCmd(), m.pulseCmd(), m.detailTabRead(), m.readStackRuns(), m.syncOverview(), m.tickSeen(), m.advanceProposal(), m.instantCmd())
 }
 

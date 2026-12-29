@@ -15,8 +15,8 @@ import (
 func toGroup(t *testing.T, m *Model, name string) {
 	t.Helper()
 	if m.sys.page != pageGroups {
-		m.setZone(kittui.ZoneSubtabs)
-		send(m, "right", "down")
+		m.setZone(kittui.ZoneSidebar)
+		send(m, "next", "tab")
 	}
 	if m.sys.page != pageGroups || !m.sys.groupList.Select(kittui.ItemID(name)) {
 		t.Fatalf("no row for the group %s", name)

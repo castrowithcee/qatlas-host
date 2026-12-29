@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                   
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk[Einstellungen]
->  Allgemein   Zeitplan   Host-Kanäle   Speicher  (Bereiche)                    
-────────────────────────────────────────────────────────────────────────────────
- vorherige Seite • nächste Seite • einblenden • Zurück         Aktionen • Hilfe 
-╭─ Deployment ─────────────────────────────────────────────────────────────────╮
-│ Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst deployt   │
-│ weiter im Zeitplan, und nichts wird entfernt.                                │
-╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host   Einstellungen › Bereiche                                        
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ einblenden • Zone • Menü • Neu laden • Beenden          Aktionen • Hilfe 
+  ◎  │╭─ Deployment ───────────────────────────────────────────────────────────╮
+  ▣  ││ Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst     │
+  ◈  ││ deployt weiter im Zeitplan, und nichts wird entfernt.                  │
+  ◷  │╰────────────────────────────────────────────────────────────────────────╯
+  ▦  │                                                                          
+  ◌  │                                                                          
+>[⚙] │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

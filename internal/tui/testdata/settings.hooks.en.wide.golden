@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-> Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- previous page • next page • address • menu • reload • quit • back                                       actions • help 
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────── running ─╮
-│ Hooks: 2                                                                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Address │ 127.0.0.1:8480                                                                                           │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ address • zone • menu • reload • quit                                        actions • help 
+  ▸ ◎ Host                │╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
+  ▸ ▣ Security            ││ Hooks: 2                                                                                  │
+  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◌ Network             │   Address │ 127.0.0.1:8480                                                                │ 
+  ▾ ▤ Deployment          │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+        Stacks            │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+>      [Webhooks]         │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

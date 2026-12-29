@@ -73,6 +73,7 @@ func foldersBackend() *fakeBackend {
 // onFolder marks the group row of the stack folder dir.
 func onFolder(t *testing.T, m *Model, dir string) {
 	t.Helper()
+	m.setZone(kittui.ZoneRows)
 	send(m, "home")
 	for i := 0; i < 40; i++ {
 		if key, ok := m.list.SelectedGroup(); ok && key == dir {

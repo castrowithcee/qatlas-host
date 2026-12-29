@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan   Host-Kanäle  (Speicher)  Bereiche                                                             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                                           
-  ──────────────────────────╔═ Gespeicherte Daten aufräumen ═══════════════════════════ × ═╗                            
-> Host           Usage histo║ ⚠ Alles löschen, was in einem Speicher älter ist als seine   ║                            
-  Host           Host change║   Aufbewahrung, und den Platz zurückgeben?                   ║                            
-  Deploy system  Action log ║                                                              ║                            
-  Deploy system  Run history║ Nur Abgelaufenes wird gelöscht, und es ist endgültig weg.    ║                            
-                            ║ Ein Speicher ohne Aufbewahrung behält alles. Backups eines   ║                            
-                            ║ Stacks folgen weiter den Regeln ihres Stacks.                ║                            
-                            ║ $ sudo qhost storage clean --yes --output json               ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                
+  ▸ ▣ Sicherheit          │  ───────────────────────────────────────────────────────────────────────────                
+  ▸ ◈ Backups             │> Host           Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel                
+  ▸ ◷ Überwachung         │ ╔═ Gespeicherte Daten aufräumen ═══════════════════════════ × ═╗keine                       
+  ▸ ▦ Software            │ ║ ⚠ Alles löschen, was in einem Speicher älter ist als seine   ║90d                         
+  ▸ ◌ Netzwerk            │ ║   Aufbewahrung, und den Platz zurückgeben?                   ║50 Einträge                 
+  ▸ ▤ Deployment          │ ║                                                              ║                            
+  ▾ ⚙ Einstellungen       │ ║ Nur Abgelaufenes wird gelöscht, und es ist endgültig weg.    ║                            
+        Allgemein         │ ║ Ein Speicher ohne Aufbewahrung behält alles. Backups eines   ║                            
+        Zeitplan          │ ║ Stacks folgen weiter den Regeln ihres Stacks.                ║                            
+        Host-Kanäle       │ ║ $ sudo qhost storage clean --yes --output json               ║                            
+       [Speicher]         │ ║                                                              ║                            
+        Bereiche          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

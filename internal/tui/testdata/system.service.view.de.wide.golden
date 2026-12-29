@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)  Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- stop • restart • autostart aus • Menü • Neu laden • Beenden • Zurück                                  Aktionen • Hilfe 
-╭─ demo-web.service ───────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Beschreibung: Demo web server                                                                                        │
-│ Zustand: läuft (systemd: active, running)                                                                            │
-│ Seit: 2023-11-14 22:13                                                                                               │
-│ Startet beim Hochfahren: ja                                                                                          │
-│                                                                                                                      │
-│ Letzte Logzeilen                                                                                                     │
-│ 2026-01-02T10:00:00+0000 host demo[1]: started                                                                       │
-│ 2026-01-02T10:00:05+0000 host demo[1]: ready                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ stop • restart • autostart aus • Menü • Neu laden • Beenden • Zurück       Aktionen • Hilfe 
+  ▾ ◎ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
+        Benutzer          ││ Beschreibung: Demo web server                                                             │
+        Gruppen           ││ Zustand: läuft (systemd: active, running)                                                 │
+        Ordner            ││ Seit: 2023-11-14 22:13                                                                    │
+        Vorschläge        ││ Startet beim Hochfahren: ja                                                               │
+        Änderungen        ││                                                                                           │
+        Protokoll         ││ Letzte Logzeilen                                                                          │
+        Updates           ││ 2026-01-02T10:00:00+0000 host demo[1]: started                                            │
+        Leitstellen       ││ 2026-01-02T10:00:05+0000 host demo[1]: ready                                              │
+       [Dienste]          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

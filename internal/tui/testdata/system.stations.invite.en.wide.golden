@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- discard                                                                                                 actions • help 
-  Invite a control station                                                                                              
-                                                                                                                        
-A token lets one other machine become a control station of this host: it may then ask questions over SSH, as far as the 
-role you choose allows. Nothing happens until you confirm with sudo. The token is shown once.                           
-                                                                                                                        
-                       ╔══════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Station id           ║ _                                                                                            ║ 
-                       ╚══════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                       The name the station gets here: lower-case letters, digits and dashes, at most 32. Empty makes   
-                       one.                                                                                             
-                       ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Role                 │ read                                                                                       ▾ │ 
-                       ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                       ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Approval             │ Approve every change                                                                       ▾ │ 
-                       ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                       ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Valid for            │ 1h                                                                                           │ 
-                       ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                       ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Address of this host │ empty                                                                                        │ 
-                       ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                       ╭──────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Keep the backup keys │ yes                                                                                        ▾ │ 
-                       ╰──────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▾ ◎ Host                │  Invite a control station                                                                   
+        Users             │                                                                                             
+        Groups            │A token lets one other machine become a control station of this host: it may then ask        
+        Folders           │questions over SSH, as far as the role you choose allows. Nothing happens until you confirm  
+        Proposals         │with sudo. The token is shown once.                                                          
+        Changes           │                                                                                             
+        Log               │                       ╔═══════════════════════════════════════════════════════════════════╗ 
+        Updates           │> Station id           ║ _                                                                 ║ 
+       [Control stations] │                       ╚═══════════════════════════════════════════════════════════════════╝ 
+        Services          │                       The name the station gets here: lower-case letters, digits and        
+        Profiles          │                       dashes, at most 32. Empty makes one.                                  
+  ▸ ▣ Security            │                       ╭───────────────────────────────────────────────────────────────────╮ 
+  ▸ ◈ Backups             │  Role                 │ read                                                            ▾ │ 
+  ▸ ◷ Monitoring          │                       ╰───────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │                       ╭───────────────────────────────────────────────────────────────────╮ 
+  ▸ ◌ Network             │  Approval             │ Approve every change                                            ▾ │ 
+  ▸ ▤ Deployment          │                       ╰───────────────────────────────────────────────────────────────────╯ 
+  ▸ ⚙ Settings            │                       ╭───────────────────────────────────────────────────────────────────╮ 
+                          │  Valid for            │ 1h                                                                │ 
+                          │                       ╰───────────────────────────────────────────────────────────────────╯ 
+                          │                       ╭───────────────────────────────────────────────────────────────────╮ 
+                          │  Address of this host │ empty                                                             │ 
+                          │                       ╰───────────────────────────────────────────────────────────────────╯ 
+                          │                       ╭───────────────────────────────────────────────────────────────────╮ 
+                          │  Keep the backup keys │ yes                                                             ▾ │ 
+                          │                       ╰───────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

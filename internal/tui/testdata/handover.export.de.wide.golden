@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • weiter                                                                                    Aktionen • Hilfe 
-  ⚠ Den Stack shop für den Host host-b exportieren? Lies unten die ganze Wirkung.                                       
-                                                                                                                        
-  Der Stack steht ab dem Export still, bis er auf dem anderen Host läuft oder die Übergabe endet. Alles von ihm kommt   
-  ins Archiv, mit Secrets und Daten. Vergleiche zuerst den Fingerabdruck des Schlüssels.                                
-                                                                                                                        
-  Fingerabdruck des Schlüssels des anderen Hosts                                                                        
-    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                                                                  
-    Vergleiche ihn mit dem Fingerabdruck, den der andere Host zeigt. Weichen sie ab, lehne den Vorschlag ab: Das Archiv 
-    wäre für einen anderen Host.                                                                                        
-                                                                                                                        
-  Proposal p-0030, kind stack-handover-export, from station office, submitted 2026-10-30 15:00, expires 2026-11-06      
-  15:00:                                                                                                                
-    handover: m-00000000000000000000000000000001                                                                        
-    stack:    shop                                                                                                      
-    station:  office leads the handover and carries the archive, which it cannot read                                   
-    target:   host-b (the name the control station gives it; nothing proves it)                                         
-  Move check:                                                                                                           
-    data: ok, 2 volumes                                                                                                 
-    ports: ok                                                                                                           
-  Effect: the stack stops, is exported for that key and stays stopped until it runs on the target.                      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • weiter                                                         Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Den Stack shop für den Host host-b exportieren? Lies unten die ganze Wirkung.            
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Der Stack steht ab dem Export still, bis er auf dem anderen Host läuft oder die Übergabe   
+  ▸ ◷ Überwachung         │  endet. Alles von ihm kommt ins Archiv, mit Secrets und Daten. Vergleiche zuerst den        
+  ▸ ▦ Software            │  Fingerabdruck des Schlüssels.                                                              
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▾ ▤ Deployment          │  Fingerabdruck des Schlüssels des anderen Hosts                                             
+        Stacks            │    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                                       
+        Änderungen        │    Vergleiche ihn mit dem Fingerabdruck, den der andere Host zeigt. Weichen sie ab, lehne   
+        Läufe             │    den Vorschlag ab: Das Archiv wäre für einen anderen Host.                                
+        Container         │                                                                                             
+       [Vorschläge]       │  Proposal p-0030, kind stack-handover-export, from station office, submitted 2026-10-30     
+        Zugangsdaten      │  15:00, expires 2026-11-06 15:00:                                                           
+        Wartungsfenster   │    handover: m-00000000000000000000000000000001                                             
+        Benachrichtigung… │    stack:    shop                                                                           
+        Webhooks          │    station:  office leads the handover and carries the archive, which it cannot read        
+        Backups           │    target:   host-b (the name the control station gives it; nothing proves it)              
+        Limits            │  Move check:                                                                                
+  ▸ ⚙ Einstellungen       │    data: ok, 2 volumes                                                                      
+                          │    ports: ok                                                                                
+                          │  Effect: the stack stops, is exported for that key and stays stopped until it runs on the   
+                          │  target.                                                                                    
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

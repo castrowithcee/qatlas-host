@@ -146,7 +146,7 @@ func TestAnotherChangeOfAreaForgetsTheOrigin(t *testing.T) {
 		t.Fatalf("area %s from %q", m.area, m.ov.from)
 	}
 	send(m, "esc")
-	if m.area != areaRuns || m.focus() != kittui.ZoneSubtabs {
+	if m.area != areaRuns || m.focus() != kittui.ZoneSidebar {
 		t.Fatalf("esc went to %s", m.area)
 	}
 }

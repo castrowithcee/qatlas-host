@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- close • approve                                                                                         actions • help 
-  ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana                                                         
-                                                                                                                        
-  Yes runs the command shown. It marks the proposal as approved, reads the proposal and what it acts on again, and then 
-  runs the same command as Qatlas Host does by hand. Nothing is done if either differs from what you saw. The result is 
-  kept on the proposal.                                                                                                 
-  why proposed: disk is filling up                                                                                      
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 15:00                                                                                                
-  expires    11-13 15:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    No further content: the proposal asks to restart the webhook receiver with the unit of this program.                
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is restarted, so it is not reachable for a moment and a   
-    call in that moment is lost. If its unit file differs from the one of this program, the file is rewritten and       
-    systemd reloads its units first. Hooks, secrets and the address stay as they are.                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ close • approve                                                              actions • help 
+  ▾ ◎ Host                │  ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana                              
+        Users             │                                                                                             
+        Groups            │  Yes runs the command shown. It marks the proposal as approved, reads the proposal and what 
+        Folders           │  it acts on again, and then runs the same command as Qatlas Host does by hand. Nothing is   
+       [Proposals]        │  done if either differs from what you saw. The result is kept on the proposal.              
+        Changes           │  why proposed: disk is filling up                                                           
+        Log               │                                                                                             
+        Updates           │  from       ana (1001)                                                                      
+        Control stations  │  submitted  10-30 15:00                                                                     
+        Services          │  expires    11-13 15:00                                                                     
+        Profiles          │  state      open                                                                            
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Proposed                                                                                   
+  ▸ ◷ Monitoring          │    No further content: the proposal asks to restart the webhook receiver with the unit of   
+  ▸ ▦ Software            │    this program.                                                                            
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │  Effect if applied now                                                                      
+  ▸ ⚙ Settings            │    The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is restarted, so it is not     
+                          │    reachable for a moment and a call in that moment is lost. If its unit file differs from  
+                          │    the one of this program, the file is rewritten and systemd reloads its units first.      
+                          │    Hooks, secrets and the address stay as they are.                                         
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

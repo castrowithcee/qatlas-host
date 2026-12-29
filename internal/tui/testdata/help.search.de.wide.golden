@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Lä╔═ Hilfe ══════════════════════════════════════════════════════════════ × ═╗ebhooks Backups Limits
-──────────────────────║ backup_                                                                  ║──────────────────────
- Details              ║ ▸ Stack-Details › [Backup] eines Stacks                                 ▐║     Aktionen • Hilfe 
-      STACK        VER║   [Backup] eines Stacks                                                 ▕║          BEFUNDE     
-      ────────────────║                                                                         ▕║───────────────────── 
-> [ ] demo-stack   1.4║   Stack-Details › [Backup] einspielen                                   ▕║          1 Warnung   
-  [ ] mail-relay   3.1║   [Backup] wiederherstellen                                             ▕║          keine       
-  [ ] old-tool     -  ║                                                                          ║          keine       
-  [ ] photo-album  2.0║ enter Auswählen  esc Zurück                                              ║29 03:10  1 Fehler    
-  [ ] web-shop     5.2╚══════════════════════════════════════════════════════════════════════════╝          keine       
-  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht       ╔═ Hilfe ══════════════════════════════════════════════════════════════ × ═╗     Aktionen • Hilfe 
+  ▸ ◎ Host            ║ backup_                                                                  ║BEFUNDE               
+  ▸ ▣ Sicherheit      ║ ▸ Stack-Details › [Backup] eines Stacks                                 ▐║───────────           
+  ▸ ◈ Backups         ║   [Backup] eines Stacks                                                 ▕║1 Warnung             
+  ▸ ◷ Überwachung     ║                                                                         ▕║keine                 
+  ▸ ▦ Software        ║   Stack-Details › [Backup] einspielen                                   ▕║keine                 
+  ▸ ◌ Netzwerk        ║   [Backup] wiederherstellen                                             ▕║1 Fehler              
+  ▾ ▤ Deployment      ║                                                                          ║keine                 
+       [Stacks]       ║ enter Auswählen  esc Zurück                                              ║2 Warnungen           
+        Änderungen    ╚══════════════════════════════════════════════════════════════════════════╝                      
+        Läufe            ▕│                                                                                             
+  « Einklappen            │                                                                                             

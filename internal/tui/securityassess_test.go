@@ -44,7 +44,7 @@ func decodeAssess(t *testing.T, s string) assess.Report {
 // assessModel opens the page. local is what the process reads on its own, sudo what the command prints with root.
 func assessModel(t *testing.T, lang i18n.Lang, euid int, local, sudo string) (*Model, *fakeRoot, *int) {
 	t.Helper()
-	m := newTestModel(t, lang, demoBackend(), wideWidth, 40)
+	m := newTestModel(t, lang, demoBackend(), pageWidth, 40)
 	m.euid = func() int { return euid }
 	f := &fakeRoot{report: sudo, root: euid == 0}
 	f.reports = func(argv []string) string {

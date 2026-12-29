@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  ‹+2 Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste Profile
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  Mit einem Host koppeln                                                        
-                                                                                
-Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt, wird   
-nie gespeichert und steht nie in einer Befehlszeile. Erst nach deiner           
-Bestätigung mit sudo wird etwas gesendet.                                       
-                                                                                
-                    ╔═════════════════════════════════════════════════════════╗▐
-> Token             ║ _                                                       ║▐
-                    ╚═════════════════════════════════════════════════════════╝▐
-                    Die ganze Zeile, die mit qhost-pair- beginnt.              ▐
-                    ╭─────────────────────────────────────────────────────────╮▐
-  Person in qrelay  │ leer                                                    │▐
-                    ╰─────────────────────────────────────────────────────────╯▐
-                    ╭─────────────────────────────────────────────────────────╮▕
-  Rechner in qrelay │ leer                                                    │▕
-                    ╰─────────────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Host › Leitstellen                  ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+ [◎] │  Mit einem Host koppeln                                                  
+  ▣  │                                                                          
+  ◈  │Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt,  
+  ◷  │wird nie gespeichert und steht nie in einer Befehlszeile. Erst nach       
+  ▦  │deiner Bestätigung mit sudo wird etwas gesendet.                          
+  ◌  │                                                                          
+  ▤  │                    ╔═══════════════════════════════════════════════════╗▐
+  ⚙  │> Token             ║ _                                                 ║▐
+     │                    ╚═══════════════════════════════════════════════════╝▐
+     │                    Die ganze Zeile, die mit qhost-pair- beginnt.        ▐
+     │                    ╭───────────────────────────────────────────────────╮▐
+     │  Person in qrelay  │ leer                                              │▐
+     │                    ╰───────────────────────────────────────────────────╯▐
+     │                    ╭───────────────────────────────────────────────────╮▐
+     │  Rechner in qrelay │ leer                                              │▐
+     │                    ╰───────────────────────────────────────────────────╯▐
+     │                    ╭───────────────────────────────────────────────────╮▐
+     │  Dienst in qrelay  │ ssh                                               │▕
+     │                    ╰───────────────────────────────────────────────────╯▕
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

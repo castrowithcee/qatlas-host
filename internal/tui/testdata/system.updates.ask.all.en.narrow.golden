@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+2 Fo╔═ Change the host ════════════════════════════════════════ × ═╗ofiles  
-────────║ ⚠ Install all available updates, as listed below?            ║────────
-        ║                                                              ║ • help 
-╭───────║ The updates are installed now. This can take several         ║───────╮
-│   ▾ ⚠ ║ minutes, and the previous versions are not kept, so it       ║       │
-│     1 ║ cannot be undone. Programs that are updated may restart.     ║rsions │
-│     ke║ Some updates only take effect after the host restarts, and   ║       │
-│     [ ║ this page says so afterwards. Packages that are held back    ║       │
-╰───────║ stay as they are. The output of the package manager shows    ║───────╯
-  Automa║ here while it runs. If another update is running, it waits   ║.       
-  Packag║ up to 10 minutes for it to finish.                           ║        
-        ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
-  PACKAG║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
-  ──────║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-> libdem║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
-  demo-t║   Dpkg::Options::=--force-confdef -o                         ║        
-  demo-s║   Dpkg::Options::=--force-confold upgrade                    ║        
-        ║                                                              ║        
-        ║                               > cancel <  [!yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Updates                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ • help 
+ [◎] │╭─║ ⚠ Install all available updates, as listed below?            ║───────╮
+  ▣  ││ ║                                                              ║       │
+  ◈  ││ ║ The updates are installed now. This can take several         ║old    │
+  ◷  ││ ║ minutes, and the previous versions are not kept, so it       ║re.    │
+  ▦  ││ ║ cannot be undone. Programs that are updated may restart.     ║       │
+  ◌  │╰─║ Some updates only take effect after the host restarts, and   ║───────╯
+  ▤  │  ║ this page says so afterwards. Packages that are held back    ║grades. 
+  ⚙  │  ║ stay as they are. The output of the package manager shows    ║        
+     │  ║ here while it runs. If another update is running, it waits   ║        
+     │  ║ up to 10 minutes for it to finish.                           ║        
+     │  ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║──      
+     │> ║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
+     │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+     │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║es      
+     │  ║   Dpkg::Options::=--force-confdef -o                         ║        
+     │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+  »  │                                                                          

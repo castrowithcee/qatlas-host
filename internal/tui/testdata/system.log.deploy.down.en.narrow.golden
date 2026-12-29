@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+1 Groups Folders Proposals Changes(Log)Updates Control stations Services +1›
-────────────────────────────────────────────────────────────────────────────────
- service • menu • reload • quit • back                           actions • help 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ✗ The action log of this deploy service cannot be read.                  │
-│     The deploy service of engine rootless:alice is not set up or not         │
-│     running.                                                                 │
-│     [ reload (R) ]                                                           │
-╰──────────────────────────────────────────────────────────────────────────────╯
-  Service: deploy, engine rootless:alice                                        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Log                           ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ service • menu • reload • quit • back                     actions • help 
+ [◎] │╭────────────────────────────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ The action log of this deploy service cannot be read.            │
+  ◈  ││     The deploy service of engine rootless:alice is not set up or not   │
+  ◷  ││     running.                                                           │
+  ▦  ││     [ reload (R) ]                                                     │
+  ◌  │╰────────────────────────────────────────────────────────────────────────╯
+  ▤  │  Service: deploy, engine rootless:alice                                  
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

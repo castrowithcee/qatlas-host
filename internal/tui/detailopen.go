@@ -10,8 +10,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// areaDetail is the view of one stack, not an area of the tab line: it opens from an area and returns to it, and
-// the tab line marks that area meanwhile. Its ID is the screen ID of its help pages.
+// areaDetail is the view of one stack, not an area of the sidebar: it opens from an area and returns to it, and
+// the sidebar marks that area meanwhile. Its ID is the screen ID of its help pages.
 const areaDetail kittui.AreaID = "detail"
 
 // detailOpenKeys are the actions that open the detail of a stack beyond enter in Stacks, and the one that opens
@@ -35,7 +35,7 @@ func (m *Model) open(id kittui.ItemID) tea.Cmd {
 // detailOrigin is the area the detail was opened from.
 func (m *Model) detailOrigin() kittui.AreaID { return cmp.Or(m.detailFrom, areaStacks) }
 
-// tabArea is the area the tab line marks: the area of the screen, for the detail that of the screen it was opened
+// tabArea is the area the sidebar marks: the area of the screen, for the detail that of the screen it was opened
 // from.
 func (m *Model) tabArea() kittui.AreaID { return m.areaOf(m.area) }
 

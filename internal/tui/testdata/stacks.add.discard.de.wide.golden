@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Stack-Ordner hinzufügen                                                                                               
-                                                                                                                        
-         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Ordner ║ /srv/stacks-examp╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗                          ║ 
-         ╚══════════════════║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║══════════════════════════╝ 
-         absoluter Pfad. Er ║                                                              ║                            
-         ╭──────────────────║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║──────────────────────────╮ 
-  Stacks │ starten          ║                                                              ║                        ▾ │ 
-         ╰──────────────────║                             > abbrechen <  [!ja, ausführen ] ║──────────────────────────╯ 
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Stack-Ordner hinzufügen                                                                    
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Überwachung         │> Ordner ║ /srv/stacks-example_                                                            ║ 
+  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Netzwerk            │ ╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗rt sich nichts              
+  ▾ ▤ Deployment          │ ║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║──────────────────────────╮ 
+       [Stacks]           │ ║                                                              ║                        ▾ │ 
+        Änderungen        │ ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║──────────────────────────╯ 
+        Läufe             │ ║                                                              ║                            
+        Container         │ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Vorschläge        │ ╚══════════════════════════════════════════════════════════════╝                            
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

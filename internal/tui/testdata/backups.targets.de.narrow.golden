@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
-  (Ziele)  Regelmäßiges Backup   Host wiederherstellen                          
-────────────────────────────────────────────────────────────────────────────────
- Ziel hinzufügen • prüfen • Stände • Zurück                    Aktionen • Hilfe 
-                                                                                
-  NAME     ART     WERKZEUG  REPOSITORY                 ANMELDUNG  VERWAHRT VON 
-  ───────────────────────────────────────────────────────────────────────────── 
-> disk     Ordner  restic    /mnt/backup/restic         keine      -            
-  offsite  SFTP    restic    sftp:u100@192.0.2.10:res…  Passwort   -            
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Backups › Ziele                     ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Ziel hinzufügen • prüfen • Stände • Zurück              Aktionen • Hilfe 
+  ◎  │                                                                          
+  ▣  │  NAME     ART     WERKZEUG  REPOSITORY           ANMELDUNG  VERWAHRT VON 
+ [◈] │  ─────────────────────────────────────────────────────────────────────── 
+  ◷  │> disk     Ordner  restic    /mnt/backup/restic   keine      -            
+  ▦  │  offsite  SFTP    restic    sftp:u100@192.0.2.…  Passwort   -            
+  ◌  │                                                                          
+  ▤  │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

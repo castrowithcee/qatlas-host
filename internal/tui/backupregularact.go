@@ -39,7 +39,7 @@ func (m *Model) backupRegularKey(id kittui.ActionID) (tea.Cmd, bool) {
 		}
 	}
 	if id == actUp || id == actBack {
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	return m.tabKey(id)

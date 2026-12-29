@@ -33,7 +33,7 @@ Example:
 
 	"tui": `tui opens the terminal interface. 'qhost' without a command at a terminal opens it too.
 
-- Its main points are switched with the left and right keys on the tab line or with the menu (m): Overview, Host, Security, Monitoring, Network (only where a Tailscale or NetBird client is found), Deployment and Settings. ? opens the help, R reads the service again, q quits.
+- Its main points and their pages stand in a sidebar, also reached with the menu (m): Overview, Host, Security, Backups, Monitoring, Software, Network, Deployment and Control (each once it is switched on) and Settings. ? opens the help, R reads the service again, q quits.
 - Every action first asks; the mouse works too, with a click doing what the key does.
 - It needs a terminal on standard input and output. Root and administrators in the group qhost may open it; without sudo a change shows its sudo command and runs it after y.
 - On a computer without a service of qhost, a user who is not root first gets the interface of the own control station, with only Control and the settings of the device; "manage this host" there leads to the full interface.

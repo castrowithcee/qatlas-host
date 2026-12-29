@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General  (Host)  Schedule   Host channels   Storage   Areas                                                          
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-╭─────────────────────╮ ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
-│   1 Name            │ ║ Usage history                                                                                ║
-│   2 Proposals       │ ║                                                                                              ║
-│ > 3 Usage history   │ ║                  ╭─────────────────────────────────────────────────────────────────────────╮ ║
-╰─────────────────────╯ ║    Usage history │ the settings file /var/lib/qhost/usage-history.json of the usage        │ ║
-                        ║                  │ history cannot be used (invalid). Fix or remove the file; until then    │ ║
-                        ║                  │ the host service runs without a history (the settings file cannot be    │ ║
-                        ║                  │ used, so there is no history and no change here)                        │ ║
-                        ║                  ╰─────────────────────────────────────────────────────────────────────────╯ ║
-                        ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │Name                                                                                         
+  ▸ ▣ Security            │                ╭──────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◈ Backups             │   Display name │ empty                                                                    │ 
+  ▸ ◷ Monitoring          │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │Proposals                                                                                    
+  ▸ ◌ Network             │                  ╔════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │ > Free proposals ║ off                                                                  ▾ ║ 
+  ▾ ⚙ Settings            │                  ╚════════════════════════════════════════════════════════════════════════╝ 
+        General           │                  agents may propose commands that Qatlas Host does not check and cannot     
+       [Host]             │                  undo                                                                       
+        Schedule          │Usage history                                                                                
+        Host channels     │                 ╭─────────────────────────────────────────────────────────────────────────╮ 
+        Storage           │   Usage history │ the settings file /var/lib/qhost/usage-history.json of the usage        │ 
+        Areas             │                 │ history cannot be used (invalid). Fix or remove the file; until then    │ 
+                          │                 │ the host service runs without a history (the settings file cannot be    │ 
+                          │                 │ used, so there is no history and no change here)                        │ 
+                          │                 ╰─────────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

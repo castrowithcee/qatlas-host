@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-> ‹+5 Credentials(Maintenance window)Notifications +3›  
-────────────────────────────────────────────────────────
- own window • previous page • back       actions • help 
-╭─ system ─────────────────────────────── host window ─╮
-│ days: sun                                            │
-│ start: 03:00, duration: 2h, time zone: UTC           │
-│ maintenance window closed                            │
-│ next opening: Sat 2026-10-31 03:00                   │
-╰──────────────────────────────────────────────────────╯
-    The host window follows the Deployment place of the 
-    schedule. Change it on the Schedule page.           
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Maintenance window   ⠋ 1 running
+─────┬──────────────────────────────────────────────────
+  ◉  │ own window • follow host • zone • actions • help 
+  ◎  │╭─ system ───────────────────────── host window ─╮
+  ▣  ││ days: sun                                      │
+  ◈  ││ start: 03:00, duration: 2h, time zone: UTC     │
+  ◷  ││ maintenance window closed                      │
+  ▦  ││ next opening: Sat 2026-10-31 03:00             │
+  ◌  │╰────────────────────────────────────────────────╯
+>[▤] │    The host window follows the Deployment place  
+  ⚙  │    of the schedule. Change it on the Schedule    
+     │    page.                                         
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Umschalten • verwerfen                                                                                Aktionen • Hilfe 
-  Mitglieder von media                                                                                                  
-                                                                                                                        
-Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist, kann weder hinzugefügt noch entfernt werden.   
-                                                                                                                        
-              ╭───────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-●  Hinzufügen │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root                                     vorher: keine │ 
-              ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-              ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-●> Entfernen  ║ >[x] cleo                                                                               vorher: keine ║ 
-              ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-              Leertaste wählt einen Benutzer, auch mehrere auf einmal.                                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● 2 ungespeicherte Änderungen                                                               [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Umschalten • verwerfen                                                     Aktionen • Hilfe 
+  ▾ ◎ Host                │  Mitglieder von media                                                                       
+        Benutzer          │                                                                                             
+       [Gruppen]          │Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist, kann weder          
+        Ordner            │hinzugefügt noch entfernt werden.                                                            
+        Vorschläge        │                                                                                             
+        Änderungen        │              ╭────────────────────────────────────────────────────────────────────────────╮ 
+        Protokoll         │●  Hinzufügen │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root          vorher: keine │ 
+        Updates           │              ╰────────────────────────────────────────────────────────────────────────────╯ 
+        Leitstellen       │              ╔════════════════════════════════════════════════════════════════════════════╗ 
+        Dienste           │●> Entfernen  ║ >[x] cleo                                                    vorher: keine ║ 
+        Profile           │              ╚════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ▣ Sicherheit          │              Leertaste wählt einen Benutzer, auch mehrere auf einmal.                       
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ speichern ]

@@ -13,6 +13,7 @@ import (
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	tea "charm.land/bubbletea/v2"
 	"golang.org/x/crypto/ssh"
@@ -25,23 +26,56 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
+// windowSpan are the columns of the frame that line opens with a title, that of a window before that of a part of the page.
+func windowSpan(line string) (from, to int, ok bool) {
+	at := strings.Index(line, "╔═ ")
+	if sign := strings.Index(line, " × ═╗"); sign >= 0 {
+		at = strings.LastIndex(line[:sign], "╔═ ")
+	}
+	if at < 0 {
+		return 0, 0, false
+	}
+	end := strings.Index(line[at:], "═╗")
+	if end < 0 {
+		return 0, 0, false
+	}
+	from = utf8.RuneCountInString(line[:at])
+	return from, from + utf8.RuneCountInString(line[at:at+end]) + 1, true
+}
+
 // flat is a screen with the frame of a dialog taken out and every run of blanks one space, so a text the dialog
-// wrapped reads as one line.
+// wrapped reads as one line. The sidebar is read apart from the page beside it.
 func flat(screen string) string {
-	var page, window strings.Builder
-	open := false
+	var page, window, sidebar strings.Builder
+	column, from, to := -1, -1, -1 // the line beside the sidebar and the frame of the window
 	for line := range strings.SplitSeq(screen, "\n") {
+		cells := []rune(line)
+		if i := slices.Index(cells, '┬'); column < 0 && i >= 0 && cells[0] == '─' {
+			column = i
+		}
 		// A window stands between parts of the page, so its text is read apart from them. Its frame has a title, that of
 		// a field of a form has none.
-		open = (open || strings.Contains(line, "╔═ ")) && !strings.Contains(line, "═╝")
-		if first, last := strings.Index(line, "║"), strings.LastIndex(line, "║"); open && first >= 0 && first < last {
-			window.WriteString(line[first:last] + " ")
-			line = line[:first] + " " + line[last+len("║"):]
+		if a, b, ok := windowSpan(line); ok && (from < 0 || strings.Contains(line, " × ═╗")) {
+			from, to = a, b
 		}
-		page.WriteString(line + " ")
+		if from >= 0 && to < len(cells) {
+			window.WriteString(string(cells[from+1:to]) + " ")
+			closed := cells[to] == '╝'
+			for i := from; i <= to; i++ {
+				cells[i] = ' '
+			}
+			if closed {
+				from = -1
+			}
+		}
+		if column >= 0 && column < len(cells) && cells[column] == '│' {
+			sidebar.WriteString(string(cells[:column]) + " ")
+			cells = cells[column+1:]
+		}
+		page.WriteString(string(cells) + " ")
 	}
 	// Frames and scroll bars stand between the wrapped parts of a text.
-	return strings.Join(strings.Fields(strings.NewReplacer("║", " ", "│", " ", "▐", " ", "▕", " ").Replace(page.String()+window.String())), " ")
+	return strings.Join(strings.Fields(strings.NewReplacer("║", " ", "│", " ", "▐", " ", "▕", " ").Replace(page.String()+window.String()+sidebar.String())), " ")
 }
 
 // packageDir is the folder of the package; TestScreens runs in another one.
@@ -208,7 +242,7 @@ func pickChangeRow(t *testing.T, m *Model, id string) {
 func TestSystemIsTheLastAreaAndTheOtherKeysStay(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	for i, want := range []kittui.AreaID{areaOverview, areaStacks, areaRuns, areaSettings, areaContainers, areaProposals, areaSystem, areaSecurity} {
-		m.setZone(kittui.ZoneTabs)
+		m.setZone(kittui.ZoneSidebar)
 		send(m, "go:"+string(want))
 		if m.area != want {
 			t.Fatalf("area %d: %s, want %s", i, m.area, want)
@@ -224,8 +258,8 @@ func TestSystemListsTheUsersAndGroupsOfTheHost(t *testing.T) {
 			t.Errorf("the users page lacks %q:\n%s", want, screen)
 		}
 	}
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "down")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "tab")
 	if m.sys.page != pageGroups {
 		t.Fatalf("page %s, want groups", m.sys.page)
 	}

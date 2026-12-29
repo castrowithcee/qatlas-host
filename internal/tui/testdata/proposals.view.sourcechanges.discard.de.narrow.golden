@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                    ⠋ Lauf web-shop 0:42  ● nicht committet
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
-────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  lokale Änderungen                                                      p-0030▐
-                                                                               ▐
-  Begründung: Our bot changed the version of the demo stack.                   ▐
-                                                                               ▐
-  von          ana (1001)                                                      ▐
-  eingereicht  10-30 18:00                                                     ▐
-  läuft ab     11-13 18:00                                                     ▐
-  Zustand      offen                                                           ▐
-                                                                               ▐
-  Vorgeschlagen                                                                ▐
-    Ordner: /srv/stacks-example                                                ▐
-    Aktion: lokale Änderungen dieser Dateien VERWERFEN                         ▐
-    Dateien (2):                                                               ▐
-      demo-stack/.env                                                          ▐
-      demo-stack/compose.yaml                                                  ▐
-                                                                               ▐
-  Wirkung bei Anwendung jetzt                                                  ▕
-    betroffene Stacks: demo-stack                                              ▕
-    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen sich  ▕
+◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop 0:42  ● nicht committet
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◎  │  lokale Änderungen                                                p-0030▐
+  ▣  │                                                                         ▐
+  ◈  │  Begründung: Our bot changed the version of the demo stack.             ▐
+  ◷  │                                                                         ▐
+  ▦  │  von          ana (1001)                                                ▐
+  ◌  │  eingereicht  10-30 18:00                                               ▐
+ [▤] │  läuft ab     11-13 18:00                                               ▐
+  ⚙  │  Zustand      offen                                                     ▐
+     │                                                                         ▐
+     │  Vorgeschlagen                                                          ▐
+     │    Ordner: /srv/stacks-example                                          ▐
+     │    Aktion: lokale Änderungen dieser Dateien VERWERFEN                   ▐
+     │    Dateien (2):                                                         ▐
+     │      demo-stack/.env                                                    ▐
+     │      demo-stack/compose.yaml                                            ▐
+     │                                                                         ▐
+     │  Wirkung bei Anwendung jetzt                                            ▐
+     │    betroffene Stacks: demo-stack                                        ▐
+     │    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen ▐
+     │    sich nicht zurückholen.                                              ▕
+  »  │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. ▕

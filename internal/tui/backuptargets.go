@@ -44,7 +44,7 @@ type backupState struct {
 	err  error
 	list *kittui.List
 	lang i18n.Lang
-	// page is the sub-tab shown; reg is the regular backup.
+	// page is the page shown; reg is the regular backup.
 	page backupPage
 	reg  regularBackup
 	// kept is the file of the kept backup keys, for the column of each target.
@@ -182,7 +182,7 @@ func (m *Model) backupTargetsView(width, height int) string {
 	})
 }
 
-// backupTargetsKey moves through the list; up from its first row and esc lead to the tab line.
+// backupTargetsKey moves through the list; up from its first row and esc lead to the sidebar.
 func (m *Model) backupTargetsKey(id kittui.ActionID) (tea.Cmd, bool) {
 	if l := m.backupList(); l != nil {
 		if _, handled := l.Act(id); handled {
@@ -190,7 +190,7 @@ func (m *Model) backupTargetsKey(id kittui.ActionID) (tea.Cmd, bool) {
 		}
 	}
 	if id == actUp || id == actBack {
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	return m.tabKey(id)

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Zugangsdaten setzen                                                                                                   
-                                                                                                                        
-                    ╭───────╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗──────────────────────────╮ 
-  Zugangsdaten      │ Regist║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║                        ▾ │ 
-                    ╰───────║   speichern?                                                 ║──────────────────────────╯ 
-                    ╭───────║                                                              ║──────────────────────────╮ 
-  Registry-Host     │ Regist║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║                          │ 
-                    ╰───────║ Zugangsdaten gleichen Namens werden ersetzt.                 ║──────────────────────────╯ 
-                    ╭───────║                                                              ║──────────────────────────╮ 
-  Registry-Benutzer │ alice ║                             > abbrechen <  [ ja, ausführen ] ║                          │ 
-                    ╰───────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
-                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Token             ║ ••••••••••••••••••••••••_                                                                       ║ 
-                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                    verborgen: das Registry-Token oder das GitHub-Token                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Zugangsdaten setzen                                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Zugangsdaten      │ Registry-Login                                                     ▾ │ 
+  ▸ ▦ Software            │ ╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗──────────────────────────╯ 
+  ▸ ◌ Netzwerk            │ ║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║──────────────────────────╮ 
+  ▾ ▤ Deployment          │ ║   speichern?                                                 ║                          │ 
+        Stacks            │ ║                                                              ║──────────────────────────╯ 
+        Änderungen        │ ║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║──────────────────────────╮ 
+        Läufe             │ ║ Zugangsdaten gleichen Namens werden ersetzt.                 ║                          │ 
+        Container         │ ║                                                              ║──────────────────────────╯ 
+        Vorschläge        │ ║                             > abbrechen <  [ ja, ausführen ] ║══════════════════════════╗ 
+       [Zugangsdaten]     │>╚══════════════════════════════════════════════════════════════╝                          ║ 
+        Wartungsfenster   │                    ╚══════════════════════════════════════════════════════════════════════╝ 
+        Benachrichtigung… │                    verborgen: das Registry-Token oder das GitHub-Token                      
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
-  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
-   Ziele  (Regelmäßiges Backup)  Host wiederherstellen                          
-────────────────────────────────────────────────────────────────────────────────
- einschalten • Datei einspielen • Menü • Neu laden • Zurück    Aktionen • Hilfe 
-╭─ Regelmäßiges Backup ──────────────────────────────────────── ausgeschaltet ─╮
-│ Ziel: noch keines gewählt                                                    │
-│ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
-│ Letzter Lauf: noch keiner                                                    │
-│ Jedes Backup sichert: /etc, /home, /root, /srv, /opt,                        │
-│ /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-deploy*,             │
-│ /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-    │
-│ control/.ssh/authorized_keys, /var/lib/qhost-control-                        │
-│ propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts        │
-│ (host.json: System, Hardware, Software, Konten, Netz und Einrichtung von     │
-│ Qatlas Host, nie ein Geheimnis) und die Liste der installierten Pakete. Von  │
-│ /usr/local fehlen die Dateien von Qatlas Host.                               │
-╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
-  Noch kein Stand gelistet. Die Liste füllt sich nach einem Lauf.               
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Backups › Regelmäßiges Backup       ⠋ Lauf web-shop 0:00
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ einschalten • Datei einspielen • Menü • Zurück          Aktionen • Hilfe 
+  ◎  │╭─ Regelmäßiges Backup ────────────────────────────────── ausgeschaltet ─╮
+  ▣  ││ Ziel: noch keines gewählt                                              │
+ [◈] ││ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                 │
+  ◷  ││ Letzter Lauf: noch keiner                                              │
+  ▦  ││ Jedes Backup sichert: /etc, /home, /root, /srv, /opt,                  │
+  ◌  ││ /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-deploy*,       │
+  ▤  ││ /var/lib/qhost-host/journal, /usr/local, /var/spool/cron,              │
+  ⚙  ││ /var/lib/qhost-control/.ssh/authorized_keys, /var/lib/qhost-control-   │
+     ││ propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts  │
+     ││ (host.json: System, Hardware, Software, Konten, Netz und Einrichtung   │
+     ││ von Qatlas Host, nie ein Geheimnis) und die Liste der installierten    │
+     ││ Pakete. Von /usr/local fehlen die Dateien von Qatlas Host.             │
+     │╰────────────────────────────────────────────────────────────────────────╯
+     │                                                                          
+     │  Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche 
+     │  und 12 monatliche Stände) ändern sich mit: sudo qhost backup settings --
+     │  Noch kein Stand gelistet. Die Liste füllt sich nach einem Lauf.         
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

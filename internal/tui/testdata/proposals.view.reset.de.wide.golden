@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Fenster zurücksetzen                                                                                           p-0032 
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 13:00                                                                                              
-  läuft ab     11-13 13:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Kein weiterer Inhalt: Der Vorschlag bittet darum, das eigene Wartungsfenster dieser Engine zu entfernen.            
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Das eigene Wartungsfenster dieser Engine (mon,thu 02:30 / 2h / UTC) wird entfernt. Ihre Wartungsläufe folgen dann   
-    dem Fenster des Hosts, oder dem Standardfenster, solange der Host keines hat. Das Fenster des Hosts bleibt          
-    unberührt.                                                                                                          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
+  ▸ ◎ Host                │  Fenster zurücksetzen                                                                p-0032 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  von          ana (1001)                                                                    
+  ▸ ◷ Überwachung         │  eingereicht  10-30 13:00                                                                   
+  ▸ ▦ Software            │  läuft ab     11-13 13:00                                                                   
+  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Vorgeschlagen                                                                              
+        Änderungen        │    Kein weiterer Inhalt: Der Vorschlag bittet darum, das eigene Wartungsfenster dieser      
+        Läufe             │    Engine zu entfernen.                                                                     
+        Container         │                                                                                             
+       [Vorschläge]       │  Wirkung bei Anwendung jetzt                                                                
+        Zugangsdaten      │    Das eigene Wartungsfenster dieser Engine (mon,thu 02:30 / 2h / UTC) wird entfernt. Ihre  
+        Wartungsfenster   │    Wartungsläufe folgen dann dem Fenster des Hosts, oder dem Standardfenster, solange der   
+        Benachrichtigung… │    Host keines hat. Das Fenster des Hosts bleibt unberührt.                                 
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

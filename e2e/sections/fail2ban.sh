@@ -159,16 +159,13 @@ f2b_tui_lift() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area security
-	tui_subtab_click Firewall sub-tab
-	tui_wait 'Blocked addresses' 10
-	# The page moves while it still loads, so that a click can miss.
+	tui_page Firewall
 	tui_wait 'Ports that can be reached' 30
-	sleep 1
-	tui_click 'Blocked addresses'
+	tui_side_click section 'Blocked addresses'
 	tui_wait "$f2b_ip" 30
-	tui_send Down
+	tui_send Tab
 	tui_cursor_shown
 	tui_excerpt "$f2b_ip" 3
 	tui_send u
@@ -213,7 +210,7 @@ f2b_tui_measures() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c '$(sus_ssh_admin) env LANG=C.UTF-8 qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area security/anomalies
 	tui_wait 'BREAK-IN SUSPECTED' 15
 	tui_send Home

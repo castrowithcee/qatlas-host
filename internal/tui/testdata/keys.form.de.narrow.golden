@@ -1,47 +1,47 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ╔═ Aktionen ═══════════════════════════════════ × ═╗  
- (║ / suchen…                                        ║  
-  ║                                                  ║  
-──║ Dieser Bildschirm                                ║──
- A║ > enter      Öffnen oder bestä…                  ║e 
-  ║ >            Öffnet die Auswahl des Feldes oder  ║  
-  ║ >            übernimmt den markierten Eintrag.   ║  
-  ║   tab        nächstes Feld                       ║  
-  ║              Wechselt zum nächsten Feld des      ║  
-  ║              Formulars.                          ║  
-  ║   shift+tab  voriges Feld                        ║╗ 
- >║              Wechselt zum vorigen Feld des       ║║ 
-  ║              Formulars.                          ║║ 
-  ║   ctrl+s     speichern                           ║╝ 
-  ║              Speichert Ihre Änderungen.          ║  
-  ║   space      markieren                           ║  
-  ║              Öffnet die Auswahl des Feldes.      ║  
-  ║                                                  ║  
-  ║ Überall                                          ║╮ 
-  ║   ?/F9       Hilfe                               ║│ 
-  ║              Öffnet die Hilfe mit Themen und den ║╯ 
-  ║              Tasten dieses Bildschirms.          ║╮ 
-  ║   :          Befehle                             ║│ 
-  ║              Öffnet eine Seite oder führt eine   ║│ 
-  ║              Aktion aus, jeweils über den Namen. ║│ 
-  ║   F3         laufende Arbeit                     ║│ 
-  ║              Listet die laufende Arbeit und wie  ║╯ 
-  ║              die letzte Arbeit endete.           ║╮ 
-  ║   !          Meldungen                           ║│ 
-  ║              Zeigt die Meldungen mit ihren       ║╯ 
-  ║              Details.                            ║╮ 
-  ║   ctrl+c     Beenden                             ║│ 
-  ║              Beendet das Programm sofort, ohne   ║╯ 
-  ║              Rückfrage.                          ║╮ 
-  ║   esc        Zurück                              ║│ 
-  ║              Geht einen Schritt zurück oder      ║│ 
-  ║              schließt, was offen ist.            ║╯ 
-  ║   k/F4       Aktionen                            ║╮ 
-  ║              Listet die Aktionen dieses          ║│ 
-  ║              Bildschirms und die überall         ║╯ 
-  ║              gültigen auf, jede mit Taste und    ║  
-  ║              einem Satz.                         ║  
+◆ ╔═ Aktionen ═══════════════════════════════════ × ═╗42
+──║ / suchen…                                        ║──
+  ║                                                  ║e 
+  ║ Dieser Bildschirm                               ▐║  
+  ║ > enter      Öffnen oder bestä…                 ▐║  
+  ║ >            Öffnet die Auswahl des Feldes oder ▐║  
+  ║ >            übernimmt den markierten Eintrag.  ▐║t.
+  ║   tab        nächstes Feld                      ▐║  
+  ║              Wechselt zum nächsten Feld des     ▐║╗ 
+ [║              Formulars.                         ▐║║ 
+  ║   shift+tab  voriges Feld                       ▐║║ 
+  ║              Wechselt zum vorigen Feld des      ▐║╝ 
+  ║              Formulars.                         ▐║  
+  ║   ctrl+s     speichern                          ▐║  
+  ║              Speichert Ihre Änderungen.         ▐║  
+  ║   space      markieren                          ▐║  
+  ║              Öffnet die Auswahl des Feldes.     ▐║╮ 
+  ║                                                 ▐║│ 
+  ║ Überall                                         ▐║╯ 
+  ║   ?/F9       Hilfe                              ▐║╮ 
+  ║              Öffnet die Hilfe mit Themen und den▐║│ 
+  ║              Tasten dieses Bildschirms.         ▐║│ 
+  ║   :          Befehle                            ▐║│ 
+  ║              Öffnet eine Seite oder führt eine  ▐║│ 
+  ║              Aktion aus, jeweils über den Namen.▐║╯ 
+  ║   |          Seitenleiste                       ▐║╮ 
+  ║              Klappt die Seitenleiste zu einem   ▐║│ 
+  ║              Streifen mit Icons ein oder wieder ▐║╯ 
+  ║              aus.                               ▐║╮ 
+  ║   F3         laufende Arbeit                    ▐║│ 
+  ║              Listet die laufende Arbeit und wie ▐║╯ 
+  ║              die letzte Arbeit endete.          ▐║╮ 
+  ║   !          Meldungen                          ▐║│ 
+  ║              Zeigt die Meldungen mit ihren      ▐║│ 
+  ║              Details.                           ▐║╯ 
+  ║   ctrl+c     Beenden                            ▐║╮ 
+  ║              Beendet das Programm sofort, ohne  ▐║│ 
+  ║              Rückfrage.                         ▐║│ 
+  ║   esc        Zurück                             ▐║╯ 
+  ║              Geht einen Schritt zurück oder     ▐║  
+  ║              schließt, was offen ist.           ▐║  
+  ║   k/F4       Aktionen                           ▐║  
+  ║              Listet die Aktionen dieses         ▕║  
+  ║              Bildschirms und die überall        ▕║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        

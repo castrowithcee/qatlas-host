@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  NAME                STORED                                                                                            
-  ────────────────────────────────────                                                                                  
-> registry.docker.io  2026-10-30 09:00                                                                                  
-  github.com          2026-1╔═ Credentials ════════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Delete the credential registry.docker.io?                  ║                            
-                            ║                                                              ║                            
-                            ║ Without it Qatlas Host queries this service without login.   ║                            
-                            ║ The value cannot be recovered.                               ║                            
-                            ║                                                              ║                            
-                            ║                                   > cancel <  [!yes, do it ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  NAME                STORED                                                                 
+  ▸ ▣ Security            │  ────────────────────────────────────                                                       
+  ▸ ◈ Backups             │> registry.docker.io  2026-10-30 09:00                                                       
+  ▸ ◷ Monitoring          │  github.com          2026-10-29 09:00                                                       
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │ ╔═ Credentials ════════════════════════════════════════════ × ═╗                            
+  ▾ ▤ Deployment          │ ║ ⚠ Delete the credential registry.docker.io?                  ║                            
+        Stacks            │ ║                                                              ║                            
+        Changes           │ ║ Without it Qatlas Host queries this service without login.   ║                            
+        Runs              │ ║ The value cannot be recovered.                               ║                            
+        Containers        │ ║                                                              ║                            
+        Proposals         │ ║                                   > cancel <  [!yes, do it ] ║                            
+       [Credentials]      │ ╚══════════════════════════════════════════════════════════════╝                            
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

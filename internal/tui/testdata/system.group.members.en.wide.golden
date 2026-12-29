@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services   Profiles              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- toggle • discard                                                                                        actions • help 
-  Members of media                                                                                                      
-                                                                                                                        
-One confirmation covers all changes. A user whose primary group this is cannot be added or removed.                     
-                                                                                                                        
-          ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-●  Add    │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root                                             was: none │ 
-          ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-          ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-●> Remove ║ >[x] cleo                                                                                       was: none ║ 
-          ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-          Space ticks a user. Several at once are fine.                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● 2 unsaved changes                                                                                [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ toggle • discard                                                             actions • help 
+  ▾ ◎ Host                │  Members of media                                                                           
+        Users             │                                                                                             
+       [Groups]           │One confirmation covers all changes. A user whose primary group this is cannot be added or   
+        Folders           │removed.                                                                                     
+        Proposals         │                                                                                             
+        Changes           │          ╭────────────────────────────────────────────────────────────────────────────────╮ 
+        Log               │●  Add    │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root                  was: none │ 
+        Updates           │          ╰────────────────────────────────────────────────────────────────────────────────╯ 
+        Control stations  │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
+        Services          │●> Remove ║ >[x] cleo                                                            was: none ║ 
+        Profiles          │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ▣ Security            │          Space ticks a user. Several at once are fine.                                      
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● 2 unsaved changes                                                     [ discard ]  [ save ]

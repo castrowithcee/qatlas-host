@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +3›           
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-╭─ /srv/╔═ Host ändern ════════════════════════════════════════════ × ═╗───────╮
-│ Art: O║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
-│ Besitz║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
-│ Gruppe║   Gruppe lesen, alle anderen nichts.                         ║       │
-│ Alle a║                                                              ║       │
-│ Modus:║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║       │
-╰───────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║───────╯
-        ║ machen.                                                      ║        
-        ║ $ chown -R -h -- cleo:media /srv/media                       ║        
-        ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║        
-        ║ $ [builtin] folder-acl-group /srv/media recursive            ║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [ ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Ordner                       ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+ [◎] │╭─ /srv/media ───────────────────────────────────────────────────────────╮
+  ▣  ││ Art: Ordner                                                            │
+  ◈  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗       │
+  ◷  ││ ║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
+  ▦  ││ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
+  ◌  ││ ║   Gruppe lesen, alle anderen nichts.                         ║       │
+  ▤  │╰─║                                                              ║───────╯
+  ⚙  │  ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║        
+     │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
+     │  ║ machen.                                                      ║        
+     │  ║ $ chown -R -h -- cleo:media /srv/media                       ║        
+     │  ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║        
+     │  ║ $ [builtin] folder-acl-group /srv/media recursive            ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

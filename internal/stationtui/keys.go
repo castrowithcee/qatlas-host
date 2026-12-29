@@ -40,7 +40,8 @@ func keyTable(host bool) []kittui.Action {
 		tuiparts.Act(tuiparts.ActPrev, kittui.LevelMove, tuiparts.TextKeyPrev, "shift+tab"),
 		tuiparts.Act(tuiparts.ActToggle, kittui.LevelMove, tuiparts.TextKeyTick, "space"),
 		tuiparts.Act(tuiparts.ActYes, kittui.LevelConfirm, tuiparts.TextAnswerYes, "y"),
-		tuiparts.Act(tuiparts.ActNo, kittui.LevelConfirm, tuiparts.TextAnswerCancel, "n", "esc"))
+		tuiparts.Act(tuiparts.ActNo, kittui.LevelConfirm, tuiparts.TextAnswerCancel, "n", "esc"),
+		tuiparts.SidebarAction())
 	if host {
 		add(nil, tuiparts.Act(actHost, kittui.LevelLetter, textKeyHost, "H"))
 	}

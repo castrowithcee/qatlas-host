@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ Der Host braucht einen Neustart.                                                                               │
-│     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter. Drücke p, um zu sehen,      │
-│     welche Pakete das sind.                                                                                          │
-│     [ Host neu starten (B)╔═ Host ändern ════════════════════════════════════════════ × ═╗                           │
-╰───────────────────────────║ ⚠ Alle unten aufgeführten Updates einspielen?                ║───────────────────────────╯
-  Automatische Updates laufe║                                                              ║                            
-  Paketliste vor 2 Tagen auf║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║                            
-                            ║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║                            
-  PAKET        INSTALLIERT  ║ erhalten, deshalb lässt es sich nicht rückgängig machen.     ║                            
-  ──────────────────────────║ Programme, die aktualisiert werden, starten eventuell neu.   ║                            
-> libdemo1     1.2.3-1      ║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║                            
-  demo-tools   2.0-1        ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║                            
-  demo-server  3.1-2        ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║                            
-                            ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║                            
-                            ║ wartet sie bis zu 10 Minuten darauf.                         ║                            
-                            ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
-                            ║ - demo-tools  2.0-1 -> 2.1-1                                 ║                            
-                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
-                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
-                            ║   Dpkg::Options::=--force-confdef -o                         ║                            
-                            ║   Dpkg::Options::=--force-confold upgrade                    ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Benutzer          ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
+        Gruppen           ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter.  │
+        Ordner            ││     Drücke p, um zu sehen, welche Pakete das sind.                                        │
+        Vorschläge        ││     [ Host neu starten (B) ]                                                              │
+        Änderungen        │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Protokoll         │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗pgrades.                    
+       [Updates]          │ ║ ⚠ Alle unten aufgeführten Updates einspielen?                ║.                           
+        Leitstellen       │ ║                                                              ║                            
+        Dienste           │ ║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║                            
+        Profile           │ ║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║───────────                 
+  ▸ ▣ Sicherheit          │>║ erhalten, deshalb lässt es sich nicht rückgängig machen.     ║                            
+  ▸ ◈ Backups             │ ║ Programme, die aktualisiert werden, starten eventuell neu.   ║                            
+  ▸ ◷ Überwachung         │ ║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║se verteilt                 
+  ▸ ▦ Software            │ ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║                            
+  ▸ ◌ Netzwerk            │ ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║                            
+  ▸ ▤ Deployment          │ ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║                            
+  ▸ ⚙ Einstellungen       │ ║ wartet sie bis zu 10 Minuten darauf.                         ║                            
+                          │ ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
+                          │ ║ - demo-tools  2.0-1 -> 2.1-1                                 ║                            
+                          │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                          │ ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
+                          │ ║   Dpkg::Options::=--force-confdef -o                         ║                            
+                          │ ║   Dpkg::Options::=--force-confold upgrade                    ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -10,7 +10,7 @@ import (
 var overviewLeftOut = []kittui.ActionID{actUp, actDown, actLeft, actRight, actFirst, actLast, actPageUp, actPageDown}
 
 // everywhereActions are the actions of "Everywhere" in their order.
-var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actWork, kittui.ActionInbox, actReload, actSelfUpdate,
+var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actSidebar, actWork, kittui.ActionInbox, actReload, actSelfUpdate,
 	actQuit, actForceQuit, actBack, kittui.ActionActions}
 
 // stacksListActions act on the Stacks list as a whole, stackActions on the ticked stacks or else the marked one.
@@ -68,8 +68,8 @@ func (m *Model) screenHints() (hints []kittui.Hint, row, stacks kittui.TextID) {
 	if i := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actNext && h.Label == textKeyZone }); i >= 0 {
 		hints = slices.Insert(hints, i+1, kittui.Hint{Action: actPrev, Label: textKeyZone})
 	}
-	// The keys of the lists of the System area do not reach them while a line of tabs has the focus.
-	if m.onSystemLists() && (m.focus() == kittui.ZoneTabs || m.focus() == kittui.ZoneSubtabs) {
+	// The keys of the lists of the System area do not reach them while the sidebar has the focus.
+	if m.onSystemLists() && m.onSidebar() {
 		hints = slices.DeleteFunc(hints, func(h kittui.Hint) bool { return h.Action == actSearch })
 	}
 	if !slices.ContainsFunc(hints, func(h kittui.Hint) bool { return h.Action == actEnter }) {
@@ -87,7 +87,7 @@ func (m *Model) screenHints() (hints []kittui.Hint, row, stacks kittui.TextID) {
 }
 
 // enterHints are what enter does where no hint names it: in a text field it moves on to the next field, and on the
-// lines above a page form it moves the focus into the form.
+// sidebar beside a page form it moves the focus into the form.
 func (m *Model) enterHints() []kittui.Hint {
 	switch {
 	case m.input() == kittui.InputText:
@@ -129,9 +129,11 @@ func (m *Model) actsEverywhere(id kittui.ActionID, hinted map[kittui.ActionID]bo
 		return m.helpFocus() != kittui.InputText // ctrl+c copies there
 	case actBack:
 		// A question answers esc itself.
-		return m.modal == nil
+		return m.modal == nil && m.backActs()
 	case actCommand, kittui.ActionInbox:
 		return m.modal == nil && m.input() != kittui.InputText
+	case actSidebar:
+		return m.uncovered() && m.input() == kittui.InputNavigation
 	case actWork:
 		return m.modal == nil && !(m.area == areaRuns && m.log.open && m.log.view.FilterOpen())
 	case actSelfUpdate:

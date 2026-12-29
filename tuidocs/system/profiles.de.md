@@ -4,7 +4,7 @@ keywords: [Profile, Profil, Ebene, Grundlage, Rolle, Abweichung, zuweisen, entfe
 ---
 # Profile
 
-Ein Profil sagt, wie ein Host aussehen soll. Es gehört zu einer von drei Ebenen, und die Ebene sagt, woher ein Teil des Solls kommt: Die Grundlage ist, was jeder Host braucht, die Rolle ist der Zweck des Hosts, und die Abweichung ist, was nur dieser Host anders oder zusätzlich hat. Dieser Reiter zeigt die Profilquelle, dann die drei Ebenen mit der Angabe, ob sie ein Profil haben, und darunter das Soll je Baustein mit der Ebene, aus der es kommt.
+Ein Profil sagt, wie ein Host aussehen soll. Es gehört zu einer von drei Ebenen, und die Ebene sagt, woher ein Teil des Solls kommt: Die Grundlage ist, was jeder Host braucht, die Rolle ist der Zweck des Hosts, und die Abweichung ist, was nur dieser Host anders oder zusätzlich hat. Diese Seite zeigt die Profilquelle, dann die drei Ebenen mit der Angabe, ob sie ein Profil haben, und darunter das Soll je Baustein mit der Ebene, aus der es kommt.
 
 - {new} fragt nach einer Ebene und dem Pfad einer Profildatei, prüft die Datei und fragt dann mit dem genauen Befehl, bevor das Profil zugewiesen wird. Eine Ebene hat ein Profil, Zuweisen ersetzt also das vorhandene.
 - {delete} fragt nach einer Ebene, die ein Profil hat, und entfernt es nach der Frage mit dem Befehl. Das Journal unter Host > Änderungen kann es zurücknehmen.

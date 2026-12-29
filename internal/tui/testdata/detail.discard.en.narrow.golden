@@ -1,23 +1,23 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-   ▸Overview   Update rules   Backup   Compose   Check  
-────────────────────────────────────────────────────────
-                                         actions • help 
-  Set a secret                                          
-                                                        
-        ╭─────────────────────────────────────────────╮ 
-  Name  │ SERVICE_TOKEN                               │ 
-        ╰─────────────────────────────────────────────╯ 
-        ╔═════════════════════════════════════════════╗ 
-> Value ║ ••••••••••••••••••••••••_                   ║ 
-        ╚═════════════════════════════════════════════╝ 
-        hidden, 4 to 8192 characters                    
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  Set a secret                                    
+  ▣  │                                                  
+  ◈  │        ╭───────────────────────────────────────╮ 
+  ◷  │  Name  │ SERVICE_TOKEN                         │ 
+  ▦  │        ╰───────────────────────────────────────╯ 
+  ◌  │        ╔═══════════════════════════════════════╗ 
+ [▤] │> Value ║ ••••••••••••••••••••••••_             ║ 
+  ⚙  │        ╚═══════════════════════════════════════╝ 
+     │        hidden, 4 to 8192 characters              
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
   ╔═ Discard the changes ════════════════════════ × ═╗  
   ║ ⚠ Discard the changes to this form?              ║  
   ║                                                  ║  
@@ -25,23 +25,23 @@
   ║                                                  ║  
   ║                       > cancel <  [!yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● not saved yet                    [ discard ]  [ save ]
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │● not saved yet              [ discard ]  [ save ]

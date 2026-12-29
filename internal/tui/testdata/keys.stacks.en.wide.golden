@@ -1,25 +1,25 @@
 ◆ Qatlas Host  v1.2.╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗ ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Ho║ / search…                                                                    ║nt]  ⚙ Settings     
- (Stacks)Changes Run║                                                                              ║ackups Limits       
-────────────────────║ This screen                                                                 ▐║────────────────────
- deploy • update • p║ > K          check all           Looks for newer images of all stacks of    ▐║     actions • help 
-      STACK        C║ >                                every engine at the registries.            ▐║FINDINGS            
-      ──────────────║   n          add                 Creates a new item.                        ▐║──────────          
-> [ ] demo-stack   1║   Q          import              Sets up a stack from the encrypted archive ▐║1 warning           
-  [ ] mail-relay   3║                                  of an export on another host: asks for the ▐║none                
-  [ ] old-tool     -║                                  file, its passphrase and the new folder,   ▐║none                
-  [ ] photo-album  2║                                  reads the archive and shows a preview of   ▐║1 error             
-  [ ] web-shop     5║                                  what the stack may do on this host, then   ▐║none                
-  [ ] wiki         1║                                  asks again. It also works on an empty page.▐║2 warnings          
-                    ║   tab        next field          Moves the focus to the next part of the    ▐║                    
-                    ║                                  screen.                                    ▐║                    
-                    ║   shift+tab  previous field      Moves the focus to the previous part of the▐║                    
-                    ║                                  screen.                                    ▐║                    
-                    ║   Stack row                                                                 ▐║                    
-                    ║   a          deploy              Rolls out the stack from its repository    ▐║                    
-                    ║                                  right away.                                ▐║                    
-                    ║   u          update              Moves the stack to the newest versions its ▐║                    
-                    ║                                  rules allow.                               ▐║                    
+────────────────────║ / search…                                                                    ║────────────────────
+  ▸ ◉ Overview      ║                                                                              ║h    actions • help 
+  ▸ ◎ Host          ║ This screen                                                                 ▐║NDINGS              
+  ▸ ▣ Security      ║ > K          check all           Looks for newer images of all stacks of    ▐║────────            
+  ▸ ◈ Backups       ║ >                                every engine at the registries.            ▐║warning             
+  ▸ ◷ Monitoring    ║   n          add                 Creates a new item.                        ▐║ne                  
+  ▸ ▦ Software      ║   Q          import              Sets up a stack from the encrypted archive ▐║ne                  
+  ▸ ◌ Network       ║                                  of an export on another host: asks for the ▐║error               
+  ▾ ▤ Deployment    ║                                  file, its passphrase and the new folder,   ▐║ne                  
+       [Stacks]     ║                                  reads the archive and shows a preview of   ▐║warnings            
+        Changes     ║                                  what the stack may do on this host, then   ▐║                    
+        Runs        ║                                  asks again. It also works on an empty page.▐║                    
+        Containers  ║   tab        next field          Moves the focus to the next part of the    ▐║                    
+        Proposals   ║                                  screen.                                    ▐║                    
+        Credentials ║   shift+tab  previous field      Moves the focus to the previous part of the▐║                    
+        Maintenance ║                                  screen.                                    ▐║                    
+        Notification║   Stack row                                                                 ▐║                    
+        Webhooks    ║   a          deploy              Rolls out the stack from its repository    ▐║                    
+        Backups     ║                                  right away.                                ▐║                    
+        Limits      ║   u          update              Moves the stack to the newest versions its ▐║                    
+  ▸ ⚙ Settings      ║                                  rules allow.                               ▐║                    
                     ║   p          pause               Stops the stack from being updated until   ▐║                    
                     ║                                  you lift the pause.                        ▐║                    
                     ║   G          check registries    Looks for newer images of the stack at the ▐║                    
@@ -29,7 +29,7 @@
                     ║   space      tick                Ticks or unticks the selected entry.       ▐║                    
                     ║   P          unpause             Lets the stack be updated again.           ▐║                    
                     ║   y          pin                 Keeps the stack on its current version.    ▐║                    
-                    ║   Y          unpin               Lets the stack move to newer versions      ▐║                    
+                    ║   Y          unpin               Lets the stack move to newer versions      ▕║                    
                     ║                                  again.                                     ▕║                    
                     ║   s          start               Starts all containers of the stack.        ▕║                    
                     ║   S          stop                Stops all containers of the stack.         ▕║                    
@@ -44,4 +44,4 @@
                     ║ Everywhere                                                                  ▕║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                             ║                    
-                    ╚══════════════════════════════════════════════════════════════════════════════╝                    
+  « Collapse        ╚══════════════════════════════════════════════════════════════════════════════╝                    

@@ -226,7 +226,7 @@ func TestDetailShowsAContainerThatFailsAgainAndAgain(t *testing.T) {
 		b := demoBackend()
 		b.status.Engine.Stacks[1].Recurring = []control.RecurringFailure{{Container: "mail-relay-relay-1", Usual: at(29, 3, 12),
 			Failures: []time.Time{at(27, 3, 12), at(28, 3, 10), at(29, 3, 12), at(30, 3, 11)}}}
-		m := newTestModel(t, tt.lang, b, 80, detailRows)
+		m := newTestModel(t, tt.lang, b, 86, detailRows)
 		send(m, "down", "enter")
 		got := m.render()
 		for _, w := range tt.want {

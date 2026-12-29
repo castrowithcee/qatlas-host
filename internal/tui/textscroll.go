@@ -32,7 +32,7 @@ func (m *Model) scrollPart(area *kittui.ScrollArea, lines []string, targets []ki
 // scrollText runs a scroll key on the text that keeps its position in at; up at its first line leads to the line above.
 func (m *Model) scrollText(at **kittui.ScrollArea, id kittui.ActionID) {
 	if !m.scrollArea(at).Act(id) && id == actUp {
-		m.setZone(m.above())
+		m.leaveContent()
 	}
 }
 
@@ -41,6 +41,6 @@ func (m *Model) scrollMarks(at **kittui.ScrollArea, marks *tuiparts.FoldMarks, i
 	if marks.Len() == 0 || id != actUp && id != actDown {
 		m.scrollText(at, id)
 	} else if !marks.Move(id, m.scrollArea(at)) && id == actUp {
-		m.setZone(m.above())
+		m.leaveContent()
 	}
 }

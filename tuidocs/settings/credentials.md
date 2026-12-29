@@ -6,12 +6,12 @@ screens: ["deployment/credentials", "title:title.cred"]
 ---
 # Credentials
 
-This tab lists the stored credentials by name and storage time: registry logins and the GitHub token for changelogs. Their value is never shown again.
+This page lists the stored credentials by name and storage time: registry logins and the GitHub token for changelogs. Their value is never shown again.
 
 - {up} and {down} choose an entry.
 - {new} opens the form Set a credential: Credential kind, then Registry host and Registry user for a registry login, and the hidden Token. {next} and {prev} move between the fields, {enter} opens the list of the kinds, {save} checks the form and asks, {back} discards it. A credential of the same name is replaced.
 - {delete} asks to delete the chosen credential. {yes} deletes, {no} cancels.
-- {instance} chooses the deploy service whose credentials the tab shows.
+- {instance} chooses the deploy service whose credentials the page shows.
 - {reload} reads the list again.
 
 {instance} appears only where several services exist. Without a default one, choose first, because the keys act on the instance shown.

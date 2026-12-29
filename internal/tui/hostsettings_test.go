@@ -12,7 +12,7 @@ import (
 func toHostPage(m *Model) {
 	send(m, "tab:platform/host")
 	if m.focus() != kittui.ZoneForm {
-		send(m, "down")
+		send(m, "tab")
 	}
 }
 

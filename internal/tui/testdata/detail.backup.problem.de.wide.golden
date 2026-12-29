@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Bearbeiten • verwerfen                                                                                Aktionen • Hilfe 
-  Backup eines Stacks                                                                                                   
-                                                                                                                        
-  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben unverändert.                         
-                                                                                                                        
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Backups für diesen Stack │ an                                                                                    ▾ │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╔═════════════════════════════════════════════════════════════════════════════════════════╗ 
- > Datenordner              ║ keine                                                                                   ║ 
-                            ╚═════════════════════════════════════════════════════════════════════════════════════════╝ 
-                            Ordner unterhalb des Stack-Ordners, die gesichert werden                                    
-                            [!] Ein Backup braucht mindestens einen Datenordner, ein Volume oder einen Befehl.          
-                            Korrigiere das Feld.                                                                        
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Volumes                  │ keine in den Compose-Dateien (benannte Volumes der Compose-Dateien. Leertaste hakt ab)  │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Befehl                   │ keine                                                                                   │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Andere Datenbank         │ keine: Dateien wie sie sind                                                           ▾ │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Aufbewahren (Anzahl)     │ 7                                                                                       │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Höchstalter (Tage)       │ leer                                                                                    │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Bearbeiten • verwerfen                                                     Aktionen • Hilfe 
+  ▸ ◎ Host                │  Backup eines Stacks                                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
+  ▸ ◷ Überwachung         │  unverändert.                                                                               
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                            ╭──────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │   Backups für diesen Stack │ an                                                         ▾ │ 
+        Stacks            │                            ╰──────────────────────────────────────────────────────────────╯ 
+          Übersicht       │                            ╔══════════════════════════════════════════════════════════════╗ 
+          Update-Regeln   │ > Datenordner              ║ keine                                                        ║ 
+         [Backup]         │                            ╚══════════════════════════════════════════════════════════════╝ 
+          Compose         │                            Ordner unterhalb des Stack-Ordners, die gesichert werden         
+          Prüfung         │                            [!] Ein Backup braucht mindestens einen Datenordner, ein Volume  
+        Änderungen        │                            oder einen Befehl. Korrigiere das Feld.                          
+        Läufe             │                            ╭──────────────────────────────────────────────────────────────╮ 
+        Container         │   Volumes                  │ keine in den Compose-Dateien (benannte Volumes der Compose-  │ 
+        Vorschläge        │                            │ Dateien. Leertaste hakt ab)                                  │ 
+        Zugangsdaten      │                            ╰──────────────────────────────────────────────────────────────╯ 
+        Wartungsfenster   │                            ╭──────────────────────────────────────────────────────────────╮ 
+        Benachrichtigung… │   Befehl                   │ keine                                                        │ 
+        Webhooks          │                            ╰──────────────────────────────────────────────────────────────╯ 
+        Backups           │                            ╭──────────────────────────────────────────────────────────────╮ 
+        Limits            │   Andere Datenbank         │ keine: Dateien wie sie sind                                ▾ │ 
+  ▸ ⚙ Einstellungen       │                            ╰──────────────────────────────────────────────────────────────╯ 
+                          │                            ╭──────────────────────────────────────────────────────────────╮ 
+                          │   Aufbewahren (Anzahl)     │ 7                                                            │ 
+                          │                            ╰──────────────────────────────────────────────────────────────╯ 
+                          │                            ╭──────────────────────────────────────────────────────────────╮ 
+                          │   Höchstalter (Tage)       │ leer                                                         │ 
+                          │                            ╰──────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

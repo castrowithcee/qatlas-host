@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule   Host channels  (Storage)  Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  SERVICE                NAM╔═ Stored data ════════════════════════════════════════════ × ═╗                            
-  ──────────────────────────║ What this store holds and how long it keeps it.              ║───                         
-> Host                   Usa║                                                              ║                            
-  Deploy rootless:alice  Ord║ Service       Host                                           ║ies                         
-  Deploy rootless:alice  Sta║ Name          Usage history                                  ║                            
-                            ║ Size          3.0 MiB                                        ║                            
-                            ║ Oldest entry  2026-10-02 03:04                               ║                            
-                            ║ Retention     365d                                           ║                            
-                            ║               1000 entries                                   ║                            
-                            ║               raw 24h, minutes 7d                            ║                            
-                            ║                                                              ║                            
-                            ║                                      > close <  [ clean up ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  SERVICE                NAME                              SIZE  RETENTION                   
+  ▸ ▣ Security            │  ───────────────────────────────────────────────────────────────────────────                
+  ▸ ◈ Backups             │>╔═ Stored data ════════════════════════════════════════════ × ═╗365d                        
+  ▸ ◷ Monitoring          │ ║ What this store holds and how long it keeps it.              ║1000 entries                
+  ▸ ▦ Software            │ ║                                                              ║own rule                    
+  ▸ ◌ Network             │ ║ Service       Host                                           ║                            
+  ▸ ▤ Deployment          │ ║ Name          Usage history                                  ║                            
+  ▾ ⚙ Settings            │ ║ Size          3.0 MiB                                        ║                            
+        General           │ ║ Oldest entry  2026-10-02 03:04                               ║                            
+        Schedule          │ ║ Retention     365d                                           ║                            
+        Host channels     │ ║               1000 entries                                   ║                            
+       [Storage]          │ ║               raw 24h, minutes 7d                            ║                            
+        Areas             │ ║                                                              ║                            
+                          │ ║                                      > close <  [ clean up ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

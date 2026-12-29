@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule  (Host channels)  Storage   Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- discard                                                                                                 actions • help 
-  Open the vault                                                                                                        
-                                                                                                                        
-                             ╭────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Open with                  │ recovery key                                                                         ▾ │ 
-                             ╰────────────────────────────────────────────────────────────────────────────────────────╯ 
-                             ╔════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Passphrase or recovery key ║ ••••••••••••••••••••••••_                                                              ║ 
-                             ╚════════════════════════════════════════════════════════════════════════════════════════╝ 
-                             hidden, pasted here and never stored on the server                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◎ Host                │  Open the vault                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                             ╭─────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Open with                  │ recovery key                                              ▾ │ 
+  ▸ ▦ Software            │                             ╰─────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │                             ╔═════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Passphrase or recovery key ║ ••••••••••••••••••••••••_                                   ║ 
+  ▾ ⚙ Settings            │                             ╚═════════════════════════════════════════════════════════════╝ 
+        General           │                             hidden, pasted here and never stored on the server              
+        Schedule          │                                                                                             
+       [Host channels]    │                                                                                             
+        Storage           │                                                                                             
+        Areas             │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

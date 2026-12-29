@@ -33,6 +33,8 @@ func (m *Model) generalForm() *settingsForm {
 		m.fail(err.Error())
 		return nil
 	}
+	// The sidebar is the only navigation, so there is nothing to choose.
+	fields = slices.DeleteFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldNavigation })
 	fields = append(fields, m.sudoField())
 	after := slices.IndexFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldRightClick })
 	fields = slices.Insert(fields, after+1, m.tips.Field())

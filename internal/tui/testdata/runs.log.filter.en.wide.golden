@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                             ⠋ Run web-shop 3:00:00
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- save log • search • follow • period • wrap lines • timestamps • menu • reload • quit • back             actions • help 
-  demo-stack                                                                        succeeded  20261030T140200Z-0000000c
-  info middle line                                                                                                      
-  info late line                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ following ]  [ search ]  [ period: last 2 h ]  [ wrap lines off ]  [ timestamps off ]                   lines 1-2 of 2
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ save log • search • follow • period • wrap lines • timestamps • back         actions • help 
+  ▸ ◎ Host               ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
+  ▸ ▣ Security           ▐│  info middle line                                                                           
+  ▸ ◈ Backups            ▐│  info late line                                                                             
+  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Network            ▕│                                                                                             
+  ▾ ▤ Deployment         ▕│                                                                                             
+        Stacks           ▕│                                                                                             
+        Changes          ▕│                                                                                             
+       [Runs]            ▕│                                                                                             
+  « Collapse              │[ following ]  [ search ]  [ period: last 2 h ]  [ wrap lines off ]            lines 1-2 of 2

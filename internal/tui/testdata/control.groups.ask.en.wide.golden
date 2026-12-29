@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /        
-      ──────────────────────────────────────────────────────────────────────────────────────────────────────────        
-  ▾ ■ Customers (1)                                                                                                     
-      web.example.org      reachable                      -         not available  v1.4.0   12 %    25 %    40 %        
-  ▾ ■ Family (1)                                                                                                        
-      db.example.org:2222  unreachable: host key changed  -         not available  -           -       -       -        
-  ▾ ■ Without a group (1)                                                                                               
->     new.example.org      not checked yet                -         not available  -           -       -       -        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Group of the host ══════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Put the host new.example.org into the group Customers?     ║                            
-                            ║                                                              ║                            
-                            ║ This only changes how this control station orders its list.  ║                            
-                            ║ Nothing is sent to any host.                                 ║                            
-                            ║ $ sudo qhost control group set --output json                 ║                            
-                            ║   --host=new.example.org -- Customers                        ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  This host asks every host in the list over SSH every 5 minutes only fixed read questions and changes nothing on its   
-  own.                                                                                                                  
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │      HOST                 STATE                          KEY SWAP        FAILING  VERSION   
+  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────   
+  ▸ ◈ Backups             │  ▾ ■ Customers (1)                                                                          
+  ▸ ◷ Monitoring          │      web.example.org      reachable                      -         not available  v1.4.0    
+  ▸ ▦ Software            │  ▾ ■ Family (1)                                                                             
+  ▸ ◌ Network             │      db.example.org:2222  unreachable: host key changed  -         not available  -         
+  ▸ ▤ Deployment          │  ▾ ■ Without a group (1)                                                                    
+    ⌖[Control]            │>     new.example.org      not checked yet                -         not available  -         
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │ ╔═ Group of the host ══════════════════════════════════════ × ═╗                            
+                          │ ║ ⚠ Put the host new.example.org into the group Customers?     ║                            
+                          │ ║                                                              ║                            
+                          │ ║ This only changes how this control station orders its list.  ║                            
+                          │ ║ Nothing is sent to any host.                                 ║                            
+                          │ ║ $ sudo qhost control group set --output json                 ║                            
+                          │ ║   --host=new.example.org -- Customers                        ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+  « Collapse              │  and changes nothing on its own.                                                            

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-    Tresor: offen. Er verschlüsselt die Zugangsdaten des
-    Hosts und öffnet sich nach einem Neustart selbst.   
-  NAME       TYP      EREIGNISSE  BERICHT  ZIEL         
+◆ Qatlas Host  v1.2.3   Host-Kanäle      ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │    Tresor: offen. Er verschlüsselt die           
+  ▣  │    Zugangsdaten des Hosts und öffnet sich nach   
+  ◈  │    einem Neustart selbst.                        
+  ◷  │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL   
+  ▦  │  ─────────────────────────────────────────────   
   ╔═ Benachrichtigungen ═════════════════════════ × ═╗  
-> ║ ⚠ Eine Testnachricht über host-hook senden?      ║  
-  ║                                                  ║  
+  ║ ⚠ Eine Testnachricht über host-hook senden?      ║  
+ [║                                                  ║  
   ║ Eine kurze Nachricht geht einmal an den Kanal,   ║  
   ║ ohne Wiederholung.                               ║  
   ║                                                  ║  
   ║                 > abbrechen <  [ ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
->  Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- run all proposals • install fail2ban • clear suspicion • compare programs • automatic reaction • back • actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ The last comparison of the program files is incomplete.                                                        │
-│     Run of 2026-10-27 03:10: some programs could not be read.                                                        │
-│     [ compare programs (G) ]                                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ The comparison of the program files is old.                                                                    │
-│     That is 84 hours ago, so the daily comparison seems to be missing.                                               │
-│     [ compare programs (G) ]                                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  TIME              WHAT HAPPENED                 USER    FROM OR DETAIL                                    KNOWN PLACE 
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  2026-10-30 09:30  BREAK-IN SUSPECTED            deploy  203.0.113.9 (14 failed logins before, banned by…              
-                    proposal                              Lock the account deploy (open)                                
-                    proposal                              End the session of deploy (open)                              
-  2026-10-30 09:40  new service or timer          root    /etc/systemd/system/demo-helper.service                       
-  2026-10-30 03:00  program changed                       /usr/bin/demo (package demo-tools)                            
-  2026-10-29 11:00  new cron job                  ben     /etc/cron.d/demo (no longer there)                            
-  2026-10-29 10:00  new account with root rights  demo0   /etc/passwd                                                   
-  2026-10-29 09:00  new preloaded library         root    /etc/ld.so.preload -> /usr/local/lib/demo.so                  
-  2026-10-30 09:05  many failed logins                    203.0.113.9 12 attempts                           no          
-  2026-10-30 08:40  login from a new place        ben     198.51.100.7                                      no          
-  2026-10-29 17:02  new open port                         tcp/8443                                                      
-  2026-10-28 07:30  login from a new place        alice   192.0.2.44                                        yes         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  Automatic reaction: off.                                                                                              
-                                                                                                                        
-  BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by fail2ban)                                  
-  Not proposed: block the address. Neither fail2ban nor CrowdSec is installed, so nothing here can block it.            
-                                                                                                                        
-  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and cron jobs every few minutes   
-  and compares the program files once a day.                                                                            
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+> ▸ ◉ Overview            │ run all proposals • install fail2ban • clear suspicion • compare programs    actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▾ ▣ Security            ││     ⚠ The last comparison of the program files is incomplete.                             │
+        Assessment        ││     Run of 2026-10-27 03:10: some programs could not be read.                             │
+        SSH               ││     [ compare programs (G) ]                                                              │
+        Firewall          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+          Rules and ports │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+          Blocked addres… ││     ⚠ The comparison of the program files is old.                                         │
+       [Unusual activity] ││     That is 84 hours ago, so the daily comparison seems to be missing.                    │
+        First setup       ││     [ compare programs (G) ]                                                              │
+  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Monitoring          │  TIME              WHAT HAPPENED                 USER    FROM OR DETAIL         KNOWN PLACE 
+  ▸ ▦ Software            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │  2026-10-30 09:30  BREAK-IN SUSPECTED            deploy  203.0.113.9 (14 fail…              
+  ▸ ▤ Deployment          │                    proposal                              Lock the account dep…              
+  ▸ ⚙ Settings            │                    proposal                              End the session of d…              
+                          │  2026-10-30 09:40  new service or timer          root    /etc/systemd/system/…              
+                          │  2026-10-30 03:00  program changed                       /usr/bin/demo (packa…              
+                          │  2026-10-29 11:00  new cron job                  ben     /etc/cron.d/demo (no…              
+                          │  2026-10-29 10:00  new account with root rights  demo0   /etc/passwd                        
+                          │  2026-10-29 09:00  new preloaded library         root    /etc/ld.so.preload -…              
+                          │  2026-10-30 09:05  many failed logins                    203.0.113.9 12 attem…  no          
+                          │  2026-10-30 08:40  login from a new place        ben     198.51.100.7           no          
+                          │  2026-10-29 17:02  new open port                         tcp/8443                           
+                          │  2026-10-28 07:30  login from a new place        alice   192.0.2.44             yes         
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  Automatic reaction: off.                                                                   
+                          │                                                                                             
+                          │  BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by fail2ban)       
+                          │  Not proposed: block the address. Neither fail2ban nor CrowdSec is installed, so nothing    
+                          │  here can block it.                                                                         
+                          │                                                                                             
+                          │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
+  « Collapse              │  cron jobs every few minutes and compares the program files once a day.                     

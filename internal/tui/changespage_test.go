@@ -192,7 +192,7 @@ func TestChangesPageSearches(t *testing.T) {
 		t.Fatalf("shown %v, focus %s", got, m.focus())
 	}
 	send(m, "esc")
-	if m.focus() != kittui.ZoneSubtabs {
+	if m.focus() != kittui.ZoneSidebar {
 		t.Fatalf("focus %s", m.focus())
 	}
 }
@@ -203,7 +203,7 @@ func TestChangesPageReadsEveryEngine(t *testing.T) {
 	b.engines = []string{control.EngineSystem, aliceEngine}
 	b.allChanges[aliceEngine] = control.SourceChangesAllResult{Truncated: true, Folders: []control.SourceFolderChanges{
 		{ID: "home", Path: "/home/alice/stacks", Groups: []control.SourceChangeGroup{chgGroup("", []string{"demo-stack"}, "demo-stack/.env")}}}}
-	m, f := pageModel(t, i18n.English, b, false, wideWidth, 40)
+	m, f := pageModel(t, i18n.English, b, false, pageWidth, 40)
 	contains(t, m, aliceEngine, "/home/alice/stacks", "The list is cut")
 	send(m, "a", "+")
 	send(m, "y")

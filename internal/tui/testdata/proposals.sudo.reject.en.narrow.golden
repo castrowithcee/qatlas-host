@@ -1,17 +1,17 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  ‹+2 Runs Containers(Proposals)| Credentials +5›       
-────────────────────────────────────────────────────────
-                                         actions • help 
-  Reject a proposal                                     
-                                                        
-         ╔════════════════════════════════════════════╗ 
-> reason ║ not this host_                             ║ 
-         ╚════════════════════════════════════════════╝ 
-         optional, at most 300 characters. The          
-         submitter reads it with qhost proposal show    
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Proposals    ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  Reject a proposal                               
+  ▣  │                                                  
+  ◈  │         ╔══════════════════════════════════════╗ 
+  ◷  │> reason ║ not this host_                       ║ 
+  ▦  │         ╚══════════════════════════════════════╝ 
+  ◌  │         optional, at most 300 characters. The    
+ [▤] │         submitter reads it with qhost proposal   
+  ⚙  │         show                                     
+     │                                                  
+     │                                                  
+     │                                                  
   ╔═ Reject a proposal ══════════════════════════ × ═╗  
   ║ ⚠ Reject proposal p-0005?                        ║  
   ║                                                  ║  
@@ -23,18 +23,18 @@
   ║                                                  ║  
   ║                   > cancel <  [!yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                  [ discard ]  [ save ] 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                            [ discard ]  [ save ] 

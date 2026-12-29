@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                                                     
-                                                                                                                        
-  Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein Lauf je Schritt (update.major stepwise). 
-  Beobachte den Stack danach: Ein Ausfall in der Beobachtungszeit setzt das Update zurück, und eine Migration nach      
-  einer Major-Version kann spät fehlschlagen. Die Obergrenze in den Update-Regeln bleibt unverändert. Die Prüfung       
-  dieses Stacks belegt nur, dass die Container laufen. Ein Erfolg belegt keine gelungene Migration.                     
-                                                                                                                        
-  demo-stack                                                                                                            
-    APP_VERSION  example/app                                                                                            
-      1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar                                                            
-    APP_VERSION -> 2.0.0                                                                                                
-                                                                                                                        
-  Changelog                                                                                                             
-    APP_VERSION  1.5.0 -> 2.0.0                                                                                         
-      Quelle example/app                                                                                                
-      2.0.0  Big release                                                                                                
-        mehr unter https://example.invalid/app/releases/2.0.0                                                           
-        Aus den Release-Notes, vom Projekt verfasst und von Qatlas Host nicht geprüft:                                  
-          excerpt only, read the full notes                                                                             
-          Breaking: the old API is gone.                                                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                          
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein Lauf je       
+  ▸ ◷ Überwachung         │  Schritt (update.major stepwise). Beobachte den Stack danach: Ein Ausfall in der            
+  ▸ ▦ Software            │  Beobachtungszeit setzt das Update zurück, und eine Migration nach einer Major-Version kann 
+  ▸ ◌ Netzwerk            │  spät fehlschlagen. Die Obergrenze in den Update-Regeln bleibt unverändert. Die Prüfung     
+  ▾ ▤ Deployment          │  dieses Stacks belegt nur, dass die Container laufen. Ein Erfolg belegt keine gelungene     
+        Stacks            │  Migration.                                                                                 
+         [Übersicht]      │                                                                                             
+          Update-Regeln   │  demo-stack                                                                                 
+          Backup          │    APP_VERSION  example/app                                                                 
+          Compose         │      1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar                                 
+          Prüfung         │    APP_VERSION -> 2.0.0                                                                     
+        Änderungen        │                                                                                             
+        Läufe             │  Changelog                                                                                  
+        Container         │    APP_VERSION  1.5.0 -> 2.0.0                                                              
+        Vorschläge        │      Quelle example/app                                                                     
+        Zugangsdaten      │      2.0.0  Big release                                                                     
+        Wartungsfenster   │        mehr unter https://example.invalid/app/releases/2.0.0                                
+        Benachrichtigung… │        Aus den Release-Notes, vom Projekt verfasst und von Qatlas Host nicht geprüft:       
+        Webhooks          │          excerpt only, read the full notes                                                  
+        Backups           │          Breaking: the old API is gone.                                                     
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

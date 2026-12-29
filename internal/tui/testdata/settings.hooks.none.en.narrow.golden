@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-> ‹+7 Notifications(Webhooks)Backups Limits             
-────────────────────────────────────────────────────────
- set up receiver • back                  actions • help 
-╭─ Webhooks ───────────────────────────────────────────╮
-│ The webhook receiver is not set up. It lets a call   │
-│ of a secret address make Qatlas Host check a stack   │
-│ at once. A first setup listens only on this host, on │
-│ 127.0.0.1:8480, unless the address below says        │
-│ otherwise.                                           │
-╰──────────────────────────────────────────────────────╯
-                                                        
-           ╭──────────────────────────────────────────╮ 
-   Address │ empty                                    │ 
-           ╰──────────────────────────────────────────╯ 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                  [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Webhooks     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ set up receiver • address         actions • help 
+  ◎  │╭─ Webhooks ─────────────────────────────────────╮
+  ▣  ││ The webhook receiver is not set up. It lets a  │
+  ◈  ││ call of a secret address make Qatlas Host      │
+  ◷  ││ check a stack at once. A first setup listens   │
+  ▦  ││ only on this host, on 127.0.0.1:8480, unless   │
+  ◌  ││ the address below says otherwise.              │
+>[▤] │╰────────────────────────────────────────────────╯
+  ⚙  │                                                  
+     │           ╭────────────────────────────────────╮ 
+     │   Address │ empty                              │ 
+     │           ╰────────────────────────────────────╯ 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                            [ discard ]  [ save ] 

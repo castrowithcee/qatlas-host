@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Vorschlag p-0020 freigeben und diese Freigabe anlegen?                                                              
-                                                                                                                        
-  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und legt dann die Freigabe an, so wie    
-  qhost grant add sie anlegt. Er lehnt ab und wendet nichts an, wenn der Vorschlag oder die Freigabe nicht die gezeigte 
-  ist. Die Freigabe gilt für den Benutzer und jeden Agenten unter diesem Konto.                                         
-    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.                                
-    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                                                                  
-    Begründung des Einreichers, wie geschrieben                                                                         
-    > Our deploy bot restarts the demo app after each release.                                                          
-    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                                                                 
-    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                                                         
-    Backup des Stacks: eingerichtet                                                                                     
-    Prüfung des Stacks: nicht eingerichtet                                                                              
-    !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die Quelle des Stacks.                       
-                                                                                                                        
-    $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020 --expires 2030-01-15 --confirm --output json           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Vorschlag p-0020 freigeben und diese Freigabe anlegen?                                   
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und legt dann 
+  ▸ ◷ Überwachung         │  die Freigabe an, so wie qhost grant add sie anlegt. Er lehnt ab und wendet nichts an, wenn 
+  ▸ ▦ Software            │  der Vorschlag oder die Freigabe nicht die gezeigte ist. Die Freigabe gilt für den Benutzer 
+  ▸ ◌ Netzwerk            │  und jeden Agenten unter diesem Konto.                                                      
+  ▾ ▤ Deployment          │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als dauerhafte Freigabe.     
+        Stacks            │    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                                       
+        Änderungen        │    Begründung des Einreichers, wie geschrieben                                              
+        Läufe             │    > Our deploy bot restarts the demo app after each release.                               
+        Container         │    Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                                      
+       [Vorschläge]       │    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                              
+        Zugangsdaten      │    Backup des Stacks: eingerichtet                                                          
+        Wartungsfenster   │    Prüfung des Stacks: nicht eingerichtet                                                   
+        Benachrichtigung… │    !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die Quelle des    
+        Webhooks          │    Stacks.                                                                                  
+        Backups           │                                                                                             
+        Limits            │    $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020 --expires 2030-01-15        
+  ▸ ⚙ Einstellungen       │      --confirm --output json                                                                
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

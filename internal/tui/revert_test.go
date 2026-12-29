@@ -46,7 +46,7 @@ func TestRevertNoticeAtStartAndOverviewSection(t *testing.T) {
 	if !strings.Contains(toldNotice(m), "10-30 15:09") || !strings.Contains(toldNotice(m), "new SSH login") {
 		t.Errorf("notice %q", toldNotice(m))
 	}
-	// The two lines of the notice and the sub-tabs leave the explanation one line less than it needs.
+	// The two lines of the notice leave the explanation one line less than it needs.
 	m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: goldenRows + 1})
 	m.msgs.Drop()
 	screen := m.render()

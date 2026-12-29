@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -13,6 +14,7 @@ import (
 // selectContainer moves the mark of the Containers list to the container name.
 func selectContainer(t *testing.T, m *Model, name string) {
 	t.Helper()
+	m.setZone(kittui.ZoneRows)
 	send(m, "home")
 	for range 20 {
 		if id, ok := m.ctList.Selected(); ok && string(id) == name {

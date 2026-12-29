@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Backup eines Stacks                                                                                                   
-                                                                                                                        
-  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben unverändert.                         
-                                                                                                                        
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Backups für diesen Stack │ an                                                                                    ▾ │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Datenordner              ╔═ Backup eines Stacks ════════════════════════════════════ × ═╗                          │ 
-                            ║ ⚠ Das Backup des Stacks demo-stack speichern?                ║──────────────────────────╯ 
-                            ║                                                              ║──────────────────────────╮ 
-   Volumes                  ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                          │ 
-                            ║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║──────────────────────────╯ 
-                            ║ beim nächsten Update, die Einstellung für eine andere        ║──────────────────────────╮ 
-   Befehl                   ║ Datenbank beim nächsten regelmäßigen Backup.                 ║                          │ 
-                            ║ backup.retention.keep: 3 -> 4                                ║──────────────────────────╯ 
-                            ║                                                              ║──────────────────────────╮ 
-   Andere Datenbank         ║                             > abbrechen <  [ ja, ausführen ] ║                        ▾ │ 
-                            ╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
-                            ╔═════════════════════════════════════════════════════════════════════════════════════════╗ 
-●> Aufbewahren (Anzahl)     ║ 4_                                                                            vorher: 3 ║ 
-                            ╚═════════════════════════════════════════════════════════════════════════════════════════╝ 
-                            so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist  
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Höchstalter (Tage)       │ 30                                                                                      │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● 1 ungespeicherte Änderung                                                                 [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Backup eines Stacks                                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
+  ▸ ◷ Überwachung         │  unverändert.                                                                               
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                            ╭──────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │   Backups für diesen Stack │ an                                                         ▾ │ 
+        Stacks            │                            ╰──────────────────────────────────────────────────────────────╯ 
+          Übersicht       │                            ╭──────────────────────────────────────────────────────────────╮ 
+          Update-Regeln   │   Datenordner              │ data/db                                                      │ 
+         [Backup]         │                            ╰──────────────────────────────────────────────────────────────╯ 
+          Compose         │ ╔═ Backup eines Stacks ════════════════════════════════════ × ═╗──────────────────────────╮ 
+          Prüfung         │ ║ ⚠ Das Backup des Stacks demo-stack speichern?                ║[ ] db-data               │ 
+        Änderungen        │ ║                                                              ║──────────────────────────╯ 
+        Läufe             │ ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║──────────────────────────╮ 
+        Container         │ ║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║                          │ 
+        Vorschläge        │ ║ beim nächsten Update, die Einstellung für eine andere        ║──────────────────────────╯ 
+        Zugangsdaten      │ ║ Datenbank beim nächsten regelmäßigen Backup.                 ║──────────────────────────╮ 
+        Wartungsfenster   │ ║ backup.retention.keep: 3 -> 4                                ║                        ▾ │ 
+        Benachrichtigung… │ ║                                                              ║──────────────────────────╯ 
+        Webhooks          │ ║                             > abbrechen <  [ ja, ausführen ] ║══════════════════════════╗ 
+        Backups           │●╚══════════════════════════════════════════════════════════════╝                vorher: 3 ║ 
+        Limits            │                            ╚══════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Einstellungen       │                            so viele neueste Backups bleiben, mindestens 1. Leer behält 7,   
+                          │                            wenn kein Alter gesetzt ist                                      
+                          │                            ╭──────────────────────────────────────────────────────────────╮ 
+                          │   Höchstalter (Tage)       │ 30                                                           │ 
+                          │                            ╰──────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]

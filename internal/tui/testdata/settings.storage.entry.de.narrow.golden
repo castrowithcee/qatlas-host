@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  Allgemein Zeitplan Host-Kanäle(Speicher)Bereiche      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  ╔═ Gespeicherte Daten ═════════════════════════ × ═╗G 
-  ║ Was dieser Speicher enthält und wie lange er es  ║─ 
-> ║ aufbewahrt.                                      ║  
-  ║                                                  ║… 
-  ║ Dienst            Host                           ║l 
-  ║ Name              Usage history                  ║  
+◆ Qatlas Host  v1.2.3   Speicher    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  DIENST                 NAME  GRÖßE  AUFBEWAHRUNG
+  ▣  │  ─────────────────────────────────────────────── 
+  ╔═ Gespeicherte Daten ═════════════════════════ × ═╗  
+  ║ Was dieser Speicher enthält und wie lange er es  ║… 
+  ║ aufbewahrt.                                      ║… 
+  ║                                                  ║  
+  ║ Dienst            Host                           ║  
+ [║ Name              Usage history                  ║  
   ║ Größe             3.0 MiB                        ║  
   ║ Ältester Eintrag  2026-10-02 03:04               ║  
   ║ Aufbewahrung      365d                           ║  
@@ -17,8 +17,8 @@
   ║                                                  ║  
   ║                     > schließen <  [ aufräumen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

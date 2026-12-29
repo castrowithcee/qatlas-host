@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
-   ▸Regeln und Ports   Gesperrte Adressen                                                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Port öffnen                                                                                                           
-                                                                                                                        
-Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den Zugriff auf den Port erlaubt. Was dort lauscht, 
-wird erreichbar. Der Grund wird als Kommentar der Regel gespeichert, so sieht jeder, der die Firewall später liest,     
-warum der Port offen ist.                                                                                               
-                                                                                                                        
-            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Port      │ 8080                                                                                                    │ 
-            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Protokoll │ tcp                                                                                                   ▾ │ 
-            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-            ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Grund     ║ demo blog_                                                                                              ║ 
-            ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-            Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des Demo-Shops.                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Port öffnen                                                                                
+  ▾ ▣ Sicherheit          │                                                                                             
+        Bewertung         │Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den Zugriff auf den Port 
+        SSH               │erlaubt. Was dort lauscht, wird erreichbar. Der Grund wird als Kommentar der Regel           
+        Firewall          │gespeichert, so sieht jeder, der die Firewall später liest, warum der Port offen ist.        
+         [Regeln und Po…] │                                                                                             
+          Gesperrte Adre… │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
+        Auffälligkeiten   │  Port      │ 8080                                                                         │ 
+        Ersteinrichtung   │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Protokoll │ tcp                                                                        ▾ │ 
+  ▸ ▦ Software            │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Grund     ║ demo blog_                                                                   ║ 
+  ▸ ⚙ Einstellungen       │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
+                          │            Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des Demo-    
+                          │            Shops.                                                                           
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

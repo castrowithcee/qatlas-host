@@ -40,7 +40,7 @@ func clickAt(m *Model, x, y int) {
 	m.render()
 }
 
-func TestAClickOnATabSwitchesTheArea(t *testing.T) {
+func TestAClickOnAnEntryOfTheSidebarSwitchesThePage(t *testing.T) {
 	m, _ := newMouseModel(t)
 	x, y := cellOf(t, m, "Runs")
 	clickAt(m, x, y)
@@ -120,7 +120,7 @@ func TestAClickOnAZoneFocusesIt(t *testing.T) {
 	m.mouseOn = true
 	press(m, "tab")
 	m.render()
-	if m.focus() != kittui.ZoneTabs {
+	if m.focus() != kittui.ZoneSidebar {
 		t.Fatalf("focus = %s", m.focus())
 	}
 	// The frame draws no zone of the content itself; the parts that do add theirs to the map.
@@ -175,10 +175,10 @@ func TestAClickOnARowMarksItAndASecondClickOpensItOnlyWithFocusedRows(t *testing
 		t.Fatalf("area %s, chosen %q", m.area, m.chosen)
 	}
 
-	// With the tab line focused the click marks the row and takes the focus, and opens nothing.
+	// With the sidebar focused the click marks the row and takes the focus, and opens nothing.
 	send(m, "go:stacks", "tab")
 	m.render()
-	if m.focus() != kittui.ZoneTabs {
+	if m.focus() != kittui.ZoneSidebar {
 		t.Fatalf("focus = %s", m.focus())
 	}
 	x, y = cellOf(t, m, "wiki")
@@ -236,7 +236,7 @@ func TestTheRunsListTakesTheRowUnderThePointer(t *testing.T) {
 	}
 }
 
-func TestASubtabClickShowsItsPageAndTheListTakesTheRowUnderThePointer(t *testing.T) {
+func TestASidebarClickShowsItsPageAndTheListTakesTheRowUnderThePointer(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	m.mouseOn = true
 	send(m, "go:stacks")
@@ -245,7 +245,7 @@ func TestASubtabClickShowsItsPageAndTheListTakesTheRowUnderThePointer(t *testing
 	if m.set.page != pageCreds {
 		t.Fatalf("page %q", m.set.page)
 	}
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	contains(t, m, "registry.docker.io")
 	x, y = cellOf(t, m, "github.com")
 	clickAt(m, x, y)
@@ -328,9 +328,9 @@ func TestTheWheelAndAClickActOnTheHitsOfTheHelpSearch(t *testing.T) {
 	if m.input() != kittui.InputText {
 		t.Fatal("the help search does not take text")
 	}
-	_, first := cellOf(t, m, "▸")
+	_, first := cellOf(t, m, "║ ▸")
 	wheelAt(m, 40, first, tea.MouseWheelDown)
-	if _, y := cellOf(t, m, "▸"); y <= first {
+	if _, y := cellOf(t, m, "║ ▸"); y <= first {
 		t.Fatal("the wheel did not move the choice among the hits")
 	}
 	x, y := cellOf(t, m, "Backup of a [stack]")

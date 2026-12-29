@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Einstellungen             
-  (Rezepte)  Routen                                                                                                     
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Einstellungen • entfernen • Menü • Neu laden • Beenden • Zurück                                       Aktionen • Hilfe 
-╭─ Teststack ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Betreibt einen Testcontainer als Stack. Nur für Tests.                                                              │ 
-│                                                                                                                     │ 
-│ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host geführt. Entfernen stoppt den Stack, seine    │ 
-│ Volumes und Daten bleiben.                                                                                          │ 
-│                                                                                                                     │ 
-│ Dateien: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-stack/.env                               │ 
-│                                                                                                                     │ 
-│ Einstellungen                                                                                                       │ 
-│ Image (image): registry.example/demo:1 (Standard)                                                                   │ 
-│ Begrüßung (greeting): hi                                                                                            │ 
-│ Token (token): geheim, im Tresor und nie angezeigt                                                                  │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Einstellungen • entfernen • Menü • Neu laden • Beenden • Zurück            Aktionen • Hilfe 
+  ▸ ◎ Host                │╭─ Teststack ──────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▣ Sicherheit          ││ Betreibt einen Testcontainer als Stack. Nur für Tests.                                   │ 
+  ▸ ◈ Backups             ││                                                                                          │ 
+  ▸ ◷ Überwachung         ││ Läuft als Stack /srv/qhost/stacks/test-stack und wird von Qatlas Host geführt. Entfernen │ 
+  ▾ ▦ Software            ││ stoppt den Stack, seine Volumes und Daten bleiben.                                       │ 
+       [Rezepte]          ││                                                                                          │ 
+        Routen            ││ Dateien: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-stack/.env    │ 
+  ▸ ◌ Netzwerk            ││                                                                                          │ 
+  ▸ ▤ Deployment          ││ Einstellungen                                                                            │ 
+  ▸ ⚙ Einstellungen       ││ Image (image): registry.example/demo:1 (Standard)                                        │ 
+                          ││ Begrüßung (greeting): hi                                                                 │ 
+                          ││ Token (token): geheim, im Tresor und nie angezeigt                                       │ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

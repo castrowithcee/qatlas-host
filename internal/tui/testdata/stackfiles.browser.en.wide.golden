@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- edit • new • rename • copy • delete • open • search • history • menu • reload • quit • back             actions • help 
-  /srv/stacks-example                                                                                                   
-  NAME         SIZE  MODIFIED          RIGHTS     OWNER                                                                 
-  ─────────────────────────────────────────────────────                                                                 
-> .git/              2026-11-02 09:00  rwxrwxr-x  ada                                                                   
-  .qatlas/           2026-11-02 09:00  rwxrwxr-x  ada                                                                   
-  demo-stack/        2026-11-02 09:00  rwxrwxr-x  ada                                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ edit • new • rename • copy • delete • open • search • history • back         actions • help 
+  ▸ ◎ Host                │  /srv/stacks-example                                                                        
+  ▸ ▣ Security            │  NAME         SIZE  MODIFIED          RIGHTS     OWNER                                      
+  ▸ ◈ Backups             │  ─────────────────────────────────────────────────────                                      
+  ▸ ◷ Monitoring          │> .git/              2026-11-02 09:00  rwxrwxr-x  ada                                        
+  ▸ ▦ Software            │  .qatlas/           2026-11-02 09:00  rwxrwxr-x  ada                                        
+  ▸ ◌ Network             │  demo-stack/        2026-11-02 09:00  rwxrwxr-x  ada                                        
+  ▾ ▤ Deployment          │                                                                                             
+       [Stacks]           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

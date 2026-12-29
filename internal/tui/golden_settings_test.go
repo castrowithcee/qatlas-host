@@ -7,8 +7,8 @@ import "testing"
 
 const settingsRows = 24
 
-func TestGoldenSettingsFocusedSubtabLine(t *testing.T) {
-	goldenScreens(t, "settings.subtabs", settingsRows, settingsBackend, seq(toSubtabs, keys("right"))...)
+func TestGoldenSettingsFocusedSidebar(t *testing.T) {
+	goldenScreens(t, "settings.subtabs", settingsRows, settingsBackend, seq(toSubtabs, keys("next"))...)
 }
 
 func TestGoldenSettingsGeneralForm(t *testing.T) {

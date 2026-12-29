@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   ▸Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- discard                                                         actions • help 
-  Changelog repositories                                                        
-                                                                                
-             ╭────────────────────────────────────────────────────────────────╮ 
-  Variable   │ APP_VERSION                                                  ▾ │ 
-             ╰────────────────────────────────────────────────────────────────╯ 
-             ╔════════════════════════════════════════════════════════════════╗ 
-> Repository ║ nowhere_                                                       ║ 
-             ╚════════════════════════════════════════════════════════════════╝ 
-             owner/name on GitHub                                               
-             [!] Use a GitHub repository as owner/name. Correct the field.      
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                         [ discard ]  [ apply ] 
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ discard                                                   actions • help 
+  ◎  │  Changelog repositories                                                  
+  ▣  │                                                                          
+  ◈  │             ╭──────────────────────────────────────────────────────────╮ 
+  ◷  │  Variable   │ APP_VERSION                                            ▾ │ 
+  ▦  │             ╰──────────────────────────────────────────────────────────╯ 
+  ◌  │             ╔══════════════════════════════════════════════════════════╗ 
+ [▤] │> Repository ║ nowhere_                                                 ║ 
+  ⚙  │             ╚══════════════════════════════════════════════════════════╝ 
+     │             owner/name on GitHub                                         
+     │             [!] Use a GitHub repository as owner/name. Correct the       
+     │             field.                                                       
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                   [ discard ]  [ apply ] 

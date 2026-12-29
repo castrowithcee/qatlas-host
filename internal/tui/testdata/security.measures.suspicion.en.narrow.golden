@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
->  Assessment   SSH   Firewall  (Unusual activity)  First setup                 
-────────────────────────────────────────────────────────────────────────────────
- run all proposals • install fail2ban • clear suspicion • back • actions • help 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ The last comparison of the program files is incomplete.                │
-│     Run of 2026-10-27 03:10: some programs could not be read.                │
-│     [ compare programs (G) ]                                                 │
-╰──────────────────────────────────────────────────────────────────────────────╯
-╭──────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ The comparison of the program files is old.                            │
-│     That is 84 hours ago, so the daily comparison seems to be missing.       │
-│     [ compare programs (G) ]                                                 │
-╰──────────────────────────────────────────────────────────────────────────────╯
-  TIME              WHAT HAPPENED           USER    FROM OR DETAIL  KNOWN PLACE 
-  ───────────────────────────────────────────────────────────────────────────── 
-  2026-10-30 09:30  BREAK-IN SUSPECTED      deploy  203.0.113.9 (…             ▐
-                    proposal                        Lock the acco…             ▐
-                    proposal                        End the sessi…             ▐
-  2026-10-30 09:40  new service or timer    root    /etc/systemd/…             ▕
-  2026-10-30 03:00  program changed                 /usr/bin/demo…             ▕
-  2026-10-29 11:00  new cron job            ben     /etc/cron.d/d…             ▕
-  Automatic reaction: off.                                                      
+◆ Qatlas Host  v1.2.3   Security › Unusual activity          ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+> ◉  │ run all proposals • install fail2ban • clear suspicion    actions • help 
+  ◎  │╭────────────────────────────────────────────────────────────────────────╮
+ [▣] ││     ⚠ The last comparison of the program files is incomplete.          │
+  ◈  ││     Run of 2026-10-27 03:10: some programs could not be read.          │
+  ◷  ││     [ compare programs (G) ]                                           │
+  ▦  │╰────────────────────────────────────────────────────────────────────────╯
+  ◌  │╭────────────────────────────────────────────────────────────────────────╮
+  ▤  ││     ⚠ The comparison of the program files is old.                      │
+  ⚙  ││     That is 84 hours ago, so the daily comparison seems to be missing. │
+     ││     [ compare programs (G) ]                                           │
+     │╰────────────────────────────────────────────────────────────────────────╯
+     │  TIME              WHAT HAPPENED     USER    FROM OR DETAIL  KNOWN PLACE 
+     │  ─────────────────────────────────────────────────────────────────────── 
+     │  2026-10-30 09:30  BREAK-IN SUSPEC…  deploy  203.0.113.9 (…             ▐
+     │                    proposal                  Lock the acco…             ▕
+     │                    proposal                  End the sessi…             ▕
+     │  Automatic reaction: off.                                                
+     │                                                                          
+     │  BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned 
+     │  by fail2ban)                                                            
+     │  Not proposed: block the address. Neither fail2ban nor CrowdSec is       
+  »  │  installed, so nothing here can block it.                                

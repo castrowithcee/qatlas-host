@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Changelog-Repositories                                                                                                
-                                                                                                                        
-             ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Variable   │ APP_VERSION                                                                                          ▾ │ 
-             ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-             ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Repository ║ nowhere_                                                                                               ║ 
-             ╚════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-             owner/name auf GitHub                                                                                      
-             [!] Gib ein GitHub-Repository als owner/name an. Korrigiere das Feld.                                      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                          [ Verwerfen ]  [ übernehmen ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Changelog-Repositories                                                                     
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Variable   │ APP_VERSION                                                               ▾ │ 
+  ▸ ▦ Software            │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │             ╔═════════════════════════════════════════════════════════════════════════════╗ 
+  ▾ ▤ Deployment          │> Repository ║ nowhere_                                                                    ║ 
+        Stacks            │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
+          Übersicht       │             owner/name auf GitHub                                                           
+         [Update-Regeln]  │             [!] Gib ein GitHub-Repository als owner/name an. Korrigiere das Feld.           
+          Backup          │                                                                                             
+          Compose         │                                                                                             
+          Prüfung         │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                               [ Verwerfen ]  [ übernehmen ] 

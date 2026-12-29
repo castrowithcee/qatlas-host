@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Schritt 4 von 18: Alter Server ist aus                                                                                
-  Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander. Schalte den alten aus, bevor du  
-  weitermachst.                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Alter Server ═══════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Ist der alte Server endgültig ausgeschaltet?               ║                            
-                            ║                                                              ║                            
-                            ║ Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-    ║                            
-                            ║ Schlüsseln stören einander. Qatlas Host kann es nicht prüfen ║                            
-                            ║ und merkt sich nur deine Antwort.                            ║                            
-                            ║ $ sudo qhost backup restore-host done old-server-off         ║                            
-                            ║   --output json                                              ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schritt 4 von 18: Alter Server ist aus                                                     
+  ▸ ▣ Sicherheit          │  Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln stören einander.       
+  ▾ ◈ Backups             │  Schalte den alten aus, bevor du weitermachst.                                              
+        Ziele             │                                                                                             
+        Regelmäßiges Bac… │                                                                                             
+       [Host wiederhers…] │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │ ╔═ Alter Server ═══════════════════════════════════════════ × ═╗                            
+                          │ ║ ⚠ Ist der alte Server endgültig ausgeschaltet?               ║                            
+                          │ ║                                                              ║                            
+                          │ ║ Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-    ║                            
+                          │ ║ Schlüsseln stören einander. Qatlas Host kann es nicht prüfen ║                            
+                          │ ║ und merkt sich nur deine Antwort.                            ║                            
+                          │ ║ $ sudo qhost backup restore-host done old-server-off         ║                            
+                          │ ║   --output json                                              ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

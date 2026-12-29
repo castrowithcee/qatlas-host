@@ -35,7 +35,7 @@ scenario_tui_sudo() {
 	# with it once the interface quits, so it traps the signal instead (the trap is not inherited by its children).
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-cache' 30
 	tui_send Home
@@ -181,7 +181,7 @@ scenario_tui_sudo() {
 	tui_wait_noecho 30
 	tui_type "$sa_login"
 	tui_send Enter
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_send q
 	tui_wait 'sudo-forgot' 15
 	tui_has 'sudo-still-remembers' && fail "sudo remembers the password after the interface ended: $(tui_screen)"
@@ -253,7 +253,7 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/proposals
 	tui_wait 'maintenance window' 15
 	tui_send Enter
@@ -289,7 +289,7 @@ EOF2
 	[ -n "$ds_id2" ] || fail 'the second window proposal has no id'
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/proposals
 	tui_wait 'maintenance window' 15
 	tui_send Enter
@@ -320,7 +320,7 @@ EOF2
 	ds_prev=$(newest_run "$ds_stack")
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait "[ ] $ds_stack" 30
 	tui_send Home
@@ -661,7 +661,7 @@ scenario_tui_secrets() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_send Home
@@ -797,7 +797,7 @@ scenario_tui_stack_files() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$sf_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
@@ -851,7 +851,7 @@ scenario_tui_stack_files() {
 	printf '%s\n' "DEMO_APP_VERSION=1.0.0" "DEMO_HEALTH=ok" "$sf_mark" | as_admin "cat >'$sf_editor.text'" || fail 'cannot make the text of the editor'
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$sf_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
@@ -933,7 +933,7 @@ scenario_tui_stack_changes() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
@@ -1056,7 +1056,7 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/changes
 	for cs_stack in $cs_stacks; do tui_wait "$cs_stack" 30; done
 	tui_send a
@@ -1127,7 +1127,7 @@ scenario_tui_stack_network() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_send Home
@@ -1220,7 +1220,7 @@ scenario_tui_folder_sudo() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait '[ ] demo-cache' 30
 	tui_send n
@@ -1290,7 +1290,7 @@ EOF2
 	[ -z "$(stack_field "$fs_proj" source)" ] || fail "a stack $fs_proj exists before the takeover"
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/containers
 	tui_wait "foreign project $fs_proj" 30
 	tui_ct_cursor_to "$fs_proj-app-1"

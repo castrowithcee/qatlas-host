@@ -4,9 +4,9 @@ keywords: [Wartungsfenster, Host-Fenster, eigenes Fenster, Instanz]
 ---
 # Wartungsfenster
 
-Dieser Reiter zeigt für jeden Deploy-Dienst das Fenster, das für ihn gilt, und ob es das Host-Fenster oder ein eigenes ist, mit nächster Öffnung, letzter Arbeit und Warnung. Ein Dienst, dessen Fenster nicht gelesen werden kann, nennt den Grund.
+Diese Seite zeigt für jeden Deploy-Dienst das Fenster, das für ihn gilt, und ob es das Host-Fenster oder ein eigenes ist, mit nächster Öffnung, letzter Arbeit und Warnung. Ein Dienst, dessen Fenster nicht gelesen werden kann, nennt den Grund.
 
-Das Host-Fenster folgt dem Platz Deployment des Zeitplans und wird auf dem Reiter Zeitplan geändert. Dieser Reiter setzt ein eigenes Fenster für eine Instanz und lässt sie wieder dem Host-Fenster folgen.
+Das Host-Fenster folgt dem Platz Deployment des Zeitplans und wird auf der Seite Zeitplan geändert. Diese Seite setzt ein eigenes Fenster für eine Instanz und lässt sie wieder dem Host-Fenster folgen.
 
 - {new} öffnet Eigenes Fenster der gewählten Instanz mit Tage (daily oder Wochentage wie mon,thu), Beginn (HH:MM), Dauer (1m bis 12h) und Zeitzone (local oder ein IANA-Name). {save} fragt mit altem und neuem Wert nach, {back} verwirft die Änderungen.
 - {delete} fragt, ob die Instanz wieder dem Host-Fenster folgen soll.

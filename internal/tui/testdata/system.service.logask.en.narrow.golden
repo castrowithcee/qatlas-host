@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+2 Folders Proposals Changes Log Updates Control stations(Services)Profiles  
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-╭─ demo-web.service ───────────────────────────────────────────────────────────╮
-│ Description: Demo web server                                                 │
-│ State:╔═ Read as root ═══════════════════════════════════════════ × ═╗       │
-│ Since:║ ⚠ Only root may read the log of demo-web.service. Read it    ║       │
-│ Starts║   with sudo?                                                 ║       │
-│       ║                                                              ║       │
-│ Last l║ sudo asks for your password. Nothing is changed.             ║       │
-│ Readin║ $ sudo qhost host service --output json --lines 20 --        ║       │
-╰───────║   demo-web.service                                           ║───────╯
-        ║                                                              ║        
-        ║                               > cancel <  [ yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Services                      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │╭─ demo-web.service ─────────────────────────────────────────────────────╮
+  ▣  ││ Description: Demo web server                                           │
+  ◈  ││ State: running (systemd: active, running)                              │
+  ◷  ││ Since: 2023-11-14 22:13                                                │
+  ▦  ││ ╔═ Read as root ═══════════════════════════════════════════ × ═╗       │
+  ◌  ││ ║ ⚠ Only root may read the log of demo-web.service. Read it    ║       │
+  ▤  ││ ║   with sudo?                                                 ║       │
+  ⚙  ││ ║                                                              ║       │
+     │╰─║ sudo asks for your password. Nothing is changed.             ║───────╯
+     │  ║ $ sudo qhost host service --output json --lines 20 --        ║        
+     │  ║   demo-web.service                                           ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

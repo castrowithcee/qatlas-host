@@ -32,12 +32,12 @@ const (
 // toChangesPage opens the changes page of the System area.
 func toChangesPage(t *testing.T, m *Model) {
 	t.Helper()
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "right", "right", "right")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "next", "next", "next")
 	if m.sys.page != pageChanges {
 		t.Fatalf("page %s, want the changes page", m.sys.page)
 	}
-	send(m, "down")
+	send(m, "tab")
 }
 
 // readChanges reads the invented journal through the fake sudo, as r does.
@@ -156,8 +156,8 @@ func TestAChangeFromTheInterfaceMarksTheJournalOlderThanTheHost(t *testing.T) {
 		f.Mode, f.OthersAcc = "0755", hostadmin.AccessRead
 		return f, nil
 	}
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "left", "left", "down")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "prev", "prev", "tab")
 	showFolder(t, m, "/srv/media")
 	// The keys of the scenario: everyone else may nothing.
 	send(m, "e", "down", "down", "down", "down", "pick:prev", "ctrl+s", "y")
@@ -171,8 +171,8 @@ func TestAChangeFromTheInterfaceMarksTheJournalOlderThanTheHost(t *testing.T) {
 		t.Fatal("the journal is not marked older than the host after a change")
 	}
 	reads := len(f.reqs)
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "right")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "next")
 	if len(f.reqs) != reads {
 		t.Errorf("an interface without root read the journal unasked: %v", f.reqs[reads:])
 	}

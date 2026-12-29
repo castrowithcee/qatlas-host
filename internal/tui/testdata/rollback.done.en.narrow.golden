@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  Stacks Changes(Runs)Containers Proposals +6›          
-────────────────────────────────────────────────────────
-                                         actions • help 
-  STACK        STARTED      RESULT           TRIGGER    
+◆ Qatlas Host  v1.2.3   Runs         ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  STACK        STARTED      RESULT                
+  ▣  │  ─────────────────────────────────────────       
+  ◈  │  web-shop     10-30 15:00  running               
   ╔═ Done ═══════════════════════════════════════ × ═╗  
   ║ Stack demo-stack is back on the versions before  ║  
-> ║ the update run 20261030T140200Z-0000000c.        ║  
-  ║                                                  ║  
+  ║ the update run 20261030T140200Z-0000000c.        ║  
+ [║                                                  ║  
   ║ Versions: APP_VERSION 2.0.0 -> 1.9.0             ║  
   ║ The stack is pinned on these versions: the       ║  
   ║ maintenance window, the update check and         ║  
@@ -16,9 +16,9 @@
   ║                                                  ║  
   ║                                        > close < ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

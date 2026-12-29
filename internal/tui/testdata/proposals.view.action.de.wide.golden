@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Stack-Aktion                                                                                                   p-0024 
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 11:00                                                                                              
-  läuft ab     11-13 11:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Stack: demo                                                                                                         
-    Aktion: cancel                                                                                                      
-    Grund: after the import                                                                                             
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Achtung, Stack demo: Der laufende Lauf wird beendet. Ein Lauf, der noch wartet oder Images lädt, endet als          
-    gescheitert und der Stack läuft unverändert weiter. Ein Lauf, der den Stack schon gestoppt hat oder weiter ist,     
-    wird ZURÜCKGEROLLT: Seine Daten werden aus dem Backup des Laufs wiederhergestellt, und ein Commit, der den Stack-   
-    Ordner zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt als gescheitert, darum startet dafür kein        
-    automatischer Lauf, bis jemand ausrollt. Ohne laufenden Lauf wird der Befehl abgelehnt.                             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
+  ▸ ◎ Host                │  Stack-Aktion                                                                        p-0024 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  von          ana (1001)                                                                    
+  ▸ ◷ Überwachung         │  eingereicht  10-30 11:00                                                                   
+  ▸ ▦ Software            │  läuft ab     11-13 11:00                                                                   
+  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Vorgeschlagen                                                                              
+        Änderungen        │    Stack: demo                                                                              
+        Läufe             │    Aktion: cancel                                                                           
+        Container         │    Grund: after the import                                                                  
+       [Vorschläge]       │                                                                                             
+        Zugangsdaten      │  Wirkung bei Anwendung jetzt                                                                
+        Wartungsfenster   │    Achtung, Stack demo: Der laufende Lauf wird beendet. Ein Lauf, der noch wartet oder      
+        Benachrichtigung… │    Images lädt, endet als gescheitert und der Stack läuft unverändert weiter. Ein Lauf, der 
+        Webhooks          │    den Stack schon gestoppt hat oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus 
+        Backups           │    dem Backup des Laufs wiederhergestellt, und ein Commit, der den Stack-Ordner             
+        Limits            │    zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt als gescheitert, darum       
+  ▸ ⚙ Einstellungen       │    startet dafür kein automatischer Lauf, bis jemand ausrollt. Ohne laufenden Lauf wird der 
+                          │    Befehl abgelehnt.                                                                        
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

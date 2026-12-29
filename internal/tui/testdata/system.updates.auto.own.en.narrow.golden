@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+2 Folders Proposals Changes Log(Updates)Control stations Services Profiles  
-────────────────────────────────────────────────────────────────────────────────
- refresh list • install all • install security • back            actions • help 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ The host needs a restart.                                              │
-│     1 package takes effect only after a restart. Until then the old versions │
-│     keep running. Press p to see which packages these are.                   │
-│     [ restart host (B) ]                                                     │
-╰──────────────────────────────────────────────────────────────────────────────╯
-  Automatic updates on Sunday at 05:00 (UTC).                                   
-  Package list refreshed 2 days ago. Newer updates are not shown.               
-                                                                                
-  PACKAGE      INSTALLED  AVAILABLE  STATUS                                     
-  ──────────────────────────────────────────────────────────────────            
-> libdemo1     1.2.3-1    1.2.4-1    security                                   
-  demo-tools   2.0-1      2.1-1      update                                     
-  demo-server  3.1-2      3.2-1      held back: rolled out in stages            
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Updates                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ refresh list • install all • install security • back      actions • help 
+ [◎] │╭────────────────────────────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ The host needs a restart.                                        │
+  ◈  ││     1 package takes effect only after a restart. Until then the old    │
+  ◷  ││     versions keep running. Press p to see which packages these are.    │
+  ▦  ││     [ restart host (B) ]                                               │
+  ◌  │╰────────────────────────────────────────────────────────────────────────╯
+  ▤  │  Automatic updates on Sunday at 05:00 (UTC).                             
+  ⚙  │  Package list refreshed 2 days ago. Newer updates are not shown.         
+     │                                                                          
+     │  PACKAGE      INSTALLED  AVAILABLE  STATUS                               
+     │  ──────────────────────────────────────────────────────────────────      
+     │> libdemo1     1.2.3-1    1.2.4-1    security                             
+     │  demo-tools   2.0-1      2.1-1      update                               
+     │  demo-server  3.1-2      3.2-1      held back: rolled out in stages      
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

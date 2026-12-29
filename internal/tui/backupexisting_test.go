@@ -92,7 +92,7 @@ func TestSnapshotsReadFromATargetAreRestoredFromItUntilThePageIsReadAgain(t *tes
 		t.Fatalf("the snapshots of the target stay:\n%s", m.render())
 	}
 	f.reports = func([]string) string { return `{"result":"failed","error":"repository does not exist"}` }
-	send(m, "tab:backups/targets", "down", "b", "y")
+	send(m, "tab:backups/targets", "tab", "b", "y")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "repository does not exist") {
 		t.Fatalf("a failed read is not told:\n%s", m.render())
 	}

@@ -1,44 +1,44 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
- install updates • recipe • back         actions • help 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ✗ The proposals of the host cannot be read.      │
-│     The version of Qatlas Host on that host does not │
-│     know proposals from a control station.           │
-│     Next step: Update Qatlas Host on that host, then │
-│     press R.                                         │
-│     [ reload (R) ]                                   │
-╰──────────────────────────────────────────────────────╯
-╭─ Stacks ────────────────────────────────────────────╮▕
-│ shop  failing                                       │▕
-│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2,   │▕
-│   last run: failed 10-28 03:05                      │▕
-│ web  running                                        │▕
-│   1.2.3, update to 1.3.0, last run: ok 10-28 03:05  │▕
-│ blog  rootless:alice  paused                        │▕
-│ mail  rootless:alice  blocked                       │▕
-│   4.1                                               │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Pairing ───────────────────────────────────────────╮▕
-│ Address                         web.example.org     │▕
-│ Port                            22                  │▕
-│ Over qrelay                     -                   │▕
-│ Way used last                   -                   │▐
-│ Host key type                   ssh-ed25519         │▐
-│ ID of this station on the host  office              │▐
-│ Role                            propose             │▐
-│ Paired since                    2026-10-20 08:00:00 │▐
-│ Group                           -                   │▐
-│ Host key fingerprint                                │▐
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Backup keys ───────────────────────────────────────╮▐
-│ This host is of an older version and does not offer │▐
-│ to keep its backup keys. After its update, remove   │▐
-│ this station on that host and invite it again.      │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Proposals ─────────────────────────────────────────╮▐
-│ Nothing changes on the host until an administrator  │▐
-│ there applies a proposal.                           │▐
-╰─────────────────────────────────────────────────────╯▐
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ install updates • recipe • back • actions • help 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ The proposals of the host cannot be      │
+  ◈  ││       read.                                    │
+  ◷  ││     The version of Qatlas Host on that host    │
+  ▦  ││     does not know proposals from a control     │
+  ◌  ││     station.                                   │
+  ▤  ││     Next step: Update Qatlas Host on that      │
+ [⌖] ││     host, then press R.                        │
+  ⚙  ││     [ reload (R) ]                             │
+     │╰────────────────────────────────────────────────╯
+     ││ web  running                                  │▕
+     ││   1.2.3, update to 1.3.0, last run: ok 10-28  │▕
+     ││   03:05                                       │▕
+     ││ blog  rootless:alice  paused                  │▕
+     ││ mail  rootless:alice  blocked                 │▕
+     ││   4.1                                         │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Pairing ─────────────────────────────────────╮▕
+     ││ Address                         web.example.… │▕
+     ││ Port                            22            │▕
+     ││ Over qrelay                     -             │▕
+     ││ Way used last                   -             │▕
+     ││ Host key type                   ssh-ed25519   │▕
+     ││ ID of this station on the host  office        │▕
+     ││ Role                            propose       │▕
+     ││ Paired since                    2026-10-20 0… │▐
+     ││ Group                           -             │▐
+     ││ Host key fingerprint                          │▐
+     ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▐
+     ││ 01234                                         │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Backup keys ─────────────────────────────────╮▐
+     ││ This host is of an older version and does not │▐
+     ││ offer to keep its backup keys. After its      │▐
+     ││ update, remove this station on that host and  │▐
+     ││ invite it again.                              │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Proposals ───────────────────────────────────╮▐
+     ││ Nothing changes on the host until an          │▐
+     ││ administrator there applies a proposal.       │▐
+  »  │╰───────────────────────────────────────────────╯▐

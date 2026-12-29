@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                                             
-      ─────────────────────────────────────────────────────────────────────                                             
-  ▾ ■ Benutzer (3)                                                                                                      
->     ada           1000   ja                    ja      unbekannt                                                      
-      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                                                      
-      cleo          1002   nein                  nein    unbekannt  media                                               
-  ▾ ■ Systemkonten (3)                                                                                                  
-      root          0      n╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-      daemon        1      n║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║                            
-      nobody        65534  n║   beim ersten Login zu ändern ist.                           ║                            
-                            ║                                                              ║                            
-                            ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
-                            ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            
-                            ║ rückgängig machen.                                           ║                            
-                            ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║                            
-                            ║   dora                                                       ║                            
-                            ║ $ chpasswd < <password>                                      ║                            
-                            ║ $ chage -d 0 dora                                            ║                            
-                            ║ $ [builtin] authorized-keys-add dora < <ssh key              ║                            
-                            ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Home: /home/ada                                                                                                      │
-│ Primäre Gruppe: ada                                                                                                  │
-│ Weitere Gruppen: -                                                                                                   │
-│ Zugang: Administrator mit Zugang zu Qatlas Host                                                                      │
-│ Login: unbekannt                                                                                                     │
-│ Login-Zustand und SSH-Schlüssel sieht nur root.                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+       [Benutzer]         │      ─────────────────────────────────────────────────────────────────────                  
+        Gruppen           │  ▾ ■ Benutzer (3)                                                                           
+        Ordner            │>     ada           1000   ja                    ja      unbekannt                           
+        Vorschläge        │      ben           1001   ja, ohne Qatlas Host  nein    unbekannt                           
+        Änderungen        │      cleo          1002   nein                  nein    unbekannt  media                    
+        Protokoll         │  ▾ ■ Systemkonten (3)                                                                       
+        Updates           │      root          0      nein                  nein    unbekannt                           
+        Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
+        Dienste           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗t                           
+        Profile           │ ║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║                            
+  ▸ ▣ Sicherheit          │ ║   beim ersten Login zu ändern ist.                           ║                            
+  ▸ ◈ Backups             │ ║                                                              ║                            
+  ▸ ◷ Überwachung         │ ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
+  ▸ ▦ Software            │ ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            
+  ▸ ◌ Netzwerk            │ ║ rückgängig machen.                                           ║                            
+  ▸ ▤ Deployment          │ ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║                            
+  ▸ ⚙ Einstellungen       │ ║   dora                                                       ║                            
+                          │ ║ $ chpasswd < <password>                                      ║                            
+                          │ ║ $ chage -d 0 dora                                            ║                            
+                          │ ║ $ [builtin] authorized-keys-add dora < <ssh key              ║                            
+                          │ ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ ada ─────────────────────────────────────────────────────────────────────────────────────╮
+                          ││ Home: /home/ada                                                                           │
+                          ││ Primäre Gruppe: ada                                                                       │
+                          ││ Weitere Gruppen: -                                                                        │
+                          ││ Zugang: Administrator mit Zugang zu Qatlas Host                                           │
+                          ││ Login: unbekannt                                                                          │
+                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯

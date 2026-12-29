@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- schließen • ausführen                                                                                 Aktionen • Hilfe 
-  ⚠ Vorschlag h-0005 von ben                                                                                            
-                                                                                                                        
-  Ja führt zur Rückfrage mit der Zahl der Befehle. Vorher läuft nichts.                                                 
-  ⚠ ungeprüft, keine berechnete Wirkung, kein Rückgängig                                                                
-                                                                                                                        
-  von          ben (1001)                                                                                               
-  eingereicht  10-30 18:00                                                                                              
-  läuft ab     11-13 18:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Begründung des Einreichers, wie geschrieben                                                                           
-    > Restart the demo app after the config change.                                                                     
-                                                                                                                        
-  Befehle des Einreichers, wie geschrieben                                                                              
-     1. systemctl restart demo-app.service                                                                              
-     2. echo cleanup done                                                                                               
-     3. rm -f /var/tmp/demo-cache.tmp                                                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ schließen • ausführen                                                      Aktionen • Hilfe 
+  ▾ ◎ Host                │  ⚠ Vorschlag h-0005 von ben                                                                 
+        Benutzer          │                                                                                             
+        Gruppen           │  Ja führt zur Rückfrage mit der Zahl der Befehle. Vorher läuft nichts.                      
+        Ordner            │  ⚠ ungeprüft, keine berechnete Wirkung, kein Rückgängig                                     
+       [Vorschläge]       │                                                                                             
+        Änderungen        │  von          ben (1001)                                                                    
+        Protokoll         │  eingereicht  10-30 18:00                                                                   
+        Updates           │  läuft ab     11-13 18:00                                                                   
+        Leitstellen       │  Zustand      offen                                                                         
+        Dienste           │                                                                                             
+        Profile           │  Begründung des Einreichers, wie geschrieben                                                
+  ▸ ▣ Sicherheit          │    > Restart the demo app after the config change.                                          
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Befehle des Einreichers, wie geschrieben                                                   
+  ▸ ▦ Software            │     1. systemctl restart demo-app.service                                                   
+  ▸ ◌ Netzwerk            │     2. echo cleanup done                                                                    
+  ▸ ▤ Deployment          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

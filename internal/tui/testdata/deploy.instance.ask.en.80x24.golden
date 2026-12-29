@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-────────╔═ Deploy service ═════════════════════════════════════════ × ═╗────────
-        ║ ⚠ Set up the deploy service for the rootless engine of       ║ • help 
-      ST║   demo_ops now?                                              ║        
-      ──║                                                              ║        
-> [ ] de║ It runs as demo_ops with its own unit, channel and state,    ║        
-  [ ] ma║ uses only that user's engine and starts at boot. No user is  ║        
-  [ ] ol║ created and no group changes.                                ║        
-  [ ] ph║ ! demo_ops is an administrator: the damage of a taken-over   ║        
-  [ ] we║   instance is not limited.                                   ║        
-  [ ] wi║ These steps run as root:                                     ║        
-        ║ $ loginctl enable-linger demo_ops                            ║        
-        ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║        
-        ║   0644)                                                      ║        
-        ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
-        ║                                                              ║        
-        ║                                   > cancel <  [ yes, do it ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host   Deployment › Stacks                          ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
+  ▣  │  ║ ⚠ Set up the deploy service for the rootless engine of       ║─       
+  ◈  │> ║   demo_ops now?                                              ║        
+  ◷  │  ║                                                              ║        
+  ▦  │  ║ It runs as demo_ops with its own unit, channel and state,    ║        
+  ◌  │  ║ uses only that user's engine and starts at boot. No user is  ║        
+ [▤] │  ║ created and no group changes.                                ║        
+  ⚙  │  ║ ! demo_ops is an administrator: the damage of a taken-over   ║s       
+     │  ║   instance is not limited.                                   ║        
+     │  ║ These steps run as root:                                     ║        
+     │  ║ $ loginctl enable-linger demo_ops                            ║        
+     │  ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║        
+     │  ║   0644)                                                      ║        
+     │  ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║        
+     │  ║                                                              ║        
+     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

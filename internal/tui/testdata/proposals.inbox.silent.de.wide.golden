@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Übersicht  (Vorschläge (3))                                                                                          
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • filtern • Details • Suchen • markieren • Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Nicht jeder Dienst liefert seine Vorschläge.                                                                   │
-│     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer                             │
-│     [ Neu laden (R) ]                                                                                                │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-      BEREICH              ART              VON  BEGRÜNDUNG                                 LÄUFT AB     ZUSTAND        
-      ─────────────────────────────────────────────────────────────────────────────────────────────────────────────     
-> [ ] Host                 Host-Änderung    ada  -                                          11-13 09:00  offen          
-  [ ] Deployment (system)  Wartungsfenster  ana  -                                          11-13 12:00  offen          
-  [ ] Host                 Host-Änderung    ben  Cleo needs to build images for the demo …  11-13 16:00  offen          
-  [ ] Host                 Host-Änderung    ada  -                                          11-12 12:00  angewendet     
-  [ ] Host                 Host-Änderung    ben  -                                          11-11 08:00  abgelehnt      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▾ ◉ Übersicht           │ freigeben • ablehnen • filtern • Details • Suchen • markieren • Zurück     Aktionen • Hilfe 
+        Übersicht         │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+       [Vorschläge (3)]   ││     ⚠ Nicht jeder Dienst liefert seine Vorschläge.                                        │
+  ▸ ◎ Host                ││     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer  │
+  ▸ ▣ Sicherheit          ││     [ Neu laden (R) ]                                                                     │
+  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Überwachung         │      BEREICH              ART              VON  BEGRÜNDUNG          LÄUFT AB     ZUSTAND    
+  ▸ ▦ Software            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │> [ ] Host                 Host-Änderung    ada  -                   11-13 09:00  offen      
+  ▸ ▤ Deployment          │  [ ] Deployment (system)  Wartungsfenster  ana  -                   11-13 12:00  offen      
+  ▸ ⚙ Einstellungen       │  [ ] Host                 Host-Änderung    ben  Cleo needs to bui…  11-13 16:00  offen      
+                          │  [ ] Host                 Host-Änderung    ada  -                   11-12 12:00  angewendet 
+                          │  [ ] Host                 Host-Änderung    ben  -                   11-11 08:00  abgelehnt  
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

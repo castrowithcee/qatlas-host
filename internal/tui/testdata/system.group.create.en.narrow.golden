@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users(Groups)Folders Proposals Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
- discard                                                         actions • help 
-  New group                                                                     
-                                                                                
-The system gives the group a regular group number.                              
-                                                                                
-       ╔══════════════════════════════════════════════════════════════════════╗ 
-> Name ║ crew_                                                                ║ 
-       ╚══════════════════════════════════════════════════════════════════════╝ 
-       Lower-case letters, digits, _ and -, at most 32.                         
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                          [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Host › Groups                        ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ discard                                                   actions • help 
+ [◎] │  New group                                                               
+  ▣  │                                                                          
+  ◈  │The system gives the group a regular group number.                        
+  ◷  │                                                                          
+  ▦  │       ╔════════════════════════════════════════════════════════════════╗ 
+  ◌  │> Name ║ crew_                                                          ║ 
+  ▤  │       ╚════════════════════════════════════════════════════════════════╝ 
+  ⚙  │       Lower-case letters, digits, _ and -, at most 32.                   
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                    [ discard ]  [ save ] 

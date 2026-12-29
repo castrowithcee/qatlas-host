@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-   Übersicht   Update-Regeln   Backup   Compose   ▸Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-  Prüfung eines Stacks                                                          
-        ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
-  Prüfun║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║en      
-  bleibe║                                                              ║        
-        ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║        
-        ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║══════╗▐
-●> Conta║ Vergleich bei der nächsten Übernahme.                        ║r: an ║▐
-        ║ check.containers: true -> false                              ║══════╝▐
-        ║                                                              ║ alle  ▕
-        ║                             > abbrechen <  [ ja, ausführen ] ║       ▕
-        ╚══════════════════════════════════════════════════════════════╝──────╮▕
-   HTTP-Prüfung               │ an                                          ▾ │▕
-                              ╰───────────────────────────────────────────────╯▕
-                              ╭───────────────────────────────────────────────╮▕
-   Adresse (URL)              │ http://localhost:8080/health                  │▕
-                              ╰───────────────────────────────────────────────╯▕
-                                                                                
-● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung       ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │  Prüfung eines Stacks                                                    
+  ▣  │                                                                          
+  ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
+  ◷  │  bleiben unverändert.                                                    
+  ▦  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
+  ◌  │  ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║══════╗▐
+ [▤] │●>║                                                              ║r: an ║▐
+  ⚙  │  ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║══════╝▐
+     │  ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║ange   ▐
+     │  ║ Vergleich bei der nächsten Übernahme.                        ║       ▐
+     │  ║ check.containers: true -> false                              ║──────╮▕
+     │  ║                                                              ║    ▾ │▕
+     │  ║                             > abbrechen <  [ ja, ausführen ] ║──────╯▕
+     │  ╚══════════════════════════════════════════════════════════════╝──────╮▕
+     │   Adresse (URL)            │ http://localhost:8080/health              │▕
+     │                            ╰───────────────────────────────────────────╯▕
+     │                            ╭───────────────────────────────────────────╮▕
+     │   Dienst                   │ leer                                      │▕
+     │                            ╰───────────────────────────────────────────╯▕
+     │                                                                          
+  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]

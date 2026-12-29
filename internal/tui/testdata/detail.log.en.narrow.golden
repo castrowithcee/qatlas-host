@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   ▸Overview   Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- search • follow • period • wrap lines • timestamps • back       actions • help 
-  demo-stack                                                      all containers
-  demo-stack-app-1 app started on port 8080                                     
-  demo-stack-db-1  database system is ready                                     
-  demo-stack-app-1 GET /health 200                                              
-  demo-stack-db-1  checkpoint complete                                          
-  demo-stack-app-1 token is ***                                                 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]    lines 1-5 of 5
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ search • follow • period • wrap lines • back              actions • help 
+  ◎  │  demo-stack                                                all containers
+  ▣  │  demo-stack-app-1 app started on port 8080                               
+  ◈  │  demo-stack-db-1  database system is ready                               
+  ◷  │  demo-stack-app-1 GET /health 200                                        
+  ▦  │  demo-stack-db-1  checkpoint complete                                    
+  ◌  │  demo-stack-app-1 token is ***                                           
+ [▤] │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │[ following ]  [ search ]  [ period: all ]                  lines 1-5 of 5

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-> Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- set up receiver • previous page • next page • address • menu • reload • quit • back                     actions • help 
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host check a stack at once. A     │
-│ first setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Address │ empty                                                                                                    │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ set up receiver • address • zone • menu • reload • quit                      actions • help 
+  ▸ ◎ Host                │╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host   │
+  ▸ ◈ Backups             ││ check a stack at once. A first setup listens only on this host, on 127.0.0.1:8480, unless │
+  ▸ ◷ Monitoring          ││ the address below says otherwise.                                                         │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+        Stacks            │   Address │ empty                                                                         │ 
+        Changes           │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+>      [Webhooks]         │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

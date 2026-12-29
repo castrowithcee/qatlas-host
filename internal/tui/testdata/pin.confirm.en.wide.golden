@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
-      ──────────────────────╔═ pin ════════════════════════════════════════════════════ × ═╗──────────────────          
-> [ ] demo-stack   1.4.2    ║ ⚠ Pin demo-stack?                                            ║        1 warning           
-  [ ] mail-relay   3.1      ║                                                              ║        none                
-  [ ] old-tool     -        ║ The maintenance window and update leave the image versions   ║        none                
-  [ ] photo-album  2.0.1    ║ of the stack as they are until you unpin it.                 ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
-  [ ] wiki         1.41.0   ║                                   > cancel <  [ yes, do it ] ║        2 warnings          
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups            ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
+  ▸ ◷ Monitoring         ▐│ ╔═ pin ════════════════════════════════════════════════════ × ═╗ing   none                  
+  ▸ ▦ Software           ▐│ ║ ⚠ Pin demo-stack?                                            ║ved   none                  
+  ▸ ◌ Network            ▐│ ║                                                              ║back  1 error               
+  ▾ ▤ Deployment         ▐│ ║ The maintenance window and update leave the image versions   ║ing   none                  
+       [Stacks]          ▐│ ║ of the stack as they are until you unpin it.                 ║ed    2 warnings            
+        Changes          ▐│ ║                                                              ║                            
+        Runs             ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Containers       ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▕│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+  « Collapse              │                                                                                             

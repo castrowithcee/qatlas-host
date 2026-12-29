@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-  ▸Übersicht Update-Regeln Backup Compose Prüfung       
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  Geheimnis setzen                                      
-  ╔═ Beenden ════════════════════════════════════ × ═╗  
-  ║ ⚠ Trotzdem beenden?                              ║╗ 
-> ║                                                  ║║ 
-  ║ Das Beenden verliert oder bricht ab, was hier    ║╝ 
-  ║ steht.                                           ║  
-  ║ Das offene Formular hat Änderungen, die nicht    ║  
-  ║ gespeichert sind. Sie gehen verloren.            ║╮ 
-  ║                                                  ║│ 
-  ║                         > Bleiben <  [!Beenden ] ║╯ 
+◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Geheimnis setzen                                
+  ▣  │                                                  
+  ◈  │       ╔════════════════════════════════════════╗ 
+  ◷  │> Name ║ SERVICE_TOKEN_                         ║ 
+  ╔═ Beenden ════════════════════════════════════ × ═╗╝ 
+  ║ ⚠ Trotzdem beenden?                              ║  
+ [║                                                  ║  
+  ║ Das Beenden verliert oder bricht ab, was hier    ║╮ 
+  ║ steht.                                           ║│ 
+  ║ Das offene Formular hat Änderungen, die nicht    ║╯ 
+  ║ gespeichert sind. Sie gehen verloren.            ║  
+  ║                                                  ║  
+  ║                         > Bleiben <  [!Beenden ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │● noch nicht gespeichert                          
+  »  │                      [ Verwerfen ]  [ speichern ]

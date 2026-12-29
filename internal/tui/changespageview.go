@@ -74,7 +74,7 @@ func (m *Model) changesPageKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd
 	}
 	cmd, handled := m.changesPageTyped(msg)
 	if !handled && (id == actBack || id == actUp && m.chg.diff == nil) {
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	return cmd, handled

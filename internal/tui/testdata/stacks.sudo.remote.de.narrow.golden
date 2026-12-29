@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- abbrechen • setzen und pushen         Aktionen • Hilfe 
-  mit den Dateien des Hosts auf die Historie des       ▕
-  Remotes und pusht ihn. Die Historie des Remotes      ▕
-  bleibt erhalten und wird nie überschrieben.          ▕
-                                                       ▕
-    Ordner: /srv/local-example                         ▕
-    Adresse: ssh://git.example.test/ops/local-         ▐
-    example.git                                        ▐
-    Branch: main                                       ▐
-    Commit: 111111111111                               ▐
-                                                       ▐
-  Abweichende Pfade (12)                               ▐
-    demo/compose.yaml                                  ▐
-    demo/.env                                          ▐
-    wiki/compose.yaml                                  ▐
-    wiki/data                                          ▐
-    a                                                  ▐
-    b                                                  ▐
-    c                                                  ▐
-    d                                                  ▐
-    e                                                  ▐
-    f                                                  ▐
-    ... und 2 weitere                                  ▐
-                                                       ▐
-    Fingerabdruck:                                     ▐
-    SHA256:ExampleFingerprintForTestsOnly0000000000    ▐
-    Der öffentliche Teil des Deploy-Schlüssels braucht ▐
-    Schreibrecht auf das Repository.                   ▐
-    ssh-ed25519 AAAAexamplekey qhost                   ▐
-                                                       ▐
-    $ sudo qhost source remote --fingerprint           ▐
-      SHA256:ExampleFingerprintForTestsOnly0000000000  ▐
-      --expect-state different --expect-commit         ▐
-      1111111111111111111111111111111111111111 --yes   ▐
-      --output json -- /srv/local-example              ▐
-      ssh://git.example.test/ops/local-example.git     ▐
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ abbrechen • setzen und pushen • Aktionen • Hilfe 
+  ◎  │  Historie des Remotes bleibt erhalten und wird  ▕
+  ▣  │  nie überschrieben.                             ▕
+  ◈  │                                                 ▕
+  ◷  │    Ordner: /srv/local-example                   ▕
+  ▦  │    Adresse: ssh://git.example.test/ops/local-   ▕
+  ◌  │    example.git                                  ▕
+ [▤] │    Branch: main                                 ▕
+  ⚙  │    Commit: 111111111111                         ▐
+     │                                                 ▐
+     │  Abweichende Pfade (12)                         ▐
+     │    demo/compose.yaml                            ▐
+     │    demo/.env                                    ▐
+     │    wiki/compose.yaml                            ▐
+     │    wiki/data                                    ▐
+     │    a                                            ▐
+     │    b                                            ▐
+     │    c                                            ▐
+     │    d                                            ▐
+     │    e                                            ▐
+     │    f                                            ▐
+     │    ... und 2 weitere                            ▐
+     │                                                 ▐
+     │    Fingerabdruck:                               ▐
+     │    SHA256:ExampleFingerprintForTestsOnly00000000▐
+     │    00                                           ▐
+     │    Der öffentliche Teil des Deploy-Schlüssels   ▐
+     │    braucht Schreibrecht auf das Repository.     ▐
+     │    ssh-ed25519 AAAAexamplekey qhost             ▐
+     │                                                 ▐
+     │    $ sudo qhost source remote --fingerprint     ▐
+     │      SHA256:ExampleFingerprintForTestsOnly000000▐
+     │      0000 --expect-state different              ▐
+     │      --expect-commit                            ▐
+     │      1111111111111111111111111111111111111111   ▐
+     │      --yes --output json -- /srv/local-example  ▐
+     │      ssh://git.example.test/ops/local-example.gi▐
+  »  │      t                                          ▐

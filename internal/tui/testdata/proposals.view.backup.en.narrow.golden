@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                  actions • help 
-  stack backup                                                           p-0030 
-                                                                                
-  why proposed: before the release                                              
-                                                                                
-  from       ana (1001)                                                         
-  submitted  10-30 15:00                                                        
-  expires    11-13 15:00                                                        
-  state      open                                                               
-                                                                                
-  Proposed                                                                      
-    stack: demo                                                                 
-                                                                                
-  Effect if applied now                                                         
-    Stack demo is stopped, its data folders and volumes are saved, and then it  
-    is started again. It is down while the backup runs, which can take long.    
-    Nothing is changed in its files.                                            
-    The stack has 2 backups now. Afterwards the backups beyond its retention    
-    limits are deleted for good, oldest first.                                  
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◎  │  stack backup                                                     p-0030 
+  ▣  │                                                                          
+  ◈  │  why proposed: before the release                                        
+  ◷  │                                                                          
+  ▦  │  from       ana (1001)                                                   
+  ◌  │  submitted  10-30 15:00                                                  
+ [▤] │  expires    11-13 15:00                                                  
+  ⚙  │  state      open                                                         
+     │                                                                          
+     │  Proposed                                                                
+     │    stack: demo                                                           
+     │                                                                          
+     │  Effect if applied now                                                   
+     │    Stack demo is stopped, its data folders and volumes are saved, and    
+     │    then it is started again. It is down while the backup runs, which can 
+     │    take long. Nothing is changed in its files.                           
+     │    The stack has 2 backups now. Afterwards the backups beyond its        
+     │    retention limits are deleted for good, oldest first.                  
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

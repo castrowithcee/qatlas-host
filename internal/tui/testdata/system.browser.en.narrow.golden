@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups(Folders)Proposals Changes Log Updates Control stations +2›       
-────────────────────────────────────────────────────────────────────────────────
- edit • new • rename • copy • delete • permissions • back        actions • help 
-  root / etc                                                                    
-  NAME                         SIZE  MODIFIED          RIGHTS     OWNER         
-  ─────────────────────────────────────────────────────────────────────         
-> demo-app/                          2026-11-02 09:00  rwxr-xr-x  root          
-  hosts                        20 B  2026-11-02 09:00  rw-r--r--  root          
-  motd -> /srv/media/motd.txt        2026-11-02 09:00  rwxrwxrwx  root          
-  secret-demo                  21 B  2026-11-02 09:00  rw-------  root          
-  vault-demo/                        2026-11-02 09:00  rwx------  root          
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Folders                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ edit • new • rename • copy • delete • back                actions • help 
+ [◎] │  root / etc                                                              
+  ▣  │  NAME                         SIZE  MODIFIED          RIGHTS     OWNER   
+  ◈  │  ─────────────────────────────────────────────────────────────────────   
+  ◷  │> demo-app/                          2026-11-02 09:00  rwxr-xr-x  root    
+  ▦  │  hosts                        20 B  2026-11-02 09:00  rw-r--r--  root    
+  ◌  │  motd -> /srv/media/motd.txt        2026-11-02 09:00  rwxrwxrwx  root    
+  ▤  │  secret-demo                  21 B  2026-11-02 09:00  rw-------  root    
+  ⚙  │  vault-demo/                        2026-11-02 09:00  rwx------  root    
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

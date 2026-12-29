@@ -206,7 +206,7 @@ func (m *Model) usageButtons() []kittui.Hint {
 	return out
 }
 
-// usageFooter is the key line of the page; on the sub-tab line the arrows step the pages instead.
+// usageFooter is the key line of the page.
 func (m *Model) usageFooter(own, common []kittui.Hint) []kittui.Hint {
 	if m.focus() == kittui.ZoneRows {
 		own = append(own, kittui.Hint{Action: actLeft, Label: textKeyPrevValue, Priority: 3},

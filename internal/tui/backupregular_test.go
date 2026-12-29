@@ -48,12 +48,12 @@ func regularModel(t *testing.T, lang i18n.Lang, width, rows int, res control.Hos
 	m, f := backupModel(t, lang, width, rows, testBackupTargets(t), placeholderBackupKey)
 	m.loc, m.now = time.UTC, func() time.Time { return regularNow }
 	m.bk.reg.src = func(context.Context) (control.HostBackupResult, error) { return res, nil }
-	send(m, "tab:backups/regular", "down") // down leaves the tab line for the content
+	send(m, "tab:backups/regular", "tab") // tab leaves the sidebar for the content
 	return m, f
 }
 
 func TestRegularBackupPageShowsTheLastRunAndTheSnapshots(t *testing.T) {
-	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
+	m, _ := regularModel(t, i18n.English, pageWidth, 40, regularOn())
 	screen := shown(m)
 	for _, want := range []string{"switched on", "Target: disk", "Time: sun 01:00 UTC", "ended well at 2026-03-04 01:00",
 		"took 12m34s", "read 48.0 GiB", "312.0 MiB of it new data", "Weekly check: ended well", "read 5% of the data and restored 5 of 5", "a1b2c3d4", "switch on", "run now", "switch off"} {

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?                                               
-                                                                                                                        
-  Ja nimmt die unten aufgeführten Änderungen vor.                                                                       
-                                                                                                                        
-    Ordner: /srv/demo-foreign                                                                                           
-    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                                                    
-                                                                                                                        
-  Fremdes Projekt                                                                                                       
-    Projekt: legacy-blog                                                                                                
-    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml                                                            
-    Env-Dateien (Labels): /srv/demo-foreign/.env                                                                        
-                                                                                                                        
-  Warnung                                                                                                               
-    Projektname: Die laufenden Container gehören zu legacy-blog, ein Deploy nähme blog                                  
-    Compose-Dateien: Die laufenden Container nutzen /srv/demo-foreign/compose.yaml, ein Deploy übergäbe /srv/demo-      
-    foreign/compose.yml                                                                                                 
-    Env-Dateien: Die laufenden Container nutzen /srv/demo-foreign/.env, ein Deploy übergäbe -                           
-    Der erste Deploy legte neue Container an, statt die laufenden zu übernehmen.                                        
-                                                                                                                        
-    Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
-    der Dienst kann ihn schreiben: ja                                                                                   
-    Rechte werden gesetzt: nein                                                                                         
-                                                                                                                        
-  Stacks (1)                                                                                                            
-    legacy-blog (Ordner .)                                                                                              
-      funktioniert: deploy                                                                                              
-      funktioniert nicht: backup                                                                                        
-                                                                                                                        
-  Änderungen nach Ja                                                                                                    
-    Das Repository wird als lokaler Stack-Ordner übernommen.                                                            
-    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?                    
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │    Ordner: /srv/demo-foreign                                                                
+  ▸ ◌ Netzwerk            │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Fremdes Projekt                                                                            
+        Änderungen        │    Projekt: legacy-blog                                                                     
+        Läufe             │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml                                 
+       [Container]        │    Env-Dateien (Labels): /srv/demo-foreign/.env                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │  Warnung                                                                                    
+        Wartungsfenster   │    Projektname: Die laufenden Container gehören zu legacy-blog, ein Deploy nähme blog       
+        Benachrichtigung… │    Compose-Dateien: Die laufenden Container nutzen /srv/demo-foreign/compose.yaml, ein      
+        Webhooks          │    Deploy übergäbe /srv/demo-foreign/compose.yml                                            
+        Backups           │    Env-Dateien: Die laufenden Container nutzen /srv/demo-foreign/.env, ein Deploy übergäbe  
+        Limits            │    Der erste Deploy legte neue Container an, statt die laufenden zu übernehmen.             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │    Eigentümer: root, Gruppe: root, Modus: 0755                                              
+                          │    der Dienst kann ihn schreiben: ja                                                        
+                          │    Rechte werden gesetzt: nein                                                              
+                          │                                                                                             
+                          │  Stacks (1)                                                                                 
+                          │    legacy-blog (Ordner .)                                                                   
+                          │      funktioniert: deploy                                                                   
+                          │      funktioniert nicht: backup                                                             
+                          │                                                                                             
+                          │  Änderungen nach Ja                                                                         
+                          │    Das Repository wird als lokaler Stack-Ordner übernommen.                                 
+                          │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
+                          │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -14,6 +14,6 @@ The form appears when the marked user has running processes. It asks what happen
 - {save} leads to the question with the commands. {yes} runs it with sudo and {no} drops it.
 - {back} discards the form.
 
-Ending the processes is its own entry in the Changes tab, and the lock stays undoable.
+Ending the processes is its own entry in the Changes page, and the lock stays undoable.
 
 Details: `qhost help host-tui`, `man qhost-host-user`.

@@ -6,7 +6,7 @@ screens: ["deployment/backups", "title:title.hostbackups"]
 ---
 # Backups
 
-This tab shows the switch of the host for the automatic backups: on, off, or the file cannot be used.
+This page shows the switch of the host for the automatic backups: on, off, or the file cannot be used.
 
 - {edit} asks to switch the backups of the host off, or on again when they are off. The question names what no longer happens. {yes} confirms, {no} cancels. A change needs root, so a further question follows when you are not root.
 - {reload} reads the switch again.

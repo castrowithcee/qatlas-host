@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  ‹+1 Groups Folders Proposals Changes(Log)Updates Control stations Services +1›
-────────────────────────────────────────────────────────────────────────────────
- save log • service • search • menu • reload • quit • back       actions • help 
-  Service: host                                                                 
-  Chain of hashes intact: 2 days with 42 entries checked.                       
-                                                                                
-  TIME                 USER  ACTION          RESULT              CHANGE         
-  ───────────────────────────────────────────────────────────────────────────── 
-> 2026-11-02 09:05:00  ada   host.change     success             folder.set-pe… 
-  2026-11-02 09:04:00  root  control.refuse  failure: not-admin                 
-  2026-11-02 09:03:00  ada   log.list        success                            
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Log                           ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ save log • service • search • menu • reload • back        actions • help 
+ [◎] │  Service: host                                                           
+  ▣  │  Chain of hashes intact: 2 days with 42 entries checked.                 
+  ◈  │                                                                          
+  ◷  │  TIME                 USER  ACTION          RESULT                       
+  ▦  │  ─────────────────────────────────────────────────────────────           
+  ◌  │> 2026-11-02 09:05:00  ada   host.change     success                      
+  ▤  │  2026-11-02 09:04:00  root  control.refuse  failure: not-admin           
+  ⚙  │  2026-11-02 09:03:00  ada   log.list        success                      
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

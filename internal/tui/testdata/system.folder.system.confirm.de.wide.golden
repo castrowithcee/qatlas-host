@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen  (Ordner)  Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-╭─ /etc/demo ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Art: Ordner                                                                                                          │
-│ Besitzer cleo darf: lesen und schreiben                                                                              │
-│ Gruppe media darf: lesen                                                                                             │
-│ Alle anderen dürfen: nichts                                                                                          │
-│ Modus: 0750                                                                                                          │
-│ Das ist ein Systempfad: Falsche Besitzer oder Rechte können hier den Host beschädigen.                               │
-╰───────────────────────────╔═ Host ändern ════════════════════════════════════════════ × ═╗───────────────────────────╯
-                            ║ ⚠ /etc/demo ändern: Besitzer cleo, Gruppe media. Der         ║                            
-                            ║   Besitzer darf lesen und schreiben, die Gruppe lesen, alle  ║                            
-                            ║   anderen nichts.                                            ║                            
-                            ║                                                              ║                            
-                            ║ Das ist ein Systempfad: Falsche Besitzer oder Rechte können  ║                            
-                            ║ hier Dienste stoppen und Anmeldungen auf diesem Host         ║                            
-                            ║ blockieren. Läuft mit sudo, steht im Journal und lässt sich  ║                            
-                            ║ rückgängig machen.                                           ║                            
-                            ║ $ chown -- cleo:media /etc/demo                              ║                            
-                            ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
-                            ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │╭─ /etc/demo ───────────────────────────────────────────────────────────────────────────────╮
+        Benutzer          ││ Art: Ordner                                                                               │
+        Gruppen           ││ Besitzer cleo darf: lesen und schreiben                                                   │
+       [Ordner]           ││ Gruppe media darf: lesen                                                                  │
+        Vorschläge        ││ Alle anderen dürfen: nichts                                                               │
+        Änderungen        ││ Modus: 0750                                                                               │
+        Protokoll         ││ Das ist ein Systempfad: Falsche Besitzer oder Rechte können hier den Host beschädigen.    │
+        Updates           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Leitstellen       │                                                                                             
+        Dienste           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+        Profile           │ ║ ⚠ /etc/demo ändern: Besitzer cleo, Gruppe media. Der         ║                            
+  ▸ ▣ Sicherheit          │ ║   Besitzer darf lesen und schreiben, die Gruppe lesen, alle  ║                            
+  ▸ ◈ Backups             │ ║   anderen nichts.                                            ║                            
+  ▸ ◷ Überwachung         │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Das ist ein Systempfad: Falsche Besitzer oder Rechte können  ║                            
+  ▸ ◌ Netzwerk            │ ║ hier Dienste stoppen und Anmeldungen auf diesem Host         ║                            
+  ▸ ▤ Deployment          │ ║ blockieren. Läuft mit sudo, steht im Journal und lässt sich  ║                            
+  ▸ ⚙ Einstellungen       │ ║ rückgängig machen.                                           ║                            
+                          │ ║ $ chown -- cleo:media /etc/demo                              ║                            
+                          │ ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
+                          │ ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

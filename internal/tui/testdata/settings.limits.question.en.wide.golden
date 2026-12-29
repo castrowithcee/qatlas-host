@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups(Limits)      
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Limits for new stacks                                                                                                 
-                                                                                                                        
-300 new stacks are held back╔═ Change limits ══════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Change the limits for new stacks?                          ║                            
-                      ╭─────║                                                              ║──────────────────────────╮ 
-●  Stacks in total    │ 400 ║ After this 300 stacks start.                                 ║                 was: 256 │ 
-                      ╰─────║ Stacks in total: 256 -> 400                                  ║──────────────────────────╯ 
-                      ╔═════║ New stacks at once: 10 -> 300                                ║══════════════════════════╗ 
-●> New stacks at once ║ 300_║                                                              ║                  was: 10 ║ 
-                      ╚═════║                                   > cancel <  [ yes, do it ] ║══════════════════════════╝ 
-                      new st╚══════════════════════════════════════════════════════════════╝ault 10                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● 2 unsaved changes                                                                                [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Limits for new stacks                                                                      
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │ ╔═ Change limits ══════════════════════════════════════════ × ═╗──────────────────────────╮ 
+  ▸ ◌ Network             │●║ ⚠ Change the limits for new stacks?                          ║                 was: 256 │ 
+  ▾ ▤ Deployment          │ ║                                                              ║──────────────────────────╯ 
+        Stacks            │ ║ After this 300 stacks start.                                 ║══════════════════════════╗ 
+        Changes           │●║ Stacks in total: 256 -> 400                                  ║                  was: 10 ║ 
+        Runs              │ ║ New stacks at once: 10 -> 300                                ║══════════════════════════╝ 
+        Containers        │ ║                                                              ║l held back, 1 to 2000,     
+        Proposals         │ ║                                   > cancel <  [ yes, do it ] ║                            
+        Credentials       │ ╚══════════════════════════════════════════════════════════════╝                            
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+       [Limits]           │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │● 2 unsaved changes                                                     [ discard ]  [ save ]

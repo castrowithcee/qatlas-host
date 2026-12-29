@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Update von demo-stack ausführen?                                                                                    
-                                                                                                                        
-  Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein Stack nach dem anderen. Ein   
-  fehlgeschlagener Schritt wird zurückgerollt. Die gezeigten Versionen stammen aus der letzten Prüfung, der Dienst      
-  fragt die Registries erneut ab.                                                                                       
-                                                                                                                        
-  demo-stack                                                                                                            
-    APP_VERSION  example/app                                                                                            
-      1.4.2 -> 1.5.0  Update verfügbar                                                                                  
-                                                                                                                        
-  Changelog                                                                                                             
-    APP_VERSION  1.4.2 -> 1.5.0                                                                                         
-      Quelle example/app                                                                                                
-      1.5.0  Spring release  2026-10-29                                                                                 
-        Adds a dark theme.                                                                                              
-                                                                                                                        
-        - faster start                                                                                                  
-        - fixes the upload limit                                                                                        
-      1.4.3  2026-10-20                                                                                                 
-        Fixes a crash on empty input.                                                                                   
-      mehr unter https://example.invalid/app/releases                                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Update von demo-stack ausführen?                                                         
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein    
+  ▸ ◷ Überwachung         │  Stack nach dem anderen. Ein fehlgeschlagener Schritt wird zurückgerollt. Die gezeigten     
+  ▸ ▦ Software            │  Versionen stammen aus der letzten Prüfung, der Dienst fragt die Registries erneut ab.      
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▾ ▤ Deployment          │  demo-stack                                                                                 
+       [Stacks]           │    APP_VERSION  example/app                                                                 
+        Änderungen        │      1.4.2 -> 1.5.0  Update verfügbar                                                       
+        Läufe             │                                                                                             
+        Container         │  Changelog                                                                                  
+        Vorschläge        │    APP_VERSION  1.4.2 -> 1.5.0                                                              
+        Zugangsdaten      │      Quelle example/app                                                                     
+        Wartungsfenster   │      1.5.0  Spring release  2026-10-29                                                      
+        Benachrichtigung… │        Adds a dark theme.                                                                   
+        Webhooks          │                                                                                             
+        Backups           │        - faster start                                                                       
+        Limits            │        - fixes the upload limit                                                             
+  ▸ ⚙ Einstellungen       │      1.4.3  2026-10-20                                                                      
+                          │        Fixes a crash on empty input.                                                        
+                          │      mehr unter https://example.invalid/app/releases                                        
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

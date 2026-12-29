@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-      NAME               ZUSTAND   IMAGE                    LAUFZEIT  NEUSTARTS 
-      ──╔═ restart ════════════════════════════════════════════════ × ═╗─────── 
-  ▾ ■ ei║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
-      de║   (restart)?                                                 ║        
-      de║                                                              ║        
-  ▾ ■ ei║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
->     ex║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
-  ▾ ■ fr║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
-      le║ nicht erreichbar.                                            ║        
-      le║ Zustand: ok (running)                                        ║        
-  ▾ ■ fr║                                                              ║ (1)    
-      wi║                             > abbrechen <  [ ja, ausführen ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ▾ ■ eigener Stack demo-stack (2)                                        
+  ◷  │  ╔═ restart ════════════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
+  ◌  │  ║   (restart)?                                                 ║        
+ [▤] │> ║                                                              ║        
+  ⚙  │  ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
+     │  ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
+     │  ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
+     │  ║ nicht erreichbar.                                            ║rdner]… 
+     │  ║ Zustand: ok (running)                                        ║        
+     │  ║                                                              ║        
+     │  ║                             > abbrechen <  [ ja, ausführen ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

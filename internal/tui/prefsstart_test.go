@@ -8,7 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
 
-// A start area stored under the names of the ungrouped tab line loads without a warning, on the area that holds it
+// A start area stored under the names of the ungrouped navigation loads without a warning, on the area that holds it
 // now, and the file is not touched.
 func TestStoredStartAreasLoadOnTheirNewArea(t *testing.T) {
 	schema, err := PrefsSchema()
@@ -26,7 +26,7 @@ func TestStoredStartAreasLoadOnTheirNewArea(t *testing.T) {
 			t.Fatal(err)
 		}
 		got, warnings := uiprefs.Load(path, schema)
-		if len(warnings) != 0 || got.Start != want || got.Navigation != "tabs" {
+		if len(warnings) != 0 || got.Start != want || got.Navigation != uiprefs.NavigationSidebar {
 			t.Errorf("start %q: got %q, navigation %q, warnings %v, want %q", old, got.Start, got.Navigation, warnings, want)
 		}
 		if after, _ := os.ReadFile(path); string(after) != raw {
@@ -35,11 +35,11 @@ func TestStoredStartAreasLoadOnTheirNewArea(t *testing.T) {
 	}
 }
 
-// The choice of the start area in General offers the areas of the tab line and nothing else.
-func TestStartChoiceOffersTheAreasOfTheTabLine(t *testing.T) {
+// The choice of the start area in General offers the areas of the sidebar and nothing else.
+func TestStartChoiceOffersTheAreasOfTheSidebar(t *testing.T) {
 	want := []string{"overview", "host", "security", "backups", "monitoring", "software", "network", "deployment", "control", "platform"}
 	if len(areas()) != len(want) {
-		t.Fatalf("the tab line has %d areas, want %d", len(areas()), len(want))
+		t.Fatalf("the sidebar has %d areas, want %d", len(areas()), len(want))
 	}
 	for i, a := range areas() {
 		if string(a.ID) != want[i] {

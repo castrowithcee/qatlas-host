@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Liste auffrischen • alle einspielen • Sicherheit einspielen • Neustart-Pakete • Zurück                Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ Der Host braucht einen Neustart.                                                                               │
-│     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter. Drücke p, um zu sehen,      │
-│     welche Pakete das sind.                                                                                          │
-│     [ Host neu starten (B) ]                                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Automatische Updates sind nicht eingerichtet.                                                                         
-  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
-                                                                                                                        
-  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
-  ──────────────────────────────────────────────────────────────────────────                                            
-> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                                                       
-  demo-tools   2.0-1        2.1-1      Update                                                                           
-  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Liste auffrischen • alle einspielen • Sicherheit einspielen • Zurück       Aktionen • Hilfe 
+  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Benutzer          ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
+        Gruppen           ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter.  │
+        Ordner            ││     Drücke p, um zu sehen, welche Pakete das sind.                                        │
+        Vorschläge        ││     [ Host neu starten (B) ]                                                              │
+        Änderungen        │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Protokoll         │  Automatische Updates sind nicht eingerichtet.                                              
+       [Updates]          │  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                           
+        Leitstellen       │                                                                                             
+        Dienste           │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
+        Profile           │  ──────────────────────────────────────────────────────────────────────────                 
+  ▸ ▣ Sicherheit          │> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                            
+  ▸ ◈ Backups             │  demo-tools   2.0-1        2.1-1      Update                                                
+  ▸ ◷ Überwachung         │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                 
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

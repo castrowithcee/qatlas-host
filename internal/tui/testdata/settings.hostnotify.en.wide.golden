@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule  (Host channels)  Storage   Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add • edit • send test • remove • vault • menu • reload • quit • back                                   actions • help 
-    Vault: open. It encrypts the credentials of the host and opens by itself after a restart.                           
-  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
-  ──────────────────────────────────────────                                                                            
-> host-hook  webhook  failed  daily   -                                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add • edit • send test • remove • vault • menu • reload • quit • back        actions • help 
+  ▸ ◎ Host                │    Vault: open. It encrypts the credentials of the host and opens by itself after a restart.
+  ▸ ▣ Security            │  NAME       TYPE     EVENTS  REPORT  TARGET                                                 
+  ▸ ◈ Backups             │  ──────────────────────────────────────────                                                 
+  ▸ ◷ Monitoring          │> host-hook  webhook  failed  daily   -                                                      
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▾ ⚙ Settings            │                                                                                             
+        General           │                                                                                             
+        Schedule          │                                                                                             
+       [Host channels]    │                                                                                             
+        Storage           │                                                                                             
+        Areas             │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

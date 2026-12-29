@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- deploy • update • pause • check registries • check all • details • search • tick • add • import         actions • help 
-          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
-          ───────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  ▾ [ ] ■ /srv/local-example (1)   local                                               polled 2026-10-30 14:25          
->     [ ] local-app                -            -              none          deployed  none                             
-  ▾ [ ] ■ /srv/stacks-example (6)  clone                                               poll failed: cannot reach git.e… 
-      [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning                        
-      [ ] mail-relay               3.1          up to date     man · major   pending   none                             
-      [ ] old-tool                 -            unchecked      -             removed   none                             
-      [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
-      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
-      [ ] wiki                     1.41.0       unchecked      none          pinned    1 error, 2 warnings              
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ deploy • update • pause • check registries • check all • details • search    actions • help 
+  ▸ ◎ Host               ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▣ Security           ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (1)   local                                 polled 2026-10-30 … 
+  ▸ ◷ Monitoring         ▐│>     [ ] local-app                -            -              deployed  none                
+  ▸ ▦ Software           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 poll failed: canno… 
+  ▸ ◌ Network            ▐│      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+  ▾ ▤ Deployment         ▐│      [ ] mail-relay               3.1          up to date     pending   none                
+       [Stacks]          ▐│      [ ] old-tool                 -            unchecked      removed   none                
+        Changes          ▐│      [ ] photo-album              2.0.1        error          rollback  1 error             
+        Runs             ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
+        Containers       ▕│      [ ] wiki                     1.41.0       unchecked      pinned    1 error, 2 warnings 
+        Proposals        ▕│                                                                                             
+        Credentials      ▕│                                                                                             
+        Maintenance wind…▕│                                                                                             
+  « Collapse              │                                                                                             

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste   Profile        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      NAME         GID    MITGLIEDER                                                                                    
-      ──────────────────────────────                                                                                    
-  ▾ ■ Gruppen (5)                                                                                                       
-      ada          1000   ada                                                                                           
-      ben          1001   ben                                                                                           
-      cleo         1002   cleo                                                                                          
-      media        1003   cleo                                                                                          
->     backup-ops   1004                                                                                                 
-  ▾ ■ Systemgruppen (8)                                                                                                 
-      root         0      root                                                                                          
-      daemon       1      da╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-      adm          4        ║ ⚠ Die Gruppe backup-ops löschen.                             ║                            
-      sudo         27     ad║                                                              ║                            
-      users        100      ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-      qhost        998    ad║ machen.                                                      ║                            
-      docker       999    ad║ $ groupdel backup-ops                                        ║                            
-      nogroup      65534  no║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
+        Benutzer          │      ──────────────────────────────                                                         
+       [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
+        Ordner            │      ada          1000   ada                                                                
+        Vorschläge        │      ben          1001   ben                                                                
+        Änderungen        │      cleo         1002   cleo                                                               
+        Protokoll         │      media        1003   cleo                                                               
+        Updates           │>     backup-ops   1004                                                                      
+        Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
+        Dienste           │      root         0      root                                                               
+        Profile           │      daemon       1      daemon                                                             
+  ▸ ▣ Sicherheit          │      adm          4                                                                         
+  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ Die Gruppe backup-ops löschen.                             ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+  ▸ ▤ Deployment          │ ║ machen.                                                      ║                            
+  ▸ ⚙ Einstellungen       │ ║ $ groupdel backup-ops                                        ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

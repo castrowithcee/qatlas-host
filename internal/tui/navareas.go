@@ -10,14 +10,13 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/controlview"
 )
 
-// The tab line shows the Overview, one area for each part of qhost that has a page, and the Settings. The screens of
-// the interface (Model.area) stand under them as sub-tabs: Stacks, Changes, Runs, Containers, Proposals and the
+// The sidebar shows the Overview, one area for each part of qhost that has a page, and the Settings. The screens of
+// the interface (Model.area) stand under them as pages: Stacks, Changes, Runs, Containers, Proposals and the
 // Settings pages of the deploy service instances under Deployment, the System pages and the Settings pages of
 // hostPages under Host, but those of monitorPages under Monitoring, and the other Settings pages under Settings. The
-// Security screen has the sub-tabs SSH and Firewall and the Backups screen the sub-tabs Targets and Regular backup,
-// which are their pages, not screens of their own. The Overview, Software, Network and Control are a screen and an area
-// alike; the stack detail stands under Deployment > Stacks with its pages as sections, whichever screen it was opened
-// from.
+// Security screen has the pages SSH and Firewall and the Backups screen the pages Targets and Regular backup, which are
+// no screens of their own. The Overview, Software, Network and Control are a screen and an area alike; the stack detail
+// stands under Deployment > Stacks with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
 	areaDeployment kittui.AreaID = "deployment"
@@ -39,7 +38,7 @@ func areas() []kittui.Area {
 	}
 }
 
-// overviewTabs are the sub-tabs of the Overview: the overview itself and the proposals of all services.
+// overviewTabs are the pages of the Overview: the overview itself and the proposals of all services.
 func overviewTabs() []kittui.Tab {
 	return []kittui.Tab{{ID: kittui.TabID(areaOverview), Title: textAreaOverview}, {ID: kittui.TabID(areaProposals), Title: textAreaProposals}}
 }
@@ -49,12 +48,12 @@ type deployList struct {
 	title  kittui.TextID
 }
 
-// deployLists are the screens of Deployment that are sub-tabs of their own; its Settings pages follow them.
+// deployLists are the screens of Deployment that are pages of their own; its Settings pages follow them.
 var deployLists = []deployList{
 	{areaStacks, textAreaStacks}, {areaChanges, textAreaChanges}, {areaRuns, textAreaRuns}, {areaContainers, textAreaContainers}, {areaProposals, textAreaProposals},
 }
 
-// deploymentTabs are the sub-tabs of Deployment: its lists, then the settings of the instances as a group.
+// deploymentTabs are the pages of Deployment: its lists, then the settings of the instances as a group.
 func deploymentTabs() []kittui.Tab {
 	tabs := make([]kittui.Tab, 0, len(deployLists)+len(deployPages))
 	for _, l := range deployLists {
@@ -81,7 +80,7 @@ func hostTabs() []kittui.Tab {
 	return tabs
 }
 
-// platformTabs are the sub-tabs of Settings: the Settings pages that belong neither to Deployment nor to Host.
+// platformTabs are the pages of Settings: the Settings pages that belong neither to Deployment nor to Host.
 func platformTabs() []kittui.Tab {
 	var tabs []kittui.Tab
 	for _, p := range settingsPages {
@@ -97,7 +96,7 @@ func (m *Model) place(area, page kittui.TextID) string {
 	return m.text.Lookup(area) + " > " + m.text.Lookup(page)
 }
 
-// areaOf is the area of the tab line the screen stands under.
+// areaOf is the area of the sidebar the screen stands under.
 func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	switch screen {
 	case areaInbox:
@@ -121,7 +120,7 @@ func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	return areaDeployment
 }
 
-// screenOf is the screen that shows the sub-tab tab of area.
+// screenOf is the screen that shows the page tab of area.
 func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 	switch area {
 	case areaOverview:
@@ -163,7 +162,7 @@ func (m *Model) readOwnArea() tea.Cmd {
 	return m.readBackupsPage()
 }
 
-// keepTab notes the sub-tab shown, before the screen changes, so its area opens on it again.
+// keepTab notes the page shown, before the screen changes, so its area opens on it again.
 func (m *Model) keepTab() {
 	if m.area == areaDetail {
 		return
@@ -174,7 +173,7 @@ func (m *Model) keepTab() {
 	m.lastTab[m.tabArea()] = m.activeTab()
 }
 
-// enterArea shows an area of the tab line on the sub-tab it showed last, or on its first.
+// enterArea shows an area of the sidebar on the page it showed last, or on its first.
 func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 	shown := m.shownAreas()
 	i := slices.IndexFunc(shown, func(a kittui.Area) bool { return a.ID == id })
@@ -194,7 +193,7 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 	return m.showTab(id, tab, false)
 }
 
-// ownTabSelector is what shows the page of a sub-tab on a screen that is an area of its own and has pages; nil for any
+// ownTabSelector is what shows a page on a screen that is an area of its own and has pages; nil for any
 // other screen.
 func (m *Model) ownTabSelector(screen kittui.AreaID) func(kittui.TabID) tea.Cmd {
 	switch screen {
@@ -210,7 +209,7 @@ func (m *Model) ownTabSelector(screen kittui.AreaID) func(kittui.TabID) tea.Cmd 
 	return nil
 }
 
-// openTab shows the page of a sub-tab and gives the focus to the sub-tab line, as a click on it does. Unsaved
+// openTab shows a page of an area and gives the focus to the sidebar, as a click on it does. Unsaved
 // changes of the open form are asked about first.
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 	switch screen := screenOf(area, tab); {
@@ -221,15 +220,16 @@ func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 	case m.area == areaSystem && screen == areaSystem:
 		return m.selectSystemTab(tab)
 	case m.area == screen && m.ownTabSelector(screen) != nil:
-		return m.ownTabSelector(screen)(tab)
+		// The sidebar stands beside an open form too, which belongs to the page left.
+		return m.leaveForm(func() tea.Cmd { m.dropForm(); return m.ownTabSelector(screen)(tab) })
 	case m.area == screen && screen != areaSettings:
-		m.setZone(kittui.ZoneSubtabs)
+		m.setZone(kittui.ZoneSidebar)
 		return nil
 	}
 	return m.showTab(area, tab, true)
 }
 
-// showTab shows the screen of a sub-tab of another screen. onTab gives the focus to the sub-tab line; else it lies
+// showTab shows a page of another screen. onTab gives the focus to the sidebar; else it lies
 // where entering the screen puts it.
 func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cmd {
 	return m.leaveForm(func() tea.Cmd {
@@ -253,33 +253,8 @@ func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cm
 		}
 		cmd := m.enter(screen)
 		if onTab {
-			m.setZone(kittui.ZoneSubtabs)
+			m.setZone(kittui.ZoneSidebar)
 		}
 		return cmd
 	})
-}
-
-// stepTab shows the sub-tab step places after the one shown, with wrap-around.
-func (m *Model) stepTab(step int) tea.Cmd {
-	for _, a := range m.shownAreas() {
-		if a.ID == m.tabArea() && len(a.Tabs) > 0 {
-			return m.openTab(a.ID, kittui.StepTab(a, m.activeTab(), step))
-		}
-	}
-	return nil
-}
-
-// zones are the focus zones of the screen in their fixed order. An area with a single sub-tab has no sub-tab line in
-// the frame, so the focus skips it.
-func (m *Model) zones() []kittui.FocusZone {
-	zones := m.screenZones()
-	if m.fwSectionsShown() && !m.formShown() {
-		zones = slices.Insert(slices.Clone(zones), 2, kittui.ZoneSections)
-	}
-	for _, a := range m.shownAreas() {
-		if a.ID == m.tabArea() && len(a.Tabs) == 1 {
-			return slices.DeleteFunc(slices.Clone(zones), func(z kittui.FocusZone) bool { return z == kittui.ZoneSubtabs })
-		}
-	}
-	return zones
 }

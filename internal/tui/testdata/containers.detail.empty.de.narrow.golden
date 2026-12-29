@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
- Log • restart • stop • start • Stack-Details • Zurück         Aktionen • Hilfe 
-  demo-stack-app-1                                                             ▐
-                                                                               ▐
-  Gruppe                                eigener Stack demo-stack               ▐
-  Zustand                               ok (running)                           ▐
-  Image                                 example.invalid/app:1.4.2              ▐
-  Laufzeit                              3h2m                                   ▐
-  Neustarts                             0                                      ▐
-  Neustarts durch Qatlas Host (7 Tage)  0                                      ▐
-                                                                               ▐
-╭─ Healthcheck ───────────────────────────────────────────────────────────────╮▐
-│ kein Healthcheck                                                            │▐
-╰─────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Ports ─────────────────────────────────────────────────────────────────────╮▕
-│ 127.0.0.1:8080->8080/tcp                                                    │▕
-│ 9000/tcp                                                                    │▕
-╰─────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Mounts ────────────────────────────────────────────────────────────────────╮▕
-│ bind /srv/example/data:/data                                                │▕
-│ volume demo-config:/config (nur lesend)                                     │▕
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Log • restart • stop • start • Stack-Details • Zurück • Aktionen • Hilfe 
+  ◎  │  demo-stack-app-1                                                       ▐
+  ▣  │                                                                         ▐
+  ◈  │  Gruppe                                eigener Stack demo-stack         ▐
+  ◷  │  Zustand                               ok (running)                     ▐
+  ▦  │  Image                                 example.invalid/app:1.4.2        ▐
+  ◌  │  Laufzeit                              3h2m                             ▐
+ [▤] │  Neustarts                             0                                ▐
+  ⚙  │  Neustarts durch Qatlas Host (7 Tage)  0                                ▐
+     │                                                                         ▐
+     │╭─ Healthcheck ─────────────────────────────────────────────────────────╮▐
+     ││ kein Healthcheck                                                      │▐
+     │╰───────────────────────────────────────────────────────────────────────╯▐
+     │╭─ Ports ───────────────────────────────────────────────────────────────╮▐
+     ││ 127.0.0.1:8080->8080/tcp                                              │▐
+     ││ 9000/tcp                                                              │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
+     │╭─ Mounts ──────────────────────────────────────────────────────────────╮▕
+     ││ bind /srv/example/data:/data                                          │▕
+     ││ volume demo-config:/config (nur lesend)                               │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
+  »  │╭─ Netze ───────────────────────────────────────────────────────────────╮▕

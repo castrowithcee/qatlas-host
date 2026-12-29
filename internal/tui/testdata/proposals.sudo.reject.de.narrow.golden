@@ -1,17 +1,17 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +5›     
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  Vorschlag ablehnen                                    
-                                                        
-        ╔═════════════════════════════════════════════╗ 
-> Grund ║ not this host_                              ║ 
-        ╚═════════════════════════════════════════════╝ 
-        optional, höchstens 300 Zeichen. Der Einreicher 
-        liest ihn mit qhost proposal show               
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Vorschlag ablehnen                              
+  ▣  │                                                  
+  ◈  │        ╔═══════════════════════════════════════╗ 
+  ◷  │> Grund ║ not this host_                        ║ 
+  ▦  │        ╚═══════════════════════════════════════╝ 
+  ◌  │        optional, höchstens 300 Zeichen. Der      
+ [▤] │        Einreicher liest ihn mit qhost proposal   
+  ⚙  │        show                                      
+     │                                                  
+     │                                                  
+     │                                                  
   ╔═ Vorschlag ablehnen ═════════════════════════ × ═╗  
   ║ ⚠ Vorschlag p-0005 ablehnen?                     ║  
   ║                                                  ║  
@@ -23,18 +23,18 @@
   ║                                                  ║  
   ║                  > abbrechen <  [!ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                           [ Verwerfen ]  [ speichern ] 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                     [ Verwerfen ]  [ speichern ] 

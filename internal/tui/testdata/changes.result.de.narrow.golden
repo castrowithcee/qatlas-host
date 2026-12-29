@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3           ⠋ Lauf web-shop 19:00:30
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  Stacks(Änderungen)Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- Suchen • Log • schließen              Aktionen • Hilfe 
-  Committen und ausrollen                               
-                                                        
-  STACK        ERGEBNIS        BEGRÜNDUNG               
-  ───────────────────────────────────────────────────── 
-  demo-stack   erfolgreich                             ▐
-> mail-relay   zurückgerollt   the container exited    ▐
-  shop         nicht begonnen  changed since it was se…▕
-╭─ mail-relay ───────────────────────── zurückgerollt ─╮
-│ /srv/stacks-example                                  │
-│ Commit 222222222222                                  │
-│ Lauf 20261031T100100Z-mail-relay                     │
-│ the container exited                                 │
-╰──────────────────────────────────────────────────────╯
-  Log des Laufs 20261031T100100Z-mail-relay             
-  step   run mail-relay at 222222222222 (commit)        
-  result rolled-back                                    
-                                                        
-                                                        
-[ mitlaufend ]  [ Suchen ]              Zeilen 1-2 von 2
+◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ Suchen • Log • schließen        Aktionen • Hilfe 
+  ◎  │  Committen und ausrollen                         
+  ▣  │                                                  
+  ◈  │  STACK        ERGEBNIS        BEGRÜNDUNG         
+  ◷  │  ─────────────────────────────────────────────── 
+  ▦  │  demo-stack   erfolgreich                        
+  ◌  │> mail-relay   zurückgerollt   the container exi… 
+ [▤] │  shop         nicht begonnen  changed since it … 
+  ⚙  │  shop-worker  nicht begonnen  changed since it … 
+     │╭─ mail-relay ─────────────────── zurückgerollt ─╮
+     ││ /srv/stacks-example                            │
+     ││ Commit 222222222222                            │
+     ││ Lauf 20261031T100100Z-mail-relay               │
+     ││ the container exited                           │
+     │╰────────────────────────────────────────────────╯
+     │  Log des Laufs 20261031T100100Z-mail-relay       
+     │  step   run mail-relay at 222222222222 (commit)  
+     │  result rolled-back                              
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │[ mitlaufend ]  [ Suchen ]        Zeilen 1-2 von 2

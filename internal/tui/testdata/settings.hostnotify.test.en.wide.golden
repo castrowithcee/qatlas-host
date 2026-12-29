@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule  (Host channels)  Storage   Areas                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-    Vault: open. It encrypts the credentials of the host and opens by itself after a restart.                           
-  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
-  ──────────────────────────────────────────                                                                            
-> host-hook  webhook  failed╔═ Notifications ══════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Send a test message through host-hook?                     ║                            
-                            ║                                                              ║                            
-                            ║ One short message is sent to the channel, without retries.   ║                            
-                            ║                                                              ║                            
-                            ║                                   > cancel <  [ yes, do it ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │    Vault: open. It encrypts the credentials of the host and opens by itself after a restart.
+  ▸ ▣ Security            │  NAME       TYPE     EVENTS  REPORT  TARGET                                                 
+  ▸ ◈ Backups             │  ──────────────────────────────────────────                                                 
+  ▸ ◷ Monitoring          │> host-hook  webhook  failed  daily   -                                                      
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │ ╔═ Notifications ══════════════════════════════════════════ × ═╗                            
+  ▸ ▤ Deployment          │ ║ ⚠ Send a test message through host-hook?                     ║                            
+  ▾ ⚙ Settings            │ ║                                                              ║                            
+        General           │ ║ One short message is sent to the channel, without retries.   ║                            
+        Schedule          │ ║                                                              ║                            
+       [Host channels]    │ ║                                   > cancel <  [ yes, do it ] ║                            
+        Storage           │ ╚══════════════════════════════════════════════════════════════╝                            
+        Areas             │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

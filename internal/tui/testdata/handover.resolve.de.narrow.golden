@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-  Eine Übergabe beenden                                                         
-                                                                                
-Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir zuerst 
-den Stack auf diesem Host an und sage dann, wie es ausging.                     
-                                                                                
-           ╔══════════════════════════════════════════════════════════════════╗ 
-> Ergebnis ║ der Stack läuft auf diesem Host richtig                        ▾ ║ 
-           ╚══════════════════════════════════════════════════════════════════╝ 
-           Wähle, was du beim Ansehen des Stacks auf diesem Host herausgefunden 
-           hast.                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                   [ Verwerfen ]  [ speichern ] 
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │  Eine Übergabe beenden                                                   
+  ▣  │                                                                          
+  ◈  │Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir  
+  ◷  │zuerst den Stack auf diesem Host an und sage dann, wie es ausging.        
+  ▦  │                                                                          
+  ◌  │           ╔════════════════════════════════════════════════════════════╗ 
+ [▤] │> Ergebnis ║ der Stack läuft auf diesem Host richtig                  ▾ ║ 
+  ⚙  │           ╚════════════════════════════════════════════════════════════╝ 
+     │           Wähle, was du beim Ansehen des Stacks auf diesem Host          
+     │           herausgefunden hast.                                           
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                             [ Verwerfen ]  [ speichern ] 

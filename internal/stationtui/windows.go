@@ -21,7 +21,7 @@ func (m *model) buildWindows() (err error) {
 	return err
 }
 
-// buildLines makes the command line and the overlay of the navigation.
+// buildLines makes the command line and the menu.
 func (m *model) buildLines() (err error) {
 	if m.cmdline, err = kittui.NewCommandLine(kittui.CommandLineSpec{Commands: m.commands(), CloseOutside: true, Keys: kittui.CommandLineKeys{
 		Up: tuiparts.ActUp, Down: tuiparts.ActDown, Next: tuiparts.ActNext, Prev: tuiparts.ActPrev, Enter: tuiparts.ActEnter, Back: kittui.ActionBack}},
@@ -138,6 +138,7 @@ func (m *model) openOverview() {
 			spec.Screen = append(spec.Screen, row)
 		}
 	}
+	spec.Everywhere = append(spec.Everywhere, kittui.ActionSidebar)
 	if m.input() != kittui.InputText {
 		spec.Everywhere = append(spec.Everywhere, kittui.ActionInbox)
 	}

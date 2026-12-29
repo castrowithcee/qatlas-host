@@ -180,8 +180,8 @@ func TestRoutesSaysWhyAndWhatTheMarkedRowOffers(t *testing.T) {
 }
 
 func TestRoutesOffersARouteInPlaceOfLabelsThatDoNotWork(t *testing.T) {
-	m, f := routesModel(t, i18n.English, wideWidth, 40)
-	send(m, "down")
+	m, f := routesModel(t, i18n.English, pageWidth, 40)
+	send(m, "tab")
 	markLabels(t, m, "legacy.example.org")
 	send(m, "enter")
 	contains(t, m, "Add a route", "legacy.example.org", "legacy", "9000")

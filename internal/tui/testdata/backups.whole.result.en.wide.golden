@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Targets   Regular backup  (Restore a host)                                                                           
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- next step • do it again • menu • reload • quit • back                                                   actions • help 
-  Step 5 of 18: Package sources and packages                                                                            
-  Installs the packages you had chosen on the old server, with their own sources.                                       
-                                                                                                                        
-  Done, but not everything you ticked came back (missing: 1). It stands first.                                          
-                                                                                                                        
-  ENTRY              RESULT          WHAT TO KNOW                                                                       
-  ─────────────────────────────────────────────────────────────────────────────                                         
-> package:demo-tool  ⚠ not restored  no package source of this server offers it                                         
-  source:demo.list   ✓ restored                                                                                         
-  package:restic       was here      this server has it already                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  no package source of this server offers it                                                                            
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ next step • do it again • menu • reload • quit • back                        actions • help 
+  ▸ ◎ Host                │  Step 5 of 18: Package sources and packages                                                 
+  ▸ ▣ Security            │  Installs the packages you had chosen on the old server, with their own sources.            
+  ▾ ◈ Backups             │                                                                                             
+        Targets           │  Done, but not everything you ticked came back (missing: 1). It stands first.               
+        Regular backup    │                                                                                             
+       [Restore a host]   │  ENTRY              RESULT          WHAT TO KNOW                                            
+  ▸ ◷ Monitoring          │  ─────────────────────────────────────────────────────────────────────────────              
+  ▸ ▦ Software            │> package:demo-tool  ⚠ not restored  no package source of this server offers it              
+  ▸ ◌ Network             │  source:demo.list   ✓ restored                                                              
+  ▸ ▤ Deployment          │  package:restic       was here      this server has it already                              
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │  no package source of this server offers it                                                 

@@ -6,7 +6,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// backupPage is a sub-tab of the Backups area: its tab ID. The targets are the first page, the regular backup of the
+// backupPage is a page of the Backups area: its tab ID. The targets are the first page, the regular backup of the
 // host the second, the restore of a whole host the third.
 type backupPage string
 
@@ -15,13 +15,13 @@ const (
 	bkRegular backupPage = "regular"
 )
 
-// backupTabs are the sub-tabs of the area.
+// backupTabs are the pages of the area.
 func backupTabs() []kittui.Tab {
 	return []kittui.Tab{{ID: kittui.TabID(bkTargets), Title: textPageBkTargets}, {ID: kittui.TabID(bkRegular), Title: textPageBkRegular},
 		{ID: kittui.TabID(bkWhole), Title: textPageGuide}}
 }
 
-// backupTab is the page of a sub-tab; an unknown tab leaves the page shown.
+// backupTab is the page of an entry of the sidebar; an unknown tab leaves the page shown.
 func (m *Model) backupTab(tab kittui.TabID) backupPage {
 	if p := backupPage(tab); p == bkTargets || p == bkRegular || p == bkWhole {
 		return p
@@ -29,10 +29,10 @@ func (m *Model) backupTab(tab kittui.TabID) backupPage {
 	return m.bk.page
 }
 
-// selectBackupTab shows the page of a sub-tab and reads what it shows.
+// selectBackupTab shows the page of an entry of the sidebar and reads what it shows.
 func (m *Model) selectBackupTab(tab kittui.TabID) tea.Cmd {
 	m.bk.page = m.backupTab(tab)
-	m.setZone(kittui.ZoneSubtabs)
+	m.setZone(kittui.ZoneSidebar)
 	return m.readBackupsPage()
 }
 

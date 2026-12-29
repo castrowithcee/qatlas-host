@@ -14,7 +14,7 @@ This form sets how the stack is updated: mode, ceiling, major jump, observation,
 - Tag filters, Changelog repositories and Release lines are lists. {enter} or a click on the field opens its editor.
 - {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
 - {yes} commits the new rules in the stack folder and pushes where the folder has a remote. Meanwhile the form shows what it does with the seconds so far and takes no input except Ctrl+C. {no} or {enter} cancels.
-- {back} discards the changes and leads to the sub-tab line. With changes it asks first, as does a change of page or area.
+- {back} discards the changes and leads to the sidebar. With changes it asks first, as does a change of page or area.
 
 In the editor:
 

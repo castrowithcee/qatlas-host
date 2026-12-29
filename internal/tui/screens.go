@@ -9,7 +9,7 @@ import (
 
 // The help screen IDs name a screen for the pages of tuidocs, the most specific first: a dialog or form
 // "title:<TextID>", the confirmation of a stack action "action:<action ID>", a state "<area>[/<tab>]/<state>",
-// a tab "<area>/<tab>" and an area "<area>", the area of the tab line or the stack detail.
+// a tab "<area>/<tab>" and an area "<area>", the area of the sidebar or the stack detail.
 
 // titleScreen is the screen ID of a dialog or form under the title text id.
 func titleScreen(id kittui.TextID) string { return "title:" + string(id) }

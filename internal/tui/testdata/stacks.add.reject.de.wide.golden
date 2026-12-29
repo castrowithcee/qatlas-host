@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- schließen                                                                                             Aktionen • Hilfe 
-  /srv/reject-example kann nicht übernommen werden.                                                                     
-                                                                                                                        
-  Es wurde nichts geändert.                                                                                             
-                                                                                                                        
-    Ordner: /srv/reject-example                                                                                         
-    Fall: reject (der Ordner kann nicht übernommen werden)                                                              
-    Grund: the folder is a repository whose origin is no SSH address                                                    
-    Lösung: Set an SSH origin, or choose another folder.                                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ schließen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  /srv/reject-example kann nicht übernommen werden.                                          
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Es wurde nichts geändert.                                                                  
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │    Ordner: /srv/reject-example                                                              
+  ▸ ◌ Netzwerk            │    Fall: reject (der Ordner kann nicht übernommen werden)                                   
+  ▾ ▤ Deployment          │    Grund: the folder is a repository whose origin is no SSH address                         
+       [Stacks]           │    Lösung: Set an SSH origin, or choose another folder.                                     
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

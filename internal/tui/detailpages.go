@@ -8,7 +8,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The pages of the stack detail on its sub-tab line: the overview, and one page per section of the stack
+// The pages of the stack detail in the sidebar: the overview, and one page per section of the stack
 // settings that is its form. A form page reads the settings each time it is entered and holds the focus
 // outside its form until down or a click; the key of a page jumps to it with the focus in the form.
 
@@ -57,53 +57,27 @@ func detailSections() []kittui.NavSection {
 	return secs
 }
 
-// frameAreas are the areas of the tab line. The sections stand only while the detail is shown: the kit draws
-// the section line at every sub-tab once any has sections, which would cost the other screens a row.
+// frameAreas are the areas of the sidebar. The pages of a stack stand under Stacks only while its detail is shown.
 func (m *Model) frameAreas(set iconSet) []kittui.Area {
 	as := m.filterAreas(areasWith(set))
-	if n := m.openInbox(); n > 0 {
-		for i := range as {
-			if as[i].ID == areaOverview {
-				// The kit looks a title up without arguments and shows an unknown ID as it is.
-				as[i].Tabs[1].Title = kittui.TextID(m.text.Lookup(textTabProposalsCount, n))
-			}
-		}
-	}
-	if m.fwSectionsShown() {
-		for i := range as {
+	n := m.openInbox()
+	for i, a := range as {
+		switch {
+		case a.ID == areaOverview && n > 0:
+			// The kit looks a title up without arguments and shows an unknown ID as it is.
+			a.Tabs[1].Title = kittui.TextID(m.text.Lookup(textTabProposalsCount, n))
+		case a.ID == areaDeployment && m.area == areaDetail:
 			for j := range as[i].Tabs {
-				if as[i].ID == areaSecurity && as[i].Tabs[j].ID == kittui.TabID(secFirewall) {
-					as[i].Tabs[j].Sections = fwSections()
+				if a.Tabs[j].ID == kittui.TabID(areaStacks) {
+					a.Tabs[j].Sections = detailSections()
 				}
-			}
-		}
-	}
-	if m.area != areaDetail {
-		return as
-	}
-	for i := range as {
-		if as[i].ID != areaDeployment {
-			continue
-		}
-		for j := range as[i].Tabs {
-			if as[i].Tabs[j].ID == kittui.TabID(areaStacks) {
-				as[i].Tabs[j].Sections = detailSections()
 			}
 		}
 	}
 	return as
 }
 
-// sectionZone is the zone of the line that steps the pages of the screen: the section line in the detail, else
-// the sub-tab line. A path names both as one piece, which the sub-tab zone stands for.
-func (m *Model) sectionZone() kittui.FocusZone {
-	if (m.area == areaDetail || m.fwSectionsShown()) && !m.pathForm() {
-		return kittui.ZoneSections
-	}
-	return kittui.ZoneSubtabs
-}
-
-// onDetailTab says the form is the page of a sub-tab of the detail.
+// onDetailTab says the form is a page of the detail.
 func (f *settingsForm) onDetailTab() bool {
 	_, ok := detailTabOf(func(e detailTabEntry) bool { return e.kind == f.kind })
 	return ok
@@ -117,7 +91,7 @@ func (m *Model) showDetailTab(tab detailTab) {
 	m.set.form, m.pick, m.detail.tab, m.detail.read = nil, nil, tab, false
 }
 
-// activeSection is the section of the sub-tab shown; only the detail has sections.
+// activeSection is the section of the page shown; only the detail and the Firewall page have sections.
 func (m *Model) activeSection() kittui.NavSectionID {
 	if m.area == areaDetail {
 		return kittui.NavSectionID(m.detailTab())
@@ -128,18 +102,7 @@ func (m *Model) activeSection() kittui.NavSectionID {
 	return ""
 }
 
-// tabClick opens the sub-tab of a click, or in the detail the section when the click was on the section line.
-func (m *Model) tabClick(area kittui.AreaID, tab kittui.TabID, section kittui.NavSectionID) tea.Cmd {
-	if section != "" && m.fwSectionsShown() {
-		return m.selectFwSection(section)
-	}
-	if section != "" && m.area == areaDetail {
-		return m.selectDetailTab(section)
-	}
-	return m.openTab(area, tab)
-}
-
-// selectDetailTab shows the page of a section and gives the focus to the section line. Unsaved changes of the
+// selectDetailTab shows the page of a section and gives the focus to the sidebar. Unsaved changes of the
 // form shown are asked about first.
 func (m *Model) selectDetailTab(id kittui.NavSectionID) tea.Cmd {
 	e, ok := detailTabOf(func(e detailTabEntry) bool { return kittui.NavSectionID(e.tab) == id })
@@ -147,7 +110,7 @@ func (m *Model) selectDetailTab(id kittui.NavSectionID) tea.Cmd {
 		return nil
 	}
 	return m.leaveForm(func() tea.Cmd {
-		m.setZone(m.sectionZone())
+		m.setZone(kittui.ZoneSidebar)
 		if e.tab != m.detailTab() {
 			m.showDetailTab(e.tab)
 		}
@@ -164,11 +127,6 @@ func (m *Model) jumpDetailTab(tab detailTab) tea.Cmd {
 		m.setZone(kittui.ZoneForm)
 		return nil
 	})
-}
-
-// stepDetailTab shows the page step places after the one shown, with wrap-around.
-func (m *Model) stepDetailTab(step int) tea.Cmd {
-	return m.selectDetailTab(kittui.StepSection(kittui.Tab{Sections: detailSections()}, kittui.NavSectionID(m.detailTab()), step))
 }
 
 // detailTab is the page of the detail shown.
@@ -234,10 +192,6 @@ func (m *Model) detailFooter(common []kittui.Hint) []kittui.Hint {
 		return common
 	}
 	var own []kittui.Hint
-	if m.stepsPages() {
-		own = append(own, kittui.Hint{Action: actLeft, Label: textKeyPrevPage, Priority: 3},
-			kittui.Hint{Action: actRight, Label: textKeyNextPage, Priority: 3})
-	}
 	if m.formTab() {
 		for _, e := range detailTabs[1:] {
 			own = append(own, kittui.Hint{Action: e.key, Label: e.label, Priority: 3})

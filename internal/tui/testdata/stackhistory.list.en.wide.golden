@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- files • search • diff • menu • reload • quit • back                                                     actions • help 
-  History of /srv/stacks-example                                                                                        
-                                                                                                                        
-  DATE              AUTHOR       SUBJECT                                                                                
-  ───────────────────────────────────────────────────                                                                   
-> 2026-11-02 09:30  Ada Example  Update the app image                                                                   
-  2026-10-30 16:05  Ben Example  Add the demo stack                                                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ files • search • diff • menu • reload • quit • back                          actions • help 
+  ▸ ◎ Host                │  History of /srv/stacks-example                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  DATE              AUTHOR       SUBJECT                                                     
+  ▸ ◷ Monitoring          │  ───────────────────────────────────────────────────                                        
+  ▸ ▦ Software            │> 2026-11-02 09:30  Ada Example  Update the app image                                        
+  ▸ ◌ Network             │  2026-10-30 16:05  Ben Example  Add the demo stack                                          
+  ▾ ▤ Deployment          │                                                                                             
+       [Stacks]           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             
