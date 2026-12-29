@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Stack-Ordner hinzufügen                                                                    
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> Engine ║ rootless:alice (hier laufen 2 Container des Ordners)                          ▾ ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │         vorgewählt ist die Engine, in der Container des Ordners laufen. Für eine andere     
-  ▾ ▤ Deployment          │         wird der Ordner neu geprüft                                                         
+  ▸ ◈ Backups             │Engine                                                                                       
+  ▸ ◷ Überwachung         │ rootless:alice (hier laufen 2 Container des Ordners)                                     ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk            │vorgewählt ist die Engine, in der Container des Ordners laufen. Für eine andere wird der     
+  ▾ ▤ Deployment          │Ordner neu geprüft                                                                           
        [Stacks]           │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│ ╔═ Create data directories ════════════════════════════════ × ═╗                            
   ▸ ▣ Security           ▐│ ║ ⚠ Create the missing data directories of the stack demo-     ║                            
   ▸ ◈ Backups            ▐│ ║   stack and deploy it?                                       ║                            
   ▸ ◷ Monitoring         ▐│ ║                                                              ║                            
   ▸ ▦ Software           ▐│ ║ Only the directories below are created, with this owner and  ║                            
   ▸ ◌ Network            ▐│ ║ mode. Existing directories stay as they are. Then a run of   ║                            
-  ▾ ▤ Deployment         ▐│ ║ the stack is started.                                        ║══════════════════════════╗ 
-        Stacks           ▐│>║ stack folder: /srv/stacks/demo-stack                         ║                          ║ 
-         [Overview]      ▐│ ║ owner: 1000:1000                                             ║══════════════════════════╝ 
-          Update rules   ▐│ ║ mode: 0750                                                   ║00:1000                     
-          Backup         ▐│ ║   data/db                                                    ║──────────────────────────╮ 
-          Compose        ▐│ ║   data/files                                                 ║                          │ 
-          Check          ▐│ ║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║──────────────────────────╯ 
-        Changes          ▐│ ║   --yes --output json -- demo-stack                          ║                            
-        Runs             ▐│ ║                                                              ║                            
-        Containers       ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
-        Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+  ▾ ▤ Deployment         ▐│O║ the stack is started.                                        ║                            
+        Stacks           ▐│ ║ stack folder: /srv/stacks/demo-stack                         ║                            
+         [Overview]      ▐│━║ owner: 1000:1000                                             ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Update rules   ▐│U║ mode: 0750                                                   ║                            
+          Backup         ▐│M║   data/db                                                    ║                            
+          Compose        ▐│ ║   data/files                                                 ║                            
+          Check          ▐│─║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║─────────────────────────── 
+        Changes          ▕│ ║   --yes --output json -- demo-stack                          ║                            
+        Runs             ▕│ ║                                                              ║                            
+        Containers       ▕│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Proposals        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Credentials      ▕│                                                                                             
-        Maintenance wind…▕│                                                                                             
-        Notifications    ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

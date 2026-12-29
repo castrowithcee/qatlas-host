@@ -38,14 +38,19 @@
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
+# tui_browse_filtered tells whether the file browser shows the line of its filter, which is no line of the action bar.
+tui_browse_filtered() {
+	tui_screen | grep -vE '(actions|Aktionen) ' | grep -qE '^ *⌕ '
+}
+
 # tui_browse_mark marks the entry $1 of the folder the file browser shows: / filters by the name, enter keeps the
 # filter, and the marked row must then be the entry. A filter the browser kept across a reload is cleared first, since
 # / would add to it.
 tui_browse_mark() {
-	if tui_screen | grep -q '^/ '; then
+	if tui_browse_filtered; then
 		tui_send Escape
 		i=0
-		while tui_screen | grep -q '^/ '; do
+		while tui_browse_filtered; do
 			i=$((i + 1))
 			[ "$i" -lt 40 ] || fail "esc does not clear the filter of the file browser: $(tui_screen)"
 			sleep 0.25
@@ -1403,7 +1408,7 @@ scenario_tui_logs() {
 }
 
 # scenario_tui_usage proves the page Usage of Monitoring: it opens on the CPU chart, and a click on the memory
-# value of the usage line under the header opens it with the memory chart, also from another page.
+# value of the usage line in the status bar, the last line, opens it with the memory chart, also from another page.
 scenario_tui_usage() {
 	tui_log=$work/tui-usage-screens.log
 	: >"$tui_log"
@@ -1416,7 +1421,7 @@ scenario_tui_usage() {
 	tui_wait '[CPU]' 10
 	tui_area monitoring/logs
 	tui_wait 'R ' 30
-	cell=$(tui_screen | LC_ALL=C awk 'NR == 2 { if (i = index($0, "R ")) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR } }')
+	cell=$(tui_screen | LC_ALL=C awk '{ last = $0 } END { if (i = index(last, "R ")) { p = substr(last, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR } }')
 	[ -n "$cell" ] || fail "the usage line shows no memory value: $(tui_screen)"
 	set -- $cell
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"

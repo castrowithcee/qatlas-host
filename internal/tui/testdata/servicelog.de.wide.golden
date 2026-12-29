@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Zurück    Aktionen • Hilfe 
-  ▸ ◎ Host               ▐│  Dienstlog                                                                       alle Stufen
-  ▸ ▣ Sicherheit         ▐│  INFO service started version=1.2.3                                                         
-  ▸ ◈ Backups            ▐│  DEBUG poll tick                                                                            
-  ▸ ◷ Überwachung        ▐│  WARN maintenance window without a bound source window="night shift"                        
-  ▸ ▦ Software           ▐│  ERROR registry unreachable                                                                 
-  ▸ ◌ Netzwerk           ▕│                                                                                             
-  ▾ ▤ Deployment         ▕│                                                                                             
+  ▸ ▣ Sicherheit         ▕│ ⌕ Suchen  ► mitlaufen  Zeitraum  ≣ Zeilen umbrechen  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▐│  Dienstlog                                                                       alle Stufen
+  ▸ ◷ Überwachung        ▐│  INFO service started version=1.2.3                                                         
+  ▸ ▦ Software           ▐│  DEBUG poll tick                                                                            
+  ▸ ◌ Netzwerk           ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▾ ▤ Deployment         ▕│  ERROR registry unreachable                                                                 
         Stacks           ▕│                                                                                             
         Änderungen       ▕│                                                                                             
        [Läufe]           ▕│                                                                                             
   « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-4 von 4
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

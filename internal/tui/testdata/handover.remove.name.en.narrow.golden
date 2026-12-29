@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                   actions • help 
+  ◉  │ discard                                                ↯ actions  ⍰ help 
   ◎  │  Handover: remove the stack                                              
   ▣  │                                                                          
   ◈  │The stack goes for good, with its data. Type its name and decide for each 
   ◷  │open port whether it is closed.                                           
   ▦  │                                                                          
-  ◌  │                    ╔═══════════════════════════════════════════════════╗ 
- [▤] │> Name of the stack ║ _                                                 ║ 
-  ⚙  │                    ╚═══════════════════════════════════════════════════╝ 
-     │                    type the name in full                                 
-     │                    ╭───────────────────────────────────────────────────╮ 
-     │  8080/tcp          │ no                                              ▾ │ 
-     │                    ╰───────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
+  ◌  │Name of the stack                                                         
+ [▤] │ _                                                                        
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │type the name in full                                                     
+     │8080/tcp                                                                  
+     │ no                                                                    ▾  
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

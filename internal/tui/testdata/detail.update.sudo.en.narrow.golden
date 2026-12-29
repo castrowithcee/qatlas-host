@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
   ◎  │  Update rules of a stack                                                 
   ▣  │                                                                          
   ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
   ◷  │  ╔═ Update rules of a stack ════════════════════════════════ × ═╗        
   ▦  │  ║ ⚠ Save the update rules of the stack demo-stack?             ║        
-  ◌  │  ║                                                              ║══════╗▐
- [▤] │●>║ A commit with the new rules is created in the stack          ║matic ║▐
-  ⚙  │  ║ repository and pushed to its remote. The rules act on the    ║══════╝▐
-     │  ║ next update.                                                 ║dow,   ▐
-     │  ║ update.mode: "automatic" -> "manual"                         ║       ▐
-     │  ║ $ sudo qhost stack settings set --file - --output json --    ║──────╮▐
-     │  ║   demo-stack                                                 ║    ▾ │▕
-     │  ║                                                              ║──────╯▕
-     │  ║                               > cancel <  [ yes, with sudo ] ║──────╮▕
-     │  ╚══════════════════════════════════════════════════════════════╝    ▾ │▕
-     │                          ╰─────────────────────────────────────────────╯▕
-     │                          ╭─────────────────────────────────────────────╮▕
-     │   Observation (minutes)  │ 15                                          │▕
-     │                          ╰─────────────────────────────────────────────╯▕
+  ◌  │●M║                                                              ║       ▐
+ [▤] │ m║ A commit with the new rules is created in the stack          ║omatic ▐
+  ⚙  │━━║ repository and pushed to its remote. The rules act on the    ║━━━━━━━▐
+     │ a║ next update.                                                 ║st     ▐
+     │ C║ update.mode: "automatic" -> "manual"                         ║       ▕
+     │ p║ $ sudo qhost stack settings set --file - --output json --    ║     ▾ ▕
+     │──║   demo-stack                                                 ║───────▕
+     │ M║                                                              ║       ▕
+     │ d║                               > cancel <  [ yes, with sudo ] ║     ▾ ▕
+     │──╚══════════════════════════════════════════════════════════════╝───────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

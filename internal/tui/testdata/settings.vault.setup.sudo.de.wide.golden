@@ -1,19 +1,19 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Tresor einrichten                                                                          
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                             ╭─────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Passphrase                 │ (eingegeben, verborgen)                                     │ 
-  ▸ ▦ Software            │                             ╰─────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                             ╔═════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Passphrase wiederholen     ║ ••••••••••••••••••••••••_                                   ║ 
-  ▾ ⚙ Einstellungen       │                             ╚═════════════════════════════════════════════════════════════╝ 
-        Allgemein         │                             verborgen, später nötig, um den Tresor zu ändern. Der           
-        Zeitplan          │                             Wiederherstellungsschlüssel öffnet ihn, wenn du sie vergisst    
-       [Host-Kanäle]      │                             ╭─────────────────────────────────────────────────────────────╮ 
-        Speicher          │ ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗                        ▾ │ 
-        Bereiche          │ ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║──────────────────────────╯ 
+  ▸ ◈ Backups             │Passphrase                                                                                   
+  ▸ ◷ Überwachung         │ (eingegeben, verborgen)                                                                     
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Passphrase wiederholen                                                                       
+  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
+  ▾ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Allgemein         │verborgen, später nötig, um den Tresor zu ändern. Der Wiederherstellungsschlüssel öffnet     
+        Zeitplan          │ihn, wenn du sie vergisst                                                                    
+       [Host-Kanäle]      │Öffnet nach einem Neustart                                                                   
+        Speicher          │ ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗                         ▾  
+        Bereiche          │─║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║─────────────────────────── 
                           │ ║                                                              ║                            
                           │ ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║                            
                           │ ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

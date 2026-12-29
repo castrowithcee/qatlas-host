@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ angehaltene Stacks • deploy • update • pause • Registries prüfen           Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ angehaltene Stacks  ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen      ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  ⚠ 1 neuer Stack in /srv/stacks-example (system) ist angehalten und wartet auf deine        
   ▸ ▣ Sicherheit          │  Entscheidung. Über der Grenze: 256 Stacks insgesamt.                                       
   ▸ ◈ Backups             │  ⚠ 12 neue Stacks in /home/alice/stacks-example (rootless:alice) sind angehalten und warten 
@@ -21,6 +21,6 @@
         Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
   ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

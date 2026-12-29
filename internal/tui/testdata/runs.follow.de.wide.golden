@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Log speichern • Suchen • mitlaufen • Zeitraum • Zurück                     Aktionen • Hilfe 
-  ▸ ◎ Host               ▐│  web-shop                                                   läuft  20261030T150000Z-0000000b
-  ▸ ▣ Sicherheit         ▐│  step check                                                                                 
-  ▸ ◈ Backups            ▐│  info compose file is valid                                                                 
-  ▸ ◷ Überwachung        ▐│  step backup                                                                                
-  ▸ ▦ Software           ▐│  info backup 20261030T150001Z-0123abcd, 48.0 MiB                                            
-  ▸ ◌ Netzwerk           ▕│  step deploy                                                                                
-  ▾ ▤ Deployment         ▕│  info pull example/shop:5.2.0                                                               
-        Stacks           ▕│                                                                                             
-        Änderungen       ▕│                                                                                             
+  ▸ ▣ Sicherheit         ▕│ Log speichern  ⌕ Suchen  ► mitlaufen  Zeitraum  Zurück                  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▐│  web-shop                                                   läuft  20261030T150000Z-0000000b
+  ▸ ◷ Überwachung        ▐│  step check                                                                                 
+  ▸ ▦ Software           ▐│  info compose file is valid                                                                 
+  ▸ ◌ Netzwerk           ▐│  step backup                                                                                
+  ▾ ▤ Deployment         ▕│  info backup 20261030T150001Z-0123abcd, 48.0 MiB                                            
+        Stacks           ▕│  step deploy                                                                                
+        Änderungen       ▕│  info pull example/shop:5.2.0                                                               
        [Läufe]           ▕│                                                                                             
   « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-6 von 6
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

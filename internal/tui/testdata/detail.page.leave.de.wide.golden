@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
   ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                           ╔═══════════════════════════════════════════════════════════════╗▐
-  ▸ ◌ Netzwerk            │●> Modus                   ║ manuell                                ▾  vorher: automatisch ║▐
-  ▾ ▤ Deployment          │                           ╚═══════════════════════════════════════════════════════════════╝▐
-        Stacks            │                           automatisch aktualisiert im Wartungsfenster, manuell nur auf     ▐
-          Übersicht       │                           Anforderung                                                      ▐
-         [Update-Regeln]  │                           ╭───────────────────────────────────────────────────────────────╮▐
-          Backup          │   Obergrenze              │ patch                                                       ▾ │▐
-          Compose         │                           ╰───────────────────────────────────────────────────────────────╯▐
-          Prüfung         │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Änderungen        │ ╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗                        ▾ │▐
-        Läufe             │ ║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║──────────────────────────╯▐
-        Container         │ ║                                                              ║──────────────────────────╮▐
-        Vorschläge        │ ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║                          │▐
-        Zugangsdaten      │ ║                                                              ║──────────────────────────╯▐
-        Wartungsfenster   │ ║                             > abbrechen <  [!ja, ausführen ] ║──────────────────────────╮▐
-        Benachrichtigung… │ ╚══════════════════════════════════════════════════════════════╝                          │▐
-        Webhooks          │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Backups           │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Limits            │   Auslöser                │ Wartungsfenster                                             ▾ │▐
-  ▸ ⚙ Einstellungen       │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Abstand (Sekunden)      │ 60                                                            │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                    │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▕
-                          │   Changelog-Repositories  │ APP_VERSION → example/app                                     │▕
-                          │                           ╰───────────────────────────────────────────────────────────────╯▕
-                          │                                                                                            ▕
+  ▸ ▦ Software            │●Modus                                                                                      ▐
+  ▸ ◌ Netzwerk            │ manuell                                                             ▾  vorher: automatisch ▐
+  ▾ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Stacks            │ automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung                   ▐
+          Übersicht       │ Obergrenze                                                                                 ▐
+         [Update-Regeln]  │ patch                                                                                    ▾ ▐
+          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Compose         │ Major-Sprung                                                                               ▐
+          Prüfung         │ direct                                                                                   ▾ ▐
+        Änderungen        │─╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗───────────────────────────▐
+        Läufe             │ ║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║                           ▐
+        Container         │ ║                                                              ║                           ▐
+        Vorschläge        │─║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║───────────────────────────▐
+        Zugangsdaten      │ ║                                                              ║                           ▐
+        Wartungsfenster   │ ║                             > abbrechen <  [!ja, ausführen ] ║                           ▐
+        Benachrichtigung… │─╚══════════════════════════════════════════════════════════════╝───────────────────────────▐
+        Webhooks          │ Auslöser                                                                                   ▐
+        Backups           │ Wartungsfenster                                                                          ▾ ▐
+        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+  ▸ ⚙ Einstellungen       │ Abstand (Sekunden)                                                                         ▐
+                          │ 60                                                                                         ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Tag-Filter                                                                                 ▐
+                          │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Changelog-Repositories                                                                     ▕
+                          │ APP_VERSION → example/app                                                                  ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                            ▕
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

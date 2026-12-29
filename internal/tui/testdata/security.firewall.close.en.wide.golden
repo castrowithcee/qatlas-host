@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Close a port                                                                               
   ▾ ▣ Security            │                                                                                             
         Assessment        │This deletes the ufw rule that lets everyone reach the port. The port of the SSH server is   
         SSH               │never closed.                                                                                
         Firewall          │                                                                                             
-         [Rules and por…] │                ╔══════════════════════════════════════════════════════════════════════════╗ 
-          Blocked addres… │> Port to close ║ 8443/tcp: web server of the demo shop                                  ▾ ║ 
-        Unusual activity  │                ╚══════════════════════════════════════════════════════════════════════════╝ 
-        First setup       │                Ports that the firewall lets through, with their reason.                     
+         [Rules and por…] │Port to close                                                                                
+          Blocked addres… │ 8443/tcp: web server of the demo shop                                                    ▾  
+        Unusual activity  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        First setup       │Ports that the firewall lets through, with their reason.                                     
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Monitoring          │                                                                                             
   ▸ ▦ Software            │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

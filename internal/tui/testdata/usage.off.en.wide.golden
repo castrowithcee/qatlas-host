@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ period • history setting • previous value • next value • menu • back         actions • help 
+  ▸ ◉ Overview            │ period  history setting  previous value  next value  menu  back           ↯ actions  ⍰ help 
   ▸ ◎ Host                │ [CPU] Load  Memory  Swap  Disk  GPU  Network                                                
   ▸ ▣ Security            │  Live [1 hour] 24 hours  7 days                                                             
   ▸ ◈ Backups             │    History is off or unreadable. Open its setting.                                          
@@ -22,8 +22,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                       ⣶     
                           │                                                                                       ⣿     
                           │                                                                                       ⣿     
                           │                                                                                       ⣿     
@@ -38,3 +36,5 @@
                           │                                                                                       ⣿     
                           │    -6 min                                                                           now     
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

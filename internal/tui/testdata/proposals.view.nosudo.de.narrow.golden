@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Stack-Ordner                                                     p-0005 
   ▣  │                                                                          
   ◈  │  Begründung: The demo stacks live in this folder and should be deployed  
@@ -19,6 +19,6 @@
      │    Die Wirkung dieses Vorschlags wird bei der Freigabe berechnet. Dafür  
      │    fragt sudo nach deinem Passwort, und bis zu deiner Bestätigung ändert 
      │    sich nichts.                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

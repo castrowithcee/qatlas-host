@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks                 ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Stack-Ordner hinzufügen                                                 
   ▣  │                                                                          
-  ◈  │         ╔══════════════════════════════════════════════════════════════╗ 
-  ◷  │> Engine ║ rootless:alice (hier laufen 2 Container des Ordners)       ▾ ║ 
-  ▦  │         ╚══════════════════════════════════════════════════════════════╝ 
-  ◌  │         vorgewählt ist die Engine, in der Container des Ordners laufen.  
- [▤] │         Für eine andere wird der Ordner neu geprüft                      
+  ◈  │Engine                                                                    
+  ◷  │ rootless:alice (hier laufen 2 Container des Ordners)                  ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │vorgewählt ist die Engine, in der Container des Ordners laufen. Für eine  
+ [▤] │andere wird der Ordner neu geprüft                                        
   ⚙  │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

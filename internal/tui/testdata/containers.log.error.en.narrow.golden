@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ search • follow • period • wrap lines • back              actions • help 
+  ◉  │ ⌕ search  ► follow  period  ≣ wrap lines  back         ↯ actions  ⍰ help 
   ◎  │  demo-stack-app-1                                                        
   ▣  │╭────────────────────────────────────────────────────────────────────────╮
   ◈  ││   ▾ ✗ The log cannot be read.                                          │
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]            
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

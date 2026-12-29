@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ edit • discard                                                               actions • help 
+  ▸ ◉ Overview            │ edit  discard                                                             ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Compose files of a stack                                                                   
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◌ Network             │ > Files ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, compose.4.yaml… ║ 
-  ▾ ▤ Deployment          │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-        Stacks            │         in merge order, relative to the stack folder. Empty uses the files Compose finds    
-          Overview        │         itself                                                                              
-          Update rules    │         [!] A stack has at most 16 compose files. Correct the field.                        
+  ▸ ▦ Software            │ Files                                                                                       
+  ▸ ◌ Network             │ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, compose.4.yaml, compose.5…  
+  ▾ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Stacks            │ in merge order, relative to the stack folder. Empty uses the files Compose finds itself     
+          Overview        │ [!] A stack has at most 16 compose files. Correct the field.                                
+          Update rules    │                                                                                             
           Backup          │                                                                                             
          [Compose]        │                                                                                             
           Check           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

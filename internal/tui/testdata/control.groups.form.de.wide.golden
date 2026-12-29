@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Gruppe des Hosts                                                                           
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Eine Gruppe ordnet nur die Liste dieser Leitstelle. Sie geht nie an den Host und gibt        
   ▸ ◷ Überwachung         │niemandem ein Recht. Eine Gruppe besteht, solange ihr ein Host zugeordnet ist.               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                        ╔══════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Gruppe                ║ keine Gruppe                                                   ▾ ║ 
-    ⌖[Leitstelle]         │                        ╚══════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │                        Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.               
-                          │                        ╭──────────────────────────────────────────────────────────────────╮ 
-                          │  Name der neuen Gruppe │ leer                                                             │ 
-                          │                        ╰──────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │Gruppe                                                                                       
+  ▸ ▤ Deployment          │ keine Gruppe                                                                             ▾  
+    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.                                       
+                          │Name der neuen Gruppe                                                                        
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

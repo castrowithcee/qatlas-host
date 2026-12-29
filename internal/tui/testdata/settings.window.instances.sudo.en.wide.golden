@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │  Own window of rootless:alice                                                               
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │ ╔═ Set the own window ═════════════════════════════════════ × ═╗                          │ 
-  ▸ ▦ Software            │ ║ ⚠ Set the own window of rootless:alice?                      ║──────────────────────────╯ 
-  ▸ ◌ Network             │ ║                                                              ║══════════════════════════╗ 
-  ▾ ▤ Deployment          │>║ Only this instance changes. It follows the host window again ║                          ║ 
-        Stacks            │ ║ only after it is reset.                                      ║══════════════════════════╝ 
-        Changes           │ ║ Start: 04:30 -> 04:45                                        ║                            
-        Runs              │ ║ $ sudo qhost window set --start 04:45 --output json --engine ║──────────────────────────╮ 
-        Containers        │ ║   rootless:alice                                             ║                          │ 
-        Proposals         │ ║                                                              ║──────────────────────────╯ 
-        Credentials       │ ║                               > cancel <  [ yes, with sudo ] ║──────────────────────────╮ 
-       [Maintenance win…] │ ╚══════════════════════════════════════════════════════════════╝                          │ 
-        Notifications     │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  Own window of rootless:alice                                                               
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Days                                                                                         
+  ▸ ◷ Monitoring         ▐│ ╔═ Set the own window ═════════════════════════════════════ × ═╗                            
+  ▸ ▦ Software           ▐│─║ ⚠ Set the own window of rootless:alice?                      ║─────────────────────────── 
+  ▸ ◌ Network            ▐│S║                                                              ║                            
+  ▾ ▤ Deployment         ▐│ ║ Only this instance changes. It follows the host window again ║                            
+        Stacks           ▐│━║ only after it is reset.                                      ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Changes          ▐│H║ Start: 04:30 -> 04:45                                        ║                            
+        Runs             ▐│D║ $ sudo qhost window set --start 04:45 --output json --engine ║                            
+        Containers       ▐│ ║   rootless:alice                                             ║                            
+        Proposals        ▐│─║                                                              ║─────────────────────────── 
+        Credentials      ▐│T║                               > cancel <  [ yes, with sudo ] ║                            
+       [Maintenance win…]▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Notifications    ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

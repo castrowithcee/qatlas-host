@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Settings of a recipe                                                                       
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │This station does not know what is set for caddy on the host now. The fields show the        
   ▸ ◷ Monitoring          │defaults, and what you save replaces every setting there. It runs directly, because the host 
   ▸ ▦ Software            │permits it.                                                                                  
   ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                           ╔═══════════════════════════════════════════════════════════════╗ 
-    ⌖[Control]            │> E-mail for Let's Encrypt ║ _                                                             ║ 
-  ▸ ⚙ Settings            │                           ╚═══════════════════════════════════════════════════════════════╝ 
-                          │                           Let's Encrypt writes to this address when a certificate is about  
-                          │                           to expire and was not renewed. It is not a secret and stands in   
-                          │                           the Caddyfile of the stack. Leave it empty to register without an 
-                          │                           address.                                                          
-                          │                                                                                             
+  ▸ ▤ Deployment          │E-mail for Let's Encrypt                                                                     
+    ⌖[Control]            │ _                                                                                           
+  ▸ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │Let's Encrypt writes to this address when a certificate is about to expire and was not       
+                          │renewed. It is not a secret and stands in the Caddyfile of the stack. Leave it empty to      
+                          │register without an address.                                                                 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -42,3 +40,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

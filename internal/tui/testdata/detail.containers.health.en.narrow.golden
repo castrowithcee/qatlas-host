@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log • update • back to before update • back               actions • help 
+  ◉  │ log  ⇩ update  back to before update  back             ↯ actions  ⍰ help 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  mode      automatic                                                    ▐
   ◷  │  state     deployed                                                     ▐
   ▦  │  findings  1 warning                                                    ▐
-  ◌  │                                                                         ▐
+  ◌  │                                                                         ▕
  [▤] │╭─ Image versions ──────────────────────────────────────────────────────╮▕
   ⚙  ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  update available                                    │▕
@@ -19,6 +19,6 @@
      ││ demo-stack-db-1  unhealthy                                            │▕
      ││   example.invalid/db:16  1m                                           │▕
      ││   command: pg_isready -h localhost                                    │▕
-     ││   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no … │▕
-     │╰───────────────────────────────────────────────────────────────────────╯▕
-  »  │╭─ Changelog ───────────────────────────────────────────────────────────╮▕
+  »  ││   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no … │▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

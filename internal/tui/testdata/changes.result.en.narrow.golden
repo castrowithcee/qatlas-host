@@ -1,15 +1,14 @@
-◆ Qatlas Host  v1.2.3   Changes           ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ search • log • follow • close     actions • help 
+  ◉  │ ⌕ search  log  close           ↯ actions  ⍰ help 
   ◎  │  Commit and roll out                             
   ▣  │                                                  
   ◈  │  STACK        RESULT       REASON                
   ◷  │  ─────────────────────────────────────────────── 
-  ▦  │  demo-stack   succeeded                          
-  ◌  │> mail-relay   rolled back  the container exited  
- [▤] │  shop         not started  changed since it was… 
-  ⚙  │  shop-worker  not started  changed since it was… 
-     │╭─ mail-relay ───────────────────── rolled back ─╮
+  ▦  │  demo-stack   succeeded                         ▐
+  ◌  │> mail-relay   rolled back  the container exited ▐
+ [▤] │  shop         not started  changed since it was…▕
+  ⚙  │╭─ mail-relay ───────────────────── rolled back ─╮
      ││ /srv/stacks-example                            │
      ││ Commit 222222222222                            │
      ││ Run 20261031T100100Z-mail-relay                │
@@ -20,5 +19,6 @@
      │  result rolled-back                              
      │                                                  
      │                                                  
-     │                                                  
   »  │[ following ]  [ search ]           lines 1-2 of 2
+─────┴──────────────────────────────────────────────────
+  ⠋ 1 running  ● Commit 3 changes: failed  ● uncommitted

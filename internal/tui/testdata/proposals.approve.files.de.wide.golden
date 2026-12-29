@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ mit Remote • abbrechen • ja, ausführen                                     Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ mit Remote  ⊗ abbrechen  ja, ausführen                                  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“       ▐
   ▸ ▣ Sicherheit          │    Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example anwenden?         ▐
   ▸ ◈ Backups             │                                                                                            ▐
@@ -30,11 +30,11 @@
                           │      funktioniert: deploy                                                                  ▐
                           │      funktioniert nicht: backup                                                            ▐
                           │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▐
-                          │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▐
-                          │      .env                                                                                  ▐
-                          │      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der      ▐
-                          │      Engine system                                                                         ▐
+                          │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▕
+                          │      .env                                                                                  ▕
+                          │      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der      ▕
+                          │      Engine system                                                                         ▕
                           │                                                                                            ▕
-                          │  Änderungen nach Ja                                                                        ▕
-                          │    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien▕
-  « Einklappen            │    als qhost angelegt. Es wird als lokaler Stack-Ordner übernommen.                        ▕
+  « Einklappen            │  Änderungen nach Ja                                                                        ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

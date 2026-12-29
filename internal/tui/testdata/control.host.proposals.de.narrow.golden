@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Updates einspielen • Zurück     Aktionen • Hilfe 
-  ◎  ││ blog  rootless:alice  pausiert                │▕
-  ▣  ││ mail  rootless:alice  gesperrt                │▕
-  ◈  ││   4.1                                         │▕
-  ◷  │╰───────────────────────────────────────────────╯▕
-  ▦  │╭─ Kopplung ────────────────────────────────────╮▕
-  ◌  ││ Adresse                                 web.… │▕
-  ▤  ││ Port                                    22    │▕
- [⌖] ││ Über qrelay                             -     │▕
-  ⚙  ││ Zuletzt genutzter Weg                   -     │▕
-     ││ Typ des Host-Keys                       ssh-… │▕
-     ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
+  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
+  ◎  ││   4.1                                         │▕
+  ▣  │╰───────────────────────────────────────────────╯▕
+  ◈  │╭─ Kopplung ────────────────────────────────────╮▕
+  ◷  ││ Adresse                                 web.… │▕
+  ▦  ││ Port                                    22    │▕
+  ◌  ││ Über qrelay                             -     │▕
+  ▤  ││ Zuletzt genutzter Weg                   -     │▕
+ [⌖] ││ Typ des Host-Keys                       ssh-… │▕
+  ⚙  ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
      ││ Rolle                                   anfr… │▕
      ││ Gekoppelt seit                          2026… │▕
      ││ Gruppe                                  -     │▕
@@ -19,8 +17,8 @@
      ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
      ││ 01234                                         │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Backup-Schlüssel ────────────────────────────╮▐
-     ││ Dieser Host hat eine ältere Version und       │▐
+     │╭─ Backup-Schlüssel ────────────────────────────╮▕
+     ││ Dieser Host hat eine ältere Version und       │▕
      ││ bietet nicht an, seine Backup-Schlüssel zu    │▐
      ││ verwahren. Entferne diese Leitstelle nach dem │▐
      ││ Update auf jenem Host und lade sie dort neu   │▐
@@ -42,3 +40,5 @@
      ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
      ││ Host selbst.                                  │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

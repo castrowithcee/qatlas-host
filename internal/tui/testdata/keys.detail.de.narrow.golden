@@ -1,47 +1,47 @@
-◆ ╔═ Aktionen ═══════════════════════════════════ × ═╗42
-──║ / suchen…                                        ║──
-  ║                                                  ║e 
+◆ ╔═ Aktionen ═══════════════════════════════════ × ═╗t 
+──║  ⌕ _Suchen…                                      ║──
+  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║e 
+  ║                                                  ║ ▐
   ║ Dieser Bildschirm                               ▐║ ▐
-  ║ > l          Log                                ▐║ ▐
-  ║ >            Zeigt die Ausgabe des Containers   ▐║ ▐
-  ║ >            oder des ganzen Stacks.            ▐║ ▐
-  ║   u          update                             ▐║ ▐
-  ║              Setzt den Stack auf die neuesten   ▐║ ▐
- [║              Versionen, die seine Regeln        ▐║╮▐
-  ║              erlauben.                          ▐║│▐
-  ║   B          zurück auf Stand …                 ▐║│▐
-  ║              Setzt den Stack auf den Stand vor  ▐║╯▐
-  ║              seinem letzten Update zurück.      ▐║╮▐
-  ║   s          Einstellungen ent…                 ▐║│▐
-  ║              Entfernt alle Einstellungen des    ▐║│▐
-  ║              Stacks, nach Rückfrage.            ▐║╯▐
-  ║   G          Registries prüfen                  ▕║╮▐
-  ║              Sucht in den Registries nach       ▕║│▐
-  ║              neueren Images des Stacks.         ▕║│▐
-  ║   e          ändern                             ▕║│▐
-  ║              Bearbeitet den gewählten Eintrag.  ▕║│▐
-  ║   b          Backup                             ▕║│▐
-  ║              Öffnet die Sicherungseinstellungen ▕║│▐
-  ║              des Stacks.                        ▕║│▐
-  ║   p          Compose                            ▕║│▐
-  ║              Öffnet die Compose-Einstellungen   ▕║│▐
-  ║              des Stacks.                        ▕║│▐
-  ║   H          Prüfung                            ▕║╯▕
-  ║              Öffnet die Prüfungen, die          ▕║╮▕
-  ║              entscheiden, ob der Stack gut      ▕║│▕
-  ║              läuft.                             ▕║│▕
-  ║   I          Dateien                            ▕║╯▕
-  ║              Öffnet die Dateien des             ▕║╮▕
-  ║              Stack-Ordners.                     ▕║│▕
-  ║   n          hinzufügen                         ▕║│▕
-  ║              Legt einen neuen Eintrag an.       ▕║╯▕
-  ║   delete/d   entfernen                          ▕║╮▕
-  ║              Löscht den gewählten Eintrag nach  ▕║│▕
-  ║              einer Rückfrage.                   ▕║│▕
-  ║   o          Backup einspielen                  ▕║│▕
-  ║              Stellt die Daten einer Sicherung   ▕║│▕
-  ║              des Stacks wieder her.             ▕║│▕
-  ║   z          freigeben                          ▕║╯▕
+  ║ >   Log                                        l▐║ ▐
+  ║ >   Zeigt die Ausgabe des Containers oder des   ▐║ ▐
+  ║ >   ganzen Stacks.                              ▐║ ▐
+  ║   ⇩ update                                     u▐║ ▐
+ [║     Setzt den Stack auf die neuesten Versionen, ▐║╮▐
+  ║     die seine Regeln erlauben.                  ▐║│▐
+  ║     zurück auf Stand davor                     B▐║│▐
+  ║     Setzt den Stack auf den Stand vor seinem    ▐║╯▐
+  ║     letzten Update zurück.                      ▐║╮▐
+  ║     Einstellungen entfernen                    s▐║│▐
+  ║     Entfernt alle Einstellungen des Stacks, nach▐║│▐
+  ║     Rückfrage.                                  ▐║╯▐
+  ║   ⌕ Registries prüfen                          G▐║╮▐
+  ║     Sucht in den Registries nach neueren Images ▕║│▐
+  ║     des Stacks.                                 ▕║│▐
+  ║   ✐ ändern                                     e▕║│▐
+  ║     Bearbeitet den gewählten Eintrag.           ▕║│▐
+  ║     Backup                                     b▕║│▐
+  ║     Öffnet die Sicherungseinstellungen des      ▕║│▐
+  ║     Stacks.                                     ▕║│▐
+  ║     Compose                                    p▕║│▐
+  ║     Öffnet die Compose-Einstellungen des Stacks.▕║│▕
+  ║     Prüfung                                    H▕║│▕
+  ║     Öffnet die Prüfungen, die entscheiden, ob   ▕║╯▕
+  ║     der Stack gut läuft.                        ▕║╮▕
+  ║     Dateien                                    I▕║│▕
+  ║     Öffnet die Dateien des Stack-Ordners.       ▕║│▕
+  ║   + hinzufügen                                 n▕║╯▕
+  ║     Legt einen neuen Eintrag an.                ▕║╮▕
+  ║     entfernen                           delete/d▕║│▕
+  ║     Löscht den gewählten Eintrag nach einer     ▕║│▕
+  ║     Rückfrage.                                  ▕║╯▕
+  ║     Backup einspielen                          o▕║╮▕
+  ║     Stellt die Daten einer Sicherung des Stacks ▕║│▕
+  ║     wieder her.                                 ▕║│▕
+  ║     freigeben                                  z▕║│▕
+  ║     Erlaubt einem Benutzer oder einer           ▕║│▕
+  ║     Leitstelle, eine Aktion auf dem Stack       ▕║│▕
+  ║     auszuführen.                                ▕║╯▕
   ║                                                  ║╮▕
-  ║ enter ausführen  / Suchen  esc/k Schließen       ║│▕
-  ╚══════════════════════════════════════════════════╝│▕
+──║ enter ausführen  esc/F4 Schließen                ║──
+  ╚══════════════════════════════════════════════════╝42

@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
-  ▸ ◎ Host               ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▸ ▣ Sicherheit         ▐│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ◈ Backups            ▐││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
-  ▸ ◷ Überwachung        ▐││   Quelle example/app                                                                     │▐
-  ▸ ▦ Software           ▐││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
-  ▸ ◌ Netzwerk           ▐││     Adds a dark theme.                                                                   │▕
-  ▾ ▤ Deployment         ▕││                                                                                          │▕
-        Stacks           ▕││     - faster start                                                                       │▕
-         [Übersicht]     ▕││     - fixes the upload limit                                                             │▕
-          Update-Regeln  ▕││   ▸ 1.4.3  2026-10-20                                                                    │▕
-          Backup         ▕││   mehr unter https://example.invalid/app/releases                                        │▕
-          Compose        ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Einklappen            │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ◉ Übersicht          ▐│ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ▣ Sicherheit         ▐││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
+  ▸ ◈ Backups            ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▸ ◷ Überwachung        ▐│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ▦ Software           ▕││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
+  ▸ ◌ Netzwerk           ▕││   Quelle example/app                                                                     │▕
+  ▾ ▤ Deployment         ▕││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+        Stacks           ▕││     Adds a dark theme.                                                                   │▕
+         [Übersicht]     ▕││                                                                                          │▕
+          Update-Regeln  ▕││     - faster start                                                                       │▕
+  « Einklappen            ││     - fixes the upload limit                                                             │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

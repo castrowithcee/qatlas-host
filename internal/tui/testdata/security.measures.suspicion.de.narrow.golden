@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten        ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-> ◉  │ alle Vorschläge ausführen • fail2ban installieren       Aktionen • Hilfe 
+> ◉  │ alle Vorschläge ausführen  fail2ban installieren     ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
  [▣] ││   ▾ ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.      │
   ◈  ││     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht      │
@@ -15,10 +15,10 @@
      │  ZEIT              WAS GESCHAH  BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
      │  ─────────────────────────────────────────────────────────────────────── 
      │  2026-10-30 09:30  EINBRUCHSV…  deploy    203.0.113.9 (v…               ▐
-     │                    Vorschlag              Konto deploy s…               ▕
+     │                    Vorschlag              Konto deploy s…               ▐
      │                    Vorschlag              Sitzung von de…               ▕
-     │  Automatische Reaktion: aus.                                             
-     │                                                                          
-     │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen 
-     │  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und       
-  »  │  vergleicht die Programmdateien einmal am Tag.                           
+     │  2026-10-30 09:40  neuer Dien…  root      /etc/systemd/s…               ▕
+     │  2026-10-30 03:00  Programm v…            /usr/bin/demo …               ▕
+  »  │  Automatische Reaktion: aus.                                             
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

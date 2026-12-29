@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Grenzen ändern • Zone • Menü • Neu laden • Beenden                         Aktionen • Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││     ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
-  ▸ ◈ Backups             ││     300 neue Stacks sind angehalten. Entscheide darüber in Deployment > Stacks.           │
-  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◌ Netzwerk            ││ Stacks insgesamt: höchstens 256 (Voreinstellung 256, höchster Wert 2000)                  │
-  ▾ ▤ Deployment          ││ Neue Stacks auf einmal: höchstens 10 (Voreinstellung 10, höchster Wert 2000)              │
-        Stacks            ││ bekannte Stacks: 20                                                                       │
-        Änderungen        │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Läufe             │    Überschreiten neue Stacks aus Git eine Grenze, startet keiner davon, bis du entscheidest.
-        Container         │    Bekannte Stacks laufen weiter.                                                           
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
->      [Limits]           │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ ✐ Grenzen ändern  Zone  Menü  ⇄ Neu laden  ✕ Beenden                    ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit         ▐││     ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
+  ▸ ◈ Backups            ▐││     300 neue Stacks sind angehalten. Entscheide darüber in Deployment > Stacks.           │
+  ▸ ◷ Überwachung        ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software           ▐│╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◌ Netzwerk           ▐││ Stacks insgesamt: höchstens 256 (Voreinstellung 256, höchster Wert 2000)                  │
+  ▾ ▤ Deployment         ▐││ Neue Stacks auf einmal: höchstens 10 (Voreinstellung 10, höchster Wert 2000)              │
+        Stacks           ▐││ bekannte Stacks: 20                                                                       │
+        Änderungen       ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Läufe            ▐│    Überschreiten neue Stacks aus Git eine Grenze, startet keiner davon, bis du entscheidest.
+        Container        ▐│    Bekannte Stacks laufen weiter.                                                           
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+>      [Limits]          ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Updates                       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
  [◎] │  Automatic updates                                                       
   ▣  │                                                                          
   ◈  │Already running here without Qatlas Host, through unattended-upgrades.    
@@ -9,16 +9,16 @@
   ◌  │the host". Set before Qatlas Host: the daily run is switched on, the      
   ▤  │timer apt-daily-upgrade.timer is active.                                  
   ⚙  │                                                                          
-     │                           ╔════════════════════════════════════════════╗ 
-     │> Install                  ║ security updates only                    ▾ ║ 
-     │                           ╚════════════════════════════════════════════╝ 
-     │                           Security updates fix known holes and rarely    
-     │                           change how software behaves. All updates also  
-     │                           bring new versions.                            
-     │                           ╭────────────────────────────────────────────╮ 
-     │  Restart the host by      │ no                                       ▾ │ 
-     │  itself                   │                                            │ 
-     │                           ╰────────────────────────────────────────────╯ 
+     │Install                                                                   
+     │ security updates only                                                 ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Security updates fix known holes and rarely change how software behaves.  
+     │All updates also bring new versions.                                      
+     │Restart the host by itself                                                
+     │ no                                                                    ▾  
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

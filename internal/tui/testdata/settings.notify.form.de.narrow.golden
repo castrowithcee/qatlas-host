@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Benachrichtigungen   ⠋ 1 laufend
+◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Umschalten • verwerfen          Aktionen • Hilfe 
+  ◉  │ Umschalten  verwerfen        ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Benachrichtigungskanal anlegen                  
   ▣  │                                                  
-  ◈  │             ╔══════════════════════════════════╗▕
-  ◷  │> Ereignisse ║ >[x] succeeded  [ ] failed       ║▕
-  ▦  │             ║  [ ] rolled-back                 ║▕
-  ◌  │             ║  [ ] rollback-failed             ║▕
- [▤] │             ║  [ ] container-failed            ║▐
-  ⚙  │             ║  [ ] recovered                   ║▐
-     │             ║  [ ] recovery-failed             ║▐
-     │             ║  [ ] stopped-outside (außerhalb  ║▐
-     │             ║  [ ] stacks-held (neue Stacks an ║▐
-     │             ║  [ ] update-available            ║▐
-     │             ║  [ ] patch-available             ║▐
-     │             ║  [ ] not-ready  [ ] ready        ║▐
-     │             ║  [ ] check-failed                ║▐
-     │             ║  [ ] resource-limit-near (Contai ║▐
-     │             ║  [ ] recurring-failure (wiederke ║▐
-     │             ║  [ ] proposal-submitted (Vorschl ║▐
-     │             ╚══════════════════════════════════╝▐
+  ◈  │Ereignisse                                       ▕
+  ◷  │ >[x] succeeded  [ ] failed  [ ] rolled-back     ▕
+  ▦  │  [ ] rollback-failed  [ ] container-failed      ▕
+  ◌  │  [ ] recovered  [ ] recovery-failed             ▕
+ [▤] │  [ ] stopped-outside (außerhalb von Qatlas Host ▐
+  ⚙  │  [ ] stacks-held (neue Stacks angehalten)       ▐
+     │  [ ] update-available  [ ] patch-available      ▐
+     │  [ ] not-ready  [ ] ready  [ ] check-failed     ▐
+     │  [ ] resource-limit-near (Container nahe an eine▐
+     │  [ ] recurring-failure (wiederkehrend)          ▐
+     │  [ ] proposal-submitted (Vorschlag)             ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Leertaste hakt an. Nichts angehakt heißt alle    ▐
+     │außer proposal-submitted                         ▐
+     │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
   ◎  │  Open the vault of the old server                                        
   ▣  │                                                                          
  [◈] │The vault comes back locked with its old passphrase. Qatlas Host hands it 
   ◷  │to the command only and never keeps it.                                   
   ▦  │                                                                          
-  ◌  │                    ╔═══════════════════════════════════════════════════╗ 
-  ▤  │> Open with         ║ passphrase                                      ▾ ║ 
-  ⚙  │                    ╚═══════════════════════════════════════════════════╝ 
-     │                    the recovery key is the one you saved when the vault  
-     │                    was made                                              
-     │                    ╭───────────────────────────────────────────────────╮ 
-     │  Passphrase or key │ empty                                             │ 
-     │                    ╰───────────────────────────────────────────────────╯ 
-     │                                                                          
+  ◌  │Open with                                                                 
+  ▤  │ passphrase                                                            ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │the recovery key is the one you saved when the vault was made             
+     │Passphrase or key                                                         
+     │ empty                                                                    
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

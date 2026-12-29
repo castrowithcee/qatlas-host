@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen     ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Schritt 4 von 18: Alter Server ist aus                                  
   ▣  │  Zwei Server mit denselben Stacks, VPN-Schlüsseln und SSH-Schlüsseln     
  [◈] │  stören einander. Schalte den alten aus, bevor du weitermachst.          
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:00

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Vorschläge (4)                              
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ abbrechen • ja, ausführen                               Aktionen • Hilfe 
+ [◉] │ ⊗ abbrechen  ja, ausführen                           ↯ Aktionen  ⍰ Hilfe 
   ◎  │  ⚠ 2 Vorschläge nacheinander freigeben?                                  
   ▣  │                                                                          
   ◈  │  Jeder wird als root in der gezeigten Reihenfolge angewendet. Der erste  
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

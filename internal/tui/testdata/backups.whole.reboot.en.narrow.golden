@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
   ◎  │  Step 18 of 18: Restart the server as a test                             
   ▣  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ your   
  [◈] │  ║ ⚠ Restart the host? Every service and every stack stops for  ║ goes on
@@ -19,6 +19,6 @@
      │  ║                               > cancel <  [!yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

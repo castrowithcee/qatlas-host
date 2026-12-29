@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Settings › Areas                                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ show • zone • menu • reload • quit                        actions • help 
+  ◉  │ ✐ show  zone  menu  ⇄ reload  ✕ quit                   ↯ actions  ⍰ help 
   ◎  │╭─ Deployment ───────────────────────────────────────────────────────────╮
   ▣  ││ Deployment is hidden, but a deploy service that is set up keeps        │
   ◈  ││ deploying on its schedule, and nothing is removed.                     │
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

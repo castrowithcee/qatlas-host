@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Security            │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             │   Display name │ empty                                                                    │ 
-  ▸ ◷ Monitoring          │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▣ Security            │ Display name                                                                                
+  ▸ ◈ Backups             │ empty                                                                                       
+  ▸ ◷ Monitoring          │──────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▦ Software            │Proposals                                                                                    
-  ▸ ◌ Network             │                  ╔════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │ > Free proposals ║ off                                                                  ▾ ║ 
-  ▾ ⚙ Settings            │                  ╚════════════════════════════════════════════════════════════════════════╝ 
-        General           │                  agents may propose commands that Qatlas Host does not check and cannot     
-       [Host]             │                  undo                                                                       
+  ▸ ◌ Network             │ Free proposals                                                                              
+  ▸ ▤ Deployment          │ off                                                                                      ▾  
+  ▾ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        General           │ agents may propose commands that Qatlas Host does not check and cannot undo                 
+       [Host]             │                                                                                             
         Schedule          │                                                                                             
         Host channels     │                                                                                             
         Storage           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

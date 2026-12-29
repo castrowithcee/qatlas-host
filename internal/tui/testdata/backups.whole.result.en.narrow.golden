@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ next step • do it again • menu • reload • quit • back     actions • help 
+  ◉  │ next step  ⇄ do it again  menu  ⇄ reload  back         ↯ actions  ⍰ help 
   ◎  │  Step 5 of 18: Package sources and packages                              
   ▣  │  Installs the packages you had chosen on the old server, with their own  
  [◈] │  sources.                                                                
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │  no package source of this server offers it                              
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

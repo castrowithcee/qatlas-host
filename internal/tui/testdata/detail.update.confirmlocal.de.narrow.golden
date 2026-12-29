@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
   ◷  │  bleiben unverändert.                                                    
   ▦  │  ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
-  ◌  │  ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║══════╗▐
- [▤] │●>║                                                              ║tisch ║▐
-  ⚙  │  ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║══════╝▐
-     │  ║ Regeln. Die Regeln wirken beim nächsten Update.              ║ster,  ▐
-     │  ║ update.mode: "automatic" -> "manual"                         ║       ▐
-     │  ║                                                              ║──────╮▐
-     │  ║                             > abbrechen <  [ ja, ausführen ] ║    ▾ │▕
-     │  ╚══════════════════════════════════════════════════════════════╝──────╯▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Major-Sprung            │ direct                                   ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Beobachtung (Minuten)   │ 15                                         │▕
-     │                           ╰────────────────────────────────────────────╯▕
+  ◌  │●M║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║       ▐
+ [▤] │ m║                                                              ║atisch ▐
+  ⚙  │━━║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║━━━━━━━▐
+     │ a║ Regeln. Die Regeln wirken beim nächsten Update.              ║rderung▐
+     │ O║ update.mode: "automatic" -> "manual"                         ║       ▕
+     │ p║                                                              ║     ▾ ▕
+     │──║                             > abbrechen <  [ ja, ausführen ] ║───────▕
+     │ M╚══════════════════════════════════════════════════════════════╝       ▕
+     │ direct                                                                ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

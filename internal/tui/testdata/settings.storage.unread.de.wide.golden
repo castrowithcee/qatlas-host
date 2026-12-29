@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ aufräumen • Details • Menü • Neu laden • Beenden • Zurück                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ aufräumen  Details  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                                   │
   ▸ ◈ Backups             ││     Deploy rootless:alice: keine Verbindung zum Dienst: not running. Seine Speicher       │
@@ -19,6 +19,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

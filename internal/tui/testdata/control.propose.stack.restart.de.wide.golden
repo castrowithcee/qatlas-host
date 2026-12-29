@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Vorschlag: Stack neu starten                                                               
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Schlägt vor, alle Container eines Stacks neu zu starten. Auf dem Host geschieht nichts, bis  
   ▸ ◷ Überwachung         │dort ein Admin den Vorschlag freigibt.                                                       
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Stack            ║ shop, gestört                                                       ▾ ║ 
-    ⌖[Leitstelle]         │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │                   Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht       
-                          │                   system ist.                                                               
-                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-                          │  Grund (optional) │ leer                                                                  │ 
-                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │Stack                                                                                        
+  ▸ ▤ Deployment          │ shop, gestört                                                                            ▾  
+    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht system ist.              
+                          │Grund (optional)                                                                             
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

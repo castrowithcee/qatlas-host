@@ -23,10 +23,10 @@ Then each row in turn is checked, committed on its own, pushed where the folder 
 - A stack that fails is taken back as always, and the rest goes on.
 - After a push that fails, the rest of that folder does not start. Other folders go on.
 - A row that changed since it was ticked does not start.
-- {enter} opens the log of the marked stack in Runs. {back} closes the view, the work goes on. {commit} on the page or the mark in the header leads back to it.
+- {enter} opens the log of the marked stack in Runs. {back} closes the view, the work goes on. {commit} on the page or the mark among the states leads back to it.
 
 At the end each stack says succeeded, rolled back, not ready, failed, committed without a run, or not started, with the reason. What did not start and is still ready stays ticked. If the view is closed by then, a message says how it ended, and {showlog} opens the result.
 
-The page also opens from the mark "uncommitted" in the header, with {changes} on the row of a stack, which is then ticked, and with the answer {showchanges} after a refusal.
+The page also opens from the mark "uncommitted" among the states, with {changes} on the row of a stack, which is then ticked, and with the answer {showchanges} after a refusal.
 
 Details: `qhost help sources`, `man qhost-source-rollout`.

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                            ⠋ Lauf web-shop 0:42  ● nicht committet
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Suchen • Zeilen umbrechen • Zeilennummern • Menü • Neu laden • Zurück      Aktionen • Hilfe 
-  ▸ ◎ Host                │  demo-stack/.env                                                                            
-  ▸ ▣ Sicherheit          │  diff --git a/demo-stack/.env b/demo-stack/.env                                             
-  ▸ ◈ Backups             │  index 1111111..2222222 100644                                                              
-  ▸ ◷ Überwachung         │  --- a/demo-stack/.env                                                                      
-  ▸ ▦ Software            │  +++ b/demo-stack/.env                                                                      
-  ▸ ◌ Netzwerk            │  @@ -1 +1 @@                                                                                
-  ▾ ▤ Deployment          │  -APP_VERSION=1.4.2                                                                         
-       [Stacks]           │  +APP_VERSION=1.5.0                                                                         
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ ⌕ Suchen  ≣ Zeilen umbrechen  Zeilennummern  Menü  ⇄ Neu laden  Zurück  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  demo-stack/.env                                                                            
+  ▸ ▣ Sicherheit         ▐│  diff --git a/demo-stack/.env b/demo-stack/.env                                             
+  ▸ ◈ Backups            ▐│  index 1111111..2222222 100644                                                              
+  ▸ ◷ Überwachung        ▐│  --- a/demo-stack/.env                                                                      
+  ▸ ▦ Software           ▐│  +++ b/demo-stack/.env                                                                      
+  ▸ ◌ Netzwerk           ▐│  @@ -1 +1 @@                                                                                
+  ▾ ▤ Deployment         ▐│  -APP_VERSION=1.4.2                                                                         
+       [Stacks]          ▐│  +APP_VERSION=1.5.0                                                                         
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │[ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeilennummern aus ]                  Zeilen 1-7 von 7
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                 ⠋ Lauf web-shop 0:42  ● nicht committet

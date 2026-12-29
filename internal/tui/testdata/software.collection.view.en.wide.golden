@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ install • menu • reload • quit • back                                        actions • help 
+  ▸ ◉ Overview            │ install  menu  ⇄ reload  ✕ quit  back                                     ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭─ Web host ────────────────────────────────────────────────────────────── partly present ─╮ 
   ▸ ▣ Security            ││ Docker, a reverse proxy of your choice (Traefik or Caddy) and fail2ban in one go, in     │ 
   ▸ ◈ Backups             ││ this order. Tools that are already there are taken over, not replaced.                   │ 
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

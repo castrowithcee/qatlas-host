@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ close                                                     actions • help 
+  ◉  │ ⊗ close                                                ↯ actions  ⍰ help 
  [◎] │  Token for the control station office                                    
   ▣  │                                                                          
   ◈  │  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9z 
@@ -19,6 +19,6 @@
      │  of the station, and SSH refuses it after the end time. The station      
      │  checks the host key in the token and then swaps the single-use key for  
      │  its own.                                                                
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

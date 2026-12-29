@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  Set a secret                                                                               
   ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│        ╔══════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring         ▐│> Name  ║ SERVICE_TOKEN_                                                                   ║ 
-  ▸ ▦ Software           ▐│        ╚══════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network            ▐│ ╔═ Quit ═══════════════════════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment         ▐│ ║ ⚠ Quit anyway?                                               ║──────────────────────────╮ 
-        Stacks           ▐│ ║                                                              ║                          │ 
-         [Overview]      ▐│ ║ Quitting now loses or breaks off what is listed.             ║──────────────────────────╯ 
+  ▸ ◈ Backups            ▐│Name                                                                                         
+  ▸ ◷ Monitoring         ▐│ SERVICE_TOKEN_                                                                              
+  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network            ▐│l╔═ Quit ═══════════════════════════════════════════════════ × ═╗                            
+  ▾ ▤ Deployment         ▐│V║ ⚠ Quit anyway?                                               ║                            
+        Stacks           ▐│ ║                                                              ║                            
+         [Overview]      ▐│─║ Quitting now loses or breaks off what is listed.             ║─────────────────────────── 
           Update rules   ▐│ ║ The open form has changes that are not saved. They are lost. ║                            
           Backup         ▐│ ║                                                              ║                            
           Compose        ▐│ ║                                           > Stay <  [!Quit ] ║                            
           Check          ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Changes          ▐│                                                                                             
-        Runs             ▐│                                                                                             
-        Containers       ▐│                                                                                             
-        Proposals        ▐│                                                                                             
+        Changes          ▕│                                                                                             
+        Runs             ▕│                                                                                             
+        Containers       ▕│                                                                                             
+        Proposals        ▕│                                                                                             
         Credentials      ▕│                                                                                             
-        Maintenance wind…▕│                                                                                             
-        Notifications    ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

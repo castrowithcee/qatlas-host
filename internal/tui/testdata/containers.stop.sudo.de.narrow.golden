@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
   ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
   ▣  │  ╔═ stop ═══════════════════════════════════════════════════ × ═╗─────── 
   ◈  │  ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
@@ -19,6 +19,6 @@
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

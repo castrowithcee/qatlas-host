@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group • way • show keys • menu • reload • quit • back                        actions • help 
-  ▸ ◎ Host                ││ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                 │▕
-  ▸ ▣ Security            ││ Memory                2.0 GiB / 8.0 GiB  25 %                                            │▕
-  ▸ ◈ Backups             ││ Swap                  0 B / 2.0 GiB  0 %                                                 │▕
-  ▸ ◷ Monitoring          ││ Alerts                2                                                                  │▕
-  ▸ ▦ Software            ││ Last backup           2026-10-28 03:05:00 ok                                             │▕
-  ▸ ◌ Network             ││ Open updates          7 (2 security), restart                                            │▕
-  ▸ ▤ Deployment          ││ Restart needed        yes                                                                │▕
-    ⌖[Control]            ││ Package list updated  2026-10-28 06:00:00                                                │▕
-  ▸ ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ File systems ───────────────────────────────────────────────────────────────────────────╮▐
-                          ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▐
+  ▸ ◉ Overview            │ group  way  ⌾ show keys  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
+  ▸ ◎ Host                ││ Swap                  0 B / 2.0 GiB  0 %                                                 │▕
+  ▸ ▣ Security            ││ Alerts                2                                                                  │▕
+  ▸ ◈ Backups             ││ Last backup           2026-10-28 03:05:00 ok                                             │▕
+  ▸ ◷ Monitoring          ││ Open updates          7 (2 security), restart                                            │▕
+  ▸ ▦ Software            ││ Restart needed        yes                                                                │▕
+  ▸ ◌ Network             ││ Package list updated  2026-10-28 06:00:00                                                │▕
+  ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ⌖[Control]            │╭─ File systems ───────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ⚙ Settings            ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Alerts: out of memory, last 24 h ───────────────────────────────────────────────────────╮▐
                           ││ 2026-10-28 03:40:00  worker                                                              │▐
@@ -42,3 +40,5 @@
                           ││ administrator of that host removes this station under Host > Control stations and        │▐
                           ││ invites it again with the role propose. Then pair again under Host > Control stations.   │▐
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

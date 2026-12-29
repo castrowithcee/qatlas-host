@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ╔═ Back to the state before ═══════════════════ × ═╗ ▐
   ║ ⚠ Set demo-stack back to the state before the    ║ ▐
   ║   update run 20261030T140200Z-0000000c?          ║ ▐
   ║                                                  ║ ▐
   ║ The stack is pinned afterwards, so no update or  ║ ▐
-  ║ window moves it on. Choose what happens to its   ║ ▐
+  ║ window moves it on. Choose what happens to its   ║ ▕
  [║ data.                                            ║╮▕
   ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║│▕
   ║ DB_VERSION: 16.2 -> 16.1                         ║│▕
@@ -19,6 +19,6 @@
   ║                                                  ║│▕
   ║                     > cancel <  [ version only ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
-     ││     Adds a dark theme.                        │▕
-     ││                                               │▕
-  »  ││     - faster start                            │▕
+  »  ││     Adds a dark theme.                        │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

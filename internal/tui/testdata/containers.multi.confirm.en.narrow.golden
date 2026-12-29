@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it                                       actions • help 
+  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
   ◎  │  ⚠ Move 2 projects into the source /srv/stacks-example, one after the    
   ▣  │    other?                                                                
   ◈  │                                                                          
@@ -35,6 +35,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

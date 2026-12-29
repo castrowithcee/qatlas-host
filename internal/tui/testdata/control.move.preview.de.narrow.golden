@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle                          ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Leitstelle                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Umzug starten • Menü • Neu laden • Beenden • Zurück     Aktionen • Hilfe 
+  ◉  │ Umzug starten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück  ↯ Aktionen  ⍰ Hilfe 
   ◎  │  2 Stacks vergleichen: web.example.org nach spare.example.org           ▐
   ▣  │                                                                         ▐
   ◈  │  Stacks                                                                 ▐
@@ -15,10 +15,10 @@
      │      Grundlage: die Spitzen der Stacks aus bis zu 7 Tagen, addiert, die ▐
      │      Summe liegt daher hoch                                             ▐
      │                                                                         ▐
-     │  Hinweise                                                               ▐
-     │    Der Bedarf an Arbeitsspeicher und CPU ist für web unbekannt.         ▐
-     │      Grundlage: keine Lastwerte dieser Stacks auf der Quelle            ▐
-     │    A rule of a later release.                                           ▐
-     │      Grundlage: something new                                           ▕
-     │                                                                         ▕
-  »  │  Was passt                                                              ▕
+     │  Hinweise                                                               ▕
+     │    Der Bedarf an Arbeitsspeicher und CPU ist für web unbekannt.         ▕
+     │      Grundlage: keine Lastwerte dieser Stacks auf der Quelle            ▕
+     │    A rule of a later release.                                           ▕
+  »  │      Grundlage: something new                                           ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

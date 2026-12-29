@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Updates                      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Alle unten aufgeführten Updates einspielen?                ║• Hilfe 
+  ◉  │  ║ ⚠ Alle unten aufgeführten Updates einspielen?                ║⍰ Hilfe 
  [◎] │╭─║                                                              ║───────╮
   ▣  ││ ║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║       │
   ◈  ││ ║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║ alten │
@@ -19,6 +19,6 @@
      │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
      │  ║                                                              ║        
      │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-  »  │                                                                          
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

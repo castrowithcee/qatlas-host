@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ add route • remove route • zone • menu • reload • quit                       actions • help 
+  ▸ ◉ Overview            │ + add route  remove route  zone  menu  ⇄ reload  ✕ quit                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││     ⚠ Not every route could be read.                                                      │
   ▸ ◈ Backups             ││     the stacks could not be read: no answer                                               │
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

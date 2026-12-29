@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Updates einspielen • Rezept • Einen Dienst neu starten • Zurück            Aktionen • Hilfe 
-  ▸ ◎ Host                ││ Zuletzt genutzter Weg                   -                                                │▕
-  ▸ ▣ Sicherheit          ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
-  ▸ ◈ Backups             ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
-  ▸ ◷ Überwachung         ││ Rolle                                   anfragen                                         │▕
-  ▸ ▦ Software            ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
-  ▸ ◌ Netzwerk            ││ Gruppe                                  -                                                │▕
-  ▸ ▤ Deployment          ││ Fingerabdruck des Host-Keys                                                              │▕
-    ⌖[Leitstelle]         ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
-  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▕
-                          ││ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu       │▕
+  ▸ ◉ Übersicht           │ ⇩ Updates einspielen  Rezept  ⇄ Einen Dienst neu starten  Zurück        ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host                ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
+  ▸ ▣ Sicherheit          ││ Rolle                                   anfragen                                         │▕
+  ▸ ◈ Backups             ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
+  ▸ ◷ Überwachung         ││ Gruppe                                  -                                                │▕
+  ▸ ▦ Software            ││ Fingerabdruck des Host-Keys                                                              │▕
+  ▸ ◌ Netzwerk            ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
+  ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+    ⌖[Leitstelle]         │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▕
+  ▸ ⚙ Einstellungen       ││ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu       │▕
                           ││ verwahren. Entferne diese Leitstelle nach dem Update auf jenem Host und lade sie dort    │▕
                           ││ neu ein.                                                                                 │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
@@ -21,8 +19,8 @@
                           ││                                                                                          │▕
                           ││ Schlüssel dieser Leitstelle, den der Admin des Hosts zum Einschalten einer Gruppe unter  │▕
                           ││ Host > Leitstellen > Berechtigungen eingibt:                                             │▕
-                          ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                       │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                       │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt.           │▐
                           ││                                                                                          │▐
@@ -42,3 +40,5 @@
                           ││ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                       │▐
                           ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

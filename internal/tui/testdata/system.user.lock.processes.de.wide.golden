@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  Benutzer sperren                                                                           
        [Benutzer]         │                                                                                             
         Gruppen           │Dieser Benutzer hat laufende Prozesse. Sperren lässt sie weiterlaufen, bis sie enden.        
         Ordner            │                                                                                             
-        Vorschläge        │                     ╔═════════════════════════════════════════════════════════════════════╗ 
-        Änderungen        │> Laufende Sitzungen ║ offen lassen                                                      ▾ ║ 
-        Protokoll         │                     ╚═════════════════════════════════════════════════════════════════════╝ 
-        Updates           │                     offen lassen oder nach dem Sperren alle Prozesse des Benutzers beenden: 
-        Leitstellen       │                     Das Beenden lässt sich nicht rückgängig machen                          
+        Vorschläge        │Laufende Sitzungen                                                                           
+        Änderungen        │ offen lassen                                                                             ▾  
+        Protokoll         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Updates           │offen lassen oder nach dem Sperren alle Prozesse des Benutzers beenden: Das Beenden lässt    
+        Leitstellen       │sich nicht rückgängig machen                                                                 
         Dienste           │                                                                                             
         Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

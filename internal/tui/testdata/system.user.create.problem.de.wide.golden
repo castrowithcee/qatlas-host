@@ -1,36 +1,34 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  Neuer Benutzer                                                                             
        [Benutzer]         │                                                                                             
         Gruppen           │Der Benutzer muss das Startpasswort beim ersten Login ändern.                                
         Ordner            │                                                                                             
-        Vorschläge        │                  ╔════════════════════════════════════════════════════════════════════════╗ 
-        Änderungen        │> Name            ║ cleo_                                                                  ║ 
-        Protokoll         │                  ╚════════════════════════════════════════════════════════════════════════╝ 
-        Updates           │                  Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                           
-        Leitstellen       │                  [!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen. Korrigiere   
-        Dienste           │                  das Feld.                                                                  
-        Profile           │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Sicherheit          │  Startpasswort   │ (eingegeben, verborgen)                                                │ 
-  ▸ ◈ Backups             │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◷ Überwachung         │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▦ Software            │  Wiederholen     │ (eingegeben, verborgen)                                                │ 
-  ▸ ◌ Netzwerk            │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▤ Deployment          │                  [!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.           
-  ▸ ⚙ Einstellungen       │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-                          │  Admin           │ nein                                                                 ▾ │ 
-                          │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-                          │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-                          │  Docker          │ nein                                                                 ▾ │ 
-                          │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-                          │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-                          │  Weitere Gruppen │  [ ] ada  [ ] backup-ops  [ ] ben  [ ] cleo  [ ] media                 │ 
-                          │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-                          │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-                          │  SSH-Schlüssel   │ leer                                                                   │ 
-                          │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+        Vorschläge        │Name                                                                                         
+        Änderungen        │ cleo_                                                                                       
+        Protokoll         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Updates           │Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                                             
+        Leitstellen       │[!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen. Korrigiere das Feld.           
+        Dienste           │Startpasswort                                                                                
+        Profile           │ (eingegeben, verborgen)                                                                     
+  ▸ ▣ Sicherheit          │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │Wiederholen                                                                                  
+  ▸ ◷ Überwachung         │ (eingegeben, verborgen)                                                                     
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │[!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.                             
+  ▸ ▤ Deployment          │Admin                                                                                        
+  ▸ ⚙ Einstellungen       │ nein                                                                                     ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Docker                                                                                       
+                          │ nein                                                                                     ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Weitere Gruppen                                                                              
+                          │  [ ] ada  [ ] backup-ops  [ ] ben  [ ] cleo  [ ] media                                      
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │SSH-Schlüssel                                                                                
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

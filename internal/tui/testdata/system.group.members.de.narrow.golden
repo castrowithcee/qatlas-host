@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3   Host › Gruppen                      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Gruppen                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Umschalten • verwerfen                                  Aktionen • Hilfe 
+  ◉  │ Umschalten  verwerfen                                ↯ Aktionen  ⍰ Hilfe 
  [◎] │  Mitglieder von media                                                    
   ▣  │                                                                          
   ◈  │Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist,  
   ◷  │kann weder hinzugefügt noch entfernt werden.                              
   ▦  │                                                                          
-  ◌  │              ╭─────────────────────────────────────────────────────────╮ 
-  ▤  │●  Hinzufügen │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root     │ 
-  ⚙  │              │ vorher: keine                                           │ 
-     │              ╰─────────────────────────────────────────────────────────╯ 
-     │              ╔═════════════════════════════════════════════════════════╗ 
-     │●> Entfernen  ║ >[x] cleo                                 vorher: keine ║ 
-     │              ╚═════════════════════════════════════════════════════════╝ 
-     │              Leertaste wählt einen Benutzer, auch mehrere auf einmal.    
-     │                                                                          
+  ◌  │●Hinzufügen                                                               
+  ▤  │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root       vorher: keine  
+  ⚙  │───────────────────────────────────────────────────────────────────────── 
+     │●Entfernen                                                                
+     │ >[x] cleo                                                 vorher: keine  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │ Leertaste wählt einen Benutzer, auch mehrere auf einmal.                 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │● 2 ungespeicherte Änderungen                 [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│ ╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗                           ▐
   ▸ ▣ Sicherheit         ▐│ ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                           ▐
   ▸ ◈ Backups            ▐│ ║   20261030T140200Z-0000000c zurücksetzen?                    ║                           ▐
   ▸ ◷ Überwachung        ▐│ ║                                                              ║                           ▐
   ▸ ▦ Software           ▐│ ║ Danach ist der Stack festgehalten, kein Update und kein      ║                           ▐
-  ▸ ◌ Netzwerk           ▐│ ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                           ▐
-  ▾ ▤ Deployment         ▐│╭║ geschieht.                                                   ║──────────────────────────╮▐
+  ▸ ◌ Netzwerk           ▐│ ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║                           ▕
+  ▾ ▤ Deployment         ▐│╭║ geschieht.                                                   ║──────────────────────────╮▕
         Stacks           ▐││║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                          │▕
          [Übersicht]     ▐││║ DB_VERSION: 16.2 -> 16.1                                     ║                          │▕
           Update-Regeln  ▐│╰║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║──────────────────────────╯▕
           Backup         ▐│╭║ verloren.                                                    ║──────────────────────────╮▕
           Compose        ▐││║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                          │▕
           Prüfung        ▐│╰║ migrierte Daten womöglich nicht.                             ║──────────────────────────╯▕
-        Änderungen       ▐│╭║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║──────────────────────────╮▕
-        Läufe            ▐││║ Version zurück.                                              ║                          │▕
-        Container        ▐││║                                                              ║                          │▕
-        Vorschläge       ▐││║                               > abbrechen <  [ nur Version ] ║                          │▕
+        Änderungen       ▕│╭║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║──────────────────────────╮▕
+        Läufe            ▕││║ Version zurück.                                              ║                          │▕
+        Container        ▕││║                                                              ║                          │▕
+        Vorschläge       ▕││║                               > abbrechen <  [ nur Version ] ║                          │▕
         Zugangsdaten     ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
-        Wartungsfenster  ▕││                                                                                          │▕
-        Benachrichtigung…▕││     - faster start                                                                       │▕
-  « Einklappen            ││     - fixes the upload limit                                                             │▕
+  « Einklappen            ││                                                                                          │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

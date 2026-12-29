@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
  [◎] │  Lock user                                                               
   ▣  │                                                                          
   ◈  │This user has running processes. Locking keeps them running until they    
   ◷  │end.                                                                      
   ▦  │                                                                          
-  ◌  │                   ╔════════════════════════════════════════════════════╗ 
-  ▤  │> Running sessions ║ keep them open                                   ▾ ║ 
-  ⚙  │                   ╚════════════════════════════════════════════════════╝ 
-     │                   keep them open, or end all processes of the user after 
-     │                   the lock: ending cannot be undone                      
-     │                                                                          
-     │                                                                          
+  ◌  │Running sessions                                                          
+  ▤  │ keep them open                                                        ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │keep them open, or end all processes of the user after the lock: ending   
+     │cannot be undone                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-                                                                               C  12%   R  83%⚠  D  96%✗  N ↓2.0K ↑100B 
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups            ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
-  ▸ ◷ Überwachung        ▐│  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
+  ▸ ◷ Überwachung        ▕│  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
   ▸ ▦ Software           ▕│  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
   ▸ ◌ Netzwerk           ▕│  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  1 Fehler              
   ▾ ▤ Deployment         ▕│  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                 
        [Stacks]          ▕│  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen           
-        Änderungen       ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+C  12%   R  83%⚠  D  96%✗  N ↓2.0K ↑100B                                                            ⠋ Lauf web-shop 0:42

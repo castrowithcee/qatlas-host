@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ deploy • update • Änderungen    Aktionen • Hilfe 
+  ◉  │ ➤ deploy  ⇩ update           ↯ Aktionen  ⍰ Hilfe 
   ◎  │          STACK                    VERSION  VERFÜG
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
      │       ╭────────────────────────────────────────╮ 
      │       │ ✓ Gespeichert, noch nicht committet. + │ 
      │       │   committet den Ordner.                │ 
      │       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │       ╰────────────────────────────────────────╯ 
+─────┴──────────────────────────────────────────────────
+                 ⠋ Lauf web-shop 0:42  ● nicht committet

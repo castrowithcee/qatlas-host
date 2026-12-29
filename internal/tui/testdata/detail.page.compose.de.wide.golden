@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Update-Regeln • Backup • Compose • Prüfung • Zone • Menü • Zurück          Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ✐ Update-Regeln  Backup  Compose  Prüfung  Zone  Menü  Zurück           ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Compose-Dateien eines Stacks                                                               
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │   Dateien │ compose.yaml, compose.prod.yaml                                               │ 
-        Stacks            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │ Dateien                                                                                     
+  ▾ ▤ Deployment          │ compose.yaml, compose.prod.yaml                                                             
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
           Übersicht       │                                                                                             
           Update-Regeln   │                                                                                             
           Backup          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

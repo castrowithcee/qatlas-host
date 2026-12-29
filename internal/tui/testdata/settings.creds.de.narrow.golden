@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Zugangsdaten     ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │ hinzufügen • Zurück             Aktionen • Hilfe 
+  ◉  │ + hinzufügen  Zurück         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  NAME                GESPEICHERT                 
   ▣  │  ────────────────────────────────────            
   ◈  │> registry.docker.io  2026-10-30 09:00            
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

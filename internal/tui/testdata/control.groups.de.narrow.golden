@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe • Zurück                 Aktionen • Hilfe 
+  ◉  │ Gruppe  Zurück               ↯ Aktionen  ⍰ Hilfe 
   ◎  │      HOST                 ZUSTAND  SCHLÜSSELTAUSC
   ▣  │      ─────────────────────────────────────────── 
   ◈  │  ▾ ■ Customers (1)                               
@@ -13,8 +13,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
      │  Dieser Host stellt jedem Host der Liste alle 5  
      │  Minuten per SSH nur feste Lesefragen und ändert 
   »  │  von sich aus nichts.                            
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

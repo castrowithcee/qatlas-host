@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││     ⚠ Eine Engine des Hosts wurde nicht geprüft.                                          │
   ▸ ◈ Backups             ││     Engine rootless:bob: its deploy service is not running.                               │
@@ -25,6 +25,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                        ↯ actions  ⍰ help 
   ◎  │  Import a stack                                  
   ▣  │                                                  
   ◈  │A stack is set up here from the archive that      
@@ -9,16 +9,16 @@
   ◌  │import would do. Nothing is changed before you    
  [▤] │confirm.                                          
   ⚙  │                                                  
-     │             ╔══════════════════════════════════╗ 
-     │> File       ║ _                                ║ 
-     │             ╚══════════════════════════════════╝ 
-     │             Absolute path of the archive, a file 
-     │             that ends in .tar.age.               
-     │             ╭──────────────────────────────────╮ 
-     │  Passphrase │ empty                            │ 
-     │             ╰──────────────────────────────────╯ 
-     │             ╭──────────────────────────────────╮ 
-     │  Folder     │ empty                            │ 
-     │             ╰──────────────────────────────────╯ 
-     │                                                  
+     │File                                             ▐
+     │ _                                               ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Absolute path of the archive, a file that ends in▐
+     │.tar.age.                                        ▐
+     │Passphrase                                       ▐
+     │ empty                                           ▐
+     │─────────────────────────────────────────────────▕
+     │                                                 ▕
+     │                                                 ▕
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                                        

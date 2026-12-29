@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log • update • Zurück           Aktionen • Hilfe 
+  ◉  │ Log  ⇩ update  Zurück        ↯ Aktionen  ⍰ Hilfe 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  Modus    automatisch                           ▐
@@ -21,8 +21,8 @@
      ││ Datei: /var/lib/qhost/join/demo-stack.yaml    │▐
      ││ Um den Beitritt stattdessen in der Compose-   │▐
      ││ Datei zu halten, diese Zeilen dort einfügen:  │▐
-     ││   services:                                   │▐
-     ││     app:                                      │▐
+     ││   services:                                   │▕
+     ││     app:                                      │▕
      ││       networks:                               │▕
      ││         - qhost-proxy-demo-stack              │▕
      │╰───────────────────────────────────────────────╯▕
@@ -42,6 +42,6 @@
      ││ API_SIGNING_KEY                               │▕
      ││ DB_PASSWORD                                   │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Webhooks ────────────────────────────────────╮▕
-     ││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
-  »  ││ ihn unter Deployment > Webhooks ein.          │▕
+  »  │╭─ Webhooks ────────────────────────────────────╮▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

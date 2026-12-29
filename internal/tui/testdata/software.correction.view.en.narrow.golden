@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Software › Recipes                   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ correct • settings • remove • menu • reload • back        actions • help 
+  ◉  │ correct  ✐ settings  remove  menu  ⇄ reload  back      ↯ actions  ⍰ help 
   ◎  │╭─ Test tool ───────────────────────────────────────────────────────────╮ 
   ▣  ││ Installs one test package. Only for tests.                            │ 
   ◈  ││                                                                       │ 
@@ -19,6 +19,6 @@
      ││ Greeting (greeting): hi                                               │ 
      ││ Mode (mode): loud                                                     │ 
      ││ Token (token): secret, kept in the vault and never shown              │ 
-     │╰───────────────────────────────────────────────────────────────────────╯ 
-     │                                                                          
-  »  │                                                                          
+  »  │╰───────────────────────────────────────────────────────────────────────╯ 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

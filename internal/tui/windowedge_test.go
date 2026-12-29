@@ -16,22 +16,20 @@ func windowModel(t *testing.T, lang i18n.Lang, w control.WindowResult, width int
 	return newTestModel(t, lang, b, width, goldenRows)
 }
 
-func headerOf(m *Model) string { return strings.SplitN(m.render(), "\n", 2)[0] }
-
 func TestHeaderMarksOnlyAnOpenWindow(t *testing.T) {
 	closed := windowModel(t, i18n.English, control.WindowResult{NextOpening: at(31, 3, 0)}, wideWidth)
-	if h := headerOf(closed); strings.Contains(h, "Maintenance") || strings.Contains(h, "window") {
+	if h := statusLine(closed); strings.Contains(h, "Maintenance") || strings.Contains(h, "window") {
 		t.Errorf("a closed window shows a mark: %q", h)
 	}
 	open := control.WindowResult{Open: true, OpenUntil: at(30, 16, 0), NextOpening: at(31, 3, 0)}
-	if h := headerOf(windowModel(t, i18n.English, open, wideWidth)); !strings.Contains(h, "Maintenance active") {
+	if h := statusLine(windowModel(t, i18n.English, open, wideWidth)); !strings.Contains(h, "Maintenance active") {
 		t.Errorf("an open window shows no mark: %q", h)
 	}
-	if h := headerOf(windowModel(t, i18n.German, open, wideWidth)); !strings.Contains(h, "Wartung aktiv") {
+	if h := statusLine(windowModel(t, i18n.German, open, wideWidth)); !strings.Contains(h, "Wartung aktiv") {
 		t.Errorf("an open window shows no German mark: %q", h)
 	}
-	if h := headerOf(windowModel(t, i18n.English, open, minWidth+30)); !strings.Contains(h, "Maintenance") {
-		t.Errorf("the narrow header lost the mark: %q", h)
+	if h := statusLine(windowModel(t, i18n.English, open, minWidth+30)); !strings.Contains(h, "Maintenance") {
+		t.Errorf("the narrow status bar lost the mark: %q", h)
 	}
 }
 

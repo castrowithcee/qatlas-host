@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-> ▸ ◉ Overview            │ run all proposals • install fail2ban • clear suspicion • compare programs    actions • help 
+> ▸ ◉ Overview            │ run all proposals  install fail2ban  clear suspicion  compare programs    ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▾ ▣ Security            ││     ⚠ The last comparison of the program files is incomplete.                             │
         Assessment        ││     Run of 2026-10-27 03:10: some programs could not be read.                             │
@@ -28,8 +28,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  Automatic reaction: off.                                                                   
                           │                                                                                             
                           │  BREAK-IN SUSPECTED deploy: 203.0.113.9 (14 failed logins before, banned by fail2ban)       
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
   « Collapse              │  cron jobs every few minutes and compares the program files once a day.                     
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

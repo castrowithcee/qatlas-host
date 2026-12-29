@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Software › Routes                    ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Routes                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ add route • remove route • zone • menu • reload • quit    actions • help 
+  ◉  │ + add route  remove route  zone  menu  ⇄ reload        ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││     ⚠ Not every route could be read.                                   │
   ◈  ││     the stacks could not be read: no answer                            │
@@ -19,6 +19,6 @@
      │  Routes from labels come from the stacks and containers themselves, and  
      │  Qatlas Host leaves them alone.                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

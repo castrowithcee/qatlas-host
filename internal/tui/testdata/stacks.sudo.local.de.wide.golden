@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  ⚠ Das Repository /srv/repo-example als lokalen Stack-Ordner übernehmen?                    
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

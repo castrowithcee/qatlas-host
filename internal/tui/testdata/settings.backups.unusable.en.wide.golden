@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu • reload • quit • back                                                  actions • help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││   ▾ ✗ The backup switch of this host cannot be used.                                      │
-  ▸ ◈ Backups             ││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. The  │
-  ▸ ◷ Monitoring          ││     file is left as it is. Fix it or move it aside.                                       │
-  ▸ ▦ Software            ││     [ reload (R) ]                                                                        │
-  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment          │╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-        Stacks            ││ The choice cannot be changed here.                                                        │
-        Changes           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-       [Backups]          │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security           ▐││   ▾ ✗ The backup switch of this host cannot be used.                                      │
+  ▸ ◈ Backups            ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. The  │
+  ▸ ◷ Monitoring         ▐││     file is left as it is. Fix it or move it aside.                                       │
+  ▸ ▦ Software           ▐││     [ reload (R) ]                                                                        │
+  ▸ ◌ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ▤ Deployment         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+        Stacks           ▐││ The choice cannot be changed here.                                                        │
+        Changes          ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+       [Backups]         ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

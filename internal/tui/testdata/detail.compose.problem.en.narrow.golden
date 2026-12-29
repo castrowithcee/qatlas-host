@@ -1,19 +1,17 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose        ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ edit • discard                                            actions • help 
+  ◉  │ edit  discard                                          ↯ actions  ⍰ help 
   ◎  │  Compose files of a stack                                                
   ▣  │                                                                          
   ◈  │  Compose files of the stack demo-stack. Update rules, backup and check   
   ◷  │  stay as they are.                                                       
   ▦  │                                                                          
-  ◌  │         ╔══════════════════════════════════════════════════════════════╗ 
- [▤] │ > Files ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.y… ║ 
-  ⚙  │         ╚══════════════════════════════════════════════════════════════╝ 
-     │         in merge order, relative to the stack folder. Empty uses the     
-     │         files Compose finds itself                                       
-     │         [!] A stack has at most 16 compose files. Correct the field.     
-     │                                                                          
-     │                                                                          
+  ◌  │ Files                                                                    
+ [▤] │ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, compos…  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │ in merge order, relative to the stack folder. Empty uses the files       
+     │ Compose finds itself                                                     
+     │ [!] A stack has at most 16 compose files. Correct the field.             
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

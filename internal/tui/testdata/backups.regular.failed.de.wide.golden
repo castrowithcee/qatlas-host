@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ einschalten • durchsuchen • zurückholen • Stack zurückholen • Zurück       Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ einschalten  durchsuchen  zurückholen  Stack zurückholen  Zurück        ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││   ▾ ✗ Das letzte Backup ist gescheitert.                                                  │
   ▾ ◈ Backups             ││     Letzter Lauf: fehlgeschlagen um 2026-03-04 10:00 nach 31s im Schritt backup           │
@@ -31,10 +31,10 @@
                           │                                                                                             
                           │  Stände, wie der letzte Lauf sie sah, um 2026-03-04 01:00                                   
                           │  Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12 monatliche  
-                          │  Stände) ändern sich mit: sudo qhost backup settings --help.                                
                           │  STAND     ZEIT              GRÖßE     NEUE DATEN                                           
                           │  ────────────────────────────────────────────────                                           
                           │> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                            
                           │  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                              
-                          │  c9d0e1f2  2026-03-02 01:00  -         -                                                    
-  « Einklappen            │                                                                                             
+  « Einklappen            │  c9d0e1f2  2026-03-02 01:00  -         -                                                    
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:00

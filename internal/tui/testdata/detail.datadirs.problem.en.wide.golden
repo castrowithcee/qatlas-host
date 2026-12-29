@@ -1,21 +1,21 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Create data directories                                                                    
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Missing below /srv/stacks/demo-stack:                                                      
   ▸ ◷ Monitoring          │    data/db                                                                                  
   ▸ ▦ Software            │    data/files                                                                               
   ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │        ╔══════════════════════════════════════════════════════════════════════════════════╗ 
-        Stacks            │> Owner ║ 1000:10x_                                                                        ║ 
-         [Overview]       │        ╚══════════════════════════════════════════════════════════════════════════════════╝ 
-          Update rules    │        UID:GID of the user the container runs as, for example 1000:1000                     
-          Backup          │        [!] The owner must be UID:GID with decimal numbers, for example 1000:1000. Correct   
-          Compose         │        the field.                                                                           
-          Check           │        ╭──────────────────────────────────────────────────────────────────────────────────╮ 
-        Changes           │  Mode  │ 0750                                                                             │ 
-        Runs              │        ╰──────────────────────────────────────────────────────────────────────────────────╯ 
+  ▾ ▤ Deployment          │Owner                                                                                        
+        Stacks            │ 1000:10x_                                                                                   
+         [Overview]       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Update rules    │UID:GID of the user the container runs as, for example 1000:1000                             
+          Backup          │[!] The owner must be UID:GID with decimal numbers, for example 1000:1000. Correct the       
+          Compose         │field.                                                                                       
+          Check           │Mode                                                                                         
+        Changes           │ 0750                                                                                        
+        Runs              │──────────────────────────────────────────────────────────────────────────────────────────── 
         Containers        │                                                                                             
         Proposals         │                                                                                             
         Credentials       │                                                                                             
@@ -25,6 +25,6 @@
         Backups           │                                                                                             
         Limits            │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

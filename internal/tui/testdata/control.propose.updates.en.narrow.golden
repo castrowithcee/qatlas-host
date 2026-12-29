@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                ↯ actions  ⍰ help 
   ◎  │  Propose to install updates                      
   ▣  │                                                  
   ◈  │Proposes to update the host when an administrator 
@@ -8,15 +8,13 @@
   ▦  │offered, because they only run directly and the   
   ◌  │host does not permit that.                        
   ▤  │                                                  
- [⌖] │                   ╔════════════════════════════╗ 
-  ⚙  │> Updates          ║ all updates              ▾ ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   The host is never restarted.   
-     │                   ╭────────────────────────────╮ 
-     │  Reason           │ empty                      │ 
-     │  (optional)       │                            │ 
-     │                   ╰────────────────────────────╯ 
-     │                                                  
+ [⌖] │Updates                                           
+  ⚙  │ all updates                                   ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │The host is never restarted.                      
+     │Reason (optional)                                 
+     │ empty                                            
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
+  ◉  │ ⊗ abbrechen  ja, ausführen   ↯ Aktionen  ⍰ Hilfe 
   ◎  │  ⚠ Den Klon /srv/clone-example mit der Adresse   
   ▣  │    ssh://git.example.test/ops/stacks.git         
   ◈  │    übernehmen?                                   
@@ -25,6 +25,6 @@
      │    Der Ordner wird in das systemd-Drop-in des    
      │    Dienstes eingetragen, der einmal neu startet. 
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

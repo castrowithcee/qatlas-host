@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"os"
-	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -1020,7 +1019,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		Width: m.width, Height: m.height, Product: tuiparts.ProductName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: kittui.NavSidebar, Sidebar: m.sidebar, ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.focus(), Input: m.input(),
 		Version: m.headerVersion(), Bar: tuiparts.Bar(m.pageButtons()), Footer: append(m.footerHints(), m.helpHint()),
-		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows,
+		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows, StatusBar: m.prefs.StatusBar,
 	}
 	if m.doctorConfirming() {
 		spec.Footer = nil // the question shows its own keys
@@ -1037,6 +1036,7 @@ func (m *Model) render() string {
 	if m.width < minWidth || m.height < minHeight {
 		return m.styles.Paint(m.resizeView(), m.width, m.height)
 	}
+	m.styles = tuiparts.WithIcons(m.styles, m.prefs)
 	spec := m.frameSpec()
 	room := m.frame().Workspace(spec)
 	spec.Workspace = m.workspace(room.Width, room.Height)
@@ -1052,7 +1052,7 @@ func (m *Model) render() string {
 		targets, m.mouseParts = append(targets, pt...), parts
 	}
 	m.setMouse(targets)
-	return m.styles.Paint(view, m.width, m.height)
+	return tuiparts.PlaceIcons(m.prefs, m.styles, m.styles.Paint(view, m.width, m.height), m.width)
 }
 
 // filteringLogView is the log view whose period form is open, nil when none is.
@@ -1064,19 +1064,6 @@ func (m *Model) filteringLogView() *kittui.LogView {
 		return m.log.view.LogView
 	}
 	return nil
-}
-
-func (m *Model) resizeView() string {
-	t := m.text
-	lines := []string{
-		m.styles.Render(kittui.StyleTitle, t.Lookup(kittui.TextResizeTitle)),
-		t.Lookup(kittui.TextResizeNeed, minWidth, minHeight),
-		t.Lookup(kittui.TextResizeHave, m.width, m.height),
-	}
-	for i, l := range lines {
-		lines[i] = kittui.Clip(l, m.width)
-	}
-	return strings.Join(lines[:min(len(lines), m.height)], "\n")
 }
 
 // workspace draws the content of the active area in width by height cells.

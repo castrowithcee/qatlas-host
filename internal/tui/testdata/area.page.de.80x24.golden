@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Einstellungen › Bereiche                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ einblenden • Zone • Menü • Neu laden • Beenden          Aktionen • Hilfe 
+  ◉  │ ✐ einblenden  Zone  Menü  ⇄ Neu laden  ✕ Beenden     ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭─ Deployment ───────────────────────────────────────────────────────────╮
   ▣  ││ Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst     │
   ◈  ││ deployt weiter im Zeitplan, und nichts wird entfernt.                  │
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

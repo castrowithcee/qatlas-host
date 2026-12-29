@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ abbrechen • weiter                                      Aktionen • Hilfe 
+  ◉  │ ⊗ abbrechen  weiter                                  ↯ Aktionen  ⍰ Hilfe 
   ◎  │  ⚠ Den Stack shop von diesem Host entfernen, nachdem er an host-b        
   ▣  │    übergeben wurde? Lies unten die ganze Wirkung.                        
   ◈  │                                                                          
@@ -19,6 +19,6 @@
      │  Stays:                                                                  
      │    port 8080/tcp stays open in the firewall unless you have it closed    
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

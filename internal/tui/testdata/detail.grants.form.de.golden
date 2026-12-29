@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Aktion freigeben                                                        
   ▣  │                                                                          
-  ◈  │              ╔═════════════════════════════════════════════════════════╗ 
-  ◷  │> Wer         ║ ada                                                   ▾ ║ 
-  ▦  │              ╚═════════════════════════════════════════════════════════╝ 
-  ◌  │              Ein Benutzer mit Zugang zu Qatlas Host oder eine Leitstelle 
- [▤] │              mit der Rolle anfragen.                                     
-  ⚙  │              ╭─────────────────────────────────────────────────────────╮ 
-     │  Aktion      │ Stack neu starten                                     ▾ │ 
-     │              ╰─────────────────────────────────────────────────────────╯ 
-     │              ╭─────────────────────────────────────────────────────────╮ 
-     │  Letzter Tag │ leer                                                    │ 
-     │              ╰─────────────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
+  ◈  │Wer                                                                       
+  ◷  │ ada                                                                   ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │Ein Benutzer mit Zugang zu Qatlas Host oder eine Leitstelle mit der Rolle 
+ [▤] │anfragen.                                                                 
+  ⚙  │Aktion                                                                    
+     │ Stack neu starten                                                     ▾  
+     │───────────────────────────────────────────────────────────────────────── 
+     │Letzter Tag                                                               
+     │ leer                                                                     
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

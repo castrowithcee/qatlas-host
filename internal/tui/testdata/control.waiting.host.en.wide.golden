@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group • way • menu • reload • quit • back                                    actions • help 
+  ▸ ◉ Overview            │ group  way  menu  ⇄ reload  ✕ quit  back                                  ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ⚠ This control station waits for the admission.                                       │
   ▸ ◈ Backups             ││     This host came with the list of another control station and has not let this one in   │
@@ -29,6 +29,6 @@
                           ││ Host key fingerprint                                                                     │ 
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-Qatlas Host  v1.2.3   Stacks         ⠋ Run web-shop 0:42
+Qatlas Host  v1.2.3   Deployment › Stacks               
 ─────┬──────────────────────────────────────────────────
-  O  │ deploy • update • pause           actions • help 
+  O  │ deploy  update  pause              actions  help 
   H  │      STACK        CURRENT  AVAILABLE  STATE  FIND
   S  │      ─────────────────────────────────────────── 
   B  │> [ ] demo-stack   1.4.2    1.5.0      depl…  1 … 
@@ -9,6 +9,6 @@ Qatlas Host  v1.2.3   Stacks         ⠋ Run web-shop 0:42
   N  │  [ ] photo-album  2.0.1    error      roll…  1 … 
  [D] │  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  no… 
   S  │  [ ] wiki         1.41.0   unchecked  pinn…  2 … 
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

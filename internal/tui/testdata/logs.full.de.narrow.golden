@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Überwachung › Logs                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Überwachung › Logs                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Filter • nächste Seite • Suchen • Zusammenfassung       Aktionen • Hilfe 
+  ◉  │ Filter  nächste Seite  ⌕ Suchen  Zusammenfassung     ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere:
   ▣  │  alle, seit: 24h, bis: jetzt, Text: -.                                   
   ◈  │  Gelesen mit: sudo qhost logs --full --service=demo-failing.service --   
@@ -19,6 +19,6 @@
      ││ einem Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das    │
      ││ Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es  │
      ││ antwortete nicht rechtzeitig) oder start-limit-hit (es scheiterte      │
-     ││ wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im  │
-     ││ Log des Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status     │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │  Settings of the channel                                                                    
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │              ╭────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Webhook URL │ (entered, hidden)                                                          │ 
-  ▸ ▦ Software            │              ╰────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │ ╔═ Add a notification channel ═════════════════════════════ × ═╗══════════════════════════╗ 
-  ▾ ▤ Deployment          │>║ ⚠ Add the channel deploy-hook (webhook)?                     ║                          ║ 
-        Stacks            │ ║                                                              ║══════════════════════════╝ 
-        Changes           │ ║ The service stores the secret parts and never shows them     ║                            
-        Runs              │ ║ again.                                                       ║──────────────────────────╮ 
-        Containers        │ ║                                                              ║                        ▾ │ 
-        Proposals         │ ║                                   > cancel <  [ yes, do it ] ║──────────────────────────╯ 
-        Credentials       │ ╚══════════════════════════════════════════════════════════════╝                            
-        Maintenance wind… │                                                                                             
-       [Notifications]    │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  Settings of the channel                                                                    
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Webhook URL                                                                                  
+  ▸ ◷ Monitoring         ▐│ (entered, hidden)                                                                           
+  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network            ▐│S╔═ Add a notification channel ═════════════════════════════ × ═╗                            
+  ▾ ▤ Deployment         ▐│ ║ ⚠ Add the channel deploy-hook (webhook)?                     ║                            
+        Stacks           ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Changes          ▐│h║ The service stores the secret parts and never shows them     ║                            
+        Runs             ▐│S║ again.                                                       ║                            
+        Containers       ▐│ ║                                                              ║                         ▾  
+        Proposals        ▐│─║                                   > cancel <  [ yes, do it ] ║─────────────────────────── 
+        Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Maintenance wind…▐│                                                                                             
+       [Notifications]   ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

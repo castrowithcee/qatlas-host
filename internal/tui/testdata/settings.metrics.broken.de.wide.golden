@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Sicherheit          │               ╭───────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             │   Anzeigename │ leer                                                                      │ 
-  ▸ ◷ Überwachung         │               ╰───────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▣ Sicherheit          │ Anzeigename                                                                                 
+  ▸ ◈ Backups             │ leer                                                                                        
+  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▦ Software            │Vorschläge                                                                                   
-  ▸ ◌ Netzwerk            │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │   Freie Vorschläge │ aus                                                                ▾ │ 
-  ▾ ⚙ Einstellungen       │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │ Freie Vorschläge                                                                            
+  ▸ ▤ Deployment          │ aus                                                                                      ▾  
+  ▾ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
         Allgemein         │Verlauf der Auslastung                                                                       
-       [Host]             │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Zeitplan          │   Verlauf der Auslastung │ an                                                           ▾ │ 
-        Host-Kanäle       │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Speicher          │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Bereiche          │   Rohwerte behalten      │ 1d                                                             │ 
-                          │                          ╰────────────────────────────────────────────────────────────────╯ 
-                          │                          ╭────────────────────────────────────────────────────────────────╮ 
-                          │   Minuten behalten       │ 7d                                                             │ 
-                          │                          ╰────────────────────────────────────────────────────────────────╯ 
-                          │                          ╔════════════════════════════════════════════════════════════════╗ 
-                          │ > Stunden behalten       ║ 365d_                                                          ║ 
-                          │                          ╚════════════════════════════════════════════════════════════════╝ 
-                          │                          Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten     
+       [Host]             │ Verlauf der Auslastung                                                                      
+        Zeitplan          │ an                                                                                       ▾  
+        Host-Kanäle       │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Speicher          │ Rohwerte behalten                                                                           
+        Bereiche          │ 1d                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Minuten behalten                                                                            
+                          │ 7d                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Stunden behalten                                                                            
+                          │ 365d_                                                                                       
+                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │ Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten                              
                           │Container-Metriken                                                                           
-                          │                               ╭───────────────────────────────────────────────────────────╮ 
-                          │   Container-Metriken behalten │ the settings file /var/lib/qhost/container-metrics.json   │ 
-                          │                               │ of the container metrics cannot be used (invalid). Fix or │ 
-                          │                               │ remove the file; until then the hourly values are kept    │ 
-                          │                               │ for 1825 days (die Einstellungsdatei ist nicht nutzbar,   │ 
-                          │                               │ daher wird die Aufbewahrung hier nicht geändert)          │ 
-                          │                               ╰───────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+                          │ Container-Metriken behalten                                                                 
+                          │ the settings file /var/lib/qhost/container-metrics.json of the container metrics cannot be  
+                          │ used (invalid). Fix or remove the file; until then the hourly values are kept for 1825      
+                          │ days (die Einstellungsdatei ist nicht nutzbar, daher wird die Aufbewahrung hier nicht       
+                          │ geändert)                                                                                   
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  Modus    automatisch                                                   ▐
   ◷  │  ╔═ Freigabe entziehen ═════════════════════════════════════ × ═╗       ▐
   ▦  │  ║ ⚠ Die Freigabe von ada entziehen: Stack neu starten (demo-   ║       ▐
-  ◌  │  ║   stack)?                                                    ║       ▐
+  ◌  │  ║   stack)?                                                    ║       ▕
  [▤] │╭─║                                                              ║──────╮▕
   ⚙  ││ ║ Der Benutzer und jeder Agent unter seinem Konto brauchen     ║      │▕
      ││ ║ dafür wieder sudo.                                           ║      │▕
@@ -19,6 +19,6 @@
      ││   Quelle example/app                                                  │▕
      ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
      ││     Adds a dark theme.                                                │▕
-     ││                                                                       │▕
-     ││     - faster start                                                    │▕
-  »  ││     - fixes the upload limit                                          │▕
+  »  ││                                                                       │▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

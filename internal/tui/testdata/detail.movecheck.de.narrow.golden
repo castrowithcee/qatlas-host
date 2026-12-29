@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ schließen                       Aktionen • Hilfe 
+  ◉  │ ⊗ schließen                  ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Was nimmt der Umzug des Stacks demo-stack auf  ▐
   ▣  │  einen anderen Host mit, und was hält ihn auf?  ▐
   ◈  │                                                 ▐
@@ -29,9 +29,9 @@
      │      und binde sie in der Compose-Datei mit     ▐
      │      einem relativen Pfad wie ./data ein.       ▐
      │      Betrifft: db: /srv/db-data                 ▐
-     │                                                 ▐
-     │  Warnungen (1)                                  ▐
-     │  Der Umzug geht, aber das bleibt zurück oder    ▐
+     │                                                 ▕
+     │  Warnungen (1)                                  ▕
+     │  Der Umzug geht, aber das bleibt zurück oder    ▕
      │  braucht deine Aufmerksamkeit.                  ▕
      │    Ein Webhook ruft diesen Stack auf. Seine     ▕
      │    geheime Adresse gehört zu diesem Host, der   ▕
@@ -42,6 +42,6 @@
      │      wurde.                                     ▕
      │      Betrifft: hook-1                           ▕
      │                                                 ▕
-     │  Routen, die mitgehen (1)                       ▕
-     │    demo.example.org führt zum Dienst web        ▕
-  »  │                                                 ▕
+  »  │  Routen, die mitgehen (1)                       ▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

@@ -1,30 +1,28 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Import a stack                                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │A stack is set up here from the archive that 'export' wrote on another host. Qatlas Host     
   ▸ ◷ Monitoring          │reads the whole archive first and shows you what the import would do. Nothing is changed     
   ▸ ▦ Software            │before you confirm.                                                                          
   ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │             ╔═════════════════════════════════════════════════════════════════════════════╗ 
-       [Stacks]           │> File       ║ _                                                                           ║ 
-        Changes           │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
-        Runs              │             Absolute path of the archive, a file that ends in .tar.age.                     
-        Containers        │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-        Proposals         │  Passphrase │ empty                                                                       │ 
-        Credentials       │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-        Maintenance wind… │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-        Notifications     │  Into       │ a new stack folder of its own                                             ▾ │ 
-        Webhooks          │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-        Backups           │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-        Limits            │  Folder     │ empty                                                                       │ 
-  ▸ ⚙ Settings            │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-                          │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-                          │  Engine     │ automatic (as the archive says)                                           ▾ │ 
-                          │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▾ ▤ Deployment          │File                                                                                         
+       [Stacks]           │ _                                                                                           
+        Changes           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Runs              │Absolute path of the archive, a file that ends in .tar.age.                                  
+        Containers        │Passphrase                                                                                   
+        Proposals         │ empty                                                                                       
+        Credentials       │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Maintenance wind… │Into                                                                                         
+        Notifications     │ a new stack folder of its own                                                            ▾  
+        Webhooks          │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Backups           │Folder                                                                                       
+        Limits            │ empty                                                                                       
+  ▸ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Engine                                                                                       
+                          │ automatic (as the archive says)                                                          ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

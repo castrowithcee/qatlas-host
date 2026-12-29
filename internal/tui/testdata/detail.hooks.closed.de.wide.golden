@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch, Webhook                                                             ▐
@@ -53,12 +53,12 @@
                           ││   compose pull failed: registry unreachable                                              │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Deploy  geht                                                                             │▐
-                          ││   Compose starts the stack from compose.yaml                                             │▐
-                          ││ Update  geht, automatisch                                                                │▐
-                          ││   the maintenance window updates APP_VERSION by itself                                   │▐
+                          ││ Deploy  geht                                                                             │▕
+                          ││   Compose starts the stack from compose.yaml                                             │▕
+                          ││ Update  geht, automatisch                                                                │▕
+                          ││   the maintenance window updates APP_VERSION by itself                                   │▕
                           ││ Rollback mit Daten  geht                                                                 │▕
                           ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
-                          ││   the change                                                                             │▕
-                          ││ Backup  geht                                                                             │▕
-  « Einklappen            ││   a backup saves the data directories data/db                                            │▕
+  « Einklappen            ││   the change                                                                             │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

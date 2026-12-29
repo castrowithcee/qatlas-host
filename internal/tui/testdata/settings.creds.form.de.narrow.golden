@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Zugangsdaten     ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Zugangsdaten setzen                             
   ▣  │                                                  
-  ◈  │                   ╭────────────────────────────╮ 
-  ◷  │  Zugangsdaten     │ Registry-Login           ▾ │ 
-  ▦  │                   ╰────────────────────────────╯ 
-  ◌  │                   ╭────────────────────────────╮ 
- [▤] │  Registry-Host    │ Registry.Example.test:5000 │ 
-  ⚙  │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Registry-        │ alice                      │ 
-     │  Benutzer         │                            │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╔════════════════════════════╗ 
-     │> Token            ║ ••••••••••••••••••••••••_  ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   verborgen: das Registry-Token  
-     │                   oder das GitHub-Token          
-     │                                                  
+  ◈  │Zugangsdaten                                      
+  ◷  │ Registry-Login                                ▾  
+  ▦  │───────────────────────────────────────────────── 
+  ◌  │Registry-Host                                     
+ [▤] │ Registry.Example.test:5000                       
+  ⚙  │───────────────────────────────────────────────── 
+     │Registry-Benutzer                                 
+     │ alice                                            
+     │───────────────────────────────────────────────── 
+     │Token                                             
+     │ ••••••••••••••••••••••••_                        
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │verborgen: das Registry-Token oder das GitHub-    
+     │Token                                             
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

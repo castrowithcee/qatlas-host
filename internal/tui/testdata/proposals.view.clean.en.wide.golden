@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◉ Overview            │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  storage cleanup                                                                     p-0040 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  why proposed: disk is filling up                                                           
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

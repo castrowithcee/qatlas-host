@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ committen • Zurück              Aktionen • Hilfe 
+  ◉  │ committen  Zurück            ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
   ◈  ││       Änderungen.                              │
@@ -11,14 +11,14 @@
   ⚙  │╰────────────────────────────────────────────────╯
      │      STACK                DATEIEN  ZUSTAND       
      │      ──────────────────────────────────────────  
-     │  [ ] ▸ demo-stack         2        bereit        
-     │  [ ] ▸ mail-relay         1        bereit        
-     │  [ ] ▸ shop, shop-worker  1        bereit        
-     │> [ ] ▸ wiki               1        Lauf im Gang  
-     │  [ ] ▸ Andere Dateien     1        bereit        
+     │  [ ] ▸ demo-stack         2        bereit       ▐
+     │  [ ] ▸ mail-relay         1        bereit       ▐
+     │  [ ] ▸ shop, shop-worker  1        bereit       ▐
+     │> [ ] ▸ wiki               1        Lauf im Gang ▕
      │╭─ wiki ────────────────────────── Lauf im Gang ─╮
      ││ /srv/stacks-example                            │
      ││ invented detail of run-active                  │
      ││ N öffnet den Ordner. Dort lässt sich eine      │
-     ││ Änderung verwerfen und ein Konflikt lösen.     │
   »  │╰────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────
+             ⠋ Lauf web-shop 19:00:30  ● nicht committet

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log • update • Update to newest • back to before update • back               actions • help 
+  ▸ ◉ Overview            │ log  ⇩ update  ⇩ Update to newest  back to before update  back            ↯ actions  ⍰ help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  mode      automatic                                                                       ▐
@@ -19,8 +19,8 @@
         Containers        ││   source example/app                                                                     │▐
         Proposals         ││   ▾ 1.5.0  Spring release                                                                │▐
         Credentials       ││     Adds a dark theme.                                                                   │▐
-        Maintenance wind… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Notifications     │╭─ Major ──────────────────────────────────────────────────────────────────────────────────╮▐
+        Maintenance wind… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Notifications     │╭─ Major ──────────────────────────────────────────────────────────────────────────────────╮▕
         Webhooks          ││ APP_VERSION  1.5.0 -> 2.0.0                                                              │▕
         Backups           ││   source example/app                                                                     │▕
         Limits            ││   ▾ 2.0.0  Big release                                                                   │▕
@@ -35,6 +35,6 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
-  « Collapse              ││ A grant applies to the user and to every agent working under the account of the user.    │▕
+  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

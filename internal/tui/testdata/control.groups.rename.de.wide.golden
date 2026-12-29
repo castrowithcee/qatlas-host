@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Gruppe umbenennen                                                                          
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Der neue Name gilt für jeden Host der Gruppe. Es ändert sich nur die Liste dieser            
   ▸ ◷ Überwachung         │Leitstelle.                                                                                  
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │             ╔═════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Neuer Name ║ Customers_                                                                  ║ 
-    ⌖[Leitstelle]         │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │             1 bis 40 Zeichen, keine nicht druckbaren Zeichen.                               
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │Neuer Name                                                                                   
+  ▸ ▤ Deployment          │ Customers_                                                                                  
+    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │1 bis 40 Zeichen, keine nicht druckbaren Zeichen.                                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

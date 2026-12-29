@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group • way • show keys • back    actions • help 
+  ◉  │ group  way  ⌾ show keys  back  ↯ actions  ⍰ help 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ State ───────────────────────────────────────╮▐
@@ -53,8 +53,8 @@
      │╰───────────────────────────────────────────────╯▐
      │╭─ Proposals ───────────────────────────────────╮▐
      ││ This station has the role read on the host,   │▐
-     ││ so it can only look. To propose changes, an   │▐
-     ││ administrator of that host removes this       │▐
-     ││ station under Host > Control stations and     │▐
-     ││ invites it again with the role propose. Then  │▐
-  »  ││ pair again under Host > Control stations.     │▕
+     ││ so it can only look. To propose changes, an   │▕
+     ││ administrator of that host removes this       │▕
+  »  ││ station under Host > Control stations and     │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

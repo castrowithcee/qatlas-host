@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◉ Overview            │ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  mode      automatic                                                                       ▐
@@ -20,8 +20,8 @@
         Proposals         ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
         Credentials       ││     Adds a dark theme.                                                                   │▐
         Maintenance wind… ││                                                                                          │▐
-        Notifications     ││     - faster start                                                                       │▐
-        Webhooks          ││     - fixes the upload limit                                                             │▐
+        Notifications     ││     - faster start                                                                       │▕
+        Webhooks          ││     - fixes the upload limit                                                             │▕
         Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▕
         Limits            ││   more at https://example.invalid/app/releases                                           │▕
   ▸ ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
@@ -30,11 +30,11 @@
                           ││ DB_PASSWORD                                                                              │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Grants ──────────────────────────────────────╭──────────────────────────────────────────╮▕
-                          ││ A grant applies to the user and to every agent│ ● The stack demo-stack has no settings.  │▕
-                          ││ No grants for this stack. z grants an action o│   It is already deploy only. Nothing was │▕
-                          │╰───────────────────────────────────────────────│   removed.                               │▕
-                          │╭─ Backups ─────────────────────────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  « Collapse              ││ 20261030T140100Z-0123abcd                     ╰──────────────────────────────────────────╯▕
+                          ││ No webhook receiver is set up. Set it up under╭──────────────────────────────────────────╮▕
+                          │╰───────────────────────────────────────────────│ ● The stack demo-stack has no settings.  │▕
+                          │╭─ Grants ──────────────────────────────────────│   It is already deploy only. Nothing was │▕
+                          ││ A grant applies to the user and to every agent│   removed.                               │▕
+                          ││ No grants for this stack. z grants an action o│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  « Collapse              │╰───────────────────────────────────────────────╰──────────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

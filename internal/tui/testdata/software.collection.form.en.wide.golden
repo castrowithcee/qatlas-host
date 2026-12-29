@@ -1,24 +1,22 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Set up Web host                                                                            
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Choose the reverse proxy and set it up. Saving shows every step and the exact commands       
   ▸ ◷ Monitoring          │before anything runs.                                                                        
   ▾ ▦ Software            │                                                                                             
-       [Recipes]          │                           ╔═══════════════════════════════════════════════════════════════╗ 
-        Routes            │> Reverse proxy            ║ Traefik                                                     ▾ ║ 
-  ▸ ◌ Network             │                           ╚═══════════════════════════════════════════════════════════════╝ 
-  ▸ ▤ Deployment          │                           The proxy sends each domain to one of your apps over HTTPS.       
-  ▸ ⚙ Settings            │                           Traefik and Caddy do the same and use the same ports 80 and 443,  
-                          │                           so only one is set up. Its settings are asked next.               
-                          │                           ╭───────────────────────────────────────────────────────────────╮ 
-                          │  E-mail for Let's Encrypt │ empty                                                         │ 
-                          │                           ╰───────────────────────────────────────────────────────────────╯ 
-                          │                           ╭───────────────────────────────────────────────────────────────╮ 
-                          │  Read stack labels        │ on                                                            │ 
-                          │                           ╰───────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+       [Recipes]          │Reverse proxy                                                                                
+        Routes            │ Traefik                                                                                  ▾  
+  ▸ ◌ Network             │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▤ Deployment          │The proxy sends each domain to one of your apps over HTTPS. Traefik and Caddy do the same    
+  ▸ ⚙ Settings            │and use the same ports 80 and 443, so only one is set up. Its settings are asked next.       
+                          │E-mail for Let's Encrypt                                                                     
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Read stack labels                                                                            
+                          │ on                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

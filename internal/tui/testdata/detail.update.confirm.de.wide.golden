@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
   ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                           ╭───────────────────────────────────────────────────────────────╮▐
-  ▸ ◌ Netzwerk            │   Modus                   │ automatisch                                                 ▾ │▐
-  ▾ ▤ Deployment          │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Stacks            │                           ╔═══════════════════════════════════════════════════════════════╗▐
-          Übersicht       │●> Obergrenze              ║ major                                        ▾  vorher: patch ║▐
-         [Update-Regeln]  │                           ╚═══════════════════════════════════════════════════════════════╝▐
-          Backup          │                           der größte Versionssprung, der von selbst erfolgt. Der Wert major▐
-          Compose         │                           folgt immer der neuesten Version, auch über Major-Grenzen (ein   ▐
-          Prüfung         │ ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗ieren in der Stack-Ansicht)▐
-        Änderungen        │ ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║──────────────────────────╮▐
-        Läufe             │ ║                                                              ║                        ▾ │▐
-        Container         │ ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║──────────────────────────╯▐
-        Vorschläge        │ ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║──────────────────────────╮▐
-        Zugangsdaten      │ ║ Update.                                                      ║                          │▐
-        Wartungsfenster   │ ║ ! update.ceiling: "patch" -> "major"                         ║──────────────────────────╯▐
-        Benachrichtigung… │ ║                                                              ║──────────────────────────╮▐
-        Webhooks          │ ║                             > abbrechen <  [!ja, ausführen ] ║                          │▐
-        Backups           │ ╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▐
-        Limits            │                           ╭───────────────────────────────────────────────────────────────╮▐
-  ▸ ⚙ Einstellungen       │   Auslöser                │ Wartungsfenster                                             ▾ │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Abstand (Sekunden)      │ 60                                                            │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                    │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▕
-                          │                           ╭───────────────────────────────────────────────────────────────╮▕
-                          │   Changelog-Repositories  │ APP_VERSION → example/app                                     │▕
-                          │                           ╰───────────────────────────────────────────────────────────────╯▕
+  ▸ ▦ Software            │ Modus                                                                                      ▐
+  ▸ ◌ Netzwerk            │ automatisch                                                                              ▾ ▐
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Stacks            │●Obergrenze                                                                                 ▐
+          Übersicht       │ major                                                                     ▾  vorher: patch ▐
+         [Update-Regeln]  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+          Backup          │ der größte Versionssprung, der von selbst erfolgt. Der Wert major folgt immer der neuesten ▐
+          Compose         │ Version, auch über Major-Grenzen (ein einzelner Sprung: Auf neueste aktualisieren in der   ▐
+          Prüfung         │ ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗                           ▐
+        Änderungen        │ ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║                           ▐
+        Läufe             │ ║                                                              ║                         ▾ ▐
+        Container         │─║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────────────────────────▐
+        Vorschläge        │ ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║                           ▐
+        Zugangsdaten      │ ║ Update.                                                      ║                           ▐
+        Wartungsfenster   │─║ ! update.ceiling: "patch" -> "major"                         ║───────────────────────────▐
+        Benachrichtigung… │ ║                                                              ║                           ▐
+        Webhooks          │ ║                             > abbrechen <  [!ja, ausführen ] ║                           ▐
+        Backups           │─╚══════════════════════════════════════════════════════════════╝───────────────────────────▐
+        Limits            │ Auslöser                                                                                   ▐
+  ▸ ⚙ Einstellungen       │ Wartungsfenster                                                                          ▾ ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Abstand (Sekunden)                                                                         ▐
+                          │ 60                                                                                         ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Tag-Filter                                                                                 ▕
+                          │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │                                                                                            ▕
                           │                                                                                            ▕
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

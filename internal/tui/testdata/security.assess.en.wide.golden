@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ fix it • accept • menu • reload • quit • back                                actions • help 
+  ▸ ◉ Overview            │ fix it  accept  menu  ⇄ reload  ✕ quit  back                              ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭─ Assessment ──────────────────────────────────────────────────────────── score 50 of 100 ─╮
   ▾ ▣ Security            ││ Open: 1 critical, 1 important, 0 notes                                                    │
        [Assessment]       ││ Checked 2026-01-02 10:05, with root                                                       │
@@ -30,11 +30,11 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │╭─ SSH login with a password ──────────────────────────────────────────────────── critical ─╮
                           ││ Anyone on the internet can try passwords against your SSH login day and night. Keys       │
                           ││ cannot be guessed that way.                                                               │
                           ││ Fix: Qatlas Host runs the host change ssh.harden with sudo, after you confirm. You can    │
                           ││ undo it in Host > Changes.                                                                │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

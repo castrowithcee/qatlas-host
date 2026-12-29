@@ -6,7 +6,7 @@ screens: [monitoring/usage]
 ---
 # Usage
 
-The load of the host in large charts, one value at a time: CPU, load, memory, swap, each file system, GPU and network. A click on a value in the usage line at the top opens this page with that value.
+The load of the host in large charts, one value at a time: CPU, load, memory, swap, each file system, GPU and network. A click on a value in the usage line opens this page with that value.
 
 - {left} and {right} show the value before or after. A click on its name does the same.
 - {statsperiod} changes the period: live, 1 hour, 24 hours or 7 days.

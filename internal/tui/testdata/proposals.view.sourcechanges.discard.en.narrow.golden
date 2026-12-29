@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Proposals             ⠋ Run web-shop 0:42  ● uncommitted
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
   ◎  │  local changes                                                    p-0030▐
   ▣  │                                                                         ▐
   ◈  │  why proposed: Our bot changed the version of the demo stack.           ▐
@@ -17,8 +17,8 @@
      │      demo-stack/.env                                                    ▐
      │      demo-stack/compose.yaml                                            ▐
      │                                                                         ▐
-     │  Effect if applied now                                                  ▐
-     │    affected stacks: demo-stack                                          ▐
-     │    !! The local changes of these files are deleted. They cannot be      ▐
-     │    brought back.                                                        ▐
-  »  │    Only root sees the diff of the files, because it can hold secrets.   ▕
+     │  Effect if applied now                                                  ▕
+     │    affected stacks: demo-stack                                          ▕
+  »  │    !! The local changes of these files are deleted. They cannot be      ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                              ⠋ Run web-shop 0:42  ● uncommitted

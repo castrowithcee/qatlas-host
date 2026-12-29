@@ -13,7 +13,7 @@ Das Host-Fenster folgt dem Platz Deployment des Zeitplans und wird auf der Seite
 - {instance} wählt die Instanz, wo mehrere Dienste existieren.
 - {reload} liest die Fenster neu.
 
-Solange ein Fenster offen ist, zeigt der Kopf die Marke Wartung aktiv (schmal: Wartung). Ein geschlossenes Fenster zeigt keine Marke.
+Solange ein Fenster offen ist, steht bei den Zuständen die Marke Wartung aktiv (schmal: Wartung). Ein geschlossenes Fenster zeigt keine Marke.
 
 Ein Stack, dessen Registry Anfragen begrenzt oder nicht erreichbar ist, wird im offenen Fenster nach den übrigen erneut gefragt, mit wachsendem Abstand bis 15 Minuten.
 

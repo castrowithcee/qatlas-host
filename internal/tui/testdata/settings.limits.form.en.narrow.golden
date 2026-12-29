@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Limits       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                        ↯ actions  ⍰ help 
   ◎  │  Limits for new stacks                           
   ▣  │                                                  
   ◈  │300 new stacks are held back. Before anything     
   ◷  │changes you see how many of them start.           
   ▦  │                                                  
-  ◌  │                    ╔═══════════════════════════╗ 
- [▤] │ > Stacks in total  ║ 256_                      ║ 
-  ⚙  │                    ╚═══════════════════════════╝ 
-     │                    all stacks of the service     
-     │                    over all its sources, 1 to    
-     │                    2000, default 256             
-     │                    ╭───────────────────────────╮ 
-     │   New stacks at    │ 10                        │ 
-     │   once             │                           │ 
-     │                    ╰───────────────────────────╯ 
+  ◌  │ Stacks in total                                  
+ [▤] │ 256_                                             
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │ all stacks of the service over all its sources,  
+     │ 1 to 2000, default 256                           
+     │ New stacks at once                               
+     │ 10                                               
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
      │                                                  
      │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

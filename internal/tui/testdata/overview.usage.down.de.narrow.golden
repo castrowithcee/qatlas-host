@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Übersicht › Übersicht           
 ─────┬──────────────────────────────────────────────────
- [◉] │ öffnen • Menü • Zurück          Aktionen • Hilfe 
+ [◉] │ öffnen  Menü  Zurück         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Host ───────────────────────────────────────────
   ▣  │> Host-Dienst    unerreichbar                     
-  ◈  │  Vorschläge     -                                
-  ◷  │  Überwachung ────────────────────────────────────
-  ▦  │  Der Host-Dienst ist nicht erreichbar. Fehler:   
-  ◌  │  keine Verbindung zum Dienst: connection refused 
-  ▤  │  Deployment ─────────────────────────────────────
-  ⚙  │  Hinweise                                        
-     │  photo-album    Rollback                         
-     │  demo-stack     ⚠ Warnungen                      
-  »  │  wiki           ⚠ Warnungen                      
+  ◈  │  Überwachung ────────────────────────────────────
+  ◷  │  Der Host-Dienst ist nicht erreichbar. Fehler:   
+  ▦  │  keine Verbindung zum Dienst: connection refused 
+  ◌  │  Deployment ─────────────────────────────────────
+  ▤  │  Hinweise                                        
+  ⚙  │  photo-album    Rollback                         
+  »  │  demo-stack     ⚠ Warnungen                      
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

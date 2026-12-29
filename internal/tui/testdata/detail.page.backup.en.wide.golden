@@ -1,33 +1,31 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ update rules • backup • compose • checks • zone • menu • reload • back       actions • help 
+  ▸ ◉ Overview            │ ✐ update rules  backup  compose  checks  zone  menu  ⇄ reload  back       ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Backup of a stack                                                                          
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Network             │   Backups for this stack │ on                                                           ▾ │ 
-  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Stacks            │                          ╭────────────────────────────────────────────────────────────────╮ 
-          Overview        │   Data directories       │ data/db                                                        │ 
-          Update rules    │                          ╰────────────────────────────────────────────────────────────────╯ 
->        [Backup]         │                          ╭────────────────────────────────────────────────────────────────╮ 
-          Compose         │   Volumes                │  [x] app-data  [x] old-volume (!)  [ ] db-data                 │ 
-          Check           │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Changes           │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Runs              │   Command                │ pg_dump, --clean                                               │ 
-        Containers        │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Proposals         │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Credentials       │   Other database         │ none: files as they are                                      ▾ │ 
-        Maintenance wind… │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Notifications     │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Webhooks          │   Keep (number)          │ 3                                                              │ 
-        Backups           │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Limits            │                          ╭────────────────────────────────────────────────────────────────╮ 
-  ▸ ⚙ Settings            │   Maximum age (days)     │ 30                                                             │ 
-                          │                          ╰────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ▦ Software            │ Backups for this stack                                                                      
+  ▸ ◌ Network             │ on                                                                                       ▾  
+  ▾ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Stacks            │ Data directories                                                                            
+          Overview        │ data/db                                                                                     
+          Update rules    │──────────────────────────────────────────────────────────────────────────────────────────── 
+>        [Backup]         │ Volumes                                                                                     
+          Compose         │  [x] app-data  [x] old-volume (!)  [ ] db-data                                              
+          Check           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Changes           │ Command                                                                                     
+        Runs              │ pg_dump, --clean                                                                            
+        Containers        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Proposals         │ Other database                                                                              
+        Credentials       │ none: files as they are                                                                  ▾  
+        Maintenance wind… │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Notifications     │ Keep (number)                                                                               
+        Webhooks          │ 3                                                                                           
+        Backups           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Limits            │ Maximum age (days)                                                                          
+  ▸ ⚙ Settings            │ 30                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

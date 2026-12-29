@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks               ⠋ 2 running
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ search • log • follow • close     actions • help 
+  ◉  │ ⌕ search  log  close           ↯ actions  ⍰ help 
   ◎  │  Update of 2 stacks                   running 1/2
   ▣  │                                                  
   ◈  │  demo-stack  running                             
@@ -21,6 +21,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │[ following ]  [ search ]           lines 1-6 of 6
+─────┴──────────────────────────────────────────────────
+                        ⠋ Update 1/2: demo-stack 0:00 +1

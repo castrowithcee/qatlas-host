@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Aktion freigeben                                                        
   ▣  │                                                                          
-  ◈  │              ╔═════════════════════════════════════════════════════════╗ 
-  ◷  │> Wer         ║ ada                                                   ▾ ║ 
-  ▦  │  ╔═ Aktion freigeben ═══════════════════════════════════════ × ═╗══════╝ 
-  ◌  │  ║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║tstelle 
- [▤] │  ║                                                              ║        
-  ⚙  │  ║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║──────╮ 
-     │  ║ Die Freigabe läuft nicht ab.                                 ║    ▾ │ 
-     │  ║ $ sudo qhost grant add --confirm --output json -- ada        ║──────╯ 
-     │  ║   stack.restart demo-stack                                   ║──────╮ 
-     │  ║                                                              ║      │ 
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║──────╯ 
+  ◈  │Wer                                                                       
+  ◷  │ ada                                                                   ▾  
+  ▦  │━━╔═ Aktion freigeben ═══════════════════════════════════════ × ═╗━━━━━━━ 
+  ◌  │Ei║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║r Rolle 
+ [▤] │an║                                                              ║        
+  ⚙  │Ak║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║        
+     │ S║ Die Freigabe läuft nicht ab.                                 ║     ▾  
+     │──║ $ sudo qhost grant add --confirm --output json -- ada        ║─────── 
+     │Le║   stack.restart demo-stack                                   ║        
+     │ l║                                                              ║        
+     │──║                              > abbrechen <  [ ja, mit sudo ] ║─────── 
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

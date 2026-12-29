@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
   ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                           ╭───────────────────────────────────────────────────────────────╮▕
-  ▸ ◌ Netzwerk            │   Obergrenze              │ patch                                                       ▾ │▕
-  ▾ ▤ Deployment          │                           ╰───────────────────────────────────────────────────────────────╯▕
-        Stacks            │                           ╭───────────────────────────────────────────────────────────────╮▐
-          Übersicht       │   Major-Sprung            │ direct                                                      ▾ │▐
-         [Update-Regeln]  │                           ╰───────────────────────────────────────────────────────────────╯▐
-          Backup          │                           ╭───────────────────────────────────────────────────────────────╮▐
-          Compose         │   Beobachtung (Minuten)   │ 15                                                            │▐
-          Prüfung         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Änderungen        │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Läufe             │   Höchstdauer eines Laufs │ 30m                                                           │▐
-        Container         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Vorschläge        │                           ╔═══════════════════════════════════════════════════════════════╗▐
-        Zugangsdaten      │ > Auslöser                ║ Abfrage                                                     ▾ ║▐
-        Wartungsfenster   │                           ╚═══════════════════════════════════════════════════════════════╝▐
-        Benachrichtigung… │                           was Qatlas Host nach Updates suchen lässt: das Wartungsfenster,  ▐
-        Webhooks          │                           eine regelmäßige Abfrage oder nur ein Webhook                    ▐
-        Backups           │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Limits            │   Abstand (Sekunden)      │ 45                                                            │▐
-  ▸ ⚙ Einstellungen       │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                    │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Changelog-Repositories  │ APP_VERSION → example/app                                     │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Release-Linien          │ APP_VERSION → minor                                           │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                                                                                            ▕
-                          │                                                                                            ▕
+  ▸ ▦ Software            │ Obergrenze                                                                                 ▕
+  ▸ ◌ Netzwerk            │ patch                                                                                    ▾ ▕
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+        Stacks            │ Major-Sprung                                                                               ▐
+          Übersicht       │ direct                                                                                   ▾ ▐
+         [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Backup          │ Beobachtung (Minuten)                                                                      ▐
+          Compose         │ 15                                                                                         ▐
+          Prüfung         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Änderungen        │ Höchstdauer eines Laufs                                                                    ▐
+        Läufe             │ 30m                                                                                        ▐
+        Container         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Vorschläge        │ Auslöser                                                                                   ▐
+        Zugangsdaten      │ Abfrage                                                                                  ▾ ▐
+        Wartungsfenster   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Benachrichtigung… │ was Qatlas Host nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage   ▐
+        Webhooks          │ oder nur ein Webhook                                                                       ▐
+        Backups           │ Abstand (Sekunden)                                                                         ▐
+        Limits            │ 45                                                                                         ▐
+  ▸ ⚙ Einstellungen       │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Tag-Filter                                                                                 ▐
+                          │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Changelog-Repositories                                                                     ▐
+                          │ APP_VERSION → example/app                                                                  ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Release-Linien                                                                             ▐
+                          │ APP_VERSION → minor                                                                        ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

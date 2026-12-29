@@ -1,22 +1,20 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Vorschlag: Stack neu starten                    
   ▣  │                                                  
   ◈  │Schlägt vor, alle Container eines Stacks neu zu   
   ◷  │starten. Auf dem Host geschieht nichts, bis dort  
   ▦  │ein Admin den Vorschlag freigibt.                 
   ◌  │                                                  
-  ▤  │                   ╔════════════════════════════╗ 
- [⌖] │> Stack            ║ shop, gestört            ▾ ║ 
-  ⚙  │                   ╚════════════════════════════╝ 
-     │                   Stacks, die der Host gemeldet  
-     │                   hat, mit ihrer Engine, wenn    
-     │                   sie nicht system ist.          
-     │                   ╭────────────────────────────╮ 
-     │  Grund (optional) │ leer                       │ 
-     │                   ╰────────────────────────────╯ 
-     │                                                  
+  ▤  │Stack                                             
+ [⌖] │ shop, gestört                                 ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Stacks, die der Host gemeldet hat, mit ihrer      
+     │Engine, wenn sie nicht system ist.                
+     │Grund (optional)                                  
+     │ leer                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

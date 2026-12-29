@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Updates                      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
  [◎] │  Automatische Updates                                                    
   ▣  │                                                                          
   ◈  │Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim        
@@ -10,15 +10,15 @@
   ▤  │eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer               
   ⚙  │apt-daily-upgrade.timer ist active.                                       
      │                                                                          
-     │                           ╔════════════════════════════════════════════╗ 
-     │> Installieren             ║ nur Sicherheitsupdates                   ▾ ║ 
-     │                           ╚════════════════════════════════════════════╝ 
-     │                           Sicherheitsupdates schließen bekannte Lücken   
-     │                           und ändern selten, wie sich Software verhält.  
-     │                           Alle Updates bringen auch neue Versionen.      
-     │                           ╭────────────────────────────────────────────╮ 
-     │  Host von selbst neu      │ nein                                     ▾ │ 
-     │  starten                  │                                            │ 
-     │                           ╰────────────────────────────────────────────╯ 
+     │Installieren                                                              
+     │ nur Sicherheitsupdates                                                ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Sicherheitsupdates schließen bekannte Lücken und ändern selten, wie sich  
+     │Software verhält. Alle Updates bringen auch neue Versionen.               
+     │Host von selbst neu starten                                               
+     │ nein                                                                  ▾  
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

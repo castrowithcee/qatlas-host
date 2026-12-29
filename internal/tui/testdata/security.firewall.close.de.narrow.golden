@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Regeln und Ports                    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Port schließen                                                          
  [▣] │                                                                          
   ◈  │Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der 
   ◷  │Port des SSH-Servers wird nie geschlossen.                                
   ▦  │                                                                          
-  ◌  │                     ╔══════════════════════════════════════════════════╗ 
-  ▤  │> Port zum Schließen ║ 8443/tcp: web server of the demo shop          ▾ ║ 
-  ⚙  │                     ╚══════════════════════════════════════════════════╝ 
-     │                     Ports, die die Firewall durchlässt, mit ihrem Grund. 
-     │                                                                          
-     │                                                                          
+  ◌  │Port zum Schließen                                                        
+  ▤  │ 8443/tcp: web server of the demo shop                                 ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Ports, die die Firewall durchlässt, mit ihrem Grund.                      
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

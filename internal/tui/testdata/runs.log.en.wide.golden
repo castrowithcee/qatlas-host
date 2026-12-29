@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ save log • search • follow • period • wrap lines • timestamps • back         actions • help 
-  ▸ ◎ Host               ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
-  ▸ ▣ Security           ▐│  step check                                                                                 
-  ▸ ◈ Backups            ▐│  info compose file is valid                                                                 
-  ▸ ◷ Monitoring         ▐│  step backup                                                                                
-  ▸ ▦ Software           ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                            
-  ▸ ◌ Network            ▕│  step deploy                                                                                
-  ▾ ▤ Deployment         ▕│  info pull example/app:1.4.2                                                                
-        Stacks           ▕│  info up -d finished                                                                        
-        Changes          ▕│  step verify                                                                                
-       [Runs]            ▕│  info all services healthy                                                                  
-  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-9 of 9
+  ▸ ▣ Security           ▕│ save log  ⌕ search  ► follow  period  ≣ wrap lines  timestamps  back      ↯ actions  ⍰ help 
+  ▸ ◈ Backups            ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
+  ▸ ◷ Monitoring         ▐│  step backup                                                                               ▕
+  ▸ ▦ Software           ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                           ▕
+  ▸ ◌ Network            ▐│  step deploy                                                                               ▐
+  ▾ ▤ Deployment         ▕│  info pull example/app:1.4.2                                                               ▐
+        Stacks           ▕│  info up -d finished                                                                       ▐
+        Changes          ▕│  step verify                                                                               ▐
+       [Runs]            ▕│  info all services healthy                                                                 ▐
+  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 3-9 of 9
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

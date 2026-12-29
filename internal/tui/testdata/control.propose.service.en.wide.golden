@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Propose to restart a service                                                               
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Proposes to restart one service: it stops and starts again when an administrator of the host 
   ▸ ◷ Monitoring          │applies the proposal.                                                                        
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Service           ║ _                                                                    ║ 
-    ⌖[Control]            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Settings            │                    The full name of the service, such as nginx.service. It does not restart 
-                          │                    the host.                                                                
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Reason (optional) │ empty                                                                │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ◌ Network             │Service                                                                                      
+  ▸ ▤ Deployment          │ _                                                                                           
+    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Settings            │The full name of the service, such as nginx.service. It does not restart the host.           
+                          │Reason (optional)                                                                            
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

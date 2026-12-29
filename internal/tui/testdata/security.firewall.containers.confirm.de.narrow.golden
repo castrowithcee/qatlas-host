@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Regeln und Ports                    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗• Hilfe 
+  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗⍰ Hilfe 
   ◎  │╭─║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║──────╮ 
 >[▣] ││ ║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║      │ 
   ◈  ││ ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║      │ 
@@ -19,6 +19,6 @@
      │╭─║ $ ufw reload                                                 ║── 2 ─╮ 
      ││ ║                                                              ║      │ 
      ││ ║                              > abbrechen <  [ ja, mit sudo ] ║      │ 
-     │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
-     │                                                                          
-  »  │                                                                          
+  »  │╰─╚══════════════════════════════════════════════════════════════╝──────╯ 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

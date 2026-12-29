@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Menü • Neu laden • Beenden • Zurück                                        Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Menü  ⇄ Neu laden  ✕ Beenden  Zurück                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
         Bewertung         ││ Anmeldung mit dem Schlüssel getestet: offen                                              │ 
@@ -27,6 +27,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

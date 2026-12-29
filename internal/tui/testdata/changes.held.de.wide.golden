@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                        ⠋ Lauf web-shop 19:00:30  ● nicht committet
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ committen • alle bereiten • Ordner • Dateien • Suchen • Zurück             Aktionen • Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││     ✗ Nicht jeder Ordner liefert seine Änderungen.                                        │
-  ▸ ◈ Backups             ││     Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository  │
-  ▸ ◷ Überwachung         ││     [ Neu laden (R) ]                                                                     │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk            │      STACK                ORDNER               DATEIEN  ZUSTAND                             
-  ▾ ▤ Deployment          │      ───────────────────────────────────────────────────────────────                        
-        Stacks            │  [ ] ▸ demo-stack         /srv/stacks-example  2        bereit                              
-       [Änderungen]       │  [ ] ▸ mail-relay         /srv/stacks-example  1        bereit                              
-        Läufe             │  [ ] ▸ shop, shop-worker  /srv/stacks-example  1        bereit                              
-        Container         │> [ ] ▸ wiki               /srv/stacks-example  1        Lauf im Gang                        
-        Vorschläge        │  [ ] ▸ Andere Dateien     /srv/stacks-example  1        bereit                              
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │╭─ wiki ───────────────────────────────────────────────────────────────────── Lauf im Gang ─╮
-        Limits            ││ /srv/stacks-example                                                                       │
-  ▸ ⚙ Einstellungen       ││ invented detail of run-active                                                             │
-                          ││ N öffnet den Ordner. Dort lässt sich eine Änderung verwerfen und ein Konflikt lösen.      │
+  ▸ ◉ Übersicht          ▐│ committen  alle bereiten  Ordner  Dateien  ⌕ Suchen  markieren  Zurück  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit         ▐││     ✗ Nicht jeder Ordner liefert seine Änderungen.                                        │
+  ▸ ◈ Backups            ▐││     Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository  │
+  ▸ ◷ Überwachung        ▐││     [ Neu laden (R) ]                                                                     │
+  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Netzwerk           ▐│      STACK                ORDNER               DATEIEN  ZUSTAND                             
+  ▾ ▤ Deployment         ▐│      ───────────────────────────────────────────────────────────────                        
+        Stacks           ▐│  [ ] ▸ demo-stack         /srv/stacks-example  2        bereit                              
+       [Änderungen]      ▐│  [ ] ▸ mail-relay         /srv/stacks-example  1        bereit                              
+        Läufe            ▐│  [ ] ▸ shop, shop-worker  /srv/stacks-example  1        bereit                              
+        Container        ▐│> [ ] ▸ wiki               /srv/stacks-example  1        Lauf im Gang                        
+        Vorschläge       ▐│  [ ] ▸ Andere Dateien     /srv/stacks-example  1        bereit                              
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│╭─ wiki ───────────────────────────────────────────────────────────────────── Lauf im Gang ─╮
+        Webhooks         ▐││ /srv/stacks-example                                                                       │
+        Backups          ▐││ invented detail of run-active                                                             │
+        Limits           ▕││ N öffnet den Ordner. Dort lässt sich eine Änderung verwerfen und ein Konflikt lösen.      │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                             ⠋ Lauf web-shop 19:00:30  ● nicht committet

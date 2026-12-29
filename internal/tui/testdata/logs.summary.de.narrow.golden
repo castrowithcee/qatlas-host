@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Überwachung › Logs                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Überwachung › Logs                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Filter • Einträge • Suchen • Menü • Zurück              Aktionen • Hilfe 
+  ◉  │ Filter  Einträge  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach
   ▣  │  Dienst gruppiert. enter zeigt alle Einträge des markierten Dienstes.    
   ◈  │  Gelesen mit: sudo qhost logs --output json                              
@@ -19,6 +19,6 @@
      ││ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit  │
      ││ einem Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das    │
      ││ Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es  │
-     ││ antwortete nicht rechtzeitig) oder start-limit-hit (es scheiterte      │
-     ││ wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im  │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group • way • show keys • menu • reload • quit • back                        actions • help 
+  ▸ ◉ Overview            │ group  way  ⌾ show keys  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
   ▸ ◎ Host                │  web.example.org                                                                            
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮ 
@@ -55,6 +55,6 @@
                           ││ This station has the role read on the host, so it can only look. To propose changes, an  │ 
                           ││ administrator of that host removes this station under Host > Control stations and        │ 
                           ││ invites it again with the role propose. Then pair again under Host > Control stations.   │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-  « Collapse              │                                                                                             
+  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

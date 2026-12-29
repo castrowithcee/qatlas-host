@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control                              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ send a profile • menu • reload • quit • back              actions • help 
+  ◉  │ send a profile  menu  ⇄ reload  ✕ quit  back           ↯ actions  ⍰ help 
   ◎  │  Send web-host-traefik                                                  ▐
   ▣  │                                                                         ▐
   ◈  │    Layer  Role                                                          ▐
@@ -13,12 +13,12 @@
      │  Text of the profile                                                    ▐
      │    format: 1                                                            ▐
      │                                                                         ▐
-     │    recipes:                                                             ▐
-     │      - docker                                                           ▐
-     │      - traefik                                                          ▐
+     │    recipes:                                                             ▕
+     │      - docker                                                           ▕
+     │      - traefik                                                          ▕
      │      - fail2ban                                                         ▕
      │                                                                         ▕
      │    firewall:                                                            ▕
-     │      ports:                                                             ▕
-     │        - port: 22                                                       ▕
-  »  │          proto: tcp                                                     ▕
+  »  │      ports:                                                             ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

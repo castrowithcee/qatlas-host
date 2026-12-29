@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
  [◎] │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
   ▣  │  ║ ⚠ Pair with the host at 203.0.113.7, port 22, as its control ║─────── 
   ◈  │> ║   station office?                                            ║9:30:00 
@@ -19,6 +19,6 @@
      │  ║                                                              ║        
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

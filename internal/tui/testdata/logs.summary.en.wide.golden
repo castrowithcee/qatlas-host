@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ filter • entries • search • menu • reload • quit • back                      actions • help 
+  ▸ ◉ Overview            │ filter  entries  ⌕ search  menu  ⇄ reload  ✕ quit  back                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Errors: 2, warnings: 1, from 2026-03-01 10:00 to 2026-03-02 10:00, grouped by service.     
   ▸ ▣ Security            │  enter shows all entries of the marked service.                                             
   ▸ ◈ Backups             │  Read with: sudo qhost logs --output json                                                   
@@ -25,8 +25,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │╭─ demo-failing.service ────────────────────────────────────────────────────────────────────╮
                           ││ First at 2026-03-02 08:00:00, last at 2026-03-02 09:00:00.                                │
                           ││ Example (error): demo-failing.service: Failed with result 'exit-code'.                    │
@@ -38,3 +36,5 @@
                           ││ retrying). Read the log of the service for the cause with `journalctl -u <service>`, and  │
                           ││ see `systemctl status <service>`.                                                         │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

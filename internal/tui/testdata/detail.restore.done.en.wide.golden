@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◉ Overview           ▐│ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  mode      automatic                                                                       ▐
   ▸ ◷ Monitoring         ▐│  state     deployed                                                                        ▐
   ▸ ▦ Software           ▐│  findings  1 warning                                                                       ▐
-  ▸ ◌ Network            ▐│                                                                                            ▐
-  ▾ ▤ Deployment         ▐│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◌ Network            ▐│                                                                                            ▕
+  ▾ ▤ Deployment         ▐│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
         Stacks           ▐││ APP_VERSION  example/app                                                                 │▕
          [Overview]      ▐││   1.4.2 -> 1.5.0  update available                                                       │▕
           Update rules   ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
           Backup         ▐│╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▕
           Compose        ▐││ No containers of this stack. Deploying it creates them.                                  │▕
           Check          ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Changes          ▐│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
-        Runs             ▐││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
-        Containers       ▐││   source example/app                                                                     │▕
-        Proposals        ▐││   ▾ 1.5.0  Spring release  2026-10-29             ╭──────────────────────────────────────╮▕
-        Credentials      ▕││     Adds a dark theme.                            │ ✓ Backup 20261023T031000Z-4567cdef   │▕
-        Maintenance wind…▕││                                                   │   restored for the stack demo-stack. │▕
-        Notifications    ▕││     - faster start                                │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  « Collapse              ││     - fixes the upload limit                      ╰──────────────────────────────────────╯▕
+        Changes          ▕│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
+        Runs             ▕││ APP_VERSION  1.4.2 -> 1.5.0                       ╭──────────────────────────────────────╮▕
+        Containers       ▕││   source example/app                              │ ✓ Backup 20261023T031000Z-4567cdef   │▕
+        Proposals        ▕││   ▾ 1.5.0  Spring release  2026-10-29             │   restored for the stack demo-stack. │▕
+        Credentials      ▕││     Adds a dark theme.                            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  « Collapse              ││                                                   ╰──────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

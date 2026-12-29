@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │  Grenzen für neue Stacks                                                                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
-  ▸ ◷ Überwachung         │starten.                                                                                     
-  ▸ ▦ Software            │ ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
-  ▸ ◌ Netzwerk            │ ║ ⚠ Die Grenzen für neue Stacks ändern?                        ║──────────────────────────╮ 
-  ▾ ▤ Deployment          │●║                                                              ║              vorher: 256 │ 
-        Stacks            │ ║ Danach starten 300 Stacks.                                   ║──────────────────────────╯ 
-        Änderungen        │ ║ Stacks insgesamt: 256 -> 400                                 ║══════════════════════════╗ 
-        Läufe             │●║ Neue Stacks auf einmal: 10 -> 300                            ║               vorher: 10 ║ 
-        Container         │ ║                                                              ║══════════════════════════╝ 
-        Vorschläge        │ ║                             > abbrechen <  [ ja, ausführen ] ║angehaltenen, 1 bis 2000,   
-        Zugangsdaten      │ ╚══════════════════════════════════════════════════════════════╝                            
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-       [Limits]           │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Grenzen für neue Stacks                                                                    
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
+  ▸ ◷ Überwachung        ▐│starten.                                                                                     
+  ▸ ▦ Software           ▐│ ╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
+  ▸ ◌ Netzwerk           ▐│●║ ⚠ Die Grenzen für neue Stacks ändern?                        ║                            
+  ▾ ▤ Deployment         ▐│ ║                                                              ║               vorher: 256  
+        Stacks           ▐│─║ Danach starten 300 Stacks.                                   ║─────────────────────────── 
+        Änderungen       ▐│●║ Stacks insgesamt: 256 -> 400                                 ║                            
+        Läufe            ▐│ ║ Neue Stacks auf einmal: 10 -> 300                            ║                vorher: 10  
+        Container        ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Vorschläge       ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║ Voreinstellung 10          
+        Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+       [Limits]          ▕│                                                                                             
   « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -25,13 +25,13 @@ func TestHeaderNamesWorkWithoutARunByItsWord(t *testing.T) {
 	b := quietBackend()
 	setBusy(b, "mail-relay", "backup")
 	m := newTestModel(t, i18n.English, b, wideWidth, goldenRows)
-	if h := header(m); !strings.Contains(h, "Backup mail-relay") || strings.Contains(h, "Run mail-relay") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "Backup mail-relay") || strings.Contains(h, "Run mail-relay") {
+		t.Fatalf("status bar %q", h)
 	}
 	setBusy(b, "mail-relay", "container restart")
 	load(t, m)
-	if h := header(m); !strings.Contains(h, "Container restart mail-relay") || strings.Contains(h, "ended") {
-		t.Fatalf("header after the word changed %q", h)
+	if h := statusLine(m); !strings.Contains(h, "Container restart mail-relay") || strings.Contains(h, "ended") {
+		t.Fatalf("status bar after the word changed %q", h)
 	}
 }
 
@@ -49,8 +49,8 @@ func TestHeaderKeepsOneEntryPerStackThroughWaitRunAndSteps(t *testing.T) {
 		setActive(b, "mail-relay", s.run)
 		setBusy(b, "mail-relay", s.busy)
 		load(t, m)
-		if h := header(m); strings.Contains(h, "ended") || !strings.Contains(h, "mail-relay") {
-			t.Fatalf("step %+v: header %q", s, header(m))
+		if h := statusLine(m); strings.Contains(h, "ended") || !strings.Contains(h, "mail-relay") {
+			t.Fatalf("step %+v: status bar %q", s, statusLine(m))
 		}
 		if n := len(m.hw.ends); n != 0 {
 			t.Fatalf("step %+v: %d ends", s, n)
@@ -58,8 +58,8 @@ func TestHeaderKeepsOneEntryPerStackThroughWaitRunAndSteps(t *testing.T) {
 	}
 	setBusy(b, "mail-relay", "")
 	load(t, m)
-	if h := header(m); !strings.Contains(h, "mail-relay: ended") || strings.Contains(h, "⠋") {
-		t.Fatalf("header at the end %q", h)
+	if h := statusLine(m); !strings.Contains(h, "mail-relay: ended") || strings.Contains(h, "⠋") {
+		t.Fatalf("status bar at the end %q", h)
 	}
 }
 

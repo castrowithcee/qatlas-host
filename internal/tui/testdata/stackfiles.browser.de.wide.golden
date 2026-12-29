@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ bearbeiten • Neu • Umbenennen • Kopieren • Löschen • Öffnen • Zurück       Aktionen • Hilfe 
-  ▸ ◎ Host                │  /srv/stacks-example                                                                        
-  ▸ ▣ Sicherheit          │  NAME         GRÖßE  GEÄNDERT          RECHTE     BESITZER                                  
-  ▸ ◈ Backups             │  ─────────────────────────────────────────────────────────                                  
-  ▸ ◷ Überwachung         │> .git/               2026-11-02 09:00  rwxrwxr-x  ada                                       
-  ▸ ▦ Software            │  .qatlas/            2026-11-02 09:00  rwxrwxr-x  ada                                       
-  ▸ ◌ Netzwerk            │  demo-stack/         2026-11-02 09:00  rwxrwxr-x  ada                                       
-  ▾ ▤ Deployment          │                                                                                             
-       [Stacks]           │                                                                                             
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ ✐ bearbeiten  + Neu  ✎ Umbenennen  ❐ Kopieren  Löschen  Öffnen  Zurück  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  /srv/stacks-example                                                                        
+  ▸ ▣ Sicherheit         ▐│  NAME         GRÖßE  GEÄNDERT          RECHTE     BESITZER                                  
+  ▸ ◈ Backups            ▐│  ─────────────────────────────────────────────────────────                                  
+  ▸ ◷ Überwachung        ▐│> .git/               2026-11-02 09:00  rwxrwxr-x  ada                                       
+  ▸ ▦ Software           ▐│  .qatlas/            2026-11-02 09:00  rwxrwxr-x  ada                                       
+  ▸ ◌ Netzwerk           ▐│  demo-stack/         2026-11-02 09:00  rwxrwxr-x  ada                                       
+  ▾ ▤ Deployment         ▐│                                                                                             
+       [Stacks]          ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

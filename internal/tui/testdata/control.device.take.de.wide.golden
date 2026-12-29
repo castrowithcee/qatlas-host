@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH              
   ▸ ▣ Sicherheit          │      ─────────────────────────────────────────────────────────────────────────              
   ▸ ◈ Backups             │  ▾ ■ Customers (1)                                                                          
@@ -44,7 +44,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
   « Einklappen            │  ändert von sich aus nichts.                                                                
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

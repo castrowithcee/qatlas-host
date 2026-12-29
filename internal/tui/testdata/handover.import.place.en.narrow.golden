@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
   ◎  │  Handover: where the stack goes                                          
   ▣  │                                                                          
-  ◈  │         ╔══════════════════════════════════════════════════════════════╗ 
-  ◷  │> Into   ║ a new stack folder of its own                              ▾ ║ 
-  ▦  │         ╚══════════════════════════════════════════════════════════════╝ 
-  ◌  │         A new stack folder of its own, or a source that exists, where    
- [▤] │         the stack becomes a folder in one commit.                        
-  ⚙  │         ╭──────────────────────────────────────────────────────────────╮ 
-     │  Folder │ empty                                                        │ 
-     │         ╰──────────────────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
+  ◈  │Into                                                                      
+  ◷  │ a new stack folder of its own                                         ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │A new stack folder of its own, or a source that exists, where the stack   
+ [▤] │becomes a folder in one commit.                                           
+  ⚙  │Folder                                                                    
+     │ empty                                                                    
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

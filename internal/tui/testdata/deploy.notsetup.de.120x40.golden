@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Deploy-Dienst einrichten • Menü • Neu laden • Beenden                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Deploy-Dienst einrichten  Menü  ⇄ Neu laden  ✕ Beenden                  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Der Deploy-Dienst ist noch nicht eingerichtet. O richtet ihn ein.                          
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

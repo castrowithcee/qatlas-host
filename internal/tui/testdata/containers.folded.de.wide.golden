@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Details • Suchen • Log • start • stop • restart • Stack-Details • Zurück • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Details  ⌕ Suchen  Log  ► start  stop  ⇄ restart  Zurück                ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
   ▸ ▣ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups             │> ▸ ■ eigener Stack demo-stack (2)                                                           
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

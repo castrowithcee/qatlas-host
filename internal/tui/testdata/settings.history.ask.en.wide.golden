@@ -1,28 +1,28 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Security            │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             │   Display name │ empty                                                                    │ 
-  ▸ ◷ Monitoring          │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▣ Security            │ Display name                                                                                
+  ▸ ◈ Backups             │ empty                                                                                       
+  ▸ ◷ Monitoring          │──────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▦ Software            │Proposals                                                                                    
-  ▸ ◌ Network             │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │   Free proposals │ off                                                                  ▾ │ 
-  ▾ ⚙ Settings            │                  ╰────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │ Free proposals                                                                              
+  ▸ ▤ Deployment          │ off                                                                                      ▾  
+  ▾ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
         General           │Usage history                                                                                
-       [Host]             │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-        Schedule          │   Usage history   │ off                                                                 ▾ │ 
-        Host channels     │ ╔═ Usage history ══════════════════════════════════════════ × ═╗──────────────────────────╯ 
-        Storage           │ ║ ⚠ Change the settings of the usage history?                  ║──────────────────────────╮ 
-        Areas             │ ║                                                              ║                          │ 
-                          │ ║ The host service follows at once. Turned off, it stops       ║──────────────────────────╯ 
-                          │ ║ measuring and writing, and existing data is deleted as it    ║──────────────────────────╮ 
-                          │ ║ ages past its retention. A shorter retention deletes the     ║                          │ 
-                          │ ║ surplus within the hour. Runs with sudo.                     ║──────────────────────────╯ 
-                          │ ║ $ sudo qhost host usage-history-settings set --enabled=false ║══════════════════════════╗ 
-                          │ ║   --hours 730d --output json                                 ║                          ║ 
-                          │ ║                                                              ║══════════════════════════╝ 
-                          │ ║                               > cancel <  [ yes, with sudo ] ║ as minutes                 
+       [Host]             │ Usage history                                                                               
+        Schedule          │ off                                                                                      ▾  
+        Host channels     │─╔═ Usage history ══════════════════════════════════════════ × ═╗─────────────────────────── 
+        Storage           │ ║ ⚠ Change the settings of the usage history?                  ║                            
+        Areas             │ ║                                                              ║                            
+                          │─║ The host service follows at once. Turned off, it stops       ║─────────────────────────── 
+                          │ ║ measuring and writing, and existing data is deleted as it    ║                            
+                          │ ║ ages past its retention. A shorter retention deletes the     ║                            
+                          │─║ surplus within the hour. Runs with sudo.                     ║─────────────────────────── 
+                          │ ║ $ sudo qhost host usage-history-settings set --enabled=false ║                            
+                          │ ║   --hours 730d --output json                                 ║                            
+                          │━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

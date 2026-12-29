@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • yes, with sudo • tick • next change                                 actions • help 
+  ▸ ◉ Overview            │ ⊗ cancel  yes, with sudo  tick  next change                               ↯ actions  ⍰ help 
   ▾ ◎ Host                │  ⚠ Assign the profile of the control station office to the layer Role and run the ticked   ▐
         Users             │    changes?                                                                                ▐
         Groups            │                                                                                            ▐
@@ -14,7 +14,7 @@
         Profiles          │    > format: 1                                                                             ▐
   ▸ ▣ Security            │    > # web hosts                                                                           ▐
   ▸ ◈ Backups             │    > ssh:                                                                                  ▐
-  ▸ ◷ Monitoring          │    >   harden: true                                                                        ▐
+  ▸ ◷ Monitoring          │    >   harden: true                                                                        ▕
   ▸ ▦ Software            │    >   port: 40222                                                                         ▕
   ▸ ◌ Network             │    > firewall:                                                                             ▕
   ▸ ▤ Deployment          │    >   ports: []                                                                           ▕
@@ -35,6 +35,6 @@
                           │      The host differs: Open, but not in the profile, to close by hand: 3000:3010/tcp.      ▕
                           │    updates, from the layer Base: {"automatic":true}                                        ▕
                           │      The host differs: automatic updates are off.                                          ▕
-                          │                                                                                            ▕
-                          │  Assigning, always first                                                                   ▕
-  « Collapse              │    Assign the profile to the layer role.                                                   ▕
+  « Collapse              │                                                                                            ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -330,7 +330,8 @@ tui_toast() {
 			return n
 		}
 		{ line[NR] = $0 }
-		index($0, "━") { bar = NR }
+		# The line under a focused form field is made of the same sign, but stands between no borders of a card.
+		/│ *━(━|─| )*│/ { bar = NR }
 		END {
 			if (!bar) exit
 			n = cells(line[bar], c)
@@ -358,10 +359,36 @@ tui_has() {
 
 # tui_has_action checks that the interface offers the action $1, a name or a pattern of names such as
 # 'release|deploy', in the action bar or as a button of a dialog or form. The bar ends with the action overview
-# and the help.
+# and the help, parts its buttons by two blanks and puts an icon, a sign or a plus, before most names.
 tui_has_action() {
-	tui_screen | grep -E '(actions • help|Aktionen • Hilfe) *$|\[[ !]|> ' |
-		grep -qE -- "(^ |• |\[[ !]|> )($1)( •|  | \]| <|\$)"
+	tui_screen | grep -E '(actions|Aktionen) +([^ -~]+ )?(help|Hilfe) *$|\[[ !]|> ' |
+		grep -qE -- "(^ |  |\[[ !]|> )([^ -~]+ |\+ )?($1)(  | \]| <|\$)"
+}
+
+# tui_setting_focused tells whether the setting $1 of Settings > General has the focus: its value starts with '>'.
+tui_setting_focused() {
+	tui_screen | grep -qE "(^|│) *$1 +> "
+}
+
+# tui_field prints the value of the form field with the label $1, which stands on the line below its label.
+# A changed field has a mark before its label and its former value behind the new one.
+tui_field() {
+	tui_screen | awk -v label="$1" '
+		{
+			n = split($0, part, /│|║/)
+			for (i = 1; i <= n; i++) {
+				sub(/^ *(●)? */, "", part[i])
+				sub(/(  |▾|▐|▕).*$/, "", part[i])
+				sub(/ +$/, "", part[i])
+			}
+			if (at) { print part[at]; exit }
+			for (i = 1; i <= n; i++) if (part[i] == label) at = i
+		}'
+}
+
+# tui_field_is tells whether the form field with the label $1 holds the value $2.
+tui_field_is() {
+	[ "$(tui_field "$1")" = "$2" ]
 }
 
 # tui_next_choice and tui_prev_choice take the next or the previous value of the focused choice field from its list,
@@ -386,7 +413,7 @@ tui_keep_engine() {
 		fi
 		sleep 0.25
 	done
-	tui_screen | grep -qE '> Engine +[│║] system' || fail "the choice of the engine does not preselect system: $(tui_screen)"
+	tui_field Engine | grep -q '^system' || fail "the choice of the engine does not preselect system: $(tui_screen)"
 	tui_send C-s
 }
 

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ add • edit • remove • done                                actions • help 
+  ◉  │ + add  ✐ edit  remove  done                            ↯ actions  ⍰ help 
   ◎  │  Changelog repositories                                                  
   ▣  │  The releases of this repository are shown as the changelog of the       
   ◈  │  variable.                                                               
@@ -18,7 +18,7 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │  The repository is named by the image label of the running version. e    
   »  │  takes it over as an entry. It counts only once the form is saved.       
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

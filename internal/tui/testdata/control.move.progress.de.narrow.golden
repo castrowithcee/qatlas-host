@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle                          ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Leitstelle                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Umzug abbrechen • Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
+  ◉  │ ⊗ Umzug abbrechen  Menü  ⇄ Neu laden  Zurück         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Umzug von web.example.org nach spare.example.org                       ▐
   ▣  │                                                                         ▐
   ◈  │  läuft, begonnen 10-28 09:00, umgezogen 1 von 3, offen 2                ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  blog: wartet, bis er an der Reihe ist                                  ▐
      │                                                                         ▐
-     │  Außerhalb von Qatlas Host zu tun                                       ▐
-     │    shop: Stelle die DNS-Einträge, die zu ihm führen, auf den neuen Host ▐
-     │    um: shop.example.org                                                 ▐
-     │    shop: Wer ihn über eine Adresse von web.example.org erreicht, nutzt  ▐
-  »  │    jetzt spare.example.org. Eine Firewall davor muss diese Ports        ▕
+     │  Außerhalb von Qatlas Host zu tun                                       ▕
+     │    shop: Stelle die DNS-Einträge, die zu ihm führen, auf den neuen Host ▕
+  »  │    um: shop.example.org                                                 ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

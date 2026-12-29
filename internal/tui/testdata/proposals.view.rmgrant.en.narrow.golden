@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
   ◎  │  grant removal                                                    p-0051 
   ▣  │                                                                          
   ◈  │  from       ana (1001)                                                   
@@ -19,6 +19,6 @@
      │    the stack demo, in the terminal interface, on the command line and    
      │    over MCP. The same holds for every agent under this account.          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

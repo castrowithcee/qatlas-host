@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Webhooks    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Adresse • Zone • Menü           Aktionen • Hilfe 
+  ◉  │ ✐ Adresse  Zone  Menü        ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭─ Webhooks ───────────────────────────── läuft ─╮
   ▣  ││ Hooks: 1                                       │
   ◈  ││ Die Adresse ist nicht lokal und der Empfänger  │
@@ -8,11 +8,9 @@
   ▦  ││ Proxy sollte HTTPS bieten.                     │
   ◌  │╰────────────────────────────────────────────────╯
 >[▤] │                                                  
-  ⚙  │           ╭────────────────────────────────────╮ 
-     │   Adresse │ 0.0.0.0:8480                       │ 
-     │           ╰────────────────────────────────────╯ 
-     │                                                  
-     │                                                  
+  ⚙  │ Adresse                                          
+     │ 0.0.0.0:8480                                     
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

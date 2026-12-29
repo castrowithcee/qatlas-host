@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Gruppe des Hosts                                
   ▣  │                                                  
   ◈  │Eine Gruppe ordnet nur die Liste dieser           
@@ -8,16 +8,14 @@
   ▦  │niemandem ein Recht. Eine Gruppe besteht, solange 
   ◌  │ihr ein Host zugeordnet ist.                      
   ▤  │                                                  
- [⌖] │                   ╔════════════════════════════╗ 
-  ⚙  │> Gruppe           ║ keine Gruppe             ▾ ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Wähle eine Gruppe, keine       
-     │                   Gruppe oder eine neue Gruppe.  
-     │                   ╭────────────────────────────╮ 
-     │  Name der neuen   │ leer                       │ 
-     │  Gruppe           │                            │ 
-     │                   ╰────────────────────────────╯ 
-     │                                                  
+ [⌖] │Gruppe                                            
+  ⚙  │ keine Gruppe                                  ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Wähle eine Gruppe, keine Gruppe oder eine neue    
+     │Gruppe.                                           
+     │Name der neuen Gruppe                             
+     │ leer                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

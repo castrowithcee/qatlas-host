@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ abbrechen • weiter                                      Aktionen • Hilfe 
+  ◉  │ ⊗ abbrechen  weiter                                  ↯ Aktionen  ⍰ Hilfe 
   ◎  │  ⚠ Den Stack shop vom Host host-a importieren? Lies unten die ganze     ▐
   ▣  │    Wirkung.                                                             ▐
   ◈  │                                                                         ▐
@@ -17,8 +17,8 @@
      │  submitted 2026-10-30 14:00, expires 2026-11-06 14:00:                  ▐
      │    handover: m-00000000000000000000000000000002                         ▐
      │    stack:    shop                                                       ▐
-     │    source:   host-a (the name the control station gives it; nothing     ▐
-     │  proves it)                                                             ▐
-     │  Preview of the import:                                                 ▐
-     │    folder: /srv/shop                                                    ▕
-  »  │    route: shop.example.test                                             ▕
+     │    source:   host-a (the name the control station gives it; nothing     ▕
+     │  proves it)                                                             ▕
+  »  │  Preview of the import:                                                 ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Changelog-Repositories                                                  
   ▣  │                                                                          
-  ◈  │             ╭──────────────────────────────────────────────────────────╮ 
-  ◷  │  Variable   │ APP_VERSION                                            ▾ │ 
-  ▦  │             ╰──────────────────────────────────────────────────────────╯ 
-  ◌  │             ╔══════════════════════════════════════════════════════════╗ 
- [▤] │> Repository ║ nowhere_                                                 ║ 
-  ⚙  │             ╚══════════════════════════════════════════════════════════╝ 
-     │             owner/name auf GitHub                                        
-     │             [!] Gib ein GitHub-Repository als owner/name an. Korrigiere  
-     │             das Feld.                                                    
-     │                                                                          
+  ◈  │Variable                                                                  
+  ◷  │ APP_VERSION                                                           ▾  
+  ▦  │───────────────────────────────────────────────────────────────────────── 
+  ◌  │Repository                                                                
+ [▤] │ nowhere_                                                                 
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │owner/name auf GitHub                                                     
+     │[!] Gib ein GitHub-Repository als owner/name an. Korrigiere das Feld.     
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                            [ Verwerfen ]  [ übernehmen ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▾ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
         Overview          │  ⚠ Approve 2 proposals, one after another?                                                  
        [Proposals (4)]    │                                                                                             
   ▸ ◎ Host                │  Each one is applied as root in the order shown. The first failure stops the rest, which    
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

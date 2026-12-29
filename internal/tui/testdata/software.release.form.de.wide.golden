@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Einstellungen von Qatlas Argus                                                             
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Qatlas Argus wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was sich ändert,   
   ▸ ◷ Überwachung         │und die genauen Befehle, bevor etwas läuft.                                                  
   ▾ ▦ Software            │                                                                                             
-       [Rezepte]          │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-        Routen            │> Benutzer ║ der Administrator, der bestätigt                                            ▾ ║ 
-  ▸ ◌ Netzwerk            │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ▤ Deployment          │           Das Programm kommt nach ~/.local/bin dieses Benutzers und läuft mit dessen        
-  ▸ ⚙ Einstellungen       │           Rechten, nie mit denen von root.                                                  
-                          │                                                                                             
-                          │                                                                                             
+       [Rezepte]          │Benutzer                                                                                     
+        Routen            │ der Administrator, der bestätigt                                                         ▾  
+  ▸ ◌ Netzwerk            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▤ Deployment          │Das Programm kommt nach ~/.local/bin dieses Benutzers und läuft mit dessen Rechten, nie mit  
+  ▸ ⚙ Einstellungen       │denen von root.                                                                              
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

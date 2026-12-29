@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Proposals    ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it               actions • help 
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
   ◎  │  ⚠ Approve proposal p-0013 and add the channel   
   ▣  │    deploy-hook (webhook)?                        
   ◈  │                                                  
@@ -35,6 +35,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

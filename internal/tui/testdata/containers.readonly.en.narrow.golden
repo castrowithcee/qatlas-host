@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log • start • adopt • details • search • stop • back      actions • help 
+  ◉  │ log  ► start  + adopt  details  ⌕ search  stop  back   ↯ actions  ⍰ help 
   ◎  │╔═ Engine system ════════════════════════════════════════════════════════╗
   ▣  │║       NAME               STATE       IMAGE           UPTIME  RESTARTS  ║
   ◈  │║       ───────────────────────────────────────────────────────────────  ║
   ◷  │║   ▾ ■ foreign project legacy-blog (2)                                ▐ ║
-  ▦  │║ >     legacy-blog-db-1   stopped     example.inval…  -       0       ▐ ║
-  ◌  │║       legacy-blog-web-1  ok          example.inval…  5d1h    0       ▐ ║
- [▤] │║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder]…▕ ║
-  ⚙  │║       wiki-app-1         restarting  example.inval…  -       14      ▕ ║
-     │╚════════════════════════════════════════════════════════════════════════╝
-     │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
+  ▦  │║ >     legacy-blog-db-1   stopped     example.inval…  -       0       ▕ ║
+  ◌  │║       legacy-blog-web-1  ok          example.inval…  5d1h    0       ▕ ║
+ [▤] │╚════════════════════════════════════════════════════════════════════════╝
+  ⚙  │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               STATE  IMAGE                UPTIME  RESTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
      ││       photo-album-web-1  ok     example.invalid/ph…  10m     0       ▐ │
@@ -22,3 +20,5 @@
      ││       ───────────────────────────────────────────────────────────────  │
      ││       old-shop-web-1  stopped  example.invalid/sho…  -       0       ▐ │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

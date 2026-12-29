@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Notifications     ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ toggle • discard                  actions • help 
+  ◉  │ toggle  discard                ↯ actions  ⍰ help 
   ◎  │  Add a notification channel                      
   ▣  │                                                  
-  ◈  │         ╔══════════════════════════════════════╗▕
-  ◷  │> Events ║ >[x] succeeded  [ ] failed           ║▕
-  ▦  │         ║  [ ] rolled-back                     ║▕
-  ◌  │         ║  [ ] rollback-failed                 ║▕
- [▤] │         ║  [ ] container-failed  [ ] recovered ║▐
-  ⚙  │         ║  [ ] recovery-failed                 ║▐
-     │         ║  [ ] stopped-outside                 ║▐
-     │         ║  [ ] stacks-held                     ║▐
-     │         ║  [ ] update-available                ║▐
-     │         ║  [ ] patch-available  [ ] not-ready  ║▐
-     │         ║  [ ] ready  [ ] check-failed         ║▐
-     │         ║  [ ] resource-limit-near             ║▐
-     │         ║  [ ] recurring-failure               ║▐
-     │         ║  [ ] proposal-submitted              ║▐
-     │         ╚══════════════════════════════════════╝▐
-     │         space ticks. None ticked means all but  ▐
-     │         proposal-submitted                      ▐
+  ◈  │Type                                             ▕
+  ◷  │ webhook                                       ▾ ▕
+  ▦  │─────────────────────────────────────────────────▐
+  ◌  │Events                                           ▐
+ [▤] │ >[x] succeeded  [ ] failed  [ ] rolled-back     ▐
+  ⚙  │  [ ] rollback-failed  [ ] container-failed      ▐
+     │  [ ] recovered  [ ] recovery-failed             ▐
+     │  [ ] stopped-outside  [ ] stacks-held           ▐
+     │  [ ] update-available  [ ] patch-available      ▐
+     │  [ ] not-ready  [ ] ready  [ ] check-failed     ▐
+     │  [ ] resource-limit-near  [ ] recurring-failure ▐
+     │  [ ] proposal-submitted                         ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │space ticks. None ticked means all but proposal- ▐
+     │submitted                                        ▐
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

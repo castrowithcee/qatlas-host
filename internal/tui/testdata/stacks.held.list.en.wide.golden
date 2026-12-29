@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ held back stacks • deploy • update • pause • check registries • check all    actions • help 
+  ▸ ◉ Overview            │ held back stacks  ➤ deploy  ⇩ update  pause  ⌕ check registries           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  ⚠ 300 new stacks in /srv/stacks-example are held back and wait for your decision. Over the 
   ▸ ▣ Security            │  limit: 10 new stacks at once.                                                              
   ▸ ◈ Backups             │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
@@ -21,6 +21,6 @@
         Limits            │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ mit Remote • abbrechen • ja, ausführen                  Aktionen • Hilfe 
+  ◉  │ mit Remote  ⊗ abbrechen  ja, ausführen               ↯ Aktionen  ⍰ Hilfe 
   ◎  │  ⚠ Begründung: „The demo stacks live in this folder and should be       ▐
   ▣  │    deployed from it.“ Vorschlag p-0005 freigeben und diese Änderungen an▐
   ◈  │    /srv/files-example anwenden?                                         ▐
@@ -8,8 +8,8 @@
   ▦  │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten ▐
   ◌  │  Änderungen vor, so wie das Hinzufügen des Ordners von Hand. Direkt     ▐
  [▤] │  davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts   ▐
-  ⚙  │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▐
-     │  Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits,  ▐
+  ⚙  │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▕
+     │  Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits,  ▕
      │  ein Deploy würde daher doppelte Container erzeugen und deren Ports     ▕
      │  doppelt belegen. Qatlas Host warnt nur.                                ▕
      │                                                                         ▕
@@ -19,6 +19,6 @@
      │    Eigentümer: root, Gruppe: root, Modus: 0755                          ▕
      │    der Dienst kann ihn schreiben: nein                                  ▕
      │    Rechte werden gesetzt: ja                                            ▕
-     │                                                                         ▕
-     │  Dateien des ersten Commits (2)                                         ▕
-  »  │    demo/.env                                                            ▕
+  »  │                                                                         ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

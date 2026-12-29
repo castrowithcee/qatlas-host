@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ held back stacks • deploy • update • pause • check registries • check all    actions • help 
+  ▸ ◉ Overview            │ held back stacks  ➤ deploy  ⇩ update  pause  ⌕ check registries           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  ⚠ 1 new stack in /srv/stacks-example (system) is held back and waits for your decision.    
   ▸ ▣ Security            │  Over the limit: 256 stacks in total.                                                       
   ▸ ◈ Backups             │  ⚠ 12 new stacks in /home/alice/stacks-example (rootless:alice) are held back and wait for  
@@ -21,6 +21,6 @@
         Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
   ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ install • details • menu • reload • quit • back                              actions • help 
+  ▸ ◉ Overview            │ install  details  menu  ⇄ reload  ✕ quit  back                            ↯ actions  ⍰ help 
   ▸ ◎ Host                │  RECIPE       STATE      VERSION  DESCRIPTION                                               
   ▸ ▣ Security            │  ────────────────────────────────────────────────────────────────────────────────────       
   ▸ ◈ Backups             │  Demo editor  present    3.1-2    An invented tool for the tests.                           
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

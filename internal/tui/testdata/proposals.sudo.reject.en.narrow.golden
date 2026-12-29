@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3   Proposals    ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │  Reject a proposal                               
   ▣  │                                                  
-  ◈  │         ╔══════════════════════════════════════╗ 
-  ◷  │> reason ║ not this host_                       ║ 
-  ▦  │         ╚══════════════════════════════════════╝ 
-  ◌  │         optional, at most 300 characters. The    
- [▤] │         submitter reads it with qhost proposal   
-  ⚙  │         show                                     
+  ◈  │reason                                            
+  ◷  │ not this host_                                   
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │optional, at most 300 characters. The submitter   
+ [▤] │reads it with qhost proposal show                 
+  ⚙  │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -35,6 +35,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                            [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

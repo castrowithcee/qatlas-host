@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ State ───────────────────────────────────────╮▐
@@ -17,8 +17,8 @@
   ╔═ Restart a stack ════════════════════════════ × ═╗│▐
   ║ ⚠ Restart the stack shop on web.example.org now? ║│▐
   ║                                                  ║│▐
-  ║ It runs directly on web.example.org, without an  ║│▐
-  ║ approval there. It is sent once.                 ║│▐
+  ║ It runs directly on web.example.org, without an  ║│▕
+  ║ approval there. It is sent once.                 ║│▕
   ║ $ sudo qhost control propose restart-stack shop  ║╯▕
   ║   --engine=system --host=web.example.org         ║╮▕
   ║   --confirm --output json --direct-only          ║│▕
@@ -39,6 +39,6 @@
      ││ blog  rootless:alice  paused                  │▕
      ││ mail  rootless:alice  blocked                 │▕
      ││   4.1                                         │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Pairing ─────────────────────────────────────╮▕
-  »  ││ Address                         web.example.… │▕
+  »  │╰───────────────────────────────────────────────╯▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

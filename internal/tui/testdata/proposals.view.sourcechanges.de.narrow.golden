@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop 0:42  ● nicht committet
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
   ◎  │  lokale Änderungen                                                p-0030▐
   ▣  │                                                                         ▐
   ◈  │  Begründung: Our bot changed the version of the demo stack.             ▐
@@ -11,14 +11,14 @@
   ⚙  │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
-     │    Ordner: /srv/stacks-example                                          ▐
-     │    Aktion: diese Dateien committen                                      ▐
+     │    Ordner: /srv/stacks-example                                          ▕
+     │    Aktion: diese Dateien committen                                      ▕
      │    Dateien (2):                                                         ▕
      │      demo-stack/.env                                                    ▕
      │      demo-stack/compose.yaml                                            ▕
      │                                                                         ▕
      │  Wirkung bei Anwendung jetzt                                            ▕
      │    betroffene Stacks: demo-stack                                        ▕
-     │    Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen     ▕
-     │    Dateien neu aus.                                                     ▕
-  »  │    Der Commit wird nach einer Prüfung auf Secrets ins Remote des Ordners▕
+  »  │    Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen     ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                         ⠋ Lauf web-shop 0:42  ● nicht committet

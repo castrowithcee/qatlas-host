@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Umschalten • verwerfen                                                     Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Umschalten  verwerfen                                                   ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  Mitglieder von media                                                                       
         Benutzer          │                                                                                             
        [Gruppen]          │Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist, kann weder          
         Ordner            │hinzugefügt noch entfernt werden.                                                            
         Vorschläge        │                                                                                             
-        Änderungen        │              ╭────────────────────────────────────────────────────────────────────────────╮ 
-        Protokoll         │●  Hinzufügen │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root          vorher: keine │ 
-        Updates           │              ╰────────────────────────────────────────────────────────────────────────────╯ 
-        Leitstellen       │              ╔════════════════════════════════════════════════════════════════════════════╗ 
-        Dienste           │●> Entfernen  ║ >[x] cleo                                                    vorher: keine ║ 
-        Profile           │              ╚════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ▣ Sicherheit          │              Leertaste wählt einen Benutzer, auch mehrere auf einmal.                       
+        Änderungen        │●Hinzufügen                                                                                  
+        Protokoll         │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root                          vorher: keine  
+        Updates           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Leitstellen       │●Entfernen                                                                                   
+        Dienste           │ >[x] cleo                                                                    vorher: keine  
+        Profile           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▣ Sicherheit          │ Leertaste wählt einen Benutzer, auch mehrere auf einmal.                                    
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Überwachung         │                                                                                             
   ▸ ▦ Software            │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

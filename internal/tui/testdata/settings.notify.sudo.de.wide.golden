@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Einstellungen des Kanals                                                                   
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Webhook-URL       │ (eingegeben, verborgen)                                              │ 
-  ▸ ▦ Software            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │> Signaturschlüssel ║ ••••••••••••••••••••••••_                                            ║ 
-        Stacks            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-        Änderungen        │                    verborgen, signiert jede Nachricht                                       
-        Läufe             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-        Container         │  Logs mitsenden    │ aus                                                                ▾ │ 
-        Vorschläge        │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │Webhook-URL                                                                                  
+  ▸ ◷ Überwachung         │ (eingegeben, verborgen)                                                                     
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Signaturschlüssel                                                                            
+  ▾ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Änderungen        │verborgen, signiert jede Nachricht                                                           
+        Läufe             │Logs mitsenden                                                                               
+        Container         │ aus                                                                                      ▾  
+        Vorschläge        │──────────────────────────────────────────────────────────────────────────────────────────── 
         Zugangsdaten      │ ╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗                            
         Wartungsfenster   │ ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║                            
        [Benachrichtigun…] │ ║                                                              ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

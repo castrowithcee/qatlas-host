@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Updates einspielen • Zurück     Aktionen • Hilfe 
-  ◎  ││           einige Rezepte einstellen           │▕
-  ▣  ││                                               │▕
-  ◈  ││ Schlüssel dieser Leitstelle, den der Admin    │▕
-  ◷  ││ des Hosts zum Einschalten einer Gruppe unter  │▕
-  ▦  ││ Host > Leitstellen > Berechtigungen eingibt:  │▕
-  ◌  ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu │▕
-  ▤  ││ 98765                                         │▕
- [⌖] │╰───────────────────────────────────────────────╯▕
-  ⚙  │╭─ Vorschläge ──────────────────────────────────╮▕
-     ││ Auf dem Host ändert sich nichts, bis dort ein │▕
-     ││ Admin einen Vorschlag übernimmt.              │▕
+  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
+  ◎  ││ Schlüssel dieser Leitstelle, den der Admin    │▕
+  ▣  ││ des Hosts zum Einschalten einer Gruppe unter  │▕
+  ◈  ││ Host > Leitstellen > Berechtigungen eingibt:  │▕
+  ◷  ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu │▕
+  ▦  ││ 98765                                         │▕
+  ◌  │╰───────────────────────────────────────────────╯▕
+  ▤  │╭─ Vorschläge ──────────────────────────────────╮▕
+ [⌖] ││ Auf dem Host ändert sich nichts, bis dort ein │▕
+  ⚙  ││ Admin einen Vorschlag übernimmt.              │▕
      ││                                               │▕
      ││ Direkte Aktionen:                             │▕
      ││ 10-28 09:04  erledigt: Alle verfügbaren Upda… │▕
@@ -26,8 +24,8 @@
      ││   ein Admin dort.                             │▕
      ││ 10-28 09:01  fehlgeschlagen: Das Rezept cadd… │▕
      ││   Eine Datei, die es schreiben würde, wurde   │▕
-     ││   auf dem Host von Hand geändert, deshalb     │▐
-     ││   blieb alles, wie es war. Ein Admin dort     │▐
+     ││   auf dem Host von Hand geändert, deshalb     │▕
+     ││   blieb alles, wie es war. Ein Admin dort     │▕
      ││   entscheidet.                                │▐
      ││                                               │▐
      ││ 10-28 10:00  offen: Den Stack web aktualisie… │▐
@@ -42,3 +40,5 @@
      ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
      ││ Host selbst.                                  │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

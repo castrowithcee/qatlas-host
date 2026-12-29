@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Check of a stack                                                                           
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Check of the stack demo-stack. Update rules, backup and compose files stay as they are.    
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                               ╭───────────────────────────────────────────────────────────╮▐
-  ▸ ◌ Network             │●  Container check             │ off                                            ▾  was: on │▐
-  ▾ ▤ Deployment          │                               ╰───────────────────────────────────────────────────────────╯▐
-        Stacks            │                               ╭───────────────────────────────────────────────────────────╮▐
-          Overview        │   HTTP check                  │ on                                                      ▾ │▐
-          Update rules    │                               ╰───────────────────────────────────────────────────────────╯▐
-          Backup          │                               ╔═══════════════════════════════════════════════════════════╗▐
-          Compose         │ > Address (URL)               ║ http://localhost:8080/health_                             ║▐
-         [Check]          │                               ╚═══════════════════════════════════════════════════════════╝▐
-        Changes           │                               An absolute http or https URL, for example                   ▐
-        Runs              │                               http://localhost:8080/health. Empty when a service is given  ▐
-        Containers        │                               below.                                                       ▐
-        Proposals         │                               [!] the service refused the request: stack settings:         ▐
-        Credentials       │                               check.http.url: must be an absolute http or https URL (got   ▐
-        Maintenance wind… │                               "x"): Correct the field.                                     ▐
-        Notifications     │                               ╭───────────────────────────────────────────────────────────╮▐
-        Webhooks          │   Service                     │ empty                                                     │▐
-        Backups           │                               ╰───────────────────────────────────────────────────────────╯▐
-        Limits            │                               ╭───────────────────────────────────────────────────────────╮▐
-  ▸ ⚙ Settings            │   Port of the service         │ empty                                                     │▐
-                          │                               ╰───────────────────────────────────────────────────────────╯▐
-                          │                               ╭───────────────────────────────────────────────────────────╮▐
-                          │   Path                        │ /                                                         │▕
-                          │                               ╰───────────────────────────────────────────────────────────╯▕
-                          │                               ╭───────────────────────────────────────────────────────────╮▕
-                          │   Scheme                      │ http                                                    ▾ │▕
-                          │                               ╰───────────────────────────────────────────────────────────╯▕
-                          │                               ╭───────────────────────────────────────────────────────────╮▕
-                          │   Expected status             │ 200                                                       │▕
-                          │                               ╰───────────────────────────────────────────────────────────╯▕
+  ▸ ▦ Software            │●Container check                                                                            ▐
+  ▸ ◌ Network             │ off                                                                             ▾  was: on ▐
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Stacks            │ HTTP check                                                                                 ▐
+          Overview        │ on                                                                                       ▾ ▐
+          Update rules    │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Backup          │ Address (URL)                                                                              ▐
+          Compose         │ http://localhost:8080/health_                                                              ▐
+         [Check]          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Changes           │ An absolute http or https URL, for example http://localhost:8080/health. Empty when a      ▐
+        Runs              │ service is given below.                                                                    ▐
+        Containers        │ [!] the service refused the request: stack settings: check.http.url: must be an absolute   ▐
+        Proposals         │ http or https URL (got "x"): Correct the field.                                            ▐
+        Credentials       │ Service                                                                                    ▐
+        Maintenance wind… │ empty                                                                                      ▐
+        Notifications     │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Webhooks          │ Port of the service                                                                        ▐
+        Backups           │ empty                                                                                      ▐
+        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+  ▸ ⚙ Settings            │ Path                                                                                       ▐
+                          │ /                                                                                          ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Scheme                                                                                     ▕
+                          │ http                                                                                     ▾ ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Expected status                                                                            ▕
+                          │ 200                                                                                        ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                            ▕
                           │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

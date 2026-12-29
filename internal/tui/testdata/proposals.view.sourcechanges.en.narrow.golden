@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Proposals             ⠋ Run web-shop 0:42  ● uncommitted
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
   ◎  │  local changes                                                    p-0030▐
   ▣  │                                                                         ▐
   ◈  │  why proposed: Our bot changed the version of the demo stack.           ▐
@@ -11,14 +11,14 @@
   ⚙  │  state      open                                                        ▐
      │                                                                         ▐
      │  Proposed                                                               ▐
-     │    folder: /srv/stacks-example                                          ▐
-     │    action: commit these files                                           ▐
+     │    folder: /srv/stacks-example                                          ▕
+     │    action: commit these files                                           ▕
      │    files (2):                                                           ▕
      │      demo-stack/.env                                                    ▕
      │      demo-stack/compose.yaml                                            ▕
      │                                                                         ▕
      │  Effect if applied now                                                  ▕
      │    affected stacks: demo-stack                                          ▕
-     │    After the commit, a run deploys the affected stacks again with these ▕
-     │    files.                                                               ▕
-  »  │    The commit is pushed to the remote of the folder, if it has one,     ▕
+  »  │    After the commit, a run deploys the affected stacks again with these ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                              ⠋ Run web-shop 0:42  ● uncommitted

@@ -1,22 +1,20 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe • Weg • Zurück           Aktionen • Hilfe 
-  ◎  │╭─ Dateisysteme ────────────────────────────────╮▕
-  ▣  ││ /  40.0 GiB / 100.0 GiB  40 %                 │▕
-  ◈  │╰───────────────────────────────────────────────╯▕
-  ◷  │╭─ Alarme: Speicher voll, letzte 24 h ──────────╮▕
-  ▦  ││ 2026-10-28 03:40:00  worker                   │▕
-  ◌  ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▕
-  ▤  │╰───────────────────────────────────────────────╯▕
- [⌖] │╭─ Stacks ──────────────────────────────────────╮▕
-  ⚙  ││ Dieser Host meldet seine Stacks nicht.        │▕
-     ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
-     ││ sehen.                                        │▕
+  ◉  │ Gruppe  Weg  Zurück          ↯ Aktionen  ⍰ Hilfe 
+  ◎  │╰───────────────────────────────────────────────╯▕
+  ▣  │╭─ Alarme: Speicher voll, letzte 24 h ──────────╮▕
+  ◈  ││ 2026-10-28 03:40:00  worker                   │▕
+  ◷  ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▕
+  ▦  │╰───────────────────────────────────────────────╯▕
+  ◌  │╭─ Stacks ──────────────────────────────────────╮▕
+  ▤  ││ Dieser Host meldet seine Stacks nicht.        │▕
+ [⌖] ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
+  ⚙  ││ sehen.                                        │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕
-     ││ Adresse                                 web.… │▐
-     ││ Port                                    22    │▐
-     ││ Über qrelay                             -     │▐
+     ││ Adresse                                 web.… │▕
+     ││ Port                                    22    │▕
+     ││ Über qrelay                             -     │▕
      ││ Zuletzt genutzter Weg                   -     │▐
      ││ Typ des Host-Keys                       ssh-… │▐
      ││ Kennung dieser Leitstelle auf dem Host  offi… │▐
@@ -42,3 +40,5 @@
      ││ Rolle anfragen neu ein, danach koppelst du    │▐
      ││ unter Host > Leitstellen neu.                 │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

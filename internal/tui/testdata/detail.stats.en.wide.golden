@@ -1,32 +1,30 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log • update • back to before update • clear settings • back                 actions • help 
-  ▸ ◎ Host                ││   source example/app                                                                     │▕
-  ▸ ▣ Security            ││ > ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-  ▸ ◈ Backups             ││     Adds a dark theme.                                                                   │▕
-  ▸ ◷ Monitoring          ││                                                                                          │▕
-  ▸ ▦ Software            ││     - faster start                                                                       │▕
-  ▸ ◌ Network             ││     - fixes the upload limit                                                             │▕
-  ▾ ▤ Deployment          ││   ▸ 1.4.3  2026-10-20                                                                    │▕
-        Stacks            ││   more at https://example.invalid/app/releases                                           │▕
-         [Overview]       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-          Update rules    │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
-          Backup          ││ API_SIGNING_KEY                                                                          │▐
-          Compose         ││ DB_PASSWORD                                                                              │▐
-          Check           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Changes           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
-        Runs              ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▐
-        Containers        │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Proposals         │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▐
-        Credentials       ││ A grant applies to the user and to every agent working under the account of the user.    │▐
-        Maintenance wind… ││ No grants for this stack. z grants an action on it.                                      │▐
-        Notifications     │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Webhooks          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
-        Backups           ││ 20261030T140100Z-0123abcd                                                                │▐
-        Limits            ││   10-30 14:01  12.0 MiB                                                                  │▐
-  ▸ ⚙ Settings            ││ 20261023T031000Z-4567cdef                                                                │▐
-                          ││   10-23 03:10  11.0 MiB                                                                  │▐
-                          ││ 20261016T031000Z-89abcdef                                                                │▐
+  ▸ ◉ Overview            │ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
+  ▸ ◎ Host                ││     Adds a dark theme.                                                                   │▕
+  ▸ ▣ Security            ││                                                                                          │▕
+  ▸ ◈ Backups             ││     - faster start                                                                       │▕
+  ▸ ◷ Monitoring          ││     - fixes the upload limit                                                             │▕
+  ▸ ▦ Software            ││ > ▸ 1.4.3  2026-10-20                                                                    │▕
+  ▸ ◌ Network             ││   more at https://example.invalid/app/releases                                           │▕
+  ▾ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Stacks            │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
+         [Overview]       ││ API_SIGNING_KEY                                                                          │▕
+          Update rules    ││ DB_PASSWORD                                                                              │▕
+          Backup          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+          Compose         │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
+          Check           ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▐
+        Changes           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Runs              │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▐
+        Containers        ││ A grant applies to the user and to every agent working under the account of the user.    │▐
+        Proposals         ││ No grants for this stack. z grants an action on it.                                      │▐
+        Credentials       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Maintenance wind… │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
+        Notifications     ││ 20261030T140100Z-0123abcd                                                                │▐
+        Webhooks          ││   10-30 14:01  12.0 MiB                                                                  │▐
+        Backups           ││ 20261023T031000Z-4567cdef                                                                │▐
+        Limits            ││   10-23 03:10  11.0 MiB                                                                  │▐
+  ▸ ⚙ Settings            ││ 20261016T031000Z-89abcdef                                                                │▐
                           ││   0 B  incomplete                                                                        │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Resource use, last 7 days ──────────────────────────────────────────────────────────────╮▐
@@ -34,7 +32,7 @@
                           ││ Peak is the highest value, usually at most is the value that stayed below in 95 of 100   │▐
                           ││ readings. CPU: 100% is one core.                                                         │▐
                           ││ The values of the whole stack are an upper limit: the hourly values add the highest      │▐
-                          ││ value of each container, which may not have happened at the same time.                   │▕
+                          ││ value of each container, which may not have happened at the same time.                   │▐
                           ││                                                                                          │▕
                           ││ Whole stack                                                                              │▕
                           ││   Memory     peak 1.1 GiB, usually at most 820.0 MiB                                     │▕
@@ -48,3 +46,5 @@
                           ││                                                                                          │▕
                           ││ demo-stack-db-1                                                                          │▕
   « Collapse              ││   Memory     peak 300.0 MiB, usually at most 250.0 MiB, limit 512.0 MiB, 59% used        │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

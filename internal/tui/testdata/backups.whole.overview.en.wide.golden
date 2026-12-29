@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ open step • discard progress • menu • reload • quit • back                   actions • help 
+  ▸ ◉ Overview            │ open step  discard progress  menu  ⇄ reload  ✕ quit  back                 ↯ actions  ⍰ help 
   ▸ ◎ Host                │  From the snapshot 89abcdef of the target disk.                                             
   ▸ ▣ Security            │                                                                                             
   ▾ ◈ Backups             │  STEP                                        STATE       RESULT                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:00

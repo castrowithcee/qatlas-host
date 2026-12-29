@@ -1,26 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  Zugriffsliste von /srv/media                                                               
         Benutzer          │                                                                                             
         Gruppen           │Gib einem weiteren Benutzer oder einer Gruppe Rechte an diesem Ordner, ändere, was sie       
        [Ordner]           │dürfen, oder entferne ihren Eintrag. Das kommt zu Besitzer, Gruppe und allen anderen hinzu.  
         Vorschläge        │                                                                                             
-        Änderungen        │                       ╭───────────────────────────────────────────────────────────────────╮ 
-        Protokoll         │  Gilt für             │ diesen Ordner                                                   ▾ │ 
-        Updates           │                       ╰───────────────────────────────────────────────────────────────────╯ 
-        Leitstellen       │                       ╔═══════════════════════════════════════════════════════════════════╗ 
-        Dienste           │> Benutzer oder Gruppe ║ Benutzer ben                                                    ▾ ║ 
-        Profile           │                       ╚═══════════════════════════════════════════════════════════════════╝ 
-  ▸ ▣ Sicherheit          │                       Immer ein Eintrag. Für weitere öffne das Formular erneut.             
-  ▸ ◈ Backups             │                       ╭───────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Darf                 │ lesen                                                           ▾ │ 
-  ▸ ▦ Software            │                       ╰───────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                       ╭───────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │  Alles darunter       │ nein                                                            ▾ │ 
-  ▸ ⚙ Einstellungen       │                       ╰───────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+        Änderungen        │Gilt für                                                                                     
+        Protokoll         │ diesen Ordner                                                                            ▾  
+        Updates           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Leitstellen       │Benutzer oder Gruppe                                                                         
+        Dienste           │ Benutzer ben                                                                             ▾  
+        Profile           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▣ Sicherheit          │Immer ein Eintrag. Für weitere öffne das Formular erneut.                                    
+  ▸ ◈ Backups             │Darf                                                                                         
+  ▸ ◷ Überwachung         │ lesen                                                                                    ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Alles darunter                                                                               
+  ▸ ▤ Deployment          │ nein                                                                                     ▾  
+  ▸ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

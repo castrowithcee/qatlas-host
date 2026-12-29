@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                ↯ actions  ⍰ help 
   ◎  │  Propose to update a stack                       
   ▣  │                                                  
   ◈  │Proposes to update a stack to the versions its    
@@ -8,16 +8,14 @@
   ▦  │are offered. Nothing happens on the host until an 
   ◌  │administrator there approves the proposal.        
   ▤  │                                                  
- [⌖] │                   ╔════════════════════════════╗ 
-  ⚙  │> Stack            ║ shop, failing            ▾ ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Stacks the host reported, with 
-     │                   their engine when it is not    
-     │                   the system one.                
-     │                   ╭────────────────────────────╮ 
-     │  Reason           │ empty                      │ 
-     │  (optional)       │                            │ 
-     │                   ╰────────────────────────────╯ 
+ [⌖] │Stack                                             
+  ⚙  │ shop, failing                                 ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Stacks the host reported, with their engine when  
+     │it is not the system one.                         
+     │Reason (optional)                                 
+     │ empty                                            
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

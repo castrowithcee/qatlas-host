@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Läufe       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Läufe              
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Suchen • mitlaufen • Zurück     Aktionen • Hilfe 
+  ◉  │ ⌕ Suchen  Zurück             ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Dienstlog                            alle Stufen
   ▣  │  INFO service started version=1.2.3              
   ◈  │  DEBUG poll tick                                 
@@ -9,6 +9,6 @@
   ◌  │                                                  
  [▤] │                                                  
   ⚙  │                                                  
-     │                                                  
-     │                                                  
   »  │[ mitlaufend ]  [ Suchen ]        Zeilen 1-4 von 4
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

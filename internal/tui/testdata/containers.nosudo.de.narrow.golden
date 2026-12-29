@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log • restart • stop • Details • Suchen • Zurück        Aktionen • Hilfe 
+  ◉  │ Log  ⇄ restart  stop  Details  ⌕ Suchen  Zurück      ↯ Aktionen  ⍰ Hilfe 
   ◎  │╔═ Engine system ════════════════════════════════════════════════════════╗
   ▣  │║       NAME               ZUSTAND   IMAGE          LAUFZEIT  NEUSTARTS  ║
   ◈  │║       ───────────────────────────────────────────────────────────────  ║
-  ◷  │║   ▾ ■ eigener Stack demo-stack (2)                                     ║
-  ▦  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0          ║
-  ◌  │║       demo-stack-db-1    ungesund  example.inva…  1m        2          ║
- [▤] │║   ▾ ■ einzelne Container (1)                                           ║
-  ⚙  │║       example-cache      ok        example.inva…  45s       0          ║
-     │║   ▾ ■ fremdes Projekt legacy-blog (2)                                  ║
-     │║       legacy-blog-db-1   gestoppt  example.inva…  -         0          ║
-     │║       legacy-blog-web-1  ok        example.inva…  5d1h      0          ║
-     │║   ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ord…  ║
-     │║       wiki-app-1         Neustart  example.inva…  -         14         ║
+  ◷  │║   ▾ ■ eigener Stack demo-stack (2)                                   ▐ ║
+  ▦  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▐ ║
+  ◌  │║       demo-stack-db-1    ungesund  example.inva…  1m        2        ▐ ║
+ [▤] │║   ▾ ■ einzelne Container (1)                                         ▐ ║
+  ⚙  │║       example-cache      ok        example.inva…  45s       0        ▐ ║
+     │║   ▾ ■ fremdes Projekt legacy-blog (2)                                ▐ ║
+     │║       legacy-blog-db-1   gestoppt  example.inva…  -         0        ▐ ║
+     │║       legacy-blog-web-1  ok        example.inva…  5d1h      0        ▐ ║
+     │║   ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ord…▕ ║
      │╚════════════════════════════════════════════════════════════════════════╝
      │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               ZUSTAND  IMAGE           LAUFZEIT  NEUSTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
-     ││   ▾ ■ eigener Stack photo-album (1)                                  ▐ │
-     ││       photo-album-web-1  ok       example.inval…  10m       0        ▕ │
+     ││       photo-album-web-1  ok       example.inval…  10m       0        ▐ │
      │╰────────────────────────────────────────────────────────────────────────╯
   »  │  Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

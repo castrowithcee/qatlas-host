@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Einen Stack importieren                         
   ▣  │                                                  
   ◈  │Hier wird ein Stack aus dem Archiv eingerichtet,  
@@ -9,25 +9,23 @@
   ◌  │und zeigt dir, was der Import tun würde. Vor      
  [▤] │deiner Bestätigung ändert sich nichts.            
   ⚙  │                                                  
-     │             ╔══════════════════════════════════╗ 
-     │> Datei      ║ _                                ║ 
-     │             ╚══════════════════════════════════╝ 
-     │             Absoluter Pfad des Archivs, einer    
-     │             Datei, die auf .tar.age endet.       
-     │             ╭──────────────────────────────────╮ 
-     │  Passphrase │ leer                             │ 
-     │             ╰──────────────────────────────────╯ 
-     │             ╭──────────────────────────────────╮ 
-     │  Wohin      │ ein neuer Stack-Ordner für si… ▾ │ 
-     │             ╰──────────────────────────────────╯ 
-     │             ╭──────────────────────────────────╮ 
-     │  Ordner     │ leer                             │ 
-     │             ╰──────────────────────────────────╯ 
-     │             ╭──────────────────────────────────╮ 
-     │  Engine     │ automatisch (wie das Archiv e… ▾ │ 
-     │             ╰──────────────────────────────────╯ 
-     │                                                  
-     │                                                  
+     │Datei                                             
+     │ _                                                
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Absoluter Pfad des Archivs, einer Datei, die auf  
+     │.tar.age endet.                                   
+     │Passphrase                                        
+     │ leer                                             
+     │───────────────────────────────────────────────── 
+     │Wohin                                             
+     │ ein neuer Stack-Ordner für sich               ▾  
+     │───────────────────────────────────────────────── 
+     │Ordner                                            
+     │ leer                                             
+     │───────────────────────────────────────────────── 
+     │Engine                                            
+     │ automatisch (wie das Archiv es sagt)          ▾  
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -38,3 +36,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

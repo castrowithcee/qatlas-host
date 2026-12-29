@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Gerät hinzufügen                                
   ▣  │                                                  
   ◈  │Eine neue Leitstelle, auf einem Server oder auf   
@@ -9,15 +9,13 @@
   ◌  │eigenen Schlüssel, und jeder Host entscheidet     
   ▤  │selbst, ob er sie zulässt.                        
  [⌖] │                                                  
-  ⚙  │                   ╔════════════════════════════╗ 
-     │> Diese Leitstelle ║ ist gekoppelt: neues Ge… ▾ ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Zuerst macht das neue Gerät    
-     │                   seinen Text, dann macht die    
-     │                   gekoppelte Leitstelle daraus   
-     │                   die Liste der Hosts, dann      
-     │                   übernimmt das neue Gerät diese 
-     │                   Liste.                         
+  ⚙  │Diese Leitstelle                                  
+     │ ist gekoppelt: neues Gerät vorschlagen        ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Zuerst macht das neue Gerät seinen Text, dann     
+     │macht die gekoppelte Leitstelle daraus die Liste  
+     │der Hosts, dann übernimmt das neue Gerät diese    
+     │Liste.                                            
      │                                                  
      │                                                  
      │                                                  
@@ -48,3 +46,5 @@
      │                                                  
      │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

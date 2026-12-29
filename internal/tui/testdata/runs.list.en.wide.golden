@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ cancel run • service log • this stack • log • search • stack detail • back • actions • help 
-  ▸ ◎ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
-  ▸ ▣ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
-  ▸ ◈ Backups            ▐│> web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
-  ▸ ◷ Monitoring         ▐│  demo-stack   10-30 14:02  succeeded        update   48s       20261030T140200Z-0000000c    
-  ▸ ▦ Software           ▐│  web-shop     10-30 12:00  rolled back      poll     3m35s     20261030T120000Z-0000000d    
-  ▸ ◌ Network            ▕│  photo-album  10-29 03:10  rollback failed  poll     9s        20261029T031000Z-0000000a    
-  ▾ ▤ Deployment         ▕│  demo-stack   10-29 02:00  failed           poll     850ms     20261029T020000Z-00000010    
-        Stacks           ▕│  mail-relay   10-28 03:10  succeeded        poll     31s       20261028T031000Z-0000000e    
-        Changes          ▕│  wiki         10-27 03:10  succeeded        manual   12s       20261027T031000Z-0000000f    
-       [Runs]            ▕│                                                                                             
-  « Collapse              │                                                                                             
+  ▸ ▣ Security           ▕│ ⊗ cancel run  service log  this stack  log  ⌕ search  back                ↯ actions  ⍰ help 
+  ▸ ◈ Backups            ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
+  ▸ ◷ Monitoring         ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
+  ▸ ▦ Software           ▐│> web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
+  ▸ ◌ Network            ▐│  demo-stack   10-30 14:02  succeeded        update   48s       20261030T140200Z-0000000c    
+  ▾ ▤ Deployment         ▕│  web-shop     10-30 12:00  rolled back      poll     3m35s     20261030T120000Z-0000000d    
+        Stacks           ▕│  photo-album  10-29 03:10  rollback failed  poll     9s        20261029T031000Z-0000000a    
+        Changes          ▕│  demo-stack   10-29 02:00  failed           poll     850ms     20261029T020000Z-00000010    
+       [Runs]            ▕│  mail-relay   10-28 03:10  succeeded        poll     31s       20261028T031000Z-0000000e    
+  « Collapse              │  wiki         10-27 03:10  succeeded        manual   12s       20261027T031000Z-0000000f    
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

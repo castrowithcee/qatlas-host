@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ erneut versuchen • auslassen • nächster Schritt • Menü • Zurück            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ erneut versuchen  auslassen  nächster Schritt  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Schritt 6 von 18: Software-Rezepte und Docker                                              
   ▸ ▣ Sicherheit          │  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit ihren alten   
   ▾ ◈ Backups             │  Einstellungen.                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:00

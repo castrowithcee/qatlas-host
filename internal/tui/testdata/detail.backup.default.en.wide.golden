@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Backup of a stack                                                                          
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
   ▸ ◷ Monitoring          │  Default backup: data directories: data, volumes: app-data, keep the newest 3. Saving stores
   ▸ ▦ Software            │  it as the stack's own setting.                                                             
   ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                          ╔════════════════════════════════════════════════════════════════╗ 
-        Stacks            │ > Backups for this stack ║ on                                                           ▾ ║ 
-          Overview        │                          ╚════════════════════════════════════════════════════════════════╝ 
-          Update rules    │                          off stops the automatic backups of this stack before a run. The    
-         [Backup]         │                          lists below stay as they are                                       
-          Compose         │                          ╭────────────────────────────────────────────────────────────────╮ 
-          Check           │   Data directories       │ data                                                           │ 
-        Changes           │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Runs              │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Containers        │   Volumes                │  [x] app-data  [ ] db-data                                     │ 
-        Proposals         │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Credentials       │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Maintenance wind… │   Command                │ none                                                           │ 
-        Notifications     │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Webhooks          │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Backups           │   Other database         │ none: files as they are                                      ▾ │ 
-        Limits            │                          ╰────────────────────────────────────────────────────────────────╯ 
-  ▸ ⚙ Settings            │                          ╭────────────────────────────────────────────────────────────────╮ 
-                          │   Keep (number)          │ 3                                                              │ 
-                          │                          ╰────────────────────────────────────────────────────────────────╯ 
-                          │                          ╭────────────────────────────────────────────────────────────────╮ 
-                          │   Maximum age (days)     │ empty                                                          │ 
-                          │                          ╰────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▾ ▤ Deployment          │ Backups for this stack                                                                      
+        Stacks            │ on                                                                                       ▾  
+          Overview        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Update rules    │ off stops the automatic backups of this stack before a run. The lists below stay as they    
+         [Backup]         │ are                                                                                         
+          Compose         │ Data directories                                                                            
+          Check           │ data                                                                                        
+        Changes           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Runs              │ Volumes                                                                                     
+        Containers        │  [x] app-data  [ ] db-data                                                                  
+        Proposals         │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Credentials       │ Command                                                                                     
+        Maintenance wind… │ none                                                                                        
+        Notifications     │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Webhooks          │ Other database                                                                              
+        Backups           │ none: files as they are                                                                  ▾  
+        Limits            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⚙ Settings            │ Keep (number)                                                                               
+                          │ 3                                                                                           
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Maximum age (days)                                                                          
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

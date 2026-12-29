@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ bewegliche markieren • Vorschau • Suchen • Zurück       Aktionen • Hilfe 
+  ◉  │ bewegliche markieren  Vorschau  ⌕ Suchen  Zurück     ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Zielquelle: /srv/stacks-example                                         
   ▣  │      ORDNER                 ENGINE  LAUFEND  ZUSTAND                     
   ◈  │      ─────────────────────────────────────────────────────────────────── 
@@ -35,6 +35,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

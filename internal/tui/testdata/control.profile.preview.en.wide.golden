@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ send a profile • menu • reload • quit • back                                 actions • help 
+  ▸ ◉ Overview            │ send a profile  menu  ⇄ reload  ✕ quit  back                              ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Send web-host-traefik                                                                      
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │    Layer  Role                                                                              
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

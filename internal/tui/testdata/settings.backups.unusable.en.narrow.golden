@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ menu • reload • quit • back       actions • help 
+  ◉  │ menu  ⇄ reload  ✕ quit  back   ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ The backup switch of this host cannot be │
   ◈  ││       used.                                    │
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

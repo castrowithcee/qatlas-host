@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it                                       actions • help 
+  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
   ◎  │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?   
   ▣  │                                                                          
   ◈  │  Yes makes the changes listed below.                                     
@@ -35,6 +35,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

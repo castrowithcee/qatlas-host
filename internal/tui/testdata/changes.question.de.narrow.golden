@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
+  ◉  │ ⊗ abbrechen  ja, ausführen   ↯ Aktionen  ⍰ Hilfe 
   ◎  │  ⚠ 4 Änderungen nacheinander committen und jede ▐
   ▣  │    ausrollen?                                   ▐
   ◈  │                                                 ▐
@@ -11,14 +11,14 @@
   ⚙  │  übrigen laufen weiter. Nach einem gescheiterten▐
      │  Push beginnt der Rest dieses Ordners nicht. Ein▐
      │  inzwischen geänderter Eintrag wird ausgelassen.▐
-     │                                                 ▐
-     │  demo-stack  /srv/stacks-example                ▐
+     │                                                 ▕
+     │  demo-stack  /srv/stacks-example                ▕
      │    demo-stack/.env  geändert                    ▕
      │    demo-stack/compose.yaml  geändert            ▕
      │                                                 ▕
      │  mail-relay  /srv/stacks-example                ▕
      │    mail-relay/.env  geändert                    ▕
      │                                                 ▕
-     │  shop, shop-worker  /srv/stacks-example         ▕
-     │    shared/app.env  geändert                     ▕
-  »  │                                                 ▕
+  »  │  shop, shop-worker  /srv/stacks-example         ▕
+─────┴──────────────────────────────────────────────────
+             ⠋ Lauf web-shop 19:00:30  ● nicht committet

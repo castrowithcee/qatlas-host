@@ -1,21 +1,21 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Datenordner anlegen                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Fehlend unter /srv/stacks/demo-stack:                                                      
   ▸ ◷ Überwachung         │    data/db                                                                                  
   ▸ ▦ Software            │    data/files                                                                               
   ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-        Stacks            │> Besitzer ║ 1000:10x_                                                                     ║ 
-         [Übersicht]      │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-          Update-Regeln   │           UID:GID des Benutzers, als der der Container läuft, z. B. 1000:1000               
-          Backup          │           [!] Der Besitzer muss UID:GID mit Dezimalzahlen sein, z. B. 1000:1000. Korrigiere 
-          Compose         │           das Feld.                                                                         
-          Prüfung         │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-        Änderungen        │  Modus    │ 0750                                                                          │ 
-        Läufe             │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+  ▾ ▤ Deployment          │Besitzer                                                                                     
+        Stacks            │ 1000:10x_                                                                                   
+         [Übersicht]      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Update-Regeln   │UID:GID des Benutzers, als der der Container läuft, z. B. 1000:1000                          
+          Backup          │[!] Der Besitzer muss UID:GID mit Dezimalzahlen sein, z. B. 1000:1000. Korrigiere das Feld.  
+          Compose         │Modus                                                                                        
+          Prüfung         │ 0750                                                                                        
+        Änderungen        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Läufe             │                                                                                             
         Container         │                                                                                             
         Vorschläge        │                                                                                             
         Zugangsdaten      │                                                                                             
@@ -25,6 +25,6 @@
         Backups           │                                                                                             
         Limits            │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

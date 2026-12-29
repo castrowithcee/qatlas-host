@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  ZEIT              VON   ÄNDERUNG                            ERGEBNIS            RÜCKGÄNGIG 
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │  2026-11-02 09:00  ada   Change /srv/media: owner cleo, gr…  erledigt            möglich    
@@ -32,9 +32,9 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │╭─ 20261101T170000.000000Z-d4e5f6 ──────────────────────────────────────────────────────────╮
                           ││ Diese Änderung lässt sich nicht rückgängig machen, etwa ein gelöschtes Home oder ein      │
                           ││ Rückgängigmachen selbst.                                                                  │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

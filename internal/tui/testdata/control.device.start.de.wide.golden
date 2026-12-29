@@ -1,19 +1,17 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Gerät hinzufügen                                                                           
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Eine neue Leitstelle, auf einem Server oder auf deinem eigenen Rechner, bekommt die Hosts    
   ▸ ◷ Überwachung         │und Gruppen einer schon gekoppelten. Sie behält ihren eigenen Schlüssel, und jeder Host      
   ▸ ▦ Software            │entscheidet selbst, ob er sie zulässt.                                                       
   ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
-    ⌖[Leitstelle]         │> Diese Leitstelle ║ ist gekoppelt: neues Gerät vorschlagen                              ▾ ║ 
-  ▸ ⚙ Einstellungen       │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
-                          │                   Zuerst macht das neue Gerät seinen Text, dann macht die gekoppelte        
-                          │                   Leitstelle daraus die Liste der Hosts, dann übernimmt das neue Gerät      
-                          │                   diese Liste.                                                              
-                          │                                                                                             
+  ▸ ▤ Deployment          │Diese Leitstelle                                                                             
+    ⌖[Leitstelle]         │ ist gekoppelt: neues Gerät vorschlagen                                                   ▾  
+  ▸ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │Zuerst macht das neue Gerät seinen Text, dann macht die gekoppelte Leitstelle daraus die     
+                          │Liste der Hosts, dann übernimmt das neue Gerät diese Liste.                                  
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -48,3 +46,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

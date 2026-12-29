@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Update rules of a stack                                                                    
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                          ╔════════════════════════════════════════════════════════════════╗▐
-  ▸ ◌ Network             │●> Mode                   ║ manual                                       ▾  was: automatic ║▐
-  ▾ ▤ Deployment          │                          ╚════════════════════════════════════════════════════════════════╝▐
-        Stacks            │                          automatic updates in the maintenance window, manual only on       ▐
-          Overview        │                          request                                                           ▐
-         [Update rules]   │                          ╭────────────────────────────────────────────────────────────────╮▐
-          Backup          │   Ceiling                │ patch                                                        ▾ │▐
-          Compose         │                          ╰────────────────────────────────────────────────────────────────╯▐
-          Check           │                          ╭────────────────────────────────────────────────────────────────╮▐
-        Changes           │ ╔═ Discard the changes ════════════════════════════════════ × ═╗                        ▾ │▐
-        Runs              │ ║ ⚠ Discard the changes to this form?                          ║──────────────────────────╯▐
-        Containers        │ ║                                                              ║──────────────────────────╮▐
-        Proposals         │ ║ The changes you made here are lost.                          ║                          │▐
-        Credentials       │ ║                                                              ║──────────────────────────╯▐
-        Maintenance wind… │ ║                                   > cancel <  [!yes, do it ] ║──────────────────────────╮▐
-        Notifications     │ ╚══════════════════════════════════════════════════════════════╝                          │▐
-        Webhooks          │                          ╰────────────────────────────────────────────────────────────────╯▐
-        Backups           │                          ╭────────────────────────────────────────────────────────────────╮▐
-        Limits            │   Trigger                │ Maintenance window                                           ▾ │▐
-  ▸ ⚙ Settings            │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▐
-                          │   Interval (seconds)     │ 60                                                             │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▐
-                          │   Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                     │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▕
-                          │   Changelog repositories │ APP_VERSION → example/app                                      │▕
-                          │                          ╰────────────────────────────────────────────────────────────────╯▕
-                          │                                                                                            ▕
+  ▸ ▦ Software            │●Mode                                                                                       ▐
+  ▸ ◌ Network             │ manual                                                                   ▾  was: automatic ▐
+  ▾ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Stacks            │ automatic updates in the maintenance window, manual only on request                        ▐
+          Overview        │ Ceiling                                                                                    ▐
+         [Update rules]   │ patch                                                                                    ▾ ▐
+          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Compose         │ Major jump                                                                                 ▐
+          Check           │ direct                                                                                   ▾ ▐
+        Changes           │─╔═ Discard the changes ════════════════════════════════════ × ═╗───────────────────────────▐
+        Runs              │ ║ ⚠ Discard the changes to this form?                          ║                           ▐
+        Containers        │ ║                                                              ║                           ▐
+        Proposals         │─║ The changes you made here are lost.                          ║───────────────────────────▐
+        Credentials       │ ║                                                              ║                           ▐
+        Maintenance wind… │ ║                                   > cancel <  [!yes, do it ] ║                           ▐
+        Notifications     │─╚══════════════════════════════════════════════════════════════╝───────────────────────────▐
+        Webhooks          │ Trigger                                                                                    ▐
+        Backups           │ Maintenance window                                                                       ▾ ▐
+        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+  ▸ ⚙ Settings            │ Interval (seconds)                                                                         ▐
+                          │ 60                                                                                         ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Tag filters                                                                                ▐
+                          │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Changelog repositories                                                                     ▕
+                          │ APP_VERSION → example/app                                                                  ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                            ▕
                           │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

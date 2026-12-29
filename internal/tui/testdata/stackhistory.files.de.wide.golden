@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Suchen • Unterschied • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││     ⚠ Die Liste ist nicht vollständig.                                                    │
-  ▸ ◈ Backups             ││     Es wurden mehr Dateien geändert, als aufgelistet sind.                                │
-  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │  Dateien des Commits 111111111111: Add the demo stack                                       
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │  DATEI                    ART                                                               
-       [Stacks]           │  ─────────────────────────────────                                                          
-        Änderungen        │> demo-stack/compose.yaml  neu                                                               
-        Läufe             │  demo-stack/old.txt       gelöscht                                                          
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ ⌕ Suchen  Unterschied  Menü  ⇄ Neu laden  ✕ Beenden  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit         ▐││     ⚠ Die Liste ist nicht vollständig.                                                    │
+  ▸ ◈ Backups            ▐││     Es wurden mehr Dateien geändert, als aufgelistet sind.                                │
+  ▸ ◷ Überwachung        ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software           ▐│  Dateien des Commits 111111111111: Add the demo stack                                       
+  ▸ ◌ Netzwerk           ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│  DATEI                    ART                                                               
+       [Stacks]          ▐│  ─────────────────────────────────                                                          
+        Änderungen       ▐│> demo-stack/compose.yaml  neu                                                               
+        Läufe            ▐│  demo-stack/old.txt       gelöscht                                                          
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◉ Overview            │ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
   ▸ ◎ Host                │  ⚠ Does the stack demo-stack go on, into the folder /srv/stacks-example/demo-stack, once   ▐
   ▸ ▣ Security            │    you have read what it may do on this host?                                              ▐
   ▸ ◈ Backups             │                                                                                            ▐
@@ -23,8 +23,8 @@
                           │    ! db mounts the folder /etc/hosts of this host (read-only)                              ▐
                           │    ! The setting backup.command runs this command: "sh" "-c" "echo hi"                     ▐
                           │    ! web: cap_add NET_ADMIN                                                                ▐
-                          │                                                                                            ▐
-                          │  What to know of the source (1)                                                            ▐
+                          │                                                                                            ▕
+                          │  What to know of the source (1)                                                            ▕
                           │    The ignore rules of the source leave out what the import has to commit.                 ▕
                           │      To do: Change the .gitignore of the source, or import the stack as a source of its    ▕
                           │      own.                                                                                  ▕
@@ -35,6 +35,6 @@
                           │    demo/db:9: NOT for this architecture                                                    ▕
                           │                                                                                            ▕
                           │  Data                                                                                      ▕
-                          │    12.0 MiB in all                                                                         ▕
-                          │    Folder data                                                                             ▕
-  « Collapse              │    Volume demo-stack_db                                                                    ▕
+  « Collapse              │    12.0 MiB in all                                                                         ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

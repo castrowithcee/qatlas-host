@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Delete user                                                                                
        [Users]            │                                                                                             
         Groups            │Locking is the usual way when someone leaves. Keeping the home keeps the delete undoable.    
         Folders           │                                                                                             
-        Proposals         │       ╔═══════════════════════════════════════════════════════════════════════════════════╗ 
-        Changes           │> Home ║ keep the home and its files                                                     ▾ ║ 
-        Log               │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
-        Updates           │       Deleting the home cannot be undone.                                                   
+        Proposals         │Home                                                                                         
+        Changes           │ keep the home and its files                                                              ▾  
+        Log               │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Updates           │Deleting the home cannot be undone.                                                          
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

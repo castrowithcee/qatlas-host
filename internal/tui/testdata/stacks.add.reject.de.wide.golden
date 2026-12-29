@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ schließen                                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  /srv/reject-example kann nicht übernommen werden.                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Es wurde nichts geändert.                                                                  
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │    Ordner: /srv/reject-example                                                              
-  ▸ ◌ Netzwerk            │    Fall: reject (der Ordner kann nicht übernommen werden)                                   
-  ▾ ▤ Deployment          │    Grund: the folder is a repository whose origin is no SSH address                         
-       [Stacks]           │    Lösung: Set an SSH origin, or choose another folder.                                     
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ ⊗ schließen                                                             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  /srv/reject-example kann nicht übernommen werden.                                          
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  Es wurde nichts geändert.                                                                  
+  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▦ Software           ▐│    Ordner: /srv/reject-example                                                              
+  ▸ ◌ Netzwerk           ▐│    Fall: reject (der Ordner kann nicht übernommen werden)                                   
+  ▾ ▤ Deployment         ▐│    Grund: the folder is a repository whose origin is no SSH address                         
+       [Stacks]          ▐│    Lösung: Set an SSH origin, or choose another folder.                                     
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

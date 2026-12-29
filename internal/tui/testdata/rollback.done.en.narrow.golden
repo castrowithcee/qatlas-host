@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Runs         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │  STACK        STARTED      RESULT                
   ▣  │  ─────────────────────────────────────────       
   ◈  │  web-shop     10-30 15:00  running               
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

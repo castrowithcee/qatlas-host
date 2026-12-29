@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Ziele                     ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Ziele                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Schlüssel des Repositorys von old                                       
   ▣  │                                                                          
  [◈] │Tippe den Schlüssel der Backups, den du beim Anlegen des Repositorys      
@@ -8,12 +8,10 @@
   ▦  │verschlüsselt auf diesem Host ab und zeigt ihn hier nie an. Passt er      
   ◌  │nicht, wird nichts eingerichtet.                                          
   ▤  │                                                                          
-  ⚙  │            ╔═══════════════════════════════════════════════════════════╗ 
-     │> Schlüssel ║ _                                                         ║ 
-     │            ╚═══════════════════════════════════════════════════════════╝ 
-     │            der Schlüssel mit allen Gruppen und Bindestrichen             
-     │                                                                          
-     │                                                                          
+  ⚙  │Schlüssel                                                                 
+     │ _                                                                        
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │der Schlüssel mit allen Gruppen und Bindestrichen                         
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:00

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Software › Rezepte                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Einstellungen von Testwerkzeug                                          
   ▣  │                                                                          
   ◈  │Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, 
@@ -8,17 +8,17 @@
  [▦] │Geheimnis wird nie angezeigt: Lass sein Feld leer, um zu behalten, was    
   ◌  │der Tresor hält.                                                          
   ▤  │                                                                          
-  ⚙  │            ╔═══════════════════════════════════════════════════════════╗ 
-     │> Begrüßung ║ hello_                                                    ║ 
-     │            ╚═══════════════════════════════════════════════════════════╝ 
-     │            Ein Wort, das das Werkzeug zeigt.                             
-     │            ╭───────────────────────────────────────────────────────────╮ 
-     │  Modus     │ quiet                                                   ▾ │ 
-     │            ╰───────────────────────────────────────────────────────────╯ 
-     │            ╭───────────────────────────────────────────────────────────╮ 
-     │  Token     │ leer                                                      │ 
-     │            ╰───────────────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
+  ⚙  │Begrüßung                                                                 
+     │ hello_                                                                   
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Ein Wort, das das Werkzeug zeigt.                                         
+     │Modus                                                                     
+     │ quiet                                                                 ▾  
+     │───────────────────────────────────────────────────────────────────────── 
+     │Token                                                                     
+     │ leer                                                                     
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

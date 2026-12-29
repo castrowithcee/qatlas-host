@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
-  ▸ ▣ Sicherheit          │ ╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗─────────────────────────── 
-  ▸ ◈ Backups             │ ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║     20261030T150000Z-0000… 
-  ▸ ◷ Überwachung         │>║   20261030T140200Z-0000000c zurücksetzen?                    ║s    20261030T140200Z-0000… 
-  ▸ ▦ Software            │ ║                                                              ║35s  20261030T120000Z-0000… 
-  ▸ ◌ Netzwerk            │ ║ Danach ist der Stack festgehalten, kein Update und kein      ║     20261029T031000Z-0000… 
-  ▾ ▤ Deployment          │ ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║0ms  20261029T020000Z-0000… 
-        Stacks            │ ║ geschieht.                                                   ║s    20261028T031000Z-0000… 
-        Änderungen        │ ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║s    20261027T031000Z-0000… 
-       [Läufe]            │ ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
-        Container         │ ║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║                            
-        Vorschläge        │ ║ verloren.                                                    ║                            
-        Zugangsdaten      │ ║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                            
-        Wartungsfenster   │ ║ migrierte Daten womöglich nicht.                             ║                            
-        Benachrichtigung… │ ║                                                              ║                            
-        Webhooks          │ ║                [ nur Version ]  > abbrechen <  [!mit Daten ] ║                            
-        Backups           │ ╚══════════════════════════════════════════════════════════════╝                            
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
+  ▸ ▣ Sicherheit         ▐│ ╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗─────────────────────────── 
+  ▸ ◈ Backups            ▐│ ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║     20261030T150000Z-0000… 
+  ▸ ◷ Überwachung        ▐│>║   20261030T140200Z-0000000c zurücksetzen?                    ║s    20261030T140200Z-0000… 
+  ▸ ▦ Software           ▐│ ║                                                              ║35s  20261030T120000Z-0000… 
+  ▸ ◌ Netzwerk           ▐│ ║ Danach ist der Stack festgehalten, kein Update und kein      ║     20261029T031000Z-0000… 
+  ▾ ▤ Deployment         ▐│ ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║0ms  20261029T020000Z-0000… 
+        Stacks           ▐│ ║ geschieht.                                                   ║s    20261028T031000Z-0000… 
+        Änderungen       ▐│ ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║s    20261027T031000Z-0000… 
+       [Läufe]           ▐│ ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+        Container        ▐│ ║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║                            
+        Vorschläge       ▐│ ║ verloren.                                                    ║                            
+        Zugangsdaten     ▐│ ║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                            
+        Wartungsfenster  ▐│ ║ migrierte Daten womöglich nicht.                             ║                            
+        Benachrichtigung…▐│ ║                                                              ║                            
+        Webhooks         ▐│ ║                [ nur Version ]  > abbrechen <  [!mit Daten ] ║                            
+        Backups          ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
   ◎  │  Close a port                                                            
  [▣] │                                                                          
   ◈  │This deletes the ufw rule that lets everyone reach the port. The port of  
   ◷  │the SSH server is never closed.                                           
   ▦  │                                                                          
-  ◌  │                ╔═══════════════════════════════════════════════════════╗ 
-  ▤  │> Port to close ║ 8443/tcp: web server of the demo shop               ▾ ║ 
-  ⚙  │                ╚═══════════════════════════════════════════════════════╝ 
-     │                Ports that the firewall lets through, with their reason.  
-     │                                                                          
-     │                                                                          
+  ◌  │Port to close                                                             
+  ▤  │ 8443/tcp: web server of the demo shop                                 ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Ports that the firewall lets through, with their reason.                  
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

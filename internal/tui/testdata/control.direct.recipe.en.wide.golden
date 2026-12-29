@@ -1,23 +1,21 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Install or set up a recipe                                                                 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Installs a software recipe or sets up the one on the host. Recipes marked as direct run      
   ▸ ◷ Monitoring          │without an approval, every other one becomes a proposal.                                     
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Recipe            ║ borg (direct)                                                      ▾ ║ 
-    ⌖[Control]            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Settings            │                    Only recipes that can be installed or set up from here are offered.      
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Action            │ install                                                            ▾ │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Reason (optional) │ empty                                                                │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Network             │Recipe                                                                                       
+  ▸ ▤ Deployment          │ borg (direct)                                                                            ▾  
+    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Settings            │Only recipes that can be installed or set up from here are offered.                          
+                          │Action                                                                                       
+                          │ install                                                                                  ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Reason (optional)                                                                            
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -42,3 +40,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

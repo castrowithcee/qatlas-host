@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ╔═ Commit ═════════════════════════════════════ × ═╗  
   ║ ⚠ Commit 2 files of /srv/stacks-example?         ║  
   ║                                                  ║  
@@ -15,10 +15,10 @@
   ║   1111111111111111111111111111111111111111       ║  
   ║   --output json -- /srv/stacks-example           ║  
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
-  ║                                                  ║  
+  ║                                                  ║a 
   ║                   > cancel <  [ yes, with sudo ] ║  
-  ╚══════════════════════════════════════════════════╝a 
-     │  bind mount that holds data belong to the host   
-     │  and are never part of it. New files in a read-  
+  ╚══════════════════════════════════════════════════╝  
      │  only mounted configuration folder are part of   
   »  │  it.                                             
+─────┴──────────────────────────────────────────────────
+                      ⠋ Run web-shop 0:42  ● uncommitted

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse  │
-  ▸ ◈ Backups             ││ Qatlas Host sofort einen Stack prüfen. Eine erste Einrichtung lauscht nur auf diesem      │
-  ▸ ◷ Überwachung         ││╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗.                          │
-  ▸ ▦ Software            │╰║ ⚠ Den Webhook-Empfänger auf 127.0.0.1:8480 einrichten?       ║───────────────────────────╯
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▾ ▤ Deployment          │ ║ Das legt den Systembenutzer qhost-hook, seine Konfiguration  ║──────────────────────────╮ 
-        Stacks            │ ║ und die Unit qhost-hook.service an und startet sie. An den   ║                          │ 
-        Änderungen        │ ║ Stacks ändert sich nichts.                                   ║──────────────────────────╯ 
-        Läufe             │ ║ $ sudo qhost hook-service setup --confirm --yes --output     ║                            
-        Container         │ ║   json                                                       ║                            
-        Vorschläge        │ ║                                                              ║                            
-        Zugangsdaten      │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-        Wartungsfenster   │ ╚══════════════════════════════════════════════════════════════╝                            
-        Benachrichtigung… │                                                                                             
->      [Webhooks]         │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit         ▐││ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse  │
+  ▸ ◈ Backups            ▐││ Qatlas Host sofort einen Stack prüfen. Eine erste Einrichtung lauscht nur auf diesem      │
+  ▸ ◷ Überwachung        ▐││╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗.                          │
+  ▸ ▦ Software           ▐│╰║ ⚠ Den Webhook-Empfänger auf 127.0.0.1:8480 einrichten?       ║───────────────────────────╯
+  ▸ ◌ Netzwerk           ▐│ ║                                                              ║                            
+  ▾ ▤ Deployment         ▐│ ║ Das legt den Systembenutzer qhost-hook, seine Konfiguration  ║                            
+        Stacks           ▐│ ║ und die Unit qhost-hook.service an und startet sie. An den   ║                            
+        Änderungen       ▐│─║ Stacks ändert sich nichts.                                   ║─────────────────────────── 
+        Läufe            ▐│ ║ $ sudo qhost hook-service setup --confirm --yes --output     ║                            
+        Container        ▐│ ║   json                                                       ║                            
+        Vorschläge       ▐│ ║                                                              ║                            
+        Zugangsdaten     ▐│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung…▐│                                                                                             
+>      [Webhooks]        ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

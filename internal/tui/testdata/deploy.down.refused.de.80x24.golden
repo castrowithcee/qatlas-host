@@ -1,6 +1,6 @@
-◆ Qatlas Host   Deployment › Stacks                         ⠋ Lauf web-shop 0:42
+◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Befunde zeigen • Menü • Neu laden • Beenden             Aktionen • Hilfe 
+  ◉  │ Befunde zeigen  Menü  ⇄ Neu laden  ✕ Beenden         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Der Deploy-Dienst hat diese Verbindung abgelehnt: Besitzer oder Modus   
   ▣  │  seines Kanalordners oder der Benutzer, als der der Dienst läuft,        
   ◈  │  entspricht nicht dem, was der Host erwartet.                            
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

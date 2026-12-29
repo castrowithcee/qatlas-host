@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check          ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
   ◎  │  Check of a stack                                                        
   ▣  │                                                                          
   ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
   ◷  │  stay as they are.                                                       
   ▦  │  ╔═ Check of a stack ═══════════════════════════════════════ × ═╗        
-  ◌  │  ║ ⚠ Save the check of the stack demo-stack?                    ║══════╗▐
- [▤] │●>║                                                              ║s: on ║▐
-  ⚙  │  ║ A commit with the new settings is created in the stack       ║══════╝▐
-     │  ║ repository and pushed to its remote. The check acts on the   ║hile   ▐
-     │  ║ next deployment, the comparison on the next promotion.       ║       ▐
-     │  ║ check.containers: true -> false                              ║──────╮▕
-     │  ║                                                              ║    ▾ │▕
-     │  ║                                   > cancel <  [ yes, do it ] ║──────╯▕
-     │  ╚══════════════════════════════════════════════════════════════╝──────╮▕
-     │   Address (URL)            │ http://localhost:8080/health              │▕
-     │                            ╰───────────────────────────────────────────╯▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Service                  │ empty                                     │▕
-     │                            ╰───────────────────────────────────────────╯▕
+  ◌  │●C║ ⚠ Save the check of the stack demo-stack?                    ║       ▐
+ [▤] │ o║                                                              ║as: on ▐
+  ⚙  │━━║ A commit with the new settings is created in the stack       ║━━━━━━━▐
+     │ O║ repository and pushed to its remote. The check acts on the   ║.      ▕
+     │ H║ next deployment, the comparison on the next promotion.       ║       ▕
+     │ o║ check.containers: true -> false                              ║     ▾ ▕
+     │──║                                                              ║───────▕
+     │ A║                                   > cancel <  [ yes, do it ] ║       ▕
+     │ h╚══════════════════════════════════════════════════════════════╝       ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe • Weg • Zurück           Aktionen • Hilfe 
-  ◎  ││ Version                  v1.4.0               │▕
-  ▣  ││ CPU                      12 %                 │▕
-  ◈  ││ Kerne                    4                    │▕
-  ◷  ││ Last 1/5/15 min          0.50 / 0.40 / 0.30   │▕
-  ▦  ││ Speicher                 2.0 GiB / 8.0 GiB  … │▕
-  ◌  ││ Swap                     0 B / 2.0 GiB  0 %   │▕
-  ▤  ││ Alarme                   2                    │▐
- [⌖] ││ Letztes Backup           2026-10-28 03:05:00… │▐
-  ⚙  ││ Offene Updates           7 (2 Sicherheit), N… │▐
-     ││ Neustart nötig           ja                   │▐
-     ││ Paketliste aktualisiert  2026-10-28 06:00:00  │▐
+  ◉  │ Gruppe  Weg  Zurück          ↯ Aktionen  ⍰ Hilfe 
+  ◎  ││ Kerne                    4                    │▕
+  ▣  ││ Last 1/5/15 min          0.50 / 0.40 / 0.30   │▕
+  ◈  ││ Speicher                 2.0 GiB / 8.0 GiB  … │▕
+  ◷  ││ Swap                     0 B / 2.0 GiB  0 %   │▕
+  ▦  ││ Alarme                   2                    │▕
+  ◌  ││ Letztes Backup           2026-10-28 03:05:00… │▕
+  ▤  ││ Offene Updates           7 (2 Sicherheit), N… │▕
+ [⌖] ││ Neustart nötig           ja                   │▕
+  ⚙  ││ Paketliste aktualisiert  2026-10-28 06:00:00  │▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Dateisysteme ────────────────────────────────╮▐
      ││ /  40.0 GiB / 100.0 GiB  40 %                 │▐
@@ -58,3 +56,5 @@
      ││ Rolle anfragen neu ein, danach koppelst du    │▐
      ││ unter Host > Leitstellen neu.                 │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

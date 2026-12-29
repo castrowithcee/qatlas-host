@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • setzen und pushen • Aktionen • Hilfe 
+  ◉  │ abbrechen  setzen und pushen     Aktionen  Hilfe 
   ◎  │  ⚠ Den Stand des Hosts in /srv/local-example als▐
   ▣  │    einen Commit auf Branch main von             ▐
   ◈  │    ssh://git.example.test/ops/local-example.git ▐
@@ -11,14 +11,14 @@
   ⚙  │  Historie des Remotes und pusht ihn. Die        ▐
      │  Historie des Remotes bleibt erhalten und wird  ▐
      │  nie überschrieben.                             ▐
-     │                                                 ▐
-     │    Ordner: /srv/local-example                   ▐
+     │                                                 ▕
+     │    Ordner: /srv/local-example                   ▕
      │    Adresse: ssh://git.example.test/ops/local-   ▕
      │    example.git                                  ▕
      │    Branch: main                                 ▕
      │    Commit: 111111111111                         ▕
      │                                                 ▕
      │  Abweichende Pfade (12)                         ▕
-     │    demo/compose.yaml                            ▕
-     │    demo/.env                                    ▕
-  »  │    wiki/compose.yaml                            ▕
+  »  │    demo/compose.yaml                            ▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

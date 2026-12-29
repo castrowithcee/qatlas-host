@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"strings"
+
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -26,4 +28,18 @@ func (m *Model) terminalColor(msg tea.Msg) {
 		m.terminal.Background, m.haveBG = kittui.ColorOf(msg.Color), true
 	}
 	m.restyle()
+}
+
+// resizeView asks for a larger terminal.
+func (m *Model) resizeView() string {
+	t := m.text
+	lines := []string{
+		m.styles.Render(kittui.StyleTitle, t.Lookup(kittui.TextResizeTitle)),
+		t.Lookup(kittui.TextResizeNeed, minWidth, minHeight),
+		t.Lookup(kittui.TextResizeHave, m.width, m.height),
+	}
+	for i, l := range lines {
+		lines[i] = kittui.Clip(l, m.width)
+	}
+	return strings.Join(lines[:min(len(lines), m.height)], "\n")
 }

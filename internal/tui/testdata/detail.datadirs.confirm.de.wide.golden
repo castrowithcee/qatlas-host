@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│  Datenordner anlegen                                                                        
   ▸ ▣ Sicherheit         ▐│ ╔═ Datenordner anlegen ════════════════════════════════════ × ═╗                            
   ▸ ◈ Backups            ▐│ ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
   ▸ ◷ Überwachung        ▐│ ║   und ihn ausrollen?                                         ║                            
   ▸ ▦ Software           ▐│ ║                                                              ║                            
   ▸ ◌ Netzwerk           ▐│ ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
-  ▾ ▤ Deployment         ▐│ ║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║══════════════════════════╗ 
-        Stacks           ▐│>║ Danach wird ein Lauf des Stacks gestartet.                   ║                          ║ 
-         [Übersicht]     ▐│ ║ Stack-Ordner: /srv/stacks/demo-stack                         ║══════════════════════════╝ 
-          Update-Regeln  ▐│ ║ Besitzer: 1000:1000                                          ║ B. 1000:1000               
-          Backup         ▐│ ║ Modus: 0750                                                  ║──────────────────────────╮ 
-          Compose        ▐│ ║   data/db                                                    ║                          │ 
-          Prüfung        ▐│ ║   data/files                                                 ║──────────────────────────╯ 
-        Änderungen       ▐│ ║                                                              ║                            
-        Läufe            ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
-        Container        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Vorschläge       ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│B║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║                            
+        Stacks           ▐│ ║ Danach wird ein Lauf des Stacks gestartet.                   ║                            
+         [Übersicht]     ▐│━║ Stack-Ordner: /srv/stacks/demo-stack                         ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Update-Regeln  ▐│U║ Besitzer: 1000:1000                                          ║00                          
+          Backup         ▐│M║ Modus: 0750                                                  ║                            
+          Compose        ▐│ ║   data/db                                                    ║                            
+          Prüfung        ▐│─║   data/files                                                 ║─────────────────────────── 
+        Änderungen       ▕│ ║                                                              ║                            
+        Läufe            ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+        Vorschläge       ▕│                                                                                             
         Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
-        Benachrichtigung…▕│                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

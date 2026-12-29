@@ -1,6 +1,6 @@
-◆ Qatlas Host                                                                                        ⠋ Run web-shop 0:42
+◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
@@ -12,11 +12,11 @@
         Changes           │                                                                                             
         Runs              │                                                                                             
         Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │ ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
-        Maintenance wind… │ ║ User of the rootless engine (with an engine: demo_ops, bob)  ║                            
-        Notifications     │ ║                                                              ║                            
-        Webhooks          │ ║ _                                                            ║                            
+        Proposals         │ ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
+        Credentials       │ ║ User of the rootless engine (with an engine: demo_ops, bob)  ║                            
+        Maintenance wind… │ ║                                                              ║                            
+        Notifications     │ ║  _                                                           ║                            
+        Webhooks          │ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                            
         Backups           │ ║   demo_ops                                                   ║                            
         Limits            │ ║   bob                                                        ║                            
   ▸ ⚙ Settings            │ ║                                                              ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

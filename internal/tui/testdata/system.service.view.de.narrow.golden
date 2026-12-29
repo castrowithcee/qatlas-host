@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Dienste                      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ stop • restart • autostart aus • Menü • Zurück          Aktionen • Hilfe 
+  ◉  │ stop  ⇄ restart  ⊖ autostart aus  Menü  Zurück       ↯ Aktionen  ⍰ Hilfe 
  [◎] │╭─ demo-web.service ─────────────────────────────────────────────────────╮
   ▣  ││ Beschreibung: Demo web server                                          │
   ◈  ││ Zustand: läuft (systemd: active, running)                              │
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

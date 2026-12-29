@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Benutzer                     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
  [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
   ▣  │      ────────────────────────────────────────────────────────────        
   ◈  │  ▾ ■ Benutzer (3)                                                        
@@ -12,13 +12,13 @@
      │  ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║        
      │  ║ $ userdel -r cleo                                            ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │╭─ cleo ─────────────────────────────────────────────────────────────────╮
-     ││ Home: /home/cleo                                                       │
+     │╭─║                              > abbrechen <  [!ja, mit sudo ] ║───────╮
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Primäre Gruppe: cleo                                                   │
      ││ Weitere Gruppen: media                                                 │
      ││ Zugang: kein Administrator                                             │
      ││ Login: unbekannt                                                       │
      ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

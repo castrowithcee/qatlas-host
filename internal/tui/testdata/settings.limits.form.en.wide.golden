@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
-  ▸ ◎ Host                │  Limits for new stacks                                                                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │300 new stacks are held back. Before anything changes you see how many of them start.        
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                      ╔════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◌ Network             │ > Stacks in total    ║ 256_                                                               ║ 
-  ▾ ▤ Deployment          │                      ╚════════════════════════════════════════════════════════════════════╝ 
-        Stacks            │                      all stacks of the service over all its sources, 1 to 2000, default 256 
-        Changes           │                      ╭────────────────────────────────────────────────────────────────────╮ 
-        Runs              │   New stacks at once │ 10                                                                 │ 
-        Containers        │                      ╰────────────────────────────────────────────────────────────────────╯ 
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-       [Limits]           │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  Limits for new stacks                                                                      
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ▦ Software           ▐│ Stacks in total                                                                             
+  ▸ ◌ Network            ▐│ 256_                                                                                        
+  ▾ ▤ Deployment         ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Stacks           ▐│ all stacks of the service over all its sources, 1 to 2000, default 256                      
+        Changes          ▐│ New stacks at once                                                                          
+        Runs             ▐│ 10                                                                                          
+        Containers       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+       [Limits]          ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

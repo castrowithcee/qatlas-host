@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                    ⠋ Run web-shop 0:42  ● Deploy demo-stack: failed  ● uncommitted
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ close • show changes                                                         actions • help 
-  ▸ ◎ Host                │  deploy finished: 0 ok, 1 failed                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  failed                                                                         
-  ▸ ◷ Monitoring          │    the service refused the request: the stack has local changes in the working copy and is  
-  ▸ ▦ Software            │    skipped                                                                                  
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
-       [Stacks]           │                                                                                             
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ ⊗ close  show changes                                                     ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  deploy finished: 0 ok, 1 failed                                                            
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  demo-stack  failed                                                                         
+  ▸ ◷ Monitoring         ▐│    the service refused the request: the stack has local changes in the working copy and is  
+  ▸ ▦ Software           ▐│    skipped                                                                                  
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│                                                                                             
+       [Stacks]          ▐│                                                                                             
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                         ⠋ Run web-shop 0:42  ● Deploy demo-stack: failed  ● uncommitted

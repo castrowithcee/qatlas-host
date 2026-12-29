@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │  Add a stack folder                                                                         
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> Folder ║ /srv/stacks-example_                                                            ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │ ╔═ Discard the changes ════════════════════════════════════ × ═╗ore the questions           
-  ▾ ▤ Deployment          │ ║ ⚠ Discard the changes to this form?                          ║──────────────────────────╮ 
-       [Stacks]           │ ║                                                              ║                        ▾ │ 
-        Changes           │ ║ The changes you made here are lost.                          ║──────────────────────────╯ 
-        Runs              │ ║                                                              ║                            
-        Containers        │ ║                                   > cancel <  [!yes, do it ] ║                            
-        Proposals         │ ╚══════════════════════════════════════════════════════════════╝                            
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  Add a stack folder                                                                         
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Folder                                                                                       
+  ▸ ◷ Monitoring         ▐│ /srv/stacks-example_                                                                        
+  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network            ▐│a╔═ Discard the changes ════════════════════════════════════ × ═╗uestions                    
+  ▾ ▤ Deployment         ▐│S║ ⚠ Discard the changes to this form?                          ║                            
+       [Stacks]          ▐│ ║                                                              ║                         ▾  
+        Changes          ▐│─║ The changes you made here are lost.                          ║─────────────────────────── 
+        Runs             ▐│ ║                                                              ║                            
+        Containers       ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Übergabe: Wohin der Stack kommt                                                            
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> Wohin  ║ ein neuer Stack-Ordner für sich                                               ▾ ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │         In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in der der     
-  ▾ ▤ Deployment          │         Stack in einem Commit zum Ordner wird.                                              
-        Stacks            │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
-        Änderungen        │  Ordner │ leer                                                                            │ 
-        Läufe             │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │Wohin                                                                                        
+  ▸ ◷ Überwachung         │ ein neuer Stack-Ordner für sich                                                          ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk            │In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in der der Stack in     
+  ▾ ▤ Deployment          │einem Commit zum Ordner wird.                                                                
+        Stacks            │Ordner                                                                                       
+        Änderungen        │ leer                                                                                        
+        Läufe             │──────────────────────────────────────────────────────────────────────────────────────────── 
         Container         │                                                                                             
        [Vorschläge]       │                                                                                             
         Zugangsdaten      │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

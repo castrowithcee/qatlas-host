@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit         ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
   ▸ ◷ Überwachung        ▐││╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                          │▐
   ▸ ▦ Software           ▐││║ Datenordner für den Stack demo-stack angelegt.               ║                          │▐
-  ▸ ◌ Netzwerk           ▐││║                                                              ║                          │▐
+  ▸ ◌ Netzwerk           ▐││║                                                              ║                          │▕
   ▾ ▤ Deployment         ▐││║ angelegt: data/db                                            ║it dem bestätigten        │▕
         Stacks           ▐││║ Elternordner: data                                           ║                          │▕
          [Übersicht]     ▐││║ bereits vorhanden: data/files                                ║                          │▕
@@ -14,11 +14,11 @@
           Backup         ▐│ ║ gestartet                                                    ║                           ▕
           Compose        ▐│ ║                                                              ║                           ▕
           Prüfung        ▐│ ║                                                > schließen < ║                           ▕
-        Änderungen       ▐│ ╚══════════════════════════════════════════════════════════════╝                           ▕
-        Läufe            ▐│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
-        Container        ▐││ APP_VERSION  example/app                                                                 │▕
-        Vorschläge       ▐││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
+        Änderungen       ▕│ ╚══════════════════════════════════════════════════════════════╝                           ▕
+        Läufe            ▕│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
+        Container        ▕││ APP_VERSION  example/app                                                                 │▕
+        Vorschläge       ▕││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
         Zugangsdaten     ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Wartungsfenster  ▕│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
-        Benachrichtigung…▕││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
-  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Einklappen            │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

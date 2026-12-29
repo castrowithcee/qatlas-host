@@ -1,36 +1,34 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Backup eines Stacks                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                            ╭──────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │   Backups für diesen Stack │ an                                                         ▾ │ 
-        Stacks            │                            ╰──────────────────────────────────────────────────────────────╯ 
-          Übersicht       │                            ╭──────────────────────────────────────────────────────────────╮ 
-          Update-Regeln   │   Datenordner              │ data/db                                                      │ 
-         [Backup]         │                            ╰──────────────────────────────────────────────────────────────╯ 
-          Compose         │                            ╭──────────────────────────────────────────────────────────────╮ 
-          Prüfung         │   Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data               │ 
-        Änderungen        │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Läufe             │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Container         │   Befehl                   │ pg_dump, --clean                                             │ 
-        Vorschläge        │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Zugangsdaten      │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Wartungsfenster   │   Andere Datenbank         │ keine: Dateien wie sie sind                                ▾ │ 
-        Benachrichtigung… │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Webhooks          │                            ╔══════════════════════════════════════════════════════════════╗ 
-        Backups           │●> Aufbewahren (Anzahl)     ║ 0_                                                 vorher: 3 ║ 
-        Limits            │                            ╚══════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │                            so viele neueste Backups bleiben, mindestens 1. Leer behält 7,   
-                          │                            wenn kein Alter gesetzt ist                                      
-                          │                            [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. Korrigiere    
-                          │                            das Feld.                                                        
-                          │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │   Höchstalter (Tage)       │ 30                                                           │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │ Backups für diesen Stack                                                                    
+  ▾ ▤ Deployment          │ an                                                                                       ▾  
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Übersicht       │ Datenordner                                                                                 
+          Update-Regeln   │ data/db                                                                                     
+         [Backup]         │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Compose         │ Volumes                                                                                     
+          Prüfung         │  [x] app-data  [x] old-volume (!)  [ ] db-data                                              
+        Änderungen        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Läufe             │ Befehl                                                                                      
+        Container         │ pg_dump, --clean                                                                            
+        Vorschläge        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Zugangsdaten      │ Andere Datenbank                                                                            
+        Wartungsfenster   │ keine: Dateien wie sie sind                                                              ▾  
+        Benachrichtigung… │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Webhooks          │●Aufbewahren (Anzahl)                                                                        
+        Backups           │ 0_                                                                               vorher: 3  
+        Limits            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │ so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist  
+                          │ [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. Korrigiere das Feld.                     
+                          │ Höchstalter (Tage)                                                                          
+                          │ 30                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

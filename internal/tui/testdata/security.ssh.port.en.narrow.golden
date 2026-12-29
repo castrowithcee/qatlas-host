@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Security › SSH          ⠋ Run web-shop 0:42  ⚠ 1 message
+◆ Qatlas Host  v1.2.3   Security › SSH                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ confirm port change • zone • menu • reload • quit         actions • help 
+  ◉  │ + confirm port change  zone  menu  ⇄ reload  ✕ quit    ↯ actions  ⍰ help 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.      │▐
   ◈  ││     Deadline: 7 min left.                                             │▐
@@ -12,13 +12,13 @@
      ││     may block the port. Open it there too. Qatlas Host does not lead  │▐
      ││     the firewall of this host, so open the port there yourself as     │▐
      ││     well.                                                             │▐
-     ││     [ confirm port change (n) ]                                       │▐
-     │╰───────────────────────────────────────────────────────────────────────╯▐
-     │╭─ SSH ────────────────────────╭────────────────────────────────────────╮▐
-     ││ Login with a password: no    │ ⚠ warning: A change to this host is    │▐
-     ││ Login with a typed answer (ke│   taken back at 10-30 15:07 unless you │▐
-     ││ Login as root: no            │   confirm it from a new SSH login (not │▐
-     ││ Login with a key: yes        │   tmux or screen). Open the Overview   │▕
-     │╰──────────────────────────────│   from the menu (m) to see it.         │▕
-     │                               │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  »  │╭─ Port ───────────────────────╰────────────────────────────────────────╯▕
+     ││     [ confirm port change (n)╭────────────────────────────────────────╮▐
+     │╰──────────────────────────────│ ⚠ warning: A change to this host is    │▐
+     │╭─ SSH ────────────────────────│   taken back at 10-30 15:07 unless you │▐
+     ││ Login with a password: no    │   confirm it from a new SSH login (not │▕
+     ││ Login with a typed answer (ke│   tmux or screen). Open the Overview   │▕
+     ││ Login as root: no            │   from the menu (m) to see it.         │▕
+     ││ Login with a key: yes        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  »  │╰──────────────────────────────╰────────────────────────────────────────╯▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                ⠋ Run web-shop 0:42  ⚠ 1 message

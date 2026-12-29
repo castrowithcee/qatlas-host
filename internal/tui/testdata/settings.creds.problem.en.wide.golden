@@ -1,30 +1,30 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Set a credential                                                                           
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Credential    │ registry login                                                         ▾ │ 
-  ▸ ▦ Software            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                ╔══════════════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │> Registry host ║ _                                                                        ║ 
-        Stacks            │                ╚══════════════════════════════════════════════════════════════════════════╝ 
-        Changes           │                registry login only. With port as host:port, Docker Hub as docker.io         
-        Runs              │                [!] This is no registry host. Correct the field.                             
-        Containers        │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-        Proposals         │  Registry user │ empty                                                                    │ 
-       [Credentials]      │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-        Maintenance wind… │                [!] The user is required and holds no colon. Correct the field.              
-        Notifications     │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-        Webhooks          │  Token         │ empty                                                                    │ 
-        Backups           │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-        Limits            │                [!] A value of 4 to 8192 characters without control characters is required.  
-  ▸ ⚙ Settings            │                Correct the field.                                                           
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◈ Backups             │Credential                                                                                   
+  ▸ ◷ Monitoring          │ registry login                                                                           ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Registry host                                                                                
+  ▾ ▤ Deployment          │ _                                                                                           
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Changes           │registry login only. With port as host:port, Docker Hub as docker.io                         
+        Runs              │[!] This is no registry host. Correct the field.                                             
+        Containers        │Registry user                                                                                
+        Proposals         │ empty                                                                                       
+       [Credentials]      │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Maintenance wind… │[!] The user is required and holds no colon. Correct the field.                              
+        Notifications     │Token                                                                                        
+        Webhooks          │ empty                                                                                       
+        Backups           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Limits            │[!] A value of 4 to 8192 characters without control characters is required. Correct the      
+  ▸ ⚙ Settings            │field.                                                                                       
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

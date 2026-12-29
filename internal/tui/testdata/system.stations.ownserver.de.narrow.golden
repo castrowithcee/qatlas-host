@@ -1,6 +1,6 @@
-◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗hop 0:42
+◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║────────
-  ◉  │  ║   gültig für 1h)?                                            ║• Hilfe 
+  ◉  │  ║   gültig für 1h)?                                            ║⍰ Hilfe 
  [◎] │  ║                                                              ║IFF     
   ▣  │  ║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║─────── 
   ◈  │> ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║9:30:00 
@@ -19,6 +19,6 @@
      │  ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.   ▕║        
      │  ║ recipes: Software aus einer festen Liste mit root-Rechten   ▕║        
      │  ║ installieren und einstellen. Nie mit einem Geheimnis, kein  ▕║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+  »  │  ║                                                              ║        
+─────┴──║                              > abbrechen <  [!ja, mit sudo ] ║────────
+        ╚══════════════════════════════════════════════════════════════╝hop 0:42

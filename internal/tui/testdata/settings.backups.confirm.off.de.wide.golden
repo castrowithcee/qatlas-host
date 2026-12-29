@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
-  ▸ ◈ Backups             ││ Lauf ihn ändert.                                                                          │
-  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
-  ▸ ◌ Netzwerk            │ ║ ⚠ Die Backups aller Stacks auf diesem Host ausschalten?      ║                            
-  ▾ ▤ Deployment          │ ║                                                              ║                            
-        Stacks            │ ║ Dann wird vor keinem Lauf eines Stacks auf diesem Host mehr  ║                            
-        Änderungen        │ ║ gesichert, und ein Rollback nimmt nur den Commit zurück,     ║                            
-        Läufe             │ ║ nicht die Daten.                                             ║                            
-        Container         │ ║                                                              ║                            
-        Vorschläge        │ ║                             > abbrechen <  [!ja, ausführen ] ║                            
-        Zugangsdaten      │ ╚══════════════════════════════════════════════════════════════╝                            
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-       [Backups]          │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit         ▐││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
+  ▸ ◈ Backups            ▐││ Lauf ihn ändert.                                                                          │
+  ▸ ◷ Überwachung        ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software           ▐│ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
+  ▸ ◌ Netzwerk           ▐│ ║ ⚠ Die Backups aller Stacks auf diesem Host ausschalten?      ║                            
+  ▾ ▤ Deployment         ▐│ ║                                                              ║                            
+        Stacks           ▐│ ║ Dann wird vor keinem Lauf eines Stacks auf diesem Host mehr  ║                            
+        Änderungen       ▐│ ║ gesichert, und ein Rollback nimmt nur den Commit zurück,     ║                            
+        Läufe            ▐│ ║ nicht die Daten.                                             ║                            
+        Container        ▐│ ║                                                              ║                            
+        Vorschläge       ▐│ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+       [Backups]         ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

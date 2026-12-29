@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Änderungen                   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Änderungen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ rückgängig • Suchen • Menü • Neu laden • Zurück         Aktionen • Hilfe 
+  ◉  │ rückgängig  ⌕ Suchen  Menü  ⇄ Neu laden  Zurück      ↯ Aktionen  ⍰ Hilfe 
  [◎] │  ZEIT              VON   ÄNDERUNG         ERGEBNIS            RÜCKGÄNGIG 
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │> 2026-11-02 09:00  ada   Change /srv/me…  erledigt            möglich    
@@ -14,11 +14,11 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │╭─ 20261102T090000.000000Z-a1b2c3 ───────────────────────────────────────╮
      ││ Rückgängig: Restore the previous owner, group and permissions of the   │
      ││ folder /srv/media.                                                     │
      ││ $ chown -h -- 1000:1000 /srv/media                                     │
      ││ $ chmod -- 0755 /srv/media                                             │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

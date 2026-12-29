@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
   ◎  │  Backup of a stack                                                       
   ▣  │                                                                          
   ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
   ◷  │  stay as they are.                                                       
   ▦  │                                                                          
-  ◌  │                          ╔═════════════════════════════════════════════╗▐
- [▤] │ > Backups for this stack ║ on                                        ▾ ║▐
-  ⚙  │                          ╚═════════════════════════════════════════════╝▐
-     │                          off stops the automatic backups of this stack  ▐
-     │                          before a run. The lists below stay as they are ▐
-     │                          ╭─────────────────────────────────────────────╮▐
-     │   Data directories       │ none                                        │▐
-     │                          ╰─────────────────────────────────────────────╯▐
-     │                          ╭─────────────────────────────────────────────╮▐
-     │   Volumes                │  [ ] app-data  [ ] db-data                  │▕
-     │                          ╰─────────────────────────────────────────────╯▕
-     │                          ╭─────────────────────────────────────────────╮▕
-     │   Command                │ none                                        │▕
-     │                          ╰─────────────────────────────────────────────╯▕
+  ◌  │ Backups for this stack                                                  ▐
+ [▤] │ on                                                                    ▾ ▐
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ off stops the automatic backups of this stack before a run. The lists   ▐
+     │ below stay as they are                                                  ▐
+     │ Data directories                                                        ▐
+     │ none                                                                    ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │ Volumes                                                                 ▕
+     │  [ ] app-data  [ ] db-data                                              ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,11 +1,11 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │╭───────────────────────────────────────────────╮▐
   ╔═ Erledigt ═══════════════════════════════════ × ═╗│▐
-  ║ Datenordner für den Stack demo-stack angelegt.   ║│▐
+  ║ Datenordner für den Stack demo-stack angelegt.   ║│▕
   ║                                                  ║│▕
  [║ angelegt: data/db                                ║│▕
   ║ Elternordner: data                               ║│▕
@@ -19,6 +19,6 @@
      │                                                 ▕
      │╭─ Image-Versionen ─────────────────────────────╮▕
      ││ APP_VERSION  example/app                      │▕
-     ││   1.4.2 -> 1.5.0  Update verfügbar            │▕
-     │╰───────────────────────────────────────────────╯▕
-  »  │╭─ Container ───────────────────────────────────╮▕
+  »  ││   1.4.2 -> 1.5.0  Update verfügbar            │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

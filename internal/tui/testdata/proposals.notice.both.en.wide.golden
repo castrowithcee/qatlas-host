@@ -1,6 +1,6 @@
-◆ Qatlas Host                                                                                        ⠋ Run web-shop 0:42
+◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ deploy • update • pause • check registries • check all • details • search    actions • help 
+  ▸ ◉ Overview            │ ➤ deploy  ⇩ update  pause  ⌕ check registries  ⌕ check all  details       ↯ actions  ⍰ help 
   ▸ ◎ Host                │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
   ▸ ▣ Security            │          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   local                                 poll failed: the w… 
@@ -30,11 +30,11 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │                                                ╭──────────────────────────────────────────╮ 
                           │                                                │ ● 5 open proposals wait for you. Open    │ 
                           │                                                │   Overview > Proposals from the menu (m) │ 
                           │                                                │   to review them.                        │ 
                           │                                                │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Collapse              │                                                ╰──────────────────────────────────────────╯ 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

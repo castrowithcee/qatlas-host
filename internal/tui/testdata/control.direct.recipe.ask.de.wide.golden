@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  web.example.org                                                                           ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
@@ -18,7 +18,7 @@
                           ││║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                          │▐
                           ││║ Es wird genau einmal gesendet.                               ║                          │▐
                           ││║ acme-email: leer                                             ║                          │▐
-                          ││║ Diese Werte ersetzen jede Einstellung auf dem Host, was auch ║                          │▐
+                          ││║ Diese Werte ersetzen jede Einstellung auf dem Host, was auch ║                          │▕
                           │╰║ immer dort gerade gilt. Geheimnisse bleiben, wie sie sind.   ║──────────────────────────╯▕
                           │╭║ Es braucht 80/tcp, 443/tcp offen auf dem Host. Kein Port     ║──────────────────────────╮▕
                           ││║ wird geöffnet.                                               ║                          │▕
@@ -39,6 +39,6 @@
                           │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Adresse                                 web.example.org                                  │▕
                           ││ Port                                    22                                               │▕
-                          ││ Über qrelay                             -                                                │▕
-                          ││ Zuletzt genutzter Weg                   -                                                │▕
-  « Einklappen            ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
+  « Einklappen            ││ Über qrelay                             -                                                │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

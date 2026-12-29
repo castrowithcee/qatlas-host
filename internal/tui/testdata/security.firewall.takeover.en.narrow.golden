@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ take over firewall • port reason • zone • menu • reload • actions • help 
+  ◉  │ + take over firewall  ✐ port reason  zone  menu        ↯ actions  ⍰ help 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.             │▐
   ◈  ││     It takes two steps, each with its own question. Step 1 turns ufw  │▐
@@ -13,12 +13,12 @@
      │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
      ││ Firewall: nftables                                                    │▐
      ││ Who leads it: another tool leads it, Qatlas Host only assesses it     │▐
-     ││ Rules: read                                                           │▐
-     ││ Docker uses: Docker is not installed                                  │▐
-     │╰───────────────────────────────────────────────────────────────────────╯▐
+     ││ Rules: read                                                           │▕
+     ││ Docker uses: Docker is not installed                                  │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Taking the firewall over into ufw ──── every rule can be taken over ─╮▕
      ││ nftables inet filter input (both): tcp dport 22 accept                │▕
      ││   -> ufw allow 22/tcp                                                 │▕
-     ││ nftables inet filter input (both): tcp dport 443 accept               │▕
-     ││   -> ufw allow 443/tcp                                                │▕
-  »  ││ nftables inet filter input (both): ct state established accept        │▕
+  »  ││ nftables inet filter input (both): tcp dport 443 accept               │▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

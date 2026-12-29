@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                            ⠋ Lauf web-shop 0:42  ● nicht committet
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ deploy • update • Änderungen • pause • Registries prüfen • Alle prüfen     Aktionen • Hilfe 
-  ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◷ Überwachung         │  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  nicht committet     
-  ▸ ▦ Software            │>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung, nicht c… 
-  ▸ ◌ Netzwerk            │      [ ] mail-relay               3.1          aktuell        offen     nicht committet     
-  ▾ ▤ Deployment          │      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-       [Stacks]           │      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Änderungen        │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Läufe             │      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ ➤ deploy  ⇩ update  Änderungen  pause  ⌕ Registries prüfen              ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ◷ Überwachung        ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  nicht committet     
+  ▸ ▦ Software           ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung, nicht c… 
+  ▸ ◌ Netzwerk           ▐│      [ ] mail-relay               3.1          aktuell        offen     nicht committet     
+  ▾ ▤ Deployment         ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+       [Stacks]          ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Änderungen       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Läufe            ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                 ⠋ Lauf web-shop 0:42  ● nicht committet

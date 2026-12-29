@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │  This instance sends through its own channels below, not through those of the host.         
-  ▸ ▣ Security            │  NAME      TYPE     EVENTS              REPORT  TARGET                                      
-  ▸ ◈ Backups             │  ────────────────────────────────────────────────────────────────────────────────────────   
-  ▸ ◷ Monitoring          │> ops-hook  webhook  failed,rolled-back          -                                           
-  ▸ ▦ Software            │  ops-mail  smtp     all                         mail.example.test:587 -> ops@example.test   
-  ▸ ◌ Network             │ ╔═ Notifications ══════════════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment          │ ║ ⚠ Send a test message through ops-hook?                      ║                            
-        Stacks            │ ║                                                              ║                            
-        Changes           │ ║ One short message is sent to the channel, without retries.   ║                            
-        Runs              │ ║                                                              ║                            
-        Containers        │ ║                                   > cancel <  [ yes, do it ] ║                            
-        Proposals         │ ╚══════════════════════════════════════════════════════════════╝                            
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-       [Notifications]    │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  This instance sends through its own channels below, not through those of the host.         
+  ▸ ▣ Security           ▐│  NAME      TYPE     EVENTS              REPORT  TARGET                                      
+  ▸ ◈ Backups            ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
+  ▸ ◷ Monitoring         ▐│> ops-hook  webhook  failed,rolled-back          -                                           
+  ▸ ▦ Software           ▐│  ops-mail  smtp     all                         mail.example.test:587 -> ops@example.test   
+  ▸ ◌ Network            ▐│ ╔═ Notifications ══════════════════════════════════════════ × ═╗                            
+  ▾ ▤ Deployment         ▐│ ║ ⚠ Send a test message through ops-hook?                      ║                            
+        Stacks           ▐│ ║                                                              ║                            
+        Changes          ▐│ ║ One short message is sent to the channel, without retries.   ║                            
+        Runs             ▐│ ║                                                              ║                            
+        Containers       ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+       [Notifications]   ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

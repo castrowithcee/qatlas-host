@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Proposals                     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ close • approve                                           actions • help 
+  ◉  │ ⊗ close  approve                                       ↯ actions  ⍰ help 
  [◎] │  ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana          ▐
   ▣  │                                                                         ▐
   ◈  │  Yes runs the command shown. It marks the proposal as approved, reads   ▐
@@ -16,9 +16,9 @@
      │                                                                         ▐
      │  Proposed                                                               ▐
      │    No further content: the proposal asks to delete the expired data of  ▐
-     │    the host service.                                                    ▐
-     │                                                                         ▐
-     │  Effect if applied now                                                  ▐
-     │    Expired logs and history entries of the host service (usage history, ▕
-     │    action log, closed proposals) are deleted for good, as each store    ▕
-  »  │    would delete them itself at its next write. Entries inside their     ▕
+     │    the host service.                                                    ▕
+     │                                                                         ▕
+     │  Effect if applied now                                                  ▕
+  »  │    Expired logs and history entries of the host service (usage history, ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

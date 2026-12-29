@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control                              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ menu • reload • quit • back                               actions • help 
+  ◉  │ menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
   ◎  │  Result for web-host-traefik                                             
   ▣  │                                                                          
   ◈  │  Hosts that have the proposal: 1 of 3.                                   
@@ -19,6 +19,6 @@
      │  view of each host shows how its proposal stands.                        
      │  Nothing is sent again by itself. When you try again, tick only the      
      │  hosts that are missing, because each ticked host gets a new proposal.   
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

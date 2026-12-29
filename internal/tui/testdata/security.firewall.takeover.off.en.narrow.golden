@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──╔═ Change the host ════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║ • help 
+  ◉  │  ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║ ⍰ help 
   ◎  │╭─║   nftables off?                                              ║──────╮ 
 >[▣] ││ ║                                                              ║      │ 
   ◈  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║t     │ 
@@ -19,6 +19,6 @@
      │  ║   <family> <table> <chain>'                                  ║        
      │  ║ $ systemctl disable nftables.service                         ║        
      │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-  »  │                                                                          
+  »  │  ║                               > cancel <  [!yes, with sudo ] ║        
+─────┴──╚══════════════════════════════════════════════════════════════╝────────
+                                                             ⠋ Run web-shop 0:42

@@ -76,6 +76,6 @@ func TestRunsFooterGivesWayOnANarrowWidth(t *testing.T) {
 	if f := barText(m); !strings.Contains(f, "actions") {
 		t.Fatalf("the footer lost the keys hint\n%s", f)
 	}
-	send(m, "k", "/", "s", "e", "r", "v", "i", "c", "e")
+	send(m, "k", "s", "e", "r", "v", "i", "c", "e")
 	contains(t, m, "service log")
 }

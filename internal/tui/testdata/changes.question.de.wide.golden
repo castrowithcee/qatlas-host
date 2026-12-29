@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                        ⠋ Lauf web-shop 19:00:30  ● nicht committet
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  ⚠ 4 Änderungen nacheinander committen und jede ausrollen?                                 ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Jeder Eintrag bekommt einen eigenen Commit, der bei einem Ordner mit Remote gepusht wird. ▐
-  ▸ ◷ Überwachung         │  Der nächste beginnt, wenn der Lauf beendet ist. Ein gescheiterter Stack wird              ▐
-  ▸ ▦ Software            │  zurückgenommen, die übrigen laufen weiter. Nach einem gescheiterten Push beginnt der Rest ▐
-  ▸ ◌ Netzwerk            │  dieses Ordners nicht. Ein inzwischen geänderter Eintrag wird ausgelassen.                 ▐
-  ▾ ▤ Deployment          │                                                                                            ▐
-        Stacks            │  demo-stack  /srv/stacks-example                                                           ▐
-       [Änderungen]       │    demo-stack/.env  geändert                                                               ▐
-        Läufe             │    demo-stack/compose.yaml  geändert                                                       ▐
-        Container         │                                                                                            ▐
-        Vorschläge        │  mail-relay  /srv/stacks-example                                                           ▐
-        Zugangsdaten      │    mail-relay/.env  geändert                                                               ▐
-        Wartungsfenster   │                                                                                            ▐
-        Benachrichtigung… │  shop, shop-worker  /srv/stacks-example                                                    ▐
-        Webhooks          │    shared/app.env  geändert                                                                ▐
-        Backups           │                                                                                            ▕
-        Limits            │  Andere Dateien  /srv/stacks-example                                                       ▕
-  ▸ ⚙ Einstellungen       │    README.md  geändert                                                                     ▕
-                          │                                                                                            ▕
-  « Einklappen            │    $ sudo qhost source rollout --yes --output json --progress json --                      ▕
+  ▸ ◉ Übersicht          ▐│ ⊗ abbrechen  ja, ausführen                                              ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  ⚠ 4 Änderungen nacheinander committen und jede ausrollen?                                 ▐
+  ▸ ▣ Sicherheit         ▐│                                                                                            ▐
+  ▸ ◈ Backups            ▐│  Jeder Eintrag bekommt einen eigenen Commit, der bei einem Ordner mit Remote gepusht wird. ▐
+  ▸ ◷ Überwachung        ▐│  Der nächste beginnt, wenn der Lauf beendet ist. Ein gescheiterter Stack wird              ▐
+  ▸ ▦ Software           ▐│  zurückgenommen, die übrigen laufen weiter. Nach einem gescheiterten Push beginnt der Rest ▐
+  ▸ ◌ Netzwerk           ▐│  dieses Ordners nicht. Ein inzwischen geänderter Eintrag wird ausgelassen.                 ▐
+  ▾ ▤ Deployment         ▐│                                                                                            ▐
+        Stacks           ▐│  demo-stack  /srv/stacks-example                                                           ▐
+       [Änderungen]      ▐│    demo-stack/.env  geändert                                                               ▐
+        Läufe            ▐│    demo-stack/compose.yaml  geändert                                                       ▐
+        Container        ▐│                                                                                            ▐
+        Vorschläge       ▐│  mail-relay  /srv/stacks-example                                                           ▐
+        Zugangsdaten     ▐│    mail-relay/.env  geändert                                                               ▐
+        Wartungsfenster  ▐│                                                                                            ▕
+        Benachrichtigung…▐│  shop, shop-worker  /srv/stacks-example                                                    ▕
+        Webhooks         ▐│    shared/app.env  geändert                                                                ▕
+        Backups          ▐│                                                                                            ▕
+        Limits           ▕│  Andere Dateien  /srv/stacks-example                                                       ▕
+  « Einklappen            │    README.md  geändert                                                                     ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                             ⠋ Lauf web-shop 19:00:30  ● nicht committet

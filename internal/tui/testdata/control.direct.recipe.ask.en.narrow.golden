@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ State ───────────────────────────────────────╮▐
@@ -15,8 +15,8 @@
   ║ ⚠ Set up the recipe caddy on web.example.org     ║│▐
   ║   now?                                           ║│▐
   ║                                                  ║│▐
-  ║ It runs directly on web.example.org, without an  ║│▐
-  ║ approval there. It is sent once.                 ║│▐
+  ║ It runs directly on web.example.org, without an  ║│▕
+  ║ approval there. It is sent once.                 ║│▕
   ║ acme-email: empty                                ║│▕
   ║ These values replace every setting on the host,  ║│▕
   ║ whatever is set there now. Secrets stay as they  ║╯▕
@@ -39,6 +39,6 @@
      ││   4.1                                         │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Pairing ─────────────────────────────────────╮▕
-     ││ Address                         web.example.… │▕
-     ││ Port                            22            │▕
-  »  ││ Over qrelay                     -             │▕
+  »  ││ Address                         web.example.… │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

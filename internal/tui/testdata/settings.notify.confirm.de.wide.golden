@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │  Einstellungen des Kanals                                                                   
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Webhook-URL       │ (eingegeben, verborgen)                                              │ 
-  ▸ ▦ Software            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │ ╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗══════════════════════════╗ 
-  ▾ ▤ Deployment          │>║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║                          ║ 
-        Stacks            │ ║                                                              ║══════════════════════════╝ 
-        Änderungen        │ ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║                            
-        Läufe             │ ║ wieder.                                                      ║──────────────────────────╮ 
-        Container         │ ║                                                              ║                        ▾ │ 
-        Vorschläge        │ ║                             > abbrechen <  [ ja, ausführen ] ║──────────────────────────╯ 
-        Zugangsdaten      │ ╚══════════════════════════════════════════════════════════════╝                            
-        Wartungsfenster   │                                                                                             
-       [Benachrichtigun…] │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Einstellungen des Kanals                                                                   
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Webhook-URL                                                                                  
+  ▸ ◷ Überwachung        ▐│ (eingegeben, verborgen)                                                                     
+  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk           ▐│S╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗                            
+  ▾ ▤ Deployment         ▐│ ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║                            
+        Stacks           ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Änderungen       ▐│v║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║                            
+        Läufe            ▐│L║ wieder.                                                      ║                            
+        Container        ▐│ ║                                                              ║                         ▾  
+        Vorschläge       ▐│─║                             > abbrechen <  [ ja, ausführen ] ║─────────────────────────── 
+        Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Wartungsfenster  ▐│                                                                                             
+       [Benachrichtigun…]▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

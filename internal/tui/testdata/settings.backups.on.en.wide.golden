@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ switch off • menu • reload • quit • back                                     actions • help 
-  ▸ ◎ Host                │╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
-        Stacks            │                                                                                             
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-       [Backups]          │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ ✐ switch off  menu  ⇄ reload  ✕ quit  back                                ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security           ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
+  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│                                                                                             
+        Stacks           ▐│                                                                                             
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+       [Backups]         ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

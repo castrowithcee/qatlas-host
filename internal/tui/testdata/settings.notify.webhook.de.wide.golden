@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  Einstellungen des Kanals                                                                   
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Webhook-URL       │ (eingegeben, verborgen)                                              │ 
-  ▸ ▦ Software            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │> Signaturschlüssel ║ ••••••••••••••••••••••••_                                            ║ 
-        Stacks            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-        Änderungen        │                    verborgen, signiert jede Nachricht                                       
-        Läufe             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-        Container         │  Logs mitsenden    │ aus                                                                ▾ │ 
-        Vorschläge        │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-       [Benachrichtigun…] │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Einstellungen des Kanals                                                                   
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Webhook-URL                                                                                  
+  ▸ ◷ Überwachung        ▐│ (eingegeben, verborgen)                                                                     
+  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk           ▐│Signaturschlüssel                                                                            
+  ▾ ▤ Deployment         ▐│ ••••••••••••••••••••••••_                                                                   
+        Stacks           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Änderungen       ▐│verborgen, signiert jede Nachricht                                                           
+        Läufe            ▐│Logs mitsenden                                                                               
+        Container        ▐│ aus                                                                                      ▾  
+        Vorschläge       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+       [Benachrichtigun…]▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

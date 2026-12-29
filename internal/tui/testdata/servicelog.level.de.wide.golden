@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Zurück    Aktionen • Hilfe 
-  ▸ ◎ Host               ▐│  Dienstlog                                                                     Stufe ab warn
-  ▸ ▣ Sicherheit         ▐│  WARN maintenance window without a bound source window="night shift"                        
-  ▸ ◈ Backups            ▐│  ERROR registry unreachable                                                                 
-  ▸ ◷ Überwachung        ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Netzwerk           ▕│                                                                                             
+  ▸ ▣ Sicherheit         ▕│ ⌕ Suchen  ► mitlaufen  Zeitraum  ≣ Zeilen umbrechen  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▐│  Dienstlog                                                                     Stufe ab warn
+  ▸ ◷ Überwachung        ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▸ ▦ Software           ▐│  ERROR registry unreachable                                                                 
+  ▸ ◌ Netzwerk           ▐│                                                                                             
   ▾ ▤ Deployment         ▕│                                                                                             
         Stacks           ▕│                                                                                             
         Änderungen       ▕│                                                                                             
        [Läufe]           ▕│                                                                                             
   « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-2 von 2
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

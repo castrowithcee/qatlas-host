@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │                           ╭────────────────────────────────────────────╮▕
- [▤] │   Auslöser                │ Abfrage                                  ▾ │▕
-  ⚙  │                           ╰────────────────────────────────────────────╯▕
-     │                           ╔════════════════════════════════════════════╗▕
-     │●> Abstand (Sekunden)      ║ 29_                             vorher: 45 ║▕
-     │                           ╚════════════════════════════════════════════╝▕
-     │                           zwischen zwei Abfragen, 30 bis 86400. Gilt nur▐
-     │                           bei Abfrage, sonst ignoriert                  ▐
-     │                           [!] Der Abstand ist eine ganze Zahl von       ▐
-     │                           Sekunden von 30 bis 86400. Korrigiere das     ▐
-     │                           Feld.                                         ▐
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                 │▕
-     │                           ╰────────────────────────────────────────────╯▕
+  ◌  │●Abstand (Sekunden)                                                      ▕
+ [▤] │ 29_                                                          vorher: 45 ▕
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
+     │ zwischen zwei Abfragen, 30 bis 86400. Gilt nur bei Abfrage, sonst       ▕
+     │ ignoriert                                                               ▕
+     │ [!] Der Abstand ist eine ganze Zahl von Sekunden von 30 bis 86400.      ▕
+     │ Korrigiere das Feld.                                                    ▐
+     │ Tag-Filter                                                              ▐
+     │ APP_VERSION → ^1\.[0-9.]+$                                              ▐
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

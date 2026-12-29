@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ close                                                     actions • help 
+  ◉  │ ⊗ close                                                ↯ actions  ⍰ help 
   ◎  │  The project legacy-blog cannot be moved into /srv/stacks-example.       
   ▣  │                                                                          
   ◈  │  Nothing was changed.                                                    
@@ -35,6 +35,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

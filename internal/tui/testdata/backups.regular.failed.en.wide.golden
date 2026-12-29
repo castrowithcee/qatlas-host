@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ switch on • browse • restore files • restore stack • compare • back          actions • help 
+  ▸ ◉ Overview            │ switch on  browse  restore files  restore stack  compare  back            ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ✗ The last backup failed.                                                             │
   ▾ ◈ Backups             ││     Last run: failed at 2026-03-04 10:00 after 31s in the step backup                     │
@@ -31,10 +31,10 @@
                           │                                                                                             
                           │  Snapshots as the last run saw them, at 2026-03-04 01:00                                    
                           │  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at first)      
-                          │  change with: sudo qhost backup settings --help.                                            
                           │  SNAPSHOT  TIME              SIZE      NEW DATA                                             
                           │  ───────────────────────────────────────────────                                            
                           │> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                            
                           │  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                              
-                          │  c9d0e1f2  2026-03-02 01:00  -         -                                                    
-  « Collapse              │                                                                                             
+  « Collapse              │  c9d0e1f2  2026-03-02 01:00  -         -                                                    
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:00

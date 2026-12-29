@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ deploy • update • pause         Aktionen • Hilfe 
+  ◉  │ ➤ deploy  ⇩ update  pause    ↯ Aktionen  ⍰ Hilfe 
   ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
   ▣  │      ─────────────────────────────────────────── 
   ◈  │> [ ] demo-stack   1.4.2    1.5.0      deployt  … 
@@ -9,6 +9,6 @@
   ◌  │  [ ] photo-album  2.0.1    Fehler     Rollba…  … 
  [▤] │  [ ] web-shop     5.2.0,…  6.0.0 (n…  Fehler   … 
   ⚙  │  [ ] wiki         1.41.0   ungeprüft  gepinnt  … 
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                            ● Lauf web-shop: gescheitert

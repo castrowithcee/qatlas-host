@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Software › Recipes                   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
   ◎  │  RECIPE       STATE             VERSION  DESCRIPTION                     
   ▣  │  ╔═ Change the host ════════════════════════════════════════ × ═╗─────── 
   ◈  │  ║ ⚠ Apply the correction of Test tool?                         ║ tests. 
@@ -19,6 +19,6 @@
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

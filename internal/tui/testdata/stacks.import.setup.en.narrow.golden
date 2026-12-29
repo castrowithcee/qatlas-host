@@ -1,23 +1,21 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it               actions • help 
-  ◎  │    bababababababababab                          ▕
-  ▣  │                                                 ▕
-  ◈  │  WARNING: What the stack may do on this host    ▕
-  ◷  │    Anyone can make an archive. Read every line  ▕
-  ▦  │    before you confirm.                          ▕
-  ◌  │    Nothing beyond a plain container was found.  ▕
- [▤] │                                                 ▕
-  ⚙  │  Data                                           ▕
-     │    12.0 MiB in all                              ▕
-     │    Folder data                                  ▕
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
+  ◎  │  WARNING: What the stack may do on this host    ▕
+  ▣  │    Anyone can make an archive. Read every line  ▕
+  ◈  │    before you confirm.                          ▕
+  ◷  │    Nothing beyond a plain container was found.  ▕
+  ▦  │                                                 ▕
+  ◌  │  Data                                           ▕
+ [▤] │    12.0 MiB in all                              ▕
+  ⚙  │    Folder data                                  ▕
      │                                                 ▕
      │  Routes and ports of the old host (7)           ▕
      │    They are set up once the stack runs. If one  ▕
      │    fails, the import stands, and the result     ▕
-     │    names it with the command.                   ▐
-     │    Route a.example.org to the service web: is   ▐
-     │    set up                                       ▐
+     │    names it with the command.                   ▕
+     │    Route a.example.org to the service web: is   ▕
+     │    set up                                       ▕
      │      The domain has no DNS record. The          ▐
      │      certificate succeeds only once one points  ▐
      │      to this host. Qatlas Host sets no DNS      ▐
@@ -58,3 +56,5 @@
      │    Port 9090 of web: stays closed               ▐
      │      The firewall of the old host did not have  ▐
   »  │      it open.                                   ▐
+─────┴──────────────────────────────────────────────────
+                                                        

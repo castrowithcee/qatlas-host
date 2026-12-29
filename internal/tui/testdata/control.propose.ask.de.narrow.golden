@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ Zustand ─────────────────────────────────────╮▐
@@ -22,8 +22,8 @@
   ║ ein Admin den Vorschlag übernimmt. Der Host      ║╯▐
   ║ prüft ihn mit seinen eigenen Regeln und kann ihn ║╮▐
   ║ ablehnen.                                        ║│▐
-  ║ Der Host wird nicht neu gestartet.               ║╯▐
-  ║                                                  ║╮▐
+  ║ Der Host wird nicht neu gestartet.               ║╯▕
+  ║                                                  ║╮▕
   ║          > abbrechen <  [ ja, Vorschlag senden ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
      │╰───────────────────────────────────────────────╯▕
@@ -39,6 +39,6 @@
      ││   4.1                                         │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕
-     ││ Adresse                                 web.… │▕
-     ││ Port                                    22    │▕
-  »  ││ Über qrelay                             -     │▕
+  »  ││ Adresse                                 web.… │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Open the vault of the old server                                                           
   ▸ ▣ Security            │                                                                                             
   ▾ ◈ Backups             │The vault comes back locked with its old passphrase. Qatlas Host hands it to the command     
         Targets           │only and never keeps it.                                                                     
         Regular backup    │                                                                                             
-       [Restore a host]   │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> Open with         ║ passphrase                                                         ▾ ║ 
-  ▸ ▦ Software            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │                    the recovery key is the one you saved when the vault was made            
-  ▸ ▤ Deployment          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ⚙ Settings            │  Passphrase or key │ empty                                                                │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+       [Restore a host]   │Open with                                                                                    
+  ▸ ◷ Monitoring          │ passphrase                                                                               ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network             │the recovery key is the one you saved when the vault was made                                
+  ▸ ▤ Deployment          │Passphrase or key                                                                            
+  ▸ ⚙ Settings            │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:00

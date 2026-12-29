@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ add • add remote • release        actions • help 
+  ◉  │ + add  add remote  release     ↯ actions  ⍰ help 
   ◎  │          STACK                    CURRENT  AVAILA
   ▣  │          ─────────────────────────────────────── 
   ◈  │> ▾ [ ] ■ /srv/local-example (0)   local        … 
@@ -15,10 +15,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
      │╭─ /srv/local-example ───────────────────────────╮
      ││ last poll: Fri 2026-10-30 14:25                │
      ││ poll failed: the working copy has uncommitted  │
      ││ changes in demo/compose.yaml                   │
   »  │╰────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop 0:42  ● nicht committet
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ⊘ ablehnen  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
   ◎  │  lokale Änderungen                                                p-0030▐
   ▣  │                                                                         ▐
   ◈  │  Begründung: Our bot changed the version of the demo stack.             ▐
@@ -17,8 +17,8 @@
      │      demo-stack/.env                                                    ▐
      │      demo-stack/compose.yaml                                            ▐
      │                                                                         ▐
-     │  Wirkung bei Anwendung jetzt                                            ▐
-     │    betroffene Stacks: demo-stack                                        ▐
-     │    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen ▐
-     │    sich nicht zurückholen.                                              ▕
-  »  │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. ▕
+     │  Wirkung bei Anwendung jetzt                                            ▕
+     │    betroffene Stacks: demo-stack                                        ▕
+  »  │    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                         ⠋ Lauf web-shop 0:42  ● nicht committet

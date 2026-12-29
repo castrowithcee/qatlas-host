@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ switch off • menu • back          actions • help 
+  ◉  │ ✐ switch off  menu  back       ↯ actions  ⍰ help 
   ◎  │╭─ Backups ──────────────────────────────────────╮
   ▣  ││ Backups on this host are on, and a stack's     │
   ◈  ││ data is saved before a run changes it.         │
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

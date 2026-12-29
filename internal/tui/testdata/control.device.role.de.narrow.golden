@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Rolle des neuen Geräts                          
   ▣  │                                                  
   ◈  │Vergleiche Namen und Schlüssel mit dem, was das   
@@ -9,27 +9,25 @@
   ◌  │dafür kann sudo dein Passwort verlangen.          
   ▤  │Vorgeschlagen wird erst, wenn du bestätigst.      
  [⌖] │                                                  
-  ⚙  │                   ╭────────────────────────────╮ 
-     │  Neues Gerät      │ laptop                     │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Sein Schlüssel   │ SHA256:doxiASlJnKSD9j+JpVo │ 
-     │                   │ WpfEFHjUrsF9ZYr+cir4FYjo   │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╔════════════════════════════╗ 
-     │> Rolle auf den    ║ bitte wählen             ▾ ║ 
-     │  Hosts            ║                            ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Lesen sieht nur an. Anfragen   
-     │                   sendet auch Vorschläge, und    
-     │                   nie mehr, als diese Leitstelle 
-     │                   darf.                          
-     │                   ╭────────────────────────────╮ 
-     │  Hosts            │ alle Hosts               ▾ │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Grund (optional) │ leer                       │ 
-     │                   ╰────────────────────────────╯ 
+  ⚙  │Neues Gerät                                       
+     │ laptop                                           
+     │───────────────────────────────────────────────── 
+     │Sein Schlüssel                                    
+     │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4F  
+     │ Yjo                                              
+     │───────────────────────────────────────────────── 
+     │Rolle auf den Hosts                               
+     │ bitte wählen                                  ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Lesen sieht nur an. Anfragen sendet auch          
+     │Vorschläge, und nie mehr, als diese Leitstelle    
+     │darf.                                             
+     │Hosts                                             
+     │ alle Hosts                                    ▾  
+     │───────────────────────────────────────────────── 
+     │Grund (optional)                                  
+     │ leer                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -48,3 +46,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

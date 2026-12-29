@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ port reason • zone • menu • reload • quit                                    actions • help 
+  ▸ ◉ Overview            │ ✐ port reason  zone  menu  ⇄ reload  ✕ quit                               ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Security            ││   ▾ ⚠ Qatlas Host does not take over the firewall of nftables.                           │ 
         Assessment        ││     It would have to guess what the rules marked below mean, so nothing was changed.     │ 
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

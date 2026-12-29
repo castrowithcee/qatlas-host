@@ -1,17 +1,17 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Tresor öffnen                                                                              
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                 ╭─────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Öffnen mit                     │ Wiederherstellungsschlüssel                           ▾ │ 
-  ▸ ▦ Software            │                                 ╰─────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                                 ╔═════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Passphrase oder                ║ ••••••••••••••••••••••••_                               ║ 
-  ▾ ⚙ Einstellungen       │  Wiederherstellungsschlüssel    ║                                                         ║ 
-        Allgemein         │                                 ╚═════════════════════════════════════════════════════════╝ 
-        Zeitplan          │                                 verborgen, hier eingefügt und nie auf dem Server            
-       [Host-Kanäle]      │                                 gespeichert                                                 
+  ▸ ◈ Backups             │Öffnen mit                                                                                   
+  ▸ ◷ Überwachung         │ Wiederherstellungsschlüssel                                                              ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Passphrase oder Wiederherstellungsschlüssel                                                  
+  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
+  ▾ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Allgemein         │verborgen, hier eingefügt und nie auf dem Server gespeichert                                 
+        Zeitplan          │                                                                                             
+       [Host-Kanäle]      │                                                                                             
         Speicher          │                                                                                             
         Bereiche          │                                                                                             
                           │                                                                                             
@@ -19,6 +19,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

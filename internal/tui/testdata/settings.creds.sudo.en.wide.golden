@@ -1,21 +1,21 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Set a credential                                                                           
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Credential    │ registry login                                                         ▾ │ 
-  ▸ ▦ Software            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Registry host │ Registry.Example.test:5000                                               │ 
-        Stacks            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-        Changes           │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-        Runs              │  Registry user │ alice                                                                    │ 
-        Containers        │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-        Proposals         │                ╔══════════════════════════════════════════════════════════════════════════╗ 
-       [Credentials]      │>╔═ Set a credential ═══════════════════════════════════════ × ═╗                          ║ 
-        Maintenance wind… │ ║ ⚠ Store the credential registry.registry.example.test-5000?  ║══════════════════════════╝ 
-        Notifications     │ ║                                                              ║                            
+  ▸ ◈ Backups             │Credential                                                                                   
+  ▸ ◷ Monitoring          │ registry login                                                                           ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Registry host                                                                                
+  ▾ ▤ Deployment          │ Registry.Example.test:5000                                                                  
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Changes           │Registry user                                                                                
+        Runs              │ alice                                                                                       
+        Containers        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Proposals         │Token                                                                                        
+       [Credentials]      │ ╔═ Set a credential ═══════════════════════════════════════ × ═╗                            
+        Maintenance wind… │━║ ⚠ Store the credential registry.registry.example.test-5000?  ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Notifications     │h║                                                              ║                            
         Webhooks          │ ║ The service stores the value and never shows it again. A     ║                            
         Backups           │ ║ credential of that name is replaced.                         ║                            
         Limits            │ ║ $ sudo qhost credential set --output json --                 ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

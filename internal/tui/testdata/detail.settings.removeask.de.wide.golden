@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -19,8 +19,8 @@
         Container         ││║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║                          │▐
         Vorschläge        ││║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║                          │▐
         Zugangsdaten      ││║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║                          │▐
-        Wartungsfenster   ││║ und nie aktualisiert.                                        ║                          │▐
-        Benachrichtigung… ││║                                                              ║                          │▐
+        Wartungsfenster   ││║ und nie aktualisiert.                                        ║                          │▕
+        Benachrichtigung… ││║                                                              ║                          │▕
         Webhooks          ││║                             > abbrechen <  [!ja, ausführen ] ║                          │▕
         Backups           ││╚══════════════════════════════════════════════════════════════╝                          │▕
         Limits            ││   mehr unter https://example.invalid/app/releases                                        │▕
@@ -35,6 +35,6 @@
                           │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
                           ││ arbeitet.                                                                                │▕
-                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Einklappen            │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
+  « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

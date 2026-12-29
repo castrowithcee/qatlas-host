@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • übernehmen • start • stop • restart • Menü • Neu laden • Zurück      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  + übernehmen  ► start  stop  ⇄ restart  Menü  ⇄ Neu laden  Zurück  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││     ✗ Die Container lassen sich nicht lesen.                                              │
   ▸ ◈ Backups             ││     wiki-app-1: Fehler: der Dienst hat die Anfrage abgelehnt: no such container           │
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

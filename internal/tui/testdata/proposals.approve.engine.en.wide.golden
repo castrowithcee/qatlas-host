@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ with a remote • cancel • yes, do it                                          actions • help 
+  ▸ ◉ Overview            │ with a remote  ⊗ cancel  yes, do it                                       ↯ actions  ⍰ help 
   ▸ ◎ Host                │  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.”     ▐
   ▸ ▣ Security            │    Approve proposal p-0005 and apply these changes to /srv/files-example?                  ▐
   ▸ ◈ Backups             │                                                                                            ▐
@@ -28,13 +28,13 @@
                           │  Left out (2), not needed by the stacks, kept out of git by .gitignore                     ▐
                           │    demo/data: bind-mount (stack demo)                                                      ▐
                           │    demo/notes.txt: not-referenced                                                          ▐
-                          │                                                                                            ▐
-                          │  Stacks (1)                                                                                ▐
-                          │    demo (folder demo)                                                                      ▐
+                          │                                                                                            ▕
+                          │  Stacks (1)                                                                                ▕
+                          │    demo (folder demo)                                                                      ▕
                           │      works: deploy                                                                         ▕
                           │      does not work: backup                                                                 ▕
                           │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
                           │      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env▕
-                          │      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the ▕
-                          │      engine system                                                                         ▕
-  « Collapse              │      conflict: the container demo-web-1 of the project demo runs in the folder, in the     ▕
+  « Collapse              │      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

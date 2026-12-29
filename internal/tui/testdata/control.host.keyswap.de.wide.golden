@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe • Weg • Schlüssel zeigen • Menü • Neu laden • Beenden • Zurück      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Gruppe  Weg  ⌾ Schlüssel zeigen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  web.example.org                                                                           ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
@@ -33,16 +33,16 @@
                           │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Adresse                                 web.example.org                                  │▐
                           ││ Port                                    22                                               │▐
-                          ││ Über qrelay                             -                                                │▐
-                          ││ Zuletzt genutzter Weg                   -                                                │▐
-                          ││ Typ des Host-Keys                       ssh-ed25519                                      │▐
-                          ││ Kennung dieser Leitstelle auf dem Host  office                                           │▐
+                          ││ Über qrelay                             -                                                │▕
+                          ││ Zuletzt genutzter Weg                   -                                                │▕
+                          ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
+                          ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
                           ││ Rolle                                   lesen                                            │▕
                           ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
                           ││ Gruppe                                  -                                                │▕
                           ││ Fingerabdruck des Host-Keys                                                              │▕
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
                           ││                                                                                          │▕
-                          ││ Schlüsseltausch  offen                                                                   │▕
-                          ││ Dieser Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle an. Er wird beim    │▕
-  « Einklappen            ││ nächsten Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, oder beim      │▕
+  « Einklappen            ││ Schlüsseltausch  offen                                                                   │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

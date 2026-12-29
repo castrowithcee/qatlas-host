@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Update rules of a stack                                                                    
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮▐
-  ▸ ◌ Network             │   Mode                   │ automatic                                                    ▾ │▐
-  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯▐
-        Stacks            │                          ╭────────────────────────────────────────────────────────────────╮▐
-          Overview        │   Ceiling                │ patch                                                        ▾ │▐
-         [Update rules]   │                          ╰────────────────────────────────────────────────────────────────╯▐
-          Backup          │                          ╭────────────────────────────────────────────────────────────────╮▐
-          Compose         │   Major jump             │ direct                                                       ▾ │▐
-          Check           │                          ╰────────────────────────────────────────────────────────────────╯▐
-        Changes           │                          ╔════════════════════════════════════════════════════════════════╗▐
-        Runs              │●> Observation (minutes)  ║ 9999_                                                  was: 15 ║▐
-        Containers        │                          ╚════════════════════════════════════════════════════════════════╝▐
-        Proposals         │                          after an update a failure within this time rolls it back. Cover   ▐
-        Credentials       │                          migrations after major updates, as a healthcheck that is green    ▐
-        Maintenance wind… │                          during the migration misses their errors (see check.http). 0 is   ▐
-        Notifications     │                          off, at most 1440                                                 ▐
-        Webhooks          │                          [!] The observation time is a whole number of minutes from 0 to   ▐
-        Backups           │                          1440. Correct the field.                                          ▐
-        Limits            │                          ╭────────────────────────────────────────────────────────────────╮▐
-  ▸ ⚙ Settings            │   Run time limit         │ 30m                                                            │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▐
-                          │   Trigger                │ Maintenance window                                           ▾ │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▕
-                          │   Interval (seconds)     │ 60                                                             │▕
-                          │                          ╰────────────────────────────────────────────────────────────────╯▕
-                          │                          ╭────────────────────────────────────────────────────────────────╮▕
-                          │   Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                     │▕
-                          │                          ╰────────────────────────────────────────────────────────────────╯▕
+  ▸ ▦ Software            │ Mode                                                                                       ▐
+  ▸ ◌ Network             │ automatic                                                                                ▾ ▐
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Stacks            │ Ceiling                                                                                    ▐
+          Overview        │ patch                                                                                    ▾ ▐
+         [Update rules]   │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Backup          │ Major jump                                                                                 ▐
+          Compose         │ direct                                                                                   ▾ ▐
+          Check           │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Changes           │●Observation (minutes)                                                                      ▐
+        Runs              │ 9999_                                                                              was: 15 ▐
+        Containers        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Proposals         │ after an update a failure within this time rolls it back. Cover migrations after major     ▐
+        Credentials       │ updates, as a healthcheck that is green during the migration misses their errors (see      ▐
+        Maintenance wind… │ check.http). 0 is off, at most 1440                                                        ▐
+        Notifications     │ [!] The observation time is a whole number of minutes from 0 to 1440. Correct the field.   ▐
+        Webhooks          │ Run time limit                                                                             ▐
+        Backups           │ 30m                                                                                        ▐
+        Limits            │────────────────────────────────────────────────────────────────────────────────────────────▐
+  ▸ ⚙ Settings            │ Trigger                                                                                    ▐
+                          │ Maintenance window                                                                       ▾ ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Interval (seconds)                                                                         ▕
+                          │ 60                                                                                         ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Tag filters                                                                                ▕
+                          │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                            ▕
                           │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

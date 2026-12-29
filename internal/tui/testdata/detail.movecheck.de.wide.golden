@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ schließen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ schließen                                                             ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Was nimmt der Umzug des Stacks demo-stack auf einen anderen Host mit, und was hält ihn    ▐
   ▸ ▣ Sicherheit          │  auf?                                                                                      ▐
   ▸ ◈ Backups             │                                                                                            ▐
@@ -39,9 +39,9 @@
                           │    Port 8443 des Dienstes web: ob die Firewall ihn öffnet, ist unbekannt                   ▐
                           │                                                                                            ▐
                           │  Images (2)                                                                                ▐
-                          │    demo/web:1.2, Architektur: amd64                                                        ▐
-                          │    demo/db:9, Architektur: unbekannt                                                       ▐
-                          │                                                                                            ▐
-                          │  Konnte nicht geprüft werden (2)                                                           ▐
-                          │    Pfade, die von einer Variable ohne Wert abhängen, daher sind sie nicht geprüft:         ▕
-  « Einklappen            │    ${DATA}/db                                                                              ▕
+                          │    demo/web:1.2, Architektur: amd64                                                        ▕
+                          │    demo/db:9, Architektur: unbekannt                                                       ▕
+                          │                                                                                            ▕
+  « Einklappen            │  Konnte nicht geprüft werden (2)                                                           ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

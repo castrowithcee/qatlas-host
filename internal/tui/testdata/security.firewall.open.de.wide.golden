@@ -1,24 +1,22 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Port öffnen                                                                                
   ▾ ▣ Sicherheit          │                                                                                             
         Bewertung         │Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den Zugriff auf den Port 
         SSH               │erlaubt. Was dort lauscht, wird erreichbar. Der Grund wird als Kommentar der Regel           
         Firewall          │gespeichert, so sieht jeder, der die Firewall später liest, warum der Port offen ist.        
          [Regeln und Po…] │                                                                                             
-          Gesperrte Adre… │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-        Auffälligkeiten   │  Port      │ 8080                                                                         │ 
-        Ersteinrichtung   │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◈ Backups             │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Protokoll │ tcp                                                                        ▾ │ 
-  ▸ ▦ Software            │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Grund     ║ demo blog_                                                                   ║ 
-  ▸ ⚙ Einstellungen       │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
-                          │            Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des Demo-    
-                          │            Shops.                                                                           
-                          │                                                                                             
+          Gesperrte Adre… │Port                                                                                         
+        Auffälligkeiten   │ 8080                                                                                        
+        Ersteinrichtung   │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │Protokoll                                                                                    
+  ▸ ◷ Überwachung         │ tcp                                                                                      ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Grund                                                                                        
+  ▸ ▤ Deployment          │ demo blog_                                                                                  
+  ▸ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des Demo-Shops.          
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

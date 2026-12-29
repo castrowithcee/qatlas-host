@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group • way • show keys • back    actions • help 
+  ◉  │ group  way  ⌾ show keys  back  ↯ actions  ⍰ help 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ State ───────────────────────────────────────╮▐
@@ -29,9 +29,9 @@
      │╰───────────────────────────────────────────────╯▐
      │╭─ Stacks ──────────────────────────────────────╮▐
      ││ This host does not report its stacks. Update  │▐
-     ││ Qatlas Host there to see them.                │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Pairing ─────────────────────────────────────╮▐
+     ││ Qatlas Host there to see them.                │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Pairing ─────────────────────────────────────╮▕
      ││ Address                         web.example.… │▕
      ││ Port                            22            │▕
      ││ Over qrelay                     -             │▕
@@ -43,6 +43,6 @@
      ││ Group                           -             │▕
      ││ Host key fingerprint                          │▕
      ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
-     ││ 01234                                         │▕
-     ││                                               │▕
-  »  ││ Key swap  open                                │▕
+  »  ││ 01234                                         │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

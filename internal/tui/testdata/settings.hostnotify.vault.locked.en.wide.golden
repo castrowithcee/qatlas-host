@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ add • edit • send test • remove • vault • menu • reload • quit • back        actions • help 
+  ▸ ◉ Overview            │ + add  ✐ edit  ⌖ send test  remove  vault  menu  ⇄ reload  ✕ quit  back   ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ✗ The vault is locked.                                                                │
   ▸ ◈ Backups             ││     only a person opens it. The credentials of the host cannot be used, so its channels   │
@@ -19,6 +19,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

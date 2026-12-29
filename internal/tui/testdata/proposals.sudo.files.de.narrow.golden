@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Vorschläge       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ mit Re… • abbrech… • ja, aus… • Aktionen • Hilfe 
+  ◉  │ mit Remo…  abbrechen  ja, ausf…  Aktionen  Hilfe 
   ◎  │  ⚠ Begründung: „The demo stacks live in this    ▐
   ▣  │    folder and should be deployed from it.“      ▐
   ◈  │    Vorschlag p-0005 freigeben und diese         ▐
@@ -20,8 +20,8 @@
      │    Ordner: /srv/files-example                   ▐
      │    Fall: files (Dateien ohne Repository: ein    ▐
      │    erster Commit nimmt die aufgeführten Dateien)▐
-     │    Eigentümer: root, Gruppe: root, Modus: 0755  ▐
-     │    der Dienst kann ihn schreiben: nein          ▐
+     │    Eigentümer: root, Gruppe: root, Modus: 0755  ▕
+     │    der Dienst kann ihn schreiben: nein          ▕
      │    Rechte werden gesetzt: nein                  ▕
      │                                                 ▕
      │  Dateien des ersten Commits (2)                 ▕
@@ -35,6 +35,6 @@
      │  Stacks (1)                                     ▕
      │    demo (Ordner demo)                           ▕
      │      funktioniert: deploy                       ▕
-     │      funktioniert nicht: backup                 ▕
-     │      warning secrets-env-not-ignored:           ▕
-  »  │      secrets.env is not listed in .gitignore    ▕
+  »  │      funktioniert nicht: backup                 ▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

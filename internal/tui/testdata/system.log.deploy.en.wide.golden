@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ save log • service • search • menu • reload • quit • back                    actions • help 
+  ▸ ◉ Overview            │ save log  service  ⌕ search  menu  ⇄ reload  ✕ quit  back                 ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Service: deploy, engine system                                                             
         Users             │                                                                                             
         Groups            │  TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN  CALLER             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

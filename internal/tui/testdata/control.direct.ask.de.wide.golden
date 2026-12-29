@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  web.example.org                                                                           ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
@@ -20,8 +20,8 @@
                           ││║                                                              ║                          │▐
                           ││║ Es läuft direkt auf web.example.org, ohne Genehmigung dort.  ║                          │▐
                           │╰║ Es wird genau einmal gesendet.                               ║──────────────────────────╯▐
-                          │╭║ $ sudo qhost control propose restart-service                 ║──────────────────────────╮▐
-                          ││║   demo-app.service --host=web.example.org --confirm --output ║                          │▐
+                          │╭║ $ sudo qhost control propose restart-service                 ║──────────────────────────╮▕
+                          ││║   demo-app.service --host=web.example.org --confirm --output ║                          │▕
                           │╰║   json                                                       ║──────────────────────────╯▕
                           │╭║                                                              ║──────────────────────────╮▕
                           ││║                              > abbrechen <  [ ja, mit sudo ] ║                          │▕
@@ -39,6 +39,6 @@
                           │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Adresse                                 web.example.org                                  │▕
                           ││ Port                                    22                                               │▕
-                          ││ Über qrelay                             -                                                │▕
-                          ││ Zuletzt genutzter Weg                   -                                                │▕
-  « Einklappen            ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
+  « Einklappen            ││ Über qrelay                             -                                                │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

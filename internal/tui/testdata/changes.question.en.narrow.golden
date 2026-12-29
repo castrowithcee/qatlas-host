@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Changes           ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it               actions • help 
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
   ◎  │  ⚠ Commit 4 changes one after the other and roll▐
   ▣  │    each out?                                    ▐
   ◈  │                                                 ▐
@@ -11,14 +11,14 @@
   ⚙  │  a push that fails the rest of that folder does ▐
      │  not start. An entry that changed meanwhile is  ▐
      │  left out.                                      ▐
-     │                                                 ▐
-     │  demo-stack  /srv/stacks-example                ▐
+     │                                                 ▕
+     │  demo-stack  /srv/stacks-example                ▕
      │    demo-stack/.env  modified                    ▕
      │    demo-stack/compose.yaml  modified            ▕
      │                                                 ▕
      │  mail-relay  /srv/stacks-example                ▕
      │    mail-relay/.env  modified                    ▕
      │                                                 ▕
-     │  shop, shop-worker  /srv/stacks-example         ▕
-     │    shared/app.env  modified                     ▕
-  »  │                                                 ▕
+  »  │  shop, shop-worker  /srv/stacks-example         ▕
+─────┴──────────────────────────────────────────────────
+                  ⠋ Run web-shop 19:00:30  ● uncommitted

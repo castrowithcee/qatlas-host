@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Key of the repository of old                                                               
   ▸ ▣ Security            │                                                                                             
   ▾ ◈ Backups             │Type the key of the backups you saved when the repository was made. Qatlas Host opens the    
        [Targets]          │repository with it, keeps it encrypted on this host and never shows it here. If it does not  
         Regular backup    │fit, nothing is set up.                                                                      
         Restore a host    │                                                                                             
-  ▸ ◷ Monitoring          │      ╔════════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▦ Software            │> Key ║ _                                                                                  ║ 
-  ▸ ◌ Network             │      ╚════════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ▤ Deployment          │      the key with all its groups and dashes                                                 
+  ▸ ◷ Monitoring          │Key                                                                                          
+  ▸ ▦ Software            │ _                                                                                           
+  ▸ ◌ Network             │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▤ Deployment          │the key with all its groups and dashes                                                       
   ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:00

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                           ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  läuft     1 Warnung             
@@ -21,6 +21,6 @@
         Limits            │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

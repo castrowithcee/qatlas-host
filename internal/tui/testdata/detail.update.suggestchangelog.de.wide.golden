@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ hinzufügen • ändern • entfernen • fertig                                   Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ + hinzufügen  ✐ ändern  entfernen  fertig                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Changelog-Repositories                                                                     
   ▸ ▣ Sicherheit          │  Die Releases dieses Repositorys werden als Changelog der Variable gezeigt.                 
   ▸ ◈ Backups             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  Das Repository nennt das Image-Label der laufenden Version. e übernimmt ihn als Eintrag. Er
   « Einklappen            │  gilt erst, wenn das Formular gespeichert ist.                                              
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

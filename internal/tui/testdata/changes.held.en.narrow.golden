@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Changes           ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ commit • all ready • back         actions • help 
+  ◉  │ commit  all ready  back        ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ Not every folder gives its changes.      │
   ◈  ││     The changes of /srv/local-example could    │
@@ -14,11 +14,11 @@
      │  [ ] ▸ shop, shop-worker  1      ready           
      │> [ ] ▸ wiki               1      run under way   
      │  [ ] ▸ Other files        1      ready           
-     │                                                  
-     │                                                  
      │╭─ wiki ───────────────────────── run under way ─╮
      ││ /srv/stacks-example                            │
      ││ invented detail of run-active                  │
      ││ N opens the folder, where a change is          │
      ││ discarded and a conflict settled.              │
   »  │╰────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────
+                  ⠋ Run web-shop 19:00:30  ● uncommitted

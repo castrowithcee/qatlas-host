@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                     ⠋ Run mail-relay 1:42 +2  ● Maintenance active
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ╔═ Running work ═══════════════════════════════════════════ × ═╗             actions • help 
+  ▸ ◉ Overview           ▐│ ╔═ Running work ═══════════════════════════════════════════ × ═╗          ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│ ║ 3 running                                                    ║E     FINDINGS              
   ▸ ▣ Security           ▐│ ║                                                              ║────────────────            
   ▸ ◈ Backups            ▐│>║ Run mail-relay 1:42                                          ║oyed  1 warning             
-  ▸ ◷ Monitoring         ▐│ ║ Run web-shop 0:42                                            ║ing   none                  
-  ▸ ▦ Software           ▐│ ║ Maintenance window 5:00                                      ║ved   none                  
+  ▸ ◷ Monitoring         ▕│ ║ Run web-shop 0:42                                            ║ing   none                  
+  ▸ ▦ Software           ▕│ ║ Maintenance window 5:00                                      ║ved   none                  
   ▸ ◌ Network            ▕│ ║                                                              ║back  1 error               
   ▾ ▤ Deployment         ▕│ ║                                                    > close < ║ing   none                  
        [Stacks]          ▕│ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
-        Changes          ▕│                                                                                             
-        Runs             ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                          ⠋ Run mail-relay 1:42 +2  ● Maintenance active

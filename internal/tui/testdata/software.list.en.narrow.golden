@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Software › Recipes                   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ install • details • menu • reload • quit • back           actions • help 
+  ◉  │ install  details  menu  ⇄ reload  ✕ quit  back         ↯ actions  ⍰ help 
   ◎  │  RECIPE       STATE      VERSION  DESCRIPTION                            
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │  Demo editor  present    3.1-2    An invented tool for the tests.        
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

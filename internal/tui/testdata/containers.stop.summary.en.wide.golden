@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                            ⠋ Run web-shop 0:42  ● Stop demo-stack-app-1: succeeded
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ close                                                                        actions • help 
+  ▸ ◉ Overview            │ ⊗ close                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  stop finished: 1 ok, 0 failed                                                              
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  demo-stack-app-1  ok                                                                       
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                 ⠋ Run web-shop 0:42  ● Stop demo-stack-app-1: succeeded

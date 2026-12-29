@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Vorschlag ablehnen                                                                         
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │        ╔══════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> Grund ║ not this host_                                                                   ║ 
-  ▸ ▦ Software            │        ╚══════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │        optional, höchstens 300 Zeichen. Der Einreicher liest ihn mit qhost proposal show    
+  ▸ ◈ Backups             │Grund                                                                                        
+  ▸ ◷ Überwachung         │ not this host_                                                                              
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk            │optional, höchstens 300 Zeichen. Der Einreicher liest ihn mit qhost proposal show            
   ▾ ▤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Änderungen        │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

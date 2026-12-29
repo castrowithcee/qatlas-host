@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ edit • discard                                            actions • help 
+  ◉  │ edit  discard                                          ↯ actions  ⍰ help 
   ◎  │  Update rules of a stack                                                 
   ▣  │                                                                          
   ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
   ◷  │  they are.                                                               
   ▦  │                                                                          
-  ◌  │                          ╭─────────────────────────────────────────────╮▕
- [▤] │   Interval (seconds)     │ 60                                          │▕
-  ⚙  │                          ╰─────────────────────────────────────────────╯▕
-     │                          ╔═════════════════════════════════════════════╗▕
-     │ > Tag filters            ║ APP_VERSION → ^1\.[0-9.]+$                  ║▕
-     │                          ╚═════════════════════════════════════════════╝▕
-     │                          per version variable a regular expression the  ▕
-     │                          tags must match                                ▐
-     │                          [!] the service refused the request: stack     ▐
-     │                          settings: update.tags.APP_VERSION: not an image▐
-     │                          variable of the stack: Correct the field.      ▐
-     │                          ╭─────────────────────────────────────────────╮▐
-     │   Changelog repositories │ APP_VERSION → example/app                   │▕
-     │                          ╰─────────────────────────────────────────────╯▕
+  ◌  │ Tag filters                                                             ▕
+ [▤] │ APP_VERSION → ^1\.[0-9.]+$                                              ▕
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
+     │ per version variable a regular expression the tags must match           ▕
+     │ [!] the service refused the request: stack settings:                    ▕
+     │ update.tags.APP_VERSION: not an image variable of the stack: Correct the▕
+     │ field.                                                                  ▕
+     │ Changelog repositories                                                  ▐
+     │ APP_VERSION → example/app                                               ▐
+     │─────────────────────────────────────────────────────────────────────────▐
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

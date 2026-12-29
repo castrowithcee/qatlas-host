@@ -1,30 +1,28 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Einen Stack importieren                                                                    
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Hier wird ein Stack aus dem Archiv eingerichtet, das 'Export' auf einem anderen Host         
   ▸ ◷ Überwachung         │geschrieben hat. Qatlas Host liest zuerst das ganze Archiv und zeigt dir, was der Import tun 
   ▸ ▦ Software            │würde. Vor deiner Bestätigung ändert sich nichts.                                            
   ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │             ╔═════════════════════════════════════════════════════════════════════════════╗ 
-       [Stacks]           │> Datei      ║ _                                                                           ║ 
-        Änderungen        │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
-        Läufe             │             Absoluter Pfad des Archivs, einer Datei, die auf .tar.age endet.                
-        Container         │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-        Vorschläge        │  Passphrase │ leer                                                                        │ 
-        Zugangsdaten      │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-        Wartungsfenster   │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-        Benachrichtigung… │  Wohin      │ ein neuer Stack-Ordner für sich                                           ▾ │ 
-        Webhooks          │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-        Backups           │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-        Limits            │  Ordner     │ leer                                                                        │ 
-  ▸ ⚙ Einstellungen       │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-                          │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-                          │  Engine     │ automatisch (wie das Archiv es sagt)                                      ▾ │ 
-                          │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▾ ▤ Deployment          │Datei                                                                                        
+       [Stacks]           │ _                                                                                           
+        Änderungen        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Läufe             │Absoluter Pfad des Archivs, einer Datei, die auf .tar.age endet.                             
+        Container         │Passphrase                                                                                   
+        Vorschläge        │ leer                                                                                        
+        Zugangsdaten      │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Wartungsfenster   │Wohin                                                                                        
+        Benachrichtigung… │ ein neuer Stack-Ordner für sich                                                          ▾  
+        Webhooks          │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Backups           │Ordner                                                                                       
+        Limits            │ leer                                                                                        
+  ▸ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Engine                                                                                       
+                          │ automatisch (wie das Archiv es sagt)                                                     ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

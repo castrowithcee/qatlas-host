@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Software › Routes                    ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Routes                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                   actions • help 
+  ◉  │ discard                                                ↯ actions  ⍰ help 
   ◎  │  Add a route                                                             
   ▣  │                                                                          
   ◈  │This sends the requests for the domain over HTTPS to one service of one   
@@ -8,17 +8,17 @@
  [▦] │own with the proxy, so no other app can reach it through the proxy. The   
   ◌  │domain must point at this host.                                           
   ▤  │                                                                          
-  ⚙  │              ╔═════════════════════════════════════════════════════════╗▐
-     │> Domain      ║ _                                                       ║▐
-     │              ╚═════════════════════════════════════════════════════════╝▐
-     │              For example app.example.org. Plain ASCII, no wildcard.     ▐
-     │              ╭─────────────────────────────────────────────────────────╮▐
-     │  Goes to     │ a service of a stack                                  ▾ │▐
-     │              ╰─────────────────────────────────────────────────────────╯▕
-     │              ╭─────────────────────────────────────────────────────────╮▕
-     │  Stack       │ empty                                                   │▕
-     │              ╰─────────────────────────────────────────────────────────╯▕
-     │                                                                         ▕
-     │                                                                         ▕
+  ⚙  │Domain                                                                   ▐
+     │ _                                                                       ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │For example app.example.org. Plain ASCII, no wildcard.                   ▐
+     │Goes to                                                                  ▐
+     │ a service of a stack                                                  ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │Stack                                                                    ▕
+     │ empty                                                                   ▕
+     │─────────────────────────────────────────────────────────────────────────▕
      │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

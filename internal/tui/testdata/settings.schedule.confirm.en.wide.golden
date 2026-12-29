@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │    Schedule of the host: anchor 01:00, gap 2h, time zone UTC                                
   ▸ ▣ Security            │      Backup: 01:00, sun, not set up yet                                                     
   ▸ ◈ Backups             │      Deployment: 03:00, sun, duration: 2h                                                   
   ▸ ◷ Monitoring          │      Updates of the host: 05:00, sun, not set up yet                                        
   ▸ ▦ Software            │ ╔═ Change the schedule ════════════════════════════════════ × ═╗                            
-  ▸ ◌ Network             │ ║ ⚠ Change the schedule of the host?                           ║══════════════════════════╗▐
-  ▸ ▤ Deployment          │●║                                                              ║               was: 01:00 ║▐
-  ▾ ⚙ Settings            │ ║ The maintenance window follows the deployment place within   ║══════════════════════════╝▐
-        General           │ ║ seconds.                                                     ║es follow                  ▐
-       [Schedule]         │ ║ Anchor: 01:00 -> 02:30                                       ║──────────────────────────╮▐
-        Host channels     │ ║                                                              ║                          │▐
-        Storage           │ ║                                   > cancel <  [ yes, do it ] ║──────────────────────────╯▐
-        Areas             │ ╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
-                          │   Days      │ sun                                                                         │▐
-                          │             ╰─────────────────────────────────────────────────────────────────────────────╯▐
-                          │             ╭─────────────────────────────────────────────────────────────────────────────╮▐
-                          │   Duration  │ 2h                                                                          │▕
-                          │             ╰─────────────────────────────────────────────────────────────────────────────╯▕
+  ▸ ◌ Network             │●║ ⚠ Change the schedule of the host?                           ║                           ▐
+  ▸ ▤ Deployment          │ ║                                                              ║                was: 01:00 ▐
+  ▾ ⚙ Settings            │━║ The maintenance window follows the deployment place within   ║━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        General           │ ║ seconds.                                                     ║                           ▐
+       [Schedule]         │ ║ Anchor: 01:00 -> 02:30                                       ║                           ▐
+        Host channels     │ ║                                                              ║                           ▐
+        Storage           │─║                                   > cancel <  [ yes, do it ] ║───────────────────────────▐
+        Areas             │ ╚══════════════════════════════════════════════════════════════╝                           ▐
+                          │ sun                                                                                        ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │                                                                                            ▕
                           │                                                                                            ▕
                           │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

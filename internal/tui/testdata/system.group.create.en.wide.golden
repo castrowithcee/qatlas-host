@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▾ ◎ Host                │  New group                                                                                  
         Users             │                                                                                             
        [Groups]           │The system gives the group a regular group number.                                           
         Folders           │                                                                                             
-        Proposals         │       ╔═══════════════════════════════════════════════════════════════════════════════════╗ 
-        Changes           │> Name ║ crew_                                                                             ║ 
-        Log               │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
-        Updates           │       Lower-case letters, digits, _ and -, at most 32.                                      
+        Proposals         │Name                                                                                         
+        Changes           │ crew_                                                                                       
+        Log               │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Updates           │Lower-case letters, digits, _ and -, at most 32.                                             
         Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

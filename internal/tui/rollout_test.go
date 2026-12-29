@@ -176,9 +176,9 @@ func TestRolloutShowsItsProgressWhileItRuns(t *testing.T) {
 	if strings.Contains(m.render(), "half a li") {
 		t.Fatal("a line still being written is shown")
 	}
-	head := strings.SplitN(m.render(), "\n", 2)[0]
+	head := statusLine(m)
 	if !strings.Contains(head, "Commit 1/3: demo-stack") {
-		t.Fatalf("the header does not name the work: %q", head)
+		t.Fatalf("the status bar does not name the work: %q", head)
 	}
 	// Closed, the work runs on: the key of the commit and the list of the work lead back to it.
 	send(m, "esc")

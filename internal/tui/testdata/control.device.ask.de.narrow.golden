@@ -1,4 +1,4 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
   ╔═ Gerät den Hosts vorschlagen ════════════════ × ═╗e 
   ║ ⚠ Das Gerät laptop mit der Rolle lesen           ║SC
@@ -44,7 +44,7 @@
   ║   --output json --role=read --confirm            ║  
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │  Dieser Host stellt jedem Host der Liste alle 5  
-     │  Minuten per SSH nur feste Lesefragen und ändert 
+  ╚══════════════════════════════════════════════════╝t 
   »  │  von sich aus nichts.                            
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

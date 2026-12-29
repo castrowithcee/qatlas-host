@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard • back                                   actions • help 
+  ◉  │ choose  discard  back                                  ↯ actions  ⍰ help 
   ◎  │  Adopt a foreign project                                                 
   ▣  │                                                                          
-  ◈  │               ╔════════════════════════════════════════════════════════╗ 
-  ◷  │> Take over as ║ a source of its own                                  ▾ ║ 
-  ▦  │               ╚════════════════════════════════════════════════════════╝ 
-  ◌  │               ╔═════════════════════════════════════════════╗t exists,   
- [▤] │               ║ > a source of its own                       ║            
-  ⚙  │               ║   moved into the source /srv/stacks-example ║            
-     │               ╚═════════════════════════════════════════════╝            
-     │                                                                          
-     │                                                                          
+  ◈  │Take over as                                                              
+  ◷  │ a source of its own                                                   ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │╔═════════════════════════════════════════════╗t exists, where the        
+ [▤] │║ > a source of its own                       ║                           
+  ⚙  │║   moved into the source /srv/stacks-example ║                           
+     │╚═════════════════════════════════════════════╝                           
      │                                                                          
      │                                                                          
      │                                                                          
@@ -38,3 +36,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

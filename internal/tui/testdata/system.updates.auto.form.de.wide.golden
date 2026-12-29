@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  Automatische Updates                                                                       
         Benutzer          │                                                                                             
         Gruppen           │Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim Übernehmen bleibt der     
@@ -9,15 +9,15 @@
         Änderungen        │eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer apt-daily-upgrade.timer ist      
         Protokoll         │active.                                                                                      
        [Updates]          │                                                                                             
-        Leitstellen       │                              ╔════════════════════════════════════════════════════════════╗ 
-        Dienste           │> Installieren                ║ nur Sicherheitsupdates                                   ▾ ║ 
-        Profile           │                              ╚════════════════════════════════════════════════════════════╝ 
-  ▸ ▣ Sicherheit          │                              Sicherheitsupdates schließen bekannte Lücken und ändern        
-  ▸ ◈ Backups             │                              selten, wie sich Software verhält. Alle Updates bringen auch   
-  ▸ ◷ Überwachung         │                              neue Versionen.                                                
-  ▸ ▦ Software            │                              ╭────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Netzwerk            │  Host von selbst neu starten │ nein                                                     ▾ │ 
-  ▸ ▤ Deployment          │                              ╰────────────────────────────────────────────────────────────╯ 
+        Leitstellen       │Installieren                                                                                 
+        Dienste           │ nur Sicherheitsupdates                                                                   ▾  
+        Profile           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▣ Sicherheit          │Sicherheitsupdates schließen bekannte Lücken und ändern selten, wie sich Software verhält.   
+  ▸ ◈ Backups             │Alle Updates bringen auch neue Versionen.                                                    
+  ▸ ◷ Überwachung         │Host von selbst neu starten                                                                  
+  ▸ ▦ Software            │ nein                                                                                     ▾  
+  ▸ ◌ Netzwerk            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

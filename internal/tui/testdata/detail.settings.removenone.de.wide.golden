@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -19,8 +19,8 @@
         Container         ││   Quelle example/app                                                                     │▐
         Vorschläge        ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▐
         Zugangsdaten      ││     Adds a dark theme.                                                                   │▐
-        Wartungsfenster   ││                                                                                          │▐
-        Benachrichtigung… ││     - faster start                                                                       │▐
+        Wartungsfenster   ││                                                                                          │▕
+        Benachrichtigung… ││     - faster start                                                                       │▕
         Webhooks          ││     - fixes the upload limit                                                             │▕
         Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▕
         Limits            ││   mehr unter https://example.invalid/app/releases                                        │▕
@@ -30,11 +30,11 @@
                           ││ DB_PASSWORD                                                                              │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Freigaben ────────────────────────────────────────╭─────────────────────────────────────╮▕
-                          ││ Eine Freigabe gilt für den Benutzer und für jeden A│ ● Der Stack demo-stack hat keine    │▕
-                          ││ arbeitet.                                          │   Einstellungen. Er ist schon nur   │▕
-                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktio│   Deploy. Es wurde nichts entfernt. │▕
-                          │╰────────────────────────────────────────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  « Einklappen            │╭─ Backups ──────────────────────────────────────────╰─────────────────────────────────────╯▕
+                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unt╭─────────────────────────────────────╮▕
+                          │╰────────────────────────────────────────────────────│ ● Der Stack demo-stack hat keine    │▕
+                          │╭─ Freigaben ────────────────────────────────────────│   Einstellungen. Er ist schon nur   │▕
+                          ││ Eine Freigabe gilt für den Benutzer und für jeden A│   Deploy. Es wurde nichts entfernt. │▕
+                          ││ arbeitet.                                          │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktio╰─────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

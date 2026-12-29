@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
   ◎  │  Update rules of a stack                                                 
   ▣  │                                                                          
   ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
   ◷  │  they are.                                                               
   ▦  │                                                                          
-  ◌  │                          ╔═════════════════════════════════════════════╗▐
- [▤] │ > Mode                   ║ manual                                    ▾ ║▐
-  ⚙  │                          ╚═════════════════════════════════════════════╝▐
-     │                          automatic updates in the maintenance window,   ▐
-     │                          manual only on request                         ▐
-     │                          ╭─────────────────────────────────────────────╮▐
-     │   Ceiling                │ minor                                     ▾ │▕
-     │                          ╰─────────────────────────────────────────────╯▕
-     │                          ╭─────────────────────────────────────────────╮▕
-     │   Major jump             │ stepwise                                  ▾ │▕
-     │                          ╰─────────────────────────────────────────────╯▕
-     │                          ╭─────────────────────────────────────────────╮▕
-     │   Observation (minutes)  │ 60                                          │▕
-     │                          ╰─────────────────────────────────────────────╯▕
+  ◌  │ Mode                                                                    ▐
+ [▤] │ manual                                                                ▾ ▐
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ automatic updates in the maintenance window, manual only on request     ▐
+     │ Ceiling                                                                 ▕
+     │ minor                                                                 ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │ Major jump                                                              ▕
+     │ stepwise                                                              ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

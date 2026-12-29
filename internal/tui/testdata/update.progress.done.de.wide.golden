@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                           ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Suchen • Log • mitlaufen • Zeilen umbrechen • Zeitstempel • schließen      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ⌕ Suchen  Log  ► mitlaufen  ≣ Zeilen umbrechen  Zeitstempel  schließen  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Update von 2 Stacks                                         beendet: 2 ok, 0 fehlgeschlagen
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  demo-stack  ok                                                                             
@@ -14,13 +14,13 @@
         Container         │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                 
         Vorschläge        │                                                                                             
         Zugangsdaten      │  Log des Laufs 20261031T100000Z-demo-stack                                                  
-        Wartungsfenster   │  step   run demo-stack at 0123456789ab (update APP_VERSION 1.4.2 -> 1.5.0)                  
-        Benachrichtigung… │  step   data-dirs                                                                           
-        Webhooks          │  step   backup                                                                              
-        Backups           │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                          
-        Limits            │  step   pull                                                                                
-  ▸ ⚙ Einstellungen       │  info   pulling example/app:1.5.0                                                           
-                          │  info   half a line                                                                         
-                          │  step   up                                                                                  
-                          │  result succeeded                                                                           
-  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 1-9 von 9
+        Wartungsfenster   │  step   backup                                                                             ▕
+        Benachrichtigung… │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                         ▕
+        Webhooks          │  step   pull                                                                               ▐
+        Backups           │  info   pulling example/app:1.5.0                                                          ▐
+        Limits            │  info   half a line                                                                        ▐
+  ▸ ⚙ Einstellungen       │  step   up                                                                                 ▐
+                          │  result succeeded                                                                          ▐
+  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 3-9 von 9
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │  Grenzen für neue Stacks                                                                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
-  ▸ ◷ Überwachung         │s╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Die Grenzen für neue Stacks ändern?                        ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║──────────────────────────╮ 
-  ▾ ▤ Deployment          │●║ Danach starten 300 Stacks.                                   ║              vorher: 256 │ 
-        Stacks            │ ║ Stacks insgesamt: 256 -> 400                                 ║──────────────────────────╯ 
-        Änderungen        │ ║ Neue Stacks auf einmal: 10 -> 300                            ║══════════════════════════╗ 
-        Läufe             │●║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║               vorher: 10 ║ 
-        Container         │ ║   --yes --output json                                        ║══════════════════════════╝ 
-        Vorschläge        │ ║                                                              ║angehaltenen, 1 bis 2000,   
-        Zugangsdaten      │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-        Wartungsfenster   │ ╚══════════════════════════════════════════════════════════════╝                            
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-       [Limits]           │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Grenzen für neue Stacks                                                                    
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
+  ▸ ◷ Überwachung        ▐│s╔═ Grenzen ändern ═════════════════════════════════════════ × ═╗                            
+  ▸ ▦ Software           ▐│ ║ ⚠ Die Grenzen für neue Stacks ändern?                        ║                            
+  ▸ ◌ Netzwerk           ▐│●║                                                              ║                            
+  ▾ ▤ Deployment         ▐│ ║ Danach starten 300 Stacks.                                   ║               vorher: 256  
+        Stacks           ▐│─║ Stacks insgesamt: 256 -> 400                                 ║─────────────────────────── 
+        Änderungen       ▐│●║ Neue Stacks auf einmal: 10 -> 300                            ║                            
+        Läufe            ▐│ ║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║                vorher: 10  
+        Container        ▐│━║   --yes --output json                                        ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Vorschläge       ▐│ ║                                                              ║ Voreinstellung 10          
+        Zugangsdaten     ▐│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+       [Limits]          ▕│                                                                                             
   « Einklappen            │● 2 ungespeicherte Änderungen                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

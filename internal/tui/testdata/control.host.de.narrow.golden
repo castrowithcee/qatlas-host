@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe • Weg • Zurück           Aktionen • Hilfe 
+  ◉  │ Gruppe  Weg  Zurück          ↯ Aktionen  ⍰ Hilfe 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ Zustand ─────────────────────────────────────╮▐
@@ -26,9 +26,9 @@
      │╭─ Alarme: Speicher voll, letzte 24 h ──────────╮▐
      ││ 2026-10-28 03:40:00  worker                   │▐
      ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Stacks ──────────────────────────────────────╮▐
-     ││ Dieser Host meldet seine Stacks nicht.        │▐
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Stacks ──────────────────────────────────────╮▕
+     ││ Dieser Host meldet seine Stacks nicht.        │▕
      ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
      ││ sehen.                                        │▕
      │╰───────────────────────────────────────────────╯▕
@@ -39,6 +39,6 @@
      ││ Zuletzt genutzter Weg                   -     │▕
      ││ Typ des Host-Keys                       ssh-… │▕
      ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
-     ││ Rolle                                   lesen │▕
-     ││ Gekoppelt seit                          2026… │▕
-  »  ││ Gruppe                                  -     │▕
+  »  ││ Rolle                                   lesen │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

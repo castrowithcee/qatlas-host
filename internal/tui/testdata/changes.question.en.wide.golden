@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                             ⠋ Run web-shop 19:00:30  ● uncommitted
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
-  ▸ ◎ Host                │  ⚠ Commit 4 changes one after the other and roll each out?                                 ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  Each entry gets a commit of its own, which is pushed where the folder has a remote. The   ▐
-  ▸ ◷ Monitoring          │  next one starts when its run has ended. A stack that fails is taken back and the rest goes▐
-  ▸ ▦ Software            │  on. After a push that fails the rest of that folder does not start. An entry that changed ▐
-  ▸ ◌ Network             │  meanwhile is left out.                                                                    ▐
-  ▾ ▤ Deployment          │                                                                                            ▐
-        Stacks            │  demo-stack  /srv/stacks-example                                                           ▐
-       [Changes]          │    demo-stack/.env  modified                                                               ▐
-        Runs              │    demo-stack/compose.yaml  modified                                                       ▐
-        Containers        │                                                                                            ▐
-        Proposals         │  mail-relay  /srv/stacks-example                                                           ▐
-        Credentials       │    mail-relay/.env  modified                                                               ▐
-        Maintenance wind… │                                                                                            ▐
-        Notifications     │  shop, shop-worker  /srv/stacks-example                                                    ▐
-        Webhooks          │    shared/app.env  modified                                                                ▐
-        Backups           │                                                                                            ▕
-        Limits            │  Other files  /srv/stacks-example                                                          ▕
-  ▸ ⚙ Settings            │    README.md  modified                                                                     ▕
-                          │                                                                                            ▕
-  « Collapse              │    $ sudo qhost source rollout --yes --output json --progress json --                      ▕
+  ▸ ◉ Overview           ▐│ ⊗ cancel  yes, do it                                                      ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  ⚠ Commit 4 changes one after the other and roll each out?                                 ▐
+  ▸ ▣ Security           ▐│                                                                                            ▐
+  ▸ ◈ Backups            ▐│  Each entry gets a commit of its own, which is pushed where the folder has a remote. The   ▐
+  ▸ ◷ Monitoring         ▐│  next one starts when its run has ended. A stack that fails is taken back and the rest goes▐
+  ▸ ▦ Software           ▐│  on. After a push that fails the rest of that folder does not start. An entry that changed ▐
+  ▸ ◌ Network            ▐│  meanwhile is left out.                                                                    ▐
+  ▾ ▤ Deployment         ▐│                                                                                            ▐
+        Stacks           ▐│  demo-stack  /srv/stacks-example                                                           ▐
+       [Changes]         ▐│    demo-stack/.env  modified                                                               ▐
+        Runs             ▐│    demo-stack/compose.yaml  modified                                                       ▐
+        Containers       ▐│                                                                                            ▐
+        Proposals        ▐│  mail-relay  /srv/stacks-example                                                           ▐
+        Credentials      ▐│    mail-relay/.env  modified                                                               ▐
+        Maintenance wind…▐│                                                                                            ▕
+        Notifications    ▐│  shop, shop-worker  /srv/stacks-example                                                    ▕
+        Webhooks         ▐│    shared/app.env  modified                                                                ▕
+        Backups          ▐│                                                                                            ▕
+        Limits           ▕│  Other files  /srv/stacks-example                                                          ▕
+  « Collapse              │    README.md  modified                                                                     ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                  ⠋ Run web-shop 19:00:30  ● uncommitted

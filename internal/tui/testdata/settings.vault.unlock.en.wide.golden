@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Open the vault                                                                             
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                             ╭─────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Open with                  │ recovery key                                              ▾ │ 
-  ▸ ▦ Software            │                             ╰─────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                             ╔═════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Passphrase or recovery key ║ ••••••••••••••••••••••••_                                   ║ 
-  ▾ ⚙ Settings            │                             ╚═════════════════════════════════════════════════════════════╝ 
-        General           │                             hidden, pasted here and never stored on the server              
+  ▸ ◈ Backups             │Open with                                                                                    
+  ▸ ◷ Monitoring          │ recovery key                                                                             ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Passphrase or recovery key                                                                   
+  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
+  ▾ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        General           │hidden, pasted here and never stored on the server                                           
         Schedule          │                                                                                             
        [Host channels]    │                                                                                             
         Storage           │                                                                                             
@@ -19,6 +19,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

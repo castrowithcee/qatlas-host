@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • update • back               actions • help 
+  ◉  │ log  ⇩ update  back            ↯ actions  ⍰ help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode      automatic                            ▐
@@ -46,9 +46,9 @@
      │╭─ Backups ─────────────────────────────────────╮▐
      ││ 20261030T140100Z-0123abcd                     │▐
      ││   10-30 14:01  12.0 MiB                       │▐
-     ││ 20261023T031000Z-4567cdef                     │▐
-     ││   10-23 03:10  11.0 MiB                       │▐
-     ││ 20261016T031000Z-89abcdef                     │▐
+     ││ 20261023T031000Z-4567cdef                     │▕
+     ││   10-23 03:10  11.0 MiB                       │▕
+     ││ 20261016T031000Z-89abcdef                     │▕
      ││   0 B  incomplete                             │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Last runs ───────────────────────────────────╮▕
@@ -59,6 +59,6 @@
      ││   compose pull failed: registry unreachable   │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Functions ───────────────────────────────────╮▕
-     ││ Deploy  works                                 │▕
-     ││   Compose starts the stack from compose.yaml  │▕
-  »  ││ Update  works, automatic                      │▕
+  »  ││ Deploy  works                                 │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
   ╔═ stop ═══════════════════════════════════════ × ═╗─ 
   ║ ⚠ Stop demo-stack and keep it stopped until it   ║… 
@@ -15,6 +15,6 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

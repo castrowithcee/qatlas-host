@@ -327,7 +327,7 @@ func TestGeneralTakesTheCommonFieldsOfTheKit(t *testing.T) {
 			t.Errorf("the page lacks the field %s", f.ID)
 		}
 	}
-	if len(common) != 11 || len(values) <= len(common) {
+	if len(common) != 12 || len(values) <= len(common) {
 		t.Errorf("%d common fields of %d", len(common), len(values))
 	}
 }

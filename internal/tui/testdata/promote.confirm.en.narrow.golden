@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ╔═ Take over versions ═════════════════════════ × ═╗ ▐
   ║ ⚠ Set the image versions of demo-stack to those  ║ ▐
   ║   mail-relay runs?                               ║ ▐
   ║                                                  ║ ▐
   ║ The stack is stopped, backed up if it has backup ║ ▐
-  ║ rules, its .env gets the new versions in one     ║ ▐
+  ║ rules, its .env gets the new versions in one     ║ ▕
  [║ commit, which is pushed, and the stack starts    ║╮▕
   ║ and is checked. A failing run is rolled back.    ║│▕
   ║ Only the images both stacks run are set.         ║│▕
@@ -19,6 +19,6 @@
   ║                       > cancel <  [ yes, do it ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
      ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
-     ││     Adds a dark theme.                        │▕
-     ││                                               │▕
-  »  ││     - faster start                            │▕
+  »  ││     Adds a dark theme.                        │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

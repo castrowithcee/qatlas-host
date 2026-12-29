@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe • Weg • Menü • Neu laden • Beenden • Zurück                         Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Gruppe  Weg  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                       ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││   ▾ ⚠ Diese Leitstelle wartet auf die Zulassung.                                          │
   ▸ ◈ Backups             ││     Dieser Host kam mit der Liste einer anderen Leitstelle und hat diese noch nicht       │
@@ -29,6 +29,6 @@
                           ││ Gruppe                                  -                                                │ 
                           ││ Fingerabdruck des Host-Keys                                                              │ 
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

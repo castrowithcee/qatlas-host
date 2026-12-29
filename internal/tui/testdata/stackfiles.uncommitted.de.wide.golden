@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                            ⠋ Lauf web-shop 0:42  ● nicht committet
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ hinzufügen • jetzt abrufen • Deploy-Schlüssel • lösen • Details • Suchen • Aktionen • Hilfe 
-  ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◷ Überwachung         │> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  nicht committet     
-  ▸ ▦ Software            │      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ◌ Netzwerk            │      [ ] mail-relay               3.1          aktuell        offen     keine               
-  ▾ ▤ Deployment          │      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-       [Stacks]           │      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Änderungen        │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Läufe             │      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
-        Backups           ││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
-        Limits            ││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
-  ▸ ⚙ Einstellungen       ││ Dieser Ordner hat nicht committete Änderungen: Updates lassen ihn aus, bis sie committet  │
-                          ││ oder verworfen sind.                                                                      │
+  ▸ ◉ Übersicht          ▐│ + hinzufügen  ⇩ jetzt abrufen  ✐ Deploy-Schlüssel  lösen  Details       ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ◷ Überwachung        ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  nicht committet     
+  ▸ ▦ Software           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▸ ◌ Netzwerk           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+  ▾ ▤ Deployment         ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+       [Stacks]          ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Änderungen       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Läufe            ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
+        Benachrichtigung…▐││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
+        Webhooks         ▐││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
+        Backups          ▐││ Dieser Ordner hat nicht committete Änderungen: Updates lassen ihn aus, bis sie committet  │
+        Limits           ▕││ oder verworfen sind.                                                                      │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                 ⠋ Lauf web-shop 0:42  ● nicht committet

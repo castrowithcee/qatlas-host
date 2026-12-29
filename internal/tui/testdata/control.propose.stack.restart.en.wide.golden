@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Propose to restart a stack                                                                 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Proposes to restart all containers of a stack. Nothing happens on the host until an          
   ▸ ◷ Monitoring          │administrator there approves the proposal.                                                   
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Stack             ║ shop, failing                                                      ▾ ║ 
-    ⌖[Control]            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Settings            │                    Stacks the host reported, with their engine when it is not the system    
-                          │                    one.                                                                     
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Reason (optional) │ empty                                                                │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ◌ Network             │Stack                                                                                        
+  ▸ ▤ Deployment          │ shop, failing                                                                            ▾  
+    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Settings            │Stacks the host reported, with their engine when it is not the system one.                   
+                          │Reason (optional)                                                                            
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

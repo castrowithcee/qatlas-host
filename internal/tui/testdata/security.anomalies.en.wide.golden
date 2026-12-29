@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ mark known • automatic reaction • search • menu • reload • quit • back       actions • help 
+  ▸ ◉ Overview            │ mark known  ✐ automatic reaction  ⌕ search  menu  ⇄ reload  ✕ quit  back  ↯ actions  ⍰ help 
   ▸ ◎ Host                │  TIME              WHAT HAPPENED           USER   FROM OR DETAIL           KNOWN PLACE      
   ▾ ▣ Security            │  ─────────────────────────────────────────────────────────────────────────────────────      
         Assessment        │> 2026-10-30 09:05  many failed logins             203.0.113.9 12 attempts  no               
@@ -30,11 +30,11 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  Automatic reaction: off.                                                                   
                           │                                                                                             
                           │  many failed logins: 203.0.113.9 12 attempts                                                
                           │                                                                                             
                           │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
   « Collapse              │  cron jobs every few minutes and compares the program files once a day.                     
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

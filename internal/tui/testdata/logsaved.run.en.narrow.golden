@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3   Runs      ⠋ Run web-shop 3:00:00
+◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │ save log • search • back          actions • help 
+  ◉  │ save log  ⌕ search  back       ↯ actions  ⍰ help 
   ◎  │  demo-stack  succeeded  20261030T140200Z-0000000c
-  ▣  │  step check                                      
-  ◈  │  info compose file is valid                      
-  ◷  │  step backup                                     
-  ▦  │  info backup 20261030T140100Z-0123abcd, 12.0 MiB 
-  ◌  │  step ╭────────────────────────────────────────╮ 
- [▤] │  info │ ✓ Log saved to /home/demo/qhost/qhost- │ 
-  ⚙  │  info │   run-20261030T140200Z-0000000c-       │ 
-     │  step │   20261030-180000.log                  │ 
-     │  info │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  ▣  │  step backup                                    ▕
+  ◈  │  info backup 20261030T140100Z-0123abcd, 12.0 MiB▕
+  ◷  │  step ╭────────────────────────────────────────╮▐
+  ▦  │  info │ ✓ Log saved to /home/demo/qhost/qhost- │▐
+  ◌  │  info │   run-20261030T140200Z-0000000c-       │▐
+ [▤] │  step │   20261030-180000.log                  │▐
+  ⚙  │  info │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
   »  │[ follo╰────────────────────────────────────────╯9
+─────┴──────────────────────────────────────────────────
+                                  ⠋ Run web-shop 3:00:00

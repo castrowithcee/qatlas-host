@@ -1,6 +1,6 @@
-◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗hop 0:42
+◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Set up automatic updates: security updates only, with a    ║────────
-  ◉  │  ║   restart when an update needs one?                          ║ • help 
+  ◉  │  ║   restart when an update needs one?                          ║ ⍰ help 
  [◎] │╭─║                                                              ║───────╮
   ▣  ││ ║ The restart stops all services and all stacks of this host.  ║       │
   ◈  ││ ║ A late update run can hit the window of the deployment while ║old    │
@@ -19,6 +19,6 @@
      │  ║ The package unattended-upgrades is not installed. It is     ▕║        
      │  ║ installed now, from the package sources of this host.       ▕║        
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
-     │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+  »  │  ║                                                              ║        
+─────┴──║                               > cancel <  [!yes, with sudo ] ║────────
+        ╚══════════════════════════════════════════════════════════════╝hop 0:42

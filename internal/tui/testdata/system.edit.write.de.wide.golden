@@ -1,12 +1,12 @@
-[90m◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42[m
+[90m◆ Qatlas Host  v1.2.3                                                                                                   [m
 [90m──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe [m
+[90m  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe [m
 [90m  ▾ ◎ Host                │  Wurzel / srv / media                                                                       [m
-[90m        Benutzer          │/ motd.txt                                                                                   [m
-[90m        Gruppen           │  NAME      GRÖßE  GEÄNDERT          RECHTE     BESITZER                                     [m
-[90m        Ordner            │  ──────────────────────────────────────────────────────                                     [m
-[90m        Vorschläge        │> motd.txt    9 B  2026-11-02 09:00  rw-r--r--  ada                                          [m
-[90m        Änderungen        │                                                                                             [m
+[90m        Benutzer          │ ⌕ motd.txt                                                                                  [m
+[90m        Gruppen           │─────────────────────────────────────────────────────────────────────────────────────────────[m
+[90m        Ordner            │  NAME      GRÖßE  GEÄNDERT          RECHTE     BESITZER                                     [m
+[90m        Vorschläge        │  ──────────────────────────────────────────────────────                                     [m
+[90m        Änderungen        │> motd.txt    9 B  2026-11-02 09:00  rw-r--r--  ada                                          [m
 [90m        Protokoll         │                                                                                             [m
 [90m        Updates           │                                                                                             [m
 [90m        Leitstellen       │                                                                                             [m
@@ -35,6 +35,6 @@
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
 [90m  « Einklappen            │                                                                                             [m
+[90m──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────[m
+[90m                                                                                                    ⠋ Lauf web-shop 0:42[m

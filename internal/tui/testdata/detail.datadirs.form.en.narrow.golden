@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                        ↯ actions  ⍰ help 
   ◎  │  Create data directories                         
   ▣  │                                                  
   ◈  │  Missing below /srv/stacks/demo-stack:           
   ◷  │    data/db                                       
   ▦  │    data/files                                    
   ◌  │                                                  
- [▤] │        ╔═══════════════════════════════════════╗ 
-  ⚙  │> Owner ║ 1000:1000_                            ║ 
-     │        ╚═══════════════════════════════════════╝ 
-     │        UID:GID of the user the container runs    
-     │        as, for example 1000:1000                 
-     │        ╭───────────────────────────────────────╮ 
-     │  Mode  │ 0750                                  │ 
-     │        ╰───────────────────────────────────────╯ 
-     │                                                  
-     │                                                  
+ [▤] │Owner                                             
+  ⚙  │ 1000:1000_                                       
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │UID:GID of the user the container runs as, for    
+     │example 1000:1000                                 
+     │Mode                                              
+     │ 0750                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

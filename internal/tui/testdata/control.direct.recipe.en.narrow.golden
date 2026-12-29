@@ -1,25 +1,23 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                ↯ actions  ⍰ help 
   ◎  │  Install or set up a recipe                      
   ▣  │                                                  
   ◈  │Installs a software recipe or sets up the one on  
   ◷  │the host. Recipes marked as direct run without an 
   ▦  │approval, every other one becomes a proposal.     
   ◌  │                                                  
-  ▤  │                   ╔════════════════════════════╗ 
- [⌖] │> Recipe           ║ borg (direct)            ▾ ║ 
-  ⚙  │                   ╚════════════════════════════╝ 
-     │                   Only recipes that can be       
-     │                   installed or set up from here  
-     │                   are offered.                   
-     │                   ╭────────────────────────────╮ 
-     │  Action           │ install                  ▾ │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Reason           │ empty                      │ 
-     │  (optional)       │                            │ 
-     │                   ╰────────────────────────────╯ 
+  ▤  │Recipe                                            
+ [⌖] │ borg (direct)                                 ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Only recipes that can be installed or set up from 
+     │here are offered.                                 
+     │Action                                            
+     │ install                                       ▾  
+     │───────────────────────────────────────────────── 
+     │Reason (optional)                                 
+     │ empty                                            
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -42,3 +40,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

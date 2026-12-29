@@ -92,7 +92,7 @@ func deployModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows 
 	m, err := newModel(config{ctx: context.Background(), backend: b, deploy: d, lang: lang, theme: kittui.ThemeTerminal,
 		profile: kittui.ProfileNone, charset: kittui.CharsetUnicode, start: areaDeployment, loc: time.UTC,
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaDeployment), Icons: uiprefs.IconsUnicode,
-			Language: uiprefs.LanguageEnglish, MouseEnabled: true}, accounts: testAccounts(false)})
+			Language: uiprefs.LanguageEnglish, StatusBar: true, MouseEnabled: true}, accounts: testAccounts(false)})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • ja, mit sudo • markieren • nächste Änderung                    Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ abbrechen  ja, mit sudo  markieren  nächste Änderung                  ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  ⚠ Das Profil der Control station office der Ebene Rolle zuweisen und die angehakten       ▐
         Benutzer          │    Änderungen ausführen?                                                                   ▐
         Gruppen           │                                                                                            ▐
@@ -13,8 +13,8 @@
         Dienste           │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                   ▐
         Profile           │    > format: 1                                                                             ▐
   ▸ ▣ Sicherheit          │    > # web hosts                                                                           ▐
-  ▸ ◈ Backups             │    > ssh:                                                                                  ▐
-  ▸ ◷ Überwachung         │    >   harden: true                                                                        ▐
+  ▸ ◈ Backups             │    > ssh:                                                                                  ▕
+  ▸ ◷ Überwachung         │    >   harden: true                                                                        ▕
   ▸ ▦ Software            │    >   port: 40222                                                                         ▕
   ▸ ◌ Netzwerk            │    > firewall:                                                                             ▕
   ▸ ▤ Deployment          │    >   ports: []                                                                           ▕
@@ -35,6 +35,6 @@
                           │      Der Host weicht ab: Offen, aber nicht im Profil, von Hand zu schließen: 3000:3010/tcp.▕
                           │    updates, aus der Ebene Grundlage: {"automatic":true}                                    ▕
                           │      Der Host weicht ab: automatische Updates sind aus.                                    ▕
-                          │                                                                                            ▕
-                          │  Zuweisen, immer zuerst                                                                    ▕
-  « Einklappen            │    Assign the profile to the layer role.                                                   ▕
+  « Einklappen            │                                                                                            ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

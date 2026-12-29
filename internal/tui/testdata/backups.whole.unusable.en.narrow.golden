@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard progress • menu • reload • quit • back            actions • help 
+  ◉  │ discard progress  menu  ⇄ reload  ✕ quit  back         ↯ actions  ⍰ help 
   ◎  │  The noted progress of the restore cannot be used.                       
   ▣  │                                                                          
  [◈] │  Qatlas Host reported: the progress of the guided restore cannot be used:
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

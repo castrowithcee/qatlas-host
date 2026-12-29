@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  Stack-Ordner hinzufügen                                                                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> Ordner ║ /srv/ex_                                                                        ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │         > ● /srv/example/blog/                                                              
-  ▾ ▤ Deployment          │           ● /srv/example/wiki/                                                              
-       [Stacks]           │         absoluter Pfad. Er wird nur geprüft, vor den Fragen ändert sich nichts              
-        Änderungen        │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
-        Läufe             │  Stacks │ starten                                                                       ▾ │ 
-        Container         │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Stack-Ordner hinzufügen                                                                    
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Ordner                                                                                       
+  ▸ ◷ Überwachung        ▐│ /srv/ex_                                                                                    
+  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk           ▐│> ● /srv/example/blog/                                                                       
+  ▾ ▤ Deployment         ▐│  ● /srv/example/wiki/                                                                       
+       [Stacks]          ▐│absoluter Pfad. Er wird nur geprüft, vor den Fragen ändert sich nichts                       
+        Änderungen       ▐│Stacks                                                                                       
+        Läufe            ▐│ starten                                                                                  ▾  
+        Container        ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

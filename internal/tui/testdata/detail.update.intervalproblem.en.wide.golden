@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Update rules of a stack                                                                    
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮▕
-  ▸ ◌ Network             │   Major jump             │ direct                                                       ▾ │▕
-  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯▕
-        Stacks            │                          ╭────────────────────────────────────────────────────────────────╮▕
-          Overview        │   Observation (minutes)  │ 15                                                             │▕
-         [Update rules]   │                          ╰────────────────────────────────────────────────────────────────╯▐
-          Backup          │                          ╭────────────────────────────────────────────────────────────────╮▐
-          Compose         │   Run time limit         │ 30m                                                            │▐
-          Check           │                          ╰────────────────────────────────────────────────────────────────╯▐
-        Changes           │                          ╭────────────────────────────────────────────────────────────────╮▐
-        Runs              │   Trigger                │ Polling                                                      ▾ │▐
-        Containers        │                          ╰────────────────────────────────────────────────────────────────╯▐
-        Proposals         │                          ╔════════════════════════════════════════════════════════════════╗▐
-        Credentials       │●> Interval (seconds)     ║ 29_                                                    was: 45 ║▐
-        Maintenance wind… │                          ╚════════════════════════════════════════════════════════════════╝▐
-        Notifications     │                          between two polls, 30 to 86400. Used with Polling only, ignored   ▐
-        Webhooks          │                          otherwise                                                         ▐
-        Backups           │                          [!] The interval is a whole number of seconds from 30 to 86400.   ▐
-        Limits            │                          Correct the field.                                                ▐
-  ▸ ⚙ Settings            │                          ╭────────────────────────────────────────────────────────────────╮▐
-                          │   Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                     │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▐
-                          │   Changelog repositories │ APP_VERSION → example/app                                      │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▐
-                          │   Release lines          │ APP_VERSION → minor                                            │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
-                          │                          ╭────────────────────────────────────────────────────────────────╮▐
-                          │   Promote source         │ mail-relay                                                     │▐
-                          │                          ╰────────────────────────────────────────────────────────────────╯▐
+  ▸ ▦ Software            │ Major jump                                                                                 ▕
+  ▸ ◌ Network             │ direct                                                                                   ▾ ▕
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+        Stacks            │ Observation (minutes)                                                                      ▕
+          Overview        │ 15                                                                                         ▕
+         [Update rules]   │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Backup          │ Run time limit                                                                             ▐
+          Compose         │ 30m                                                                                        ▐
+          Check           │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Changes           │ Trigger                                                                                    ▐
+        Runs              │ Polling                                                                                  ▾ ▐
+        Containers        │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Proposals         │●Interval (seconds)                                                                         ▐
+        Credentials       │ 29_                                                                                was: 45 ▐
+        Maintenance wind… │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Notifications     │ between two polls, 30 to 86400. Used with Polling only, ignored otherwise                  ▐
+        Webhooks          │ [!] The interval is a whole number of seconds from 30 to 86400. Correct the field.         ▐
+        Backups           │ Tag filters                                                                                ▐
+        Limits            │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
+  ▸ ⚙ Settings            │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Changelog repositories                                                                     ▐
+                          │ APP_VERSION → example/app                                                                  ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Release lines                                                                              ▐
+                          │ APP_VERSION → minor                                                                        ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Promote source                                                                             ▐
+                          │ mail-relay                                                                                 ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

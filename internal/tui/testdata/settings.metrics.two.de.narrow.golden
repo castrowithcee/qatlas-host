@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
-  ◎  │                          ╭─────────────────────────────────────────────╮▕
-  ▣  │   Minuten behalten       │ 7d                                          │▕
-  ◈  │                          ╰─────────────────────────────────────────────╯▕
-  ◷  │                          ╭─────────────────────────────────────────────╮▕
-  ▦  │   Stunden behalten       │ 365d                                        │▕
-  ◌  │                          ╰─────────────────────────────────────────────╯▕
+  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
+  ◎  │ Minuten behalten                                                        ▕
+  ▣  │ 7d                                                                      ▕
+  ◈  │─────────────────────────────────────────────────────────────────────────▕
+  ◷  │ Stunden behalten                                                        ▕
+  ▦  │ 365d                                                                    ▕
+  ◌  │─────────────────────────────────────────────────────────────────────────▕
   ▤  │Container-Metriken                                                       ▕
- [⚙] │                            ╔═══════════════════════════════════════════╗▕
-     │ > Container-Metriken       ║ 90d_                                      ║▐
-     │   behalten (system)        ║                                           ║▐
-     │                            ╚═══════════════════════════════════════════╝▐
-     │                            Stundenwerte von CPU, Speicher und Prozessen ▐
-     │                            je Container, 7d bis 1825d, etwa 90d.        ▐
-     │                            Minutenwerte bleiben immer 48 Stunden        ▐
-     │                            ╭───────────────────────────────────────────╮▐
-     │   Container-Metriken       │ 30d                                       │▐
-     │   behalten                 │                                           │▐
-     │   (rootless:alice)         │                                           │▐
-     │                            ╰───────────────────────────────────────────╯▐
+ [⚙] │ Container-Metriken behalten (system)                                    ▕
+     │ 90d_                                                                    ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ Stundenwerte von CPU, Speicher und Prozessen je Container, 7d bis 1825d,▐
+     │ etwa 90d. Minutenwerte bleiben immer 48 Stunden                         ▐
+     │ Container-Metriken behalten (rootless:alice)                            ▐
+     │ 30d                                                                     ▐
+     │─────────────────────────────────────────────────────────────────────────▐
+     │                                                                         ▐
+     │                                                                         ▐
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

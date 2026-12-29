@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                          ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: gescheitert  ● nicht committet
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ schließen • Änderungen zeigen                                              Aktionen • Hilfe 
-  ▸ ◎ Host                │  deploy beendet: 0 ok, 1 fehlgeschlagen                                                     
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  fehlgeschlagen                                                                 
-  ▸ ◷ Überwachung         │    der Dienst hat die Anfrage abgelehnt: the stack has local changes in the working copy    
-  ▸ ▦ Software            │    and is skipped                                                                           
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
-       [Stacks]           │                                                                                             
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ ⊗ schließen  Änderungen zeigen                                          ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  deploy beendet: 0 ok, 1 fehlgeschlagen                                                     
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  demo-stack  fehlgeschlagen                                                                 
+  ▸ ◷ Überwachung        ▐│    der Dienst hat die Anfrage abgelehnt: the stack has local changes in the working copy    
+  ▸ ▦ Software           ▐│    and is skipped                                                                           
+  ▸ ◌ Netzwerk           ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│                                                                                             
+       [Stacks]          ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                               ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: gescheitert  ● nicht committet

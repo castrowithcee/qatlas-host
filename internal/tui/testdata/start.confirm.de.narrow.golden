@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
   ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
   ╔═ start ══════════════════════════════════════ × ═╗─ 
   ║ ⚠ mail-relay starten (start)?                    ║… 
@@ -15,6 +15,6 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

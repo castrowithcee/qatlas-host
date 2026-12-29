@@ -1,15 +1,14 @@
-◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Suchen • Log • schließen        Aktionen • Hilfe 
+  ◉  │ ⌕ Suchen  Log  schließen     ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Committen und ausrollen                         
   ▣  │                                                  
   ◈  │  STACK        ERGEBNIS        BEGRÜNDUNG         
   ◷  │  ─────────────────────────────────────────────── 
-  ▦  │  demo-stack   erfolgreich                        
-  ◌  │> mail-relay   zurückgerollt   the container exi… 
- [▤] │  shop         nicht begonnen  changed since it … 
-  ⚙  │  shop-worker  nicht begonnen  changed since it … 
-     │╭─ mail-relay ─────────────────── zurückgerollt ─╮
+  ▦  │  demo-stack   erfolgreich                       ▐
+  ◌  │> mail-relay   zurückgerollt   the container exi…▐
+ [▤] │  shop         nicht begonnen  changed since it …▕
+  ⚙  │╭─ mail-relay ─────────────────── zurückgerollt ─╮
      ││ /srv/stacks-example                            │
      ││ Commit 222222222222                            │
      ││ Lauf 20261031T100100Z-mail-relay               │
@@ -20,5 +19,6 @@
      │  result rolled-back                              
      │                                                  
      │                                                  
-     │                                                  
   »  │[ mitlaufend ]  [ Suchen ]        Zeilen 1-2 von 2
+─────┴──────────────────────────────────────────────────
+      ⠋ 1 laufend  ● Committen 3 Änderungen: gescheitert

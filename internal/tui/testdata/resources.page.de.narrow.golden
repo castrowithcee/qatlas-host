@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Überwachung › Alarme                ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Überwachung › Alarme                                    
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ändern • Suchen • Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
+  ◉  │ ✐ ändern  ⌕ Suchen  Menü  ⇄ Neu laden  Zurück        ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb,
   ▣  │  wie unter Dauer steht.                                                  
   ◈  │                                                                          
@@ -14,11 +14,11 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │╭─ Plattenplatz ─────────────────────────────────────────────────────────╮
      ││ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine    │
      ││ volle Platte hindert Datenbanken und Container am Schreiben. Warnung   │
      ││ und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an  │
      ││ der Schwelle oder darüber blieb.                                       │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

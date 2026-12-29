@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel move • menu • reload • quit • back                                    actions • help 
+  ▸ ◉ Overview            │ ⊗ cancel move  menu  ⇄ reload  ✕ quit  back                               ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Move from web.example.org to spare.example.org                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  running, started 10-28 09:00, moved 1 of 3, open 2                                         
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

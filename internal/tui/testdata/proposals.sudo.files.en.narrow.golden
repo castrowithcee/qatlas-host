@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Proposals    ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ with a r… • cancel • yes, do it • actions • help 
+  ◉  │ with a remote  cancel  yes, do it  actions  help 
   ◎  │  ⚠ Why proposed: “The demo stacks live in this  ▐
   ▣  │    folder and should be deployed from it.”      ▐
   ◈  │    Approve proposal p-0005 and apply these      ▐
@@ -21,8 +21,8 @@
      │    first commit takes the listed files)         ▐
      │    owner: root, group: root, mode: 0755         ▐
      │    the service can write it: no                 ▐
-     │    permissions are set: no                      ▐
-     │                                                 ▐
+     │    permissions are set: no                      ▕
+     │                                                 ▕
      │  Files of the first commit (2)                  ▕
      │    demo/.env                                    ▕
      │    demo/compose.yaml                            ▕
@@ -35,6 +35,6 @@
      │    demo (folder demo)                           ▕
      │      works: deploy                              ▕
      │      does not work: backup                      ▕
-     │      warning secrets-env-not-ignored:           ▕
-     │      secrets.env is not listed in .gitignore    ▕
-  »  │      not resolvable: env_file                   ▕
+  »  │      warning secrets-env-not-ignored:           ▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

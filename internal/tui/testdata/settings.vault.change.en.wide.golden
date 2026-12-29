@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Change the vault                                                                           
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                        ╔══════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> Change                ║ strict on: only a person opens it                              ▾ ║ 
-  ▸ ▦ Software            │                        ╚══════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │                        every change asks for the passphrase. The passphrase and recovery    
-  ▸ ▤ Deployment          │                        key are not stored on the server                                     
-  ▾ ⚙ Settings            │                        ╭──────────────────────────────────────────────────────────────────╮ 
-        General           │  Passphrase            │ empty                                                            │ 
-        Schedule          │                        ╰──────────────────────────────────────────────────────────────────╯ 
-       [Host channels]    │                        ╭──────────────────────────────────────────────────────────────────╮ 
-        Storage           │  New passphrase        │ empty                                                            │ 
-        Areas             │                        ╰──────────────────────────────────────────────────────────────────╯ 
-                          │                        ╭──────────────────────────────────────────────────────────────────╮ 
-                          │  Repeat the passphrase │ empty                                                            │ 
-                          │                        ╰──────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◈ Backups             │Change                                                                                       
+  ▸ ◷ Monitoring          │ strict on: only a person opens it                                                        ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network             │every change asks for the passphrase. The passphrase and recovery key are not stored on the  
+  ▸ ▤ Deployment          │server                                                                                       
+  ▾ ⚙ Settings            │Passphrase                                                                                   
+        General           │ empty                                                                                       
+        Schedule          │──────────────────────────────────────────────────────────────────────────────────────────── 
+       [Host channels]    │New passphrase                                                                               
+        Storage           │ empty                                                                                       
+        Areas             │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Repeat the passphrase                                                                        
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

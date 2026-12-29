@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ edit • discard                                            actions • help 
+  ◉  │ edit  discard                                          ↯ actions  ⍰ help 
   ◎  │  Backup of a stack                                                       
   ▣  │                                                                          
   ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
   ◷  │  stay as they are.                                                       
   ▦  │                                                                          
-  ◌  │                          ╭─────────────────────────────────────────────╮▐
- [▤] │   Backups for this stack │ on                                        ▾ │▐
-  ⚙  │                          ╰─────────────────────────────────────────────╯▐
-     │                          ╔═════════════════════════════════════════════╗▐
-     │ > Data directories       ║ none                                        ║▐
-     │                          ╚═════════════════════════════════════════════╝▐
-     │                          folders below the stack folder that are saved  ▐
-     │                          [!] A backup needs at least one data directory,▕
-     │                          volume or command. Correct the field.          ▕
-     │                          ╭─────────────────────────────────────────────╮▕
-     │   Volumes                │ none in the compose files (named volumes of │▕
-     │                          │ the compose files. Space ticks)             │▕
-     │                          ╰─────────────────────────────────────────────╯▕
+  ◌  │ Data directories                                                        ▕
+ [▤] │ none                                                                    ▐
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ folders below the stack folder that are saved                           ▐
+     │ [!] A backup needs at least one data directory, volume or command.      ▐
+     │ Correct the field.                                                      ▐
+     │ Volumes                                                                 ▕
+     │ none in the compose files (named volumes of the compose files. Space    ▕
+     │ ticks)                                                                  ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
      │                                                                         ▕
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

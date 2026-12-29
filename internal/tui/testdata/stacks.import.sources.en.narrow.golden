@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                        ↯ actions  ⍰ help 
   ◎  │  Import a stack                                  
   ▣  │                                                  
   ◈  │A stack is set up here from the archive that      
@@ -9,25 +9,23 @@
   ◌  │import would do. Nothing is changed before you    
  [▤] │confirm.                                          
   ⚙  │                                                  
-     │             ╔══════════════════════════════════╗ 
-     │> File       ║ _                                ║ 
-     │             ╚══════════════════════════════════╝ 
-     │             Absolute path of the archive, a file 
-     │             that ends in .tar.age.               
-     │             ╭──────────────────────────────────╮ 
-     │  Passphrase │ empty                            │ 
-     │             ╰──────────────────────────────────╯ 
-     │             ╭──────────────────────────────────╮ 
-     │  Into       │ a new stack folder of its own  ▾ │ 
-     │             ╰──────────────────────────────────╯ 
-     │             ╭──────────────────────────────────╮ 
-     │  Folder     │ empty                            │ 
-     │             ╰──────────────────────────────────╯ 
-     │             ╭──────────────────────────────────╮ 
-     │  Engine     │ automatic (as the archive say… ▾ │ 
-     │             ╰──────────────────────────────────╯ 
-     │                                                  
-     │                                                  
+     │File                                              
+     │ _                                                
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Absolute path of the archive, a file that ends in 
+     │.tar.age.                                         
+     │Passphrase                                        
+     │ empty                                            
+     │───────────────────────────────────────────────── 
+     │Into                                              
+     │ a new stack folder of its own                 ▾  
+     │───────────────────────────────────────────────── 
+     │Folder                                            
+     │ empty                                            
+     │───────────────────────────────────────────────── 
+     │Engine                                            
+     │ automatic (as the archive says)               ▾  
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -38,3 +36,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

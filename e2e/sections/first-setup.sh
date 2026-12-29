@@ -526,15 +526,15 @@ EOF2
 	tui_send e
 	tui_wait 'Update rules of a stack' 10
 	# A stack without settings starts on the defaults: manual, ceiling minor. ctrl+s saves what its list sets; the mode automatic stands above manual.
-	tui_screen | grep -q 'Mode .*manual' || fail "the form of an unconfigured stack does not start on manual: $(tui_screen)"
+	tui_field_is Mode manual || fail "the form of an unconfigured stack does not start on manual: $(tui_screen)"
 	i=0
-	until tui_screen | grep -q 'Mode .*automatic'; do
+	until tui_field_is Mode automatic; do
 		i=$((i + 1))
 		[ "$i" -lt 4 ] || fail "the mode does not reach automatic: $(tui_screen)"
 		tui_prev_choice
 		sleep 0.3
 	done
-	tui_screen | grep -q 'Ceiling .*minor' || fail "the ceiling of the form is not minor: $(tui_screen)"
+	tui_field_is Ceiling minor || fail "the ceiling of the form is not minor: $(tui_screen)"
 	tui_send Tab Tab Tab
 	tui_clear
 	tui_type 0
@@ -773,10 +773,10 @@ scenario_tui_check() {
 	tui_wait 'Check of a stack' 10
 	# A stack without settings starts on the container check on and the HTTP check off. Tab leads to the HTTP
 	# check; its list offers on above off; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.
-	tui_screen | grep -q 'HTTP check .*off' || fail "the HTTP check of an unconfigured stack does not start off: $(tui_screen)"
+	tui_field_is 'HTTP check' off || fail "the HTTP check of an unconfigured stack does not start off: $(tui_screen)"
 	tui_send Tab
 	i=0
-	until tui_screen | grep -Eq 'HTTP check .*[│║] on'; do
+	until tui_field_is 'HTTP check' on; do
 		i=$((i + 1))
 		[ "$i" -lt 4 ] || fail "the HTTP check does not reach on: $(tui_screen)"
 		tui_prev_choice

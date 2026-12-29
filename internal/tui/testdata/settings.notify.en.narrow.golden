@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Notifications     ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Notifications      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ add • edit • send test • back     actions • help 
+  ◉  │ + add  ✐ edit  back            ↯ actions  ⍰ help 
   ◎  │  This instance sends through its own channels    
   ▣  │  below, not through those of the host.           
   ◈  │  NAME      TYPE     TARGET                       
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

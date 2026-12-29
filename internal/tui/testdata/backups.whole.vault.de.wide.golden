@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Vault des alten Servers öffnen                                                             
   ▸ ▣ Sicherheit          │                                                                                             
   ▾ ◈ Backups             │Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host gibt sie nur an 
         Ziele             │den Befehl weiter und behält sie nie.                                                        
         Regelmäßiges Bac… │                                                                                             
-       [Host wiederhers…] │                            ╔══════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> Öffnen mit                ║ Passphrase                                                 ▾ ║ 
-  ▸ ▦ Software            │                            ╚══════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │                            den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults  
-  ▸ ▤ Deployment          │                            gesichert                                                        
-  ▸ ⚙ Einstellungen       │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │  Passphrase oder Schlüssel │ leer                                                         │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+       [Host wiederhers…] │Öffnen mit                                                                                   
+  ▸ ◷ Überwachung         │ Passphrase                                                                               ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk            │den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults gesichert                    
+  ▸ ▤ Deployment          │Passphrase oder Schlüssel                                                                    
+  ▸ ⚙ Einstellungen       │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:00

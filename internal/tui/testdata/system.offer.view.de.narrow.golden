@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Vorschläge                   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ schließen • freigeben                                   Aktionen • Hilfe 
+  ◉  │ ⊗ schließen  freigeben                               ↯ Aktionen  ⍰ Hilfe 
  [◎] │  ⚠ Begründung: „The new web hosts.“ Vorschlag h-0010 von Leitstelle     ▐
   ▣  │    office                                                               ▐
   ◈  │                                                                         ▐
@@ -17,8 +17,8 @@
      │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                ▐
      │    > format: 1                                                          ▐
      │    > # web hosts                                                        ▐
-     │    > ssh:                                                               ▐
-     │    >   harden: true                                                     ▐
-     │    >   port: 40222                                                      ▐
-     │    > firewall:                                                          ▕
-  »  │    >   ports: []                                                        ▕
+     │    > ssh:                                                               ▕
+     │    >   harden: true                                                     ▕
+  »  │    >   port: 40222                                                      ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

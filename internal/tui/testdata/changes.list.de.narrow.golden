@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Änderungen         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ committen • Zurück              Aktionen • Hilfe 
+  ◉  │ committen  Zurück            ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
   ◈  ││       Änderungen.                              │
@@ -13,12 +13,12 @@
      │      ─────────────────────────────────────────── 
      │> [x] ▾ demo-stack                 2        bere…▐
      │  [x]     demo-stack/.env                   geän…▐
-     │  [x]     demo-stack/compose.yaml           geän…▐
-     │  [ ] ▸ mail-relay                 1        bere…▐
-     │  [ ] ▸ shop, shop-worker          1        bere…▕
+     │  [x]     demo-stack/compose.yaml           geän…▕
+     │  [ ] ▸ mail-relay                 1        bere…▕
      │╭─ demo-stack ────────────────────────── bereit ─╮
      ││ /srv/stacks-example                            │
      ││ + committet diese Dateien als einen Commit,    │
      ││ pusht ihn bei einem Ordner mit Remote und      │
-     ││ rollt den Stack aus.                           │
   »  │╰────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────
+             ⠋ Lauf web-shop 19:00:30  ● nicht committet

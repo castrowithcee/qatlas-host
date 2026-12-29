@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it               actions • help 
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
   ◎  │  ⚠ Does the stack demo-stack go on, into the    ▐
   ▣  │    folder /srv/stacks-example/demo-stack, once  ▐
   ◈  │    you have read what it may do on this host?   ▐
@@ -17,8 +17,8 @@
      │    ssh://git.example.test/ops/stacks.git.       ▐
      │    Archive /home/ada/demo-stack.tar.age, 5.0    ▐
      │    MiB, written 2026-11-02T09:00:00Z by Qatlas  ▐
-     │    Host v1.2.3 on amd64.                        ▐
-     │    The stack stood still while it was exported. ▐
+     │    Host v1.2.3 on amd64.                        ▕
+     │    The stack stood still while it was exported. ▕
      │    SHA-256 of the file:                         ▕
      │    ababababababababababababababababababababababa▕
      │    bababababababababab                          ▕
@@ -35,6 +35,6 @@
      │    host (read-only)                             ▕
      │    ! The setting backup.command runs this       ▕
      │    command: "sh" "-c" "echo hi"                 ▕
-     │    ! web: cap_add NET_ADMIN                     ▕
-     │                                                 ▕
-  »  │  What to know of the source (1)                 ▕
+  »  │    ! web: cap_add NET_ADMIN                     ▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

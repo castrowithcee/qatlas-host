@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ abbrechen                                                             ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  ⚠ Update von demo-stack ausführen?                                                         
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein    
@@ -10,25 +10,27 @@
   ▾ ▤ Deployment          │  demo-stack                                                                                 
        [Stacks]           │    APP_VERSION  example/app                                                                 
         Änderungen        │      1.4.2 -> 1.5.0  Update verfügbar                                                       
-        Läufe             │                                                                                             
-        Container         │  Changelog                                                                                  
-        Vorschläge  ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
-        Zugangsdaten║ / suchen…                                                                    ║                    
-        Wartungsfens║                                                                              ║                    
-        Benachrichti║ Dieser Bildschirm                                                            ║                    
-        Webhooks    ║ > n/esc   abbrechen           Lehnt die Frage ab.                            ║                    
-        Backups     ║   enter   Öffnen oder bestä…  Gibt die vorgewählte Antwort auf die Frage.    ║                    
-        Limits      ║   y       ja, ausführen       Bestätigt die Frage.                           ║                    
+        Läufe       ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
+        Container   ║  ⌕ _Suchen…                                                                  ║                    
+        Vorschläge  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                    
+        Zugangsdaten║                                                                              ║                    
+        Wartungsfens║ Dieser Bildschirm                                                            ║                    
+        Benachrichti║ > ⊗ abbrechen           Lehnt die Frage ab.                            n/esc ║                    
+        Webhooks    ║     Öffnen oder bestä…  Gibt die vorgewählte Antwort auf               enter ║                    
+        Backups     ║                         die Frage.                                           ║                    
+        Limits      ║     ja, ausführen       Bestätigt die Frage.                               y ║                    
   ▸ ⚙ Einstellungen ║                                                                              ║                    
                     ║ Überall                                                                      ║                    
-                    ║   ?/F9    Hilfe               Öffnet die Hilfe mit Themen und den Tasten     ║                    
-                    ║                               dieses Bildschirms.                            ║                    
-                    ║   ctrl+c  Beenden             Beendet das Programm sofort, ohne Rückfrage.   ║                    
-                    ║   k/F4    Aktionen            Listet die Aktionen dieses Bildschirms und die ║                    
-                    ║                               überall gültigen auf, jede mit Taste und einem ║                    
-                    ║                               Satz.                                          ║                    
+                    ║   ⍰ Hilfe               Öffnet die Hilfe mit Themen und den             ?/F9 ║                    
+                    ║                         Tasten dieses Bildschirms.                           ║                    
+                    ║   ✕ Beenden             Beendet das Programm sofort, ohne             ctrl+c ║                    
+                    ║                         Rückfrage.                                           ║                    
+                    ║   ↯ Aktionen            Listet die Aktionen dieses           k/F4/ctrl+space ║                    
+                    ║                         Bildschirms und die überall                          ║                    
+                    ║                         gültigen auf, jede mit Taste und                     ║                    
+                    ║                         einem Satz.                                          ║                    
                     ║                                                                              ║                    
-                    ║ enter ausführen  / Suchen  esc/k Schließen                                   ║                    
+                    ║ enter ausführen  esc/F4 Schließen                                            ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                           │                                                                                             
                           │                                                                                             
@@ -40,8 +42,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◉ Overview            │ log  ⇩ update  back to before update  clear settings  back                ↯ actions  ⍰ help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
@@ -29,9 +29,9 @@
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
                           ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ A grant applies to the user and to every agent working under the account of the user.    │▐
-                          ││ No grants for this stack. z grants an action on it.                                      │▐
+                          │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ A grant applies to the user and to every agent working under the account of the user.    │▕
+                          ││ No grants for this stack. z grants an action on it.                                      │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ 20261030T140100Z-0123abcd                                                                │▕
@@ -42,6 +42,6 @@
                           ││   0 B  incomplete                                                                        │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ succeeded  10-30 14:02  update  48s                                                      │▕
-                          ││   20261030T140200Z-0000000c                                                              │▕
-  « Collapse              ││ failed  10-29 02:00  poll  850ms                                                         │▕
+  « Collapse              ││ succeeded  10-30 14:02  update  48s                                                      │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

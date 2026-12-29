@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ hinzufügen • entfernen • Zone • Menü • Neu laden • Beenden                 Aktionen • Hilfe 
-  ▸ ◎ Host                │  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
-  ▸ ▣ Sicherheit          │  abgefragt. n legt eine an.                                                                 
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
-        Stacks            │                                                                                             
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
->      [Zugangsdaten]     │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ + hinzufügen  entfernen  Zone  Menü  ⇄ Neu laden  ✕ Beenden             ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
+  ▸ ▣ Sicherheit         ▐│  abgefragt. n legt eine an.                                                                 
+  ▸ ◈ Backups            ▐│                                                                                             
+  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Netzwerk           ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│                                                                                             
+        Stacks           ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+>      [Zugangsdaten]    ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

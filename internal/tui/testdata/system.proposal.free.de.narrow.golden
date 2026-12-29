@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Vorschläge                   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ schließen • ausführen                                   Aktionen • Hilfe 
+  ◉  │ ⊗ schließen  ausführen                               ↯ Aktionen  ⍰ Hilfe 
  [◎] │  ⚠ Vorschlag h-0005 von ben                                              
   ▣  │                                                                          
   ◈  │  Ja führt zur Rückfrage mit der Zahl der Befehle. Vorher läuft nichts.   
@@ -19,6 +19,6 @@
      │     2. echo cleanup done                                                 
      │     3. rm -f /var/tmp/demo-cache.tmp                                     
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
   ▸ ◷ Monitoring         ▐││╔═ Done ═══════════════════════════════════════════════════ × ═╗                          │▐
   ▸ ▦ Software           ▐││║ Data directories created for the stack demo-stack.           ║                          │▐
-  ▸ ◌ Network            ▐││║                                                              ║                          │▐
+  ▸ ◌ Network            ▐││║                                                              ║                          │▕
   ▾ ▤ Deployment         ▐││║ created: data/db                                             ║em with an owner and mode │▕
         Stacks           ▐││║ parent directories: data                                     ║                          │▕
          [Overview]      ▐││║ already existing: data/files                                 ║                          │▕
@@ -14,11 +14,11 @@
           Backup         ▐│ ║ 222222222222                                                 ║                           ▕
           Compose        ▐│ ║                                                              ║                           ▕
           Check          ▐│ ║                                                    > close < ║                           ▕
-        Changes          ▐│ ╚══════════════════════════════════════════════════════════════╝                           ▕
-        Runs             ▐│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
-        Containers       ▐││ APP_VERSION  example/app                                                                 │▕
-        Proposals        ▐││   1.4.2 -> 1.5.0  update available                                                       │▕
+        Changes          ▕│ ╚══════════════════════════════════════════════════════════════╝                           ▕
+        Runs             ▕│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
+        Containers       ▕││ APP_VERSION  example/app                                                                 │▕
+        Proposals        ▕││   1.4.2 -> 1.5.0  update available                                                       │▕
         Credentials      ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Maintenance wind…▕│╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▕
-        Notifications    ▕││ No containers of this stack. Deploying it creates them.                                  │▕
-  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Collapse              │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Bearbeiten • verwerfen                                                     Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Bearbeiten  verwerfen                                                   ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
   ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                           ╭───────────────────────────────────────────────────────────────╮▕
-  ▸ ◌ Netzwerk            │   Beobachtung (Minuten)   │ 15                                                            │▕
-  ▾ ▤ Deployment          │                           ╰───────────────────────────────────────────────────────────────╯▕
-        Stacks            │                           ╭───────────────────────────────────────────────────────────────╮▕
-          Übersicht       │   Höchstdauer eines Laufs │ 30m                                                           │▕
-         [Update-Regeln]  │                           ╰───────────────────────────────────────────────────────────────╯▕
-          Backup          │                           ╭───────────────────────────────────────────────────────────────╮▕
-          Compose         │   Auslöser                │ Wartungsfenster                                             ▾ │▐
-          Prüfung         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Änderungen        │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Läufe             │   Abstand (Sekunden)      │ 60                                                            │▐
-        Container         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Vorschläge        │                           ╔═══════════════════════════════════════════════════════════════╗▐
-        Zugangsdaten      │ > Tag-Filter              ║ APP_VERSION → ^1\.[0-9.]+$                                    ║▐
-        Wartungsfenster   │                           ╚═══════════════════════════════════════════════════════════════╝▐
-        Benachrichtigung… │                           je Versionsvariable ein regulärer Ausdruck, den die Tags erfüllen▐
-        Webhooks          │                           müssen                                                           ▐
-        Backups           │                           [!] der Dienst hat die Anfrage abgelehnt: stack settings:        ▐
-        Limits            │                           update.tags.APP_VERSION: not an image variable of the stack:     ▐
-  ▸ ⚙ Einstellungen       │                           Korrigiere das Feld.                                             ▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Changelog-Repositories  │ APP_VERSION → example/app                                     │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Release-Linien          │ APP_VERSION → minor                                           │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Übernahme-Quelle        │ mail-relay                                                    │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
+  ▸ ▦ Software            │ Beobachtung (Minuten)                                                                      ▕
+  ▸ ◌ Netzwerk            │ 15                                                                                         ▕
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+        Stacks            │ Höchstdauer eines Laufs                                                                    ▕
+          Übersicht       │ 30m                                                                                        ▕
+         [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▕
+          Backup          │ Auslöser                                                                                   ▕
+          Compose         │ Wartungsfenster                                                                          ▾ ▐
+          Prüfung         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Änderungen        │ Abstand (Sekunden)                                                                         ▐
+        Läufe             │ 60                                                                                         ▐
+        Container         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Vorschläge        │ Tag-Filter                                                                                 ▐
+        Zugangsdaten      │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
+        Wartungsfenster   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Benachrichtigung… │ je Versionsvariable ein regulärer Ausdruck, den die Tags erfüllen müssen                   ▐
+        Webhooks          │ [!] der Dienst hat die Anfrage abgelehnt: stack settings: update.tags.APP_VERSION: not an  ▐
+        Backups           │ image variable of the stack: Korrigiere das Feld.                                          ▐
+        Limits            │ Changelog-Repositories                                                                     ▐
+  ▸ ⚙ Einstellungen       │ APP_VERSION → example/app                                                                  ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Release-Linien                                                                             ▐
+                          │ APP_VERSION → minor                                                                        ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Übernahme-Quelle                                                                           ▐
+                          │ mail-relay                                                                                 ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │                                                                                            ▐
                           │                                                                                            ▐
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

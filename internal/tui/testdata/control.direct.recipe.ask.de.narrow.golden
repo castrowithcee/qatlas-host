@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ Zustand ─────────────────────────────────────╮▐
@@ -15,8 +15,8 @@
   ║ ⚠ Das Rezept caddy auf web.example.org jetzt     ║│▐
   ║   einstellen?                                    ║│▐
   ║                                                  ║│▐
-  ║ Es läuft direkt auf web.example.org, ohne        ║│▐
-  ║ Genehmigung dort. Es wird genau einmal gesendet. ║│▐
+  ║ Es läuft direkt auf web.example.org, ohne        ║│▕
+  ║ Genehmigung dort. Es wird genau einmal gesendet. ║│▕
   ║ acme-email: leer                                 ║│▕
   ║ Diese Werte ersetzen jede Einstellung auf dem    ║│▕
   ║ Host, was auch immer dort gerade gilt.           ║╯▕
@@ -39,6 +39,6 @@
      ││   4.1                                         │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕
-     ││ Adresse                                 web.… │▕
-     ││ Port                                    22    │▕
-  »  ││ Über qrelay                             -     │▕
+  »  ││ Adresse                                 web.… │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

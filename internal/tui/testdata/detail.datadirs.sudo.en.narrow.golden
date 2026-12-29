@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ╔═ Create data directories ════════════════════ × ═╗  
   ║ ⚠ Create the missing data directories of the     ║  
   ║   stack demo-stack and deploy it?                ║  
   ║                                                  ║  
   ║ Only the directories below are created, with     ║  
   ║ this owner and mode. Existing directories stay   ║  
- [║ as they are. Then a run of the stack is started. ║╗ 
-  ║ stack folder: /srv/stacks/demo-stack             ║║ 
-  ║ owner: 1000:1000                                 ║╝ 
+ [║ as they are. Then a run of the stack is started. ║  
+  ║ stack folder: /srv/stacks/demo-stack             ║  
+  ║ owner: 1000:1000                                 ║━ 
   ║ mode: 0750                                       ║  
   ║   data/db                                        ║  
-  ║   data/files                                     ║╮ 
-  ║ $ sudo qhost stack datadir --owner 1000:1000     ║│ 
-  ║   --mode 0750 --yes --output json -- demo-stack  ║╯ 
+  ║   data/files                                     ║  
+  ║ $ sudo qhost stack datadir --owner 1000:1000     ║  
+  ║   --mode 0750 --yes --output json -- demo-stack  ║─ 
   ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

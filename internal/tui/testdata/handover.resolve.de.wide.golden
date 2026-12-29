@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Eine Übergabe beenden                                                                      
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir zuerst den Stack    
   ▸ ◷ Überwachung         │auf diesem Host an und sage dann, wie es ausging.                                            
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │> Ergebnis ║ der Stack läuft auf diesem Host richtig                                     ▾ ║ 
-        Stacks            │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-        Änderungen        │           Wähle, was du beim Ansehen des Stacks auf diesem Host herausgefunden hast.        
+  ▸ ◌ Netzwerk            │Ergebnis                                                                                     
+  ▾ ▤ Deployment          │ der Stack läuft auf diesem Host richtig                                                  ▾  
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Änderungen        │Wähle, was du beim Ansehen des Stacks auf diesem Host herausgefunden hast.                   
         Läufe             │                                                                                             
         Container         │                                                                                             
        [Vorschläge]       │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

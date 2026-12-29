@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Leitstellen                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ einschalten • Menü • Neu laden • Beenden • Zurück       Aktionen • Hilfe 
+  ◉  │ einschalten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück    ↯ Aktionen  ⍰ Hilfe 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Einige Freigaben oder Ausführungen dieser Leitstelle fehlen      │
   ◈  ││       hier.                                                            │
@@ -19,6 +19,6 @@
      │    rootless:demo, auch späteren, ohne Freigabe ausführen darf. Das       
      │    erlaubt nur ein Admin mit sudo auf diesem Host.                       
      │                                                                          
-     │  Ohne Freigabe ausgeführt                                                
-     │    2026-10-29 09:00  Stack neu starten: shop (system)  erledigt          
-  »  │    2026-10-27 08:15  service.restart  erledigt                           
+  »  │  Ohne Freigabe ausgeführt                                                
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

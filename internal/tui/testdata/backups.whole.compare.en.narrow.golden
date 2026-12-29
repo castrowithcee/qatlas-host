@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose parts • close • take this plan                     actions • help 
+  ◉  │ choose parts  ⊗ close  take this plan                  ↯ actions  ⍰ help 
   ◎  │  ⚠ The snapshot 89abcdef of the target disk compared with this server   ▐
   ▣  │                                                                         ▐
  [◈] │  Possible conflicts: 1, notes: 1. No finding stops a restore.           ▐
@@ -17,8 +17,8 @@
      │    - disk /: up to 3.0 GiB saved, 80.0 GiB free                         ▐
      │                                                                         ▐
      │  Plan of a restore                                                      ▐
-     │    [ ] Network configuration (/etc): leave out, because it holds the    ▐
-     │    addresses and the MAC of the network of the old server (fixed)       ▐
-     │    [x] Cron jobs and timers of accounts: take over, because account by  ▐
-     │    account                                                              ▐
-  »  │    [ ] Host name: leave out, because the name of this server stays      ▕
+     │    [ ] Network configuration (/etc): leave out, because it holds the    ▕
+     │    addresses and the MAC of the network of the old server (fixed)       ▕
+  »  │    [x] Cron jobs and timers of accounts: take over, because account by  ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

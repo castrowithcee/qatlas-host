@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3   Sicherheit › Bewertung              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Bewertung                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ beheben • akzeptieren • Menü • Neu laden • Zurück       Aktionen • Hilfe 
+  ◉  │ beheben  akzeptieren  Menü  ⇄ Neu laden  Zurück      ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭─ Bewertung ───────────────────────────────────── Punktzahl 50 von 100 ─╮
  [▣] ││ Offen: 1 kritisch, 1 wichtig, 0 Hinweise                               │
   ◈  ││ Geprüft am 2026-01-02 10:05, mit root                                  │
   ◷  │╰────────────────────────────────────────────────────────────────────────╯
   ▦  │      BEFUND                      BEHEBUNG ODER GRUND                     
   ◌  │      ───────────────────────────────────────────────────────             
-  ▤  │  ▾ Kritisch                                                              
-  ⚙  │>     SSH-Anmeldung mit Passwort  hier behebbar                           
-     │  ▾ Wichtig                                                               
-     │      Neustart nötig              hier behebbar                           
-     │  ▾ Akzeptiert                                                            
-     │      nichts sperrt Angreifer     demo host sits behind a VPN             
-     │      Administrator demo-gone     left the team                           
-     │                                                                          
+  ▤  │  ▾ Kritisch                                                             ▐
+  ⚙  │>     SSH-Anmeldung mit Passwort  hier behebbar                          ▐
+     │  ▾ Wichtig                                                              ▐
+     │      Neustart nötig              hier behebbar                          ▐
+     │  ▾ Akzeptiert                                                           ▐
+     │      nichts sperrt Angreifer     demo host sits behind a VPN            ▕
      │╭─ SSH-Anmeldung mit Passwort ──────────────────────────────── kritisch ─╮
      ││ Jeder im Internet kann Tag und Nacht Passwörter gegen deine SSH-       │
      ││ Anmeldung probieren. Schlüssel lassen sich so nicht erraten.           │
@@ -22,3 +20,5 @@
      ││ nach deiner Bestätigung. Du kannst sie unter Host > Änderungen         │
      ││ rückgängig machen.                                                     │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

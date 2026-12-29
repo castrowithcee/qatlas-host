@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
  [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
   ▣  │      ─────────────────────────────────────────────────────────────────── 
   ◈  │  ▾ ■ Users (3)                                                           
@@ -12,13 +12,13 @@
      │  ║ This cannot be undone: the home /home/cleo and the mail      ║        
      │  ║ spool are deleted with all their files.                      ║        
      │  ║ $ userdel -r cleo                                            ║        
-     │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
-     │╭─╚══════════════════════════════════════════════════════════════╝───────╮
-     ││ Home: /home/cleo                                                       │
-     ││ Primary group: cleo                                                    │
+     │╭─║                                                              ║───────╮
+     ││ ║                               > cancel <  [!yes, with sudo ] ║       │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Further groups: media                                                  │
      ││ Access: no administrator                                               │
      ││ Login: unknown                                                         │
      ││ Login state and SSH keys are shown to root only.                       │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

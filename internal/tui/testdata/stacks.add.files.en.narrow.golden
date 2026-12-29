@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ with a r… • cancel • yes, do it • actions • help 
+  ◉  │ with a remote  cancel  yes, do it  actions  help 
   ◎  │  ⚠ Start a git repository in /srv/files-example ▐
   ▣  │    and take it over?                            ▐
   ◈  │                                                 ▐
@@ -8,8 +8,8 @@
   ▦  │  changes listed below only if its list is       ▐
   ◌  │  unchanged. Containers of these stacks already  ▐
  [▤] │  run, so deploying would create duplicate       ▐
-  ⚙  │  containers and take their ports twice. Qatlas  ▐
-     │  Host only warns.                               ▐
+  ⚙  │  containers and take their ports twice. Qatlas  ▕
+     │  Host only warns.                               ▕
      │                                                 ▕
      │    folder: /srv/files-example                   ▕
      │    case: files (files without a repository: a   ▕
@@ -19,6 +19,6 @@
      │    permissions are set: yes                     ▕
      │                                                 ▕
      │  Files of the first commit (2)                  ▕
-     │    demo/.env                                    ▕
-     │    demo/compose.yaml                            ▕
-  »  │                                                 ▕
+  »  │    demo/.env                                    ▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

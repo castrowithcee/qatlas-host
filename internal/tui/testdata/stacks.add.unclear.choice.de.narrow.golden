@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Umschalten • verwerfen          Aktionen • Hilfe 
+  ◉  │ Umschalten  verwerfen        ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Unklare Dateien wählen                          
   ▣  │                                                  
-  ◈  │                   ╔════════════════════════════╗ 
-  ◷  │> Dateien          ║ >[x] demo/acme.json (writa ║ 
-  ▦  │  übernehmen       ║  [ ] demo/secrets/db.txt ( ║ 
-  ◌  │                   ╚════════════════════════════╝ 
- [▤] │                   Leertaste wählt eine Datei.    
-  ⚙  │                   Gewählte Dateien kommen in den 
-     │                   ersten Commit, die anderen     
-     │                   bleiben draußen                
-     │                                                  
+  ◈  │Dateien übernehmen                                
+  ◷  │ >[x] demo/acme.json (writable-file)              
+  ▦  │  [ ] demo/secrets/db.txt (secrets-file)          
+  ◌  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+ [▤] │Leertaste wählt eine Datei. Gewählte Dateien      
+  ⚙  │kommen in den ersten Commit, die anderen bleiben  
+     │draußen                                           
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

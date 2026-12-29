@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──╔═ Vorschlag freigeben ════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║• Hilfe 
+  ◉  │  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║⍰ Hilfe 
   ◎  │  ║   Vorschlag p-0030 freigeben und den Stack demo              ║ p-0030▐
   ▣  │  ║   zurücksetzen? Danach ist er festgehalten.                  ║       ▐
   ◈  │  ║                                                              ║       ▐
@@ -17,8 +17,8 @@
      │  ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║       ▐
      │  ║ rückgängig machen.                                           ║       ▐
      │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║       ▐
-     │  ║   --restore-data --confirm --output json                     ║       ▐
-     │  ║                                                              ║       ▐
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║       ▐
-     │  ╚══════════════════════════════════════════════════════════════╝pdate  ▕
-  »  │    und kein Wartungsfenster bewegt ihn weiter, bis du ihn freigibst.    ▕
+     │  ║   --restore-data --confirm --output json                     ║       ▕
+     │  ║                                                              ║       ▕
+  »  │  ║                              > abbrechen <  [!ja, mit sudo ] ║       ▕
+─────┴──╚══════════════════════════════════════════════════════════════╝────────
+                                                            ⠋ Lauf web-shop 0:42

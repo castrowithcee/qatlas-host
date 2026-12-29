@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Host-Kanäle      ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Einstellungen › Host-Kanäle     
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Tresor öffnen                                   
   ▣  │                                                  
-  ◈  │                   ╭────────────────────────────╮ 
-  ◷  │  Öffnen mit       │ Wiederherstellungsschlü… ▾ │ 
-  ▦  │                   ╰────────────────────────────╯ 
-  ◌  │                   ╔════════════════════════════╗ 
-  ▤  │> Passphrase oder  ║ ••••••••••••••••••••••••_  ║ 
- [⚙] │  Wiederherstellun ║                            ║ 
-     │  gsschlüssel      ║                            ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   verborgen, hier eingefügt und  
-     │                   nie auf dem Server gespeichert 
+  ◈  │Öffnen mit                                        
+  ◷  │ Wiederherstellungsschlüssel                   ▾  
+  ▦  │───────────────────────────────────────────────── 
+  ◌  │Passphrase oder Wiederherstellungsschlüssel       
+  ▤  │ ••••••••••••••••••••••••_                        
+ [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │verborgen, hier eingefügt und nie auf dem Server  
+     │gespeichert                                       
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Regelmäßiges Backup       ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Regelmäßiges Backup                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ einschalten • Datei einspielen • Menü • Zurück          Aktionen • Hilfe 
+  ◉  │ einschalten  Datei einspielen  Menü  Zurück          ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭─ Regelmäßiges Backup ────────────────────────────────── ausgeschaltet ─╮
   ▣  ││ Ziel: noch keines gewählt                                              │
  [◈] ││ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                 │
@@ -15,10 +15,10 @@
      ││ Pakete. Von /usr/local fehlen die Dateien von Qatlas Host.             │
      │╰────────────────────────────────────────────────────────────────────────╯
      │                                                                          
-     │  Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche 
-     │  und 12 monatliche Stände) ändern sich mit: sudo qhost backup settings --
      │  Noch kein Stand gelistet. Die Liste füllt sich nach einem Lauf.         
      │                                                                          
      │                                                                          
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:00

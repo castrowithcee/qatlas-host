@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Neue Stacks warten auf deine             │
   ◈  ││       Entscheidung.                            │
@@ -21,6 +21,6 @@
      │  [x] new-003  apps/new-003  kann nicht starten:…▕
      │> [x] new-004  apps/new-004  startet             ▕
      │  [ ] new-005  apps/new-005  startet             ▕
-     │  [ ] new-006  apps/new-006  startet             ▕
-     │  [ ] new-007  apps/new-007  startet             ▕
-  »  │  [ ] new-008  apps/new-008  startet             ▕
+  »  │  [ ] new-006  apps/new-006  startet             ▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

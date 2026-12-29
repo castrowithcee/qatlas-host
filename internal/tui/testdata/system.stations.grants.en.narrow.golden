@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ turn on • menu • reload • quit • back                     actions • help 
+  ◉  │ turn on  menu  ⇄ reload  ✕ quit  back                  ↯ actions  ⍰ help 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Some grants or runs of this control station are missing here.    │
   ◈  ││     rootless:away was not asked: not running. Its grants and runs are  │
@@ -11,7 +11,6 @@
   ⚙  │                                                                          
      │  PERMISSION                        STATE        UNTIL                    
      │  ─────────────────────────────────────────────────────                   
-     │  wiki: update the stack (system)   key changed  no end                  ▕
      │  gone: check for updates (system)  stack gone   no end                  ▕
      │> all stacks of rootless:demo       off          -                       ▐
      │                                                                          
@@ -20,5 +19,6 @@
      │    with sudo on this host allows this.                                   
      │                                                                          
      │  Run without an approval                                                 
-     │    2026-10-29 09:00  restart the stack: shop (system)  done              
-  »  │    2026-10-27 08:15  service.restart  done                               
+  »  │    2026-10-29 09:00  restart the stack: shop (system)  done              
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

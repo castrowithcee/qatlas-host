@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─╔═ Host ändern ════════════════════════════════════════════ × ═╗────────────────────────────
-  ▸ ◉ Übersicht           │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║           Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║        ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │ ║   gültig für 1h)?                                            ║RWAHRT  LETZTER ZUGRIFF     
         Benutzer          │ ║                                                              ║─────────────────────────── 
         Gruppen           │>║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║        2026-10-28 09:30:00 
@@ -35,6 +35,6 @@
                           │ ║   --keep-backup-keys=true                                    ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  « Einklappen            │ ╚══════════════════════════════════════════════════════════════╝                            
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

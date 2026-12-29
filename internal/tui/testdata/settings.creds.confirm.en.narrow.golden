@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Credentials       ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │  Set a credential                                
   ▣  │                                                  
-  ◈  │                ╭───────────────────────────────╮ 
-  ◷  │  Credential    │ registry login              ▾ │ 
-  ╔═ Set a credential ═══════════════════════════ × ═╗╯ 
-  ║ ⚠ Store the credential                           ║╮ 
- [║   registry.registry.example.test-5000?           ║│ 
-  ║                                                  ║╯ 
-  ║ The service stores the value and never shows it  ║╮ 
-  ║ again. A credential of that name is replaced.    ║│ 
-  ║                                                  ║╯ 
-  ║                       > cancel <  [ yes, do it ] ║╗ 
-  ╚══════════════════════════════════════════════════╝║ 
-     │                ╚═══════════════════════════════╝ 
-     │                hidden: the registry token, or    
-     │                the GitHub token                  
-     │                                                  
+  ◈  │Credential                                        
+  ◷  │ registry login                                ▾  
+  ╔═ Set a credential ═══════════════════════════ × ═╗─ 
+  ║ ⚠ Store the credential                           ║  
+ [║   registry.registry.example.test-5000?           ║  
+  ║                                                  ║─ 
+  ║ The service stores the value and never shows it  ║  
+  ║ again. A credential of that name is replaced.    ║  
+  ║                                                  ║─ 
+  ║                       > cancel <  [ yes, do it ] ║  
+  ╚══════════════════════════════════════════════════╝  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │hidden: the registry token, or the GitHub token   
      │                                                  
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

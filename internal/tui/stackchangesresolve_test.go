@@ -37,7 +37,7 @@ func TestOverviewOfAConflictNamesTheEditOfTheConflictFile(t *testing.T) {
 	m, _ := changesModel(t, mergeBackend(), false)
 	markConflict(t, m, envFile)
 	send(m, "k")
-	contains(t, m, "Edits the marked conflict file in the", "editor, then settles it with the result,")
+	contains(t, m, "Edits the marked conflict file in", "the editor, then settles it with")
 }
 
 // The keys that settle a merge exist only for a merge in conflict, on a conflict file; a rebase has the abort alone.

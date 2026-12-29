@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ discard                                                                      actions • help 
+  ▸ ◉ Overview           ▐│ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  Create data directories                                                                    
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│  Missing below /srv/stacks/demo-stack:                                                      
   ▸ ◷ Monitoring         ▐│    data/db                                                                                  
   ▸ ▦ Software           ▐│    data/files                                                                               
   ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│        ╔══════════════════════════════════════════════════════════════════════════════════╗ 
-        Stacks           ▐│> Owner ║ 1000:1000_                                                                       ║ 
-         [Overview]      ▐│        ╚══════════════════════════════════════════════════════════════════════════════════╝ 
-          Update rules   ▐│        UID:GID of the user the container runs as, for example 1000:1000                     
-          Backup         ▐│        ╭──────────────────────────────────────────────────────────────────────────────────╮ 
-          Compose        ▐│  Mode  │ 0750                                                                             │ 
-          Check          ▐│        ╰──────────────────────────────────────────────────────────────────────────────────╯ 
-        Changes          ▐│                                                                                             
-        Runs             ▐│                                                                                             
-        Containers       ▐│                                                                                             
-        Proposals        ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│Owner                                                                                        
+        Stacks           ▐│ 1000:1000_                                                                                  
+         [Overview]      ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Update rules   ▐│UID:GID of the user the container runs as, for example 1000:1000                             
+          Backup         ▐│Mode                                                                                         
+          Compose        ▐│ 0750                                                                                        
+          Check          ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Changes          ▕│                                                                                             
+        Runs             ▕│                                                                                             
+        Containers       ▕│                                                                                             
+        Proposals        ▕│                                                                                             
         Credentials      ▕│                                                                                             
-        Maintenance wind…▕│                                                                                             
-        Notifications    ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

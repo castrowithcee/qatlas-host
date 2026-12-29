@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   General      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Settings › General              
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • back                     actions • help 
+  ◉  │ choose  back                   ↯ actions  ⍰ help 
   ◎  │Each change applies at once, without saving.      
   ▣  │                                                  
   ◈  │Appearance                                       ▐
-  ◷  │             ╔══════════════════════════════════╗▐
-  ▦  │> theme      ║ terminal                       ▾ ║▐
-  ◌  │             ╚══════════════════════════════════╝▐
-  ▤  │             Interface colors. The value terminal▐
- [⚙] │             uses those of your terminal.        ▐
-     │             ╭──────────────────────────────────╮▐
-     │  language   │ English                        ▾ │▐
-     │             ╰──────────────────────────────────╯▕
-     │             ╭──────────────────────────────────╮▕
-     │  icons      │ Unicode                        ▾ │▕
-     │             ╰──────────────────────────────────╯▕
-     │             ╭──────────────────────────────────╮▕
-     │  usage line │ off                            ▾ │▕
-     │             ╰──────────────────────────────────╯▕
-     │             ╭──────────────────────────────────╮▕
-     │  footer     │ up to two lines                ▾ │▕
-     │             ╰──────────────────────────────────╯▕
+  ◷  │                                                 ▐
+  ▦  │theme                 > terminal               ▾ ▐
+  ◌  │Interface colors. The value terminal uses those  ▐
+  ▤  │of your terminal.                                ▐
+ [⚙] │                                                 ▕
+     │language                English                ▾ ▕
+     │The language of the interface. System follows    ▕
+     │this device.                                     ▕
+     │                                                 ▕
+     │icons                   Unicode                ▾ ▕
+     │Nerd Font needs a patched font. A terminal       ▕
+     │without UTF-8 shows no icons.                    ▕
+     │                                                 ▕
+     │usage line              off                    ▾ ▕
+     │The load of this machine.                        ▕
   »  │                                                 ▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

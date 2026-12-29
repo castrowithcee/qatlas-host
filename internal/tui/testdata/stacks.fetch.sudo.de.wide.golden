@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▸ ◷ Überwachung         │      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ▦ Software            │ ╔═ Stack-Ordner ═══════════════════════════════════════════ × ═╗fen     keine               
-  ▸ ◌ Netzwerk            │ ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt abrufen?        ║tfernt  keine               
-  ▾ ▤ Deployment          │ ║                                                              ║llback  1 Fehler            
-       [Stacks]           │ ║ Aktualisiert den Remote-Zweig. Die Arbeitskopie bleibt       ║uft     keine               
-        Änderungen        │ ║ unverändert.                                                 ║pinnt   2 Warnungen         
-        Läufe             │ ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
-        Container         │ ║   json                                                       ║                            
-        Vorschläge        │ ║                                                              ║                            
-        Zugangsdaten      │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-        Wartungsfenster   │ ╚══════════════════════════════════════════════════════════════╝                            
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
-  ▸ ⚙ Einstellungen       ││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
-                          ││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
+  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▸ ◷ Überwachung        ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▸ ▦ Software           ▐│ ╔═ Stack-Ordner ═══════════════════════════════════════════ × ═╗fen     keine               
+  ▸ ◌ Netzwerk           ▐│ ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt abrufen?        ║tfernt  keine               
+  ▾ ▤ Deployment         ▐│ ║                                                              ║llback  1 Fehler            
+       [Stacks]          ▐│ ║ Aktualisiert den Remote-Zweig. Die Arbeitskopie bleibt       ║uft     keine               
+        Änderungen       ▐│ ║ unverändert.                                                 ║pinnt   2 Warnungen         
+        Läufe            ▐│ ║ $ sudo qhost repo fetch --dir /srv/stacks-example --output   ║                            
+        Container        ▐│ ║   json                                                       ║                            
+        Vorschläge       ▐│ ║                                                              ║                            
+        Zugangsdaten     ▐│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+        Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
+        Backups          ▐││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
+        Limits           ▕││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Host channels     ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Settings › Host channels        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                ↯ actions  ⍰ help 
   ◎  │  Change the vault                                
   ▣  │                                                  
-  ◈  │                   ╔════════════════════════════╗ 
-  ◷  │> Change           ║ strict on: only a perso… ▾ ║ 
-  ▦  │                   ╚════════════════════════════╝ 
-  ◌  │                   every change asks for the      
-  ▤  │                   passphrase. The passphrase and 
- [⚙] │                   recovery key are not stored on 
-     │                   the server                     
-     │                   ╭────────────────────────────╮ 
-     │  Passphrase       │ empty                      │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  New passphrase   │ empty                      │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Repeat the       │ empty                      │ 
-     │  passphrase       │                            │ 
-     │                   ╰────────────────────────────╯ 
+  ◈  │Change                                            
+  ◷  │ strict on: only a person opens it             ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │every change asks for the passphrase. The         
+  ▤  │passphrase and recovery key are not stored on the 
+ [⚙] │server                                            
+     │Passphrase                                        
+     │ empty                                            
+     │───────────────────────────────────────────────── 
+     │New passphrase                                    
+     │ empty                                            
+     │───────────────────────────────────────────────── 
+     │Repeat the passphrase                             
+     │ empty                                            
+     │───────────────────────────────────────────────── 
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

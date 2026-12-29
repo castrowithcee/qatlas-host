@@ -1,34 +1,32 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Backup of a stack                                                                          
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Network             │   Backups for this stack │ on                                                           ▾ │ 
-  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Stacks            │                          ╭────────────────────────────────────────────────────────────────╮ 
-          Overview        │   Data directories       │ data/db                                                        │ 
-          Update rules    │                          ╰────────────────────────────────────────────────────────────────╯ 
-         [Backup]         │                          ╭────────────────────────────────────────────────────────────────╮ 
-          Compose         │ ╔═ Backup of a stack ══════════════════════════════════════ × ═╗] db-data                 │ 
-          Check           │ ║ ⚠ Save the backup of the stack demo-stack?                   ║──────────────────────────╯ 
-        Changes           │ ║                                                              ║──────────────────────────╮ 
-        Runs              │ ║ A commit with the new settings is created in the stack       ║                          │ 
-        Containers        │ ║ repository and pushed to its remote. The backup acts on the  ║──────────────────────────╯ 
-        Proposals         │ ║ next update, the setting for another database on the next    ║──────────────────────────╮ 
-        Credentials       │ ║ regular backup.                                              ║                        ▾ │ 
-        Maintenance wind… │ ║ backup.retention.keep: 3 -> 4                                ║──────────────────────────╯ 
-        Notifications     │ ║                                                              ║══════════════════════════╗ 
-        Webhooks          │●║                                   > cancel <  [ yes, do it ] ║                   was: 3 ║ 
-        Backups           │ ╚══════════════════════════════════════════════════════════════╝══════════════════════════╝ 
-        Limits            │                          the newest backups kept, at least 1. Empty keeps 7 unless an age   
-  ▸ ⚙ Settings            │                          is set                                                             
-                          │                          ╭────────────────────────────────────────────────────────────────╮ 
-                          │   Maximum age (days)     │ 30                                                             │ 
-                          │                          ╰────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ▦ Software            │ Backups for this stack                                                                      
+  ▸ ◌ Network             │ on                                                                                       ▾  
+  ▾ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Stacks            │ Data directories                                                                            
+          Overview        │ data/db                                                                                     
+          Update rules    │──────────────────────────────────────────────────────────────────────────────────────────── 
+         [Backup]         │ Volumes                                                                                     
+          Compose         │ ╔═ Backup of a stack ══════════════════════════════════════ × ═╗                            
+          Check           │─║ ⚠ Save the backup of the stack demo-stack?                   ║─────────────────────────── 
+        Changes           │ ║                                                              ║                            
+        Runs              │ ║ A commit with the new settings is created in the stack       ║                            
+        Containers        │─║ repository and pushed to its remote. The backup acts on the  ║─────────────────────────── 
+        Proposals         │ ║ next update, the setting for another database on the next    ║                            
+        Credentials       │ ║ regular backup.                                              ║                         ▾  
+        Maintenance wind… │─║ backup.retention.keep: 3 -> 4                                ║─────────────────────────── 
+        Notifications     │●║                                                              ║                            
+        Webhooks          │ ║                                   > cancel <  [ yes, do it ] ║                    was: 3  
+        Backups           │━╚══════════════════════════════════════════════════════════════╝━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Limits            │ the newest backups kept, at least 1. Empty keeps 7 unless an age is set                     
+  ▸ ⚙ Settings            │ Maximum age (days)                                                                          
+                          │ 30                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Software › Rezepte                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Einstellungen von Qatlas Argus                                          
   ▣  │                                                                          
   ◈  │Qatlas Argus wird mit diesen Einstellungen eingerichtet. Speichern zeigt, 
   ◷  │was sich ändert, und die genauen Befehle, bevor etwas läuft.              
  [▦] │                                                                          
-  ◌  │           ╔════════════════════════════════════════════════════════════╗ 
-  ▤  │> Benutzer ║ der Administrator, der bestätigt                         ▾ ║ 
-  ⚙  │           ╚════════════════════════════════════════════════════════════╝ 
-     │           Das Programm kommt nach ~/.local/bin dieses Benutzers und      
-     │           läuft mit dessen Rechten, nie mit denen von root.              
-     │                                                                          
-     │                                                                          
+  ◌  │Benutzer                                                                  
+  ▤  │ der Administrator, der bestätigt                                      ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Das Programm kommt nach ~/.local/bin dieses Benutzers und läuft mit       
+     │dessen Rechten, nie mit denen von root.                                   
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

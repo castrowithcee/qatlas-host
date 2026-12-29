@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe • Weg • Schlüssel zeigen • Menü • Neu laden • Beenden • Zurück      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Gruppe  Weg  ⌾ Schlüssel zeigen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  web.example.org                                                                            
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮ 
@@ -55,6 +55,6 @@
                           ││ Diese Leitstelle hat auf dem Host die Rolle lesen und kann nur zusehen. Für Vorschläge   │ 
                           ││ entfernt ein Admin des Hosts diese Leitstelle unter Host > Leitstellen und lädt sie mit  │ 
                           ││ der Rolle anfragen neu ein, danach koppelst du unter Host > Leitstellen neu.             │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

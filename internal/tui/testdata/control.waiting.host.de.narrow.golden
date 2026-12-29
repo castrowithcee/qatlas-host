@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe • Weg • Menü • Zurück    Aktionen • Hilfe 
+  ◉  │ Gruppe  Weg  Menü  Zurück    ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Diese Leitstelle wartet auf die          │
   ◈  ││       Zulassung.                               │
@@ -26,9 +26,9 @@
      ││ Adresse                                 db.e… │▐
      ││ Port                                    2222  │▐
      ││ Über qrelay                             -     │▐
-     ││ Zuletzt genutzter Weg                   -     │▐
-     ││ Typ des Host-Keys                       ssh-… │▐
-     ││ Kennung dieser Leitstelle auf dem Host  offi… │▐
-     ││ Rolle                                   anfr… │▕
-     ││ Gekoppelt seit                          -     │▕
-  »  ││ Gruppe                                  -     │▕
+     ││ Zuletzt genutzter Weg                   -     │▕
+     ││ Typ des Host-Keys                       ssh-… │▕
+     ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
+  »  ││ Rolle                                   anfr… │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

@@ -201,7 +201,7 @@ func withPages(table []kittui.Action) []kittui.Action {
 // the view of a page (pageKeys); texts, help and the command line only name actions, which the kit lets them do
 // for every page.
 func newKeymaps(charset kittui.CharsetMode) (*kittui.Keymap, error) {
-	return kittui.NewKeymap(keyTable(), charset)
+	return tuiparts.NewKeymap(keyTable(), charset)
 }
 
 // page is the page of the key table the screen belongs to: the area of the sidebar and its page, or the

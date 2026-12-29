@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ confirm • next step • menu • reload • quit • back         actions • help 
+  ◉  │ confirm  next step  menu  ⇄ reload  ✕ quit  back       ↯ actions  ⍰ help 
   ◎  │  Step 13 of 18: Open ports of the firewall                               
   ▣  │  Opens the ports that everyone could reach on the old server. No port is 
  [◈] │  closed, and your SSH access stays.                                      
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

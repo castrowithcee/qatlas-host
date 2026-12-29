@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Prüfung eines Stacks                                                    
   ▣  │                                                                          
   ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
   ◷  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
   ▦  │  ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║        
-  ◌  │  ║                                                              ║══════╗▐
- [▤] │●>║ Im Stack-Repository entsteht ein Commit mit den neuen        ║r: an ║▐
-  ⚙  │  ║ Einstellungen und wird zum Remote gepusht. Die Prüfung wirkt ║══════╝▐
-     │  ║ beim nächsten Deploy, der Vergleich bei der nächsten         ║ange   ▐
-     │  ║ Übernahme.                                                   ║       ▐
-     │  ║ check.containers: true -> false                              ║──────╮▕
-     │  ║                                                              ║    ▾ │▕
-     │  ║                             > abbrechen <  [ ja, ausführen ] ║──────╯▕
-     │  ╚══════════════════════════════════════════════════════════════╝──────╮▕
-     │   Adresse (URL)            │ http://localhost:8080/health              │▕
-     │                            ╰───────────────────────────────────────────╯▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Dienst                   │ leer                                      │▕
-     │                            ╰───────────────────────────────────────────╯▕
+  ◌  │●C║                                                              ║       ▐
+ [▤] │ a║ Im Stack-Repository entsteht ein Commit mit den neuen        ║er: an ▐
+  ⚙  │━━║ Einstellungen und wird zum Remote gepusht. Die Prüfung wirkt ║━━━━━━━▐
+     │ A║ beim nächsten Deploy, der Vergleich bei der nächsten         ║aufen. ▕
+     │ H║ Übernahme.                                                   ║       ▕
+     │ a║ check.containers: true -> false                              ║     ▾ ▕
+     │──║                                                              ║───────▕
+     │ A║                             > abbrechen <  [ ja, ausführen ] ║       ▕
+     │ h╚══════════════════════════════════════════════════════════════╝       ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

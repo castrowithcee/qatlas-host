@@ -1,34 +1,32 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  Leitstelle einladen                                                                        
         Benutzer          │                                                                                             
         Gruppen           │Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über   
         Ordner            │SSH Fragen stellen, so weit es die gewählte Rolle erlaubt. Erst nach deiner Bestätigung mit  
         Vorschläge        │sudo passiert etwas. Das Token wird einmal gezeigt.                                          
         Änderungen        │                                                                                             
-        Protokoll         │                             ╔═════════════════════════════════════════════════════════════╗ 
-        Updates           │> Kennung                    ║ _                                                           ║ 
-       [Leitstellen]      │                             ╚═════════════════════════════════════════════════════════════╝ 
-        Dienste           │                             Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und      
-        Profile           │                             Bindestriche, höchstens 32. Leer erzeugt eine.                  
-  ▸ ▣ Sicherheit          │                             ╭─────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             │  Rolle                      │ lesen                                                     ▾ │ 
-  ▸ ◷ Überwachung         │                             ╰─────────────────────────────────────────────────────────────╯ 
-  ▸ ▦ Software            │                             ╭─────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Netzwerk            │  Freigabe                   │ Jede Änderung freigeben                                   ▾ │ 
-  ▸ ▤ Deployment          │                             ╰─────────────────────────────────────────────────────────────╯ 
-  ▸ ⚙ Einstellungen       │                             ╭─────────────────────────────────────────────────────────────╮ 
-                          │  Gültig für                 │ 1h                                                          │ 
-                          │                             ╰─────────────────────────────────────────────────────────────╯ 
-                          │                             ╭─────────────────────────────────────────────────────────────╮ 
-                          │  Adresse dieses Hosts       │ leer                                                        │ 
-                          │                             ╰─────────────────────────────────────────────────────────────╯ 
-                          │                             ╭─────────────────────────────────────────────────────────────╮ 
-                          │  Backup-Schlüssel verwahren │ ja                                                        ▾ │ 
-                          │                             ╰─────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+        Protokoll         │Kennung                                                                                      
+        Updates           │ _                                                                                           
+       [Leitstellen]      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Dienste           │Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer  
+        Profile           │erzeugt eine.                                                                                
+  ▸ ▣ Sicherheit          │Rolle                                                                                        
+  ▸ ◈ Backups             │ lesen                                                                                    ▾  
+  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▦ Software            │Freigabe                                                                                     
+  ▸ ◌ Netzwerk            │ Jede Änderung freigeben                                                                  ▾  
+  ▸ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⚙ Einstellungen       │Gültig für                                                                                   
+                          │ 1h                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Adresse dieses Hosts                                                                         
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Backup-Schlüssel verwahren                                                                   
+                          │ ja                                                                                       ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

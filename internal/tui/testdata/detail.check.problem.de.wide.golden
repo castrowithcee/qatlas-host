@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                  ╭────────────────────────────────────────────────────────╮▕
-  ▾ ▤ Deployment          │   Port des Dienstes              │ leer                                                   │▕
-        Stacks            │                                  ╰────────────────────────────────────────────────────────╯▕
-          Übersicht       │                                  ╭────────────────────────────────────────────────────────╮▕
-          Update-Regeln   │   Pfad                           │ /                                                      │▕
-          Backup          │                                  ╰────────────────────────────────────────────────────────╯▕
-          Compose         │                                  ╭────────────────────────────────────────────────────────╮▕
-         [Prüfung]        │   Schema                         │ http                                                 ▾ │▕
-        Änderungen        │                                  ╰────────────────────────────────────────────────────────╯▕
-        Läufe             │                                  ╔════════════════════════════════════════════════════════╗▐
-        Container         │●> Erwarteter Status              ║ 999_                                       vorher: 200 ║▐
-        Vorschläge        │                                  ╚════════════════════════════════════════════════════════╝▐
-        Zugangsdaten      │                                  Der HTTP-Status, mit dem die Adresse antworten muss, 100  ▐
-        Wartungsfenster   │                                  bis 599. Standard ist 200.                                ▐
-        Benachrichtigung… │                                  [!] Der Status ist eine ganze Zahl von 100 bis 599.       ▐
-        Webhooks          │                                  Korrigiere das Feld.                                      ▐
-        Backups           │                                  ╭────────────────────────────────────────────────────────╮▐
-        Limits            │   Bereit innerhalb               │ 5m                                                     │▐
-  ▸ ⚙ Einstellungen       │                                  ╰────────────────────────────────────────────────────────╯▐
-                          │                                  ╭────────────────────────────────────────────────────────╮▐
-                          │   Antwort muss enthalten         │ leer                                                   │▐
-                          │                                  ╰────────────────────────────────────────────────────────╯▐
-                          │                                  ╭────────────────────────────────────────────────────────╮▐
-                          │   Antwort darf nicht enthalten   │ leer                                                   │▐
-                          │                                  ╰────────────────────────────────────────────────────────╯▐
-                          │                                  ╭────────────────────────────────────────────────────────╮▐
-                          │   Images bei Übernahme           │ aus                                                  ▾ │▐
-                          │   vergleichen                    │                                                        │▐
-                          │                                  ╰────────────────────────────────────────────────────────╯▐
+  ▸ ◌ Netzwerk            │ Port des Dienstes                                                                          ▕
+  ▾ ▤ Deployment          │ leer                                                                                       ▕
+        Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▕
+          Übersicht       │ Pfad                                                                                       ▕
+          Update-Regeln   │ /                                                                                          ▕
+          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▕
+          Compose         │ Schema                                                                                     ▕
+         [Prüfung]        │ http                                                                                     ▾ ▕
+        Änderungen        │────────────────────────────────────────────────────────────────────────────────────────────▕
+        Läufe             │●Erwarteter Status                                                                          ▐
+        Container         │ 999_                                                                           vorher: 200 ▐
+        Vorschläge        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Zugangsdaten      │ Der HTTP-Status, mit dem die Adresse antworten muss, 100 bis 599. Standard ist 200.        ▐
+        Wartungsfenster   │ [!] Der Status ist eine ganze Zahl von 100 bis 599. Korrigiere das Feld.                   ▐
+        Benachrichtigung… │ Bereit innerhalb                                                                           ▐
+        Webhooks          │ 5m                                                                                         ▐
+        Backups           │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Limits            │ Antwort muss enthalten                                                                     ▐
+  ▸ ⚙ Einstellungen       │ leer                                                                                       ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Antwort darf nicht enthalten                                                               ▐
+                          │ leer                                                                                       ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Images bei Übernahme vergleichen                                                           ▐
+                          │ aus                                                                                      ▾ ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │                                                                                            ▐
                           │                                                                                            ▐
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

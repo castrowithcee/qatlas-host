@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Proposals    ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it               actions • help 
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
   ◎  │  ⚠ Approve proposal p-0011 and apply these       
   ▣  │    settings to the stack demo?                   
   ◈  │                                                  
@@ -35,6 +35,6 @@
      │                                                  
      │    $ sudo qhost proposal approve p-0011          
      │      --fingerprint fp-p-0011 --confirm --output  
-     │      json                                        
-     │                                                  
-  »  │                                                  
+  »  │      json                                        
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

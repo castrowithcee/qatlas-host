@@ -1,28 +1,28 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Sicherheit          │               ╭───────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             │   Anzeigename │ leer                                                                      │ 
-  ▸ ◷ Überwachung         │               ╰───────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▣ Sicherheit          │ Anzeigename                                                                                 
+  ▸ ◈ Backups             │ leer                                                                                        
+  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▦ Software            │Vorschläge                                                                                   
-  ▸ ◌ Netzwerk            │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │   Freie Vorschläge │ aus                                                                ▾ │ 
-  ▾ ⚙ Einstellungen       │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │ Freie Vorschläge                                                                            
+  ▸ ▤ Deployment          │ aus                                                                                      ▾  
+  ▾ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
         Allgemein         │Verlauf der Auslastung                                                                       
-       [Host]             │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Zeitplan          │ ╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗                        ▾ │ 
-        Host-Kanäle       │ ║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║──────────────────────────╯ 
-        Speicher          │ ║                                                              ║──────────────────────────╮ 
-        Bereiche          │ ║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║                          │ 
-                          │ ║ schreibt er nicht mehr, und vorhandene Daten werden          ║──────────────────────────╯ 
-                          │ ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║──────────────────────────╮ 
-                          │ ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║                          │ 
-                          │ ║ Stunde. Das läuft mit sudo.                                  ║──────────────────────────╯ 
-                          │ ║ $ sudo qhost host usage-history-settings set --enabled=false ║══════════════════════════╗ 
-                          │ ║   --hours 730d --output json                                 ║                          ║ 
-                          │ ║                                                              ║══════════════════════════╝ 
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║ns so lange wie Minuten     
+       [Host]             │ Verlauf der Auslastung                                                                      
+        Zeitplan          │ ╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗                         ▾  
+        Host-Kanäle       │─║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║─────────────────────────── 
+        Speicher          │ ║                                                              ║                            
+        Bereiche          │ ║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║                            
+                          │─║ schreibt er nicht mehr, und vorhandene Daten werden          ║─────────────────────────── 
+                          │ ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║                            
+                          │ ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║                            
+                          │─║ Stunde. Das läuft mit sudo.                                  ║─────────────────────────── 
+                          │ ║ $ sudo qhost host usage-history-settings set --enabled=false ║                            
+                          │ ║   --hours 730d --output json                                 ║                            
+                          │━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

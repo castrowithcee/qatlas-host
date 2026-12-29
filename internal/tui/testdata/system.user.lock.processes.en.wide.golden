@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Lock user                                                                                  
        [Users]            │                                                                                             
         Groups            │This user has running processes. Locking keeps them running until they end.                  
         Folders           │                                                                                             
-        Proposals         │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
-        Changes           │> Running sessions ║ keep them open                                                      ▾ ║ 
-        Log               │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
-        Updates           │                   keep them open, or end all processes of the user after the lock: ending   
-        Control stations  │                   cannot be undone                                                          
+        Proposals         │Running sessions                                                                             
+        Changes           │ keep them open                                                                           ▾  
+        Log               │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Updates           │keep them open, or end all processes of the user after the lock: ending cannot be undone     
+        Control stations  │                                                                                             
         Services          │                                                                                             
         Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

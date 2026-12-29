@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gerät hinzufügen • Umzüge • Menü • Neu laden • Beenden • Zurück            Aktionen • Hilfe 
-  ▸ ◎ Host                │  Mit dieser Leitstelle ist kein Host gekoppelt. Öffne zum Koppeln Host > Leitstellen und    
-  ▸ ▣ Sicherheit          │  wähle 'mit Host koppeln'. Ist eine andere deiner Leitstellen schon gekoppelt, bringt A     
-  ▸ ◈ Backups             │  deren Hosts hierher.                                                                       
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
-  ▸ ◌ Netzwerk            │  ändert von sich aus nichts.                                                                
-  ▸ ▤ Deployment          │                                                                                             
-    ⌖[Leitstelle]         │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ Gerät hinzufügen  Umzüge  Menü  ⇄ Neu laden  ✕ Beenden  Zurück          ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  Mit dieser Leitstelle ist kein Host gekoppelt. Öffne zum Koppeln Host > Leitstellen und    
+  ▸ ▣ Sicherheit         ▐│  wähle 'mit Host koppeln'. Ist eine andere deiner Leitstellen schon gekoppelt, bringt A     
+  ▸ ◈ Backups            ▐│  deren Hosts hierher.                                                                       
+  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▦ Software           ▐│  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+  ▸ ◌ Netzwerk           ▐│  ändert von sich aus nichts.                                                                
+  ▸ ▤ Deployment         ▐│                                                                                             
+    ⌖[Leitstelle]        ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

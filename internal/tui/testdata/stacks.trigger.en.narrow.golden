@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ deploy • update • pause • check registries • check all    actions • help 
+  ◉  │ ➤ deploy  ⇩ update  pause  ⌕ check registries          ↯ actions  ⍰ help 
   ◎  │          STACK            CURRENT      AVAILABLE    STATE     FINDINGS   
   ▣  │          ─────────────────────────────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/stacks (0)  clone                               -          
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • restart • stop • start • Stack-Details • Menü • Neu laden • Zurück • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  ⇄ restart  stop  ► start  ⌾ Stack-Details  Menü  Zurück            ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  demo-stack-app-1                                                                           
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Gruppe                                eigener Stack demo-stack                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
   ◎  │          STACK                    VERSION  VERFÜG
   ▣  │          ─────────────────────────────────────── 
   ◈  │> ▾ [ ] ■ /srv/local-example (0)   lokal        … 
@@ -31,10 +31,10 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
      │╭─ /srv/local-example ───────────────────────────╮
      ││ letzter Abruf: Fr 2026-10-30 14:25             │
      ││ Abruf fehlgeschlagen: the working copy has     │
      ││ uncommitted changes in demo/compose.yaml       │
   »  │╰────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

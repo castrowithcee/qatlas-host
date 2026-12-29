@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Bearbeiten • verwerfen                                                     Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Bearbeiten  verwerfen                                                   ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Backup eines Stacks                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                            ╭──────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │   Backups für diesen Stack │ an                                                         ▾ │ 
-        Stacks            │                            ╰──────────────────────────────────────────────────────────────╯ 
-          Übersicht       │                            ╔══════════════════════════════════════════════════════════════╗ 
-          Update-Regeln   │ > Datenordner              ║ keine                                                        ║ 
-         [Backup]         │                            ╚══════════════════════════════════════════════════════════════╝ 
-          Compose         │                            Ordner unterhalb des Stack-Ordners, die gesichert werden         
-          Prüfung         │                            [!] Ein Backup braucht mindestens einen Datenordner, ein Volume  
-        Änderungen        │                            oder einen Befehl. Korrigiere das Feld.                          
-        Läufe             │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Container         │   Volumes                  │ keine in den Compose-Dateien (benannte Volumes der Compose-  │ 
-        Vorschläge        │                            │ Dateien. Leertaste hakt ab)                                  │ 
-        Zugangsdaten      │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Wartungsfenster   │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Benachrichtigung… │   Befehl                   │ keine                                                        │ 
-        Webhooks          │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Backups           │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Limits            │   Andere Datenbank         │ keine: Dateien wie sie sind                                ▾ │ 
-  ▸ ⚙ Einstellungen       │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │   Aufbewahren (Anzahl)     │ 7                                                            │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │   Höchstalter (Tage)       │ leer                                                         │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │ Backups für diesen Stack                                                                    
+  ▾ ▤ Deployment          │ an                                                                                       ▾  
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Übersicht       │ Datenordner                                                                                 
+          Update-Regeln   │ keine                                                                                       
+         [Backup]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Compose         │ Ordner unterhalb des Stack-Ordners, die gesichert werden                                    
+          Prüfung         │ [!] Ein Backup braucht mindestens einen Datenordner, ein Volume oder einen Befehl.          
+        Änderungen        │ Korrigiere das Feld.                                                                        
+        Läufe             │ Volumes                                                                                     
+        Container         │ keine in den Compose-Dateien (benannte Volumes der Compose-Dateien. Leertaste hakt ab)      
+        Vorschläge        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Zugangsdaten      │ Befehl                                                                                      
+        Wartungsfenster   │ keine                                                                                       
+        Benachrichtigung… │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Webhooks          │ Andere Datenbank                                                                            
+        Backups           │ keine: Dateien wie sie sind                                                              ▾  
+        Limits            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⚙ Einstellungen       │ Aufbewahren (Anzahl)                                                                        
+                          │ 7                                                                                           
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Höchstalter (Tage)                                                                          
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

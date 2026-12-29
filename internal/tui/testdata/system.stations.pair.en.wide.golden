@@ -1,29 +1,27 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Pair with a host                                                                           
         Users             │                                                                                             
         Groups            │Paste the token that the other host made. It stays hidden, is never stored and never part of 
         Folders           │a command line. Nothing is sent until you confirm with sudo.                                 
         Proposals         │                                                                                             
-        Changes           │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-        Log               │> Token             ║ _                                                                    ║ 
-        Updates           │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-       [Control stations] │                    The whole line that starts with qhost-pair-.                             
-        Services          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-        Profiles          │  Person in qrelay  │ empty                                                                │ 
-  ▸ ▣ Security            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Machine in qrelay │ empty                                                                │ 
-  ▸ ▦ Software            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │  Service in qrelay │ ssh                                                                  │ 
-  ▸ ⚙ Settings            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Only over qrelay  │ no                                                                 ▾ │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+        Changes           │Token                                                                                        
+        Log               │ _                                                                                           
+        Updates           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+       [Control stations] │The whole line that starts with qhost-pair-.                                                 
+        Services          │Person in qrelay                                                                             
+        Profiles          │ empty                                                                                       
+  ▸ ▣ Security            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │Machine in qrelay                                                                            
+  ▸ ◷ Monitoring          │ empty                                                                                       
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Service in qrelay                                                                            
+  ▸ ▤ Deployment          │ ssh                                                                                         
+  ▸ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Only over qrelay                                                                             
+                          │ no                                                                                       ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

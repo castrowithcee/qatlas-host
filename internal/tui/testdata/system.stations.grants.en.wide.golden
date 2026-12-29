@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ turn on • menu • reload • quit • back                                        actions • help 
+  ▸ ◉ Overview            │ turn on  menu  ⇄ reload  ✕ quit  back                                     ↯ actions  ⍰ help 
   ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││     ⚠ Some grants or runs of this control station are missing here.                       │
         Groups            ││     rootless:away was not asked: not running. Its grants and runs are not shown.          │
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

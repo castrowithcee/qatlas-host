@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                 ⠋ Run web-shop 0:42  ● uncommitted
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │  Uncommitted changes of /srv/stacks-example                                                 
-  ▸ ▣ Security            │ ╔═ Commit ═════════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Commit 2 files of /srv/stacks-example?                     ║                            
-  ▸ ◷ Monitoring          │ ║                                                              ║                            
-  ▸ ▦ Software            │>║ Qatlas Host checks that every stack of the files still loads ║                            
-  ▸ ◌ Network             │ ║ and that no secret goes along, commits them as they are now  ║                            
-  ▾ ▤ Deployment          │ ║ and pushes the commit. The normal run then deploys their     ║                            
-       [Stacks]           │ ║ stacks.                                                      ║                            
-        Changes           │ ║ demo-stack/.env                                              ║                            
-        Runs              │ ║ demo-stack/compose.yaml                                      ║                            
-        Containers        │ ║ $ sudo qhost source commit --head                            ║                            
-        Proposals         │ ║   1111111111111111111111111111111111111111 --output json --  ║                            
-        Credentials       │ ║   /srv/stacks-example demo-stack/.env                        ║                            
-        Maintenance wind… │ ║   demo-stack/compose.yaml                                    ║                            
-        Notifications     │ ║                                                              ║                            
-        Webhooks          │ ║                               > cancel <  [ yes, with sudo ] ║                            
-        Backups           │ ╚══════════════════════════════════════════════════════════════╝                            
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │  A commit takes all files of the list. secrets.env, data folders and new files below a bind 
-                          │  mount that holds data belong to the host and are never part of it. New files in a read-only
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  Uncommitted changes of /srv/stacks-example                                                 
+  ▸ ▣ Security           ▐│ ╔═ Commit ═════════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups            ▐│ ║ ⚠ Commit 2 files of /srv/stacks-example?                     ║                            
+  ▸ ◷ Monitoring         ▐│ ║                                                              ║                            
+  ▸ ▦ Software           ▐│>║ Qatlas Host checks that every stack of the files still loads ║                            
+  ▸ ◌ Network            ▐│ ║ and that no secret goes along, commits them as they are now  ║                            
+  ▾ ▤ Deployment         ▐│ ║ and pushes the commit. The normal run then deploys their     ║                            
+       [Stacks]          ▐│ ║ stacks.                                                      ║                            
+        Changes          ▐│ ║ demo-stack/.env                                              ║                            
+        Runs             ▐│ ║ demo-stack/compose.yaml                                      ║                            
+        Containers       ▐│ ║ $ sudo qhost source commit --head                            ║                            
+        Proposals        ▐│ ║   1111111111111111111111111111111111111111 --output json --  ║                            
+        Credentials      ▐│ ║   /srv/stacks-example demo-stack/.env                        ║                            
+        Maintenance wind…▐│ ║   demo-stack/compose.yaml                                    ║                            
+        Notifications    ▐│ ║                                                              ║                            
+        Webhooks         ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Backups          ▐│ ╚══════════════════════════════════════════════════════════════╝ and new files below a bind 
+        Limits           ▕│  mount that holds data belong to the host and are never part of it. New files in a read-only
   « Collapse              │  mounted configuration folder are part of it.                                               
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                      ⠋ Run web-shop 0:42  ● uncommitted

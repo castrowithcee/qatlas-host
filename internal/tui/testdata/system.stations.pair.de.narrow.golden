@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Host › Leitstellen                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
  [◎] │  Mit einem Host koppeln                                                  
   ▣  │                                                                          
   ◈  │Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt,  
   ◷  │wird nie gespeichert und steht nie in einer Befehlszeile. Erst nach       
   ▦  │deiner Bestätigung mit sudo wird etwas gesendet.                          
   ◌  │                                                                          
-  ▤  │                    ╔═══════════════════════════════════════════════════╗▐
-  ⚙  │> Token             ║ _                                                 ║▐
-     │                    ╚═══════════════════════════════════════════════════╝▐
-     │                    Die ganze Zeile, die mit qhost-pair- beginnt.        ▐
-     │                    ╭───────────────────────────────────────────────────╮▐
-     │  Person in qrelay  │ leer                                              │▐
-     │                    ╰───────────────────────────────────────────────────╯▐
-     │                    ╭───────────────────────────────────────────────────╮▐
-     │  Rechner in qrelay │ leer                                              │▐
-     │                    ╰───────────────────────────────────────────────────╯▐
-     │                    ╭───────────────────────────────────────────────────╮▐
-     │  Dienst in qrelay  │ ssh                                               │▕
-     │                    ╰───────────────────────────────────────────────────╯▕
+  ▤  │Token                                                                    ▐
+  ⚙  │ _                                                                       ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Die ganze Zeile, die mit qhost-pair- beginnt.                            ▐
+     │Person in qrelay                                                         ▐
+     │ leer                                                                    ▐
+     │─────────────────────────────────────────────────────────────────────────▐
+     │Rechner in qrelay                                                        ▕
+     │ leer                                                                    ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
      │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

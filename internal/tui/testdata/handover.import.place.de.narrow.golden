@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Übergabe: Wohin der Stack kommt                                         
   ▣  │                                                                          
-  ◈  │         ╔══════════════════════════════════════════════════════════════╗ 
-  ◷  │> Wohin  ║ ein neuer Stack-Ordner für sich                            ▾ ║ 
-  ▦  │         ╚══════════════════════════════════════════════════════════════╝ 
-  ◌  │         In einen neuen Stack-Ordner für sich oder in eine bestehende     
- [▤] │         Quelle, in der der Stack in einem Commit zum Ordner wird.        
-  ⚙  │         ╭──────────────────────────────────────────────────────────────╮ 
-     │  Ordner │ leer                                                         │ 
-     │         ╰──────────────────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
+  ◈  │Wohin                                                                     
+  ◷  │ ein neuer Stack-Ordner für sich                                       ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in   
+ [▤] │der der Stack in einem Commit zum Ordner wird.                            
+  ⚙  │Ordner                                                                    
+     │ leer                                                                     
+     │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

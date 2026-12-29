@@ -22,10 +22,11 @@ func toDisplayNameField(t *testing.T, m *Model, b *fakeBackend, info DisplayName
 		send(m, "pgup") // the read-only line takes no focus, so its section is paged to
 		return
 	}
-	for i := 0; i < 40 && !strings.Contains(flat(m.render()), "> Display name"); i++ {
+	focused := func() bool { return m.set.form != nil && m.set.form.form.Focused() == fieldDisplayName }
+	for i := 0; i < 40 && !focused(); i++ {
 		send(m, "down")
 	}
-	if !strings.Contains(flat(m.render()), "> Display name") {
+	if !focused() {
 		t.Fatalf("no field Display name:\n%s", m.render())
 	}
 }

@@ -1,23 +1,21 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Rezept installieren oder einstellen                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Installiert ein Software-Rezept oder stellt das auf dem Host ein. Als direkt markierte       
   ▸ ◷ Überwachung         │Rezepte laufen ohne Genehmigung, jedes andere wird ein Vorschlag.                            
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Rezept           ║ borg (direkt)                                                       ▾ ║ 
-    ⌖[Leitstelle]         │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │                   Angeboten werden nur Rezepte, die sich von hier installieren oder         
-                          │                   einstellen lassen.                                                        
-                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-                          │  Aktion           │ installieren                                                        ▾ │ 
-                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
-                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-                          │  Grund (optional) │ leer                                                                  │ 
-                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │Rezept                                                                                       
+  ▸ ▤ Deployment          │ borg (direkt)                                                                            ▾  
+    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │Angeboten werden nur Rezepte, die sich von hier installieren oder einstellen lassen.         
+                          │Aktion                                                                                       
+                          │ installieren                                                                             ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Grund (optional)                                                                             
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -42,3 +40,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

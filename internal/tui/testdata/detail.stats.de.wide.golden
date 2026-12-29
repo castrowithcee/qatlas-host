@@ -1,32 +1,30 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
-  ▸ ◎ Host                ││ > ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-  ▸ ▣ Sicherheit          ││     Adds a dark theme.                                                                   │▕
-  ▸ ◈ Backups             ││                                                                                          │▕
-  ▸ ◷ Überwachung         ││     - faster start                                                                       │▕
-  ▸ ▦ Software            ││     - fixes the upload limit                                                             │▕
-  ▸ ◌ Netzwerk            ││   ▸ 1.4.3  2026-10-20                                                                    │▕
-  ▾ ▤ Deployment          ││   mehr unter https://example.invalid/app/releases                                        │▕
-        Stacks            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-         [Übersicht]      │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
-          Update-Regeln   ││ API_SIGNING_KEY                                                                          │▕
-          Backup          ││ DB_PASSWORD                                                                              │▕
-          Compose         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-          Prüfung         │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
-        Änderungen        ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▐
-        Läufe             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Container         │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▐
-        Vorschläge        ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▐
-        Zugangsdaten      ││ arbeitet.                                                                                │▐
-        Wartungsfenster   ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐
-        Benachrichtigung… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Webhooks          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
-        Backups           ││ 20261030T140100Z-0123abcd                                                                │▐
-        Limits            ││   10-30 14:01  12.0 MiB                                                                  │▐
-  ▸ ⚙ Einstellungen       ││ 20261023T031000Z-4567cdef                                                                │▐
-                          ││   10-23 03:10  11.0 MiB                                                                  │▐
-                          ││ 20261016T031000Z-89abcdef                                                                │▐
+  ▸ ◉ Übersicht           │ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host                ││                                                                                          │▕
+  ▸ ▣ Sicherheit          ││     - faster start                                                                       │▕
+  ▸ ◈ Backups             ││     - fixes the upload limit                                                             │▕
+  ▸ ◷ Überwachung         ││ > ▸ 1.4.3  2026-10-20                                                                    │▕
+  ▸ ▦ Software            ││   mehr unter https://example.invalid/app/releases                                        │▕
+  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▾ ▤ Deployment          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
+        Stacks            ││ API_SIGNING_KEY                                                                          │▕
+         [Übersicht]      ││ DB_PASSWORD                                                                              │▕
+          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+          Backup          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+          Compose         ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▐
+          Prüfung         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Änderungen        │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▐
+        Läufe             ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▐
+        Container         ││ arbeitet.                                                                                │▐
+        Vorschläge        ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐
+        Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Wartungsfenster   │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
+        Benachrichtigung… ││ 20261030T140100Z-0123abcd                                                                │▐
+        Webhooks          ││   10-30 14:01  12.0 MiB                                                                  │▐
+        Backups           ││ 20261023T031000Z-4567cdef                                                                │▐
+        Limits            ││   10-23 03:10  11.0 MiB                                                                  │▐
+  ▸ ⚙ Einstellungen       ││ 20261016T031000Z-89abcdef                                                                │▐
                           ││   0 B  unvollständig                                                                     │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Auslastung, letzte 7 Tage ──────────────────────────────────────────────────────────────╮▐
@@ -48,3 +46,5 @@
                           ││                                                                                          │▕
                           ││ demo-stack-db-1                                                                          │▕
   « Einklappen            ││   Speicher  Spitze 300.0 MiB, meist höchstens 250.0 MiB, Limit 512.0 MiB, 59 % genutzt   │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

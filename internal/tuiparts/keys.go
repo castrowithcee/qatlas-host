@@ -180,3 +180,19 @@ func HumanSize(n int64) string {
 	}
 	return fmt.Sprintf("%.1f %s", f, suffix)
 }
+
+// NewKeymap is the key table of both interfaces, which also carries their flat look and
+// the icons of actionIcons.
+func NewKeymap(actions []kittui.Action, charset kittui.CharsetMode) (*kittui.Keymap, error) {
+	actions = slices.Clone(actions)
+	for i, a := range actions {
+		if a.IconName == "" {
+			actions[i].IconName = actionIcons[a.ID]
+		}
+	}
+	keys, err := kittui.NewKeymap(actions, charset)
+	if err != nil {
+		return nil, err
+	}
+	return keys, keys.SetLook(kittui.FieldsFlat)
+}

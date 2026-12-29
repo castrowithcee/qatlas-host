@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Rezept installieren oder einstellen             
   ▣  │                                                  
   ◈  │Installiert ein Software-Rezept oder stellt das   
@@ -8,19 +8,17 @@
   ▦  │laufen ohne Genehmigung, jedes andere wird ein    
   ◌  │Vorschlag.                                        
   ▤  │                                                  
- [⌖] │                   ╔════════════════════════════╗ 
-  ⚙  │> Rezept           ║ borg (direkt)            ▾ ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Angeboten werden nur Rezepte,  
-     │                   die sich von hier installieren 
-     │                   oder einstellen lassen.        
-     │                   ╭────────────────────────────╮ 
-     │  Aktion           │ installieren             ▾ │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Grund (optional) │ leer                       │ 
-     │                   ╰────────────────────────────╯ 
-     │                                                  
+ [⌖] │Rezept                                            
+  ⚙  │ borg (direkt)                                 ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Angeboten werden nur Rezepte, die sich von hier   
+     │installieren oder einstellen lassen.              
+     │Aktion                                            
+     │ installieren                                  ▾  
+     │───────────────────────────────────────────────── 
+     │Grund (optional)                                  
+     │ leer                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -42,3 +40,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

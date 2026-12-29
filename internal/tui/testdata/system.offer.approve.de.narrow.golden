@@ -1,10 +1,10 @@
-◆ Qatlas Host  v1.2.3   Host › Vorschläge                   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, mit sudo • markieren                    Aktionen • Hilfe 
+  ◉  │ ⊗ abbrechen  ja, mit sudo  markieren                 ↯ Aktionen  ⍰ Hilfe 
  [◎] │  ⚠ Das Profil der Control station office der Ebene Rolle zuweisen und   ▐
   ▣  │    die angehakten Änderungen ausführen?                                 ▐
   ◈  │                                                                         ▐
-  ◷  │  Zuerst wird das Profil zugewiesen, dann laufen die Änderungen          ▐
+  ◷  │  Zuerst wird das Profil zugewiesen, dann laufen die Änderungen          ▕
   ▦  │  nacheinander, jede mit eigenem Eintrag unter Host > Änderungen. Die    ▕
   ◌  │  erste, die scheitert, beendet den Lauf, und was vorher lief, bleibt.   ▕
   ▤  │  Was nicht läuft, bleibt eine Abweichung unter Host > Profile.          ▕
@@ -19,6 +19,6 @@
      │    >   port: 40222                                                      ▕
      │    > firewall:                                                          ▕
      │    >   ports: []                                                        ▕
-     │    > updates:                                                           ▕
-     │    >   automatic: true                                                  ▕
-  »  │                                                                         ▕
+  »  │    > updates:                                                           ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

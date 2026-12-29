@@ -1,24 +1,22 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Open a port                                                                                
   ▾ ▣ Security            │                                                                                             
         Assessment        │This adds a rule to the firewall (ufw) that lets everyone on the internet reach the port.    
         SSH               │Whatever listens on it becomes reachable. The reason is stored as the comment of the rule,   
         Firewall          │so anyone who reads the firewall later sees why the port is open.                            
          [Rules and por…] │                                                                                             
-          Blocked addres… │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-        Unusual activity  │  Port     │ 8080                                                                          │ 
-        First setup       │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◈ Backups             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Protocol │ tcp                                                                         ▾ │ 
-  ▸ ▦ Software            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Reason   ║ demo blog_                                                                    ║ 
-  ▸ ⚙ Settings            │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-                          │           Required: one line, at most 120 characters, for example: web server of the demo   
-                          │           shop.                                                                             
-                          │                                                                                             
+          Blocked addres… │Port                                                                                         
+        Unusual activity  │ 8080                                                                                        
+        First setup       │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │Protocol                                                                                     
+  ▸ ◷ Monitoring          │ tcp                                                                                      ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Reason                                                                                       
+  ▸ ▤ Deployment          │ demo blog_                                                                                  
+  ▸ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │Required: one line, at most 120 characters, for example: web server of the demo shop.        
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

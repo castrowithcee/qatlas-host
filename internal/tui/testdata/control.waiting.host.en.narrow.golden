@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group • way • menu • back         actions • help 
+  ◉  │ group  way  menu  back         ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ This control station waits for the       │
   ◈  ││       admission.                               │
@@ -26,9 +26,9 @@
      ││ Port                            2222          │▐
      ││ Over qrelay                     -             │▐
      ││ Way used last                   -             │▐
-     ││ Host key type                   ssh-ed25519   │▐
-     ││ ID of this station on the host  office        │▐
-     ││ Role                            propose       │▐
-     ││ Paired since                    -             │▕
-     ││ Group                           -             │▕
-  »  ││ Host key fingerprint                          │▕
+     ││ Host key type                   ssh-ed25519   │▕
+     ││ ID of this station on the host  office        │▕
+     ││ Role                            propose       │▕
+  »  ││ Paired since                    -             │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

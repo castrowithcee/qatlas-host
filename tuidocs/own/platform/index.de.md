@@ -1,10 +1,10 @@
 ---
 title: Einstellungen dieses Geräts
-keywords: [Einstellungen, Theme, Sprache, Seitenleiste, Icons, Maus, Rechtsklick, Kontextmenü, Tooltips, Fußzeile, Allgemein]
+keywords: [Einstellungen, Theme, Sprache, Seitenleiste, Icons, Maus, Rechtsklick, Kontextmenü, Tooltips, Statusleiste, Fußzeile, Allgemein]
 ---
 # Einstellungen dieses Geräts
 
-Diese Einstellungen ändern nur, wie qhost auf diesem Gerät aussieht und reagiert: das Theme, die Sprache, die Icons, die Maus, den Rechtsklick, die Tooltips und die Höhe der Fußzeile. Sie erreichen keinen Host und keine Leitstelle und brauchen keine Passphrase.
+Diese Einstellungen ändern nur, wie qhost auf diesem Gerät aussieht und reagiert: das Theme, die Sprache, die Icons, die Maus, den Rechtsklick, die Tooltips, den Ort der Statusangaben und die Höhe der Fußzeile. Die Fußzeile wirkt nicht, solange die Statusangaben unten stehen. Sie erreichen keinen Host und keine Leitstelle und brauchen keine Passphrase.
 
 Jede bestätigte Auswahl wird sofort gespeichert und gilt sofort, es gibt nichts zu speichern. {back} verlässt das Formular. Lässt sich eine Auswahl nicht speichern, steht der Grund unter dem Feld und der vorige Wert gilt weiter.
 
@@ -16,4 +16,4 @@ Die Maus hebt außerdem hervor, was ein Klick träfe, und ein Tooltip sagt, was 
 
 ## Ein neueres Release
 
-Gibt es ein neueres Release, steht der Schritt dorthin neben dem Produktnamen. Ein Klick darauf oder {update} fragt, ob es installiert werden soll: Das Release kommt von GitHub und wird für den ganzen Rechner installiert, und sudo fragt nach deinem Passwort. Die laufende Oberfläche bleibt auf der alten Version, bis du sie neu öffnest. Die Einstellung zur Release-Prüfung schaltet die Suche ab.
+Gibt es ein neueres Release, steht der Schritt dorthin in der Statusleiste, oder im Kopf, wenn die Statusangaben oben stehen. Ein Klick darauf oder {update} fragt, ob es installiert werden soll: Das Release kommt von GitHub und wird für den ganzen Rechner installiert, und sudo fragt nach deinem Passwort. Die laufende Oberfläche bleibt auf der alten Version, bis du sie neu öffnest. Die Einstellung zur Release-Prüfung schaltet die Suche ab.

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ mit Remote • Dateien wählen • abbrechen • ja, ausführen                    Aktionen • Hilfe 
-  ▸ ◎ Host                │  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
-  ▸ ▣ Sicherheit          │                                                                                            ▐
-  ▸ ◈ Backups             │  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
-  ▸ ◷ Überwachung         │  seine Liste unverändert ist. Container dieser Stacks laufen bereits, ein Deploy würde     ▐
-  ▸ ▦ Software            │  daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur. ▐
-  ▸ ◌ Netzwerk            │                                                                                            ▐
-  ▾ ▤ Deployment          │    Ordner: /srv/files-example                                                              ▐
-       [Stacks]           │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien) ▐
-        Änderungen        │    Eigentümer: root, Gruppe: root, Modus: 0755                                             ▐
-        Läufe             │    der Dienst kann ihn schreiben: nein                                                     ▐
-        Container         │    Rechte werden gesetzt: ja                                                               ▕
-        Vorschläge        │                                                                                            ▕
-        Zugangsdaten      │  Dateien des ersten Commits (3)                                                            ▕
-        Wartungsfenster   │    demo/.env                                                                               ▕
-        Benachrichtigung… │    demo/acme.json                                                                          ▕
-        Webhooks          │    demo/compose.yaml                                                                       ▕
-        Backups           │                                                                                            ▕
-        Limits            │  Unklare Dateien (2), Daten oder ein Secret können darin liegen                            ▕
-  ▸ ⚙ Einstellungen       │    Sie bleiben draußen, solange du sie nicht wählst. Die Wahl plant den Ordner neu. Eine   ▕
-                          │    gewählte Datei mit Secret-Inhalt wird vor jedem Push weiter geprüft.                    ▕
-  « Einklappen            │    [x] demo/acme.json: writable-file                                                       ▕
+  ▸ ◉ Übersicht          ▐│ mit Remote  Dateien wählen  ⊗ abbrechen  ja, ausführen                  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
+  ▸ ▣ Sicherheit         ▐│                                                                                            ▐
+  ▸ ◈ Backups            ▐│  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
+  ▸ ◷ Überwachung        ▐│  seine Liste unverändert ist. Container dieser Stacks laufen bereits, ein Deploy würde     ▐
+  ▸ ▦ Software           ▐│  daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur. ▐
+  ▸ ◌ Netzwerk           ▐│                                                                                            ▐
+  ▾ ▤ Deployment         ▐│    Ordner: /srv/files-example                                                              ▐
+       [Stacks]          ▐│    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien) ▐
+        Änderungen       ▐│    Eigentümer: root, Gruppe: root, Modus: 0755                                             ▕
+        Läufe            ▐│    der Dienst kann ihn schreiben: nein                                                     ▕
+        Container        ▐│    Rechte werden gesetzt: ja                                                               ▕
+        Vorschläge       ▐│                                                                                            ▕
+        Zugangsdaten     ▐│  Dateien des ersten Commits (3)                                                            ▕
+        Wartungsfenster  ▐│    demo/.env                                                                               ▕
+        Benachrichtigung…▐│    demo/acme.json                                                                          ▕
+        Webhooks         ▐│    demo/compose.yaml                                                                       ▕
+        Backups          ▐│                                                                                            ▕
+        Limits           ▕│  Unklare Dateien (2), Daten oder ein Secret können darin liegen                            ▕
+  « Einklappen            │    Sie bleiben draußen, solange du sie nicht wählst. Die Wahl plant den Ordner neu. Eine   ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

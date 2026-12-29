@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ schließen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ⊗ schließen                                                             ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Der Stack demo-stack lässt sich noch nicht importieren.                                   ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Nichts wurde geändert. Räume aus dem Weg, was gegen den Import steht, und starte ihn dann ▐
@@ -23,8 +23,8 @@
                           │                                                                                            ▐
                           │  WARNUNG: Was der Stack auf diesem Host darf                                               ▐
                           │    Jeder kann ein Archiv erzeugen. Lies jede Zeile, bevor du bestätigst.                   ▐
-                          │    !! web: privileged true (volle Kontrolle über diesen Host)                              ▐
-                          │    !! web bindet /var/run/docker.sock ein, das den Socket der Container-Engine erreicht    ▐
+                          │    !! web: privileged true (volle Kontrolle über diesen Host)                              ▕
+                          │    !! web bindet /var/run/docker.sock ein, das den Socket der Container-Engine erreicht    ▕
                           │    (volle Kontrolle über diesen Host)                                                      ▕
                           │    ! db bindet den Ordner /etc/hosts dieses Hosts ein (nur lesend)                         ▕
                           │    ! Die Einstellung backup.command führt diesen Befehl aus: "sh" "-c" "echo hi"           ▕
@@ -35,6 +35,6 @@
                           │    demo/db:9: NICHT für diese Architektur                                                  ▕
                           │                                                                                            ▕
                           │  Daten                                                                                     ▕
-                          │    12.0 MiB insgesamt                                                                      ▕
-                          │    Ordner data                                                                             ▕
-  « Einklappen            │    Volume demo-stack_db                                                                    ▕
+  « Einklappen            │    12.0 MiB insgesamt                                                                      ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

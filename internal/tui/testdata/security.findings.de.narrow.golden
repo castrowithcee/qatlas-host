@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten        ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Auffälligkeiten                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Verdacht klären • Programme vergleichen • Zurück        Aktionen • Hilfe 
+  ◉  │ Verdacht klären  Programme vergleichen  Zurück       ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
  [▣] ││   ▾ ⚠ Der letzte Vergleich der Programmdateien ist unvollständig.      │
   ◈  ││     Lauf vom 2026-10-27 03:10: einige Programme ließen sich nicht      │
@@ -16,9 +16,9 @@
      │  ─────────────────────────────────────────────────────────────────────── 
      │> 2026-10-30 09:30  EINBRUCHSV…  deploy    203.0.113.9 (v…               ▐
      │  2026-10-30 09:40  neuer Dien…  root      /etc/systemd/s…               ▐
-     │  2026-10-30 03:00  Programm v…            /usr/bin/demo …               ▕
+     │  2026-10-30 03:00  Programm v…            /usr/bin/demo …               ▐
      │  2026-10-29 11:00  neuer Cron…  ben       /etc/cron.d/de…               ▕
-     │  Automatische Reaktion: aus.                                             
-     │                                                                          
-     │  EINBRUCHSVERDACHT deploy: 203.0.113.9 (vorher 14 fehlgeschlagene        
-  »  │  Anmeldungen, gesperrt durch fail2ban)                                   
+     │  2026-10-29 10:00  neues Kont…  demo0     /etc/passwd                   ▕
+  »  │  Automatische Reaktion: aus.                                             
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

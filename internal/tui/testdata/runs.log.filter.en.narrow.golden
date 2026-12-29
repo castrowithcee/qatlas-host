@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Runs      ⠋ Run web-shop 3:00:00
+◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │ save log • search • back          actions • help 
+  ◉  │ save log  ⌕ search  back       ↯ actions  ⍰ help 
   ◎  │  demo-stack  succeeded  20261030T140200Z-0000000c
   ▣  │  info middle line                                
   ◈  │  info late line                                  
@@ -9,6 +9,6 @@
   ◌  │                                                  
  [▤] │                                                  
   ⚙  │                                                  
-     │                                                  
-     │                                                  
   »  │[ following ]  [ search ]           lines 1-2 of 2
+─────┴──────────────────────────────────────────────────
+                                  ⠋ Run web-shop 3:00:00

@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
   ◎  │Name                                                                      
-  ▣  │               ╭────────────────────────────────────────────────────────╮ 
-  ◈  │   Anzeigename │ leer                                                   │ 
-  ◷  │               ╰────────────────────────────────────────────────────────╯ 
+  ▣  │ Anzeigename                                                              
+  ◈  │ leer                                                                     
+  ◷  │───────────────────────────────────────────────────────────────────────── 
   ▦  │Vorschläge                                                                
-  ◌  │                    ╔═══════════════════════════════════════════════════╗ 
-  ▤  │ > Freie Vorschläge ║ an                                              ▾ ║ 
- [⚙] │                    ╚═══════════════════════════════════════════════════╝ 
-     │                    Agenten dürfen Befehle vorschlagen, die Qatlas Host   
-     │                    nicht prüft und nicht rückgängig machen kann          
-     │                                                                          
-     │                                                                          
+  ◌  │ Freie Vorschläge                                                         
+  ▤  │ an                                                                    ▾  
+ [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │ Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und      
+     │ nicht rückgängig machen kann                                             
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

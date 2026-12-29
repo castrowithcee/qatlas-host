@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
  [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
   ▣  │      ─────────────────────────────────────────────────────────────────── 
   ◈  │  ▾ ■ Users (3)                                                           
@@ -12,13 +12,13 @@
      │  ║ sessions stay open until they end. Runs with sudo, goes into ║        
      │  ║ the journal and can be undone.                               ║        
      │  ║ $ usermod -L root                                            ║        
-     │  ║                                                              ║        
-     │  ║                               > cancel <  [!yes, with sudo ] ║        
-     │╭─╚══════════════════════════════════════════════════════════════╝───────╮
-     ││ Home: /root                                                            │
-     ││ Primary group: root                                                    │
+     │╭─║                                                              ║───────╮
+     ││ ║                               > cancel <  [!yes, with sudo ] ║       │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Further groups: -                                                      │
      ││ Access: no administrator                                               │
      ││ Login: unknown                                                         │
      ││ Login state and SSH keys are shown to root only.                       │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

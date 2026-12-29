@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                        ↯ actions  ⍰ help 
  [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
   ▣  │  ╔═ Change the host ════════════════════════════════════════ × ═╗─────── 
   ◈  │  ║ ⚠ Create the user dora with an initial password that must be ║        
@@ -12,13 +12,13 @@
      │  ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
      │  ║   dora                                                       ║        
      │  ║ $ chpasswd < <password>                                      ║        
-     │  ║ $ chage -d 0 dora                                            ║        
-     │  ║ $ [builtin] authorized-keys-add dora < <ssh key              ║        
-     │╭─║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║───────╮
+     │╭─║ $ chage -d 0 dora                                            ║───────╮
+     ││ ║ $ [builtin] authorized-keys-add dora < <ssh key              ║       │
+     ││ ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║       │
      ││ ║                                                              ║       │
      ││ ║                               > cancel <  [ yes, with sudo ] ║       │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ Access: administrator with access to Qatlas Host                       │
-     ││ Login: unknown                                                         │
      ││ Login state and SSH keys are shown to root only.                       │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

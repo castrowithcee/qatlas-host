@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ add • remove • instance • menu • reload • quit • back                        actions • help 
-  ▸ ◎ Host                │  Instance: rootless:alice                                                                   
-  ▸ ▣ Security            │  NAME     STORED                                                                            
-  ▸ ◈ Backups             │  ─────────────────────────                                                                  
-  ▸ ◷ Monitoring          │> ghcr.io  2026-10-29 09:00                                                                  
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
-        Stacks            │                                                                                             
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-       [Credentials]      │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ + add  remove  instance  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  Instance: rootless:alice                                                                   
+  ▸ ▣ Security           ▐│  NAME     STORED                                                                            
+  ▸ ◈ Backups            ▐│  ─────────────────────────                                                                  
+  ▸ ◷ Monitoring         ▐│> ghcr.io  2026-10-29 09:00                                                                  
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│                                                                                             
+        Stacks           ▐│                                                                                             
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+       [Credentials]     ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗        ⠋ Lauf web-shop 0:42
-──────────────────────────┬─║ : Befehl suchen oder ausführen…                              ║────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ║                                                              ║ils        Aktionen • Hilfe 
-  ▸ ◎ Host               ▐│ ║ > go übersicht    Den Bereich Übersicht öffnen              ▐║AND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│ ║   go host         Den Bereich Host öffnen                   ▕║─────────────────           
-  ▸ ◈ Backups            ▐│>║   go sicherheit   Den Bereich Sicherheit öffnen             ▕║oyt   1 Warnung             
-  ▸ ◷ Überwachung        ▐│ ║   go backups      Den Bereich Backups öffnen                ▕║n     keine                 
-  ▸ ▦ Software           ▐│ ║   go überwachung  Den Bereich Überwachung öffnen            ▕║ernt  keine                 
-  ▸ ◌ Netzwerk           ▕│ ║   go software     Den Bereich Software öffnen               ▕║back  1 Fehler              
-  ▾ ▤ Deployment         ▕│ ║   go netzwerk     Den Bereich Netzwerk öffnen               ▕║t     keine                 
-       [Stacks]          ▕│ ║   go deployment   Den Bereich Deployment öffnen             ▕║nnt   2 Warnungen           
-        Änderungen       ▕│ ║                                                              ║                            
-        Läufe            ▕│ ║ enter Öffnen oder bestätigen  esc Zurück                     ║                            
-  « Einklappen            │ ╚══════════════════════════════════════════════════════════════╝                            
+◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗                            
+──────────────────────────┬─║  ⌕ _Suchen…                                                  ║────────────────────────────
+  ▸ ◉ Übersicht          ▐│ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║etails  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│ ║                                                              ║AND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│ ║ > go übersicht    Den Bereich Übersicht öffnen              ▐║─────────────────           
+  ▸ ◈ Backups            ▐│>║   go host         Den Bereich Host öffnen                   ▕║oyt   1 Warnung             
+  ▸ ◷ Überwachung        ▕│ ║   go sicherheit   Den Bereich Sicherheit öffnen             ▕║n     keine                 
+  ▸ ▦ Software           ▕│ ║   go backups      Den Bereich Backups öffnen                ▕║ernt  keine                 
+  ▸ ◌ Netzwerk           ▕│ ║   go überwachung  Den Bereich Überwachung öffnen            ▕║back  1 Fehler              
+  ▾ ▤ Deployment         ▕│ ║   go software     Den Bereich Software öffnen               ▕║t     keine                 
+       [Stacks]          ▕│ ║   go netzwerk     Den Bereich Netzwerk öffnen               ▕║nnt   2 Warnungen           
+  « Einklappen            │ ║                                                              ║                            
+──────────────────────────┴─║ enter Öffnen oder bestätigen  esc Zurück                     ║────────────────────────────
+                            ╚══════════════════════════════════════════════════════════════╝        ⠋ Lauf web-shop 0:42

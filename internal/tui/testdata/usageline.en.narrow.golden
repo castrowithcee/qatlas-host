@@ -1,7 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
-               C  12%   R  83%⚠  D  96%✗  N ↓2.0K ↑100B 
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ deploy • update • pause           actions • help 
+  ◉  │ ➤ deploy  ⇩ update  pause      ↯ actions  ⍰ help 
   ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
   ▣  │      ─────────────────────────────────────────── 
   ◈  │> [ ] demo-stack   1.4.2    1.5.0      depl…  1 … 
@@ -10,5 +9,6 @@
   ◌  │  [ ] photo-album  2.0.1    error      roll…  1 … 
  [▤] │  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  no… 
   ⚙  │  [ ] wiki         1.41.0   unchecked  pinn…  2 … 
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+C  12%   R  83%⚠  D  96%✗            ⠋ Run web-shop 0:42

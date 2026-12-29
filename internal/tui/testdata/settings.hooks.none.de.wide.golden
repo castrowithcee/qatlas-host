@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Empfänger einrichten • Adresse • Zone • Menü • Neu laden • Beenden         Aktionen • Hilfe 
-  ▸ ◎ Host                │╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse  │
-  ▸ ◈ Backups             ││ Qatlas Host sofort einen Stack prüfen. Eine erste Einrichtung lauscht nur auf diesem      │
-  ▸ ◷ Überwachung         ││ Host, auf 127.0.0.1:8480, wenn unten keine andere Adresse steht.                          │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-        Stacks            │   Adresse │ leer                                                                          │ 
-        Änderungen        │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
->      [Webhooks]         │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ + Empfänger einrichten  ✐ Adresse  Zone  Menü  ⇄ Neu laden  ✕ Beenden   ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit         ▐││ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse  │
+  ▸ ◈ Backups            ▐││ Qatlas Host sofort einen Stack prüfen. Eine erste Einrichtung lauscht nur auf diesem      │
+  ▸ ◷ Überwachung        ▐││ Host, auf 127.0.0.1:8480, wenn unten keine andere Adresse steht.                          │
+  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Netzwerk           ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│ Adresse                                                                                     
+        Stacks           ▐│ leer                                                                                        
+        Änderungen       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+>      [Webhooks]        ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

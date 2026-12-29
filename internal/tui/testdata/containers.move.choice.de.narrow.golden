@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen • Zurück                          Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen  Zurück                         ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Fremdes Projekt übernehmen                                              
   ▣  │                                                                          
-  ◈  │                 ╔══════════════════════════════════════════════════════╗ 
-  ◷  │> Übernehmen als ║ eigene Quelle                                      ▾ ║ 
-  ▦  │                 ╚══════════════════════════════════════════════════════╝ 
-  ◌  │                 ╔════════════════════════════════════════════════╗hoben, 
- [▤] │                 ║ > eigene Quelle                                ║       
-  ⚙  │                 ║   in die Quelle /srv/stacks-example verschoben ║       
-     │                 ╚════════════════════════════════════════════════╝       
-     │                                                                          
-     │                                                                          
+  ◈  │Übernehmen als                                                            
+  ◷  │ eigene Quelle                                                         ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │╔════════════════════════════════════════════════╗hoben, wobei die        
+ [▤] │║ > eigene Quelle                                ║                        
+  ⚙  │║   in die Quelle /srv/stacks-example verschoben ║                        
+     │╚════════════════════════════════════════════════╝                        
      │                                                                          
      │                                                                          
      │                                                                          
@@ -38,3 +36,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

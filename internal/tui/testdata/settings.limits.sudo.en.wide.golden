@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │  Limits for new stacks                                                                      
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │300 new stacks are held back. Before anything changes you see how many of them start.        
-  ▸ ◷ Monitoring          │ ╔═ Change limits ══════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Change the limits for new stacks?                          ║──────────────────────────╮ 
-  ▸ ◌ Network             │●║                                                              ║                 was: 256 │ 
-  ▾ ▤ Deployment          │ ║ After this 300 stacks start.                                 ║──────────────────────────╯ 
-        Stacks            │ ║ Stacks in total: 256 -> 400                                  ║══════════════════════════╗ 
-        Changes           │●║ New stacks at once: 10 -> 300                                ║                  was: 10 ║ 
-        Runs              │ ║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║══════════════════════════╝ 
-        Containers        │ ║   --yes --output json                                        ║l held back, 1 to 2000,     
-        Proposals         │ ║                                                              ║                            
-        Credentials       │ ║                               > cancel <  [ yes, with sudo ] ║                            
-        Maintenance wind… │ ╚══════════════════════════════════════════════════════════════╝                            
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-       [Limits]           │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  Limits for new stacks                                                                      
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ◷ Monitoring         ▐│ ╔═ Change limits ══════════════════════════════════════════ × ═╗                            
+  ▸ ▦ Software           ▐│●║ ⚠ Change the limits for new stacks?                          ║                            
+  ▸ ◌ Network            ▐│ ║                                                              ║                  was: 256  
+  ▾ ▤ Deployment         ▐│─║ After this 300 stacks start.                                 ║─────────────────────────── 
+        Stacks           ▐│●║ Stacks in total: 256 -> 400                                  ║                            
+        Changes          ▐│ ║ New stacks at once: 10 -> 300                                ║                   was: 10  
+        Runs             ▐│━║ $ sudo qhost stack limits set --max-stacks 400 --max-new 300 ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Containers       ▐│ ║   --yes --output json                                        ║0, default 10               
+        Proposals        ▐│ ║                                                              ║                            
+        Credentials      ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+       [Limits]          ▕│                                                                                             
   « Collapse              │● 2 unsaved changes                                                     [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

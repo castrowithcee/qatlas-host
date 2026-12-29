@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks                 ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ deploy • update • pause • Registries prüfen             Aktionen • Hilfe 
+  ◉  │ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen       ↯ Aktionen  ⍰ Hilfe 
   ◎  │          STACK                    VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE   
   ▣  │          ─────────────────────────────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (0)   lokal                        Abruf fe… 
@@ -14,11 +14,11 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │                               ╭────────────────────────────────────────╮ 
      │                               │ ● 3 offene Vorschläge warten auf dich. │ 
      │                               │   Öffne Übersicht > Vorschläge im Menü │ 
      │                               │   (m), um sie zu prüfen.               │ 
      │                               │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │                               ╰────────────────────────────────────────╯ 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

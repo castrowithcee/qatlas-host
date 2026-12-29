@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Users                                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
  [◎] │  Delete user                                                             
   ▣  │                                                                          
   ◈  │Locking is the usual way when someone leaves. Keeping the home keeps the  
   ◷  │delete undoable.                                                          
   ▦  │                                                                          
-  ◌  │       ╔════════════════════════════════════════════════════════════════╗ 
-  ▤  │> Home ║ keep the home and its files                                  ▾ ║ 
-  ⚙  │       ╚════════════════════════════════════════════════════════════════╝ 
-     │       Deleting the home cannot be undone.                                
-     │                                                                          
-     │                                                                          
+  ◌  │Home                                                                      
+  ▤  │ keep the home and its files                                           ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Deleting the home cannot be undone.                                       
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

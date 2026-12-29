@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Remote hinzufügen                               
   ▣  │                                                  
-  ◈  │          ╔═════════════════════════════════════╗ 
-  ◷  │> SSH-URL ║ _                                   ║ 
-  ▦  │          ╚═════════════════════════════════════╝ 
-  ◌  │          Adresse des Repositorys für den         
- [▤] │          markierten Stack-Ordner. Sie wird       
-  ⚙  │          verglichen, bevor sich etwas ändert     
-     │                                                  
-     │                                                  
+  ◈  │SSH-URL                                           
+  ◷  │ _                                                
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │Adresse des Repositorys für den markierten Stack- 
+ [▤] │Ordner. Sie wird verglichen, bevor sich etwas     
+  ⚙  │ändert                                            
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

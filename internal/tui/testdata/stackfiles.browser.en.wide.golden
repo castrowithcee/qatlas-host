@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ edit • new • rename • copy • delete • open • search • history • back         actions • help 
-  ▸ ◎ Host                │  /srv/stacks-example                                                                        
-  ▸ ▣ Security            │  NAME         SIZE  MODIFIED          RIGHTS     OWNER                                      
-  ▸ ◈ Backups             │  ─────────────────────────────────────────────────────                                      
-  ▸ ◷ Monitoring          │> .git/              2026-11-02 09:00  rwxrwxr-x  ada                                        
-  ▸ ▦ Software            │  .qatlas/           2026-11-02 09:00  rwxrwxr-x  ada                                        
-  ▸ ◌ Network             │  demo-stack/        2026-11-02 09:00  rwxrwxr-x  ada                                        
-  ▾ ▤ Deployment          │                                                                                             
-       [Stacks]           │                                                                                             
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ ✐ edit  + new  ✎ rename  ❐ copy  delete  open  ⌕ search  history  back    ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│  /srv/stacks-example                                                                        
+  ▸ ▣ Security           ▐│  NAME         SIZE  MODIFIED          RIGHTS     OWNER                                      
+  ▸ ◈ Backups            ▐│  ─────────────────────────────────────────────────────                                      
+  ▸ ◷ Monitoring         ▐│> .git/              2026-11-02 09:00  rwxrwxr-x  ada                                        
+  ▸ ▦ Software           ▐│  .qatlas/           2026-11-02 09:00  rwxrwxr-x  ada                                        
+  ▸ ◌ Network            ▐│  demo-stack/        2026-11-02 09:00  rwxrwxr-x  ada                                        
+  ▾ ▤ Deployment         ▐│                                                                                             
+       [Stacks]          ▐│                                                                                             
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

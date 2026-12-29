@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◉ Overview            │ ⊗ cancel                                                                  ↯ actions  ⍰ help 
   ▸ ◎ Host                │  ⚠ Update demo-stack?                                                                       
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Each stack is backed up, committed and deployed step by step, one stack after another. A   
@@ -11,24 +11,26 @@
        [Stacks]           │    APP_VERSION  example/app                                                                 
         Changes           │      1.4.2 -> 1.5.0  update available                                                       
         Runs              │                                                                                             
-        Containers        │  Changelog                                                                                  
-        Proposals   ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
-        Credentials ║ / search…                                                                    ║                    
+        Containers  ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
+        Proposals   ║  ⌕ _Search…                                                                  ║                    
+        Credentials ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                    
         Maintenance ║                                                                              ║                    
         Notification║ This screen                                                                  ║                    
-        Webhooks    ║ > n/esc   cancel           Declines the question.                            ║                    
-        Backups     ║   enter   open or confirm  Gives the preselected answer of the question.     ║                    
-        Limits      ║   y       yes, do it       Confirms the question.                            ║                    
-  ▸ ⚙ Settings      ║                                                                              ║                    
-                    ║ Everywhere                                                                   ║                    
-                    ║   ?/F9    help             Opens the help with topics and the keys of this   ║                    
-                    ║                            screen.                                           ║                    
-                    ║   ctrl+c  quit             Ends the program at once, without asking.         ║                    
-                    ║   k/F4    actions          Lists the actions of this screen and those that   ║                    
-                    ║                            work everywhere, each with its key and a          ║                    
-                    ║                            sentence.                                         ║                    
+        Webhooks    ║ > ⊗ cancel           Declines the question.                            n/esc ║                    
+        Backups     ║     open or confirm  Gives the preselected answer of the               enter ║                    
+        Limits      ║                      question.                                               ║                    
+  ▸ ⚙ Settings      ║     yes, do it       Confirms the question.                                y ║                    
                     ║                                                                              ║                    
-                    ║ enter run  / search  esc/k close                                             ║                    
+                    ║ Everywhere                                                                   ║                    
+                    ║   ⍰ help             Opens the help with topics and the                 ?/F9 ║                    
+                    ║                      keys of this screen.                                    ║                    
+                    ║   ✕ quit             Ends the program at once, without                ctrl+c ║                    
+                    ║                      asking.                                                 ║                    
+                    ║   ↯ actions          Lists the actions of this screen and    k/F4/ctrl+space ║                    
+                    ║                      those that work everywhere, each with                   ║                    
+                    ║                      its key and a sentence.                                 ║                    
+                    ║                                                                              ║                    
+                    ║ enter run  esc/F4 close                                                      ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                           │                                                                                             
                           │                                                                                             
@@ -40,8 +42,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Webhooks     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │╭─ Webhooks ─────────────────────────────────────╮
   ▣  ││ The webhook receiver is not set up. It lets a  │
   ◈  ││ call of a secret address make Qatlas Host      │
@@ -9,9 +9,9 @@
   ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
 >[║                                                  ║─╯
   ║ This creates the system user qhost-hook, its     ║  
-  ║ configuration and the unit qhost-hook.service    ║╮ 
-  ║ and starts it. It changes nothing for the        ║│ 
-  ║ stacks.                                          ║╯ 
+  ║ configuration and the unit qhost-hook.service    ║  
+  ║ and starts it. It changes nothing for the        ║  
+  ║ stacks.                                          ║─ 
   ║                                                  ║  
   ║                       > cancel <  [ yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                            [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

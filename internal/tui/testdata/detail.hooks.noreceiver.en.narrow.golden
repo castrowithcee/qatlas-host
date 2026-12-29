@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • update • back               actions • help 
+  ◉  │ log  ⇩ update  back            ↯ actions  ⍰ help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode      automatic, webhook                   ▐
@@ -47,10 +47,10 @@
      ││ 20261023T031000Z-4567cdef                     │▐
      ││   10-23 03:10  11.0 MiB                       │▐
      ││ 20261016T031000Z-89abcdef                     │▐
-     ││   0 B  incomplete                             │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Last runs ───────────────────────────────────╮▐
-     ││ succeeded  10-30 14:02  update  48s           │▐
+     ││   0 B  incomplete                             │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Last runs ───────────────────────────────────╮▕
+     ││ succeeded  10-30 14:02  update  48s           │▕
      ││   20261030T140200Z-0000000c                   │▕
      ││ failed  10-29 02:00  poll  850ms              │▕
      ││   20261029T020000Z-00000010                   │▕
@@ -59,6 +59,6 @@
      │╭─ Functions ───────────────────────────────────╮▕
      ││ Deploy  works                                 │▕
      ││   Compose starts the stack from compose.yaml  │▕
-     ││ Update  works, automatic                      │▕
-     ││   the maintenance window updates APP_VERSION  │▕
-  »  ││   by itself                                   │▕
+  »  ││ Update  works, automatic                      │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

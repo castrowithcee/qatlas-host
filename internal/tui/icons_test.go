@@ -6,6 +6,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/tui/icons"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
@@ -164,5 +165,53 @@ func TestGoldenDetailASCII(t *testing.T) {
 				t.Errorf("the panels are not ASCII:\n%s", screen)
 			}
 		})
+	}
+}
+
+func TestActionIconsAreOfTheKitSet(t *testing.T) {
+	set := tuiparts.NewIcons()
+	listed := tuiparts.ActionIcons()
+	// The actions only the interface of the control station has.
+	known := map[kittui.ActionID]bool{"stationrekey": true, "passphrase": true, "managehost": true}
+	for _, a := range keyTable() {
+		known[a.ID] = true
+		if a.IconName != "" {
+			if err := set.Check(a.IconName); err != nil {
+				t.Errorf("%s: %v", a.ID, err)
+			}
+		}
+	}
+	for id, name := range listed {
+		if err := set.Check(name); err != nil {
+			t.Errorf("%s: %v", id, err)
+		}
+		if !known[id] {
+			t.Errorf("%s has an icon and is no action", id)
+		}
+	}
+}
+
+func TestActionIconsFollowTheSymbolsPreference(t *testing.T) {
+	nerdGlyphs := func(screen string) (n int) {
+		for _, icon := range icons.General() {
+			if icon.NerdFont != "" && icon.Name != icons.Server && strings.Contains(screen, icon.NerdFont+" add") {
+				n++
+			}
+		}
+		return n
+	}
+	for value, want := range map[string]bool{uiprefs.IconsUnicode: false, uiprefs.IconsNerdFont: true, uiprefs.IconsNone: false} {
+		m := newTestModel(t, i18n.English, demoBackend(), footerWidth, goldenRows)
+		m.prefs.Icons = value
+		screen := m.render()
+		if got := nerdGlyphs(screen) > 0; got != want {
+			t.Errorf("%s: Nerd Font icon before add = %v:\n%s", value, got, screen)
+		}
+		if unicode := strings.Contains(screen, "+ add"); unicode != (value == uiprefs.IconsUnicode) {
+			t.Errorf("%s: Unicode icon before add = %v:\n%s", value, unicode, screen)
+		}
+		if strings.ContainsFunc(screen, func(r rune) bool { return r >= 0x3E000 && r < 0x40000 || r >= 0x10E000 }) {
+			t.Errorf("%s: a placeholder of an icon is left:\n%s", value, screen)
+		}
 	}
 }

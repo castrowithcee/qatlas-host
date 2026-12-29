@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Änderungen                   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Änderungen                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
  [◎] │  ZEIT              VON   ÄNDERUNG         ERGEBNIS            RÜCKGÄNGIG 
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │> ╔═ Host ändern ════════════════════════════════════════════ × ═╗lich    
@@ -14,11 +14,11 @@
      │  ║ folder /srv/media.                                           ║        
      │  ║ $ chown -h -- 1000:1000 /srv/media                           ║        
      │  ║ $ chmod -- 0755 /srv/media                                   ║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-     │╭─╚══════════════════════════════════════════════════════════════╝───────╮
-     ││ Rückgängig: Restore the previous owner, group and permissions of the   │
-     ││ folder /srv/media.                                                     │
+     │╭─║                                                              ║───────╮
+     ││ ║                              > abbrechen <  [!ja, mit sudo ] ║ the   │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ $ chown -h -- 1000:1000 /srv/media                                     │
      ││ $ chmod -- 0755 /srv/media                                             │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

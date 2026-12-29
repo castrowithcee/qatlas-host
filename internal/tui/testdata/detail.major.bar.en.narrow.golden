@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log • update • Update to newest • back                    actions • help 
+  ◉  │ log  ⇩ update  ⇩ Update to newest  back                ↯ actions  ⍰ help 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  mode      automatic                                                    ▐
   ◷  │  state     deployed                                                     ▐
   ▦  │  findings  1 warning                                                    ▐
-  ◌  │                                                                         ▐
+  ◌  │                                                                         ▕
  [▤] │╭─ Image versions ──────────────────────────────────────────────────────╮▕
   ⚙  ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  newer version 2.0.0  update available               │▕
@@ -19,6 +19,6 @@
      ││   source example/app                                                  │▕
      ││   ▾ 1.5.0  Spring release                                             │▕
      ││     Adds a dark theme.                                                │▕
-     │╰───────────────────────────────────────────────────────────────────────╯▕
-     │╭─ Major ───────────────────────────────────────────────────────────────╮▕
-  »  ││ APP_VERSION  1.5.0 -> 2.0.0                                           │▕
+  »  │╰───────────────────────────────────────────────────────────────────────╯▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

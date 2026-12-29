@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Control stations                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ invite station • pair with a host • replace key • back    actions • help 
+  ◉  │ + invite station  + pair with a host  back             ↯ actions  ⍰ help 
  [◎] │  STATION  ROLE     KEY FINGERPRINT        KEYS KEPT  LAST ACCESS         
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │> office   read     SHA256:AbCdEf0123456…  no         2026-10-28 09:30:00 
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

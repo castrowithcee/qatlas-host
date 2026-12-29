@@ -140,7 +140,7 @@ func newModel(c config) (*model, error) {
 		return nil, err
 	}
 	m := &model{config: c, prefs: c.Prefs, themes: themes, area: areaControl, msgs: tuiparts.Messages{After: c.pulse}}
-	if m.keys, err = kittui.NewKeymap(keyTable(c.OffersHost), c.charset); err != nil {
+	if m.keys, err = tuiparts.NewKeymap(keyTable(c.OffersHost), c.charset); err != nil {
 		return nil, err
 	}
 	exists, err := ownstation.Exists(c.Dir)

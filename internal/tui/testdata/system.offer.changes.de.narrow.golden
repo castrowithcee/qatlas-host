@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Vorschläge                   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Vorschläge                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, mit sudo • markieren                    Aktionen • Hilfe 
+  ◉  │ ⊗ abbrechen  ja, mit sudo  markieren                 ↯ Aktionen  ⍰ Hilfe 
  [◎] │    [x] Änderung 1 von 5: updates, updates.auto-setup                    ▕
   ▣  │      Set up automatic updates.                                          ▕
   ◈  │      Diese Änderung lässt sich nicht rückgängig machen.                 ▕
@@ -9,16 +9,16 @@
   ◌  │  ▸ [ ] Änderung 2 von 5: admin, user.create                             ▕
   ▤  │      Abgewählt: Diese Änderung läuft nicht und bleibt eine Abweichung.  ▕
   ⚙  │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.   ▕
-     │      Create the user demo-user.                                         ▕
+     │      Create the user demo-user.                                         ▐
      │      SSH-Schlüssel von demo-user: ssh-ed25519 demo@example.test         ▐
      │      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                 ▐
-     │      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ▐
-     │      ein.                                                               ▐
+     │      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ▕
+     │      ein.                                                               ▕
      │      $ useradd demo-user                                                ▕
      │                                                                         ▕
      │    [x] Änderung 3 von 5: firewall, firewall.close                       ▕
      │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.   ▕
      │      Close port 8080/tcp.                                               ▕
-     │      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.        ▕
-     │      Begründung in der Firewall: old app                                ▕
-  »  │      Darauf lauscht: demo-web                                           ▕
+  »  │      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.        ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

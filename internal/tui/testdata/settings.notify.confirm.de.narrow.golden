@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Benachrichtigungen   ⠋ 1 laufend
+◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Einstellungen des Kanals                        
   ▣  │                                                  
-  ◈  │                   ╭────────────────────────────╮ 
-  ◷  │  Webhook-URL      │ (eingegeben, verborgen)    │ 
-  ▦  │                   ╰────────────────────────────╯ 
-  ╔═ Benachrichtigungskanal anlegen ═════════════ × ═╗╗ 
- [║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║║ 
-  ║                                                  ║║ 
-  ║ Der Dienst speichert die geheimen Teile und      ║╝ 
+  ◈  │Webhook-URL                                       
+  ◷  │ (eingegeben, verborgen)                          
+  ▦  │───────────────────────────────────────────────── 
+  ╔═ Benachrichtigungskanal anlegen ═════════════ × ═╗  
+ [║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║  
+  ║                                                  ║━ 
+  ║ Der Dienst speichert die geheimen Teile und      ║  
   ║ zeigt sie nie wieder.                            ║  
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║╮ 
-  ╚══════════════════════════════════════════════════╝│ 
-     │                   ╰────────────────────────────╯ 
-     │                                                  
+  ║                 > abbrechen <  [ ja, ausführen ] ║─ 
+  ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
      │                                                  
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

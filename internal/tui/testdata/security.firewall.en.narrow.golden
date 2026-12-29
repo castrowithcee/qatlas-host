@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ open port • zone • menu • reload • quit                   actions • help 
-  ◎  │╭───────────────────────────────────────────────────────────────────────╮ 
->[▣] ││   ▾ ⚠ The rules of the firewall are not read yet.                     │ 
-  ◈  ││     Only root can read them, so it is unknown which ports the         │ 
-  ◷  ││     firewall lets through. Reading them runs through sudo and changes │ 
-  ▦  ││     nothing.                                                          │ 
-  ◌  ││     [ reload (R) ]                                                    │ 
-  ▤  │╰───────────────────────────────────────────────────────────────────────╯ 
-  ⚙  │╭───────────────────────────────────────────────────────────────────────╮ 
-     ││   ▸ ⚠ Ports of containers are missing here.                           │ 
-     │╰───────────────────────────────────────────────────────────────────────╯ 
-     │╭─ Firewall ────────────────────────────────────────────────────────────╮ 
-     ││ Firewall: ufw                                                         │ 
-     ││ Who leads it: Qatlas Host can lead it                                 │ 
-     ││ Rules: not read, they need root                                       │ 
-     ││ Docker uses: iptables                                                 │ 
-     │╰───────────────────────────────────────────────────────────────────────╯ 
-     │  Containers of Docker engines without a deploy service are not read.     
-     │╭─ Ports that can be reached ─────────────────────────────────────── 2 ─╮ 
-     ││ 22/tcp    0.0.0.0         host: sshd (root)  unknown                  │ 
-     ││ 8080/tcp  0.0.0.0         container web (docker)  unknown             │ 
-  »  │╰───────────────────────────────────────────────────────────────────────╯ 
+  ◉  │ + open port  zone  menu  ⇄ reload  ✕ quit              ↯ actions  ⍰ help 
+  ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
+>[▣] ││   ▾ ⚠ The rules of the firewall are not read yet.                     │▐
+  ◈  ││     Only root can read them, so it is unknown which ports the         │▐
+  ◷  ││     firewall lets through. Reading them runs through sudo and changes │▐
+  ▦  ││     nothing.                                                          │▐
+  ◌  ││     [ reload (R) ]                                                    │▐
+  ▤  │╰───────────────────────────────────────────────────────────────────────╯▐
+  ⚙  │╭───────────────────────────────────────────────────────────────────────╮▐
+     ││   ▸ ⚠ Ports of containers are missing here.                           │▐
+     │╰───────────────────────────────────────────────────────────────────────╯▐
+     │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
+     ││ Firewall: ufw                                                         │▐
+     ││ Who leads it: Qatlas Host can lead it                                 │▐
+     ││ Rules: not read, they need root                                       │▐
+     ││ Docker uses: iptables                                                 │▐
+     │╰───────────────────────────────────────────────────────────────────────╯▐
+     │  Containers of Docker engines without a deploy service are not read.    ▐
+     │╭─ Ports that can be reached ─────────────────────────────────────── 2 ─╮▕
+  »  ││ 22/tcp    0.0.0.0         host: sshd (root)  unknown                  │▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42
