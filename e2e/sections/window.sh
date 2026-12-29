@@ -413,11 +413,12 @@ scenario_tui() {
 	step 'the detail of demo-cache lists the major notes as an excerpt, and * asks with it and says what the check proves'
 	tui_cursor_to demo-cache
 	tui_send Enter
+	# The notes load while the page stands, so the search may pass their place before and starts at the top again.
 	i=0
-	until tui_screen | grep -qE 'written by the project|No excerpt'; do
+	until tui_shows 'written by the project|No excerpt'; do
 		i=$((i + 1))
-		[ "$i" -lt 12 ] || fail "the detail of demo-cache shows no Major section: $(tui_screen)"
-		tui_send PageDown
+		[ "$i" -lt 36 ] || fail "the detail of demo-cache shows no Major section: $(tui_screen)"
+		if [ $((i % 6)) -eq 0 ]; then tui_send Home; else tui_send PageDown; fi
 		sleep 0.3
 	done
 	log 'scenario: Major section of demo-cache:'
