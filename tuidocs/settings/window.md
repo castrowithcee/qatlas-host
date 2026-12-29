@@ -15,7 +15,7 @@ The host window follows the place Deployment of the schedule and is changed on t
 - {instance} chooses the instance where several services exist.
 - {reload} reads the windows again.
 
-While a window is open, the header shows the mark Maintenance active (Maintenance when narrow). A closed window shows no mark.
+While a window is open, the states show the mark Maintenance active (Maintenance when narrow). A closed window shows no mark.
 
 A stack whose registry limits requests or cannot be reached is asked again in the open window, after the others, with a wait that grows up to 15 minutes.
 

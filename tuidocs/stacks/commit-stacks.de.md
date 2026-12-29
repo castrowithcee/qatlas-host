@@ -21,10 +21,10 @@ Danach wird jede Zeile der Reihe nach geprüft, für sich committet, bei einem O
 - Ein gescheiterter Stack wird wie immer zurückgenommen, die übrigen laufen weiter.
 - Nach einem gescheiterten Push beginnt der Rest dieses Ordners nicht. Andere Ordner laufen weiter.
 - Eine Zeile, die sich seit dem Anhaken geändert hat, beginnt nicht.
-- {enter} öffnet das Log des markierten Stacks in Läufe. {back} schließt die Ansicht, die Arbeit läuft weiter. {commit} auf der Seite oder die Marke im Kopf führt zu ihr zurück.
+- {enter} öffnet das Log des markierten Stacks in Läufe. {back} schließt die Ansicht, die Arbeit läuft weiter. {commit} auf der Seite oder die Marke bei den Zuständen führt zu ihr zurück.
 
 Am Ende steht bei jedem Stack erfolgreich, zurückgerollt, nicht bereit, fehlgeschlagen, ohne Lauf committet oder nicht begonnen, mit dem Grund. Was nicht begonnen hat und noch bereit ist, bleibt angehakt. Ist die Ansicht dann geschlossen, sagt eine Meldung, wie es endete, und {showlog} öffnet das Ergebnis.
 
-Die Seite öffnet sich auch über die Marke „nicht committet“ im Kopf, mit {changes} auf der Zeile eines Stacks, der dann angehakt ist, und mit der Antwort {showchanges} nach einer Ablehnung.
+Die Seite öffnet sich auch über die Marke „nicht committet“ bei den Zuständen, mit {changes} auf der Zeile eines Stacks, der dann angehakt ist, und mit der Antwort {showchanges} nach einer Ablehnung.
 
 Details: `qhost help sources`, `man qhost-source-rollout`.
