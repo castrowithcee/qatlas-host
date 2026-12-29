@@ -74,6 +74,44 @@ func TestDoctorFixWithConfirmRepairsChecksAgainAndRecords(t *testing.T) {
 	}
 }
 
+// answerDoctor makes the run one at a terminal whose question answer answers.
+func answerDoctor(t *testing.T, answer func() bool) {
+	t.Helper()
+	old := doctorOptions
+	doctorOptions.Terminal = func() bool { return true }
+	doctorOptions.Ask = func(string) (bool, error) { return answer(), nil }
+	t.Cleanup(func() { doctorOptions = old })
+}
+
+func TestDoctorRepairsOnlyAfterAYes(t *testing.T) {
+	for _, c := range []struct {
+		yes        bool
+		code, made int
+	}{{true, 0, 1}, {false, 3, 0}} {
+		f, made := useFixableHost(t)
+		answerDoctor(t, func() bool { return c.yes })
+		code, _, stderr := run(t, "doctor")
+		if code != c.code || *made != c.made || len(f.audited) != c.made {
+			t.Errorf("yes %v: code %d, made %d, audited %v\n%s", c.yes, code, *made, f.audited, stderr)
+		}
+	}
+}
+
+func TestDoctorDoesNotRepairAFindingThatIsGoneAfterTheQuestion(t *testing.T) {
+	f, made := useFixableHost(t)
+	answerDoctor(t, func() bool {
+		// Someone else makes the step while the question is open.
+		if err := doctorEnv(nil).ApplyTransition(context.Background(), "later-step"); err != nil {
+			t.Error(err)
+		}
+		return true
+	})
+	code, _, stderr := run(t, "doctor")
+	if code != 0 || *made != 1 || len(f.audited) != 0 {
+		t.Fatalf("code %d, made %d, audited %v\n%s", code, *made, f.audited, stderr)
+	}
+}
+
 func TestDoctorFixWarnsWhenTheHostServiceIsNotReachable(t *testing.T) {
 	f, made := useFixableHost(t)
 	f.auditEr = errors.New("the host service is not running")

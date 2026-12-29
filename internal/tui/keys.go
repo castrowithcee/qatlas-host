@@ -179,7 +179,7 @@ func std(id kittui.ActionID, help kittui.TextID) kittui.Action {
 // keyTable is the key table.
 func keyTable() []kittui.Action {
 	table := []kittui.Action{
-		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionActions, kittui.TextKeyActions), std(kittui.ActionActionsF4, kittui.TextKeyActions), std(actCommand, kittui.TextKeyCommands),
+		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionActions, kittui.TextKeyActions), std(kittui.ActionActionsF4, kittui.TextKeyActions), std(kittui.ActionActionsCtrlSpace, kittui.TextKeyActions), std(actCommand, kittui.TextKeyCommands),
 		std(actBack, kittui.TextKeyBack),
 		std(actForceQuit, kittui.TextKeyQuit),
 		std(actQuit, kittui.TextKeyQuit),

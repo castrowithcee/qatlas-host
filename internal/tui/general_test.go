@@ -294,6 +294,22 @@ func TestAFileWithReservedKeysLoadsWithWarningsAndTheDefaults(t *testing.T) {
 	}
 }
 
+// ctrl+space now opens the action overview, so a file that binds it loads with a warning and the default.
+func TestAFileWithABindingOnCtrlSpaceLoadsWithAWarningAndTheDefaults(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := t.TempDir() + "/tui.yaml"
+	if err := os.WriteFile(path, []byte("keys:\n  update: ctrl+space\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	prefs, warnings := uiprefs.Load(path, schema)
+	if len(warnings) != 1 || !reflect.DeepEqual(prefs, uiprefs.Default(schema)) {
+		t.Fatalf("loaded %+v with %q", prefs, warnings)
+	}
+}
+
 // Every common field comes from the kit with its text, and the fields only qhost has stand below them.
 func TestGeneralTakesTheCommonFieldsOfTheKit(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})

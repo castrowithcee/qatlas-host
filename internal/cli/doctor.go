@@ -335,6 +335,9 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   under 'stored state', without a restart, and nothing is permitted until you permit it again\n" +
 	"A finding without a repair is only reported, also when it is named."
 
+// doctorOptions are the options of 'qhost doctor'; tests replace the terminal check and the answer.
+var doctorOptions = kit.CommandOptions{Applied: recordRepair}
+
 func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cobra.Command, error) {
 	cmd := &cobra.Command{
 		Use:   "doctor",
@@ -346,7 +349,7 @@ func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cob
 	if err != nil {
 		return nil, err
 	}
-	if err := kit.Attach(cmd, program, reg, kit.CommandOptions{Applied: recordRepair}); err != nil {
+	if err := kit.Attach(cmd, program, reg, doctorOptions); err != nil {
 		return nil, err
 	}
 	return cmd, nil
