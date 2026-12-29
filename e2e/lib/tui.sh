@@ -367,15 +367,20 @@ tui_has_action() {
 
 # tui_setting_focused tells whether the setting $1 of Settings > General has the focus: its value starts with '>'.
 tui_setting_focused() {
-	tui_screen | grep -qE "^ *$1 +> "
+	tui_screen | grep -qE "(^|│) *$1 +> "
 }
 
 # tui_field prints the value of the form field with the label $1, which stands on the line below its label.
+# A changed field has a mark before its label and its former value behind the new one.
 tui_field() {
 	tui_screen | awk -v label="$1" '
 		{
 			n = split($0, part, /│|║/)
-			for (i = 1; i <= n; i++) gsub(/^ +|( |▐|▕|▾)+$/, "", part[i])
+			for (i = 1; i <= n; i++) {
+				sub(/^ *(●)? */, "", part[i])
+				sub(/(  |▾|▐|▕).*$/, "", part[i])
+				sub(/ +$/, "", part[i])
+			}
 			if (at) { print part[at]; exit }
 			for (i = 1; i <= n; i++) if (part[i] == label) at = i
 		}'
