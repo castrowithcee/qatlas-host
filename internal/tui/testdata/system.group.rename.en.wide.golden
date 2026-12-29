@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                       actions  help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Rename media                                                                               
         Users             │                                                                                             
        [Groups]           │Configurations such as sudoers address a group by its name. They keep the old name.          

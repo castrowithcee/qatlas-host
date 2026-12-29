@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║────────
-  ◉  │  ║   mit Neustart, wenn ein Update ihn braucht?                 ║  Hilfe 
+  ◉  │  ║   mit Neustart, wenn ein Update ihn braucht?                 ║⍰ Hilfe 
  [◎] │╭─║                                                              ║───────╮
   ▣  ││ ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║       │
   ◈  ││ ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║ alten │

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel  yes, with sudo  tick  next change                  actions  help 
+  ◉  │ ⊗ cancel  yes, with sudo  tick  next change            ↯ actions  ⍰ help 
  [◎] │    [x] Change 1 of 5: updates, updates.auto-setup                       ▕
   ▣  │      Set up automatic updates.                                          ▕
   ◈  │      This change cannot be undone.                                      ▕

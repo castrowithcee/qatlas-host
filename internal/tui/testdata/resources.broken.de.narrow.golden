@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Überwachung › Alarme                                    
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ändern  Suchen  Menü  Neu laden  Beenden  Zurück         Aktionen  Hilfe 
+  ◉  │ ändern  ⌕ Suchen  Menü  ⇄ Neu laden  Zurück          ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ Die Ressourcen lassen sich nicht lesen.                          │
   ◈  ││     the settings file /var/lib/qhost/resource-alerts.json of the       │

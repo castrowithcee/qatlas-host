@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ search  log  follow  wrap lines  timestamps  menu  reload  quit  close        actions  help 
+  ▸ ◉ Overview           ▐│ ⌕ search  log  ► follow  ≣ wrap lines  timestamps  menu  ⇄ reload  close  ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  Commit and roll out                                            finished: 1 succeeded, 2 not
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│  STACK        RESULT       REASON                                                           

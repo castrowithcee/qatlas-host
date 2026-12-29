@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel                                                                        actions  help 
+  ▸ ◉ Overview            │ ⊗ cancel                                                                  ↯ actions  ⍰ help 
   ▸ ◎ Host                │  ⚠ Update demo-stack?                                                                       
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Each stack is backed up, committed and deployed step by step, one stack after another. A   
@@ -12,23 +12,23 @@
         Changes           │      1.4.2 -> 1.5.0  update available                                                       
         Runs              │                                                                                             
         Containers  ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
-        Proposals   ║  _Search…                                                                    ║                    
+        Proposals   ║  ⌕ _Search…                                                                  ║                    
         Credentials ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                    
         Maintenance ║                                                                              ║                    
         Notification║ This screen                                                                  ║                    
-        Webhooks    ║ > cancel           Declines the question.                              n/esc ║                    
-        Backups     ║   open or confirm  Gives the preselected answer of the                 enter ║                    
-        Limits      ║                    question.                                                 ║                    
-  ▸ ⚙ Settings      ║   yes, do it       Confirms the question.                                  y ║                    
+        Webhooks    ║ > ⊗ cancel           Declines the question.                            n/esc ║                    
+        Backups     ║     open or confirm  Gives the preselected answer of the               enter ║                    
+        Limits      ║                      question.                                               ║                    
+  ▸ ⚙ Settings      ║     yes, do it       Confirms the question.                                y ║                    
                     ║                                                                              ║                    
                     ║ Everywhere                                                                   ║                    
-                    ║   help             Opens the help with topics and the keys              ?/F9 ║                    
-                    ║                    of this screen.                                           ║                    
-                    ║   quit             Ends the program at once, without                  ctrl+c ║                    
-                    ║                    asking.                                                   ║                    
-                    ║   actions          Lists the actions of this screen and      k/F4/ctrl+space ║                    
-                    ║                    those that work everywhere, each with                     ║                    
-                    ║                    its key and a sentence.                                   ║                    
+                    ║   ⍰ help             Opens the help with topics and the                 ?/F9 ║                    
+                    ║                      keys of this screen.                                    ║                    
+                    ║   ✕ quit             Ends the program at once, without                ctrl+c ║                    
+                    ║                      asking.                                                 ║                    
+                    ║   ↯ actions          Lists the actions of this screen and    k/F4/ctrl+space ║                    
+                    ║                      those that work everywhere, each with                   ║                    
+                    ║                      its key and a sentence.                                 ║                    
                     ║                                                                              ║                    
                     ║ enter run  esc/F4 close                                                      ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

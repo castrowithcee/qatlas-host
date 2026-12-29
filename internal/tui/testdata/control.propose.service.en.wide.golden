@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                       actions  help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Propose to restart a service                                                               
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Proposes to restart one service: it stops and starts again when an administrator of the host 

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose  discard                    actions  help 
+  ◉  │ choose  discard                ↯ actions  ⍰ help 
   ◎  │  Propose to deploy a stack                       
   ▣  │                                                  
   ◈  │Proposes to roll out a stack from its repository. 

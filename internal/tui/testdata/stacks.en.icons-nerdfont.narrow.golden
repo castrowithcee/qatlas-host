@@ -1,6 +1,6 @@
  Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-    │ deploy  update  pause              actions  help 
+    │ 󰒊 deploy  󰇚 update  󰏤 pause    󱐋 actions   help 
     │      STACK        CURRENT  AVAILABLE  STATE  FIND
     │      ─────────────────────────────────────────── 
     │> [ ] demo-stack   1.4.2    1.5.0      depl…  1 … 

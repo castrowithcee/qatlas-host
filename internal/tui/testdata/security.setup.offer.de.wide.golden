@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Firewall einschalten  überspringen  Einrichtungsdatei  Zurück               Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Firewall einschalten  überspringen  Einrichtungsdatei  Zurück           ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
         Bewertung         ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 

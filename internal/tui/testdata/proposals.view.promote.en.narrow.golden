@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  reject  menu  reload  quit  back                  actions  help 
+  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
   ◎  │  stack promote                                                    p-0020▐
   ▣  │                                                                         ▐
   ◈  │  from       ana (1001)                                                  ▐

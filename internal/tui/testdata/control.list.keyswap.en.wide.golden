@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  send a profile  add device  details  search  moves  menu  back    actions  help 
+  ▸ ◉ Overview            │ group  way  ➤ send a profile  add device  details  ⌕ search  moves  back  ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Key swap open: a host still accepts only an older key of this control station. It is moved 
   ▸ ▣ Security            │  at its next contact while the purpose area control is on, or by the next replacement of the
   ▸ ◈ Backups             │  key under Host > Control stations.                                                         

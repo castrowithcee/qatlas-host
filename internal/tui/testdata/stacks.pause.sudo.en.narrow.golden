@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                            actions  help 
+  ◉  │                                                        ↯ actions  ⍰ help 
   ◎  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
   ▣  │      ─────────────────────────────────────────────────────────────       
   ◈  │  [x] demo-stack   1.4.2        1.5.0          deployed  1 warning        

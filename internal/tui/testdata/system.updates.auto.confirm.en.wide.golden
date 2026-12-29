@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Change the host ════════════════════════════════════════ × ═╗                            
 ──────────────────────────┬─║ ⚠ Set up automatic updates: security updates only, with a    ║────────────────────────────
-  ▸ ◉ Overview            │ ║   restart when an update needs one?                          ║              actions  help 
+  ▸ ◉ Overview            │ ║   restart when an update needs one?                          ║          ↯ actions  ⍰ help 
   ▾ ◎ Host                │╭║                                                              ║───────────────────────────╮
         Users             ││║ The restart stops all services and all stacks of this host.  ║                           │
         Groups            ││║ A late update run can hit the window of the deployment while ║ old versions keep         │

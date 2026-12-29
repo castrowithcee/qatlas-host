@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ hinzufügen  entfernen  Zone  Menü  Neu laden  Beenden                       Aktionen  Hilfe 
+  ▸ ◎ Host               ▕│ + hinzufügen  entfernen  Zone  Menü  ⇄ Neu laden  ✕ Beenden             ↯ Aktionen  ⍰ Hilfe 
   ▸ ▣ Sicherheit         ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
   ▸ ◈ Backups            ▐│  abgefragt. n legt eine an.                                                                 
   ▸ ◷ Überwachung        ▐│                                                                                             

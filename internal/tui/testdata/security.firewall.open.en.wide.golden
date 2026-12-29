@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                       actions  help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Open a port                                                                                
   ▾ ▣ Security            │                                                                                             
         Assessment        │This adds a rule to the firewall (ufw) that lets everyone on the internet reach the port.    

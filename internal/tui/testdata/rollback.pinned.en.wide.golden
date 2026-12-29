@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ deploy  update  pause  check registries  check all  details  search  tick     actions  help 
+  ▸ ◉ Overview           ▐│ ➤ deploy  ⇩ update  pause  ⌕ check registries  ⌕ check all  details       ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups            ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  pinned    1 warning             

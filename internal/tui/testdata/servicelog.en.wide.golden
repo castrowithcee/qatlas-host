@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ search  follow  period  wrap lines  timestamps  save log  level  back         actions  help 
+  ▸ ▣ Security           ▕│ ⌕ search  ► follow  period  ≣ wrap lines  timestamps  save log  back      ↯ actions  ⍰ help 
   ▸ ◈ Backups            ▐│  Service log                                                                      all levels
   ▸ ◷ Monitoring         ▐│  INFO service started version=1.2.3                                                         
   ▸ ▦ Software           ▐│  DEBUG poll tick                                                                            

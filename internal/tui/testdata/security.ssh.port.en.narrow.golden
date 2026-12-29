@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › SSH                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ confirm port change  zone  menu  reload  quit              actions  help 
+  ◉  │ + confirm port change  zone  menu  ⇄ reload  ✕ quit    ↯ actions  ⍰ help 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.      │▐
   ◈  ││     Deadline: 7 min left.                                             │▐

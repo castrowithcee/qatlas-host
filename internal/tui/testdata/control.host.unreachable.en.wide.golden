@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  show keys  menu  reload  quit  back                               actions  help 
+  ▸ ◉ Overview            │ group  way  ⌾ show keys  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ✗ The host does not answer.                                                           │
   ▸ ◈ Backups             ││     The host key the host showed is not the one saved when it was paired. Nothing was     │

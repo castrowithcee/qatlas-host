@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                       actions  help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Filter the system log                                                                      
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │The entries are read with sudo qhost logs --full and these values. An empty field limits     

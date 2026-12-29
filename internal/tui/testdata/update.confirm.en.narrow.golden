@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel  yes, do it                 actions  help 
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
   ◎  │  ⚠ Update demo-stack?                            
   ▣  │                                                  
   ◈  │  Each stack is backed up, committed and deployed 

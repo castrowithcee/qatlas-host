@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ add  import  menu  reload  quit                                               actions  help 
+  ▸ ◉ Overview           ▐│ + add  import  menu  ⇄ reload  ✕ quit                                     ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  No stack folders yet. n adds one.                                                          
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│                                                                                             

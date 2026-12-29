@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ close                                                      actions  help 
+  ◉  │ ⊗ close                                                ↯ actions  ⍰ help 
   ◎  │  stop finished: 1 ok, 0 failed                                           
   ▣  │                                                                          
   ◈  │  demo-stack-app-1  ok                                                    

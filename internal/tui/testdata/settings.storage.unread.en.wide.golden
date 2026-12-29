@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ clean up  details  menu  reload  quit  back                                   actions  help 
+  ▸ ◉ Overview            │ clean up  details  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ⚠ A service could not be read.                                                        │
   ▸ ◈ Backups             ││     Deploy rootless:alice: cannot talk to the service: not running. Its stores are not    │

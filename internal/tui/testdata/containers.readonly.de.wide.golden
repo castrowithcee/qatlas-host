@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  restart  stop  Details  Suchen  start  Stack-Details  Zurück           Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Log  ⇄ restart  stop  Details  ⌕ Suchen  ► start  Zurück                ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
   ▸ ▣ Sicherheit          │║       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS         ║
   ▸ ◈ Backups             │║       ───────────────────────────────────────────────────────────────────────────         ║

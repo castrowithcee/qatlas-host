@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                    actions  help 
+  ◉  │ discard                                                ↯ actions  ⍰ help 
   ◎  │  Open a port                                                             
  [▣] │                                                                          
   ◈  │This adds a rule to the firewall (ufw) that lets everyone on the internet 

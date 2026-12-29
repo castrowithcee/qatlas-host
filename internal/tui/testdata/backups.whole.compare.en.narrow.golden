@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose parts  close  take this plan                        actions  help 
+  ◉  │ choose parts  ⊗ close  take this plan                  ↯ actions  ⍰ help 
   ◎  │  ⚠ The snapshot 89abcdef of the target disk compared with this server   ▐
   ▣  │                                                                         ▐
  [◈] │  Possible conflicts: 1, notes: 1. No finding stops a restore.           ▐

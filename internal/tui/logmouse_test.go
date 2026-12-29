@@ -173,7 +173,7 @@ func TestATargetOfAnEarlierLogFrameDoesNothing(t *testing.T) {
 	m.mouseOn = true
 	fillLog(m.log.view.LogView, 60)
 	m.render()
-	x, y := cellOf(t, m, "wrap")
+	x, y := cellOf(t, m, "timestamps")
 	send(m, "esc") // the log closes; the frame on screen is the list of runs
 	clickAt(m, x, y)
 	if m.log.open {

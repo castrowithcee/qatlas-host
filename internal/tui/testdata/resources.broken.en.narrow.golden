@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Alerts                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ change  search  menu  reload  quit  back                   actions  help 
+  ◉  │ change  ⌕ search  menu  ⇄ reload  ✕ quit  back         ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ The resources cannot be read.                                    │
   ◈  ││     the settings file /var/lib/qhost/resource-alerts.json of the       │

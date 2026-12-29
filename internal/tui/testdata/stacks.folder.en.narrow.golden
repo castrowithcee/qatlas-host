@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ deploy  update  pause              actions  help 
+  ◉  │ ➤ deploy  ⇩ update  pause      ↯ actions  ⍰ help 
   ◎  │          STACK                    CURRENT  AVAILA
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/stacks-example (6)  clone        … 

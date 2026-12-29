@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe  Weg  Schlüssel zeigen  Menü  Neu laden  Beenden  Zurück             Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Gruppe  Weg  ⌾ Schlüssel zeigen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück   ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││   ▾ ✗ Der Host antwortet nicht.                                                           │
   ▸ ◈ Backups             ││     Beide Wege sind gescheitert: Es gibt keine direkte Verbindung, und qrelay lässt diese │

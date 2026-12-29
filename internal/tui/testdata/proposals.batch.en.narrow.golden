@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Overview › Proposals (4)                                
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ cancel  yes, do it                                         actions  help 
+ [◉] │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
   ◎  │  ⚠ Approve 2 proposals, one after another?                               
   ▣  │                                                                          
   ◈  │  Each one is applied as root in the order shown. The first failure stops 

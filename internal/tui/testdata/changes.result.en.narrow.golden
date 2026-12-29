@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ search  log  follow  close         actions  help 
+  ◉  │ ⌕ search  log  close           ↯ actions  ⍰ help 
   ◎  │  Commit and roll out                             
   ▣  │                                                  
   ◈  │  STACK        RESULT       REASON                

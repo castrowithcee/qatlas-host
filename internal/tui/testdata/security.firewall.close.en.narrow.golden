@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                            actions  help 
+  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
   ◎  │  Close a port                                                            
  [▣] │                                                                          
   ◈  │This deletes the ufw rule that lets everyone reach the port. The port of  

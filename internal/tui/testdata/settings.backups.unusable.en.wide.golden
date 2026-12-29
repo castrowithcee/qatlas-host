@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ menu  reload  quit  back                                                      actions  help 
+  ▸ ◉ Overview           ▐│ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security           ▐││   ▾ ✗ The backup switch of this host cannot be used.                                      │
   ▸ ◈ Backups            ▐││     the host backup file cannot be used: /etc/qhost-deploy/backup.json is malformed. The  │

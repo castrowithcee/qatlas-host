@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Limits             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ instance  zone  menu  reload       actions  help 
+  ◉  │ instance  zone  menu           ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ New stacks wait for your decision.       │
   ◈  ││     12 new stacks are held back. Decide about  │

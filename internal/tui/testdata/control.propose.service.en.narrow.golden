@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                            actions  help 
+  ◉  │ discard                        ↯ actions  ⍰ help 
   ◎  │  Propose to restart a service                    
   ▣  │                                                  
   ◈  │Proposes to restart one service: it stops and     

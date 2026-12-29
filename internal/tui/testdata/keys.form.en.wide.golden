@@ -1,43 +1,43 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Backup of a stack                                                                          
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
   ▸ ◷ Monitoring          │                                                                                             
   ▸ ▦ Software      ╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
-  ▸ ◌ Network       ║  _Search…                                                                    ║                 ▾  
+  ▸ ◌ Network       ║  ⌕ _Search…                                                                  ║                 ▾  
   ▾ ▤ Deployment    ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║━━━━━━━━━━━━━━━━━━━ 
         Stacks      ║                                                                              ║low stay as they    
           Overview  ║ This screen                                                                  ║                    
-          Update rul║ > open or confirm  Opens the choices of the field, or takes            enter ║                    
-         [Backup]   ║ >                  the marked entry.                                         ║                    
-          Compose   ║   next field       Moves to the next field of the form.                  tab ║─────────────────── 
-          Check     ║   previous field   Moves to the previous field of the form.        shift+tab ║                    
-        Changes     ║   save             Saves your changes.                                ctrl+s ║ks)                 
-        Runs        ║   tick             Opens the choices of the field.                     space ║─────────────────── 
-        Containers  ║                                                                              ║                    
-        Proposals   ║ Everywhere                                                                   ║                    
-        Credentials ║   help             Opens the help with topics and the keys              ?/F9 ║─────────────────── 
-        Maintenance ║                    of this screen.                                           ║                    
-        Notification║   commands         Goes to a page or runs an action by its                 : ║                 ▾  
-        Webhooks    ║                    name.                                                     ║─────────────────── 
-        Backups     ║   sidebar          Collapses the sidebar to a strip of                     | ║                    
-        Limits      ║                    icons or expands it.                                      ║                    
-  ▸ ⚙ Settings      ║   running work     Lists the work under way and how the                   F3 ║─────────────────── 
-                    ║                    last work ended.                                          ║                    
-                    ║   messages         Shows the messages with their details.                  ! ║                    
-                    ║   quit             Ends the program at once, without                  ctrl+c ║─────────────────── 
-                    ║                    asking.                                                   ║                    
-                    ║   back             Goes back one step or closes what is                  esc ║                    
-                    ║                    open.                                                     ║                    
-                    ║   actions          Lists the actions of this screen and      k/F4/ctrl+space ║                    
-                    ║                    those that work everywhere, each with                     ║                    
-                    ║                    its key and a sentence.                                   ║                    
+          Update rul║ >   open or confirm  Opens the choices of the field, or                enter ║                    
+         [Backup]   ║ >                    takes the marked entry.                                 ║                    
+          Compose   ║     next field       Moves to the next field of the form.                tab ║─────────────────── 
+          Check     ║     previous field   Moves to the previous field of the            shift+tab ║                    
+        Changes     ║                      form.                                                   ║ks)                 
+        Runs        ║     save             Saves your changes.                              ctrl+s ║─────────────────── 
+        Containers  ║     tick             Opens the choices of the field.                   space ║                    
+        Proposals   ║                                                                              ║                    
+        Credentials ║ Everywhere                                                                   ║─────────────────── 
+        Maintenance ║   ⍰ help             Opens the help with topics and the                 ?/F9 ║                    
+        Notification║                      keys of this screen.                                    ║                 ▾  
+        Webhooks    ║     commands         Goes to a page or runs an action by                   : ║─────────────────── 
+        Backups     ║                      its name.                                               ║                    
+        Limits      ║     sidebar          Collapses the sidebar to a strip of                   | ║                    
+  ▸ ⚙ Settings      ║                      icons or expands it.                                    ║─────────────────── 
+                    ║     running work     Lists the work under way and how the                 F3 ║                    
+                    ║                      last work ended.                                        ║                    
+                    ║     messages         Shows the messages with their details.                ! ║─────────────────── 
+                    ║   ✕ quit             Ends the program at once, without                ctrl+c ║                    
+                    ║                      asking.                                                 ║                    
+                    ║     back             Goes back one step or closes what is                esc ║                    
+                    ║                      open.                                                   ║                    
+                    ║   ↯ actions          Lists the actions of this screen and    k/F4/ctrl+space ║                    
+                    ║                      those that work everywhere, each with                   ║                    
+                    ║                      its key and a sentence.                                 ║                    
                     ║                                                                              ║                    
                     ║ enter run  esc/F4 close                                                      ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

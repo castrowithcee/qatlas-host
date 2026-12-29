@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ install updates  recipe  restart a service  restart stack  back               actions  help 
+  ▸ ◉ Overview            │ ⇩ install updates  recipe  ⇄ restart a service  ⇄ restart stack  back     ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▕
   ▸ ▣ Security            ││ shop  failing                                                                            │▕
   ▸ ◈ Backups             ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2, last run: failed 10-28 03:05           │▕

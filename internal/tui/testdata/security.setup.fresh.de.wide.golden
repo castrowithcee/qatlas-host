@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Administrator anlegen  Einrichtungsdatei  Menü  Neu laden  Beenden  Zurück  Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Administrator anlegen  Einrichtungsdatei  Menü  ⇄ Neu laden  Zurück     ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││ Administrator mit SSH-Schlüssel: offen                                                   │ 
         Bewertung         ││ Anmeldung mit dem Schlüssel getestet: offen                                              │ 

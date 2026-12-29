@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel run  service log  back      actions  help 
+  ◉  │ ⊗ cancel run  back             ↯ actions  ⍰ help 
   ◎  │  STACK        STARTED      RESULT                
   ▣  │  ─────────────────────────────────────────       
   ◈  │> web-shop     10-30 15:00  running               

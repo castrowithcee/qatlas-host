@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──╔═ Change the host ════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║s  help 
+  ◉  │  ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║ ⍰ help 
   ◎  │╭─║   nftables off?                                              ║──────╮ 
 >[▣] ││ ║                                                              ║      │ 
   ◈  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║t     │ 

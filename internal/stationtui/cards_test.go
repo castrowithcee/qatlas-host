@@ -36,7 +36,7 @@ func (u person) marked(name string) bool {
 func TestTheCardOfAHostFoldsByKeyAndClickAndItsButtonReads(t *testing.T) {
 	st := demoStation()
 	env := english
-	env.Width += kittui.SidebarDefaultWidth + 1 // the hint of the card is cut where the sidebar takes its columns
+	env.Width += 2*kittui.SidebarDefaultWidth + 1 // the hint of the card is cut where the sidebar and the icons take its columns
 	u := person{t, start(t, env, testConfig(t, env, existingDir(t), st))}
 	paste(u.p, passphrase)
 	u.p.Press("ctrl+s")

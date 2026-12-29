@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Changes                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ undo  search  menu  reload  quit  back                     actions  help 
+  ◉  │ undo  ⌕ search  menu  ⇄ reload  ✕ quit  back           ↯ actions  ⍰ help 
  [◎] │  TIME              BY    CHANGE                         RESULT  UNDO     
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │> 2026-11-02 09:00  ada   Change /srv/media: owner cle…  done    possible 

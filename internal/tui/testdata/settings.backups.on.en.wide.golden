@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ switch off  menu  reload  quit  back                                          actions  help 
+  ▸ ◉ Overview           ▐│ ✐ switch off  menu  ⇄ reload  ✕ quit  back                                ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security           ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
   ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯

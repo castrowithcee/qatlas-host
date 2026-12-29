@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ search  wrap lines  back           actions  help 
+  ◉  │ ⌕ search  ≣ wrap lines  back   ↯ actions  ⍰ help 
   ◎  │  222222222222 Update the app image               
   ▣  │  diff --git a/demo-stack/compose.yaml b/demo-st… 
   ◈  │  index 1111111..2222222 100644                   

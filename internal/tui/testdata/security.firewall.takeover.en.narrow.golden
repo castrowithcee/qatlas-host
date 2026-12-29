@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ take over firewall  port reason  zone  menu  reload  quit  actions  help 
+  ◉  │ + take over firewall  ✐ port reason  zone  menu        ↯ actions  ⍰ help 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⓘ Qatlas Host can take over the firewall of nftables.             │▐
   ◈  ││     It takes two steps, each with its own question. Step 1 turns ufw  │▐

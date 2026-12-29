@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ settings  remove  menu  reload  quit  back                 actions  help 
+  ◉  │ ✐ settings  remove  menu  ⇄ reload  ✕ quit  back       ↯ actions  ⍰ help 
   ◎  │╭─ Test stack ──────────────────────────────────────────────────────────╮ 
   ▣  ││ Runs one test container as a stack. Only for tests.                   │ 
   ◈  ││                                                                       │ 

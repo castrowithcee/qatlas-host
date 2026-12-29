@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Credentials                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ add  remove  zone  menu  reload  quit                      actions  help 
+  ◉  │ + add  remove  zone  menu  ⇄ reload  ✕ quit            ↯ actions  ⍰ help 
   ◎  │  No credentials stored, so registries and GitHub are queried without     
   ▣  │  login. n adds one.                                                      
   ◈  │                                                                          

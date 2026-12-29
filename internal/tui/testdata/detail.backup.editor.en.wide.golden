@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ add  edit  remove  move up  move down  done                                   actions  help 
+  ▸ ◉ Overview            │ + add  ✐ edit  remove  ▴ move up  ▾ move down  done                       ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Backup command                                                                             
   ▸ ▣ Security            │  The program and its arguments, in order. K and J move the entry.                           
   ▸ ◈ Backups             │                                                                                             

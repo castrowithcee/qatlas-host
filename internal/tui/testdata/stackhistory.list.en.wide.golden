@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ files  search  diff  menu  reload  quit  back                                 actions  help 
+  ▸ ◉ Overview           ▐│ files  ⌕ search  diff  menu  ⇄ reload  ✕ quit  back                       ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  History of /srv/stacks-example                                                             
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│  DATE              AUTHOR       SUBJECT                                                     

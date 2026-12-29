@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Port-Grund  Zone  Menü  Neu laden  Beenden               Aktionen  Hilfe 
+  ◉  │ ✐ Port-Grund  Zone  Menü  ⇄ Neu laden  ✕ Beenden     ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⚠ Qatlas Host übernimmt die Firewall von nftables nicht.          │▐
   ◈  ││     Es müsste raten, was die unten markierten Regeln bedeuten, darum  │▐

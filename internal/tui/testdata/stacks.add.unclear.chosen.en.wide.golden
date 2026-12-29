@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ with a remote  choose files  cancel  yes, do it                               actions  help 
+  ▸ ◉ Overview           ▐│ with a remote  choose files  ⊗ cancel  yes, do it                         ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  ⚠ Start a git repository in /srv/files-example and take it over?                          ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  Yes looks at the folder once more and makes the changes listed below only if its list is  ▐

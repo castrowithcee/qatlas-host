@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗  Hilfe 
+  ◉  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗⍰ Hilfe 
   ◎  │╭─║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║──────╮ 
 >[▣] ││ ║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║      │ 
   ◈  ││ ║   mit dem Grund "published by Docker" geöffnet, und Qatlas   ║      │ 

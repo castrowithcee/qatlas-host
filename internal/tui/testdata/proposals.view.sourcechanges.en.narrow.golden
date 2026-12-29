@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  reject  menu  reload  quit  back                  actions  help 
+  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
   ◎  │  local changes                                                    p-0030▐
   ▣  │                                                                         ▐
   ◈  │  why proposed: Our bot changed the version of the demo stack.           ▐

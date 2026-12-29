@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu  reload  quit  back                                                      actions  help 
+  ▸ ◉ Overview            │ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
   ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││   ▾ ⓘ The changes of the host are not read yet.                                           │
         Groups            ││     They are in a journal that only root can read. Reading it runs through sudo and       │

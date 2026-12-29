@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║────────
-  ◉  │  ║   nftables abschalten?                                       ║  Hilfe 
+  ◉  │  ║   nftables abschalten?                                       ║⍰ Hilfe 
   ◎  │╭─║                                                              ║──────╮ 
 >[▣] ││ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
   ◈  ││ ║ machen.                                                      ║tet s │ 

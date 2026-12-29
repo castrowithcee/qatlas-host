@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ set up receiver  address  zone     actions  help 
+  ◉  │ + set up receiver  ✐ address   ↯ actions  ⍰ help 
   ◎  │╭─ Webhooks ─────────────────────────────────────╮
   ▣  ││ The webhook receiver is not set up. It lets a  │
   ◈  ││ call of a secret address make Qatlas Host      │

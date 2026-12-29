@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Überwachung › Logs                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                                Aktionen  Hilfe 
+  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
   ◎  │  Systemprotokoll filtern                                                 
   ▣  │                                                                          
   ◈  │Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. 

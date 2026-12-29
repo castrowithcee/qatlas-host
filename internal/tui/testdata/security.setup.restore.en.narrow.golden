@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › First setup                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ restore from a backup  skip  setup file  back              actions  help 
+  ◉  │ restore from a backup  skip  setup file  back          ↯ actions  ⍰ help 
   ◎  │╭─ First setup ─────────────────────────────────────────────────────────╮ 
  [▣] ││ Administrator with SSH key: demo-admin                                │ 
   ◈  ││ Login with the key tested: done                                       │ 

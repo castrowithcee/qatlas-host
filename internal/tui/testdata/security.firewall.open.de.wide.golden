@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Port öffnen                                                                                
   ▾ ▣ Sicherheit          │                                                                                             
         Bewertung         │Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den Zugriff auf den Port 

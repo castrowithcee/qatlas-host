@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve  reject  menu  reload  quit  back                  actions  help 
+  ◉  │ approve  ⊘ reject  menu  ⇄ reload  ✕ quit  back        ↯ actions  ⍰ help 
   ◎  │  channel removal                                                  p-0050 
   ▣  │                                                                          
   ◈  │  why proposed: the channel is not read any more                          

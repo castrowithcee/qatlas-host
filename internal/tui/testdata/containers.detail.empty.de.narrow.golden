@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log  restart  stop  start  Stack-Details  Menü  Zurück   Aktionen  Hilfe 
+  ◉  │ Log  ⇄ restart  stop  ► start  Zurück                ↯ Aktionen  ⍰ Hilfe 
   ◎  │  demo-stack-app-1                                                       ▐
   ▣  │                                                                         ▐
   ◈  │  Gruppe                                eigener Stack demo-stack         ▐

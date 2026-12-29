@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Settings › Host channels        
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                    actions  help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │    Vault: open. It encrypts the credentials of   
   ▣  │    the host and opens by itself after a restart. 
   ◈  │  NAME       TYPE     EVENTS  REPORT  TARGET      

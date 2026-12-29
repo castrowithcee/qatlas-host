@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ show  zone  menu  reload  quit                                                actions  help 
+  ▸ ◉ Overview            │ ✐ show  zone  menu  ⇄ reload  ✕ quit                                      ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭─ Deployment ──────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││ Deployment is hidden, but a deploy service that is set up keeps deploying on its          │
   ▸ ◈ Backups             ││ schedule, and nothing is removed.                                                         │

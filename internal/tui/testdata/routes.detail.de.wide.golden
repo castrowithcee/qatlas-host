@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Route anlegen  Route entfernen  Zone  Menü  Neu laden  Beenden              Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ + Route anlegen  Route entfernen  Zone  Menü  ⇄ Neu laden  ✕ Beenden    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││     ⚠ Nicht jede Route ließ sich lesen.                                                   │
   ▸ ◈ Backups             ││     the stacks could not be read: no answer                                               │

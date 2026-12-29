@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel  put and push               actions  help 
+  ◉  │ ⊗ cancel  put and push         ↯ actions  ⍰ help 
   ◎  │                                                 ▕
   ▣  │    folder: /srv/local-example                   ▕
   ◈  │    address: ssh://git.example.test/ops/local-   ▕

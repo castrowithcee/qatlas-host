@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Blocked addresses                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ lift ban  search  menu  reload  quit  back                 actions  help 
+  ◉  │ ⊖ lift ban  ⌕ search  menu  ⇄ reload  ✕ quit  back     ↯ actions  ⍰ help 
   ◎  │  fail2ban and CrowdSec both run on this host. Both read the same logins, 
  [▣] │  so both can block the same address. Lifting a ban in one tool leaves the
   ◈  │  ban of the other.                                                       

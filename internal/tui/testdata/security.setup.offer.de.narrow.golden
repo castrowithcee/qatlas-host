@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung    
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Firewall einschalten  Zurück     Aktionen  Hilfe 
+  ◉  │ Zurück                       ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭─ Ersteinrichtung ─────────────────────────────╮ 
  [▣] ││ Administrator mit SSH-Schlüssel: demo-admin   │ 
   ◈  ││ Anmeldung mit dem Schlüssel getestet: erledig │ 

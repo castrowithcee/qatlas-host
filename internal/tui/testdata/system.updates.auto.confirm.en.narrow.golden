@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Set up automatic updates: security updates only, with a    ║────────
-  ◉  │  ║   restart when an update needs one?                          ║s  help 
+  ◉  │  ║   restart when an update needs one?                          ║ ⍰ help 
  [◎] │╭─║                                                              ║───────╮
   ▣  ││ ║ The restart stops all services and all stacks of this host.  ║       │
   ◈  ││ ║ A late update run can hit the window of the deployment while ║old    │

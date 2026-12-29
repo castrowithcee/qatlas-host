@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Backups › Targets                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ add target  keep keys  check  snapshots  show key  back    actions  help 
+  ◉  │ + add target  keep keys  ⌖ check  snapshots  back      ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││     ⚠ Copies of keys are missing.                                      │
  [◈] ││     Some control stations have no copy of a backup key yet.            │

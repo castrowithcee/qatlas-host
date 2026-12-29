@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ refresh list  install all  install security  back          actions  help 
+  ◉  │ ⇄ refresh list  ⇩ install all  back                    ↯ actions  ⍰ help 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ The host needs a restart.                                        │
   ◈  ││     1 package takes effect only after a restart. Until then the old    │

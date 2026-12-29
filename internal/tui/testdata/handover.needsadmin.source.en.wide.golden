@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu  reload  quit  back                                                      actions  help 
+  ▸ ◉ Overview            │ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
   ▸ ◎ Host                │  stack handover: out                                     m-00000000000000000000000000000004 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  stack       blog                                                                           

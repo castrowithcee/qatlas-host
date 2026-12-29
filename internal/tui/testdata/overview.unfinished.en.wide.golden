@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview           ▐│ open  menu  reload  quit  back                                                actions  help 
+  ▾ ◉ Overview           ▐│ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
        [Overview]        ▐│  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals        ▐│  Changes that did not finish                                                                
   ▸ ◎ Host               ▐│  Such a change was cut off, could not be taken back or still runs, so only a part of it may 

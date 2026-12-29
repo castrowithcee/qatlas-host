@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                               actions  help 
+  ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
   ▾ ◎ Host                │  TIME              BY    CHANGE                                            RESULT  UNDO     
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> 2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the…  done    possible 

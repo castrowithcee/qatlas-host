@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ install updates  recipe  restart a service  restart stack  back               actions  help 
+  ▸ ◉ Overview            │ ⇩ install updates  recipe  ⇄ restart a service  ⇄ restart stack  back     ↯ actions  ⍰ help 
   ▸ ◎ Host                │  web.example.org                                                                            
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮ 

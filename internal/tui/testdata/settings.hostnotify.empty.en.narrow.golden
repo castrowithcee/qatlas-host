@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Settings › Host channels        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ add  vault  edit  send test  back  actions  help 
+  ◉  │ + add  vault  ✐ edit  back     ↯ actions  ⍰ help 
   ◎  │    Vault: open. It encrypts the credentials of   
   ▣  │    the host and opens by itself after a restart. 
   ◈  │  No notification channels. n adds one.           

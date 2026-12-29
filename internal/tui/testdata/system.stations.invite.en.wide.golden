@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                       actions  help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Invite a control station                                                                   
         Users             │                                                                                             
         Groups            │A token lets one other machine become a control station of this host: it may then ask        

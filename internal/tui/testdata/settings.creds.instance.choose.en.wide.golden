@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ instance  add  remove  menu  reload  quit  back                               actions  help 
+  ▸ ◉ Overview           ▐│ instance  + add  remove  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  Several deploy services exist and none is the default. I chooses the instance whose        
   ▸ ▣ Security           ▐│  settings this page shows.                                                                  
   ▸ ◈ Backups            ▐│                                                                                             

@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ deploy  update  pause  Registries prüfen  Alle prüfen  Details  Suchen      Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen  ⌕ Alle prüfen  Details  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
   ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 

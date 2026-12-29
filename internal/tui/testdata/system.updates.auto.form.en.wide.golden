@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Automatic updates                                                                          
         Users             │                                                                                             
         Groups            │Already running here without Qatlas Host, through unattended-upgrades. Taking them over      

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ invite station  pair with a host  replace key  permissions  remove  back      actions  help 
+  ▸ ◉ Overview            │ + invite station  + pair with a host  replace key  permissions  back      ↯ actions  ⍰ help 
   ▾ ◎ Host                │  STATION  ROLE     KEY FINGERPRINT                           KEYS KEPT  LAST ACCESS         
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789…  no         2026-10-28 09:30:00 

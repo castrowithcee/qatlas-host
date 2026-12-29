@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Gerät hinzufügen  Umzüge  Menü  Neu laden  Beenden  Zurück                  Aktionen  Hilfe 
+  ▸ ◉ Übersicht          ▐│ Gerät hinzufügen  Umzüge  Menü  ⇄ Neu laden  ✕ Beenden  Zurück          ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│  Mit dieser Leitstelle ist kein Host gekoppelt. Öffne zum Koppeln Host > Leitstellen und    
   ▸ ▣ Sicherheit         ▐│  wähle 'mit Host koppeln'. Ist eine andere deiner Leitstellen schon gekoppelt, bringt A     
   ▸ ◈ Backups            ▐│  deren Hosts hierher.                                                                       

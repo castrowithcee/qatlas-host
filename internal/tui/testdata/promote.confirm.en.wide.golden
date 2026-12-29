@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                               actions  help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│ ╔═ Take over versions ═════════════════════════════════════ × ═╗                           ▐
   ▸ ◈ Backups            ▐│ ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                           ▐

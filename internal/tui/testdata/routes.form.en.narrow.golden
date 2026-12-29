@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Routes                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                    actions  help 
+  ◉  │ discard                                                ↯ actions  ⍰ help 
   ◎  │  Add a route                                                             
   ▣  │                                                                          
   ◈  │This sends the requests for the domain over HTTPS to one service of one   

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ edit  discard                                              actions  help 
+  ◉  │ edit  discard                                          ↯ actions  ⍰ help 
   ◎  │  Update rules of a stack                                                 
   ▣  │                                                                          
   ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  

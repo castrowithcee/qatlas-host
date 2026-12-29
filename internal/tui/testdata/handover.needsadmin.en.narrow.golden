@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ resolve  menu  reload  quit  back                          actions  help 
+  ◉  │ resolve  menu  ⇄ reload  ✕ quit  back                  ↯ actions  ⍰ help 
   ◎  │  stack handover: in                   m-00000000000000000000000000000002▐
   ▣  │                                                                         ▐
   ◈  │  stack            shop                                                  ▐

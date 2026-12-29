@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Details  Suchen  markieren  hinzufügen  Menü  Neu laden  Beenden            Aktionen  Hilfe 
+  ▸ ◉ Übersicht          ▐│ Details  ⌕ Suchen  markieren  + hinzufügen  Menü  ⇄ Neu laden           ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│ ╔═ Meldungen ══════════════════════════════════════════════ × ═╗AND   BEFUNDE               
   ▸ ▣ Sicherheit         ▐│ ║ > ✗ Fehler: cannot reach git.example.test      Fehler  15:00 ║─────────────────           
   ▸ ◈ Backups            ▐│>║     dial tcp 192.0.2.10:443: connection refused              ║oyt   1 Warnung             

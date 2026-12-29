@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Close a port                                                                               
   ▾ ▣ Security            │                                                                                             
         Assessment        │This deletes the ufw rule that lets everyone reach the port. The port of the SSH server is   

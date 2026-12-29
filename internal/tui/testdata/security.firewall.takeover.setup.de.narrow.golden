@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
-  ◉  │  ║ ⚠ Firewall von nftables übernehmen, Schritt 1 von 2: ufw mit ║  Hilfe 
+  ◉  │  ║ ⚠ Firewall von nftables übernehmen, Schritt 1 von 2: ufw mit ║⍰ Hilfe 
   ◎  │╭─║   den gezeigten Regeln einschalten?                          ║──────╮▐
 >[▣] ││ ║                                                              ║      │▐
   ◈  ││ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║ritt  │▐

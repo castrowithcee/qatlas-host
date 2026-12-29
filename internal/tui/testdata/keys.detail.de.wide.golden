@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
-────────────────────║  _Suchen…                                                                    ║────────────────────
-  ▸ ◉ Übersicht     ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║    Aktionen  Hilfe 
+────────────────────║  ⌕ _Suchen…                                                                  ║────────────────────
+  ▸ ◉ Übersicht     ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host          ║                                                                              ║                   ▐
   ▸ ▣ Sicherheit    ║ Dieser Bildschirm                                                           ▐║                   ▐
-  ▸ ◈ Backups       ║ > Log                 Zeigt die Ausgabe des Containers oder                l▐║                   ▐
-  ▸ ◷ Überwachung   ║ >                     des ganzen Stacks.                                    ▐║                   ▐
-  ▸ ▦ Software      ║   update              Setzt den Stack auf die neuesten                     u▐║                   ▐
-  ▸ ◌ Netzwerk      ║                       Versionen, die seine Regeln erlauben.                 ▐║                   ▐
-  ▾ ▤ Deployment    ║   zurück auf Stand …  Setzt den Stack auf den Stand vor                    B▐║──────────────────╮▐
-        Stacks      ║                       seinem letzten Update zurück.                         ▐║                  │▐
-         [Übersicht]║   Einstellungen ent…  Entfernt alle Einstellungen des                      s▐║                  │▐
-          Update-Reg║                       Stacks, nach Rückfrage.                               ▐║──────────────────╯▐
-          Backup    ║   Registries prüfen   Sucht in den Registries nach neueren                 G▐║──────────────────╮▐
-          Compose   ║                       Images des Stacks.                                    ▐║                  │▐
-          Prüfung   ║   ändern              Bearbeitet den gewählten Eintrag.                    e▐║──────────────────╯▐
-        Änderungen  ║   Backup              Öffnet die Sicherungseinstellungen                   b▐║──────────────────╮▐
-        Läufe       ║                       des Stacks.                                           ▐║                  │▐
-        Container   ║   Compose             Öffnet die Compose-Einstellungen des                 p▐║                  │▐
-        Vorschläge  ║                       Stacks.                                               ▐║                  │▐
-        Zugangsdaten║   Prüfung             Öffnet die Prüfungen, die                            H▐║                  │▐
-        Wartungsfens║                       entscheiden, ob der Stack gut läuft.                  ▐║                  │▐
-        Benachrichti║   Dateien             Öffnet die Dateien des Stack-Ordners.                I▐║                  │▐
-        Webhooks    ║   hinzufügen          Legt einen neuen Eintrag an.                         n▕║                  │▐
-        Backups     ║   entfernen           Löscht den gewählten Eintrag nach             delete/d▕║                  │▐
-        Limits      ║                       einer Rückfrage.                                      ▕║                  │▐
-  ▸ ⚙ Einstellungen ║   Backup einspielen   Stellt die Daten einer Sicherung des                 o▕║──────────────────╯▐
-                    ║                       Stacks wieder her.                                    ▕║──────────────────╮▐
-                    ║   freigeben           Erlaubt einem Benutzer oder einer                    z▕║                  │▐
-                    ║                       Leitstelle, eine Aktion auf dem Stack                 ▕║                  │▕
-                    ║                       auszuführen.                                          ▕║──────────────────╯▕
-                    ║   Umzugsprüfung       Zeigt, was der Umzug des Stacks auf                  X▕║──────────────────╮▕
-                    ║                       einen anderen Host mitnimmt und was                   ▕║ooks ein.         │▕
-                    ║                       ihn aufhält. Das liest nur.                           ▕║──────────────────╯▕
-                    ║   Export              Schreibt den Stack in eine neue                      Q▕║──────────────────╮▕
-                    ║                       verschlüsselte Datei, um ihn auf                      ▕║inem Konto        │▕
-                    ║                       einen anderen Host zu ziehen: fragt                   ▕║                  │▕
-                    ║                       nach der Datei, prüft den Stack,                      ▕║                  │▕
-                    ║                       zeigt einmal eine Passphrase und                      ▕║──────────────────╯▕
-                    ║                       fragt nach ihrer letzten Gruppe, dann                 ▕║──────────────────╮▕
-                    ║                       fragt es nochmals. Der Stack wird                     ▕║                  │▕
-                    ║                       angehalten, wenn du ihn nicht                         ▕║                  │▕
-                    ║                       weiterlaufen lässt.                                   ▕║                  │▕
-                    ║   Öffnen oder bestä…  Klappt die Release-Notes der                     enter▕║                  │▕
+  ▸ ◈ Backups       ║ >   Log                 Zeigt die Ausgabe des Containers                   l▐║                   ▐
+  ▸ ◷ Überwachung   ║ >                       oder des ganzen Stacks.                             ▐║                   ▐
+  ▸ ▦ Software      ║   ⇩ update              Setzt den Stack auf die neuesten                   u▐║                   ▐
+  ▸ ◌ Netzwerk      ║                         Versionen, die seine Regeln                         ▐║                   ▐
+  ▾ ▤ Deployment    ║                         erlauben.                                           ▐║──────────────────╮▐
+        Stacks      ║     zurück auf Stand …  Setzt den Stack auf den Stand vor                  B▐║                  │▐
+         [Übersicht]║                         seinem letzten Update zurück.                       ▐║                  │▐
+          Update-Reg║     Einstellungen ent…  Entfernt alle Einstellungen des                    s▐║──────────────────╯▐
+          Backup    ║                         Stacks, nach Rückfrage.                             ▐║──────────────────╮▐
+          Compose   ║   ⌕ Registries prüfen   Sucht in den Registries nach                       G▐║                  │▐
+          Prüfung   ║                         neueren Images des Stacks.                          ▐║──────────────────╯▐
+        Änderungen  ║   ✐ ändern              Bearbeitet den gewählten Eintrag.                  e▐║──────────────────╮▐
+        Läufe       ║     Backup              Öffnet die Sicherungseinstellungen                 b▐║                  │▐
+        Container   ║                         des Stacks.                                         ▐║                  │▐
+        Vorschläge  ║     Compose             Öffnet die Compose-Einstellungen                   p▐║                  │▐
+        Zugangsdaten║                         des Stacks.                                         ▐║                  │▐
+        Wartungsfens║     Prüfung             Öffnet die Prüfungen, die                          H▐║                  │▐
+        Benachrichti║                         entscheiden, ob der Stack gut                       ▕║                  │▐
+        Webhooks    ║                         läuft.                                              ▕║                  │▐
+        Backups     ║     Dateien             Öffnet die Dateien des                             I▕║                  │▐
+        Limits      ║                         Stack-Ordners.                                      ▕║                  │▐
+  ▸ ⚙ Einstellungen ║   + hinzufügen          Legt einen neuen Eintrag an.                       n▕║──────────────────╯▐
+                    ║     entfernen           Löscht den gewählten Eintrag nach           delete/d▕║──────────────────╮▐
+                    ║                         einer Rückfrage.                                    ▕║                  │▐
+                    ║     Backup einspielen   Stellt die Daten einer Sicherung                   o▕║                  │▕
+                    ║                         des Stacks wieder her.                              ▕║──────────────────╯▕
+                    ║     freigeben           Erlaubt einem Benutzer oder einer                  z▕║──────────────────╮▕
+                    ║                         Leitstelle, eine Aktion auf dem                     ▕║ooks ein.         │▕
+                    ║                         Stack auszuführen.                                  ▕║──────────────────╯▕
+                    ║     Umzugsprüfung       Zeigt, was der Umzug des Stacks auf                X▕║──────────────────╮▕
+                    ║                         einen anderen Host mitnimmt und was                 ▕║inem Konto        │▕
+                    ║                         ihn aufhält. Das liest nur.                         ▕║                  │▕
+                    ║     Export              Schreibt den Stack in eine neue                    Q▕║                  │▕
+                    ║                         verschlüsselte Datei, um ihn auf                    ▕║──────────────────╯▕
+                    ║                         einen anderen Host zu ziehen: fragt                 ▕║──────────────────╮▕
+                    ║                         nach der Datei, prüft den Stack,                    ▕║                  │▕
+                    ║                         zeigt einmal eine Passphrase und                    ▕║                  │▕
+                    ║                         fragt nach ihrer letzten Gruppe,                    ▕║                  │▕
+                    ║                         dann fragt es nochmals. Der Stack                   ▕║                  │▕
   « Einklappen      ║                                                                              ║                  │▕
 ────────────────────║ enter ausführen  esc/F4 Schließen                                            ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝⠋ Lauf web-shop 0:42

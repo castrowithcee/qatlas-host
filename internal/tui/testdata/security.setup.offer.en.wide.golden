@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ turn on firewall  skip  setup file  shipped profile  menu  reload  back       actions  help 
+  ▸ ◉ Overview            │ turn on firewall  skip  setup file  shipped profile  menu  back           ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
         Assessment        ││ Login with the key tested: done                                                          │ 

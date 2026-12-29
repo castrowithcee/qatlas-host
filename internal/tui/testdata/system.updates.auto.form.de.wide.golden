@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  Automatische Updates                                                                       
         Benutzer          │                                                                                             
         Gruppen           │Laufen hier schon ohne Qatlas Host, über unattended-upgrades. Beim Übernehmen bleibt der     

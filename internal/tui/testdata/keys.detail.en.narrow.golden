@@ -1,47 +1,47 @@
 ◆ ╔═ Actions ════════════════════════════════════ × ═╗  
-──║  _Search…                                        ║──
+──║  ⌕ _Search…                                      ║──
   ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║p 
   ║                                                  ║ ▐
   ║ This screen                                     ▐║ ▐
-  ║ > log                                          l▐║ ▐
-  ║ > Shows the output of the container, or of the  ▐║ ▐
-  ║ > whole stack.                                  ▐║ ▐
-  ║   update                                       u▐║ ▐
- [║   Moves the stack to the newest versions its    ▐║╮▐
-  ║   rules allow.                                  ▐║│▐
-  ║   back to before update                        B▐║│▐
-  ║   Returns the stack to the state before its last▐║╯▐
-  ║   update.                                       ▐║╮▐
-  ║   clear settings                               s▐║│▐
-  ║   Removes all settings of the stack after       ▐║│▐
-  ║   asking.                                       ▐║╯▐
-  ║   check registries                             G▐║╮▐
-  ║   Looks for newer images of the stack at the    ▐║│▐
-  ║   registries.                                   ▐║│▐
-  ║   edit                                         e▕║│▐
-  ║   Edits the selected item.                      ▕║│▐
-  ║   backup                                       b▕║│▐
-  ║   Opens the backup settings of the stack.       ▕║│▐
-  ║   compose                                      p▕║│▐
-  ║   Opens the compose file settings of the stack. ▕║│▐
-  ║   checks                                       H▕║│▐
-  ║   Opens the checks that decide whether the stack▕║│▕
-  ║   runs well.                                    ▕║╯▕
-  ║   files                                        I▕║╮▕
-  ║   Opens the files of the stack folder.          ▕║│▕
-  ║   add                                          n▕║│▕
-  ║   Creates a new item.                           ▕║╯▕
-  ║   remove                                delete/d▕║╮▕
-  ║   Deletes the selected item, after asking.      ▕║│▕
-  ║   restore backup                               o▕║│▕
-  ║   Brings back the data of a backup of the stack.▕║╯▕
-  ║   grant                                        z▕║╮▕
-  ║   Allows a user or a control station to run an  ▕║│▕
-  ║   action on the stack.                          ▕║│▕
-  ║   move check                                   X▕║│▕
-  ║   Shows what moving the stack to another host   ▕║│▕
-  ║   takes along and what stops it. It only reads. ▕║╯▕
-  ║   export                                       Q▕║╮▕
+  ║ >   log                                        l▐║ ▐
+  ║ >   Shows the output of the container, or of the▐║ ▐
+  ║ >   whole stack.                                ▐║ ▐
+  ║   ⇩ update                                     u▐║ ▐
+ [║     Moves the stack to the newest versions its  ▐║╮▐
+  ║     rules allow.                                ▐║│▐
+  ║     back to before update                      B▐║│▐
+  ║     Returns the stack to the state before its   ▐║╯▐
+  ║     last update.                                ▐║╮▐
+  ║     clear settings                             s▐║│▐
+  ║     Removes all settings of the stack after     ▐║│▐
+  ║     asking.                                     ▐║╯▐
+  ║   ⌕ check registries                           G▐║╮▐
+  ║     Looks for newer images of the stack at the  ▐║│▐
+  ║     registries.                                 ▕║│▐
+  ║   ✐ edit                                       e▕║│▐
+  ║     Edits the selected item.                    ▕║│▐
+  ║     backup                                     b▕║│▐
+  ║     Opens the backup settings of the stack.     ▕║│▐
+  ║     compose                                    p▕║│▐
+  ║     Opens the compose file settings of the      ▕║│▐
+  ║     stack.                                      ▕║│▐
+  ║     checks                                     H▕║│▕
+  ║     Opens the checks that decide whether the    ▕║╯▕
+  ║     stack runs well.                            ▕║╮▕
+  ║     files                                      I▕║│▕
+  ║     Opens the files of the stack folder.        ▕║│▕
+  ║   + add                                        n▕║╯▕
+  ║     Creates a new item.                         ▕║╮▕
+  ║     remove                              delete/d▕║│▕
+  ║     Deletes the selected item, after asking.    ▕║│▕
+  ║     restore backup                             o▕║╯▕
+  ║     Brings back the data of a backup of the     ▕║╮▕
+  ║     stack.                                      ▕║│▕
+  ║     grant                                      z▕║│▕
+  ║     Allows a user or a control station to run an▕║│▕
+  ║     action on the stack.                        ▕║│▕
+  ║     move check                                 X▕║╯▕
+  ║     Shows what moving the stack to another host ▕║╮▕
   ║                                                  ║│▕
 ──║ enter run  esc/F4 close                          ║──
   ╚══════════════════════════════════════════════════╝42

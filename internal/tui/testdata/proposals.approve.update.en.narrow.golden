@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel  yes, do it                                         actions  help 
+  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
   ◎  │  ⚠ Why proposed: “The new major version fixes the export we need.”      ▐
   ▣  │    Approve proposal p-0030 and update the stack demo-stack to this      ▐
   ◈  │    version?                                                             ▐

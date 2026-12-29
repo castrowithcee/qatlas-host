@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                             Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
   ▾ ◎ Host                │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                          
         Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Gruppen           │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                

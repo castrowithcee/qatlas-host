@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗s  help 
+  ◉  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗ ⍰ help 
   ◎  │  ║ ⚠ Why proposed: “The update of the demo app broke the        ║ p-0030▐
   ▣  │  ║   login.” Approve proposal p-0030 and set the stack demo     ║       ▐
   ◈  │  ║   back? It is pinned afterwards.                             ║       ▐

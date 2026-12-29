@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel  yes, do it                 actions  help 
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
   ◎  │  ⚠ Clone ssh://git.example.test/ops/stacks.git   
   ▣  │    into /srv/new-example?                        
   ◈  │                                                  

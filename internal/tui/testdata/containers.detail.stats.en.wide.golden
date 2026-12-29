@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log  restart  stop  start  menu  reload  quit  back                           actions  help 
+  ▸ ◉ Overview            │ log  ⇄ restart  stop  ► start  menu  ⇄ reload  ✕ quit  back               ↯ actions  ⍰ help 
   ▸ ◎ Host                │  example-cache                                                                              
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  group                             single container                                         

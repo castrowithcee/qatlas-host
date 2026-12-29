@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Change /srv/media                                                                          
         Users             │                                                                                             
         Groups            │Owner, group and what each may do. Read lets them open and list it, read and write also      

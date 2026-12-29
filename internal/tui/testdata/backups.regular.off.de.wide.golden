@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ einschalten  Datei einspielen  Menü  Neu laden  Beenden  Zurück             Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ einschalten  Datei einspielen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück     ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭─ Regelmäßiges Backup ───────────────────────────────────────────────────── ausgeschaltet ─╮
   ▸ ▣ Sicherheit          ││ Ziel: noch keines gewählt                                                                 │
   ▾ ◈ Backups             ││ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                                    │

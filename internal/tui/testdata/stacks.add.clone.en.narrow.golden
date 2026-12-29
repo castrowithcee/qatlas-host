@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel  continue                   actions  help 
+  ◉  │ ⊗ cancel  continue             ↯ actions  ⍰ help 
   ◎  │  ⚠ Clone a repository into /srv/new-example?    ▐
   ▣  │                                                 ▐
   ◈  │  Next the SSH address is asked and the host key ▐

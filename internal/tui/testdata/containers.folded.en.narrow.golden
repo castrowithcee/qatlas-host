@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ adopt  details  search  log  start  stop  restart  back    actions  help 
+  ◉  │ + adopt  details  ⌕ search  log  ► start  stop  back   ↯ actions  ⍰ help 
   ◎  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
   ▣  │      ─────────────────────────────────────────────────────────────────── 
   ◈  │> ▸ ■ foreign project legacy-blog (2)                                     

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ remove  menu  reload  quit  back                                              actions  help 
+  ▸ ◉ Overview            │ remove  menu  ⇄ reload  ✕ quit  back                                      ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭─ Qatlas Argus ───────────────────────────────────────────────────────────────────────────╮ 
   ▸ ▣ Security            ││ Installs Qatlas Argus (qargus) for one user, which makes a codebase and its tests        │ 
   ▸ ◈ Backups             ││ visible and runs the tests on this host. Qatlas Host checks the signature of the         │ 

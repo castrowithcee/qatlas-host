@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Backups            
 ─────┬──────────────────────────────────────────────────
-  ◉  │ switch on  menu  reload  back      actions  help 
+  ◉  │ ✐ switch on  menu  back        ↯ actions  ⍰ help 
   ◎  │╭─ Backups ──────────────────────────────────────╮
   ▣  ││ Backups on this host are off for all stacks,   │
   ◈  ││ so a rollback restores only the commit.        │

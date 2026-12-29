@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ set up deploy service  menu  reload  quit                                     actions  help 
+  ▸ ◉ Overview            │ set up deploy service  menu  ⇄ reload  ✕ quit                             ↯ actions  ⍰ help 
   ▸ ◎ Host                │  The deploy service is not set up yet. O sets it up.                                        
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │                                                                                             

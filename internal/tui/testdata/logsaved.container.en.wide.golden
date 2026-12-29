@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups            ▕│ search  follow  period  wrap lines  timestamps  save log  menu  reload  back  actions  help 
+  ▸ ◈ Backups            ▕│ ⌕ search  ► follow  period  ≣ wrap lines  timestamps  save log  back      ↯ actions  ⍰ help 
   ▸ ◷ Monitoring         ▐│  demo-stack-app-1                                                                           
   ▸ ▦ Software           ▐│  app started on port 8080                                                                   
   ▸ ◌ Network            ▐│  GET /health 200                                                                            

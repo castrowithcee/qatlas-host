@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Services                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ stop  restart  boot off  menu  reload  quit  back          actions  help 
+  ◉  │ stop  ⇄ restart  ⊖ boot off  menu  ⇄ reload  back      ↯ actions  ⍰ help 
  [◎] │╭─ demo-web.service ─────────────────────────────────────────────────────╮
   ▣  ││ Description: Demo web server                                           │
   ◈  ││ State: running (systemd: active, running)                              │

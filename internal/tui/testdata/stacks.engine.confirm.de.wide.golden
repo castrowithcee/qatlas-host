@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ mit Remote  abbrechen  ja, ausführen                                        Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ mit Remote  ⊗ abbrechen  ja, ausführen                                  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐

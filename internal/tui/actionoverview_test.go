@@ -49,7 +49,7 @@ func TestCtrlSpaceOpensTheActionOverviewFromATextField(t *testing.T) {
 func TestAClickOnTheActionsHintOpensTheActionOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m.mouseOn = true
-	if !strings.HasSuffix(strings.TrimSpace(barText(m)), "actions  help") {
+	if !strings.HasSuffix(strings.TrimSpace(barText(m)), "actions  ⍰ help") {
 		t.Fatalf("the bar does not end with the action overview and the help: %q", barText(m))
 	}
 	x, y := cellOf(t, m, "actions")

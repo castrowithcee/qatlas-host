@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Backups › Regular backup                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                            actions  help 
+  ◉  │                                                        ↯ actions  ⍰ help 
   ◎  │╭─ Regular backup ───────────────────────────────────────── switched on ─╮
   ▣  ││ Target: disk (restic)                                                  │
  [◈] ││ ╔═ Change the host ════════════════════════════════════════ × ═╗       │

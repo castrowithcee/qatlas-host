@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group  way  show keys  menu  reload  quit  back                               actions  help 
+  ▸ ◉ Overview            │ group  way  ⌾ show keys  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││   ▾ ✗ The host does not answer.                                                           │
   ▸ ◈ Backups             ││     Both ways failed: there is no direct connection, and qrelay does not let this control │

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel  yes, do it                                         actions  help 
+  ◉  │ ⊗ cancel  yes, do it                                   ↯ actions  ⍰ help 
   ◎  │  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can   
   ▣  │    deploy them.” Approve proposal p-0004 and apply these changes to      
   ◈  │    /srv/new-example?                                                     

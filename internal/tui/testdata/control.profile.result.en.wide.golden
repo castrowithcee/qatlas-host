@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu  reload  quit  back                                                      actions  help 
+  ▸ ◉ Overview            │ menu  ⇄ reload  ✕ quit  back                                              ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Result for web-host-traefik                                                                
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Hosts that have the proposal: 1 of 3.                                                      

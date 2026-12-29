@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ held back stacks  deploy  update   actions  help 
+  ◉  │ held back stacks  ➤ deploy     ↯ actions  ⍰ help 
   ◎  │  ⚠ 1 new stack in /srv/stacks-example (system) is
   ▣  │  held back and waits for your decision. Over the 
   ◈  │  limit: 256 stacks in total.                     

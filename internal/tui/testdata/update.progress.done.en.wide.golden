@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ search  log  follow  wrap lines  timestamps  menu  reload  quit  close        actions  help 
+  ▸ ◉ Overview            │ ⌕ search  log  ► follow  ≣ wrap lines  timestamps  menu  ⇄ reload  close  ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Update of 2 stacks                                                 finished: 2 ok, 0 failed
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  demo-stack  ok                                                                             

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                               actions  help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
   ▸ ▣ Security           ▐│          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups            ▐│> ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Routes                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ add route  remove route  zone  menu  reload  quit          actions  help 
+  ◉  │ + add route  remove route  zone  menu  ⇄ reload        ↯ actions  ⍰ help 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││     ⚠ Not every route could be read.                                   │
   ◈  ││     the stacks could not be read: no answer                            │

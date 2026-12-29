@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Settings › Schedule             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                    actions  help 
+  ◉  │                                ↯ actions  ⍰ help 
   ◎  │    Schedule of the host: anchor 01:00, gap 2h, t…
   ▣  │      Backup: 01:00, sun, not set up yet          
   ◈  │      Deployment: 03:00, sun, duration: 2h        

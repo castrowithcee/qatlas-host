@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ approve  reject  filter  details  search  tick  menu  reload  quit  back      actions  help 
+  ▾ ◉ Overview            │ approve  ⊘ reject  filter  details  ⌕ search  tick  menu  ⇄ reload  back  ↯ actions  ⍰ help 
         Overview          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
        [Proposals (3)]    ││   ▾ ⚠ Not every service gives its proposals.                                              │
   ▸ ◎ Host                ││     The deploy service rootless:alice does not answer, its proposals are missing: no      │

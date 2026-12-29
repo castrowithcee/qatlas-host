@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ install  menu  reload  quit  back                          actions  help 
+  ◉  │ install  menu  ⇄ reload  ✕ quit  back                  ↯ actions  ⍰ help 
   ◎  │╭─ Web host ─────────────────────────────────────────── partly present ─╮ 
   ▣  ││ Docker, a reverse proxy of your choice (Traefik or Caddy) and         │ 
   ◈  ││ fail2ban in one go, in this order. Tools that are already there are   │ 

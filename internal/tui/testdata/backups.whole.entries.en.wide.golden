@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ restore ticked  leave out  tick  menu  reload  quit  back                     actions  help 
+  ▸ ◉ Overview            │ restore ticked  leave out  tick  menu  ⇄ reload  ✕ quit  back             ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Step 5 of 18: Package sources and packages                                                 
   ▸ ▣ Security            │  Installs the packages you had chosen on the old server, with their own sources.            
   ▾ ◈ Backups             │                                                                                             

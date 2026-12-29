@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Firewall übernehmen  Port-Grund  Zone  Menü  Neu laden  Beenden             Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ + Firewall übernehmen  ✐ Port-Grund  Zone  Menü  ⇄ Neu laden            ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.                             │ 
         Bewertung         ││     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit  │ 

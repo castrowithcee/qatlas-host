@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ instance  zone  menu  reload  quit                                            actions  help 
+  ▸ ◉ Overview            │ instance  zone  menu  ⇄ reload  ✕ quit                                    ↯ actions  ⍰ help 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Security            ││     ⚠ New stacks wait for your decision.                                                  │
   ▸ ◈ Backups             ││     12 new stacks are held back. Decide about them in Deployment > Stacks.                │

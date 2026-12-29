@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose profile  tick  search  menu  reload  quit  back                        actions  help 
+  ▸ ◉ Overview            │ choose profile  tick  ⌕ search  menu  ⇄ reload  ✕ quit  back              ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Send a profile                                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Tick the hosts that get the profile. A host assigns it directly where it permits that, else

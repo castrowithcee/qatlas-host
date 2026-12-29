@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Sicherheit         ▕│ Lauf abbrechen  Dienstlog  dieser Stack  Log  Suchen  Zurück                Aktionen  Hilfe 
+  ▸ ▣ Sicherheit         ▕│ ⊗ Lauf abbrechen  Dienstlog  dieser Stack  Log  ⌕ Suchen  Zurück        ↯ Aktionen  ⍰ Hilfe 
   ▸ ◈ Backups            ▐│  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
   ▸ ◷ Überwachung        ▐│  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▦ Software           ▐│> web-shop     10-30 15:00  läuft                    manual    -      20261030T150000Z-0000… 

@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ set up deploy service  menu  reload  quit                  actions  help 
+  ◉  │ set up deploy service  menu  ⇄ reload  ✕ quit          ↯ actions  ⍰ help 
   ◎  │  The deploy service is not set up yet. O sets it up.                     
   ▣  │                                                                          
   ◈  │                                                                          

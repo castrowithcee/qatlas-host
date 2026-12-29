@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Propose to update a stack                                                                  
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Proposes to update a stack to the versions its update rule allows. Only stacks with an       

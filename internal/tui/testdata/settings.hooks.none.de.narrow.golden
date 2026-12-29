@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Empfänger einrichten  Adresse    Aktionen  Hilfe 
+  ◉  │ + Empfänger einrichten       ↯ Aktionen  ⍰ Hilfe 
   ◎  │╭─ Webhooks ─────────────────────────────────────╮
   ▣  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
   ◈  ││ Er lässt den Aufruf einer geheimen Adresse     │

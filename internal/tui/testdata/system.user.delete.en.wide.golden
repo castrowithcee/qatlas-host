@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Delete user                                                                                
        [Users]            │                                                                                             
         Groups            │Locking is the usual way when someone leaves. Keeping the home keeps the delete undoable.    

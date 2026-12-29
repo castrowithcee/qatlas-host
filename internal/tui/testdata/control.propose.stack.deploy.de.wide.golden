@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Vorschlag: Stack ausrollen                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Schlägt vor, einen Stack aus seinem Repository auszurollen. Auf dem Host geschieht nichts,   

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ cancel run  service log  this stack  log  search  stack detail  menu  back    actions  help 
+  ▸ ▣ Security           ▕│ ⊗ cancel run  service log  this stack  log  ⌕ search  back                ↯ actions  ⍰ help 
   ▸ ◈ Backups            ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
   ▸ ◷ Monitoring         ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
   ▸ ▦ Software           ▐│> web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    

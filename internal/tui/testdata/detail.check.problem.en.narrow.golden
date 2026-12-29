@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                    actions  help 
+  ◉  │ discard                                                ↯ actions  ⍰ help 
   ◎  │  Check of a stack                                                        
   ▣  │                                                                          
   ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   

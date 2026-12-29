@@ -221,6 +221,7 @@ func (m *model) refresh() {
 		m.ptr.Frame(m.styles, m.screen, nil, kittui.TooltipSpec{})
 		return
 	}
+	m.styles = tuiparts.WithIcons(m.styles, &m.icons, m.prefs)
 	frame := m.frame()
 	spec := m.frameSpec()
 	room := frame.Workspace(spec)
@@ -232,7 +233,7 @@ func (m *model) refresh() {
 	} else {
 		targets = append(targets, kittui.OffsetTargets(m.body, room.X, room.Y)...)
 	}
-	m.screen = m.styles.Paint(view, m.width, m.height)
+	m.screen = tuiparts.PlaceIcons(m.icons, m.styles, m.styles.Paint(view, m.width, m.height), m.width)
 	m.clicks.NoRightClick = !m.prefs.RightClick
 	m.mouse = kittui.NewMouseMap(targets, m.prefs.MouseEnabled && m.input() != kittui.InputKeyCapture, &m.clicks)
 	m.ptr.Tip.Off = m.Tooltips.Off

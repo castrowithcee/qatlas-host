@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve  reject  expiry  menu  reload  quit  back                             actions  help 
+  ▸ ◉ Overview            │ approve  ⊘ reject  ✐ expiry  menu  ⇄ reload  ✕ quit  back                 ↯ actions  ⍰ help 
   ▸ ◎ Host                │  standing grant                                                                      p-0020 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  from       ana (1001)                                                                      

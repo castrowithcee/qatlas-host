@@ -1,47 +1,47 @@
 ◆ ╔═ Actions ════════════════════════════════════ × ═╗  
-──║  _Search…                                        ║──
+──║  ⌕ _Search…                                      ║──
   ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║p 
   ║                                                  ║ND
   ║ This screen                                     ▐║─ 
-  ║ > check all                                    K▐║… 
-  ║ > Looks for newer images of all stacks of every ▐║… 
-  ║ > engine at the registries.                     ▐║… 
-  ║   add                                          n▐║… 
- [║   Creates a new item.                           ▐║… 
-  ║   import                                       Q▐║… 
-  ║   Sets up a stack from the encrypted archive of ▐║  
-  ║   an export on another host: asks for the file, ▐║  
-  ║   its passphrase and the new folder, reads the  ▐║  
-  ║   archive and shows a preview of what the stack ▐║  
-  ║   may do on this host, then asks again. It also ▐║  
-  ║   works on an empty page.                       ▐║  
-  ║   next field                                 tab▐║  
-  ║   Moves the focus to the next part of the       ▐║  
-  ║   screen.                                       ▐║  
-  ║   previous field                       shift+tab▐║  
-  ║   Moves the focus to the previous part of the   ▐║  
-  ║   screen.                                       ▕║  
+  ║ > ⌕ check all                                  K▐║… 
+  ║ >   Looks for newer images of all stacks of     ▐║… 
+  ║ >   every engine at the registries.             ▐║… 
+  ║   + add                                        n▐║… 
+ [║     Creates a new item.                         ▐║… 
+  ║     import                                     Q▐║… 
+  ║     Sets up a stack from the encrypted archive  ▐║  
+  ║     of an export on another host: asks for the  ▐║  
+  ║     file, its passphrase and the new folder,    ▐║  
+  ║     reads the archive and shows a preview of    ▐║  
+  ║     what the stack may do on this host, then    ▐║  
+  ║     asks again. It also works on an empty page. ▐║  
+  ║     next field                               tab▐║  
+  ║     Moves the focus to the next part of the     ▐║  
+  ║     screen.                                     ▐║  
+  ║     previous field                     shift+tab▐║  
+  ║     Moves the focus to the previous part of the ▐║  
+  ║     screen.                                     ▕║  
   ║   Stack row                                     ▕║  
-  ║   deploy                                       a▕║  
-  ║   Rolls out the stack from its repository right ▕║  
-  ║   away.                                         ▕║  
-  ║   update                                       u▕║  
-  ║   Moves the stack to the newest versions its    ▕║  
-  ║   rules allow.                                  ▕║  
-  ║   pause                                        p▕║  
-  ║   Stops the stack from being updated until you  ▕║  
-  ║   lift the pause.                               ▕║  
-  ║   check registries                             G▕║  
-  ║   Looks for newer images of the stack at the    ▕║  
-  ║   registries.                                   ▕║  
-  ║   open or confirm                          enter▕║  
-  ║   Opens the stack.                              ▕║  
-  ║   search                                       /▕║  
-  ║   Searches the text or list in view.            ▕║  
-  ║   tick                                     space▕║  
-  ║   Ticks or unticks the selected entry.          ▕║  
-  ║   unpause                                      P▕║  
-  ║   Lets the stack be updated again.              ▕║  
+  ║   ➤ deploy                                     a▕║  
+  ║     Rolls out the stack from its repository     ▕║  
+  ║     right away.                                 ▕║  
+  ║   ⇩ update                                     u▕║  
+  ║     Moves the stack to the newest versions its  ▕║  
+  ║     rules allow.                                ▕║  
+  ║     pause                                      p▕║  
+  ║     Stops the stack from being updated until you▕║  
+  ║     lift the pause.                             ▕║  
+  ║   ⌕ check registries                           G▕║  
+  ║     Looks for newer images of the stack at the  ▕║  
+  ║     registries.                                 ▕║  
+  ║     open or confirm                        enter▕║  
+  ║     Opens the stack.                            ▕║  
+  ║   ⌕ search                                     /▕║  
+  ║     Searches the text or list in view.          ▕║  
+  ║     tick                                   space▕║  
+  ║     Ticks or unticks the selected entry.        ▕║  
+  ║   ► unpause                                    P▕║  
+  ║     Lets the stack be updated again.            ▕║  
   ║                                                  ║  
 ──║ enter run  esc/F4 close                          ║──
   ╚══════════════════════════════════════════════════╝42

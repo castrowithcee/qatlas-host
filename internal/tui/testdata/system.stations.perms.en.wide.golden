@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ turn on  menu  reload  quit  back                                             actions  help 
+  ▸ ◉ Overview            │ turn on  menu  ⇄ reload  ✕ quit  back                                     ↯ actions  ⍰ help 
   ▾ ◎ Host                │  Permissions of the control station lab                                                     
         Users             │                                                                                             
         Groups            │  PERMISSION  STATE  UNTIL                                                                   

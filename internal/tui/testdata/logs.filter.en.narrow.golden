@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Monitoring › Logs                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                    actions  help 
+  ◉  │ discard                                                ↯ actions  ⍰ help 
   ◎  │  Filter the system log                                                   
   ▣  │                                                                          
   ◈  │The entries are read with sudo qhost logs --full and these values. An     

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ add  remove  instance  menu  reload  quit  back                               actions  help 
+  ▸ ◉ Overview           ▐│ + add  remove  instance  menu  ⇄ reload  ✕ quit  back                     ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  Instance: system                                                                           
   ▸ ▣ Security           ▐│  NAME                STORED                                                                 
   ▸ ◈ Backups            ▐│  ────────────────────────────────────                                                       

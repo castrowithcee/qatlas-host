@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ deploy  update  pause  check registries  check all  details  search  tick     actions  help 
+  ▸ ◉ Overview            │ ➤ deploy  ⇩ update  pause  ⌕ check registries  ⌕ check all  details       ↯ actions  ⍰ help 
   ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
   ▸ ▣ Security            │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
   ▸ ◈ Backups             │║           ──────────────────────────────────────────────────────────────────────────────  ║

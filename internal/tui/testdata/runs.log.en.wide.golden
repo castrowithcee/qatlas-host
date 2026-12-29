@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ save log  search  follow  period  wrap lines  timestamps  menu  reload  back  actions  help 
+  ▸ ▣ Security           ▕│ save log  ⌕ search  ► follow  period  ≣ wrap lines  timestamps  back      ↯ actions  ⍰ help 
   ▸ ◈ Backups            ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
   ▸ ◷ Monitoring         ▐│  step backup                                                                               ▕
   ▸ ▦ Software           ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                           ▕

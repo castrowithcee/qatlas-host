@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Propose to deploy a stack                                                                  
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Proposes to roll out a stack from its repository. Nothing happens on the host until an       

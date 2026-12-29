@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ open step  discard progress  menu  reload  quit  back      actions  help 
+  ◉  │ open step  discard progress  menu  ⇄ reload  back      ↯ actions  ⍰ help 
   ◎  │  From the snapshot 89abcdef of the target disk.                          
   ▣  │                                                                          
  [◈] │  STEP                                        STATE       RESULT          

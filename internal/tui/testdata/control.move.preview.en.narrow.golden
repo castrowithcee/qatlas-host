@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ start move  menu  reload  quit  back                       actions  help 
+  ◉  │ start move  menu  ⇄ reload  ✕ quit  back               ↯ actions  ⍰ help 
   ◎  │  Compare 2 stacks: web.example.org to spare.example.org                 ▐
   ▣  │                                                                         ▐
   ◈  │  Stacks                                                                 ▐

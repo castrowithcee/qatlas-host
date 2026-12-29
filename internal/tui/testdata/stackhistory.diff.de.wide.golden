@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Suchen  Zeilen umbrechen  Zeilennummern  Menü  Neu laden  Beenden  Zurück   Aktionen  Hilfe 
+  ▸ ◉ Übersicht          ▐│ ⌕ Suchen  ≣ Zeilen umbrechen  Zeilennummern  Menü  ⇄ Neu laden  Zurück  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│  222222222222 Update the app image                                                          
   ▸ ▣ Sicherheit         ▐│  diff --git a/demo-stack/compose.yaml b/demo-stack/compose.yaml                             
   ▸ ◈ Backups            ▐│  index 1111111..2222222 100644                                                              

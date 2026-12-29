@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ändern  Zone  Menü  Neu laden  Beenden                                      Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ ✐ ändern  Zone  Menü  ⇄ Neu laden  ✕ Beenden                            ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzone UTC                                
   ▸ ▣ Sicherheit          │      Backup: 01:00, so, noch nicht eingerichtet                                             
   ▸ ◈ Backups             │      Deployment: 03:00, so, Dauer: 2h                                                       

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log  start  übernehmen  stop  restart  Menü  Neu laden  Beenden  Zurück     Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Log  ► start  + übernehmen  stop  ⇄ restart  Menü  ⇄ Neu laden  Zurück  ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  legacy-blog-db-1                                                                           
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Gruppe                                fremdes Projekt legacy-blog                          

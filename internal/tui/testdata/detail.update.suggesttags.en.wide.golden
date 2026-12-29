@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ add  edit  remove  done                                                       actions  help 
+  ▸ ◉ Overview            │ + add  ✐ edit  remove  done                                               ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Tag filters                                                                                
   ▸ ▣ Security            │  Only tags that match the pattern are offered as updates of the variable.                   
   ▸ ◈ Backups             │                                                                                             

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log  restart  stop  start  menu  reload  quit  back        actions  help 
+  ◉  │ log  ⇄ restart  stop  ► start  menu  ⇄ reload  back    ↯ actions  ⍰ help 
   ◎  │                                                                         ▕
   ▣  │╭─ Health check ────────────────────────────────────────────────────────╮▕
   ◈  ││ no health check                                                       │▕

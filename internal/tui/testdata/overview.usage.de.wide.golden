@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht          ▐│ öffnen  Menü  Neu laden  Beenden  Zurück                                    Aktionen  Hilfe 
+  ▾ ◉ Übersicht          ▐│ öffnen  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                            ↯ Aktionen  ⍰ Hilfe 
        [Übersicht]       ▐│  Überwachung ───────────────────────────────────────────────────────────────────────────────
         Vorschläge       ▐│╔═ > CPU ═════════════════════╗ ╭─ Last ─────────────────────╮ ╭─ Arbeitsspeicher ──────────╮
   ▸ ◎ Host               ▐│║            42 %             ║ │            1.00            │ │            25 %            │

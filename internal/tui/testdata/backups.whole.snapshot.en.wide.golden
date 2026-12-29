@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ use snapshot  menu  reload  quit  back                                        actions  help 
+  ▸ ◉ Overview            │ use snapshot  menu  ⇄ reload  ✕ quit  back                                ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Step 2 of 18: Choose the snapshot                                                          
   ▸ ▣ Security            │  Choose the day the server goes back to. The newest snapshot is usually right.              
   ▾ ◈ Backups             │                                                                                             

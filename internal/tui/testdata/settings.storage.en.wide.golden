@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ clean up  details  menu  reload  quit  back                                   actions  help 
+  ▸ ◉ Overview            │ clean up  details  menu  ⇄ reload  ✕ quit  back                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                   
   ▸ ▣ Security            │  ─────────────────────────────────────────────────────────────────────────                  
   ▸ ◈ Backups             │> Host           Usage history        3.0 MiB  2026-10-02 03:04  own rule                    

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                               actions  help 
+  ▸ ◉ Overview           ▐│                                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
   ▸ ▣ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
   ▸ ◈ Backups            ▐│  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    

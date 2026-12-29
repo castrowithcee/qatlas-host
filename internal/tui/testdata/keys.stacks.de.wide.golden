@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
-────────────────────║  _Suchen…                                                                    ║────────────────────
-  ▸ ◉ Übersicht     ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║    Aktionen  Hilfe 
+────────────────────║  ⌕ _Suchen…                                                                  ║────────────────────
+  ▸ ◉ Übersicht     ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host          ║                                                                              ║FUNDE               
   ▸ ▣ Sicherheit    ║ Dieser Bildschirm                                                           ▐║─────────           
-  ▸ ◈ Backups       ║ > Alle prüfen         Sucht in den Registries nach neueren                 K▐║Warnung             
-  ▸ ◷ Überwachung   ║ >                     Images aller Stacks jeder Engine.                     ▐║ine                 
-  ▸ ▦ Software      ║   hinzufügen          Legt einen neuen Eintrag an.                         n▐║ine                 
-  ▸ ◌ Netzwerk      ║   Import              Richtet einen Stack aus dem                          Q▐║Fehler              
-  ▾ ▤ Deployment    ║                       verschlüsselten Archiv eines Exports                  ▐║ine                 
-       [Stacks]     ║                       auf einem anderen Host ein: fragt                     ▐║Warnungen           
-        Änderungen  ║                       nach der Datei, ihrer Passphrase und                  ▐║                    
-        Läufe       ║                       dem neuen Ordner, liest das Archiv                    ▐║                    
-        Container   ║                       und zeigt eine Vorschau, was der                      ▐║                    
-        Vorschläge  ║                       Stack auf diesem Host darf, dann                      ▐║                    
-        Zugangsdaten║                       fragt es nochmals. Es geht auch auf                   ▐║                    
-        Wartungsfens║                       einer leeren Seite.                                   ▐║                    
-        Benachrichti║   nächstes Feld       Setzt den Fokus auf den nächsten Teil              tab▐║                    
-        Webhooks    ║                       des Bildschirms.                                      ▐║                    
-        Backups     ║   voriges Feld        Setzt den Fokus auf den vorigen Teil         shift+tab▐║                    
-        Limits      ║                       des Bildschirms.                                      ▐║                    
-  ▸ ⚙ Einstellungen ║   Stackzeile                                                                ▐║                    
-                    ║   deploy              Rollt den Stack sofort aus seinem                    a▐║                    
-                    ║                       Repository aus.                                       ▐║                    
-                    ║   update              Setzt den Stack auf die neuesten                     u▐║                    
-                    ║                       Versionen, die seine Regeln erlauben.                 ▕║                    
-                    ║   pause               Hält den Stack von Updates ab, bis du                p▕║                    
-                    ║                       die Pause aufhebst.                                   ▕║                    
-                    ║   Registries prüfen   Sucht in den Registries nach neueren                 G▕║                    
-                    ║                       Images des Stacks.                                    ▕║                    
-                    ║   Öffnen oder bestä…  Öffnet den Stack.                                enter▕║                    
-                    ║   Suchen              Durchsucht den angezeigten Text oder                 /▕║                    
-                    ║                       die Liste.                                            ▕║                    
-                    ║   markieren           Setzt oder entfernt das Häkchen am               space▕║                    
-                    ║                       gewählten Eintrag.                                    ▕║                    
-                    ║   unpause             Lässt den Stack wieder aktualisieren.                P▕║                    
-                    ║   pin                 Hält den Stack auf seiner aktuellen                  y▕║                    
-                    ║                       Version.                                              ▕║                    
-                    ║   unpin               Lässt den Stack wieder auf neuere                    Y▕║                    
-                    ║                       Versionen wechseln.                                   ▕║                    
-                    ║   start               Startet alle Container des Stacks.                   s▕║                    
-                    ║   stop                Stoppt alle Container des Stacks.                    S▕║                    
-                    ║   restart             Startet alle Container des Stacks               ctrl+r▕║                    
-                    ║                       neu.                                                  ▕║                    
+  ▸ ◈ Backups       ║ > ⌕ Alle prüfen         Sucht in den Registries nach                       K▐║Warnung             
+  ▸ ◷ Überwachung   ║ >                       neueren Images aller Stacks jeder                   ▐║ine                 
+  ▸ ▦ Software      ║ >                       Engine.                                             ▐║ine                 
+  ▸ ◌ Netzwerk      ║   + hinzufügen          Legt einen neuen Eintrag an.                       n▐║Fehler              
+  ▾ ▤ Deployment    ║     Import              Richtet einen Stack aus dem                        Q▐║ine                 
+       [Stacks]     ║                         verschlüsselten Archiv eines                        ▐║Warnungen           
+        Änderungen  ║                         Exports auf einem anderen Host ein:                 ▐║                    
+        Läufe       ║                         fragt nach der Datei, ihrer                         ▐║                    
+        Container   ║                         Passphrase und dem neuen Ordner,                    ▐║                    
+        Vorschläge  ║                         liest das Archiv und zeigt eine                     ▐║                    
+        Zugangsdaten║                         Vorschau, was der Stack auf diesem                  ▐║                    
+        Wartungsfens║                         Host darf, dann fragt es nochmals.                  ▐║                    
+        Benachrichti║                         Es geht auch auf einer leeren                       ▐║                    
+        Webhooks    ║                         Seite.                                              ▐║                    
+        Backups     ║     nächstes Feld       Setzt den Fokus auf den nächsten                 tab▐║                    
+        Limits      ║                         Teil des Bildschirms.                               ▐║                    
+  ▸ ⚙ Einstellungen ║     voriges Feld        Setzt den Fokus auf den vorigen            shift+tab▐║                    
+                    ║                         Teil des Bildschirms.                               ▐║                    
+                    ║   Stackzeile                                                                ▐║                    
+                    ║   ➤ deploy              Rollt den Stack sofort aus seinem                  a▕║                    
+                    ║                         Repository aus.                                     ▕║                    
+                    ║   ⇩ update              Setzt den Stack auf die neuesten                   u▕║                    
+                    ║                         Versionen, die seine Regeln                         ▕║                    
+                    ║                         erlauben.                                           ▕║                    
+                    ║     pause               Hält den Stack von Updates ab, bis                 p▕║                    
+                    ║                         du die Pause aufhebst.                              ▕║                    
+                    ║   ⌕ Registries prüfen   Sucht in den Registries nach                       G▕║                    
+                    ║                         neueren Images des Stacks.                          ▕║                    
+                    ║     Öffnen oder bestä…  Öffnet den Stack.                              enter▕║                    
+                    ║   ⌕ Suchen              Durchsucht den angezeigten Text                    /▕║                    
+                    ║                         oder die Liste.                                     ▕║                    
+                    ║     markieren           Setzt oder entfernt das Häkchen am             space▕║                    
+                    ║                         gewählten Eintrag.                                  ▕║                    
+                    ║   ► unpause             Lässt den Stack wieder                             P▕║                    
+                    ║                         aktualisieren.                                      ▕║                    
+                    ║     pin                 Hält den Stack auf seiner aktuellen                y▕║                    
+                    ║                         Version.                                            ▕║                    
+                    ║     unpin               Lässt den Stack wieder auf neuere                  Y▕║                    
+                    ║                         Versionen wechseln.                                 ▕║                    
   « Einklappen      ║                                                                              ║                    
 ────────────────────║ enter ausführen  esc/F4 Schließen                                            ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝⠋ Lauf web-shop 0:42

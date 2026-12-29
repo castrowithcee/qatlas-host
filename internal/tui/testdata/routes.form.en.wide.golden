@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                       actions  help 
+  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Add a route                                                                                
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │This sends the requests for the domain over HTTPS to one service of one stack, or to a port  

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ angehaltene Stacks  deploy  update  pause  Registries prüfen  Alle prüfen   Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ angehaltene Stacks  ➤ deploy  ⇩ update  pause  ⌕ Registries prüfen      ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  ⚠ 300 neue Stacks in /srv/stacks-example sind angehalten und warten auf deine Entscheidung.
   ▸ ▣ Sicherheit          │  Über der Grenze: 10 neue Stacks auf einmal.                                                
   ▸ ◈ Backups             │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             

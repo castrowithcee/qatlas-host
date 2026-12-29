@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ period  previous value  next value  menu  reload  quit  back                  actions  help 
+  ▸ ◉ Overview            │ period  previous value  next value  menu  ⇄ reload  ✕ quit  back          ↯ actions  ⍰ help 
   ▸ ◎ Host                │ [CPU] Load  Memory  Swap  Disk  GPU  Network                                                
   ▸ ▣ Security            │  Live [1 hour] 24 hours  7 days                                                             
   ▸ ◈ Backups             │                                                                                             

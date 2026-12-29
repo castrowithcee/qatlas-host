@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel  yes, do it                 actions  help 
+  ◉  │ ⊗ cancel  yes, do it           ↯ actions  ⍰ help 
   ◎  │  ⚠ Does the stack demo-stack go on, into the    ▐
   ▣  │    folder /srv/demo-stack, once you have read   ▐
   ◈  │    what it may do on this host?                 ▐

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
+  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
   ▸ ◎ Host                │  Propose to restart a stack                                                                 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Proposes to restart all containers of a stack. Nothing happens on the host until an          

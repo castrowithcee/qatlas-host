@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup    
 ─────┬──────────────────────────────────────────────────
   ╔═ Actions ════════════════════════════════════ × ═╗p 
-  ║  _Search…                                        ║  
+  ║  ⌕ _Search…                                      ║  
   ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
   ║                                                  ║  
   ║ This screen                                      ║  
-  ║ > open or confirm                          enter ║  
-  ║ > Opens the choices of the field, or takes the   ║  
- [║ > marked entry.                                  ║  
-  ║   next field                                 tab ║━ 
-  ║   Moves to the next field of the form.           ║  
-  ║   previous field                       shift+tab ║  
-  ║   Moves to the previous field of the form.       ║  
-  ║   save                                    ctrl+s ║  
-  ║   Saves your changes.                            ║─ 
-  ║   tick                                     space ║  
-  ║   Opens the choices of the field.                ║  
+  ║ >   open or confirm                        enter ║  
+  ║ >   Opens the choices of the field, or takes the ║  
+ [║ >   marked entry.                                ║  
+  ║     next field                               tab ║━ 
+  ║     Moves to the next field of the form.         ║  
+  ║     previous field                     shift+tab ║  
+  ║     Moves to the previous field of the form.     ║  
+  ║     save                                  ctrl+s ║  
+  ║     Saves your changes.                          ║─ 
+  ║     tick                                   space ║  
+  ║     Opens the choices of the field.              ║  
   ║                                                  ║  
   ║ Everywhere                                       ║─ 
-  ║   help                                      ?/F9 ║  
-  ║   Opens the help with topics and the keys of     ║  
-  ║   this screen.                                   ║─ 
-  ║   commands                                     : ║  
-  ║   Goes to a page or runs an action by its name.  ║  
-  ║   sidebar                                      | ║─ 
-  ║   Collapses the sidebar to a strip of icons or   ║  
-  ║   expands it.                                    ║  
-  ║   running work                                F3 ║─ 
-  ║   Lists the work under way and how the last work ║  
-  ║   ended.                                         ║  
-  ║   messages                                     ! ║─ 
-  ║   Shows the messages with their details.         ║  
-  ║   quit                                    ctrl+c ║  
-  ║   Ends the program at once, without asking.      ║  
-  ║   back                                       esc ║  
-  ║   Goes back one step or closes what is open.     ║  
-  ║   actions                        k/F4/ctrl+space ║  
-  ║   Lists the actions of this screen and those     ║  
-  ║   that work everywhere, each with its key and a  ║  
-  ║   sentence.                                      ║  
+  ║   ⍰ help                                    ?/F9 ║  
+  ║     Opens the help with topics and the keys of   ║  
+  ║     this screen.                                 ║─ 
+  ║     commands                                   : ║  
+  ║     Goes to a page or runs an action by its      ║  
+  ║     name.                                        ║─ 
+  ║     sidebar                                    | ║  
+  ║     Collapses the sidebar to a strip of icons or ║  
+  ║     expands it.                                  ║─ 
+  ║     running work                              F3 ║  
+  ║     Lists the work under way and how the last    ║  
+  ║     work ended.                                  ║─ 
+  ║     messages                                   ! ║  
+  ║     Shows the messages with their details.       ║  
+  ║   ✕ quit                                  ctrl+c ║  
+  ║     Ends the program at once, without asking.    ║  
+  ║     back                                     esc ║  
+  ║     Goes back one step or closes what is open.   ║  
+  ║   ↯ actions                      k/F4/ctrl+space ║  
+  ║     Lists the actions of this screen and those   ║  
+  ║     that work everywhere, each with its key and  ║  
+  ║     a sentence.                                  ║  
   ║                                                  ║  
   ║ enter run  esc/F4 close                          ║  
   ╚══════════════════════════════════════════════════╝  
-  »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

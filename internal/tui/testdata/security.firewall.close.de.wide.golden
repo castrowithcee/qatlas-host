@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host                │  Port schließen                                                                             
   ▾ ▣ Sicherheit          │                                                                                             
         Bewertung         │Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der Port des           

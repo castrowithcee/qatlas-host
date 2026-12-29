@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ cancel  put and push                                                          actions  help 
+  ▸ ◉ Overview           ▐│ ⊗ cancel  put and push                                                    ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│  ⚠ Put the state of the host in /srv/local-example as one commit on branch main of         ▐
   ▸ ▣ Security           ▐│    ssh://git.example.test/ops/local-example.git and push it?                               ▐
   ▸ ◈ Backups            ▐│                                                                                            ▐

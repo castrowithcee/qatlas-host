@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                            actions  help 
+  ◉  │ discard                        ↯ actions  ⍰ help 
   ◎  │  Create data directories                         
   ▣  │                                                  
   ◈  │  Missing below /srv/stacks/demo-stack:           

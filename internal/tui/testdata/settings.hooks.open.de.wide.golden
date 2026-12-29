@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Adresse  Zone  Menü  Neu laden  Beenden                                     Aktionen  Hilfe 
+  ▸ ◉ Übersicht          ▐│ ✐ Adresse  Zone  Menü  ⇄ Neu laden  ✕ Beenden                           ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
   ▸ ▣ Sicherheit         ▐││ Hooks: 1                                                                                  │
   ▸ ◈ Backups            ▐││ Die Adresse ist nicht lokal und der Empfänger spricht unverschlüsseltes HTTP: Ein Reverse │

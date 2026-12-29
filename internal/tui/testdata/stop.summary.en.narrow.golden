@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ close                              actions  help 
+  ◉  │ ⊗ close                        ↯ actions  ⍰ help 
   ◎  │  stop finished: 1 ok, 1 failed                   
   ▣  │                                                  
   ◈  │  demo-stack  ok                                  

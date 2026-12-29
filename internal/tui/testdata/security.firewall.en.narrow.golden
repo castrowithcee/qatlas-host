@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ open port  zone  menu  reload  quit                        actions  help 
+  ◉  │ + open port  zone  menu  ⇄ reload  ✕ quit              ↯ actions  ⍰ help 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⚠ The rules of the firewall are not read yet.                     │▐
   ◈  ││     Only root can read them, so it is unknown which ports the         │▐

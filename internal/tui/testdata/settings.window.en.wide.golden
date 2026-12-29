@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ own window  follow host  zone  menu  reload  quit                             actions  help 
+  ▸ ◉ Overview           ▐│ + own window  follow host  zone  menu  ⇄ reload  ✕ quit                   ↯ actions  ⍰ help 
   ▸ ◎ Host               ▐│╭─ system ──────────────────────────────────────────────────────────────────── host window ─╮
   ▸ ▣ Security           ▐││ days: sun                                                                                 │
   ▸ ◈ Backups            ▐││ start: 03:00, duration: 2h, time zone: UTC                                                │

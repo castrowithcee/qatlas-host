@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ausschalten  Menü  Neu laden  Beenden  Zurück                               Aktionen  Hilfe 
+  ▸ ◉ Übersicht          ▐│ ✐ ausschalten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                     ↯ Aktionen  ⍰ Hilfe 
   ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit         ▐││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
   ▸ ◈ Backups            ▐││ Lauf ihn ändert.                                                                          │
