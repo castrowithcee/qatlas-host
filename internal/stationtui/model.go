@@ -89,7 +89,6 @@ type model struct {
 	prefs  uiprefs.Prefs
 	themes *kittui.ThemeSet
 	styles kittui.Styles
-	icons  *kittui.Icons // made by the first drawing
 	keys   *kittui.Keymap
 	text   kittui.Translator
 	fg, bg kittui.Color // what the terminal reported

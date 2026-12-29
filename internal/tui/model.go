@@ -131,7 +131,6 @@ type Model struct {
 	terminal       kittui.TerminalColors
 	haveFG, haveBG bool
 	styles         kittui.Styles
-	icons          *kittui.Icons // made by the first drawing
 	width, height  int
 	// area is the screen shown; lastTab is the page each area of the sidebar showed when it was left.
 	area    kittui.AreaID
@@ -1037,7 +1036,7 @@ func (m *Model) render() string {
 	if m.width < minWidth || m.height < minHeight {
 		return m.styles.Paint(m.resizeView(), m.width, m.height)
 	}
-	m.styles = tuiparts.WithIcons(m.styles, &m.icons, m.prefs)
+	m.styles = tuiparts.WithIcons(m.styles, m.prefs)
 	spec := m.frameSpec()
 	room := m.frame().Workspace(spec)
 	spec.Workspace = m.workspace(room.Width, room.Height)
@@ -1053,7 +1052,7 @@ func (m *Model) render() string {
 		targets, m.mouseParts = append(targets, pt...), parts
 	}
 	m.setMouse(targets)
-	return tuiparts.PlaceIcons(m.icons, m.styles, m.styles.Paint(view, m.width, m.height), m.width)
+	return tuiparts.PlaceIcons(m.prefs, m.styles, m.styles.Paint(view, m.width, m.height), m.width)
 }
 
 // filteringLogView is the log view whose period form is open, nil when none is.

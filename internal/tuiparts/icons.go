@@ -3,6 +3,7 @@ package tuiparts
 import (
 	"maps"
 	"strings"
+	"sync"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/tui/icons"
@@ -89,26 +90,43 @@ func NewIcons() *kittui.Icons {
 	return set
 }
 
-// WithIcons are the styles with the icons in the form the preference chooses; set is made on first use.
-func WithIcons(styles kittui.Styles, set **kittui.Icons, prefs uiprefs.Prefs) kittui.Styles {
-	if *set == nil {
-		*set = NewIcons()
+// iconSets holds one set for each value of the preference. A set is chosen when it is made and never changes
+// after that, so every model draws with the same ones.
+var iconSets = map[string]func() *kittui.Icons{
+	uiprefs.IconsUnicode:  iconSet(uiprefs.IconsUnicode),
+	uiprefs.IconsNerdFont: iconSet(uiprefs.IconsNerdFont),
+	uiprefs.IconsNone:     iconSet(uiprefs.IconsNone),
+}
+
+func iconSet(value string) func() *kittui.Icons {
+	return sync.OnceValue(func() *kittui.Icons {
+		set := NewIcons()
+		choice := uiprefs.Prefs{Icons: value}.IconChoice()
+		choice.NoPictures = true
+		if err := set.Choose(choice); err != nil {
+			panic(err) // the choice of a preference is always known
+		}
+		return set
+	})
+}
+
+func iconsOf(prefs uiprefs.Prefs) *kittui.Icons {
+	if set, ok := iconSets[prefs.Icons]; ok {
+		return set()
 	}
-	choice := prefs.IconChoice()
-	choice.NoPictures = true
-	if err := (*set).Choose(choice); err != nil {
-		panic(err) // the choice of a preference is always known
-	}
-	return styles.WithIcons(*set)
+	return iconSets[uiprefs.IconsUnicode]()
+}
+
+// WithIcons are the styles with the icons in the form the preference chooses.
+func WithIcons(styles kittui.Styles, prefs uiprefs.Prefs) kittui.Styles {
+	return styles.WithIcons(iconsOf(prefs))
 }
 
 // PlaceIcons turns the icons of a drawn screen into their glyphs; it comes after everything drawn over the screen.
 // Each line is placed on its own, which spares reading the lines without an icon: the screen is painted line by line,
 // and without pictures no icon needs to know its row.
-func PlaceIcons(set *kittui.Icons, styles kittui.Styles, view string, width int) string {
-	if set == nil {
-		return view
-	}
+func PlaceIcons(prefs uiprefs.Prefs, styles kittui.Styles, view string, width int) string {
+	set := iconsOf(prefs)
 	lines := strings.Split(view, "\n")
 	for i := range lines {
 		lines[i], _ = set.Place(styles, lines[i], width, 1)
