@@ -43,8 +43,8 @@ func (m *Model) openByKey(msg tea.KeyPressMsg) bool {
 	switch {
 	case ok && (id == actHelpF9 || byMark):
 		m.openHelp()
-	// k is reserved for the action overview, so no other binding of it exists; f4 reaches it from a text field too.
-	case ok && (id == kittui.ActionActionsF4 || id == kittui.ActionActions && m.helpFocus() != kittui.InputText):
+	// k is reserved for the action overview, so no other binding of it exists; f4 and ctrl+space reach it from a text field too.
+	case ok && (id == kittui.ActionActionsF4 || id == kittui.ActionActionsCtrlSpace || id == kittui.ActionActions && m.helpFocus() != kittui.InputText):
 		m.openActionOverview()
 	default:
 		return false
