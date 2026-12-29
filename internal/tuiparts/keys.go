@@ -55,7 +55,7 @@ func Std(id kittui.ActionID, help kittui.TextID) kittui.Action {
 // CommonActions are the actions that act everywhere: the standard ones of the kit and the moves.
 func CommonActions() []kittui.Action {
 	return []kittui.Action{
-		Std(kittui.ActionHelp, kittui.TextKeyHelp), Std(kittui.ActionHelpF9, kittui.TextKeyHelp), Std(kittui.ActionActions, kittui.TextKeyActions), Std(kittui.ActionActionsF4, kittui.TextKeyActions), Std(kittui.ActionCommand, kittui.TextKeyCommands),
+		Std(kittui.ActionHelp, kittui.TextKeyHelp), Std(kittui.ActionHelpF9, kittui.TextKeyHelp), Std(kittui.ActionActions, kittui.TextKeyActions), Std(kittui.ActionActionsF4, kittui.TextKeyActions), Std(kittui.ActionActionsCtrlSpace, kittui.TextKeyActions), Std(kittui.ActionCommand, kittui.TextKeyCommands),
 		Std(kittui.ActionBack, kittui.TextKeyBack),
 		Std(kittui.ActionForceQuit, kittui.TextKeyQuit),
 		Std(kittui.ActionQuit, kittui.TextKeyQuit),

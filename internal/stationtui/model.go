@@ -424,7 +424,7 @@ func (m *model) run(action kittui.ActionID) tea.Cmd {
 		return tea.Quit
 	case kittui.ActionHelp, kittui.ActionHelpF9:
 		m.openHelp()
-	case kittui.ActionActions, kittui.ActionActionsF4:
+	case kittui.ActionActions, kittui.ActionActionsF4, kittui.ActionActionsCtrlSpace:
 		m.openOverview()
 	case kittui.ActionCommand:
 		m.openCommandLine()

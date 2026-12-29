@@ -8,7 +8,7 @@ import (
 )
 
 func TestKAndF4OpenTheActionOverview(t *testing.T) {
-	for _, key := range []string{"k", "f4"} {
+	for _, key := range []string{"k", "f4", "ctrl+space"} {
 		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 		send(m, key)
 		if m.actionOv == nil || !m.helpOpen {
@@ -39,6 +39,14 @@ func TestKTypesInATextFieldAndF4OpensTheActionOverview(t *testing.T) {
 	send(m, "esc")
 	if m.actionOv != nil || m.list.Query() != "k" {
 		t.Fatalf("closing: overview %v, query %q", m.actionOv != nil, m.list.Query())
+	}
+}
+
+func TestCtrlSpaceOpensTheActionOverviewFromATextField(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
+	send(m, "/", "k", "ctrl+space")
+	if m.actionOv == nil || m.list.Query() != "k" {
+		t.Fatalf("overview %v, query %q", m.actionOv != nil, m.list.Query())
 	}
 }
 
