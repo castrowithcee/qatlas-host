@@ -11,14 +11,14 @@
         Updates           │      root       0      no                        no      unknown                            
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ Done: Lock cleo: no login is possible any more, with a       ║                            
-  ▸ ▦ Software            │ ║ password or an SSH key.                                      ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║                            
-  ▸ ⚙ Settings            │ ║ back.                                                        ║                            
-                          │ ║                                                              ║                            
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ Done: Lock cleo: no login is possible any more, with a       ║                            
+  ▸ ◷ Monitoring          │ ║ password or an SSH key.                                      ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║                            
+  ▸ ▤ Deployment          │ ║ back.                                                        ║                            
+  ▸ ⚙ Settings            │ ║                                                              ║                            
                           │ ║ Check: passed.                                               ║                            
                           │ ║                                                              ║                            
                           │ ║                                                    > close < ║                            

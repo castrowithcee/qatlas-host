@@ -4,8 +4,8 @@
  [◎] │  The profile is assigned to the layer Role. Matched: 3, failed: 0, open:▐
   ▣  │  3.                                                                     ▐
   ◈  │                                                                         ▐
-  ◷  │  What failed or is open stays a difference. Settings > Profiles compares▐
-  ▦  │  the host again and offers it.                                          ▐
+  ◷  │  What failed or is open stays a difference. Host > Profiles compares the▐
+  ▦  │  host again and offers it.                                              ▐
   ◌  │                                                                         ▐
   ▤  │  Change 1 of 5: updates, updates.auto-setup  matched                    ▐
   ⚙  │    Set up automatic updates.                                            ▐

@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Control stations  │                                                                                             
         Services          │                                                                                             
-  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║                            
-  ▸ ◷ Monitoring          │ ║   media; the owner gets read and write, the group read,      ║                            
-  ▸ ▦ Software            │ ║   everyone else nothing.                                     ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Runs with sudo and goes into the journal. The undo itself    ║                            
-  ▸ ⚙ Settings            │ ║ cannot be undone.                                            ║                            
-                          │ ║ Restore the previous owner, group and permissions of the     ║                            
+        Profiles          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▣ Security            │ ║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║                            
+  ▸ ◈ Backups             │ ║   media; the owner gets read and write, the group read,      ║                            
+  ▸ ◷ Monitoring          │ ║   everyone else nothing.                                     ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Runs with sudo and goes into the journal. The undo itself    ║                            
+  ▸ ▤ Deployment          │ ║ cannot be undone.                                            ║                            
+  ▸ ⚙ Settings            │ ║ Restore the previous owner, group and permissions of the     ║                            
                           │ ║ folder /srv/media.                                           ║                            
                           │ ║ $ chown -h -- 1000:1000 /srv/media                           ║                            
                           │ ║ $ chmod -- 0755 /srv/media                                   ║                            

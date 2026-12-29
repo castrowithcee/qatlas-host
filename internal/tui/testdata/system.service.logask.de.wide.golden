@@ -11,14 +11,14 @@
         Updates           ││ Das Log wird gelesen...                                                                   │
         Leitstellen       │╰───────────────────────────────────────────────────────────────────────────────────────────╯
        [Dienste]          │                                                                                             
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║                            
-  ▸ ◌ Netzwerk            │ ║   lesen?                                                     ║                            
-  ▸ ▤ Deployment          │ ║                                                              ║                            
-  ▸ ⚙ Einstellungen       │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
-                          │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
+  ▸ ◈ Backups             │ ╔═ Als root lesen ═════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║                            
+  ▸ ▦ Software            │ ║   lesen?                                                     ║                            
+  ▸ ◌ Netzwerk            │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║                            
+  ▸ ⚙ Einstellungen       │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
                           │ ║   demo-web.service                                           ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            

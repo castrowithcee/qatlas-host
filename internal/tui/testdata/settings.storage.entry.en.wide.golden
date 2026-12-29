@@ -14,7 +14,7 @@
         Host channels     │ ║               1000 entries                                   ║                            
        [Storage]          │ ║               raw 24h, minutes 7d                            ║                            
         Areas             │ ║                                                              ║                            
-        Profiles          │ ║                                      > close <  [ clean up ] ║                            
+                          │ ║                                      > close <  [ clean up ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             

@@ -11,14 +11,14 @@
         Updates           │  eingereicht  10-30 09:00                                                                   
         Leitstellen       │  läuft ab     11-13 09:00                                                                   
         Dienste           │  Zustand      offen                                                                         
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                    
-  ▸ ◷ Überwachung         │    > format: 1                                                                              
-  ▸ ▦ Software            │    > # web hosts                                                                            
-  ▸ ◌ Netzwerk            │    > ssh:                                                                                   
-  ▸ ▤ Deployment          │    >   harden: true                                                                         
-  ▸ ⚙ Einstellungen       │    >   port: 40222                                                                          
-                          │    > firewall:                                                                              
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                    
+  ▸ ◈ Backups             │    > format: 1                                                                              
+  ▸ ◷ Überwachung         │    > # web hosts                                                                            
+  ▸ ▦ Software            │    > ssh:                                                                                   
+  ▸ ◌ Netzwerk            │    >   harden: true                                                                         
+  ▸ ▤ Deployment          │    >   port: 40222                                                                          
+  ▸ ⚙ Einstellungen       │    > firewall:                                                                              
                           │    >   ports: []                                                                            
                           │    > updates:                                                                               
                           │    >   automatic: true                                                                      

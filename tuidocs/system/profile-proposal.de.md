@@ -31,7 +31,7 @@ Sind der Vorschlag, ein Profil dieses Hosts oder eine Änderung nicht mehr, was 
 
 Das Blatt nennt für jede Änderung, ob sie angeglichen, gescheitert oder offen ist, mit dem Eintrag des Journals, der sie zurücknimmt. Eine Änderung mit Frist nennt den Befehl, der sie aus einer neuen Anmeldung bestätigt.
 
-- {choose} öffnet Einstellungen > Profile. Die Seite vergleicht den Host neu und bietet an, was übrig ist.
+- {choose} öffnet Host > Profile. Die Seite vergleicht den Host neu und bietet an, was übrig ist.
 - {no}, {back} und {enter} schließen das Blatt.
 
 Die Control station erfährt nur, wie viele Änderungen angeglichen wurden und wie viele Abweichungen offen sind.

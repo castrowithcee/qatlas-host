@@ -11,14 +11,14 @@
         Updates           │  Es erscheint nur jetzt und nicht wieder. Kopiere es vor dem Schließen und füge es dann auf 
        [Leitstellen]      │  dem anderen Host unter Mit Host koppeln oder in 'sudo qhost control redeem' ein.           
         Dienste           │  Es gilt einmal und endet um 2026-10-30 16:00:42 UTC. Die Leitstelle verbindet sich mit     
-  ▸ ▣ Sicherheit          │  203.0.113.7, Port 22.                                                                      
-  ▸ ◈ Backups             │  Im Hintergrund: Der Einmal-Schlüssel ist das Einzige im Token, das diesen Host öffnet. Er  
-  ▸ ◷ Überwachung         │  kann nur eines, den dauerhaften Schlüssel der Leitstelle anmelden, und SSH weist ihn nach  
-  ▸ ▦ Software            │  der Endzeit ab. Die Leitstelle prüft den Host-Schlüssel im Token und tauscht dann den      
-  ▸ ◌ Netzwerk            │  Einmal-Schlüssel gegen ihren eigenen.                                                      
+        Profile           │  203.0.113.7, Port 22.                                                                      
+  ▸ ▣ Sicherheit          │  Im Hintergrund: Der Einmal-Schlüssel ist das Einzige im Token, das diesen Host öffnet. Er  
+  ▸ ◈ Backups             │  kann nur eines, den dauerhaften Schlüssel der Leitstelle anmelden, und SSH weist ihn nach  
+  ▸ ◷ Überwachung         │  der Endzeit ab. Die Leitstelle prüft den Host-Schlüssel im Token und tauscht dann den      
+  ▸ ▦ Software            │  Einmal-Schlüssel gegen ihren eigenen.                                                      
+  ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

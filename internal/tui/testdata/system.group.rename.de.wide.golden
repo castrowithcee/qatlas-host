@@ -11,6 +11,7 @@
         Updates           │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
         Leitstellen       │             Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                                
         Dienste           │                                                                                             
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Überwachung         │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

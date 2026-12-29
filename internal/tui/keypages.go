@@ -25,7 +25,7 @@ const (
 	onLimits        = onDeploy + string(pageLimits)
 	onHostNotify    = onPlatform + string(pageHostNotify)
 	onStorage       = onPlatform + string(pageStorage)
-	onProfiles      = onPlatform + string(pageProfiles)
+	onProfiles      = onHost + string(pageProfiles)
 	onUsers         = onHost + string(pageUsers)
 	onGroups        = onHost + string(pageGroups)
 	onJournal       = onHost + string(pageChanges)

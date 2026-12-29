@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ Nicht rückgängig gemacht: Delete the user ben together with  ║                            
-  ▸ ◌ Netzwerk            │ ║ its home and mail spool.                                     ║                            
-  ▸ ▤ Deployment          │ ║                                                              ║                            
-  ▸ ⚙ Einstellungen       │ ║ Diese Änderung lässt sich nicht rückgängig machen, etwa ein  ║                            
-                          │ ║ gelöschtes Home oder ein Rückgängigmachen selbst.            ║                            
+  ▸ ◈ Backups             │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ Nicht rückgängig gemacht: Delete the user ben together with  ║                            
+  ▸ ▦ Software            │ ║ its home and mail spool.                                     ║                            
+  ▸ ◌ Netzwerk            │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ Diese Änderung lässt sich nicht rückgängig machen, etwa ein  ║                            
+  ▸ ⚙ Einstellungen       │ ║ gelöschtes Home oder ein Rückgängigmachen selbst.            ║                            
                           │ ║                                                              ║                            
                           │ ║                                                > schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            

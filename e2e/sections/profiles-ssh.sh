@@ -1,7 +1,7 @@
 #!/bin/sh
 # Part of section profiles: a profile wants SSH hardened and on a random port. Without sudo qhost profile compare only
 # says that root is needed; with sudo it names both differences with the port it suggests, the same one in every call, and
-# Settings > Profiles shows them after its own comparison with sudo. Without an administrator who has a password and a key
+# Host > Profiles shows them after its own comparison with sudo. Without an administrator who has a password and a key
 # there is no step. sudo qhost profile apply shows that port and changes nothing without --confirm; with it, SSH takes keys
 # only and listens on the port next to port 22, and the run says how to confirm. While that waits, the comparison
 # plans no step. Nobody logs in on the port, so the root helper takes it back at the deadline, port 22 is the only one again and the
@@ -58,12 +58,12 @@ scenario_profile_ssh() {
 	[ "$pfs_port" -ge 10000 ] && [ "$pfs_port" -le 32767 ] || fail "the comparison suggests no port between 10000 and 32767: $out"
 	[ "$(pfs_ssh)" = "$out" ] || fail "a second comparison differs: $(pfs_ssh), first $out"
 
-	step 'Settings > Profiles shows the differences of SSH after its comparison with sudo'
+	step 'Host > Profiles shows the differences of SSH after its comparison with sudo'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area platform/profiles
+	tui_area host/profiles
 	tui_wait 'Only root can read this' 20
 	tui_send v
 	tui_wait 'SSH is not hardened' 30

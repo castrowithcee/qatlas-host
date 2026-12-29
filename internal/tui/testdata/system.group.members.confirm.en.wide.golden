@@ -11,14 +11,14 @@
         Updates           │      backup-ops  1004                                                                       
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
-  ▸ ▣ Security            │      daemon      1      daemon                                                              
-  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Add ada, ben to the group media. Remove cleo from the      ║                            
-  ▸ ▦ Software            │ ║   group media.                                               ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
-  ▸ ⚙ Settings            │ ║ $ gpasswd -a ada media                                       ║                            
-                          │ ║ $ gpasswd -a ben media                                       ║                            
+        Profiles          │      daemon      1      daemon                                                              
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Add ada, ben to the group media. Remove cleo from the      ║                            
+  ▸ ◷ Monitoring          │ ║   group media.                                               ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+  ▸ ▤ Deployment          │ ║ $ gpasswd -a ada media                                       ║                            
+  ▸ ⚙ Settings            │ ║ $ gpasswd -a ben media                                       ║                            
                           │ ║ $ gpasswd -d cleo media                                      ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            

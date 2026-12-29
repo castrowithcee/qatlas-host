@@ -11,14 +11,14 @@
         Updates           │  submitted  10-30 18:00                                                                     
         Control stations  │  expires    11-13 18:00                                                                     
         Services          │  state      open                                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Reason of the submitter, as written                                                        
-  ▸ ◷ Monitoring          │    > Restart the demo app after the config change.                                          
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │  Commands of the submitter, as written                                                      
-  ▸ ▤ Deployment          │     1. systemctl restart demo-app.service                                                   
-  ▸ ⚙ Settings            │     2. echo cleanup done                                                                    
-                          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │  Reason of the submitter, as written                                                        
+  ▸ ◈ Backups             │    > Restart the demo app after the config change.                                          
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  Commands of the submitter, as written                                                      
+  ▸ ◌ Network             │     1. systemctl restart demo-app.service                                                   
+  ▸ ▤ Deployment          │     2. echo cleanup done                                                                    
+  ▸ ⚙ Settings            │     3. rm -f /var/tmp/demo-cache.tmp                                                        
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -6,20 +6,19 @@
         Gruppen           │                                                                                            ▐
         Ordner            │  Zuerst wird das Profil zugewiesen, dann laufen die Änderungen nacheinander, jede mit      ▐
        [Vorschläge]       │  eigenem Eintrag unter Host > Änderungen. Die erste, die scheitert, beendet den Lauf, und  ▐
-        Änderungen        │  was vorher lief, bleibt. Was nicht läuft, bleibt eine Abweichung unter Einstellungen >    ▐
-        Protokoll         │  Profile.                                                                                  ▐
-        Updates           │                                                                                            ▐
-        Leitstellen       │  Begründung: The new web hosts.                                                            ▐
-        Dienste           │                                                                                            ▐
-  ▸ ▣ Sicherheit          │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                   ▐
-  ▸ ◈ Backups             │    > format: 1                                                                             ▐
-  ▸ ◷ Überwachung         │    > # web hosts                                                                           ▐
-  ▸ ▦ Software            │    > ssh:                                                                                  ▐
-  ▸ ◌ Netzwerk            │    >   harden: true                                                                        ▕
-  ▸ ▤ Deployment          │    >   port: 40222                                                                         ▕
-  ▸ ⚙ Einstellungen       │    > firewall:                                                                             ▕
-                          │    >   ports: []                                                                           ▕
-                          │    > updates:                                                                              ▕
+        Änderungen        │  was vorher lief, bleibt. Was nicht läuft, bleibt eine Abweichung unter Host > Profile.    ▐
+        Protokoll         │                                                                                            ▐
+        Updates           │  Begründung: The new web hosts.                                                            ▐
+        Leitstellen       │                                                                                            ▐
+        Dienste           │  Vorgeschlagenes Profil für die Ebene Rolle, im Wortlaut                                   ▐
+        Profile           │    > format: 1                                                                             ▐
+  ▸ ▣ Sicherheit          │    > # web hosts                                                                           ▐
+  ▸ ◈ Backups             │    > ssh:                                                                                  ▐
+  ▸ ◷ Überwachung         │    >   harden: true                                                                        ▐
+  ▸ ▦ Software            │    >   port: 40222                                                                         ▕
+  ▸ ◌ Netzwerk            │    > firewall:                                                                             ▕
+  ▸ ▤ Deployment          │    >   ports: []                                                                           ▕
+  ▸ ⚙ Einstellungen       │    > updates:                                                                              ▕
                           │    >   automatic: true                                                                     ▕
                           │                                                                                            ▕
                           │  Was es ersetzt                                                                            ▕
@@ -37,4 +36,5 @@
                           │    updates, aus der Ebene Grundlage: {"automatic":true}                                    ▕
                           │      Der Host weicht ab: automatische Updates sind aus.                                    ▕
                           │                                                                                            ▕
-  « Einklappen            │  Zuweisen, immer zuerst                                                                    ▕
+                          │  Zuweisen, immer zuerst                                                                    ▕
+  « Einklappen            │    Assign the profile to the layer role.                                                   ▕

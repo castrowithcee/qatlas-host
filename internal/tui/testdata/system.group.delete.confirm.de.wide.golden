@@ -11,14 +11,14 @@
         Updates           │>     backup-ops   1004                                                                      
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
-  ▸ ▣ Sicherheit          │      daemon       1      daemon                                                             
-  ▸ ◈ Backups             │      adm          4                                                                         
-  ▸ ◷ Überwachung         │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Die Gruppe backup-ops löschen.                             ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-  ▸ ⚙ Einstellungen       │ ║ machen.                                                      ║                            
-                          │ ║ $ groupdel backup-ops                                        ║                            
+        Profile           │      daemon       1      daemon                                                             
+  ▸ ▣ Sicherheit          │      adm          4                                                                         
+  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ Die Gruppe backup-ops löschen.                             ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+  ▸ ▤ Deployment          │ ║ machen.                                                      ║                            
+  ▸ ⚙ Einstellungen       │ ║ $ groupdel backup-ops                                        ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            

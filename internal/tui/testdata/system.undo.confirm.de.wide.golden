@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║                            
-  ▸ ◷ Überwachung         │ ║   group media; the owner gets read and write, the group      ║                            
-  ▸ ▦ Software            │ ║   read, everyone else nothing.                               ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║                            
-  ▸ ⚙ Einstellungen       │ ║ selbst lässt sich nicht rückgängig machen.                   ║                            
-                          │ ║ Restore the previous owner, group and permissions of the     ║                            
+        Profile           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▣ Sicherheit          │ ║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║                            
+  ▸ ◈ Backups             │ ║   group media; the owner gets read and write, the group      ║                            
+  ▸ ◷ Überwachung         │ ║   read, everyone else nothing.                               ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║                            
+  ▸ ▤ Deployment          │ ║ selbst lässt sich nicht rückgängig machen.                   ║                            
+  ▸ ⚙ Einstellungen       │ ║ Restore the previous owner, group and permissions of the     ║                            
                           │ ║ folder /srv/media.                                           ║                            
                           │ ║ $ chown -h -- 1000:1000 /srv/media                           ║                            
                           │ ║ $ chmod -- 0755 /srv/media                                   ║                            

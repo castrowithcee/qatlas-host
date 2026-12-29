@@ -11,14 +11,14 @@
         Updates           │                  Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                           
         Leitstellen       │                  [!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen. Korrigiere   
         Dienste           │                  das Feld.                                                                  
-  ▸ ▣ Sicherheit          │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◈ Backups             │  Startpasswort   │ (eingegeben, verborgen)                                                │ 
-  ▸ ◷ Überwachung         │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▦ Software            │                  ╭────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Netzwerk            │  Wiederholen     │ (eingegeben, verborgen)                                                │ 
-  ▸ ▤ Deployment          │                  ╰────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ⚙ Einstellungen       │                  [!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.           
-                          │                  ╭────────────────────────────────────────────────────────────────────────╮ 
+        Profile           │                  ╭────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▣ Sicherheit          │  Startpasswort   │ (eingegeben, verborgen)                                                │ 
+  ▸ ◈ Backups             │                  ╰────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◷ Überwachung         │                  ╭────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▦ Software            │  Wiederholen     │ (eingegeben, verborgen)                                                │ 
+  ▸ ◌ Netzwerk            │                  ╰────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▤ Deployment          │                  [!] Die beiden Passwörter sind verschieden. Korrigiere das Feld.           
+  ▸ ⚙ Einstellungen       │                  ╭────────────────────────────────────────────────────────────────────────╮ 
                           │  Admin           │ nein                                                                 ▾ │ 
                           │                  ╰────────────────────────────────────────────────────────────────────────╯ 
                           │                  ╭────────────────────────────────────────────────────────────────────────╮ 

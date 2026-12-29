@@ -11,6 +11,7 @@
         Updates           │      root       0      no                        no      unknown                            
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Monitoring          │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -11,14 +11,14 @@
         Updates           │  from       ana (1001)                                                                      
         Control stations  │  submitted  10-30 15:00                                                                     
         Services          │  expires    11-13 15:00                                                                     
-  ▸ ▣ Security            │  state      open                                                                            
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │  Proposed                                                                                   
-  ▸ ▦ Software            │    No further content: the proposal asks to delete the expired data of the host service.    
-  ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │  Effect if applied now                                                                      
-  ▸ ⚙ Settings            │    Expired logs and history entries of the host service (usage history, action log, closed  
-                          │    proposals) are deleted for good, as each store would delete them itself at its next      
+        Profiles          │  state      open                                                                            
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Proposed                                                                                   
+  ▸ ◷ Monitoring          │    No further content: the proposal asks to delete the expired data of the host service.    
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │  Effect if applied now                                                                      
+  ▸ ▤ Deployment          │    Expired logs and history entries of the host service (usage history, action log, closed  
+  ▸ ⚙ Settings            │    proposals) are deleted for good, as each store would delete them itself at its next      
                           │    write. Entries inside their retention are kept. A deleted entry cannot be restored. The  
                           │    usage history is compacted afterwards, which needs free space as large as its file.      
                           │    Backups, channels and settings are not touched.                                          

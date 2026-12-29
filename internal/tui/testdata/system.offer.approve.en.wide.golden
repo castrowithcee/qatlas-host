@@ -6,19 +6,19 @@
         Groups            │                                                                                            ▐
         Folders           │  The profile is assigned first, then the changes run one after the other, each with its own▐
        [Proposals]        │  entry under Host > Changes. The first that fails ends the run, and what ran before it     ▐
-        Changes           │  stays. What does not run stays a difference under Settings > Profiles.                    ▐
+        Changes           │  stays. What does not run stays a difference under Host > Profiles.                        ▐
         Log               │                                                                                            ▐
         Updates           │  why proposed: The new web hosts.                                                          ▐
         Control stations  │                                                                                            ▐
         Services          │  Proposed profile for the layer Role, word for word                                        ▐
-  ▸ ▣ Security            │    > format: 1                                                                             ▐
-  ▸ ◈ Backups             │    > # web hosts                                                                           ▐
-  ▸ ◷ Monitoring          │    > ssh:                                                                                  ▐
-  ▸ ▦ Software            │    >   harden: true                                                                        ▐
-  ▸ ◌ Network             │    >   port: 40222                                                                         ▕
-  ▸ ▤ Deployment          │    > firewall:                                                                             ▕
-  ▸ ⚙ Settings            │    >   ports: []                                                                           ▕
-                          │    > updates:                                                                              ▕
+        Profiles          │    > format: 1                                                                             ▐
+  ▸ ▣ Security            │    > # web hosts                                                                           ▐
+  ▸ ◈ Backups             │    > ssh:                                                                                  ▐
+  ▸ ◷ Monitoring          │    >   harden: true                                                                        ▐
+  ▸ ▦ Software            │    >   port: 40222                                                                         ▕
+  ▸ ◌ Network             │    > firewall:                                                                             ▕
+  ▸ ▤ Deployment          │    >   ports: []                                                                           ▕
+  ▸ ⚙ Settings            │    > updates:                                                                              ▕
                           │    >   automatic: true                                                                     ▕
                           │                                                                                            ▕
                           │  What it replaces                                                                          ▕

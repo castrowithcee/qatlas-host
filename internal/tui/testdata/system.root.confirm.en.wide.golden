@@ -11,14 +11,14 @@
         Updates           │>     root       0      no                        no      unknown                            
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Lock root: no login is possible any more, with a password  ║                            
-  ▸ ▦ Software            │ ║   or an SSH key.                                             ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ root is the account with all rights on this host. Running    ║                            
-  ▸ ⚙ Settings            │ ║ sessions stay open until they end. Runs with sudo, goes into ║                            
-                          │ ║ the journal and can be undone.                               ║                            
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Lock root: no login is possible any more, with a password  ║                            
+  ▸ ◷ Monitoring          │ ║   or an SSH key.                                             ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ root is the account with all rights on this host. Running    ║                            
+  ▸ ▤ Deployment          │ ║ sessions stay open until they end. Runs with sudo, goes into ║                            
+  ▸ ⚙ Settings            │ ║ the journal and can be undone.                               ║                            
                           │ ║ $ usermod -L root                                            ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [!yes, with sudo ] ║                            

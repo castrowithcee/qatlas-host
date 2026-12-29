@@ -11,14 +11,14 @@
        [Updates]          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
         Control stations  │ ║ ⚠ Install the security updates listed below?                 ║                            
         Services          │ ║                                                              ║                            
-  ▸ ▣ Security            │ ║ Only these packages are updated, nothing else. This can take ║───                         
-  ▸ ◈ Backups             │>║ several minutes, and the previous versions are not kept, so  ║                            
-  ▸ ◷ Monitoring          │ ║ it cannot be undone. Programs that are updated may restart.  ║                            
-  ▸ ▦ Software            │ ║ Some updates only take effect after the host restarts, and   ║ges                         
-  ▸ ◌ Network             │ ║ this page says so afterwards. The output of the package      ║                            
-  ▸ ▤ Deployment          │ ║ manager shows here while it runs. If another update is       ║                            
-  ▸ ⚙ Settings            │ ║ running, it waits up to 10 minutes for it to finish.         ║                            
-                          │ ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
+        Profiles          │ ║ Only these packages are updated, nothing else. This can take ║───                         
+  ▸ ▣ Security            │>║ several minutes, and the previous versions are not kept, so  ║                            
+  ▸ ◈ Backups             │ ║ it cannot be undone. Programs that are updated may restart.  ║                            
+  ▸ ◷ Monitoring          │ ║ Some updates only take effect after the host restarts, and   ║ges                         
+  ▸ ▦ Software            │ ║ this page says so afterwards. The output of the package      ║                            
+  ▸ ◌ Network             │ ║ manager shows here while it runs. If another update is       ║                            
+  ▸ ▤ Deployment          │ ║ running, it waits up to 10 minutes for it to finish.         ║                            
+  ▸ ⚙ Settings            │ ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
                           │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
                           │ ║   Dpkg::Options::=--force-confdef -o                         ║                            

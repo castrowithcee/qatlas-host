@@ -11,14 +11,14 @@
         Updates           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Control stations  │                                                                                             
         Services          │                                                                                             
-  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
-  ▸ ◷ Monitoring          │ ║   read and write, the group read, everyone else nothing.     ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ This is a system path: wrong owners or permissions here can  ║                            
-  ▸ ▤ Deployment          │ ║ stop services and block logins on this host. Runs with sudo, ║                            
-  ▸ ⚙ Settings            │ ║ goes into the journal and can be undone.                     ║                            
-                          │ ║ $ chown -- cleo:media /etc/demo                              ║                            
+        Profiles          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▣ Security            │ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
+  ▸ ◈ Backups             │ ║   read and write, the group read, everyone else nothing.     ║                            
+  ▸ ◷ Monitoring          │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ This is a system path: wrong owners or permissions here can  ║                            
+  ▸ ◌ Network             │ ║ stop services and block logins on this host. Runs with sudo, ║                            
+  ▸ ▤ Deployment          │ ║ goes into the journal and can be undone.                     ║                            
+  ▸ ⚙ Settings            │ ║ $ chown -- cleo:media /etc/demo                              ║                            
                           │ ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
                           │ ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
                           │ ║                                                              ║                            

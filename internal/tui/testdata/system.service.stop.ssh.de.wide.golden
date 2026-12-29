@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Leitstellen       │                                                                                             
        [Dienste]          │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ ssh.service jetzt stoppen?                                 ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║                            
-  ▸ ▤ Deployment          │ ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║                            
-  ▸ ⚙ Einstellungen       │ ║ ssh.socket SSH beim nächsten Zugriff wieder, niemand bleibt  ║                            
-                          │ ║ lange ausgesperrt. Läuft mit sudo, steht im Journal und      ║                            
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ ssh.service jetzt stoppen?                                 ║                            
+  ▸ ◷ Überwachung         │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Stoppen von SSH kann deine eigene Verbindung trennen, wenn   ║                            
+  ▸ ◌ Netzwerk            │ ║ du über SSH verbunden bist. Auf Ubuntu ab 22.10 startet      ║                            
+  ▸ ▤ Deployment          │ ║ ssh.socket SSH beim nächsten Zugriff wieder, niemand bleibt  ║                            
+  ▸ ⚙ Einstellungen       │ ║ lange ausgesperrt. Läuft mit sudo, steht im Journal und      ║                            
                           │ ║ lässt sich rückgängig machen.                                ║                            
                           │ ║ $ systemctl stop -- ssh.service                              ║                            
                           │ ║                                                              ║                            

@@ -15,7 +15,7 @@
         Host channels     │ ╔═ Usage history ══════════════════════════════════════════ × ═╗──────────────────────────╯ 
         Storage           │ ║ ⚠ Change the settings of the usage history?                  ║──────────────────────────╮ 
         Areas             │ ║                                                              ║                          │ 
-        Profiles          │ ║ The host service follows at once. Turned off, it stops       ║──────────────────────────╯ 
+                          │ ║ The host service follows at once. Turned off, it stops       ║──────────────────────────╯ 
                           │ ║ measuring and writing, and existing data is deleted as it    ║──────────────────────────╮ 
                           │ ║ ages past its retention. A shorter retention deletes the     ║                          │ 
                           │ ║ surplus within the hour. Runs with sudo.                     ║──────────────────────────╯ 

@@ -11,14 +11,14 @@
         Updates           │>     root          0      nein                  nein    unbekannt                           
         Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
         Dienste           │      nobody        65534  nein                  nein    unbekannt                           
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ root sperren: Danach ist kein Login mehr möglich, weder    ║                            
-  ▸ ▦ Software            │ ║   mit Passwort noch mit SSH-Schlüssel.                       ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ root ist das Konto mit allen Rechten auf diesem Host.        ║                            
-  ▸ ⚙ Einstellungen       │ ║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║                            
-                          │ ║ sudo, steht im Journal und lässt sich rückgängig machen.     ║                            
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ root sperren: Danach ist kein Login mehr möglich, weder    ║                            
+  ▸ ◷ Überwachung         │ ║   mit Passwort noch mit SSH-Schlüssel.                       ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ root ist das Konto mit allen Rechten auf diesem Host.        ║                            
+  ▸ ▤ Deployment          │ ║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║                            
+  ▸ ⚙ Einstellungen       │ ║ sudo, steht im Journal und lässt sich rückgängig machen.     ║                            
                           │ ║ $ usermod -L root                                            ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            

@@ -11,6 +11,7 @@
         Updates           │                     offen lassen oder nach dem Sperren alle Prozesse des Benutzers beenden: 
         Leitstellen       │                     Das Beenden lässt sich nicht rückgängig machen                          
         Dienste           │                                                                                             
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Überwachung         │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -54,9 +54,9 @@ tui_menu_open() {
 
 # tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, overview/proposals, security,
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
-# groups, folders, proposals, changes, log, updates, stations or services; monitoring/ usage, logs or resources; deployment/
-# stacks, changes, runs, containers, proposals, creds, window, notify, hooks, backups or limits; platform/ general, schedule,
-# hostnotify, storage, areas or profiles. The titles are those of the language on the screen: the main point line shows
+# groups, folders, proposals, changes, log, updates, stations, services or profiles; monitoring/ usage, logs or
+# resources; deployment/ stacks, changes, runs, containers, proposals, creds, window, notify, hooks, backups or limits;
+# platform/ general, schedule, hostnotify, storage or areas. The titles are those of the language on the screen: the main point line shows
 # Übersicht in German.
 tui_place() {
 	tp_de=
@@ -86,6 +86,7 @@ tui_place() {
 	host/updates) tp_sub=Updates ;;
 	host/stations) tp_sub='Control stations|Leitstellen' ;;
 	host/services) tp_sub='Services|Dienste' ;;
+	host/profiles) tp_sub='Profiles|Profile' ;;
 	monitoring/usage) tp_sub='Usage|Auslastung' ;;
 	monitoring/logs) tp_sub=Logs ;;
 	monitoring/resources) tp_sub='Alerts|Alarme' ;;
@@ -106,7 +107,6 @@ tui_place() {
 	platform/hostnotify) tp_sub='Host channels|Host-Kanäle' ;;
 	platform/storage) tp_sub='Storage|Speicher' ;;
 	platform/areas) tp_sub='Areas|Bereiche' ;;
-	platform/profiles) tp_sub='Profiles|Profile' ;;
 	security/anomalies) tp_sub='Unusual activity|Auffälligkeiten' ;;
 	overview) tp_sub='Overview|Übersicht' ;;
 	overview/proposals) tp_sub='Proposals|Vorschläge' ;;

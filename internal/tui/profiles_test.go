@@ -8,12 +8,13 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
-var toProfiles = keys("tab:platform/profiles", "tab")
+var toProfiles = keys("tab:host/profiles", "tab")
 
 const (
 	profileBaseText = "format: 1\nupdates:\n  automatic: true\nrecipes:\n  - demo-tool\n"
@@ -147,5 +148,22 @@ func TestProfilesRemoveAsksForTheLayerThatHasAProfile(t *testing.T) {
 	args := f.lastArgs(t)
 	if want := []string{hostchange.ActionProfileUnassign, "role"}; !slices.Equal(args[len(args)-2:], want) {
 		t.Fatalf("arguments %q", args)
+	}
+}
+
+// A tui.yaml that binds a key to an action of the page still loads: the interface has no keys to rebind, so it
+// warns, uses the defaults and keeps the other preferences.
+func TestPrefsWithAStoredProfileBindingStillLoad(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "tui.yaml")
+	if err := os.WriteFile(path, []byte("start: host\nkeys:\n  "+string(actProfileCompare)+": f9\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got, warnings := uiprefs.Load(path, schema)
+	if got.Start != string(areaHost) || len(warnings) != 1 || !strings.Contains(warnings[0], "no keys to rebind") {
+		t.Fatalf("start %q, warnings %v", got.Start, warnings)
 	}
 }

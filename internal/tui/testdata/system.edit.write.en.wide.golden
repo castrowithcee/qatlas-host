@@ -11,14 +11,14 @@
 [90m        Updates           │                                                                                             [m
 [90m        Control stations  │                                                                                             [m
 [90m        Services          │                                                                                             [m
+[90m        Profiles          │                                                                                             [m
 [90m  ▸ ▣ Security            │                                                                                             [m
 [90m  ▸ ◈ Backups             │                                                                                             [m
-[90m  ▸ ◷ Monitoring          │                                                                                             [m
-[90m  ▸ ▦ Software            │ [m[34m╭─[m[1m Change the host [m[34m────────────────────────────────────────[m[90m × [m[34m─╮[m[90m                            [m
-[90m  ▸ ◌ Network             │ [m[34m│[m [1;33m⚠[m [1mWrite the edited file /srv/media/motd.txt back in place.[m   [34m│[m[90m                            [m
-[90m  ▸ ▤ Deployment          │ [m[34m│[m                                                              [34m│[m[90m                            [m
-[90m  ▸ ⚙ Settings            │ [m[34m│[m [90mRuns with sudo, goes into the journal and can be undone.[m     [34m│[m[90m                            [m
-[90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-write /srv/media/motd.txt < <content>[m       [34m│[m[90m                            [m
+[90m  ▸ ◷ Monitoring          │ [m[34m╭─[m[1m Change the host [m[34m────────────────────────────────────────[m[90m × [m[34m─╮[m[90m                            [m
+[90m  ▸ ▦ Software            │ [m[34m│[m [1;33m⚠[m [1mWrite the edited file /srv/media/motd.txt back in place.[m   [34m│[m[90m                            [m
+[90m  ▸ ◌ Network             │ [m[34m│[m                                                              [34m│[m[90m                            [m
+[90m  ▸ ▤ Deployment          │ [m[34m│[m [90mRuns with sudo, goes into the journal and can be undone.[m     [34m│[m[90m                            [m
+[90m  ▸ ⚙ Settings            │ [m[34m│[m [90m$ [m[90m[builtin] file-write /srv/media/motd.txt < <content>[m       [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                               [1;44m  [m[1;44mcancel  [m  [7m  [m[7myes, with sudo  [m [34m│[m[90m                            [m
 [90m                          │ [m[34m╰──────────────────────────────────────────────────────────────╯[m[90m                            [m

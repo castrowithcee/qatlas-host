@@ -11,6 +11,7 @@
         Updates           │           Lower-case letters, digits, _ and -, at most 32.                                  
         Control stations  │                                                                                             
         Services          │                                                                                             
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Monitoring          │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

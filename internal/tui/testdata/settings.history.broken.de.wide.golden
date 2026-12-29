@@ -15,7 +15,7 @@
         Host-Kanäle       │                          ╭────────────────────────────────────────────────────────────────╮ 
         Speicher          │   Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-history.json of the     │ 
         Bereiche          │                          │ usage history cannot be used (invalid). Fix or remove the      │ 
-        Profile           │                          │ file; until then the host service runs without a history (die  │ 
+                          │                          │ file; until then the host service runs without a history (die  │ 
                           │                          │ Einstellungsdatei ist nicht nutzbar, daher gibt es keinen      │ 
                           │                          │ Verlauf und hier keine Änderung)                               │ 
                           │                          ╰────────────────────────────────────────────────────────────────╯ 

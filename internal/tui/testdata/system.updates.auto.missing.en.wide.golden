@@ -11,14 +11,14 @@
        [Updates]          │  Package list refreshed 2 days ago. Newer updates are not shown.                            
         Control stations  │                                                                                             
         Services          │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
-  ▸ ▣ Security            │  ──────────────────────────────────────────────────────────────────                         
-  ▸ ◈ Backups             │> libdemo1     1.2.3-1    1.2.4-1    security                                                
-  ▸ ◷ Monitoring          │  demo-tools   2.0-1      2.1-1      update                                                  
-  ▸ ▦ Software            │  demo-server  3.1-2      3.2-1      held back: rolled out in stages                         
+        Profiles          │  ──────────────────────────────────────────────────────────────────                         
+  ▸ ▣ Security            │> libdemo1     1.2.3-1    1.2.4-1    security                                                
+  ▸ ◈ Backups             │  demo-tools   2.0-1      2.1-1      update                                                  
+  ▸ ◷ Monitoring          │  demo-server  3.1-2      3.2-1      held back: rolled out in stages                         
+  ▸ ▦ Software            │                                                                                             
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

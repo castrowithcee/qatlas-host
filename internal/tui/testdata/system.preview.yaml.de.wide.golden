@@ -11,6 +11,7 @@
 [90m        Updates           [m[90m│[m  [90m7[m     [34mrestart[m: unless-stopped                                                              
 [90m        Leitstellen       [m[90m│[m                                                                                             
 [90m        Dienste           [m[90m│[m                                                                                             
+[90m        Profile           [m[90m│[m                                                                                             
   ▸ ▣ Sicherheit          [90m│[m                                                                                             
   ▸ ◈ Backups             [90m│[m                                                                                             
   ▸ ◷ Überwachung         [90m│[m                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Netzwerk            [90m│[m                                                                                             
   ▸ ▤ Deployment          [90m│[m                                                                                             
   ▸ ⚙ Einstellungen       [90m│[m                                                                                             
-                          [90m│[m                                                                                             
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             

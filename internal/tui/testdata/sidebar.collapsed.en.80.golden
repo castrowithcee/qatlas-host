@@ -11,14 +11,14 @@
         Updates           │4                                                    
         Control stations  │8)                                                   
         Services          │    root                                             
-  ▸ ▣ Security            │    daemon                                           
-  ▸ ◈ Backups             │                                                     
-  ▸ ◷ Monitoring          │    ada,ben                                          
-  ▸ ▦ Software            │                                                     
+        Profiles          │    daemon                                           
+  ▸ ▣ Security            │                                                     
+  ▸ ◈ Backups             │    ada,ben                                          
+  ▸ ◷ Monitoring          │                                                     
+  ▸ ▦ Software            │    ada                                              
   ▸ ◌ Network             │    ada                                              
-  ▸ ▤ Deployment          │    ada                                              
-  ▸ ⚙ Settings            │34  nobody                                           
-                          │                                                     
+  ▸ ▤ Deployment          │34  nobody                                           
+  ▸ ⚙ Settings            │                                                     
                           │                                                     
                           │                                                     
   « Collapse              │                                                     

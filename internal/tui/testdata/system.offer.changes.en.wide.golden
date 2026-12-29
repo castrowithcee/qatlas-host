@@ -11,14 +11,14 @@
         Updates           │      ⚠ Access: this change decides who gets into this host.                                ▕
         Control stations  │      Create the user demo-user.                                                            ▕
         Services          │      SSH key of demo-user: ssh-ed25519 demo@example.test                                   ▕
-  ▸ ▣ Security            │      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                                    ▕
-  ▸ ◈ Backups             │      You enter the initial password of this administrator after this sheet.                ▕
-  ▸ ◷ Monitoring          │      $ useradd demo-user                                                                   ▕
-  ▸ ▦ Software            │                                                                                            ▕
-  ▸ ◌ Network             │    [x] Change 3 of 5: firewall, firewall.close                                             ▕
-  ▸ ▤ Deployment          │      ⚠ Access: this change decides who gets into this host.                                ▕
-  ▸ ⚙ Settings            │      Close port 8080/tcp.                                                                  ▕
-                          │      Port 8080 (tcp) can no longer be reached from outside.                                ▐
+        Profiles          │      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                                    ▕
+  ▸ ▣ Security            │      You enter the initial password of this administrator after this sheet.                ▕
+  ▸ ◈ Backups             │      $ useradd demo-user                                                                   ▕
+  ▸ ◷ Monitoring          │                                                                                            ▕
+  ▸ ▦ Software            │    [x] Change 3 of 5: firewall, firewall.close                                             ▕
+  ▸ ◌ Network             │      ⚠ Access: this change decides who gets into this host.                                ▕
+  ▸ ▤ Deployment          │      Close port 8080/tcp.                                                                  ▕
+  ▸ ⚙ Settings            │      Port 8080 (tcp) can no longer be reached from outside.                                ▐
                           │      Reason in the firewall: old app                                                       ▐
                           │      Listening on it: demo-web                                                             ▐
                           │      $ ufw delete allow 8080/tcp                                                           ▐
@@ -36,5 +36,5 @@
                           │                                                                                            ▕
                           │    [-] Change 5 of 5: firewall, firewall.enable                                            ▕
                           │      Not in this approval: a change before it is taken back unless a new login confirms it,▕
-                          │      and only one of that kind runs at a time. It stays a difference under Settings >      ▕
-  « Collapse              │      Profiles, or runs now when you leave every such change before it out.                 ▕
+                          │      and only one of that kind runs at a time. It stays a difference under Host > Profiles,▕
+  « Collapse              │      or runs now when you leave every such change before it out.                           ▕

@@ -14,7 +14,7 @@
         Host-Kanäle       │ ║ $ sudo qhost storage clean --yes --output json               ║                            
        [Speicher]         │ ║                                                              ║                            
         Bereiche          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-        Profile           │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

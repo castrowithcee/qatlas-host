@@ -11,14 +11,14 @@
         Updates           │ ║                                                              ║                            
        [Leitstellen]      │ ║ Dieser Host erzeugt einen neuen Schlüssel und speichert ihn  ║                            
         Dienste           │ ║ zuerst, den alten behält er. Dann meldet er sich bei jedem   ║                            
-  ▸ ▣ Sicherheit          │ ║ gekoppelten Host mit dem alten Schlüssel über die gewohnte   ║                            
-  ▸ ◈ Backups             │ ║ Verbindung an, prüft den Host-Schlüssel gegen die Kopplung   ║                            
-  ▸ ◷ Überwachung         │ ║ und sendet den öffentlichen Teil des neuen Schlüssels, sonst ║                            
-  ▸ ▦ Software            │ ║ nichts. Der Host ersetzt in der Zeile dieser Leitstelle den  ║                            
-  ▸ ◌ Netzwerk            │ ║ alten Schlüssel durch den neuen, und dieser Host bestätigt   ║                            
-  ▸ ▤ Deployment          │ ║ es, indem er sich mit dem neuen Schlüssel anmeldet. Ein      ║                            
-  ▸ ⚙ Einstellungen       │ ║ Host, der nicht erreichbar ist, behält den alten Schlüssel,  ║                            
-                          │ ║ der dort weiter gilt, bis er beim nächsten Kontakt           ║                            
+        Profile           │ ║ gekoppelten Host mit dem alten Schlüssel über die gewohnte   ║                            
+  ▸ ▣ Sicherheit          │ ║ Verbindung an, prüft den Host-Schlüssel gegen die Kopplung   ║                            
+  ▸ ◈ Backups             │ ║ und sendet den öffentlichen Teil des neuen Schlüssels, sonst ║                            
+  ▸ ◷ Überwachung         │ ║ nichts. Der Host ersetzt in der Zeile dieser Leitstelle den  ║                            
+  ▸ ▦ Software            │ ║ alten Schlüssel durch den neuen, und dieser Host bestätigt   ║                            
+  ▸ ◌ Netzwerk            │ ║ es, indem er sich mit dem neuen Schlüssel anmeldet. Ein      ║                            
+  ▸ ▤ Deployment          │ ║ Host, der nicht erreichbar ist, behält den alten Schlüssel,  ║                            
+  ▸ ⚙ Einstellungen       │ ║ der dort weiter gilt, bis er beim nächsten Kontakt           ║                            
                           │ ║ nachgezogen wird, solange der Zweckbereich Leitstelle an     ║                            
                           │ ║ ist, oder beim nächsten Tausch. Ein neues Token ist nicht    ║                            
                           │ ║ nötig. Hängt ein Host, kann das mehrere Minuten dauern.      ║                            

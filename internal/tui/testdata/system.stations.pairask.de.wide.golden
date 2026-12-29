@@ -11,14 +11,14 @@
         Updates           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
        [Leitstellen]      │ ║ ⚠ Mit dem Host unter 203.0.113.7, Port 22, als seine         ║                            
         Dienste           │ ║   Leitstelle office koppeln?                                 ║                            
-  ▸ ▣ Sicherheit          │ ║                                                              ║                            
-  ▸ ◈ Backups             │ ║ Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel  ║                            
-  ▸ ◷ Überwachung         │ ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║                            
-  ▸ ▦ Software            │ ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║                            
-  ▸ ◌ Netzwerk            │ ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
-  ▸ ▤ Deployment          │ ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
-  ▸ ⚙ Einstellungen       │ ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
-                          │ ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
+        Profile           │ ║                                                              ║                            
+  ▸ ▣ Sicherheit          │ ║ Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel  ║                            
+  ▸ ◈ Backups             │ ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║                            
+  ▸ ◷ Überwachung         │ ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║                            
+  ▸ ▦ Software            │ ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
+  ▸ ◌ Netzwerk            │ ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
+  ▸ ▤ Deployment          │ ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
+  ▸ ⚙ Einstellungen       │ ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
                           │ ║ Schlüssel, Kennung und Rolle, wenn der andere Host ihn       ║                            
                           │ ║ annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt     ║                            
                           │ ║ einmal.                                                      ║                            

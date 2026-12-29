@@ -11,14 +11,14 @@
         Updates           │      root          0      nein                  nein    unbekannt                           
         Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
         Dienste           │      nobody        65534  nein                  nein    unbekannt                           
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║                            
-  ▸ ⚙ Einstellungen       │ ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║                            
-                          │ ║ $ userdel -r cleo                                            ║                            
+  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ Den Benutzer cleo mit Home und Mail-Spool löschen.         ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Das lässt sich nicht rückgängig machen: Das Home /home/cleo  ║                            
+  ▸ ▤ Deployment          │ ║ und der Mail-Spool werden mit allen Dateien gelöscht.        ║                            
+  ▸ ⚙ Einstellungen       │ ║ $ userdel -r cleo                                            ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            

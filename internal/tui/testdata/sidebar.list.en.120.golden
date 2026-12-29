@@ -11,14 +11,14 @@
         Updates          ▐│                                                                                             
         Control stations ▐│                                                                                             
         Services         ▐│                                                                                             
+        Profiles         ▐│                                                                                             
   ▸ ▣ Security           ▐│                                                                                             
   ▸ ◈ Backups            ▐│                                                                                             
   ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ▦ Software           ▕│                                                                                             
   ▸ ◌ Network            ▕│                                                                                             
   ▾ ▤ Deployment         ▕│                                                                                             
         Stacks           ▕│                                                                                             
         Changes          ▕│                                                                                             
         Runs             ▕│                                                                                             
-        Containers       ▕│                                                                                             
   « Collapse              │                                                                                             

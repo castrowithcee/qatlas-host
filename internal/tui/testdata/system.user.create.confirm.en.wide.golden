@@ -11,14 +11,14 @@
         Updates           │      root       0      no                        no      unknown                            
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ▣ Security            │ ║ ⚠ Create the user dora with an initial password that must be ║                            
-  ▸ ◈ Backups             │ ║   changed at the first login.                                ║                            
-  ▸ ◷ Monitoring          │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Admin and Docker rights allow practically everything on this ║                            
-  ▸ ◌ Network             │ ║ host. Runs with sudo, goes into the journal and can be       ║                            
-  ▸ ▤ Deployment          │ ║ undone.                                                      ║                            
-  ▸ ⚙ Settings            │ ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║                            
-                          │ ║   dora                                                       ║                            
+        Profiles          │ ║ ⚠ Create the user dora with an initial password that must be ║                            
+  ▸ ▣ Security            │ ║   changed at the first login.                                ║                            
+  ▸ ◈ Backups             │ ║                                                              ║                            
+  ▸ ◷ Monitoring          │ ║ Admin and Docker rights allow practically everything on this ║                            
+  ▸ ▦ Software            │ ║ host. Runs with sudo, goes into the journal and can be       ║                            
+  ▸ ◌ Network             │ ║ undone.                                                      ║                            
+  ▸ ▤ Deployment          │ ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║                            
+  ▸ ⚙ Settings            │ ║   dora                                                       ║                            
                           │ ║ $ chpasswd < <password>                                      ║                            
                           │ ║ $ chage -d 0 dora                                            ║                            
                           │ ║ $ [builtin] authorized-keys-add dora < <ssh key              ║                            

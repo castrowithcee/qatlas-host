@@ -14,7 +14,7 @@
         Host channels     │ ║ $ sudo qhost storage clean --yes --output json               ║                            
        [Storage]          │ ║                                                              ║                            
         Areas             │ ║                               > cancel <  [!yes, with sudo ] ║                            
-        Profiles          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -11,14 +11,14 @@
         Updates           ││ User ben is given read, write, execute (rwx), but the group level limits this to: read,   │
         Control stations  ││ execute (r-x)                                                                             │
         Services          ││ Group dev may: read, execute (r-x)                                                        │
-  ▸ ▣ Security            ││╔═ Change the host ════════════════════════════════════════ × ═╗                           │
-  ▸ ◈ Backups             ││║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║                           │
-  ▸ ◷ Monitoring          ││║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║ here can grant more than  │
-  ▸ ▦ Software            ││║   ).                                                         ║                           │
-  ▸ ◌ Network             │╰║                                                              ║───────────────────────────╯
-  ▸ ▤ Deployment          │ ║ If the entry needs more than the group level allows now, the ║                            
-  ▸ ⚙ Settings            │ ║ group level is raised to match. It is never lowered. Runs    ║                            
-                          │ ║ with sudo, goes into the journal and can be undone.          ║                            
+        Profiles          ││╔═ Change the host ════════════════════════════════════════ × ═╗                           │
+  ▸ ▣ Security            ││║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║                           │
+  ▸ ◈ Backups             ││║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║ here can grant more than  │
+  ▸ ◷ Monitoring          ││║   ).                                                         ║                           │
+  ▸ ▦ Software            │╰║                                                              ║───────────────────────────╯
+  ▸ ◌ Network             │ ║ If the entry needs more than the group level allows now, the ║                            
+  ▸ ▤ Deployment          │ ║ group level is raised to match. It is never lowered. Runs    ║                            
+  ▸ ⚙ Settings            │ ║ with sudo, goes into the journal and can be undone.          ║                            
                           │ ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
                           │ ║   access:user:ben=---                                        ║                            
                           │ ║                                                              ║                            

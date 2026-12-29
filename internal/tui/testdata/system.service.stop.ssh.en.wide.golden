@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Control stations  │                                                                                             
        [Services]         │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Stop ssh.service now?                                      ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ Stopping SSH can end your own connection if you are          ║                            
-  ▸ ▤ Deployment          │ ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║                            
-  ▸ ⚙ Settings            │ ║ starts SSH again at the next connection, so nobody is locked ║                            
-                          │ ║ out for long. Runs with sudo, goes into the journal and can  ║                            
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Stop ssh.service now?                                      ║                            
+  ▸ ◷ Monitoring          │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Stopping SSH can end your own connection if you are          ║                            
+  ▸ ◌ Network             │ ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║                            
+  ▸ ▤ Deployment          │ ║ starts SSH again at the next connection, so nobody is locked ║                            
+  ▸ ⚙ Settings            │ ║ out for long. Runs with sudo, goes into the journal and can  ║                            
                           │ ║ be undone.                                                   ║                            
                           │ ║ $ systemctl stop -- ssh.service                              ║                            
                           │ ║                                                              ║                            

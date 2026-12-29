@@ -11,14 +11,14 @@
         Updates           │      backup-ops   1004                                                                      
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
-  ▸ ▣ Sicherheit          │      daemon       1      daemon                                                             
-  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
-  ▸ ▤ Deployment          │>║ praktisch root. Pakete oder Dienste können von einer         ║                            
-  ▸ ⚙ Einstellungen       │ ║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
-                          │ ║ im Journal und lässt sich rückgängig machen.                 ║                            
+        Profile           │      daemon       1      daemon                                                             
+  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
+  ▸ ◷ Überwachung         │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
+  ▸ ◌ Netzwerk            │>║ praktisch root. Pakete oder Dienste können von einer         ║                            
+  ▸ ▤ Deployment          │ ║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
+  ▸ ⚙ Einstellungen       │ ║ im Journal und lässt sich rückgängig machen.                 ║                            
                           │ ║ $ gpasswd -a ben docker                                      ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            

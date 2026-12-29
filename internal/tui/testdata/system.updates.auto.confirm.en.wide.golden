@@ -11,14 +11,14 @@
        [Updates]          │ ║ Qatlas Host writes three files of its own. Files of the     ▐║                            
         Control stations  │ ║ system, such as the settings of the package, stay as they   ▐║                            
         Services          │ ║ are:                                                        ▐║                            
-  ▸ ▣ Security            │ ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║───                         
-  ▸ ◈ Backups             │>║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
-  ▸ ◷ Monitoring          │ ║   f                                                         ▐║                            
-  ▸ ▦ Software            │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║ges                         
-  ▸ ◌ Network             │ ║   onf                                                       ▐║                            
-  ▸ ▤ Deployment          │ ║ The package unattended-upgrades is not installed. It is     ▐║                            
-  ▸ ⚙ Settings            │ ║ installed now, from the package sources of this host.       ▐║                            
-                          │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
+        Profiles          │ ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║───                         
+  ▸ ▣ Security            │>║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
+  ▸ ◈ Backups             │ ║   f                                                         ▐║                            
+  ▸ ◷ Monitoring          │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║ges                         
+  ▸ ▦ Software            │ ║   onf                                                       ▐║                            
+  ▸ ◌ Network             │ ║ The package unattended-upgrades is not installed. It is     ▐║                            
+  ▸ ▤ Deployment          │ ║ installed now, from the package sources of this host.       ▐║                            
+  ▸ ⚙ Settings            │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                  ▐║                            
                           │ ║   Dpkg::Options::=--force-confdef -o                        ▐║                            
                           │ ║   Dpkg::Options::=--force-confold install --no-upgrade --   ▐║                            

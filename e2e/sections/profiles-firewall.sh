@@ -129,13 +129,13 @@ scenario_profile_firewall() {
 			fail 'ufw could not be turned on on the simulated host'
 		pff_prove
 
-		step 'Settings > Profiles shows the port after its comparison with sudo'
+		step 'Host > Profiles shows the port after its comparison with sudo'
 		pff_assign ''
 		tui_tmux kill-server >/dev/null 2>&1 || true
 		tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 			fail 'cannot start tmux for the interface'
 		tui_wait "$tui_icon_overview Overview" 30
-		tui_area platform/profiles
+		tui_area host/profiles
 		tui_wait 'Only root can read this' 20
 		tui_send v
 		tui_wait "$pff_port/tcp" 30

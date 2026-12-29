@@ -11,14 +11,14 @@
         Updates           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
        [Leitstellen]      │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: lesen,     ║                            
         Dienste           │ ║   gültig für 1h)?                                            ║                            
-  ▸ ▣ Sicherheit          │ ║                                                              ║                            
-  ▸ ◈ Backups             │ ║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║                            
-  ▸ ◷ Überwachung         │ ║ öffentlichen Teil in /var/lib/qhost-                         ║                            
-  ▸ ▦ Software            │ ║ control/.ssh/authorized_keys ein, mit einer Endzeit, die SSH ║                            
-  ▸ ◌ Netzwerk            │ ║ durchsetzt, und einem Befehl, der nur den dauerhaften        ║                            
-  ▸ ▤ Deployment          │ ║ Schlüssel der Leitstelle anmelden kann. Das Token mit dem    ║                            
-  ▸ ⚙ Einstellungen       │ ║ privaten Teil erscheint einmal auf dem nächsten Bildschirm   ║                            
-                          │ ║ und wird nirgends gespeichert. Die Seite Änderungen nimmt    ║                            
+        Profile           │ ║                                                              ║                            
+  ▸ ▣ Sicherheit          │ ║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║                            
+  ▸ ◈ Backups             │ ║ öffentlichen Teil in /var/lib/qhost-                         ║                            
+  ▸ ◷ Überwachung         │ ║ control/.ssh/authorized_keys ein, mit einer Endzeit, die SSH ║                            
+  ▸ ▦ Software            │ ║ durchsetzt, und einem Befehl, der nur den dauerhaften        ║                            
+  ▸ ◌ Netzwerk            │ ║ Schlüssel der Leitstelle anmelden kann. Das Token mit dem    ║                            
+  ▸ ▤ Deployment          │ ║ privaten Teil erscheint einmal auf dem nächsten Bildschirm   ║                            
+  ▸ ⚙ Einstellungen       │ ║ und wird nirgends gespeichert. Die Seite Änderungen nimmt    ║                            
                           │ ║ die Einladung zurück. Die Leitstelle kann außerdem die       ║                            
                           │ ║ Schlüssel der Backups dieses Hosts verwahren, jeden so       ║                            
                           │ ║ verschlüsselt, dass nur sie ihn liest. Koppelt sie ohne      ║                            

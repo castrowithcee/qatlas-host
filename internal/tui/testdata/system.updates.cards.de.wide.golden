@@ -11,14 +11,14 @@
        [Updates]          ││   ▸ ⚠ Die Paketliste wurde zuletzt vor 9 Tagen aufgefrischt.                              │
         Leitstellen       │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Dienste           │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││ > ▸ ⚠ Automatische Updates sind von Qatlas Host eingerichtet, laufen aber nicht.          │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
-  ▸ ◌ Netzwerk            │  ──────────────────────────────────────────────────────────────────────────                 
-  ▸ ▤ Deployment          │  libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                            
-  ▸ ⚙ Einstellungen       │  demo-tools   2.0-1        2.1-1      Update                                                
-                          │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                 
+        Profile           ││ > ▸ ⚠ Automatische Updates sind von Qatlas Host eingerichtet, laufen aber nicht.          │
+  ▸ ▣ Sicherheit          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
+  ▸ ▦ Software            │  ──────────────────────────────────────────────────────────────────────────                 
+  ▸ ◌ Netzwerk            │  libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                            
+  ▸ ▤ Deployment          │  demo-tools   2.0-1        2.1-1      Update                                                
+  ▸ ⚙ Einstellungen       │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -11,14 +11,14 @@
         Updates           │  PERMISSION                        STATE        UNTIL                                       
        [Control stations] │  ─────────────────────────────────────────────────────                                      
         Services          │  profiles                          off          -                                           
-  ▸ ▣ Security            │  recipes                           off          -                                           
-  ▸ ◈ Backups             │  services                          off          -                                           
-  ▸ ◷ Monitoring          │  stacks                            off          -                                           
-  ▸ ▦ Software            │  updates                           off          -                                           
-  ▸ ◌ Network             │  Access                            never        -                                           
-  ▸ ▤ Deployment          │  shop: restart the stack (system)  on           no end                                      
-  ▸ ⚙ Settings            │  wiki: update the stack (system)   key changed  no end                                      
-                          │  gone: check for updates (system)  stack gone   no end                                      
+        Profiles          │  recipes                           off          -                                           
+  ▸ ▣ Security            │  services                          off          -                                           
+  ▸ ◈ Backups             │  stacks                            off          -                                           
+  ▸ ◷ Monitoring          │  updates                           off          -                                           
+  ▸ ▦ Software            │  Access                            never        -                                           
+  ▸ ◌ Network             │  shop: restart the stack (system)  on           no end                                      
+  ▸ ▤ Deployment          │  wiki: update the stack (system)   key changed  no end                                      
+  ▸ ⚙ Settings            │  gone: check for updates (system)  stack gone   no end                                      
                           │> all stacks of rootless:demo       off          -                                           
                           │                                                                                             
                           │    Turn on to let this control station run every action on every stack of rootless:demo,    

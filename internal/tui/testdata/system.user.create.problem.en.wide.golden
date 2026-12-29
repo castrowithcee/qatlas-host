@@ -11,14 +11,14 @@
         Updates           │                   Lower-case letters, digits, _ and -, at most 32.                          
         Control stations  │                   [!] This user exists already. Choose another name. Correct the field.     
         Services          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Security            │  Initial password │ (entered, hidden)                                                     │ 
-  ▸ ◈ Backups             │                   ╰───────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◷ Monitoring          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▦ Software            │  Repeat           │ (entered, hidden)                                                     │ 
-  ▸ ◌ Network             │                   ╰───────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▤ Deployment          │                   [!] The two passwords differ. Correct the field.                          
-  ▸ ⚙ Settings            │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-                          │  Admin            │ no                                                                  ▾ │ 
+        Profiles          │  Initial password │ (entered, hidden)                                                     │ 
+  ▸ ▣ Security            │                   ╰───────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │                   ╭───────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Repeat           │ (entered, hidden)                                                     │ 
+  ▸ ▦ Software            │                   ╰───────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │                   [!] The two passwords differ. Correct the field.                          
+  ▸ ▤ Deployment          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
+  ▸ ⚙ Settings            │  Admin            │ no                                                                  ▾ │ 
                           │                   ╰───────────────────────────────────────────────────────────────────────╯ 
                           │                   ╭───────────────────────────────────────────────────────────────────────╮ 
                           │  Docker           │ no                                                                  ▾ │ 

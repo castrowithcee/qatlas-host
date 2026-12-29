@@ -11,14 +11,14 @@
        [Updates]          │                                                                                             
         Leitstellen       │                              ╔════════════════════════════════════════════════════════════╗ 
         Dienste           │> Installieren                ║ nur Sicherheitsupdates                                   ▾ ║ 
-  ▸ ▣ Sicherheit          │                              ╚════════════════════════════════════════════════════════════╝ 
-  ▸ ◈ Backups             │                              Sicherheitsupdates schließen bekannte Lücken und ändern        
-  ▸ ◷ Überwachung         │                              selten, wie sich Software verhält. Alle Updates bringen auch   
-  ▸ ▦ Software            │                              neue Versionen.                                                
-  ▸ ◌ Netzwerk            │                              ╭────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │  Host von selbst neu starten │ nein                                                     ▾ │ 
-  ▸ ⚙ Einstellungen       │                              ╰────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+        Profile           │                              ╚════════════════════════════════════════════════════════════╝ 
+  ▸ ▣ Sicherheit          │                              Sicherheitsupdates schließen bekannte Lücken und ändern        
+  ▸ ◈ Backups             │                              selten, wie sich Software verhält. Alle Updates bringen auch   
+  ▸ ◷ Überwachung         │                              neue Versionen.                                                
+  ▸ ▦ Software            │                              ╭────────────────────────────────────────────────────────────╮ 
+  ▸ ◌ Netzwerk            │  Host von selbst neu starten │ nein                                                     ▾ │ 
+  ▸ ▤ Deployment          │                              ╰────────────────────────────────────────────────────────────╯ 
+  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

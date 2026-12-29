@@ -11,14 +11,14 @@
        [Updates]          │                             ╔═════════════════════════════════════════════════════════════╗ 
         Control stations  │> Install                    ║ security updates only                                     ▾ ║ 
         Services          │                             ╚═════════════════════════════════════════════════════════════╝ 
-  ▸ ▣ Security            │                             Security updates fix known holes and rarely change how software 
-  ▸ ◈ Backups             │                             behaves. All updates also bring new versions.                   
-  ▸ ◷ Monitoring          │                             ╭─────────────────────────────────────────────────────────────╮ 
-  ▸ ▦ Software            │  Restart the host by itself │ no                                                        ▾ │ 
-  ▸ ◌ Network             │                             ╰─────────────────────────────────────────────────────────────╯ 
+        Profiles          │                             Security updates fix known holes and rarely change how software 
+  ▸ ▣ Security            │                             behaves. All updates also bring new versions.                   
+  ▸ ◈ Backups             │                             ╭─────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Restart the host by itself │ no                                                        ▾ │ 
+  ▸ ▦ Software            │                             ╰─────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

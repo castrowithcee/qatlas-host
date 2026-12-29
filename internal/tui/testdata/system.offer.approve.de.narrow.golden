@@ -7,7 +7,7 @@
   ◷  │  Zuerst wird das Profil zugewiesen, dann laufen die Änderungen          ▐
   ▦  │  nacheinander, jede mit eigenem Eintrag unter Host > Änderungen. Die    ▕
   ◌  │  erste, die scheitert, beendet den Lauf, und was vorher lief, bleibt.   ▕
-  ▤  │  Was nicht läuft, bleibt eine Abweichung unter Einstellungen > Profile. ▕
+  ▤  │  Was nicht läuft, bleibt eine Abweichung unter Host > Profile.          ▕
   ⚙  │                                                                         ▕
      │  Begründung: The new web hosts.                                         ▕
      │                                                                         ▕

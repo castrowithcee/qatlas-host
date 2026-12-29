@@ -11,14 +11,14 @@
         Updates           │      root       0      no                        no      unknown                            
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
-  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ Lock cleo and end its running processes first, which       ║                            
-  ▸ ◷ Monitoring          │ ║   cannot be undone. Delete the user cleo. The home and its   ║                            
-  ▸ ▦ Software            │ ║   files stay.                                                ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Runs with sudo. This cannot be undone.                       ║                            
-  ▸ ⚙ Settings            │ ║ Processes to end (1), first by logout, then with SIGTERM:    ║                            
-                          │ ║ 4711 sleep 600                                               ║                            
+        Profiles          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▣ Security            │ ║ ⚠ Lock cleo and end its running processes first, which       ║                            
+  ▸ ◈ Backups             │ ║   cannot be undone. Delete the user cleo. The home and its   ║                            
+  ▸ ◷ Monitoring          │ ║   files stay.                                                ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Runs with sudo. This cannot be undone.                       ║                            
+  ▸ ▤ Deployment          │ ║ Processes to end (1), first by logout, then with SIGTERM:    ║                            
+  ▸ ⚙ Settings            │ ║ 4711 sleep 600                                               ║                            
                           │ ║ $ usermod -L -e 1 cleo                                       ║                            
                           │ ║ $ [builtin] end-processes cleo                               ║                            
                           │ ║ $ userdel cleo                                               ║                            

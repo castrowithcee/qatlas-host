@@ -11,14 +11,14 @@
        [Updates]          │ ║ ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?      ║.                           
         Leitstellen       │ ║                                                              ║                            
         Dienste           │ ║ Nur diese Pakete werden aktualisiert, sonst nichts. Das kann ║                            
-  ▸ ▣ Sicherheit          │ ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║───────────                 
-  ▸ ◈ Backups             │>║ nicht erhalten, deshalb lässt es sich nicht rückgängig       ║                            
-  ▸ ◷ Überwachung         │ ║ machen. Programme, die aktualisiert werden, starten          ║                            
-  ▸ ▦ Software            │ ║ eventuell neu. Manche Updates wirken erst nach einem         ║se verteilt                 
-  ▸ ◌ Netzwerk            │ ║ Neustart des Hosts, das sagt diese Seite danach. Die Ausgabe ║                            
-  ▸ ▤ Deployment          │ ║ der Paketverwaltung erscheint hier, während sie läuft. Läuft ║                            
-  ▸ ⚙ Einstellungen       │ ║ gerade ein anderes Update, wartet sie bis zu 10 Minuten      ║                            
-                          │ ║ darauf.                                                      ║                            
+        Profile           │ ║ mehrere Minuten dauern, und die bisherigen Versionen bleiben ║───────────                 
+  ▸ ▣ Sicherheit          │>║ nicht erhalten, deshalb lässt es sich nicht rückgängig       ║                            
+  ▸ ◈ Backups             │ ║ machen. Programme, die aktualisiert werden, starten          ║                            
+  ▸ ◷ Überwachung         │ ║ eventuell neu. Manche Updates wirken erst nach einem         ║se verteilt                 
+  ▸ ▦ Software            │ ║ Neustart des Hosts, das sagt diese Seite danach. Die Ausgabe ║                            
+  ▸ ◌ Netzwerk            │ ║ der Paketverwaltung erscheint hier, während sie läuft. Läuft ║                            
+  ▸ ▤ Deployment          │ ║ gerade ein anderes Update, wartet sie bis zu 10 Minuten      ║                            
+  ▸ ⚙ Einstellungen       │ ║ darauf.                                                      ║                            
                           │ ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
                           │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            

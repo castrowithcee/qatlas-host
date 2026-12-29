@@ -11,14 +11,14 @@
         Updates           │  Remove from groups                                                                         
         Control stations  │  Set a new password                                                                         
         Services          │  Add an SSH key                                                                             
-  ▸ ▣ Security            │  Remove an SSH key                                                                          
-  ▸ ◈ Backups             │  Lock                                                                                       
-  ▸ ◷ Monitoring          │  Unlock                                                                                     
+        Profiles          │  Remove an SSH key                                                                          
+  ▸ ▣ Security            │  Lock                                                                                       
+  ▸ ◈ Backups             │  Unlock                                                                                     
+  ▸ ◷ Monitoring          │                                                                                             
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

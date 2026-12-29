@@ -11,14 +11,14 @@
        [Updates]          │ ║ Qatlas Host schreibt drei eigene Dateien. Dateien des       ▐║.                           
         Leitstellen       │ ║ Systems, etwa die Einstellungen des Pakets, bleiben         ▐║                            
         Dienste           │ ║ unverändert:                                                ▐║                            
-  ▸ ▣ Sicherheit          │ ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║───────────                 
-  ▸ ◈ Backups             │>║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
-  ▸ ◷ Überwachung         │ ║   f                                                         ▐║                            
-  ▸ ▦ Software            │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║se verteilt                 
-  ▸ ◌ Netzwerk            │ ║   onf                                                       ▐║                            
-  ▸ ▤ Deployment          │ ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▐║                            
-  ▸ ⚙ Einstellungen       │ ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▐║                            
-                          │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
+        Profile           │ ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▐║───────────                 
+  ▸ ▣ Sicherheit          │>║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▐║                            
+  ▸ ◈ Backups             │ ║   f                                                         ▐║                            
+  ▸ ◷ Überwachung         │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▐║se verteilt                 
+  ▸ ▦ Software            │ ║   onf                                                       ▐║                            
+  ▸ ◌ Netzwerk            │ ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▐║                            
+  ▸ ▤ Deployment          │ ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▐║                            
+  ▸ ⚙ Einstellungen       │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▐║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                  ▐║                            
                           │ ║   Dpkg::Options::=--force-confdef -o                        ▐║                            
                           │ ║   Dpkg::Options::=--force-confold install --no-upgrade --   ▐║                            

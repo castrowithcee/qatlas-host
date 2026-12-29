@@ -4,8 +4,8 @@
  [◎] │  Das Profil ist der Ebene Rolle zugewiesen. Angeglichen: 3, gescheitert:▐
   ▣  │  0, offen: 3.                                                           ▐
   ◈  │                                                                         ▐
-  ◷  │  Was gescheitert oder offen ist, bleibt eine Abweichung. Einstellungen >▐
-  ▦  │  Profile vergleicht den Host neu und bietet sie an.                     ▐
+  ◷  │  Was gescheitert oder offen ist, bleibt eine Abweichung. Host > Profile ▐
+  ▦  │  vergleicht den Host neu und bietet sie an.                             ▐
   ◌  │                                                                         ▐
   ▤  │  Änderung 1 von 5: updates, updates.auto-setup  angeglichen             ▐
   ⚙  │    Set up automatic updates.                                            ▐

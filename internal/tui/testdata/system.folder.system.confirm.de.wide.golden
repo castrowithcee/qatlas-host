@@ -11,14 +11,14 @@
         Updates           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Leitstellen       │                                                                                             
         Dienste           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ▣ Sicherheit          │ ║ ⚠ /etc/demo ändern: Besitzer cleo, Gruppe media. Der         ║                            
-  ▸ ◈ Backups             │ ║   Besitzer darf lesen und schreiben, die Gruppe lesen, alle  ║                            
-  ▸ ◷ Überwachung         │ ║   anderen nichts.                                            ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Das ist ein Systempfad: Falsche Besitzer oder Rechte können  ║                            
-  ▸ ▤ Deployment          │ ║ hier Dienste stoppen und Anmeldungen auf diesem Host         ║                            
-  ▸ ⚙ Einstellungen       │ ║ blockieren. Läuft mit sudo, steht im Journal und lässt sich  ║                            
-                          │ ║ rückgängig machen.                                           ║                            
+        Profile           │ ║ ⚠ /etc/demo ändern: Besitzer cleo, Gruppe media. Der         ║                            
+  ▸ ▣ Sicherheit          │ ║   Besitzer darf lesen und schreiben, die Gruppe lesen, alle  ║                            
+  ▸ ◈ Backups             │ ║   anderen nichts.                                            ║                            
+  ▸ ◷ Überwachung         │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Das ist ein Systempfad: Falsche Besitzer oder Rechte können  ║                            
+  ▸ ◌ Netzwerk            │ ║ hier Dienste stoppen und Anmeldungen auf diesem Host         ║                            
+  ▸ ▤ Deployment          │ ║ blockieren. Läuft mit sudo, steht im Journal und lässt sich  ║                            
+  ▸ ⚙ Einstellungen       │ ║ rückgängig machen.                                           ║                            
                           │ ║ $ chown -- cleo:media /etc/demo                              ║                            
                           │ ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
                           │ ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            

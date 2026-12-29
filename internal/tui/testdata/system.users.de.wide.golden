@@ -11,6 +11,7 @@
         Updates           │      root          0      nein                  nein    unbekannt                           
         Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
         Dienste           │      nobody        65534  nein                  nein    unbekannt                           
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Überwachung         │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

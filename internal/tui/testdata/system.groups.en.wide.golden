@@ -11,14 +11,14 @@
         Updates           │      backup-ops  1004                                                                       
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
-  ▸ ▣ Security            │      daemon      1      daemon                                                              
-  ▸ ◈ Backups             │      adm         4                                                                          
-  ▸ ◷ Monitoring          │      sudo        27     ada,ben                                                             
-  ▸ ▦ Software            │      users       100                                                                        
-  ▸ ◌ Network             │      qhost       998    ada                                                                 
-  ▸ ▤ Deployment          │      docker      999    ada                                                                 
-  ▸ ⚙ Settings            │      nogroup     65534  nobody                                                              
-                          │                                                                                             
+        Profiles          │      daemon      1      daemon                                                              
+  ▸ ▣ Security            │      adm         4                                                                          
+  ▸ ◈ Backups             │      sudo        27     ada,ben                                                             
+  ▸ ◷ Monitoring          │      users       100                                                                        
+  ▸ ▦ Software            │      qhost       998    ada                                                                 
+  ▸ ◌ Network             │      docker      999    ada                                                                 
+  ▸ ▤ Deployment          │      nogroup     65534  nobody                                                              
+  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -102,7 +102,10 @@ func contains(t *testing.T, m *Model, want ...string) {
 func TestSettingsAreaShowsItsPagesInTheSidebar(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, "go:settings")
-	contains(t, m, "General", "Schedule", "Host channels", "Storage", "Areas", "Profiles", "theme")
+	contains(t, m, "General", "Schedule", "Host channels", "Storage", "Areas", "theme")
+	if screen := m.render(); strings.Contains(screen, "Profiles") {
+		t.Fatalf("Settings still offers Profiles:\n%s", screen)
+	}
 	send(m, "tab:deployment/credentials")
 	contains(t, m, "Stacks", "Runs", "Containers", "Proposals", "Credentials", "Maintenance wind", "Notifications", "Webhooks", "Backups")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
@@ -117,8 +120,8 @@ func TestSettingsAreaShowsItsPagesInTheSidebar(t *testing.T) {
 		page settingsPage
 		want string
 	}{{"tab:platform/general", pageGeneral, "theme"}, {"next", pageSchedule, "Anchor"}, {"next", pageHostNotify, "ops-hook"},
-		{"next", pageStorage, "No store could be read"}, {"next", pageAreas, "Deployment"}, {"next", pageProfiles, "Layers"},
-		{"prev", pageAreas, "Deployment"}, {"prev", pageStorage, "No store could be read"}, {"prev", pageHostNotify, "ops-hook"},
+		{"next", pageStorage, "No store could be read"}, {"next", pageAreas, "Deployment"},
+		{"prev", pageStorage, "No store could be read"}, {"prev", pageHostNotify, "ops-hook"},
 		{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"next", pageWindow, "03:00"},
 		{"next", pageNotify, "ops-hook"}, {"next", pageHooks, "not set up"}, {"next", pageBackups, "before a run"},
 		{"next", pageLimits, "Stacks in total"}, {"prev", pageBackups, "before a run"}, {"prev", pageHooks, "not set up"}, {"prev", pageNotify, "ops-mail"}} {

@@ -11,14 +11,14 @@
         Updates           │      backup-ops  1004                                                                       
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
-  ▸ ▣ Security            │      daemon      1      daemon                                                              
-  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Add ben to the group docker.                               ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ Members of the group docker use Docker, which is practically ║                            
-  ▸ ▤ Deployment          │>║ root. Packages or services may depend on a system group of   ║                            
-  ▸ ⚙ Settings            │ ║ this change. Runs with sudo, goes into the journal and can   ║                            
-                          │ ║ be undone.                                                   ║                            
+        Profiles          │      daemon      1      daemon                                                              
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Add ben to the group docker.                               ║                            
+  ▸ ◷ Monitoring          │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Members of the group docker use Docker, which is practically ║                            
+  ▸ ◌ Network             │>║ root. Packages or services may depend on a system group of   ║                            
+  ▸ ▤ Deployment          │ ║ this change. Runs with sudo, goes into the journal and can   ║                            
+  ▸ ⚙ Settings            │ ║ be undone.                                                   ║                            
                           │ ║ $ gpasswd -a ben docker                                      ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [!yes, with sudo ] ║                            

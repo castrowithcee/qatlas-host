@@ -11,6 +11,7 @@
         Updates           │       Deleting the home cannot be undone.                                                   
         Control stations  │                                                                                             
         Services          │                                                                                             
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Monitoring          │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

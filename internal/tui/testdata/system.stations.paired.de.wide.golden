@@ -11,14 +11,14 @@
         Updates           │                                                                                             
        [Leitstellen]      │                                                                                             
         Dienste           │                                                                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ Gekoppelt mit 203.0.113.7, Port 22                           ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Der andere Host kennt diesen als Leitstelle office mit der   ║                            
-  ▸ ▤ Deployment          │ ║ Rolle read.                                                  ║                            
-  ▸ ⚙ Einstellungen       │ ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║                            
-                          │ ║ Dieser Host verwahrt keine Backup-Schlüssel des anderen      ║                            
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ Gekoppelt mit 203.0.113.7, Port 22                           ║                            
+  ▸ ◷ Überwachung         │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Der andere Host kennt diesen als Leitstelle office mit der   ║                            
+  ▸ ◌ Netzwerk            │ ║ Rolle read.                                                  ║                            
+  ▸ ▤ Deployment          │ ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║                            
+  ▸ ⚙ Einstellungen       │ ║ Dieser Host verwahrt keine Backup-Schlüssel des anderen      ║                            
                           │ ║ Hosts.                                                       ║                            
                           │ ║ Das Token gilt nicht mehr.                                   ║                            
                           │ ║                                                              ║                            

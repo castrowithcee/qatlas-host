@@ -11,6 +11,7 @@
 [90m        Updates           [m[90m│[m  [90m7[m     [34mrestart[m: unless-stopped                                                              
 [90m        Control stations  [m[90m│[m                                                                                             
 [90m        Services          [m[90m│[m                                                                                             
+[90m        Profiles          [m[90m│[m                                                                                             
   ▸ ▣ Security            [90m│[m                                                                                             
   ▸ ◈ Backups             [90m│[m                                                                                             
   ▸ ◷ Monitoring          [90m│[m                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Network             [90m│[m                                                                                             
   ▸ ▤ Deployment          [90m│[m                                                                                             
   ▸ ⚙ Settings            [90m│[m                                                                                             
-                          [90m│[m                                                                                             
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             
                           [90m│[m                                                                                             

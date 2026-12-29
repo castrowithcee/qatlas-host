@@ -11,14 +11,14 @@
         Updates           │  submitted  10-30 16:00                                                                     
         Control stations  │  expires    11-13 16:00                                                                     
         Services          │  state      open                                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  The change                                                                                 
-  ▸ ◷ Monitoring          │    Give cleo access to Docker (group docker).                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │    ⚠ The Docker right means full control over this host.                                    
-  ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Settings            │  Commands, as typed by hand                                                                 
-                          │    $ usermod -aG docker cleo                                                                
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │  The change                                                                                 
+  ▸ ◈ Backups             │    Give cleo access to Docker (group docker).                                               
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │    ⚠ The Docker right means full control over this host.                                    
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │  Commands, as typed by hand                                                                 
+  ▸ ⚙ Settings            │    $ usermod -aG docker cleo                                                                
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

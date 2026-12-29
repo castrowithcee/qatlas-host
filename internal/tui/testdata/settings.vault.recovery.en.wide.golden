@@ -14,7 +14,7 @@
        [Host channels]    │                                                                                             
         Storage           │                                                                                             
         Areas             │ ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
-        Profiles          │ ║ The vault is set up.                                         ║                            
+                          │ ║ The vault is set up.                                         ║                            
                           │ ║                                                              ║                            
                           │ ║ Recovery key: recovery-demo-key-0123456789                   ║                            
                           │ ║ It is shown only now. Keep it where the server does not hold ║                            

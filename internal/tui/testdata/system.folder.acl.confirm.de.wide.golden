@@ -11,14 +11,14 @@
         Updates           ││ Benutzer ben erhält lesen, schreiben, ausführen (rwx), die Stufe der Gruppe begrenzt das  │
         Leitstellen       ││ aber auf: lesen, ausführen (r-x)                                                          │
         Dienste           ││ Gruppe dev darf: lesen, ausführen (r-x)                                                   │
-  ▸ ▣ Sicherheit          ││╔═ Host ändern ════════════════════════════════════════════ × ═╗e:                         │
-  ▸ ◈ Backups             ││║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║                           │
-  ▸ ◷ Überwachung         ││║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║n Eintrag hier kann mehr   │
-  ▸ ▦ Software            ││║   Danach: nichts (---).                                      ║enfalls daran gebunden.    │
-  ▸ ◌ Netzwerk            │╰║                                                              ║───────────────────────────╯
-  ▸ ▤ Deployment          │ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║                            
-  ▸ ⚙ Einstellungen       │ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║                            
-                          │ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
+        Profile           ││╔═ Host ändern ════════════════════════════════════════════ × ═╗e:                         │
+  ▸ ▣ Sicherheit          ││║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║                           │
+  ▸ ◈ Backups             ││║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║n Eintrag hier kann mehr   │
+  ▸ ◷ Überwachung         ││║   Danach: nichts (---).                                      ║enfalls daran gebunden.    │
+  ▸ ▦ Software            │╰║                                                              ║───────────────────────────╯
+  ▸ ◌ Netzwerk            │ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║                            
+  ▸ ▤ Deployment          │ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║                            
+  ▸ ⚙ Einstellungen       │ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
                           │ ║ rückgängig machen.                                           ║                            
                           │ ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
                           │ ║   access:user:ben=---                                        ║                            

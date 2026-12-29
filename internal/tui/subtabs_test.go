@@ -20,14 +20,14 @@ func TestTheSidebarLeadsThroughEveryPageOfSettings(t *testing.T) {
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneSidebar)
-	for _, want := range []settingsPage{pageSchedule, pageHostNotify, pageStorage, pageAreas, pageProfiles} {
+	for _, want := range []settingsPage{pageSchedule, pageHostNotify, pageStorage, pageAreas} {
 		send(m, "next")
 		if m.set.page != want {
 			t.Fatalf("page %q, want %q", m.set.page, want)
 		}
 		wantZone(t, m, kittui.ZoneSidebar)
 	}
-	for _, want := range []settingsPage{pageAreas, pageStorage, pageHostNotify} {
+	for _, want := range []settingsPage{pageStorage, pageHostNotify} {
 		send(m, "prev")
 		if m.set.page != want {
 			t.Fatalf("page %q above, want %q", m.set.page, want)

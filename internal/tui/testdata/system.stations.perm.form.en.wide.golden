@@ -11,14 +11,14 @@
         Updates           │                                 ╚═════════════════════════════════════════════════════════╝ 
        [Control stations] │                                 Read it on the control station itself: station_key in the   
         Services          │                                 output of 'qhost control allowed'. Do not take it from this 
-  ▸ ▣ Security            │                                 host, whose stored key could have been swapped.             
-  ▸ ◈ Backups             │                                 ╭─────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Last day                       │ empty                                                   │ 
-  ▸ ▦ Software            │                                 ╰─────────────────────────────────────────────────────────╯ 
+        Profiles          │                                 host, whose stored key could have been swapped.             
+  ▸ ▣ Security            │                                 ╭─────────────────────────────────────────────────────────╮ 
+  ▸ ◈ Backups             │  Last day                       │ empty                                                   │ 
+  ▸ ◷ Monitoring          │                                 ╰─────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │                                                                                             
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

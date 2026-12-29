@@ -11,14 +11,14 @@
         Updates           │              ╰────────────────────────────────────────────────────────────────────────────╯ 
         Leitstellen       │              ╔════════════════════════════════════════════════════════════════════════════╗ 
         Dienste           │●> Entfernen  ║ >[x] cleo                                                    vorher: keine ║ 
-  ▸ ▣ Sicherheit          │              ╚════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◈ Backups             │              Leertaste wählt einen Benutzer, auch mehrere auf einmal.                       
+        Profile           │              ╚════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ▣ Sicherheit          │              Leertaste wählt einen Benutzer, auch mehrere auf einmal.                       
+  ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Überwachung         │                                                                                             
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

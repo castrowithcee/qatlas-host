@@ -12,11 +12,11 @@ import (
 
 // The sidebar shows the Overview, one area for each part of qhost that has a page, and the Settings. The screens of
 // the interface (Model.area) stand under them as pages: Stacks, Changes, Runs, Containers, Proposals and the
-// Settings pages of the deploy service instances under Deployment, the System pages under Host, but those of
-// monitorPages under Monitoring, and the other Settings pages under Settings. The Security screen has the pages
-// SSH and Firewall and the Backups screen the pages Targets and Regular backup, which are no screens
-// of their own. The Overview, Software, Network and Control are a screen and an area alike; the stack detail stands
-// under Deployment > Stacks with its pages as sections, whichever screen it was opened from.
+// Settings pages of the deploy service instances under Deployment, the System pages and the Settings pages of
+// hostPages under Host, but those of monitorPages under Monitoring, and the other Settings pages under Settings. The
+// Security screen has the pages SSH and Firewall and the Backups screen the pages Targets and Regular backup, which are
+// no screens of their own. The Overview, Software, Network and Control are a screen and an area alike; the stack detail
+// stands under Deployment > Stacks with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
 	areaDeployment kittui.AreaID = "deployment"
@@ -26,7 +26,7 @@ const (
 func areas() []kittui.Area {
 	return []kittui.Area{
 		{ID: areaOverview, Title: textAreaOverview, Tabs: overviewTabs()},
-		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs(false)},
+		{ID: areaHost, Title: textAreaHost, Tabs: hostTabs()},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
 		{ID: areaBackups, Title: textAreaBackups, Tabs: backupTabs()},
 		{ID: areaMonitoring, Title: textAreaMonitoring, Tabs: systemTabs(true)},
@@ -67,11 +67,24 @@ func deploymentTabs() []kittui.Tab {
 	return tabs
 }
 
-// platformTabs are the pages of Settings: the Settings pages that do not belong to Deployment.
+// hostPages are the Settings pages that stand under Host, after its System pages.
+var hostPages = []settingsPage{pageProfiles}
+
+func hostTabs() []kittui.Tab {
+	tabs := systemTabs(false)
+	for _, p := range settingsPages {
+		if slices.Contains(hostPages, p.page) {
+			tabs = append(tabs, kittui.Tab{ID: kittui.TabID(p.page), Title: p.title})
+		}
+	}
+	return tabs
+}
+
+// platformTabs are the pages of Settings: the Settings pages that belong neither to Deployment nor to Host.
 func platformTabs() []kittui.Tab {
 	var tabs []kittui.Tab
 	for _, p := range settingsPages {
-		if !slices.Contains(deployPages, p.page) {
+		if !slices.Contains(deployPages, p.page) && !slices.Contains(hostPages, p.page) {
 			tabs = append(tabs, kittui.Tab{ID: kittui.TabID(p.page), Title: p.title})
 		}
 	}
@@ -99,6 +112,9 @@ func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 		if slices.Contains(deployPages, m.set.page) {
 			return areaDeployment
 		}
+		if slices.Contains(hostPages, m.set.page) {
+			return areaHost
+		}
 		return areaPlatform
 	}
 	return areaDeployment
@@ -112,6 +128,9 @@ func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 			return areaInbox
 		}
 	case areaHost, areaMonitoring:
+		if slices.Contains(hostPages, settingsPage(tab)) {
+			return areaSettings
+		}
 		return areaSystem
 	case areaPlatform:
 		return areaSettings

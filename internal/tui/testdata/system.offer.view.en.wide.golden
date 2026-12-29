@@ -11,14 +11,14 @@
         Updates           │  submitted  10-30 09:00                                                                     
         Control stations  │  expires    11-13 09:00                                                                     
         Services          │  state      open                                                                            
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Proposed profile for the layer Role, word for word                                         
-  ▸ ◷ Monitoring          │    > format: 1                                                                              
-  ▸ ▦ Software            │    > # web hosts                                                                            
-  ▸ ◌ Network             │    > ssh:                                                                                   
-  ▸ ▤ Deployment          │    >   harden: true                                                                         
-  ▸ ⚙ Settings            │    >   port: 40222                                                                          
-                          │    > firewall:                                                                              
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │  Proposed profile for the layer Role, word for word                                         
+  ▸ ◈ Backups             │    > format: 1                                                                              
+  ▸ ◷ Monitoring          │    > # web hosts                                                                            
+  ▸ ▦ Software            │    > ssh:                                                                                   
+  ▸ ◌ Network             │    >   harden: true                                                                         
+  ▸ ▤ Deployment          │    >   port: 40222                                                                          
+  ▸ ⚙ Settings            │    > firewall:                                                                              
                           │    >   ports: []                                                                            
                           │    > updates:                                                                               
                           │    >   automatic: true                                                                      

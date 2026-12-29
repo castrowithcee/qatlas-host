@@ -11,14 +11,14 @@
         Updates           │      root       0      no                        no      unknown                            
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Delete the user cleo together with the home and the mail   ║                            
-  ▸ ◌ Network             │ ║   spool.                                                     ║                            
-  ▸ ▤ Deployment          │ ║                                                              ║                            
-  ▸ ⚙ Settings            │ ║ This cannot be undone: the home /home/cleo and the mail      ║                            
-                          │ ║ spool are deleted with all their files.                      ║                            
+  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ ⚠ Delete the user cleo together with the home and the mail   ║                            
+  ▸ ▦ Software            │ ║   spool.                                                     ║                            
+  ▸ ◌ Network             │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ This cannot be undone: the home /home/cleo and the mail      ║                            
+  ▸ ⚙ Settings            │ ║ spool are deleted with all their files.                      ║                            
                           │ ║ $ userdel -r cleo                                            ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [!yes, with sudo ] ║                            

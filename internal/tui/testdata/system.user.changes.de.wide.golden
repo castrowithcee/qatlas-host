@@ -11,14 +11,14 @@
         Updates           │  Aus Gruppen entfernen                                                                      
         Leitstellen       │  Neues Passwort setzen                                                                      
         Dienste           │  SSH-Schlüssel hinzufügen                                                                   
-  ▸ ▣ Sicherheit          │  SSH-Schlüssel entfernen                                                                    
-  ▸ ◈ Backups             │  Sperren                                                                                    
-  ▸ ◷ Überwachung         │  Entsperren                                                                                 
+        Profile           │  SSH-Schlüssel entfernen                                                                    
+  ▸ ▣ Sicherheit          │  Sperren                                                                                    
+  ▸ ◈ Backups             │  Entsperren                                                                                 
+  ▸ ◷ Überwachung         │                                                                                             
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

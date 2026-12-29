@@ -11,14 +11,14 @@
         Updates           │>     backup-ops  1004                                                                       
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
-  ▸ ▣ Security            │      daemon      1      daemon                                                              
-  ▸ ◈ Backups             │      adm         4                                                                          
-  ▸ ◷ Monitoring          │      sudo        27     ada,ben                                                             
-  ▸ ▦ Software            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◌ Network             │ ║ ⚠ Delete the group backup-ops.                               ║                            
-  ▸ ▤ Deployment          │ ║                                                              ║                            
-  ▸ ⚙ Settings            │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
-                          │ ║ $ groupdel backup-ops                                        ║                            
+        Profiles          │      daemon      1      daemon                                                              
+  ▸ ▣ Security            │      adm         4                                                                          
+  ▸ ◈ Backups             │      sudo        27     ada,ben                                                             
+  ▸ ◷ Monitoring          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ▦ Software            │ ║ ⚠ Delete the group backup-ops.                               ║                            
+  ▸ ◌ Network             │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+  ▸ ⚙ Settings            │ ║ $ groupdel backup-ops                                        ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [!yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            

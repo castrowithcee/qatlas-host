@@ -11,14 +11,14 @@
         Updates           │                                                                                             
        [Leitstellen]      │  BERECHTIGUNG                        ZUSTAND              BIS                               
         Dienste           │  ──────────────────────────────────────────────────────────────────                         
-  ▸ ▣ Sicherheit          │  profiles                            aus                  -                                 
-  ▸ ◈ Backups             │  recipes                             aus                  -                                 
-  ▸ ◷ Überwachung         │  services                            aus                  -                                 
-  ▸ ▦ Software            │  stacks                              aus                  -                                 
-  ▸ ◌ Netzwerk            │  updates                             aus                  -                                 
-  ▸ ▤ Deployment          │  Zugang                              nie                  -                                 
-  ▸ ⚙ Einstellungen       │  shop: Stack neu starten (system)    an                   ohne Ende                         
-                          │  wiki: Stack aktualisieren (system)  Schlüssel getauscht  ohne Ende                         
+        Profile           │  profiles                            aus                  -                                 
+  ▸ ▣ Sicherheit          │  recipes                             aus                  -                                 
+  ▸ ◈ Backups             │  services                            aus                  -                                 
+  ▸ ◷ Überwachung         │  stacks                              aus                  -                                 
+  ▸ ▦ Software            │  updates                             aus                  -                                 
+  ▸ ◌ Netzwerk            │  Zugang                              nie                  -                                 
+  ▸ ▤ Deployment          │  shop: Stack neu starten (system)    an                   ohne Ende                         
+  ▸ ⚙ Einstellungen       │  wiki: Stack aktualisieren (system)  Schlüssel getauscht  ohne Ende                         
                           │  gone: Updates prüfen (system)       Stack fehlt          ohne Ende                         
                           │> alle Stacks von rootless:demo       aus                  -                                 
                           │                                                                                             

@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Control stations  │                                                                                             
         Services          │                                                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │ ╔═ Run free commands ══════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Run the 3 commands of proposal h-0005 as root?             ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ The submitter wrote them and nothing checks them. They run   ║                            
-  ▸ ▤ Deployment          │ ║ one after the other, the run stops at the first one that     ║                            
-  ▸ ⚙ Settings            │ ║ fails, and nothing can be undone. Runs with sudo.            ║                            
-                          │ ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║                            
+        Profiles          │                                                                                             
+  ▸ ▣ Security            │ ╔═ Run free commands ══════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Run the 3 commands of proposal h-0005 as root?             ║                            
+  ▸ ◷ Monitoring          │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ The submitter wrote them and nothing checks them. They run   ║                            
+  ▸ ◌ Network             │ ║ one after the other, the run stops at the first one that     ║                            
+  ▸ ▤ Deployment          │ ║ fails, and nothing can be undone. Runs with sudo.            ║                            
+  ▸ ⚙ Settings            │ ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║                            
                           │ ║   --confirm --output json                                    ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [!yes, with sudo ] ║                            

@@ -11,14 +11,14 @@
         Updates           │        keine Ausgabe                                                                        
         Leitstellen       │                                                                                             
         Dienste           │     2. echo cleanup done                                                                    
-  ▸ ▣ Sicherheit          │        Exit-Code 3                                                                          
-  ▸ ◈ Backups             │        cleanup failed: demo-cache busy                                                      
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │     3. rm -f /var/tmp/demo-cache.tmp                                                        
-  ▸ ◌ Netzwerk            │        lief nicht                                                                           
+        Profile           │        Exit-Code 3                                                                          
+  ▸ ▣ Sicherheit          │        cleanup failed: demo-cache busy                                                      
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ▦ Software            │        lief nicht                                                                           
+  ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

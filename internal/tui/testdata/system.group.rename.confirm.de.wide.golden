@@ -11,14 +11,14 @@
         Updates           │      backup-ops   1004                                                                      
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
-  ▸ ▣ Sicherheit          │      daemon       1      daemon                                                             
-  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ Die Gruppe media in studio umbenennen.                     ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Netzwerk            │ ║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║                            
-  ▸ ▤ Deployment          │ ║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║                            
-  ▸ ⚙ Einstellungen       │ ║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║                            
-                          │ ║ Journal und lässt sich rückgängig machen.                    ║                            
+        Profile           │      daemon       1      daemon                                                             
+  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Die Gruppe media in studio umbenennen.                     ║                            
+  ▸ ◷ Überwachung         │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║                            
+  ▸ ◌ Netzwerk            │ ║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║                            
+  ▸ ▤ Deployment          │ ║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║                            
+  ▸ ⚙ Einstellungen       │ ║ Journal und lässt sich rückgängig machen.                    ║                            
                           │ ║ $ groupmod -n studio media                                   ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            

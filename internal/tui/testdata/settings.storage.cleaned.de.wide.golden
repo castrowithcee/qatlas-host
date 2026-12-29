@@ -14,7 +14,7 @@
         Host-Kanäle       │                                                                                             
        [Speicher]         │                                                                                             
         Bereiche          │ ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗                            
-        Profile           │ ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║                            
+                          │ ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║                            
                           │ ║                                                              ║                            
                           │ ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║                            
                           │ ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║                            

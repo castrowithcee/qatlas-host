@@ -11,14 +11,14 @@
         Updates           │      root       0      no                        no      unknown                            
         Control stations  │      daemon     1      no                        no      unknown                            
         Services          │      nobody     65534  no                        no      unknown                            
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Make cleo an administrator with access to Qatlas Host.     ║                            
-  ▸ ◌ Network             │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Admin and Docker rights allow practically everything on this ║                            
-  ▸ ⚙ Settings            │ ║ host. Runs with sudo, goes into the journal and can be       ║                            
-                          │ ║ undone.                                                      ║                            
+  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ ⚠ Make cleo an administrator with access to Qatlas Host.     ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Admin and Docker rights allow practically everything on this ║                            
+  ▸ ▤ Deployment          │ ║ host. Runs with sudo, goes into the journal and can be       ║                            
+  ▸ ⚙ Settings            │ ║ undone.                                                      ║                            
                           │ ║ $ usermod -aG sudo,qhost cleo                                ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            

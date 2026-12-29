@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Control stations  │                                                                                             
         Services          │                                                                                             
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ Not undone: Delete the user ben together with its home and   ║                            
-  ▸ ◌ Network             │ ║ mail spool.                                                  ║                            
-  ▸ ▤ Deployment          │ ║                                                              ║                            
-  ▸ ⚙ Settings            │ ║ This change cannot be undone, as a deleted home or an undo   ║                            
-                          │ ║ itself.                                                      ║                            
+  ▸ ◈ Backups             │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ Not undone: Delete the user ben together with its home and   ║                            
+  ▸ ▦ Software            │ ║ mail spool.                                                  ║                            
+  ▸ ◌ Network             │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ This change cannot be undone, as a deleted home or an undo   ║                            
+  ▸ ⚙ Settings            │ ║ itself.                                                      ║                            
                           │ ║                                                              ║                            
                           │ ║                                                    > close < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            

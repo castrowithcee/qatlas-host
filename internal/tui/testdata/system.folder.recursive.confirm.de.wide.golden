@@ -11,14 +11,14 @@
         Updates           │                                                                                             
         Leitstellen       │                                                                                             
         Dienste           │                                                                                             
-  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◈ Backups             │ ║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║                            
-  ▸ ◷ Überwachung         │ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║                            
-  ▸ ▦ Software            │ ║   Gruppe lesen, alle anderen nichts.                         ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║                            
-  ▸ ⚙ Einstellungen       │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-                          │ ║ machen.                                                      ║                            
+        Profile           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ▣ Sicherheit          │ ║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║                            
+  ▸ ◈ Backups             │ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║                            
+  ▸ ◷ Überwachung         │ ║   Gruppe lesen, alle anderen nichts.                         ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║                            
+  ▸ ▤ Deployment          │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+  ▸ ⚙ Einstellungen       │ ║ machen.                                                      ║                            
                           │ ║ $ chown -R -h -- cleo:media /srv/media                       ║                            
                           │ ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║                            
                           │ ║ $ [builtin] folder-acl-group /srv/media recursive            ║                            

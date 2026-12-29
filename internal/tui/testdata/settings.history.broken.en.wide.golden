@@ -15,7 +15,7 @@
         Host channels     │                 ╭─────────────────────────────────────────────────────────────────────────╮ 
         Storage           │   Usage history │ the settings file /var/lib/qhost/usage-history.json of the usage        │ 
         Areas             │                 │ history cannot be used (invalid). Fix or remove the file; until then    │ 
-        Profiles          │                 │ the host service runs without a history (the settings file cannot be    │ 
+                          │                 │ the host service runs without a history (the settings file cannot be    │ 
                           │                 │ used, so there is no history and no change here)                        │ 
                           │                 ╰─────────────────────────────────────────────────────────────────────────╯ 
                           │                                                                                             

@@ -11,14 +11,14 @@
         Updates           │  stacks        aus      -                                                                   
        [Leitstellen]      │  updates       aus      -                                                                   
         Dienste           │  Zugang        nie      -                                                                   
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │    Ein Profil zuweisen und Updates, Rezepte und Bereiche mit root-Rechten ohne Freigabe     
-  ▸ ◷ Überwachung         │    daran angleichen, auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.              
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │  Ohne Freigabe ausgeführt                                                                   
-  ▸ ▤ Deployment          │    2026-10-27 08:15  service.restart  erledigt                                              
-  ▸ ⚙ Einstellungen       │    2026-10-26 08:15  service.restart  unklar                                                
-                          │                                                                                             
+        Profile           │                                                                                             
+  ▸ ▣ Sicherheit          │    Ein Profil zuweisen und Updates, Rezepte und Bereiche mit root-Rechten ohne Freigabe     
+  ▸ ◈ Backups             │    daran angleichen, auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.              
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │  Ohne Freigabe ausgeführt                                                                   
+  ▸ ◌ Netzwerk            │    2026-10-27 08:15  service.restart  erledigt                                              
+  ▸ ▤ Deployment          │    2026-10-26 08:15  service.restart  unklar                                                
+  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

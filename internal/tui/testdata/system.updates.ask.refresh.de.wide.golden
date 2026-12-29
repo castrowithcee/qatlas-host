@@ -11,14 +11,14 @@
        [Updates]          │  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                           
         Leitstellen       │                                                                                             
         Dienste           │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
-  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗───────────                 
-  ▸ ◈ Backups             │>║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
-  ▸ ◷ Überwachung         │ ║                                                              ║                            
-  ▸ ▦ Software            │ ║ Die Paketverwaltung fragt die Paketquellen über das          ║se verteilt                 
-  ▸ ◌ Netzwerk            │ ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
-  ▸ ▤ Deployment          │ ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
-  ▸ ⚙ Einstellungen       │ ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
-                          │ ║ Minuten darauf.                                              ║                            
+        Profile           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗───────────                 
+  ▸ ▣ Sicherheit          │>║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
+  ▸ ◈ Backups             │ ║                                                              ║                            
+  ▸ ◷ Überwachung         │ ║ Die Paketverwaltung fragt die Paketquellen über das          ║se verteilt                 
+  ▸ ▦ Software            │ ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
+  ▸ ◌ Netzwerk            │ ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
+  ▸ ▤ Deployment          │ ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
+  ▸ ⚙ Einstellungen       │ ║ Minuten darauf.                                              ║                            
                           │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
                           │ ║                                                              ║                            

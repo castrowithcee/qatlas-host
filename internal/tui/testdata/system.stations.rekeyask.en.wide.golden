@@ -11,14 +11,14 @@
         Updates           │ ║   coupled host?                                              ║                            
        [Control stations] │ ║                                                              ║                            
         Services          │ ║ This host makes a new key and saves it first, keeping the    ║                            
-  ▸ ▣ Security            │ ║ old one. Then it logs in to each coupled host with the old   ║                            
-  ▸ ◈ Backups             │ ║ key over the usual connection, checks the host key against   ║                            
-  ▸ ◷ Monitoring          │ ║ the pairing and sends the public half of the new key,        ║                            
-  ▸ ▦ Software            │ ║ nothing else. The host replaces the old key with the new one ║                            
-  ▸ ◌ Network             │ ║ in the line of this station, and this host confirms it by    ║                            
-  ▸ ▤ Deployment          │ ║ logging in with the new key. A host that cannot be reached   ║                            
-  ▸ ⚙ Settings            │ ║ keeps the old key, which still works there, until it is      ║                            
-                          │ ║ moved at its next contact while the purpose area control is  ║                            
+        Profiles          │ ║ old one. Then it logs in to each coupled host with the old   ║                            
+  ▸ ▣ Security            │ ║ key over the usual connection, checks the host key against   ║                            
+  ▸ ◈ Backups             │ ║ the pairing and sends the public half of the new key,        ║                            
+  ▸ ◷ Monitoring          │ ║ nothing else. The host replaces the old key with the new one ║                            
+  ▸ ▦ Software            │ ║ in the line of this station, and this host confirms it by    ║                            
+  ▸ ◌ Network             │ ║ logging in with the new key. A host that cannot be reached   ║                            
+  ▸ ▤ Deployment          │ ║ keeps the old key, which still works there, until it is      ║                            
+  ▸ ⚙ Settings            │ ║ moved at its next contact while the purpose area control is  ║                            
                           │ ║ on, or by the next replacement. No new token is needed. This ║                            
                           │ ║ can take several minutes if a host hangs.                    ║                            
                           │ ║ If the key is lost or may be in other hands, replacing it    ║                            

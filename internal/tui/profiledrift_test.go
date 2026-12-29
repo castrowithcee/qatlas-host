@@ -106,7 +106,7 @@ func TestOverviewNamesADifferenceFromTheProfilesAndOpensThePage(t *testing.T) {
 	i := slices.IndexFunc(m.ov.items, func(it ovItem) bool { return it.key == profileKey })
 	m.ov.pick(i)
 	m.overviewOpen()
-	if m.area != areaSettings || m.set.page != pageProfiles {
+	if m.area != areaSettings || m.tabArea() != areaHost || m.set.page != pageProfiles {
 		t.Fatalf("opened %s/%s", m.area, m.set.page)
 	}
 }

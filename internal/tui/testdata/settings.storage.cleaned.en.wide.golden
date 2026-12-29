@@ -14,7 +14,7 @@
         Host channels     │                                                                                             
        [Storage]          │                                                                                             
         Areas             │ ╔═ Done ═══════════════════════════════════════════════════ × ═╗                            
-        Profiles          │ ║ Cleaned up. 1.0 KiB given back.                              ║                            
+                          │ ║ Cleaned up. 1.0 KiB given back.                              ║                            
                           │ ║                                                              ║                            
                           │ ║ Host, Usage history: freed 0 B, the file was not compacted   ║                            
                           │ ║ because there is too little free space (the folder has 1.0M  ║                            

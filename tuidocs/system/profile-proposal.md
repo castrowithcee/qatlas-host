@@ -33,7 +33,7 @@ If the proposal, a profile of this host or a change is not what you saw, nothing
 
 The sheet says for each change whether it was matched, failed or stays open, with the entry of the journal that takes it back. A change with a time limit names the command that confirms it from a new login.
 
-- {choose} opens Settings > Profiles, which compares the host again and offers what is left.
+- {choose} opens Host > Profiles, which compares the host again and offers what is left.
 - {no}, {back} and {enter} close the sheet.
 
 The control station learns only how many changes were matched and how many differences are open.

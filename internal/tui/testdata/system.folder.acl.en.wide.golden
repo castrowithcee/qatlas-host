@@ -11,14 +11,14 @@
         Updates           ││ User ben is given read, write, execute (rwx), but the group level limits this to: read,   │
         Control stations  ││ execute (r-x)                                                                             │
         Services          ││ Group dev may: read, execute (r-x)                                                        │
-  ▸ ▣ Security            ││ New files and folders inside get these extra rights:                                      │
-  ▸ ◈ Backups             ││ User ada may: read, execute (r-x)                                                         │
-  ▸ ◷ Monitoring          ││ With an ACL, the group level above is the upper limit: no entry here can grant more than  │
-  ▸ ▦ Software            ││ the group level, and the group itself is held to it too.                                  │
-  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Profiles          ││ New files and folders inside get these extra rights:                                      │
+  ▸ ▣ Security            ││ User ada may: read, execute (r-x)                                                         │
+  ▸ ◈ Backups             ││ With an ACL, the group level above is the upper limit: no entry here can grant more than  │
+  ▸ ◷ Monitoring          ││ the group level, and the group itself is held to it too.                                  │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

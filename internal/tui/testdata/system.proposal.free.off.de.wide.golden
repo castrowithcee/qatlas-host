@@ -11,14 +11,14 @@
         Updates           │  läuft ab     11-13 18:00                                                                   
         Leitstellen       │  Zustand      offen                                                                         
         Dienste           │                                                                                             
-  ▸ ▣ Sicherheit          │  Begründung des Einreichers, wie geschrieben                                                
-  ▸ ◈ Backups             │    > Restart the demo app after the config change.                                          
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │  Befehle des Einreichers, wie geschrieben                                                   
-  ▸ ◌ Netzwerk            │     1. systemctl restart demo-app.service                                                   
-  ▸ ▤ Deployment          │     2. echo cleanup done                                                                    
-  ▸ ⚙ Einstellungen       │     3. rm -f /var/tmp/demo-cache.tmp                                                        
-                          │                                                                                             
+        Profile           │  Begründung des Einreichers, wie geschrieben                                                
+  ▸ ▣ Sicherheit          │    > Restart the demo app after the config change.                                          
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Befehle des Einreichers, wie geschrieben                                                   
+  ▸ ▦ Software            │     1. systemctl restart demo-app.service                                                   
+  ▸ ◌ Netzwerk            │     2. echo cleanup done                                                                    
+  ▸ ▤ Deployment          │     3. rm -f /var/tmp/demo-cache.tmp                                                        
+  ▸ ⚙ Einstellungen       │                                                                                             
                           │  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen > Host ein.            
                           │                                                                                             
                           │                                                                                             

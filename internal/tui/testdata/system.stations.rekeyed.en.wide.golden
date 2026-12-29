@@ -11,14 +11,14 @@
         Updates           │ ║ The new key is on 1 of 3 coupled hosts.                      ║                            
        [Control stations] │ ║                                                              ║                            
         Services          │ ║ 2 hosts still accept only the older key, which this host     ║                            
-  ▸ ▣ Security            │ ║ keeps for them:                                              ║                            
-  ▸ ◈ Backups             │ ║                                                              ║                            
-  ▸ ◷ Monitoring          │ ║ db.example.org:2222 (station office): No connection to the   ║                            
-  ▸ ▦ Software            │ ║ host.                                                        ║                            
-  ▸ ◌ Network             │ ║ Next step: It is moved at its next contact while the purpose ║                            
-  ▸ ▤ Deployment          │ ║ area control is on, or by the next replacement of the key.   ║                            
-  ▸ ⚙ Settings            │ ║                                                              ║                            
-                          │ ║ old.example.org (station office): The host refused the swap. ║                            
+        Profiles          │ ║ keeps for them:                                              ║                            
+  ▸ ▣ Security            │ ║                                                              ║                            
+  ▸ ◈ Backups             │ ║ db.example.org:2222 (station office): No connection to the   ║                            
+  ▸ ◷ Monitoring          │ ║ host.                                                        ║                            
+  ▸ ▦ Software            │ ║ Next step: It is moved at its next contact while the purpose ║                            
+  ▸ ◌ Network             │ ║ area control is on, or by the next replacement of the key.   ║                            
+  ▸ ▤ Deployment          │ ║                                                              ║                            
+  ▸ ⚙ Settings            │ ║ old.example.org (station office): The host refused the swap. ║                            
                           │ ║ Next step: The key file there holds the line of this station ║                            
                           │ ║ more than once or in another form. An administrator of that  ║                            
                           │ ║ host removes the station, then you pair again with a new     ║                            

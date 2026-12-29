@@ -11,6 +11,7 @@
         Updates           │  vault-demo/                        2026-11-02 09:00  rwx------  root                       
         Control stations  │                                                                                             
         Services          │                                                                                             
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Monitoring          │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

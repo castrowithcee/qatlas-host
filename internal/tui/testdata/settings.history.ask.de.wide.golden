@@ -15,7 +15,7 @@
         Host-Kanäle       │ ║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║──────────────────────────╯ 
         Speicher          │ ║                                                              ║──────────────────────────╮ 
         Bereiche          │ ║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║                          │ 
-        Profile           │ ║ schreibt er nicht mehr, und vorhandene Daten werden          ║──────────────────────────╯ 
+                          │ ║ schreibt er nicht mehr, und vorhandene Daten werden          ║──────────────────────────╯ 
                           │ ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║──────────────────────────╮ 
                           │ ║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║                          │ 
                           │ ║ Stunde. Das läuft mit sudo.                                  ║──────────────────────────╯ 

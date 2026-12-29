@@ -11,14 +11,14 @@
         Updates           │      backup-ops  1004                                                                       
         Control stations  │  ▾ ■ System groups (8)                                                                      
         Services          │      root        0      root                                                                
-  ▸ ▣ Security            │      daemon      1      daemon                                                              
-  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Monitoring          │ ║ ⚠ Rename the group media to studio.                          ║                            
-  ▸ ▦ Software            │ ║                                                              ║                            
-  ▸ ◌ Network             │ ║ Configurations such as sudoers address a group by its name   ║                            
-  ▸ ▤ Deployment          │ ║ and keep the old one. They stop working until they are       ║                            
-  ▸ ⚙ Settings            │ ║ changed too. Runs with sudo, goes into the journal and can   ║                            
-                          │ ║ be undone.                                                   ║                            
+        Profiles          │      daemon      1      daemon                                                              
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Rename the group media to studio.                          ║                            
+  ▸ ◷ Monitoring          │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Configurations such as sudoers address a group by its name   ║                            
+  ▸ ◌ Network             │ ║ and keep the old one. They stop working until they are       ║                            
+  ▸ ▤ Deployment          │ ║ changed too. Runs with sudo, goes into the journal and can   ║                            
+  ▸ ⚙ Settings            │ ║ be undone.                                                   ║                            
                           │ ║ $ groupmod -n studio media                                   ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [!yes, with sudo ] ║                            

@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the Profiles page of the Settings area.
+// The texts of the Profiles page of the Host area.
 const (
 	textPageProfiles          kittui.TextID = "page.profiles"
 	textLayerBase             kittui.TextID = "profile.layer.base"

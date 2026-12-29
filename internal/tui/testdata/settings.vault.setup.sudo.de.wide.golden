@@ -14,7 +14,7 @@
        [Host-Kanäle]      │                             ╭─────────────────────────────────────────────────────────────╮ 
         Speicher          │ ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗                        ▾ │ 
         Bereiche          │ ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║──────────────────────────╯ 
-        Profile           │ ║                                                              ║                            
+                          │ ║                                                              ║                            
                           │ ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║                            
                           │ ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║                            
                           │ ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║                            

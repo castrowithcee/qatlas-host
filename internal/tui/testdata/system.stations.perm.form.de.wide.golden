@@ -11,14 +11,14 @@
         Updates           │  Schlüssels                     ║                                                         ║ 
        [Leitstellen]      │                                 ╚═════════════════════════════════════════════════════════╝ 
         Dienste           │                                 Lies ihn auf der Leitstelle selbst ab: station_key in der   
-  ▸ ▣ Sicherheit          │                                 Ausgabe von 'qhost control allowed'. Nimm ihn nicht von     
-  ▸ ◈ Backups             │                                 diesem Host, dessen hinterlegter Schlüssel getauscht sein   
-  ▸ ◷ Überwachung         │                                 könnte.                                                     
-  ▸ ▦ Software            │                                 ╭─────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Netzwerk            │  Letzter Tag                    │ leer                                                    │ 
-  ▸ ▤ Deployment          │                                 ╰─────────────────────────────────────────────────────────╯ 
+        Profile           │                                 Ausgabe von 'qhost control allowed'. Nimm ihn nicht von     
+  ▸ ▣ Sicherheit          │                                 diesem Host, dessen hinterlegter Schlüssel getauscht sein   
+  ▸ ◈ Backups             │                                 könnte.                                                     
+  ▸ ◷ Überwachung         │                                 ╭─────────────────────────────────────────────────────────╮ 
+  ▸ ▦ Software            │  Letzter Tag                    │ leer                                                    │ 
+  ▸ ◌ Netzwerk            │                                 ╰─────────────────────────────────────────────────────────╯ 
+  ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

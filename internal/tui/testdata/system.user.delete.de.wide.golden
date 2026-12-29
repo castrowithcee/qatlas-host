@@ -11,6 +11,7 @@
         Updates           │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
         Leitstellen       │       Das Löschen des Homes lässt sich nicht rückgängig machen.                             
         Dienste           │                                                                                             
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Überwachung         │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

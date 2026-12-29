@@ -11,14 +11,14 @@
         Updates           │      backup-ops   1004                                                                      
         Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
         Dienste           │      root         0      root                                                               
-  ▸ ▣ Sicherheit          │      daemon       1      daemon                                                             
-  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ◷ Überwachung         │ ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
-  ▸ ▦ Software            │ ║   media entfernen.                                           ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-  ▸ ⚙ Einstellungen       │ ║ machen.                                                      ║                            
-                          │ ║ $ gpasswd -a ada media                                       ║                            
+        Profile           │      daemon       1      daemon                                                             
+  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
+  ▸ ◷ Überwachung         │ ║   media entfernen.                                           ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+  ▸ ▤ Deployment          │ ║ machen.                                                      ║                            
+  ▸ ⚙ Einstellungen       │ ║ $ gpasswd -a ada media                                       ║                            
                           │ ║ $ gpasswd -a ben media                                       ║                            
                           │ ║ $ gpasswd -d cleo media                                      ║                            
                           │ ║                                                              ║                            

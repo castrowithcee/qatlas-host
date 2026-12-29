@@ -11,6 +11,7 @@
         Updates           │                   keep them open, or end all processes of the user after the lock: ending   
         Control stations  │                   cannot be undone                                                          
         Services          │                                                                                             
+        Profiles          │                                                                                             
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Monitoring          │                                                                                             
@@ -18,7 +19,6 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             

@@ -11,14 +11,14 @@
         Updates           │      root          0      nein                  nein    unbekannt                           
         Leitstellen       │      daemon        1      nein                  nein    unbekannt                           
         Dienste           │      nobody        65534  nein                  nein    unbekannt                           
+        Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║                            
-  ▸ ◌ Netzwerk            │ ║                                                              ║                            
-  ▸ ▤ Deployment          │ ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
-  ▸ ⚙ Einstellungen       │ ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            
-                          │ ║ rückgängig machen.                                           ║                            
+  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
+  ▸ ▤ Deployment          │ ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║                            
+  ▸ ⚙ Einstellungen       │ ║ rückgängig machen.                                           ║                            
                           │ ║ $ usermod -aG sudo,qhost cleo                                ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            

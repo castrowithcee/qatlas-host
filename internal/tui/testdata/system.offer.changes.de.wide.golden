@@ -11,14 +11,14 @@
         Updates           │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                      ▕
         Leitstellen       │      Create the user demo-user.                                                            ▕
         Dienste           │      SSH-Schlüssel von demo-user: ssh-ed25519 demo@example.test                            ▕
-  ▸ ▣ Sicherheit          │      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                                    ▕
-  ▸ ◈ Backups             │      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ein.               ▕
-  ▸ ◷ Überwachung         │      $ useradd demo-user                                                                   ▕
-  ▸ ▦ Software            │                                                                                            ▕
-  ▸ ◌ Netzwerk            │    [x] Änderung 3 von 5: firewall, firewall.close                                          ▕
-  ▸ ▤ Deployment          │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                      ▕
-  ▸ ⚙ Einstellungen       │      Close port 8080/tcp.                                                                  ▕
-                          │      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.                           ▐
+        Profile           │      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                                    ▕
+  ▸ ▣ Sicherheit          │      Das Startpasswort dieses Administrators gibst du nach diesem Blatt ein.               ▕
+  ▸ ◈ Backups             │      $ useradd demo-user                                                                   ▕
+  ▸ ◷ Überwachung         │                                                                                            ▕
+  ▸ ▦ Software            │    [x] Änderung 3 von 5: firewall, firewall.close                                          ▕
+  ▸ ◌ Netzwerk            │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                      ▕
+  ▸ ▤ Deployment          │      Close port 8080/tcp.                                                                  ▐
+  ▸ ⚙ Einstellungen       │      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.                           ▐
                           │      Begründung in der Firewall: old app                                                   ▐
                           │      Darauf lauscht: demo-web                                                              ▐
                           │      $ ufw delete allow 8080/tcp                                                           ▐
