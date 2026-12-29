@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▸ ◎ Host                │  Add a stack folder                                                                         
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> Engine ║ rootless:alice (2 containers of the folder run here)                          ▾ ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │         preselected is the engine where containers of the folder run. The folder is         
-  ▾ ▤ Deployment          │         inspected again for another one                                                     
+  ▸ ◈ Backups             │Engine                                                                                       
+  ▸ ◷ Monitoring          │ rootless:alice (2 containers of the folder run here)                                     ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network             │preselected is the engine where containers of the folder run. The folder is inspected again  
+  ▾ ▤ Deployment          │for another one                                                                              
        [Stacks]           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

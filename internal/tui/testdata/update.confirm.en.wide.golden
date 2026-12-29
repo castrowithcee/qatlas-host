@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◉ Overview            │ cancel  yes, do it                                                            actions  help 
   ▸ ◎ Host                │  ⚠ Update demo-stack?                                                                       
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Each stack is backed up, committed and deployed step by step, one stack after another. A   
@@ -42,6 +42,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

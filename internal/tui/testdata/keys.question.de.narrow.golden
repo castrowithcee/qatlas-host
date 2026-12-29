@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
+  ◉  │ abbrechen                        Aktionen  Hilfe 
   ◎  │  ⚠ Update von demo-stack ausführen?              
   ▣  │                                                  
   ◈  │  Jeder Stack wird gesichert, per Commit geändert 
@@ -8,31 +8,31 @@
   ▦  │  nach dem anderen. Ein fehlgeschlagener Schritt  
   ◌  │  wird zurückgerollt. Die gezeigten Versionen     
  [▤] │  stammen aus der letzten Prüfung, der Dienst     
+  ⚙  │  fragt die Registries erneut ab.                 
   ╔═ Aktionen ═══════════════════════════════════ × ═╗  
-  ║ / suchen…                                        ║  
+  ║  _Suchen…                                        ║  
+  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
   ║                                                  ║  
   ║ Dieser Bildschirm                                ║  
-  ║ > n/esc   abbrechen                              ║  
-  ║ >         Lehnt die Frage ab.                    ║  
-  ║   enter   Öffnen oder bestä…                     ║  
-  ║           Gibt die vorgewählte Antwort auf die   ║  
-  ║           Frage.                                 ║  
-  ║   y       ja, ausführen                          ║  
-  ║           Bestätigt die Frage.                   ║  
+  ║ > abbrechen                                n/esc ║  
+  ║ > Lehnt die Frage ab.                            ║  
+  ║   Öffnen oder bestätigen                   enter ║  
+  ║   Gibt die vorgewählte Antwort auf die Frage.    ║  
+  ║   ja, ausführen                                y ║  
+  ║   Bestätigt die Frage.                           ║  
   ║                                                  ║  
   ║ Überall                                          ║  
-  ║   ?/F9    Hilfe                                  ║  
-  ║           Öffnet die Hilfe mit Themen und den    ║  
-  ║           Tasten dieses Bildschirms.             ║  
-  ║   ctrl+c  Beenden                                ║  
-  ║           Beendet das Programm sofort, ohne      ║  
-  ║           Rückfrage.                             ║  
-  ║   k/F4    Aktionen                               ║  
-  ║           Listet die Aktionen dieses Bildschirms ║  
-  ║           und die überall gültigen auf, jede mit ║  
-  ║           Taste und einem Satz.                  ║  
+  ║   Hilfe                                     ?/F9 ║  
+  ║   Öffnet die Hilfe mit Themen und den Tasten     ║  
+  ║   dieses Bildschirms.                            ║  
+  ║   Beenden                                 ctrl+c ║  
+  ║   Beendet das Programm sofort, ohne Rückfrage.   ║  
+  ║   Aktionen                       k/F4/ctrl+space ║  
+  ║   Listet die Aktionen dieses Bildschirms und die ║  
+  ║   überall gültigen auf, jede mit Taste und einem ║  
+  ║   Satz.                                          ║  
   ║                                                  ║  
-  ║ enter ausführen  / Suchen  esc/k Schließen       ║  
+  ║ enter ausführen  esc/F4 Schließen                ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
@@ -42,6 +42,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Dienste                      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
  [◎] │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

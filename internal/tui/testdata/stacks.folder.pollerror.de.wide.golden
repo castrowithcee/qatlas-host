@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ hinzufügen • Remote hinzufügen • lösen • Details • Suchen • markieren      Aktionen • Hilfe 
-  ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │> ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◷ Überwachung         │  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▸ ▦ Software            │      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ◌ Netzwerk            │      [ ] mail-relay               3.1          aktuell        offen     keine               
-  ▾ ▤ Deployment          │      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-       [Stacks]           │      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Änderungen        │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Läufe             │      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
-  ▸ ⚙ Einstellungen       ││ letzter Abruf: Fr 2026-10-30 14:25                                                        │
-                          ││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
+  ▸ ◉ Übersicht          ▐│ hinzufügen  Remote hinzufügen  lösen  Details  Suchen  markieren  Verlauf   Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│> ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ◷ Überwachung        ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▸ ▦ Software           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▸ ◌ Netzwerk           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+  ▾ ▤ Deployment         ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+       [Stacks]          ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Änderungen       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Läufe            ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
+        Backups          ▐││ letzter Abruf: Fr 2026-10-30 14:25                                                        │
+        Limits           ▕││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

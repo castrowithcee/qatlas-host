@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3   Läufe    ⠋ Lauf web-shop 3:00:00
+◆ Qatlas Host  v1.2.3   Deployment › Läufe              
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log speichern • Zurück          Aktionen • Hilfe 
+  ◉  │ Log speichern  Suchen  Zurück    Aktionen  Hilfe 
   ◎  │  demo-stack                                      
-  ▣  │  step check                                      
-  ◈  │  info compose file is valid                      
-  ◷  │  step backup                                     
-  ▦  │  info b╭───────────────────────────────────────╮ 
-  ◌  │  step d│ ✓ Log gespeichert unter               │ 
- [▤] │  info p│   /home/demo/qhost/qhost-run-         │ 
-  ⚙  │  info u│   20261030T140200Z-0000000c-20261030- │ 
-     │  step v│   180000.log                          │ 
-     │  info a│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  ▣  │  step backup                                    ▕
+  ◈  │  info b╭───────────────────────────────────────╮▕
+  ◷  │  step d│ ✓ Log gespeichert unter               │▐
+  ▦  │  info p│   /home/demo/qhost/qhost-run-         │▐
+  ◌  │  info u│   20261030T140200Z-0000000c-20261030- │▐
+ [▤] │  step v│   180000.log                          │▐
+  ⚙  │  info a│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
   »  │[ mitlau╰───────────────────────────────────────╯9
+─────┴──────────────────────────────────────────────────
+                                 ⠋ Lauf web-shop 3:00:00

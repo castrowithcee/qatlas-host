@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks       ⠋ Run a-running-media-srv 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ deploy • update • pause • cancel run • check registries • actions • help 
+  ◉  │ deploy  update  pause  cancel run  check registries        actions  help 
   ◎  │      STACK                 CURRENT       AVAILABLE    STATE     FINDINGS 
   ▣  │      ─────────────────────────────────────────────────────────────────── 
   ◈  │> [ ] a-running-media-srv   1.4.2         1.5.0        running   none     
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                  ⠋ Run a-running-media-srv 0:42

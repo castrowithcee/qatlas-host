@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ install updates • recipe • restart a service • restart stack • back          actions • help 
-  ▸ ◎ Host                ││ update, remove this station on that host and invite it again.                            │▕
-  ▸ ▣ Security            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▸ ◈ Backups             │╭─ Permissions ────────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ◷ Monitoring          ││ These run directly, without an approval on the host. Everything else becomes a proposal. │▕
-  ▸ ▦ Software            ││ services  restart services                                                               │▕
-  ▸ ◌ Network             ││ updates   refresh the package list                                                       │▕
-  ▸ ▤ Deployment          ││           install all updates                                                            │▕
-    ⌖[Control]            ││           install security updates                                                       │▕
-  ▸ ⚙ Settings            ││ recipes   install some recipes                                                           │▕
-                          ││           set up some recipes                                                            │▕
-                          ││                                                                                          │▕
+  ▸ ◉ Overview            │ install updates  recipe  restart a service  restart stack  back               actions  help 
+  ▸ ◎ Host                │╭─ Permissions ────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ▣ Security            ││ These run directly, without an approval on the host. Everything else becomes a proposal. │▕
+  ▸ ◈ Backups             ││ services  restart services                                                               │▕
+  ▸ ◷ Monitoring          ││ updates   refresh the package list                                                       │▕
+  ▸ ▦ Software            ││           install all updates                                                            │▕
+  ▸ ◌ Network             ││           install security updates                                                       │▕
+  ▸ ▤ Deployment          ││ recipes   install some recipes                                                           │▕
+    ⌖[Control]            ││           set up some recipes                                                            │▕
+  ▸ ⚙ Settings            ││                                                                                          │▕
                           ││ Key of this station, which the administrator of the host enters to turn a group on under │▕
                           ││ Host > Control stations > Permissions:                                                   │▕
                           ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                       │▕
@@ -24,7 +22,7 @@
                           ││   The host needed a restart afterwards to use the updates. Only an administrator there   │▕
                           ││   restarts it.                                                                           │▕
                           ││ 10-28 09:03  done: Install the security updates                                          │▕
-                          ││   There was nothing to do.                                                               │▐
+                          ││   There was nothing to do.                                                               │▕
                           ││ 10-28 09:02  done: Install the recipe caddy (acme-email=)                                │▐
                           ││   It needs 80/tcp, 443/tcp open on the host. No port was opened, an administrator there  │▐
                           ││   does that.                                                                             │▐
@@ -42,3 +40,5 @@
                           ││ 10-24 09:00  failed: Restart the service worker.service                                  │▐
                           ││ Why a change failed is shown on that host only.                                          │▐
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

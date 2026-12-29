@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • update • back               actions • help 
+  ◉  │ log  update  back                  actions  help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode      automatic                            ▐
@@ -25,8 +25,8 @@
      ││     - fixes the upload limit                  │▐
      ││   ▸ 1.4.3  2026-10-20                         │▐
      ││   more at                                     │▐
-     ││   https://example.invalid/app/releases        │▐
-     │╰───────────────────────────────────────────────╯▐
+     ││   https://example.invalid/app/releases        │▕
+     │╰───────────────────────────────────────────────╯▕
      │╭─ Secrets ─────────────────────────────────────╮▕
      ││ API_SIGNING_KEY                               │▕
      ││ DB_PASSWORD                                   │▕
@@ -42,6 +42,6 @@
      ││ on it.                                        │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Backups ─────────────────────────────────────╮▕
-     ││ 20261030T140100Z-0123abcd                     │▕
-     ││   10-30 14:01  12.0 MiB                       │▕
-  »  ││ 20261023T031000Z-4567cdef                     │▕
+  »  ││ 20261030T140100Z-0123abcd                     │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

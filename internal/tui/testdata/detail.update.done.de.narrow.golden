@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │  ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗══════╗▕
- [▤] │●>║ Update-Regeln des Stacks demo-stack gespeichert.             ║r: 15 ║▕
-  ⚙  │  ║                                                              ║══════╝▕
-     │  ║ Commit: 222222222222                                         ║pdate  ▐
-     │  ║                                                              ║ Major-▐
-     │  ║                                                > schließen < ║ährend ▐
-     │  ╚══════════════════════════════════════════════════════════════╝eren   ▐
-     │                           Fehler nicht (siehe check.http). 0 ist aus,   ▕
-     │                           höchstens 1440                                ▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Höchstdauer eines Laufs │ 30m                                        │▕
-     │                           ╰────────────────────────────────────────────╯▕
+  ◌  │●B╔═ Erledigt ═══════════════════════════════════════════════ × ═╗       ▕
+ [▤] │ 3║ Update-Regeln des Stacks demo-stack gespeichert.             ║er: 15 ▕
+  ⚙  │━━║                                                              ║━━━━━━━▕
+     │ e║ Commit: 222222222222                                         ║ke     ▐
+     │ M║                                                              ║end der▐
+     │ M║                                                > schließen < ║.http).▐
+     │ 0╚══════════════════════════════════════════════════════════════╝       ▕
+     │ Höchstdauer eines Laufs                                                 ▕
+     │ 30m                                                                     ▕
+     │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
      │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log • restart • stop • Details • Suchen • Zurück        Aktionen • Hilfe 
+  ◉  │ Log  restart  stop  Details  Suchen  start  Zurück       Aktionen  Hilfe 
   ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
   ▣  │      ─────────────────────────────────────────────────────────────────── 
   ◈  │  ▾ ■ eigener Stack demo-stack (2)                                        
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

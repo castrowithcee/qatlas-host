@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                             Aktionen  Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -19,8 +19,8 @@
         Container         ││║ dem Backup überschrieben. Danach wird der Stack wieder       ║                          │▐
         Vorschläge        ││║ gestartet. Das lässt sich nicht rückgängig machen.           ║                          │▐
         Zugangsdaten      ││║ 10-23 03:10                                                  ║                          │▐
-        Wartungsfenster   ││║ 11.0 MiB                                                     ║                          │▐
-        Benachrichtigung… ││║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▐
+        Wartungsfenster   ││║ 11.0 MiB                                                     ║                          │▕
+        Benachrichtigung… ││║ $ sudo qhost stack backup restore --yes --output json --     ║                          │▕
         Webhooks          ││║   demo-stack 20261023T031000Z-4567cdef                       ║                          │▕
         Backups           ││║                                                              ║                          │▕
         Limits            ││║                              > abbrechen <  [!ja, mit sudo ] ║                          │▕
@@ -35,6 +35,6 @@
                           │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
                           ││ arbeitet.                                                                                │▕
-                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Einklappen            │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
+  « Einklappen            ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

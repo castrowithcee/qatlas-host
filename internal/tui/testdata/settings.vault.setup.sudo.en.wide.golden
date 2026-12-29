@@ -1,19 +1,19 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                               actions  help 
   ▸ ◎ Host                │  Set up the vault                                                                           
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                        ╭──────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Passphrase            │ (entered, hidden)                                                │ 
-  ▸ ▦ Software            │                        ╰──────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                        ╔══════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Repeat the passphrase ║ ••••••••••••••••••••••••_                                        ║ 
-  ▾ ⚙ Settings            │                        ╚══════════════════════════════════════════════════════════════════╝ 
-        General           │                        hidden, needed to change the vault later. The recovery key opens it  
-        Schedule          │                        if you forget it                                                     
-       [Host channels]    │                        ╭──────────────────────────────────────────────────────────────────╮ 
-        Storage           │  Opens after a restart │ machine key                                                    ▾ │ 
-        Areas             │ ╔═ Change the vault ═══════════════════════════════════════ × ═╗──────────────────────────╯ 
+  ▸ ◈ Backups             │Passphrase                                                                                   
+  ▸ ◷ Monitoring          │ (entered, hidden)                                                                           
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Repeat the passphrase                                                                        
+  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
+  ▾ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        General           │hidden, needed to change the vault later. The recovery key opens it if you forget it         
+        Schedule          │Opens after a restart                                                                        
+       [Host channels]    │ machine key                                                                              ▾  
+        Storage           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Areas             │ ╔═ Change the vault ═══════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Set up the vault with this passphrase?                     ║                            
                           │ ║                                                              ║                            
                           │ ║ The credentials of the host move into the vault and are      ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ close                             actions • help 
+  ◉  │ close                              actions  help 
   ◎  │  What does moving the stack demo-stack to       ▐
   ▣  │  another host take along, and what stops it?    ▐
   ◈  │                                                 ▐
@@ -31,9 +31,9 @@
      │                                                 ▐
      │  Warnings (1)                                   ▐
      │  The move works, but this stays behind or needs ▐
-     │  your attention.                                ▐
-     │    A webhook calls this stack. Its secret       ▐
-     │    address belongs to this host, and the other  ▐
+     │  your attention.                                ▕
+     │    A webhook calls this stack. Its secret       ▕
+     │    address belongs to this host, and the other  ▕
      │    host needs a new one.                        ▕
      │      To do: Add a webhook for the stack on the  ▕
      │      other host and enter its address where the ▕
@@ -42,6 +42,6 @@
      │                                                 ▕
      │  Routes that go along (1)                       ▕
      │    demo.example.org leads to the service web    ▕
-     │                                                 ▕
-     │  Ports the stack publishes (2)                  ▕
-  »  │    Port 8080 of the service web: open in the    ▕
+  »  │                                                 ▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

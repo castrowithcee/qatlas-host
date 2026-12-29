@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                     Aktionen  Hilfe 
   ◎  │  Fremdes Projekt übernehmen                                              
   ▣  │                                                                          
-  ◈  │                 ╔══════════════════════════════════════════════════════╗ 
-  ◷  │> Übernehmen als ║ eigene Quelle                                      ▾ ║ 
-  ▦  │                 ╚══════════════════════════════════════════════════════╝ 
-  ◌  │                 eigene Quelle. Kein Stack-Ordner dieser Engine kann es   
- [▤] │                 aufnehmen, weil es keinen gibt oder jeder selbst ein     
-  ⚙  │                 Stack im Wurzelordner ist: lege unter Stacks > Stack-    
-     │                 Ordner hinzufügen einen leeren an                        
-     │                                                                          
+  ◈  │Übernehmen als                                                            
+  ◷  │ eigene Quelle                                                         ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │eigene Quelle. Kein Stack-Ordner dieser Engine kann es aufnehmen, weil es 
+ [▤] │keinen gibt oder jeder selbst ein Stack im Wurzelordner ist: lege unter   
+  ⚙  │Stacks > Stack-Ordner hinzufügen einen leeren an                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

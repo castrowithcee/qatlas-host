@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Dateien • Suchen • Unterschied • Menü • Neu laden • Beenden • Zurück       Aktionen • Hilfe 
-  ▸ ◎ Host                │  Verlauf von /srv/stacks-example                                                            
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  DATUM             AUTOR        BETREFF                                                     
-  ▸ ◷ Überwachung         │  ───────────────────────────────────────────────────                                        
-  ▸ ▦ Software            │> 2026-11-02 09:30  Ada Example  Update the app image                                        
-  ▸ ◌ Netzwerk            │  2026-10-30 16:05  Ben Example  Add the demo stack                                          
-  ▾ ▤ Deployment          │                                                                                             
-       [Stacks]           │                                                                                             
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ Dateien  Suchen  Unterschied  Menü  Neu laden  Beenden  Zurück              Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  Verlauf von /srv/stacks-example                                                            
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  DATUM             AUTOR        BETREFF                                                     
+  ▸ ◷ Überwachung        ▐│  ───────────────────────────────────────────────────                                        
+  ▸ ▦ Software           ▐│> 2026-11-02 09:30  Ada Example  Update the app image                                        
+  ▸ ◌ Netzwerk           ▐│  2026-10-30 16:05  Ben Example  Add the demo stack                                          
+  ▾ ▤ Deployment         ▐│                                                                                             
+       [Stacks]          ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

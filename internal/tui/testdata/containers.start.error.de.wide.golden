@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Lauf web-shop 0:42  ● Start demo-stack-app-1: gescheitert
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ schließen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ schließen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host                │  start beendet: 0 ok, 1 fehlgeschlagen                                                      
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  demo-stack-app-1  fehlgeschlagen                                                           
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Lauf web-shop 0:42  ● Start demo-stack-app-1: gescheitert

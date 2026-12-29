@@ -1,12 +1,12 @@
-[90m◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42[m
+[90m◆ Qatlas Host  v1.2.3                                                                                                   [m
 [90m──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m  ▸ ◉ Overview            │                                                                              actions • help [m
+[90m  ▸ ◉ Overview            │                                                                               actions  help [m
 [90m  ▾ ◎ Host                │  root / etc                                                                                 [m
-[90m        Users             │/ hosts                                                                                      [m
-[90m        Groups            │  NAME                         SIZE  MODIFIED          RIGHTS     OWNER                      [m
-[90m        Folders           │  ─────────────────────────────────────────────────────────────────────                      [m
-[90m        Proposals         │> hosts                        20 B  2026-11-02 09:00  rw-r--r--  root                       [m
-[90m        Changes           │                                                                                             [m
+[90m        Users             │ hosts                                                                                       [m
+[90m        Groups            │─────────────────────────────────────────────────────────────────────────────────────────────[m
+[90m        Folders           │  NAME                         SIZE  MODIFIED          RIGHTS     OWNER                      [m
+[90m        Proposals         │  ─────────────────────────────────────────────────────────────────────                      [m
+[90m        Changes           │> hosts                        20 B  2026-11-02 09:00  rw-r--r--  root                       [m
 [90m        Log               │                                                                                             [m
 [90m        Updates           │                                                                                             [m
 [90m        Control stations  │                                                                                             [m
@@ -35,6 +35,6 @@
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
 [90m  « Collapse              │                                                                                             [m
+[90m──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────[m
+[90m                                                                                                     ⠋ Run web-shop 0:42[m

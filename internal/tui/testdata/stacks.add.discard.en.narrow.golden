@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                    actions  help 
   ◎  │  Add a stack folder                              
   ▣  │                                                  
-  ◈  │         ╔══════════════════════════════════════╗ 
-  ◷  │> Folder ║ /srv/stacks-example_                 ║ 
-  ▦  │         ╚══════════════════════════════════════╝ 
+  ◈  │Folder                                            
+  ◷  │ /srv/stacks-example_                             
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ╔═ Discard the changes ════════════════════════ × ═╗  
  [║ ⚠ Discard the changes to this form?              ║  
-  ║                                                  ║╮ 
-  ║ The changes you made here are lost.              ║│ 
-  ║                                                  ║╯ 
+  ║                                                  ║  
+  ║ The changes you made here are lost.              ║  
+  ║                                                  ║─ 
   ║                       > cancel <  [!yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

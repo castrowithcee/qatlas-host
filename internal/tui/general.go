@@ -58,7 +58,7 @@ const (
 // generalSection is the section a field of General stands in; a field not named here belongs to the controls.
 func generalSection(id kittui.FieldID) kittui.SectionID {
 	switch id {
-	case uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldIcons, uiprefs.FieldUsageLine, uiprefs.FieldFooter:
+	case uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldIcons, uiprefs.FieldUsageLine, uiprefs.FieldStatusBar, uiprefs.FieldFooter:
 		return sectionLook
 	case uiprefs.FieldReleaseCheck, fieldSudoForget:
 		return sectionUpkeep

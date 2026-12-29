@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln          ⠋ 2 laufend
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                     Aktionen  Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
@@ -8,17 +8,17 @@
   ▦  │                                                                          
   ◌  │  Speichert und pusht nach example.test … 3 s                             
  [▤] │                                                                          
-  ⚙  │                           ╔════════════════════════════════════════════╗▐
-     │●> Modus                   ║ manuell             ▾  vorher: automatisch ║▐
-     │                           ╚════════════════════════════════════════════╝▐
-     │                           automatisch aktualisiert im Wartungsfenster,  ▐
-     │                           manuell nur auf Anforderung                   ▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Obergrenze              │ patch                                    ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Major-Sprung            │ direct                                   ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
-     │                                                                         ▕
+  ⚙  │●Modus                                                                   ▐
+     │ manuell                                          ▾  vorher: automatisch ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung▕
+     │ Obergrenze                                                              ▕
+     │ patch                                                                 ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │ Major-Sprung                                                            ▕
+     │ direct                                                                ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                 ⠋ Speichert und pusht nach example.test 0:03 +1

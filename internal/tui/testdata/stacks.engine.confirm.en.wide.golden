@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ with a remote • cancel • yes, do it                                          actions • help 
+  ▸ ◉ Overview            │ with a remote  cancel  yes, do it                                             actions  help 
   ▸ ◎ Host                │  ⚠ Start a git repository in /srv/files-example and take it over?                          ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  Yes looks at the folder once more and makes the changes listed below only if its list is  ▐
@@ -33,8 +33,8 @@
                           │      engine system                                                                         ▐
                           │                                                                                            ▐
                           │  Changes after yes                                                                         ▐
-                          │    A git repository is started with branch main and a first commit of the listed files as  ▐
-                          │    qhost. It is taken over as a local stack folder.                                        ▐
-                          │    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and ▐
-                          │    the first commit holds it. No other file in the folder is written.                      ▐
-  « Collapse              │    3 paths get the group of the service account with group write; the owner stays          ▕
+                          │    A git repository is started with branch main and a first commit of the listed files as  ▕
+                          │    qhost. It is taken over as a local stack folder.                                        ▕
+  « Collapse              │    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

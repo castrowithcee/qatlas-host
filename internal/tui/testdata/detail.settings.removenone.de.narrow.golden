@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log • update • zurück auf Stand davor • Zurück          Aktionen • Hilfe 
+  ◉  │ Log  update  zurück auf Stand davor  Zurück              Aktionen  Hilfe 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  Modus    automatisch                                                   ▐
   ◷  │  Zustand  deployt                                                       ▐
   ▦  │  Befunde  1 Warnung                                                     ▐
-  ◌  │                                                                         ▐
+  ◌  │                                                                         ▕
  [▤] │╭─ Image-Versionen ─────────────────────────────────────────────────────╮▕
   ⚙  ││ APP_VERSION  example/app                                              │▕
      ││   1.4.2 -> 1.5.0  Update verfügbar                                    │▕
@@ -14,11 +14,11 @@
      │╭─ Container ───────────────────────────────────────────────────────────╮▕
      ││ Keine Container dieses Stacks. Sein Deploy legt sie an.               │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
-     │╭─ Changelog ───────────────────────────────────────────────────────────╮▕
-     ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
-     ││   Quelle example/app            ╭─────────────────────────────────────╮▕
-     ││   ▾ 1.5.0  Spring release  2026-│ ● Der Stack demo-stack hat keine    │▕
-     ││     Adds a dark theme.          │   Einstellungen. Er ist schon nur   │▕
-     ││                                 │   Deploy. Es wurde nichts entfernt. │▕
-     ││     - faster start              │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  »  ││     - fixes the upload limit    ╰─────────────────────────────────────╯▕
+     │╭─ Changelog ─────────────────────╭─────────────────────────────────────╮▕
+     ││ APP_VERSION  1.4.2 -> 1.5.0     │ ● Der Stack demo-stack hat keine    │▕
+     ││   Quelle example/app            │   Einstellungen. Er ist schon nur   │▕
+     ││   ▾ 1.5.0  Spring release  2026-│   Deploy. Es wurde nichts entfernt. │▕
+     ││     Adds a dark theme.          │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  »  ││                                 ╰─────────────────────────────────────╯▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ close                                                                        actions • help 
-  ▸ ◎ Host                │  /srv/reject-example cannot be taken over.                                                  
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Nothing was changed.                                                                       
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │    folder: /srv/reject-example                                                              
-  ▸ ◌ Network             │    case: reject (the folder cannot be taken over)                                           
-  ▾ ▤ Deployment          │    reason: the folder is a repository whose origin is no SSH address                        
-       [Stacks]           │    what to do: Set an SSH origin, or choose another folder.                                 
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ close                                                                         actions  help 
+  ▸ ◎ Host               ▐│  /srv/reject-example cannot be taken over.                                                  
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  Nothing was changed.                                                                       
+  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ▦ Software           ▐│    folder: /srv/reject-example                                                              
+  ▸ ◌ Network            ▐│    case: reject (the folder cannot be taken over)                                           
+  ▾ ▤ Deployment         ▐│    reason: the folder is a repository whose origin is no SSH address                        
+       [Stacks]          ▐│    what to do: Set an SSH origin, or choose another folder.                                 
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

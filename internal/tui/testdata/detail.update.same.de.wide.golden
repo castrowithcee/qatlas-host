@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
   ▸ ◷ Überwachung         │                                                                                             
   ▸ ▦ Software            │[!] Nichts weicht von den gespeicherten Einstellungen ab. Korrigiere das Feld.               
-  ▸ ◌ Netzwerk            │                           ╔═══════════════════════════════════════════════════════════════╗▐
-  ▾ ▤ Deployment          │ > Modus                   ║ automatisch                                                 ▾ ║▐
-        Stacks            │                           ╚═══════════════════════════════════════════════════════════════╝▐
-          Übersicht       │                           automatisch aktualisiert im Wartungsfenster, manuell nur auf     ▐
-         [Update-Regeln]  │                           Anforderung                                                      ▐
-          Backup          │                           ╭───────────────────────────────────────────────────────────────╮▐
-          Compose         │   Obergrenze              │ patch                                                       ▾ │▐
-          Prüfung         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Änderungen        │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Läufe             │   Major-Sprung            │ direct                                                      ▾ │▐
-        Container         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Vorschläge        │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Zugangsdaten      │   Beobachtung (Minuten)   │ 15                                                            │▐
-        Wartungsfenster   │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Benachrichtigung… │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Webhooks          │   Höchstdauer eines Laufs │ 30m                                                           │▐
-        Backups           │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Limits            │                           ╭───────────────────────────────────────────────────────────────╮▐
-  ▸ ⚙ Einstellungen       │   Auslöser                │ Wartungsfenster                                             ▾ │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Abstand (Sekunden)      │ 60                                                            │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                    │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▕
-                          │                           ╭───────────────────────────────────────────────────────────────╮▕
-                          │   Changelog-Repositories  │ APP_VERSION → example/app                                     │▕
-                          │                           ╰───────────────────────────────────────────────────────────────╯▕
-                          │                                                                                            ▕
+  ▸ ◌ Netzwerk            │ Modus                                                                                      ▐
+  ▾ ▤ Deployment          │ automatisch                                                                              ▾ ▐
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+          Übersicht       │ automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung                   ▐
+         [Update-Regeln]  │ Obergrenze                                                                                 ▐
+          Backup          │ patch                                                                                    ▾ ▐
+          Compose         │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Prüfung         │ Major-Sprung                                                                               ▐
+        Änderungen        │ direct                                                                                   ▾ ▐
+        Läufe             │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Container         │ Beobachtung (Minuten)                                                                      ▐
+        Vorschläge        │ 15                                                                                         ▐
+        Zugangsdaten      │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Wartungsfenster   │ Höchstdauer eines Laufs                                                                    ▐
+        Benachrichtigung… │ 30m                                                                                        ▐
+        Webhooks          │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Backups           │ Auslöser                                                                                   ▐
+        Limits            │ Wartungsfenster                                                                          ▾ ▐
+  ▸ ⚙ Einstellungen       │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Abstand (Sekunden)                                                                         ▐
+                          │ 60                                                                                         ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Tag-Filter                                                                                 ▐
+                          │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Changelog-Repositories                                                                     ▕
+                          │ APP_VERSION → example/app                                                                  ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

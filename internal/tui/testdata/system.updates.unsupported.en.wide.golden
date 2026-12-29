@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ menu • reload • quit • back                                                  actions • help 
+  ▸ ◉ Overview            │ menu  reload  quit  back                                                      actions  help 
   ▾ ◎ Host                │  Updates are not supported on this system yet. Only systems with the package manager apt,   
         Users             │  such as Ubuntu and Debian, or dnf, such as Rocky Linux and AlmaLinux, are shown so far.    
         Groups            │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,24 +1,22 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◉  │ verwerfen                        Aktionen  Hilfe 
   ◎  │  Datenordner anlegen                             
   ▣  │                                                  
   ◈  │  Fehlend unter /srv/stacks/demo-stack:           
   ◷  │    data/db                                       
   ▦  │    data/files                                    
   ◌  │                                                  
- [▤] │           ╔════════════════════════════════════╗ 
-  ⚙  │> Besitzer ║ 1000:10x_                          ║ 
-     │           ╚════════════════════════════════════╝ 
-     │           UID:GID des Benutzers, als der der     
-     │           Container läuft, z. B. 1000:1000       
-     │           [!] Der Besitzer muss UID:GID mit      
-     │           Dezimalzahlen sein, z. B. 1000:1000.   
-     │           Korrigiere das Feld.                   
-     │           ╭────────────────────────────────────╮ 
-     │  Modus    │ 0750                               │ 
-     │           ╰────────────────────────────────────╯ 
-     │                                                  
+ [▤] │Besitzer                                          
+  ⚙  │ 1000:10x_                                        
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │UID:GID des Benutzers, als der der Container      
+     │läuft, z. B. 1000:1000                            
+     │[!] Der Besitzer muss UID:GID mit Dezimalzahlen   
+     │sein, z. B. 1000:1000. Korrigiere das Feld.       
+     │Modus                                             
+     │ 0750                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

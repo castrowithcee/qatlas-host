@@ -180,3 +180,12 @@ func HumanSize(n int64) string {
 	}
 	return fmt.Sprintf("%.1f %s", f, suffix)
 }
+
+// NewKeymap is the key table of both interfaces, which also carries their flat look.
+func NewKeymap(actions []kittui.Action, charset kittui.CharsetMode) (*kittui.Keymap, error) {
+	keys, err := kittui.NewKeymap(actions, charset)
+	if err != nil {
+		return nil, err
+	}
+	return keys, keys.SetLook(kittui.FieldsFlat)
+}

@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                             Aktionen  Hilfe 
   ▸ ◎ Host                │  Compose-Dateien eines Stacks                                                               
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │●> Dateien ║ compose.prod.yaml, compose.yaml       vorher: compose.yaml, compose.prod.yaml ║ 
-        Stacks            │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-          Übersicht       │           in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die Dateien, die       
-          Update-Regeln   │           Compose selbst findet                                                             
+  ▸ ◌ Netzwerk            │●Dateien                                                                                     
+  ▾ ▤ Deployment          │ compose.prod.yaml, compose.yaml                    vorher: compose.yaml, compose.prod.yaml  
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Übersicht       │ in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die Dateien, die Compose selbst  
+          Update-Regeln   │ findet                                                                                      
           Backup          │                                                                                             
          [Compose]        │ ╔═ Compose-Dateien eines Stacks ═══════════════════════════ × ═╗                            
           Prüfung         │ ║ ⚠ Die Compose-Dateien des Stacks demo-stack speichern?       ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

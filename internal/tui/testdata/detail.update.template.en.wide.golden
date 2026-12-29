@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▸ ◎ Host                │  Tag filters                                                                                
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Variable │ APP_VERSION                                                                 ▾ │ 
-  ▸ ▦ Software            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Pattern  │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                      │ 
-        Stacks            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-          Overview        │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-         [Update rules]   │> Template ║ choose to fill the pattern                                                  ▾ ║ 
-          Backup          │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-          Compose         │           fills the pattern, which you can edit afterwards                                  
+  ▸ ◈ Backups             │Variable                                                                                     
+  ▸ ◷ Monitoring          │ APP_VERSION                                                                              ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Pattern                                                                                      
+  ▾ ▤ Deployment          │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                                    
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Overview        │Template                                                                                     
+         [Update rules]   │ choose to fill the pattern                                                               ▾  
+          Backup          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Compose         │fills the pattern, which you can edit afterwards                                             
           Check           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -32,9 +32,9 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │                                                                      [ discard ]  [ apply ] 
                           │                                                                                             
                           │  Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more                               
   « Collapse              │  Qatlas Host would choose: 1.5.0                                                            
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

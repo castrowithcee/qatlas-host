@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Gesperrte Adressen                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Gesperrte Adressen              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Sperre aufheben • Suchen • Menü • Neu laden • Zurück    Aktionen • Hilfe 
+  ◉  │ Sperre aufheben  Suchen  Menü  Neu laden  Zurück         Aktionen  Hilfe 
   ◎  │  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen         
  [▣] │  dieselben Anmeldungen und können dieselbe Adresse sperren. Wer die      
   ◈  │  Sperre in einem Werkzeug aufhebt, lässt die Sperre des anderen bestehen.
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │  Diese Adressen sperren fail2ban oder CrowdSec gerade.                   
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

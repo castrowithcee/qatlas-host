@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe • Weg • Schlüssel zeigen • Stacks umziehen • Menü • Zurück          Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Gruppe  Weg  Schlüssel zeigen  Stacks umziehen  Menü  Neu laden  Zurück     Aktionen  Hilfe 
   ▸ ◎ Host                │  web.example.org                                                                           ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
@@ -51,10 +51,10 @@
                           ││ Gruppe                                  -                                                │▐
                           ││ Fingerabdruck des Host-Keys                                                              │▐
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▐
-                          ││ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu       │▐
-                          ││ verwahren. Entferne diese Leitstelle nach dem Update auf jenem Host und lade sie dort    │▕
-                          ││ neu ein.                                                                                 │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  « Einklappen            │╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────╮▕
+                          │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▕
+                          ││ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu       │▕
+                          ││ verwahren. Entferne diese Leitstelle nach dem Update auf jenem Host und lade sie dort    │▕
+  « Einklappen            ││ neu ein.                                                                                 │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

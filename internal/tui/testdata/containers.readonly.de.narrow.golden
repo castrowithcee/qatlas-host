@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Log • restart • stop • Details • Suchen • Zurück        Aktionen • Hilfe 
+  ◉  │ Log  restart  stop  Details  Suchen  start  Zurück       Aktionen  Hilfe 
   ◎  │╔═ Engine system ════════════════════════════════════════════════════════╗
   ▣  │║       NAME               ZUSTAND   IMAGE          LAUFZEIT  NEUSTARTS  ║
   ◈  │║       ───────────────────────────────────────────────────────────────  ║
   ◷  │║   ▾ ■ eigener Stack demo-stack (2)                                   ▐ ║
-  ▦  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▐ ║
-  ◌  │║       demo-stack-db-1    ungesund  example.inva…  1m        2        ▐ ║
- [▤] │║   ▾ ■ einzelne Container (1)                                         ▕ ║
-  ⚙  │║       example-cache      ok        example.inva…  45s       0        ▕ ║
-     │╚════════════════════════════════════════════════════════════════════════╝
-     │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
+  ▦  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▕ ║
+  ◌  │║       demo-stack-db-1    ungesund  example.inva…  1m        2        ▕ ║
+ [▤] │╚════════════════════════════════════════════════════════════════════════╝
+  ⚙  │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               ZUSTAND  IMAGE           LAUFZEIT  NEUSTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
      ││       photo-album-web-1  ok       example.inval…  10m       0        ▐ │
@@ -22,3 +20,5 @@
      ││       ───────────────────────────────────────────────────────────────  │
      ││       ghost           ok        example.invalid…  20s       0        ▐ │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

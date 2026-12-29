@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ clone a … • cancel • create em… • actions • help 
+  ◉  │ clone a re…  cancel  create empty  actions  help 
   ◎  │  ⚠ Create /srv/empty-example as an empty stack   
   ▣  │    folder, or clone a repository into it?        
   ◈  │                                                  
@@ -35,6 +35,6 @@
      │    $ sudo qhost source add --expect-effect       
      │      sha256:example-effect-for-tests-only-000000 
      │      0000000000000000000000 --yes --output json  
-     │      -- /srv/empty-example                       
-     │                                                  
-  »  │                                                  
+  »  │      -- /srv/empty-example                       
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

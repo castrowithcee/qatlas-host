@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose        ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ update rules • backup • compose • checks • zone • back    actions • help 
+  ◉  │ update rules  backup  compose  checks  zone  menu  back    actions  help 
   ◎  │  Compose files of a stack                                                
   ▣  │                                                                          
   ◈  │  Compose files of the stack demo-stack. Update rules, backup and check   
   ◷  │  stay as they are.                                                       
   ▦  │                                                                          
-  ◌  │         ╭──────────────────────────────────────────────────────────────╮ 
->[▤] │   Files │ compose.yaml, compose.prod.yaml                              │ 
-  ⚙  │         ╰──────────────────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
+  ◌  │ Files                                                                    
+>[▤] │ compose.yaml, compose.prod.yaml                                          
+  ⚙  │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

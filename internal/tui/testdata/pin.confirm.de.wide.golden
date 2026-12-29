@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│                                                                             Aktionen  Hilfe 
   ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups            ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
@@ -11,10 +11,10 @@
        [Stacks]          ▐│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║nnt   2 Warnungen           
         Änderungen       ▐│ ║                                                              ║                            
         Läufe            ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
-        Container        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Vorschläge       ▐│                                                                                             
-        Zugangsdaten     ▐│                                                                                             
+        Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+        Vorschläge       ▕│                                                                                             
+        Zugangsdaten     ▕│                                                                                             
         Wartungsfenster  ▕│                                                                                             
-        Benachrichtigung…▕│                                                                                             
-        Webhooks         ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

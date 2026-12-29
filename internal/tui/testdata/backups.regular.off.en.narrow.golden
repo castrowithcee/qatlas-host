@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Regular backup             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Regular backup                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ switch on • import file • menu • reload • quit • back     actions • help 
+  ◉  │ switch on  import file  menu  reload  quit  back           actions  help 
   ◎  │╭─ Regular backup ──────────────────────────────────────── switched off ─╮
   ▣  ││ Target: none chosen yet                                                │
  [◈] ││ Time: sun 01:00 UTC (the backup place of the schedule)                 │
@@ -15,10 +15,10 @@
      ││ packages. Of /usr/local it leaves out the files of Qatlas Host.        │
      │╰────────────────────────────────────────────────────────────────────────╯
      │                                                                          
-     │  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly       
-     │  snapshots at first) change with: sudo qhost backup settings --help.     
      │  No snapshot listed yet. The list fills after a run.                     
      │                                                                          
      │                                                                          
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

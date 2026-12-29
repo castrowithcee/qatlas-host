@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◉  │ verwerfen                        Aktionen  Hilfe 
   ◎  │  Einen Stack importieren                         
   ▣  │                                                  
   ◈  │Hier wird ein Stack aus dem Archiv eingerichtet,  
@@ -9,16 +9,16 @@
   ◌  │und zeigt dir, was der Import tun würde. Vor      
  [▤] │deiner Bestätigung ändert sich nichts.            
   ⚙  │                                                  
-     │             ╔══════════════════════════════════╗▐
-     │> Datei      ║ _                                ║▐
-     │             ╚══════════════════════════════════╝▐
-     │             Absoluter Pfad des Archivs, einer   ▐
-     │             Datei, die auf .tar.age endet.      ▐
-     │             ╭──────────────────────────────────╮▐
-     │  Passphrase │ leer                             │▐
-     │             ╰──────────────────────────────────╯▕
+     │Datei                                            ▐
+     │ _                                               ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Absoluter Pfad des Archivs, einer Datei, die auf ▐
+     │.tar.age endet.                                  ▐
+     │Passphrase                                       ▐
+     │ leer                                            ▐
+     │─────────────────────────────────────────────────▕
      │                                                 ▕
-     │                                                 ▕
-     │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                                        

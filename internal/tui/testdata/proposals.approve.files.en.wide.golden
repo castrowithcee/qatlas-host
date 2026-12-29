@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ with a remote • cancel • yes, do it                                          actions • help 
+  ▸ ◉ Overview            │ with a remote  cancel  yes, do it                                             actions  help 
   ▸ ◎ Host                │  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.”     ▐
   ▸ ▣ Security            │    Approve proposal p-0005 and apply these changes to /srv/files-example?                  ▐
   ▸ ◈ Backups             │                                                                                            ▐
@@ -32,9 +32,9 @@
                           │      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env▐
                           │      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the ▐
                           │      engine system                                                                         ▐
-                          │                                                                                            ▐
-                          │  Changes after yes                                                                         ▐
-                          │    A git repository is started with branch main and a first commit of the listed files as  ▐
-                          │    qhost. It is taken over as a local stack folder.                                        ▐
-                          │    A .gitignore is created with the 2 paths left out in a block marked by Qatlas Host, and ▕
-  « Collapse              │    the first commit holds it. No other file in the folder is written.                      ▕
+                          │                                                                                            ▕
+                          │  Changes after yes                                                                         ▕
+                          │    A git repository is started with branch main and a first commit of the listed files as  ▕
+  « Collapse              │    qhost. It is taken over as a local stack folder.                                        ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                       actions  help 
   ▸ ◎ Host                │  Rename group                                                                               
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │The new name counts for every host of the group. Only the list of this control station       
   ▸ ◷ Monitoring          │changes.                                                                                     
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> New name ║ Customers_                                                                    ║ 
-    ⌖[Control]            │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Settings            │           1 to 40 characters, without characters that do not print.                         
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Network             │New name                                                                                     
+  ▸ ▤ Deployment          │ Customers_                                                                                  
+    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Settings            │1 to 40 characters, without characters that do not print.                                    
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

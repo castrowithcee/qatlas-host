@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Updates                       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ • help 
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗s  help 
  [◎] │╭─║ ⚠ Install all available updates, as listed below?            ║───────╮
   ▣  ││ ║                                                              ║       │
   ◈  ││ ║ The updates are installed now. This can take several         ║old    │
@@ -19,6 +19,6 @@
      │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
      │  ║                                                              ║        
      │  ║                               > cancel <  [!yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-  »  │                                                                          
+  »  │  ╚══════════════════════════════════════════════════════════════╝        
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

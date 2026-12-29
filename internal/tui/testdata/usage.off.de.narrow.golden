@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Überwachung › Auslastung            ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Überwachung › Auslastung                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Zeitraum • Verlauf einstellen • voriger Wert • Zurück • Aktionen • Hilfe 
+  ◉  │ Zeitraum  Verlauf einstellen  voriger Wert  Zurück       Aktionen  Hilfe 
   ◎  │ [CPU] Last  Arbeitsspeicher  Swap  Platte  GPU  Netz                     
   ▣  │  Live [1 Stunde] 24 Stunden  7 Tage                                      
   ◈  │    Verlauf aus oder nicht lesbar. Zur Einstellung.                       
@@ -12,9 +12,7 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                    ⣿     
+     │                                                                    ⣀     
      │                                                                    ⣿     
      │                                                                    ⣿     
      │                                                                    ⣿     
@@ -22,3 +20,5 @@
      │                                                                    ⣿     
      │    -4 min                                                      jetzt     
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

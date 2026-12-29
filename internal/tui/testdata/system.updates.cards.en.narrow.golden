@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Updates                       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ refresh list • install all • install security • back      actions • help 
+  ◉  │ refresh list  install all  install security  back          actions  help 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ The host needs a restart.                                        │
   ◈  ││     1 package takes effect only after a restart. Until then the old    │
@@ -19,6 +19,6 @@
      │  libdemo1     1.2.3-1    1.2.4-1    security                             
      │  demo-tools   2.0-1      2.1-1      update                               
      │  demo-server  3.1-2      3.2-1      held back: rolled out in stages      
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

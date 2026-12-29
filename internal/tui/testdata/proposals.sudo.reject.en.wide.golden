@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                               actions  help 
   ▸ ◎ Host                │  Reject a proposal                                                                          
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> reason ║ not this host_                                                                  ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │         optional, at most 300 characters. The submitter reads it with qhost proposal show   
+  ▸ ◈ Backups             │reason                                                                                       
+  ▸ ◷ Monitoring          │ not this host_                                                                              
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network             │optional, at most 300 characters. The submitter reads it with qhost proposal show            
   ▾ ▤ Deployment          │                                                                                             
         Stacks            │                                                                                             
         Changes           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

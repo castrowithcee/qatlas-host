@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • yes, with sudo • tick • next change                                 actions • help 
+  ▸ ◉ Overview            │ cancel  yes, with sudo  tick  next change                                     actions  help 
   ▾ ◎ Host                │    [x] Change 1 of 5: updates, updates.auto-setup                                          ▕
         Users             │      Set up automatic updates.                                                             ▕
         Groups            │      This change cannot be undone.                                                         ▕
@@ -16,8 +16,8 @@
   ▸ ◈ Backups             │      $ useradd demo-user                                                                   ▕
   ▸ ◷ Monitoring          │                                                                                            ▕
   ▸ ▦ Software            │    [x] Change 3 of 5: firewall, firewall.close                                             ▕
-  ▸ ◌ Network             │      ⚠ Access: this change decides who gets into this host.                                ▕
-  ▸ ▤ Deployment          │      Close port 8080/tcp.                                                                  ▕
+  ▸ ◌ Network             │      ⚠ Access: this change decides who gets into this host.                                ▐
+  ▸ ▤ Deployment          │      Close port 8080/tcp.                                                                  ▐
   ▸ ⚙ Settings            │      Port 8080 (tcp) can no longer be reached from outside.                                ▐
                           │      Reason in the firewall: old app                                                       ▐
                           │      Listening on it: demo-web                                                             ▐
@@ -29,12 +29,12 @@
                           │      SSH then listens on both ports. Unless you confirm from a new login through port 40222▐
                           │      within 10m, the host takes the change back by itself. A rule that was added to the    ▐
                           │      firewall stays. The Firewall page closes it.                                          ▐
-                          │      A firewall of your provider, for example in its web panel, is outside this host, and  ▐
-                          │      Qatlas Host can neither see nor change it: open the new port there too before you log ▐
-                          │      in on it, or the login fails and the change is taken back at its deadline.            ▐
+                          │      A firewall of your provider, for example in its web panel, is outside this host, and  ▕
+                          │      Qatlas Host can neither see nor change it: open the new port there too before you log ▕
+                          │      in on it, or the login fails and the change is taken back at its deadline.            ▕
                           │      $ systemctl restart ssh                                                               ▕
                           │                                                                                            ▕
                           │    [-] Change 5 of 5: firewall, firewall.enable                                            ▕
-                          │      Not in this approval: a change before it is taken back unless a new login confirms it,▕
-                          │      and only one of that kind runs at a time. It stays a difference under Host > Profiles,▕
-  « Collapse              │      or runs now when you leave every such change before it out.                           ▕
+  « Collapse              │      Not in this approval: a change before it is taken back unless a new login confirms it,▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

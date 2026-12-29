@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ hinzufügen • jetzt abrufen      Aktionen • Hilfe 
+  ◉  │ hinzufügen  jetzt abrufen        Aktionen  Hilfe 
   ◎  │          STACK                    VERSION  VERFÜG
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
@@ -13,8 +13,6 @@
      │      [ ] wiki                     1.41.0   unge… 
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
      │╭─ /srv/stacks-example ──────────────────────────╮
      ││ Adresse: ssh://git.example.test/ops/stacks.git │
      ││ letzter Abruf: Fr 2026-10-30 14:30             │
@@ -22,3 +20,5 @@
      ││ Updates lassen ihn aus, bis sie committet oder │
      ││ verworfen sind.                                │
   »  │╰────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────
+                 ⠋ Lauf web-shop 0:42  ● nicht committet

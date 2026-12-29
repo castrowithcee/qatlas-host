@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • continue                                                            actions • help 
-  ▸ ◎ Host                │  ⚠ Clone a repository into /srv/new-example?                                                
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  Next the SSH address is asked and the host key shown. Nothing changes before the last      
-  ▸ ◷ Monitoring          │  question.                                                                                  
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │    folder: /srv/new-example                                                                 
-  ▾ ▤ Deployment          │    case: clone (the folder is missing or empty and gets a clone of a repository)            
-       [Stacks]           │    the folder is missing. The nearest existing folder is /srv                               
-        Changes           │    owner: root, group: root, mode: 0755                                                     
-        Runs              │    the service can write it: no                                                             
-        Containers        │    permissions are set: no                                                                  
-        Proposals         │                                                                                             
-        Credentials       │  Changes after yes                                                                          
-        Maintenance wind… │    The folder is created with owner root:root and mode 0755.                                
-        Notifications     │    The host key is stored and the repository is cloned into the folder.                     
-        Webhooks          │    No permission changes: the service can write already.                                    
-        Backups           │    The folder is added to the systemd drop-in of the service, which restarts once.          
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ cancel  continue                                                              actions  help 
+  ▸ ◎ Host               ▐│  ⚠ Clone a repository into /srv/new-example?                                                
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  Next the SSH address is asked and the host key shown. Nothing changes before the last      
+  ▸ ◷ Monitoring         ▐│  question.                                                                                  
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Network            ▐│    folder: /srv/new-example                                                                 
+  ▾ ▤ Deployment         ▐│    case: clone (the folder is missing or empty and gets a clone of a repository)            
+       [Stacks]          ▐│    the folder is missing. The nearest existing folder is /srv                               
+        Changes          ▐│    owner: root, group: root, mode: 0755                                                     
+        Runs             ▐│    the service can write it: no                                                             
+        Containers       ▐│    permissions are set: no                                                                  
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│  Changes after yes                                                                          
+        Maintenance wind…▐│    The folder is created with owner root:root and mode 0755.                                
+        Notifications    ▐│    The host key is stored and the repository is cloned into the folder.                     
+        Webhooks         ▐│    No permission changes: the service can write already.                                    
+        Backups          ▐│    The folder is added to the systemd drop-in of the service, which restarts once.          
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

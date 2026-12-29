@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                            actions  help 
   ◎  │  stack handover: export                                           p-0030 
   ▣  │  ╔═ Handover: export ═══════════════════════════════════════ × ═╗        
   ◈  │  ║ ⚠ Approve proposal p-0030 and export the stack shop for      ║        
@@ -19,6 +19,6 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │    The whole effect is worked out when you approve, since only a run     
      │    with root can: the move check, the preview of the import or the plan  
-     │    of the removal.                                                       
-     │                                                                          
-  »  │                                                                          
+  »  │    of the removal.                                                       
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

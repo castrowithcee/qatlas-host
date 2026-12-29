@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Dienste                      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Dienste                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ öffnen • Suchen • Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
+  ◉  │ öffnen  Suchen  Menü  Neu laden  Beenden  Zurück         Aktionen  Hilfe 
  [◎] │  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG       
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batc… 
@@ -18,7 +18,7 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst        
   »  │  verwaltet, deshalb bietet diese Seite dafür keine Aktion.               
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

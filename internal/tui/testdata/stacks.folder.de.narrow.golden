@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ deploy • update • pause         Aktionen • Hilfe 
+  ◉  │ deploy  update  pause            Aktionen  Hilfe 
   ◎  │          STACK                    VERSION  VERFÜG
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

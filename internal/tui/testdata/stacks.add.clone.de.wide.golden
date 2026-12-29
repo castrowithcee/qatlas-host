@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • weiter                                                         Aktionen • Hilfe 
-  ▸ ◎ Host                │  ⚠ Ein Repository nach /srv/new-example klonen?                                             
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Als Nächstes werden die SSH-Adresse abgefragt und der Hostschlüssel gezeigt. Vor der       
-  ▸ ◷ Überwachung         │  letzten Frage ändert sich nichts.                                                          
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │    Ordner: /srv/new-example                                                                 
-  ▾ ▤ Deployment          │    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)    
-       [Stacks]           │    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                 
-        Änderungen        │    Eigentümer: root, Gruppe: root, Modus: 0755                                              
-        Läufe             │    der Dienst kann ihn schreiben: nein                                                      
-        Container         │    Rechte werden gesetzt: nein                                                              
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │  Änderungen nach Ja                                                                         
-        Wartungsfenster   │    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                        
-        Benachrichtigung… │    Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.             
-        Webhooks          │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
-        Backups           │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ abbrechen  weiter                                                           Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  ⚠ Ein Repository nach /srv/new-example klonen?                                             
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  Als Nächstes werden die SSH-Adresse abgefragt und der Hostschlüssel gezeigt. Vor der       
+  ▸ ◷ Überwachung        ▐│  letzten Frage ändert sich nichts.                                                          
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Netzwerk           ▐│    Ordner: /srv/new-example                                                                 
+  ▾ ▤ Deployment         ▐│    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)    
+       [Stacks]          ▐│    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                 
+        Änderungen       ▐│    Eigentümer: root, Gruppe: root, Modus: 0755                                              
+        Läufe            ▐│    der Dienst kann ihn schreiben: nein                                                      
+        Container        ▐│    Rechte werden gesetzt: nein                                                              
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│  Änderungen nach Ja                                                                         
+        Wartungsfenster  ▐│    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                        
+        Benachrichtigung…▐│    Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.             
+        Webhooks         ▐│    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
+        Backups          ▐│    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

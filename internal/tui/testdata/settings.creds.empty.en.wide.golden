@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ add • remove • menu • reload • quit • back                                   actions • help 
-  ▸ ◎ Host                │  No credentials stored, so registries and GitHub are queried without login. n adds one.     
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
-        Stacks            │                                                                                             
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-       [Credentials]      │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ add  remove  menu  reload  quit  back                                         actions  help 
+  ▸ ◎ Host               ▐│  No credentials stored, so registries and GitHub are queried without login. n adds one.     
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│                                                                                             
+  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│                                                                                             
+        Stacks           ▐│                                                                                             
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+       [Credentials]     ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

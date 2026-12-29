@@ -1,4 +1,4 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop  ✗ 2
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
   ╔═ Messages ═══════════════════════════════════ × ═╗p 
   ║ > ✗ error: cannot reach             error  15:00 ║ND
@@ -10,5 +10,5 @@
  [║                                                  ║… 
   ║ [ remove ]  [ remove all ]  [ close ]            ║… 
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-  »  │                                                  
+─────┴──────────────────────────────────────────────────
+                       ⠋ Run web-shop 0:42  ✗ 2 messages

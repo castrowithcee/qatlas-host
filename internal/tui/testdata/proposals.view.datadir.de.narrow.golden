@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ablehnen  Menü  Neu laden  Beenden  Zurück    Aktionen  Hilfe 
   ◎  │  Datenordner                                                      p-0021▐
   ▣  │                                                                         ▐
   ◈  │  von          ana (1001)                                                ▐
@@ -17,8 +17,8 @@
      │  Wirkung bei Anwendung jetzt                                            ▐
      │    Stack demo: Diese Ordner fehlen und werden unter seinem Ordner       ▐
      │    angelegt, mit Eigentümer 999:999 und Modus 0750:                     ▐
-     │      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999         ▐
-     │      logs  Besitzer 999:999                                             ▐
-     │    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-▐
-     │    Ordners berührt. Danach startet ein Lauf des Stacks beim Commit der  ▕
-  »  │    Arbeitskopie. Ein ausgerollter Stack mit Backup-Regeln wird für sein ▕
+     │      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999         ▕
+     │      logs  Besitzer 999:999                                             ▕
+  »  │    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

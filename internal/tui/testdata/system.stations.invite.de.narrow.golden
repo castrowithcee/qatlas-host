@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Leitstellen                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                                Aktionen  Hilfe 
  [◎] │  Leitstelle einladen                                                     
   ▣  │                                                                          
   ◈  │Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden:  
@@ -8,17 +8,17 @@
   ▦  │erlaubt. Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token  
   ◌  │wird einmal gezeigt.                                                      
   ▤  │                                                                          
-  ⚙  │                           ╔════════════════════════════════════════════╗▐
-     │> Kennung                  ║ _                                          ║▐
-     │                           ╚════════════════════════════════════════════╝▐
-     │                           Der Name der Leitstelle hier: Kleinbuchstaben,▐
-     │                           Ziffern und Bindestriche, höchstens 32. Leer  ▐
-     │                           erzeugt eine.                                 ▐
-     │                           ╭────────────────────────────────────────────╮▐
-     │  Rolle                    │ lesen                                    ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │  Freigabe                 │ Jede Änderung freigeben                  ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
+  ⚙  │Kennung                                                                  ▐
+     │ _                                                                       ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, ▐
+     │höchstens 32. Leer erzeugt eine.                                         ▕
+     │Rolle                                                                    ▕
+     │ lesen                                                                 ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

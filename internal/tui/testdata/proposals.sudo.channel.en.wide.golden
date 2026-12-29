@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◉ Overview            │ cancel  yes, do it                                                            actions  help 
   ▸ ◎ Host                │  ⚠ Approve proposal p-0013 and add the channel deploy-hook (webhook)?                       
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Yes runs the command shown. It marks the proposal as approved and then adds the channel    
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

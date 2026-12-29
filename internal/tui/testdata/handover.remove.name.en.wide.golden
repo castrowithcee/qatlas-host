@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                       actions  help 
   ▸ ◎ Host                │  Handover: remove the stack                                                                 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │The stack goes for good, with its data. Type its name and decide for each open port whether  
   ▸ ◷ Monitoring          │it is closed.                                                                                
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │> Name of the stack ║ _                                                                    ║ 
-        Stacks            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-        Changes           │                    type the name in full                                                    
-        Runs              │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-        Containers        │  8080/tcp          │ no                                                                 ▾ │ 
-       [Proposals]        │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │Name of the stack                                                                            
+  ▾ ▤ Deployment          │ _                                                                                           
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Changes           │type the name in full                                                                        
+        Runs              │8080/tcp                                                                                     
+        Containers        │ no                                                                                       ▾  
+       [Proposals]        │──────────────────────────────────────────────────────────────────────────────────────────── 
         Credentials       │                                                                                             
         Maintenance wind… │                                                                                             
         Notifications     │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,16 +1,14 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
-  ◎  │    Es wurde nichts gefunden, was über einen     ▕
-  ▣  │    einfachen Container hinausgeht.              ▕
-  ◈  │                                                 ▕
-  ◷  │  Daten                                          ▕
-  ▦  │    12.0 MiB insgesamt                           ▕
-  ◌  │    Ordner data                                  ▕
- [▤] │                                                 ▕
-  ⚙  │  Routen und Ports des alten Hosts (7)           ▕
-     │    Sie werden eingerichtet, sobald der Stack    ▕
-     │    läuft. Scheitert etwas davon, bleibt der     ▕
+  ◉  │ abbrechen  ja, ausführen         Aktionen  Hilfe 
+  ◎  │                                                 ▕
+  ▣  │  Daten                                          ▕
+  ◈  │    12.0 MiB insgesamt                           ▕
+  ◷  │    Ordner data                                  ▕
+  ▦  │                                                 ▕
+  ◌  │  Routen und Ports des alten Hosts (7)           ▕
+ [▤] │    Sie werden eingerichtet, sobald der Stack    ▕
+  ⚙  │    läuft. Scheitert etwas davon, bleibt der     ▕
      │    Import bestehen, und das Ergebnis nennt es   ▕
      │    mit dem Befehl.                              ▕
      │    Route a.example.org zum Dienst web: wird     ▕
@@ -18,9 +16,9 @@
      │      Die Domain hat keinen DNS-Eintrag. Das     ▕
      │      Zertifikat gelingt erst, wenn einer auf    ▕
      │      diesen Host zeigt. Qatlas Host setzt keine ▕
-     │      DNS-Einträge.                              ▐
-     │    Route b.example.org zum Dienst web: KONFLIKT,▐
-     │    wird nicht eingerichtet                      ▐
+     │      DNS-Einträge.                              ▕
+     │    Route b.example.org zum Dienst web: KONFLIKT,▕
+     │    wird nicht eingerichtet                      ▕
      │      Die Domain hat auf diesem Host schon eine  ▐
      │      andere Route.                              ▐
      │      Einzelheit: it leads to port 9000 of the   ▐
@@ -58,3 +56,5 @@
      │    Port 9090 von web: bleibt geschlossen        ▐
      │      Die Firewall des alten Hosts hatte ihn     ▐
   »  │      nicht offen.                               ▐
+─────┴──────────────────────────────────────────────────
+                                                        

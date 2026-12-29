@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
-  ▸ ▣ Security            │  ───────────────────────────────────────────────────────────────────────────────────────    
-  ▸ ◈ Backups             │  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
-  ▸ ◷ Monitoring          │>╔═ Back to the state before ═══════════════════════════════ × ═╗0261030T140200Z-0000000c    
-  ▸ ▦ Software            │ ║ ⚠ Return demo-stack to the versions before the update run    ║0261030T120000Z-0000000d    
-  ▸ ◌ Network             │ ║   20261030T140200Z-0000000c?                                 ║0261029T031000Z-0000000a    
-  ▾ ▤ Deployment          │ ║                                                              ║0261029T020000Z-00000010    
-        Stacks            │ ║ The stack is stopped, its current data is backed up if it    ║0261028T031000Z-0000000e    
-        Changes           │ ║ has backup rules, the backup of that update is restored and  ║0261027T031000Z-0000000f    
-       [Runs]             │ ║ the stack starts on the old versions. The stack is pinned    ║                            
-        Containers        │ ║ afterwards.                                                  ║                            
-        Proposals         │ ║                                                              ║                            
-        Credentials       │ ║                                   > cancel <  [!yes, do it ] ║                            
-        Maintenance wind… │ ╚══════════════════════════════════════════════════════════════╝                            
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                               actions  help 
+  ▸ ◎ Host               ▐│  STACK        STARTED      RESULT           TRIGGER  DURATION  RUN                          
+  ▸ ▣ Security           ▐│  ───────────────────────────────────────────────────────────────────────────────────────    
+  ▸ ◈ Backups            ▐│  web-shop     10-30 15:00  running          manual   -         20261030T150000Z-0000000b    
+  ▸ ◷ Monitoring         ▐│>╔═ Back to the state before ═══════════════════════════════ × ═╗0261030T140200Z-0000000c    
+  ▸ ▦ Software           ▐│ ║ ⚠ Return demo-stack to the versions before the update run    ║0261030T120000Z-0000000d    
+  ▸ ◌ Network            ▐│ ║   20261030T140200Z-0000000c?                                 ║0261029T031000Z-0000000a    
+  ▾ ▤ Deployment         ▐│ ║                                                              ║0261029T020000Z-00000010    
+        Stacks           ▐│ ║ The stack is stopped, its current data is backed up if it    ║0261028T031000Z-0000000e    
+        Changes          ▐│ ║ has backup rules, the backup of that update is restored and  ║0261027T031000Z-0000000f    
+       [Runs]            ▐│ ║ the stack starts on the old versions. The stack is pinned    ║                            
+        Containers       ▐│ ║ afterwards.                                                  ║                            
+        Proposals        ▐│ ║                                                              ║                            
+        Credentials      ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

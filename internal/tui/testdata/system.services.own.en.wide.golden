@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ open • search • menu • reload • quit • back                                  actions • help 
+  ▸ ◉ Overview            │ open  search  menu  reload  quit  back                                        actions  help 
   ▾ ◎ Host                │  SERVICE             STATE    AT BOOT      DESCRIPTION                                      
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │  demo-batch.service  failed   when needed  Demo nightly batch job                           
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  qhost-hook.service is a service of Qatlas Host, which manages it itself, so this page      
   « Collapse              │  offers no action for it.                                                                   
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

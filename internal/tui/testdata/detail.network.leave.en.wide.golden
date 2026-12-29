@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◉ Overview           ▐│                                                                               actions  help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│  mode      automatic                                                                       ▐
   ▸ ◷ Monitoring         ▐│  state     deployed                                                                        ▐
   ▸ ▦ Software           ▐│ ╔═ End the join ═══════════════════════════════════════════ × ═╗                           ▐
-  ▸ ◌ Network            ▐│ ║ ⚠ End the join of the stack demo-stack to its proxy network? ║                           ▐
+  ▸ ◌ Network            ▐│ ║ ⚠ End the join of the stack demo-stack to its proxy network? ║                           ▕
   ▾ ▤ Deployment         ▐│╭║                                                              ║──────────────────────────╮▕
         Stacks           ▐││║ The running containers of the stack are disconnected from    ║                          │▕
          [Overview]      ▐││║ the network immediately, and the network is removed. The     ║                          │▕
@@ -14,11 +14,11 @@
           Backup         ▐│╭║                                                              ║──────────────────────────╮▕
           Compose        ▐││║                                   > cancel <  [!yes, do it ] ║                          │▕
           Check          ▐│╰╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▕
-        Changes          ▐│╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▕
-        Runs             ▐││ qhost-proxy-demo-stack  Qatlas Host file                                                 │▕
-        Containers       ▐││ Services: app                                                                            │▕
-        Proposals        ▐││ File: /var/lib/qhost/join/demo-stack.yaml                                                │▕
+        Changes          ▕│╭─ Network ────────────────────────────────────────────────────────────────────────────────╮▕
+        Runs             ▕││ qhost-proxy-demo-stack  Qatlas Host file                                                 │▕
+        Containers       ▕││ Services: app                                                                            │▕
+        Proposals        ▕││ File: /var/lib/qhost/join/demo-stack.yaml                                                │▕
         Credentials      ▕││ To keep the join in the compose file instead, merge these lines into it:                 │▕
-        Maintenance wind…▕││   services:                                                                              │▕
-        Notifications    ▕││     app:                                                                                 │▕
-  « Collapse              ││       networks:                                                                          │▕
+  « Collapse              ││   services:                                                                              │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

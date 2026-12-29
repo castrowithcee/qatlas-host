@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ hinzufügen • ändern • entfernen • fertig                                   Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ hinzufügen  ändern  entfernen  fertig                                       Aktionen  Hilfe 
   ▸ ◎ Host                │  Tag-Filter                                                                                 
   ▸ ▣ Sicherheit          │  Nur Tags, die zum Muster passen, werden als Update der Variable angeboten.                 
   ▸ ◈ Backups             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  Allows tags like 1.4.2: three numbers and nothing else. e übernimmt ihn als Eintrag. Er    
   « Einklappen            │  gilt erst, wenn das Formular gespeichert ist.                                              
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

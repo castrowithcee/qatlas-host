@@ -1,6 +1,6 @@
-[1;34m◆ Qatlas Host[m  [90mv1.2.3[m  [1;34m Host [m[90m›[m[1;34m Ordner [m                      [1;7m⠋ Lauf web-shop 0:42[m
+[1;34m◆ Qatlas Host[m  [90mv1.2.3[m  [1;34m Host [m[90m›[m[1;34m Ordner [m                                          
 [90m─────┬──────────────────────────────────────────────────────────────────────────[m
-  ◉  [90m│[m[7m Suchen [m[7m•[m[7m Zeilen umbrechen [m[7m•[m[7m Zeilennummern [m[7m•[m[7m Zurück [m[7m    [m[7m Aktionen [m[7m•[m[7m Hilfe [m
+  ◉  [90m│[m[7m Suchen [m[7m Zeilen umbrechen [m[7m Zeilennummern [m[7m Zurück [m[7m        [m[7m Aktionen [m[7m Hilfe [m
  [1;44m ◎ [m [90m│[m  [1;34m/etc/demo-app/app.yaml[m                                                  
   ▣  [90m│[m  [90m1[m [90m# invented stack[m                                                      
   ◈  [90m│[m  [90m2[m [34mservices[m:                                                             
@@ -19,6 +19,6 @@
      [90m│[m                                                                          
      [90m│[m                                                                          
      [90m│[m                                                                          
-     [90m│[m                                                                          
-     [90m│[m                                                                          
 [7m  »  [m[90m│[m[7m  [m[7mSuchen  [m  [7m  [m[7mZeilen umbrechen aus  [m                      [90mZeilen 1-7 von 7[m
+[90m─────┴──────────────────────────────────────────────────────────────────────────[m
+                                                            [1;7m⠋ Lauf web-shop 0:42[m

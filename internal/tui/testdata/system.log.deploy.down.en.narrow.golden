@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Log                           ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Log                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ service • menu • reload • quit • back                     actions • help 
+  ◉  │ service  menu  reload  quit  back                          actions  help 
  [◎] │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ The action log of this deploy service cannot be read.            │
   ◈  ││     The deploy service of engine rootless:alice is not set up or not   │
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

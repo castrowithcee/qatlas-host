@@ -1,14 +1,14 @@
-◆ Qatlas Host   Deployment › Stacks                          ⠋ Run web-shop 0:42
+◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                            actions  help 
   ◎  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
   ▣  │      ─────────────────────────────────────────────────────────────       
   ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning        
-  ◷  │  [ ] mail-relay   3.1          up to date     pending   none             
-  ▦  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
-  ◌  │  ║ User of the rootless engine (with an engine: demo_ops, bob)  ║        
- [▤] │  ║                                                              ║        
-  ⚙  │  ║ _                                                            ║s       
+  ◷  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
+  ▦  │  ║ User of the rootless engine (with an engine: demo_ops, bob)  ║        
+  ◌  │  ║                                                              ║        
+ [▤] │  ║  _                                                           ║        
+  ⚙  │  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║s       
      │  ║   demo_ops                                                   ║        
      │  ║   bob                                                        ║        
      │  ║                                                              ║        
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

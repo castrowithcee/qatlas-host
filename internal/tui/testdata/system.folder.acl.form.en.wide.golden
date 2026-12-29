@@ -1,26 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▾ ◎ Host                │  Access list of /srv/media                                                                  
         Users             │                                                                                             
         Groups            │Give one more user or group rights to this folder, change what they may do, or remove their  
        [Folders]          │entry. These come on top of owner, group and everyone else.                                  
         Proposals         │                                                                                             
-        Changes           │                      ╭────────────────────────────────────────────────────────────────────╮ 
-        Log               │  Applies to          │ this folder                                                      ▾ │ 
-        Updates           │                      ╰────────────────────────────────────────────────────────────────────╯ 
-        Control stations  │                      ╔════════════════════════════════════════════════════════════════════╗ 
-        Services          │> User or group       ║ user ben                                                         ▾ ║ 
-        Profiles          │                      ╚════════════════════════════════════════════════════════════════════╝ 
-  ▸ ▣ Security            │                      One entry at a time. Run the form again for more.                      
-  ▸ ◈ Backups             │                      ╭────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  May                 │ read                                                             ▾ │ 
-  ▸ ▦ Software            │                      ╰────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                      ╭────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │  Everything below it │ no                                                               ▾ │ 
-  ▸ ⚙ Settings            │                      ╰────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+        Changes           │Applies to                                                                                   
+        Log               │ this folder                                                                              ▾  
+        Updates           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Control stations  │User or group                                                                                
+        Services          │ user ben                                                                                 ▾  
+        Profiles          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▣ Security            │One entry at a time. Run the form again for more.                                            
+  ▸ ◈ Backups             │May                                                                                          
+  ▸ ◷ Monitoring          │ read                                                                                     ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Everything below it                                                                          
+  ▸ ▤ Deployment          │ no                                                                                       ▾  
+  ▸ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

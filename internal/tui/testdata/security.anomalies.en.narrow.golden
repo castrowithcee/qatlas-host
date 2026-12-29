@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Security › Unusual activity          ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › Unusual activity                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ mark known • automatic reaction • search • menu • back    actions • help 
+  ◉  │ mark known  automatic reaction  search  menu  back         actions  help 
   ◎  │  TIME              WHAT HAPPENED      USER   FROM OR DETAIL  KNOWN PLACE 
  [▣] │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │> 2026-10-30 09:05  many failed logi…         203.0.113.9 1…  no          
@@ -13,8 +13,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │  Automatic reaction: off.                                                
      │                                                                          
      │  many failed logins: 203.0.113.9 12 attempts                             
@@ -22,3 +20,5 @@
      │  Qatlas Host looks for unusual logins, new administrators, SSH keys,     
      │  ports, services and cron jobs every few minutes and compares the program
   »  │  files once a day.                                                       
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

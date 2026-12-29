@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Backups › Regelmäßiges Backup       ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Regelmäßiges Backup                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                     Aktionen  Hilfe 
   ◎  │  Regelmäßiges Backup einschalten                                         
   ▣  │                                                                          
  [◈] │Wähle das Ziel, an das die Backups gehen. Sie laufen zur Zeit des Platzes 
   ◷  │„Backup“ im Zeitplan. Ein anderes Ziel später verlegt die Backups         
   ▦  │dorthin, die Stände am alten Ziel bleiben.                                
   ◌  │                                                                          
-  ▤  │       ╔════════════════════════════════════════════════════════════════╗ 
-  ⚙  │> Ziel ║ disk                                                         ▾ ║ 
-     │       ╚════════════════════════════════════════════════════════════════╝ 
-     │       eines der Ziele der Seite Ziele                                    
-     │                                                                          
-     │                                                                          
+  ▤  │Ziel                                                                      
+  ⚙  │ disk                                                                  ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │eines der Ziele der Seite Ziele                                           
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:00

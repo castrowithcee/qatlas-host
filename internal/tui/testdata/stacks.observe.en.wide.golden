@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ deploy • update • pause • check registries • check all • details • search    actions • help 
+  ▸ ◉ Overview            │ deploy  update  pause  check registries  check all  details  search  tick     actions  help 
   ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      STATE                 FINDINGS                
   ▸ ▣ Security            │      ─────────────────────────────────────────────────────────────────────────              
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          deployed              1 warning               
@@ -42,6 +42,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:00

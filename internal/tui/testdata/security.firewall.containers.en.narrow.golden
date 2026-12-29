@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ open port • firewall for containers • zone • menu         actions • help 
+  ◉  │ open port  firewall for containers  zone  menu  reload     actions  help 
   ◎  │╭─ Firewall ────────────────────────────────────────────────────────────╮ 
 >[▣] ││ Firewall: ufw                                                         │ 
   ◈  ││ Who leads it: Qatlas Host can lead it                                 │ 
@@ -19,6 +19,6 @@
      ││ 22/tcp    0.0.0.0         host: sshd (root)  let through              │ 
      ││ 8080/tcp  0.0.0.0         container web (docker)  let through         │ 
      │╰───────────────────────────────────────────────────────────────────────╯ 
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

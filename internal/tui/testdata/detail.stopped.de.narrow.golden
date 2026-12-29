@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log • Zurück                    Aktionen • Hilfe 
+  ◉  │ Log  Zurück                      Aktionen  Hilfe 
   ◎  │  mail-relay                                     ▐
   ▣  │                                                 ▐
   ◈  │╭───────────────────────────────────────────────╮▐
@@ -36,12 +36,12 @@
      │╰───────────────────────────────────────────────╯▐
      │╭─ Freigaben ───────────────────────────────────╮▐
      ││ Eine Freigabe gilt für den Benutzer und für   │▐
-     ││ jeden Agenten, der unter seinem Konto         │▐
-     ││ arbeitet.                                     │▐
-     ││ Keine Freigaben für diesen Stack. z gibt eine │▐
+     ││ jeden Agenten, der unter seinem Konto         │▕
+     ││ arbeitet.                                     │▕
+     ││ Keine Freigaben für diesen Stack. z gibt eine │▕
      ││ Aktion darauf frei.                           │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Backups ─────────────────────────────────────╮▕
-     ││ Keine Backups.                                │▕
-     │╰───────────────────────────────────────────────╯▕
-  »  │╭─ Letzte Läufe ────────────────────────────────╮▕
+  »  ││ Keine Backups.                                │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

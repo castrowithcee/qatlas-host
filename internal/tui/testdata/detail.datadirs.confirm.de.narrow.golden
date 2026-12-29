@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ◎  │  Datenordner anlegen                             
   ╔═ Datenordner anlegen ════════════════════════ × ═╗  
   ║ ⚠ Die fehlenden Datenordner des Stacks demo-     ║  
   ║   stack anlegen und ihn ausrollen?               ║  
   ║                                                  ║  
   ║ Es werden nur die unten genannten Ordner mit     ║  
- [║ diesem Besitzer und Modus angelegt. Vorhandene   ║╗ 
-  ║ Ordner bleiben unverändert. Danach wird ein Lauf ║║ 
-  ║ des Stacks gestartet.                            ║╝ 
+ [║ diesem Besitzer und Modus angelegt. Vorhandene   ║  
+  ║ Ordner bleiben unverändert. Danach wird ein Lauf ║  
+  ║ des Stacks gestartet.                            ║━ 
   ║ Stack-Ordner: /srv/stacks/demo-stack             ║  
   ║ Besitzer: 1000:1000                              ║  
-  ║ Modus: 0750                                      ║╮ 
-  ║   data/db                                        ║│ 
-  ║   data/files                                     ║╯ 
+  ║ Modus: 0750                                      ║  
+  ║   data/db                                        ║  
+  ║   data/files                                     ║─ 
   ║                                                  ║  
   ║                 > abbrechen <  [ ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

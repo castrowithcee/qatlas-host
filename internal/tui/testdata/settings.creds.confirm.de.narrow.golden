@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Zugangsdaten     ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Deployment › Zugangsdaten       
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ◎  │  Zugangsdaten setzen                             
   ▣  │                                                  
-  ◈  │                   ╭────────────────────────────╮ 
-  ◷  │  Zugangsdaten     │ Registry-Login           ▾ │ 
-  ╔═ Zugangsdaten setzen ════════════════════════ × ═╗╯ 
-  ║ ⚠ Die Zugangsdaten                               ║╮ 
- [║   registry.registry.example.test-5000 speichern? ║│ 
-  ║                                                  ║╯ 
-  ║ Der Dienst speichert den Wert und zeigt ihn nie  ║╮ 
-  ║ wieder. Zugangsdaten gleichen Namens werden      ║│ 
-  ║ ersetzt.                                         ║│ 
-  ║                                                  ║╯ 
-  ║                 > abbrechen <  [ ja, ausführen ] ║╗ 
-  ╚══════════════════════════════════════════════════╝║ 
-     │                   ╚════════════════════════════╝ 
-     │                   verborgen: das Registry-Token  
-     │                   oder das GitHub-Token          
-     │                                                  
+  ◈  │Zugangsdaten                                      
+  ◷  │ Registry-Login                                ▾  
+  ╔═ Zugangsdaten setzen ════════════════════════ × ═╗─ 
+  ║ ⚠ Die Zugangsdaten                               ║  
+ [║   registry.registry.example.test-5000 speichern? ║  
+  ║                                                  ║─ 
+  ║ Der Dienst speichert den Wert und zeigt ihn nie  ║  
+  ║ wieder. Zugangsdaten gleichen Namens werden      ║  
+  ║ ersetzt.                                         ║─ 
+  ║                                                  ║  
+  ║                 > abbrechen <  [ ja, ausführen ] ║  
+  ╚══════════════════════════════════════════════════╝━ 
+     │verborgen: das Registry-Token oder das GitHub-    
+     │Token                                             
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

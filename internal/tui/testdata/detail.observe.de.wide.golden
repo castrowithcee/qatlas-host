@@ -1,47 +1,47 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • Einstellungen entfernen • Registries prüfen • Zurück                 Aktionen • Hilfe 
-  ▸ ◎ Host                │  mail-relay                                                                                 
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Modus        manuell                                                                       
-  ▸ ◷ Überwachung         │  Zustand      beobachtet bis 12:00                                                          
-  ▸ ▦ Software            │  Befunde      keine                                                                         
-  ▸ ◌ Netzwerk            │  Beobachtung  Update bbbbbbbbbbbb bis 12:00, noch 35 Min.                                   
-  ▾ ▤ Deployment          │  Update       APP_VERSION von 1.0.0 auf 2.0.0                                               
-        Stacks            │    Ein Ausfall bis zum Ende bekommt einen Neustart. Hält er an, rollt Qatlas Host das       
-         [Übersicht]      │    Update mit dem Backup zurück, und Daten seit dem Update gehen dabei verloren. Nach dem   
-          Update-Regeln   │    Ende gilt die normale Reparatur, nur mit Neustarts.                                      
-          Backup          │                                                                                             
-          Compose         │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮ 
-          Prüfung         ││ RELAY_VERSION  example/relay                                                             │ 
-        Änderungen        ││   3.1  aktuell                                                                           │ 
-        Läufe             │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Container         │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮ 
-        Vorschläge        ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │ 
-        Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Wartungsfenster   │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮ 
-        Benachrichtigung… ││ Nie auf Updates geprüft, daher gibt es keine Release-Notes.                              │ 
-        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-        Backups           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮ 
-        Limits            ││ Keine Geheimnisse.                                                                       │ 
-  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │ 
-                          ││ arbeitet.                                                                                │ 
-                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ Keine Backups.                                                                           │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮ 
-                          ││ erfolgreich  10-28 03:10  poll  31s                                                      │ 
-                          ││   20261028T031000Z-0000000e                                                              │ 
-                          ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-                          │╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮ 
-                          ││ Nicht geprüft.                                                                           │ 
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
-  « Einklappen            │                                                                                             
+  ▸ ◉ Übersicht           │ Log  Einstellungen entfernen  Registries prüfen  Update-Regeln  Zurück      Aktionen  Hilfe 
+  ▸ ◎ Host                │  mail-relay                                                                                ▐
+  ▸ ▣ Sicherheit          │                                                                                            ▐
+  ▸ ◈ Backups             │  Modus        manuell                                                                      ▐
+  ▸ ◷ Überwachung         │  Zustand      beobachtet bis 12:00                                                         ▐
+  ▸ ▦ Software            │  Befunde      keine                                                                        ▐
+  ▸ ◌ Netzwerk            │  Beobachtung  Update bbbbbbbbbbbb bis 12:00, noch 35 Min.                                  ▐
+  ▾ ▤ Deployment          │  Update       APP_VERSION von 1.0.0 auf 2.0.0                                              ▐
+        Stacks            │    Ein Ausfall bis zum Ende bekommt einen Neustart. Hält er an, rollt Qatlas Host das      ▐
+         [Übersicht]      │    Update mit dem Backup zurück, und Daten seit dem Update gehen dabei verloren. Nach dem  ▐
+          Update-Regeln   │    Ende gilt die normale Reparatur, nur mit Neustarts.                                     ▐
+          Backup          │                                                                                            ▐
+          Compose         │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+          Prüfung         ││ RELAY_VERSION  example/relay                                                             │▐
+        Änderungen        ││   3.1  aktuell                                                                           │▐
+        Läufe             │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Container         │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+        Vorschläge        ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+        Zugangsdaten      │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Wartungsfenster   │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+        Benachrichtigung… ││ Nie auf Updates geprüft, daher gibt es keine Release-Notes.                              │▐
+        Webhooks          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Backups           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
+        Limits            ││ Keine Geheimnisse.                                                                       │▐
+  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▐
+                          ││ arbeitet.                                                                                │▐
+                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Keine Backups.                                                                           │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▐
+                          ││ erfolgreich  10-28 03:10  poll  31s                                                      │▐
+                          ││   20261028T031000Z-0000000e                                                              │▐
+                          ││   qhost/example-host/mail-relay/20261028T031000Z-0000000e                                │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▐
+  « Einklappen            ││ Nicht geprüft.                                                                           │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:00

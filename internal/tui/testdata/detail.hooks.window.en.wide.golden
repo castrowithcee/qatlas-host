@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◉ Overview            │ log  update  back to before update  clear settings  check registries  back    actions  help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  mode      automatic                                                                       ▐
@@ -52,13 +52,13 @@
                           ││ failed  10-29 02:00  poll  850ms                                                         │▐
                           ││   20261029T020000Z-00000010                                                              │▐
                           ││   compose pull failed: registry unreachable                                              │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Deploy  works                                                                            │▐
-                          ││   Compose starts the stack from compose.yaml                                             │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Functions ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Deploy  works                                                                            │▕
+                          ││   Compose starts the stack from compose.yaml                                             │▕
                           ││ Update  works, automatic                                                                 │▕
                           ││   the maintenance window updates APP_VERSION by itself                                   │▕
                           ││ Rollback with data  works                                                                │▕
-                          ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
-                          ││   the change                                                                             │▕
-  « Collapse              ││ Backup  works                                                                            │▕
+  « Collapse              ││   a failed run goes back to the previous commit and restores the backup it made before   │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

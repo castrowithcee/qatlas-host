@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it                                       actions • help 
+  ◉  │ cancel  yes, do it                                         actions  help 
   ◎  │  ⚠ Take over the repository /srv/demo-foreign as a local stack folder?  ▐
   ▣  │                                                                         ▐
   ◈  │  Yes makes the changes listed below.                                    ▐
@@ -15,10 +15,10 @@
      │                                                                         ▐
      │    owner: root, group: root, mode: 0755                                 ▐
      │    the service can write it: yes                                        ▐
-     │    permissions are set: no                                              ▐
-     │                                                                         ▐
-     │  Stacks (1)                                                             ▐
+     │    permissions are set: no                                              ▕
+     │                                                                         ▕
+     │  Stacks (1)                                                             ▕
      │    legacy-blog (folder .)                                               ▕
-     │      works: deploy                                                      ▕
-     │      does not work: backup                                              ▕
-  »  │                                                                         ▕
+  »  │      works: deploy                                                      ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

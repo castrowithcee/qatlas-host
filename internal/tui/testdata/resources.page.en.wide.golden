@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ change • search • menu • reload • quit • back                                actions • help 
+  ▸ ◉ Overview            │ change  search  menu  reload  quit  back                                      actions  help 
   ▸ ◎ Host                │  A level applies only after a value stayed beyond its threshold for the time in Held for.   
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  WATCHED                WARNING  CRITICAL  HELD FOR                                         
@@ -31,10 +31,10 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │╭─ Disk space ──────────────────────────────────────────────────────────────────────────────╮
                           ││ The used share of every file system, each on its own, such as /srv. A full disk stops     │
                           ││ databases and containers from writing. Warning and critical each apply once the share     │
                           ││ stayed at or above the threshold for the time held.                                       │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

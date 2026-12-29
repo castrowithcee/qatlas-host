@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                                Aktionen  Hilfe 
   ◎  │  Prüfung eines Stacks                                                    
   ▣  │                                                                          
   ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │                            ╔═══════════════════════════════════════════╗▕
- [▤] │ > Adresse (URL)            ║ http://localhost:8080/health_             ║▕
-  ⚙  │                            ╚═══════════════════════════════════════════╝▐
-     │                            Eine absolute http- oder https-URL, zum      ▐
-     │                            Beispiel http://localhost:8080/health. Leer, ▐
-     │                            wenn unten ein Dienst steht.                 ▐
-     │                            [!] der Dienst hat die Anfrage abgelehnt:    ▕
-     │                            stack settings: check.http.url: must be an   ▕
-     │                            absolute http or https URL (got "x"):        ▕
-     │                            Korrigiere das Feld.                         ▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Dienst                   │ leer                                      │▕
-     │                            ╰───────────────────────────────────────────╯▕
+  ◌  │ Adresse (URL)                                                           ▕
+ [▤] │ http://localhost:8080/health_                                           ▕
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ Eine absolute http- oder https-URL, zum Beispiel                        ▐
+     │ http://localhost:8080/health. Leer, wenn unten ein Dienst steht.        ▐
+     │ [!] der Dienst hat die Anfrage abgelehnt: stack settings:               ▕
+     │ check.http.url: must be an absolute http or https URL (got "x"):        ▕
+     │ Korrigiere das Feld.                                                    ▕
+     │ Dienst                                                                  ▕
+     │ leer                                                                    ▕
+     │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

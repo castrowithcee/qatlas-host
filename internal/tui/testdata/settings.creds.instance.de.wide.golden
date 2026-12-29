@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ hinzufügen • entfernen • Instanz • Menü • Neu laden • Beenden • Zurück     Aktionen • Hilfe 
-  ▸ ◎ Host                │  Instanz: system                                                                            
-  ▸ ▣ Sicherheit          │  NAME                GESPEICHERT                                                            
-  ▸ ◈ Backups             │  ────────────────────────────────────                                                       
-  ▸ ◷ Überwachung         │> registry.docker.io  2026-10-30 09:00                                                       
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │                                                                                             
-        Stacks            │                                                                                             
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-       [Zugangsdaten]     │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ hinzufügen  entfernen  Instanz  Menü  Neu laden  Beenden  Zurück            Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  Instanz: system                                                                            
+  ▸ ▣ Sicherheit         ▐│  NAME                GESPEICHERT                                                            
+  ▸ ◈ Backups            ▐│  ────────────────────────────────────                                                       
+  ▸ ◷ Überwachung        ▐│> registry.docker.io  2026-10-30 09:00                                                       
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Netzwerk           ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│                                                                                             
+        Stacks           ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+       [Zugangsdaten]    ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

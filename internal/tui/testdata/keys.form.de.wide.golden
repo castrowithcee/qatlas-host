@@ -1,47 +1,47 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Backup eines Stacks                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
-  ▸ ◷ Überwachung         │  unverändert.                                                                               
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk      ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗══════════════════╗ 
-  ▾ ▤ Deployment    ║ / suchen…                                                                    ║                ▾ ║ 
-        Stacks      ║                                                                              ║══════════════════╝ 
-          Übersicht ║ Dieser Bildschirm                                                            ║tacks vor einem     
-          Update-Reg║ > enter      Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder          ║                    
-         [Backup]   ║ >                                übernimmt den markierten Eintrag.           ║──────────────────╮ 
-          Compose   ║   tab        nächstes Feld       Wechselt zum nächsten Feld des Formulars.   ║                  │ 
-          Prüfung   ║   shift+tab  voriges Feld        Wechselt zum vorigen Feld des Formulars.    ║──────────────────╯ 
-        Änderungen  ║   ctrl+s     speichern           Speichert Ihre Änderungen.                  ║──────────────────╮ 
-        Läufe       ║   space      markieren           Öffnet die Auswahl des Feldes.              ║mes der Compose-  │ 
-        Container   ║                                                                              ║                  │ 
-        Vorschläge  ║ Überall                                                                      ║──────────────────╯ 
-        Zugangsdaten║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║──────────────────╮ 
-        Wartungsfens║                                  dieses Bildschirms.                         ║                  │ 
-        Benachrichti║   :          Befehle             Öffnet eine Seite oder führt eine Aktion    ║──────────────────╯ 
-        Webhooks    ║                                  aus, jeweils über den Namen.                ║──────────────────╮ 
-        Backups     ║   |          Seitenleiste        Klappt die Seitenleiste zu einem Streifen   ║                ▾ │ 
-        Limits      ║                                  mit Icons ein oder wieder aus.              ║──────────────────╯ 
-  ▸ ⚙ Einstellungen ║   F3         laufende Arbeit     Listet die laufende Arbeit und wie die      ║──────────────────╮ 
-                    ║                                  letzte Arbeit endete.                       ║                  │ 
-                    ║   !          Meldungen           Zeigt die Meldungen mit ihren Details.      ║──────────────────╯ 
-                    ║   ctrl+c     Beenden             Beendet das Programm sofort, ohne           ║──────────────────╮ 
-                    ║                                  Rückfrage.                                  ║                  │ 
-                    ║   esc        Zurück              Geht einen Schritt zurück oder schließt,    ║──────────────────╯ 
-                    ║                                  was offen ist.                              ║                    
-                    ║   k/F4       Aktionen            Listet die Aktionen dieses Bildschirms und  ║                    
-                    ║                                  die überall gültigen auf, jede mit Taste    ║                    
-                    ║                                  und einem Satz.                             ║                    
+  ▸ ◈ Backups       ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗n bleiben           
+  ▸ ◷ Überwachung   ║  _Suchen…                                                                    ║                    
+  ▸ ▦ Software      ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                    
+  ▸ ◌ Netzwerk      ║                                                                              ║                    
+  ▾ ▤ Deployment    ║ Dieser Bildschirm                                                            ║                 ▾  
+        Stacks      ║ > Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder               enter ║━━━━━━━━━━━━━━━━━━━ 
+          Übersicht ║ >                     übernimmt den markierten Eintrag.                      ║isten unten bleiben 
+          Update-Reg║   nächstes Feld       Wechselt zum nächsten Feld des                     tab ║                    
+         [Backup]   ║                       Formulars.                                             ║                    
+          Compose   ║   voriges Feld        Wechselt zum vorigen Feld des                shift+tab ║                    
+          Prüfung   ║                       Formulars.                                             ║─────────────────── 
+        Änderungen  ║   speichern           Speichert Ihre Änderungen.                      ctrl+s ║                    
+        Läufe       ║   markieren           Öffnet die Auswahl des Feldes.                   space ║taste hakt ab)      
+        Container   ║                                                                              ║─────────────────── 
+        Vorschläge  ║ Überall                                                                      ║                    
+        Zugangsdaten║   Hilfe               Öffnet die Hilfe mit Themen und den               ?/F9 ║                    
+        Wartungsfens║                       Tasten dieses Bildschirms.                             ║─────────────────── 
+        Benachrichti║   Befehle             Öffnet eine Seite oder führt eine                    : ║                    
+        Webhooks    ║                       Aktion aus, jeweils über den Namen.                    ║                 ▾  
+        Backups     ║   Seitenleiste        Klappt die Seitenleiste zu einem                     | ║─────────────────── 
+        Limits      ║                       Streifen mit Icons ein oder wieder                     ║                    
+  ▸ ⚙ Einstellungen ║                       aus.                                                   ║                    
+                    ║   laufende Arbeit     Listet die laufende Arbeit und wie                  F3 ║─────────────────── 
+                    ║                       die letzte Arbeit endete.                              ║                    
+                    ║   Meldungen           Zeigt die Meldungen mit ihren                        ! ║                    
+                    ║                       Details.                                               ║─────────────────── 
+                    ║   Beenden             Beendet das Programm sofort, ohne               ctrl+c ║                    
+                    ║                       Rückfrage.                                             ║                    
+                    ║   Zurück              Geht einen Schritt zurück oder                     esc ║                    
+                    ║                       schließt, was offen ist.                               ║                    
+                    ║   Aktionen            Listet die Aktionen dieses             k/F4/ctrl+space ║                    
+                    ║                       Bildschirms und die überall gültigen                   ║                    
+                    ║                       auf, jede mit Taste und einem Satz.                    ║                    
                     ║                                                                              ║                    
-                    ║ enter ausführen  / Suchen  esc/k Schließen                                   ║                    
+                    ║ enter ausführen  esc/F4 Schließen                                            ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

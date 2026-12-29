@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Host channels     ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Settings › Host channels        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                            actions  help 
   ◎  │  Open the vault                                  
   ▣  │                                                  
-  ◈  │                   ╭────────────────────────────╮ 
-  ◷  │  Open with        │ recovery key             ▾ │ 
-  ▦  │                   ╰────────────────────────────╯ 
-  ◌  │                   ╔════════════════════════════╗ 
-  ▤  │> Passphrase or    ║ ••••••••••••••••••••••••_  ║ 
- [⚙] │  recovery key     ║                            ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   hidden, pasted here and never  
-     │                   stored on the server           
-     │                                                  
+  ◈  │Open with                                         
+  ◷  │ recovery key                                  ▾  
+  ▦  │───────────────────────────────────────────────── 
+  ◌  │Passphrase or recovery key                        
+  ▤  │ ••••••••••••••••••••••••_                        
+ [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │hidden, pasted here and never stored on the       
+     │server                                            
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

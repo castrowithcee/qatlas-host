@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • update • Auf neueste aktualisieren • Zurück                          Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  update  Auf neueste aktualisieren  zurück auf Stand davor  Zurück      Aktionen  Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -18,8 +18,8 @@
         Läufe             ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
         Container         ││   Quelle example/app                                                                     │▐
         Vorschläge        ││   ▾ 1.5.0  Spring release                                                                │▐
-        Zugangsdaten      ││     Adds a dark theme.                                                                   │▐
-        Wartungsfenster   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Zugangsdaten      ││     Adds a dark theme.                                                                   │▕
+        Wartungsfenster   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
         Benachrichtigung… │╭─ Major ──────────────────────────────────────────────────────────────────────────────────╮▕
         Webhooks          ││ APP_VERSION  1.5.0 -> 2.0.0                                                              │▕
         Backups           ││   Quelle example/app                                                                     │▕
@@ -35,6 +35,6 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
-  « Einklappen            ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

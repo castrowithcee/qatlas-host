@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                            actions  help 
   ◎  │  demo-stack                                                             ▐
   ▣  │                                                                         ▐
   ◈  │  mode      automatic                                                    ▐
   ◷  │  state     deployed                                                     ▐
   ▦  │  ╔═ Remove the settings of a stack ═════════════════════════ × ═╗       ▐
-  ◌  │  ║ ⚠ Remove all settings of the stack demo-stack?               ║       ▐
+  ◌  │  ║ ⚠ Remove all settings of the stack demo-stack?               ║       ▕
  [▤] │╭─║                                                              ║──────╮▕
   ⚙  ││ ║ A commit deletes the settings file of the stack, with update ║      │▕
      ││ ║ rules, backup, compose files and check, and is pushed to its ║      │▕
@@ -19,6 +19,6 @@
      ││   source example/app                                                  │▕
      ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
      ││     Adds a dark theme.                                                │▕
-     ││                                                                       │▕
-     ││     - faster start                                                    │▕
-  »  ││     - fixes the upload limit                                          │▕
+  »  ││                                                                       │▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

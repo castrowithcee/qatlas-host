@@ -164,7 +164,7 @@ func (m *model) frame() *kittui.Frame { return kittui.NewFrame(m.pageKeys(), m.t
 
 func (m *model) frameSpec() kittui.FrameSpec {
 	icons := map[string]string{uiprefs.IconsUnicode: "◆", uiprefs.IconsNerdFont: "\uf0c2"}
-	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
+	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, StatusBar: m.prefs.StatusBar, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
 		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: kittui.NavSidebar, Sidebar: m.sidebar, Focus: m.zone, Input: m.input(),
 		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
 		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.cardHints(m.footerHints()))}

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ angehaltene Stacks • deploy     Aktionen • Hilfe 
+  ◉  │ angehaltene Stacks  deploy       Aktionen  Hilfe 
   ◎  │  ⚠ 1 neuer Stack in /srv/stacks-example (system) 
   ▣  │  ist angehalten und wartet auf deine             
   ◈  │  Entscheidung. Über der Grenze: 256 Stacks       
@@ -21,6 +21,6 @@
      │╰────────────────────────────────────────────────╯
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                                        

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                 ⠋ Lauf web-shop 0:42  ● Stop 3 Stacks: gescheitert
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ schließen                                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  stop beendet: 1 ok, 1 fehlgeschlagen                                                       
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  ok                                                                             
-  ▸ ◷ Überwachung         │    gestoppt, bleibt gestoppt, bis er gestartet wird                                         
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │  mail-relay  fehlgeschlagen                                                                 
-  ▾ ▤ Deployment          │    die Stack-Aktion ist fehlgeschlagen: compose stop failed                                 
-       [Stacks]           │                                                                                             
-        Änderungen        │  wiki  nicht ausgeführt                                                                     
-        Läufe             │    ein früherer Stack ist fehlgeschlagen                                                    
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ schließen                                                                   Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  stop beendet: 1 ok, 1 fehlgeschlagen                                                       
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  demo-stack  ok                                                                             
+  ▸ ◷ Überwachung        ▐│    gestoppt, bleibt gestoppt, bis er gestartet wird                                         
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Netzwerk           ▐│  mail-relay  fehlgeschlagen                                                                 
+  ▾ ▤ Deployment         ▐│    die Stack-Aktion ist fehlgeschlagen: compose stop failed                                 
+       [Stacks]          ▐│                                                                                             
+        Änderungen       ▐│  wiki  nicht ausgeführt                                                                     
+        Läufe            ▐│    ein früherer Stack ist fehlgeschlagen                                                    
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                      ⠋ Lauf web-shop 0:42  ● Stop 3 Stacks: gescheitert

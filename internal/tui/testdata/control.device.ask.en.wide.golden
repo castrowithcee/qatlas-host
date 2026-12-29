@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                               actions  help 
   ▸ ◎ Host                │      HOST                 STATE                          KEY SWAP        FAILING  VERSION   
   ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────   
   ▸ ◈ Backups             │ ╔═ Propose the device to the hosts ════════════════════════ × ═╗                            
@@ -44,7 +44,7 @@
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
   « Collapse              │  and changes nothing on its own.                                                            
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

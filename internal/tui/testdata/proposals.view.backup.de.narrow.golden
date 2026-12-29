@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ablehnen  Menü  Neu laden  Beenden  Zurück    Aktionen  Hilfe 
   ◎  │  Stack sichern                                                    p-0030 
   ▣  │                                                                          
   ◈  │  Begründung: before the release                                          
@@ -19,6 +19,6 @@
      │    er still, das kann lange dauern. An seinen Dateien ändert sich        
      │    nichts.                                                               
      │    Der Stack hat jetzt 2 Backups. Danach werden die Backups über seine   
-     │    Aufbewahrungsgrenzen hinaus endgültig gelöscht, die ältesten zuerst.  
-     │                                                                          
-  »  │                                                                          
+  »  │    Aufbewahrungsgrenzen hinaus endgültig gelöscht, die ältesten zuerst.  
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

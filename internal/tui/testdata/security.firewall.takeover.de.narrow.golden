@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Regeln und Ports                    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Firewall übernehmen • Port-Grund • Zone • Menü          Aktionen • Hilfe 
+  ◉  │ Firewall übernehmen  Port-Grund  Zone  Menü  Neu laden   Aktionen  Hilfe 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⓘ Qatlas Host kann die Firewall von nftables übernehmen.          │▐
   ◈  ││     Das geht in zwei Schritten, jeder mit eigener Rückfrage. Schritt  │▐
@@ -13,12 +13,12 @@
      │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
      ││ Firewall: nftables                                                    │▐
-     ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet s │▐
-     ││ Regeln: gelesen                                                       │▐
+     ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet s │▕
+     ││ Regeln: gelesen                                                       │▕
      ││ Docker nutzt: Docker ist nicht installiert                            │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
      │╭─ Firewall nach ufw übernehmen ───── jede Regel lässt sich übernehmen ─╮▕
      ││ nftables inet filter input (both): tcp dport 22 accept                │▕
-     ││   -> ufw allow 22/tcp                                                 │▕
-     ││ nftables inet filter input (both): tcp dport 443 accept               │▕
-  »  ││   -> ufw allow 443/tcp                                                │▕
+  »  ││   -> ufw allow 22/tcp                                                 │▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

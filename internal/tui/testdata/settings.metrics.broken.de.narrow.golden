@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
-  ◎  │                          ╭─────────────────────────────────────────────╮▕
-  ▣  │   Minuten behalten       │ 7d                                          │▕
-  ◈  │                          ╰─────────────────────────────────────────────╯▕
-  ◷  │                          ╔═════════════════════════════════════════════╗▕
-  ▦  │ > Stunden behalten       ║ 365d_                                       ║▕
-  ◌  │                          ╚═════════════════════════════════════════════╝▕
-  ▤  │                          Werte je Stunde, 7d bis 1825d, mindestens so   ▕
- [⚙] │                          lange wie Minuten                              ▕
-     │Container-Metriken                                                       ▐
-     │                            ╭───────────────────────────────────────────╮▐
-     │   Container-Metriken       │ the settings file                         │▐
-     │   behalten                 │ /var/lib/qhost/container-metrics.json of  │▐
-     │                            │ the container metrics cannot be used      │▐
-     │                            │ (invalid). Fix or remove the file; until  │▐
-     │                            │ then the hourly values are kept for 1825  │▐
-     │                            │ days (die Einstellungsdatei ist nicht     │▐
-     │                            │ nutzbar, daher wird die Aufbewahrung hier │▐
-     │                            │ nicht geändert)                           │▐
-     │                            ╰───────────────────────────────────────────╯▐
+  ◉  │ verwerfen                                                Aktionen  Hilfe 
+  ◎  │ Minuten behalten                                                        ▕
+  ▣  │ 7d                                                                      ▕
+  ◈  │─────────────────────────────────────────────────────────────────────────▕
+  ◷  │ Stunden behalten                                                        ▕
+  ▦  │ 365d_                                                                   ▕
+  ◌  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
+  ▤  │ Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten          ▕
+ [⚙] │Container-Metriken                                                       ▕
+     │ Container-Metriken behalten                                             ▐
+     │ the settings file /var/lib/qhost/container-metrics.json of the          ▐
+     │ container metrics cannot be used (invalid). Fix or remove the file;     ▐
+     │ until then the hourly values are kept for 1825 days (die                ▐
+     │ Einstellungsdatei ist nicht nutzbar, daher wird die Aufbewahrung hier   ▐
+     │ nicht geändert)                                                         ▐
+     │─────────────────────────────────────────────────────────────────────────▐
+     │                                                                         ▐
+     │                                                                         ▐
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

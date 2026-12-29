@@ -35,6 +35,12 @@ func endRun(b *fakeBackend, stack string) {
 	setActive(b, stack, "")
 }
 
+// statusLine is the last line of the screen, the status bar.
+func statusLine(m *Model) string {
+	screen := m.render()
+	return screen[strings.LastIndex(screen, "\n")+1:]
+}
+
 // header is the first line of the screen.
 func header(m *Model) string {
 	head, _, _ := strings.Cut(m.render(), "\n")
@@ -55,12 +61,12 @@ func TestRunningWorkTakesNoRoomAtRest(t *testing.T) {
 
 func TestRunningWorkShowsEveryRunAndTheWindowCounted(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	if h := header(m); !strings.Contains(h, "⠋ Run web-shop 0:42") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "⠋ Run web-shop 0:42") {
+		t.Fatalf("status bar %q", h)
 	}
 	m = newTestModel(t, i18n.English, busyBackend(), wideWidth, goldenRows)
-	if h := header(m); !strings.Contains(h, "Run mail-relay 1:42 +2") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "Run mail-relay 1:42 +2") {
+		t.Fatalf("status bar %q", h)
 	}
 	send(m, "f3")
 	contains(t, m, "3 running", "Run mail-relay 1:42", "Run web-shop 0:42", "Maintenance window 5:00")
@@ -74,8 +80,8 @@ func TestRunningWorkShowsEveryRunAndTheWindowCounted(t *testing.T) {
 	// The pulse steps the wait indicator and the running time.
 	m.now = func() time.Time { return testNow.Add(time.Second) }
 	m.Update(pulseMsg{})
-	if h := header(m); !strings.Contains(h, "⠙ Run mail-relay 1:43 +2") {
-		t.Fatalf("header after a pulse %q", h)
+	if h := statusLine(m); !strings.Contains(h, "⠙ Run mail-relay 1:43 +2") {
+		t.Fatalf("status bar after a pulse %q", h)
 	}
 }
 
@@ -145,12 +151,12 @@ func TestAnEndedRunShowsItsResultBriefly(t *testing.T) {
 	endRun(b, "web-shop")
 	b.runs.Runs[0].Result = "rolled-back"
 	load(t, m)
-	if h := header(m); !strings.Contains(h, "Run web-shop: failed") || strings.Contains(h, "⠋") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "Run web-shop: failed") || strings.Contains(h, "⠋") {
+		t.Fatalf("status bar %q", h)
 	}
 	m.now = func() time.Time { return testNow.Add(endShown) }
 	m.Update(pulseMsg{})
-	if h := header(m); strings.Contains(h, "web-shop") {
+	if h := statusLine(m); strings.Contains(h, "web-shop") {
 		t.Fatalf("the end stays: %q", h)
 	}
 	// Without a record the run just ended; the window too.
@@ -168,15 +174,15 @@ func TestOwnActionShowsInTheHeaderAndItsEnd(t *testing.T) {
 	m := newActionModel(t, b)
 	selectStack(t, m, "demo-stack")
 	send(m, "a", "y")
-	if h := header(m); !strings.Contains(h, "Deploy demo-stack: succeeded") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "Deploy demo-stack: succeeded") {
+		t.Fatalf("status bar %q", h)
 	}
 	m = newTestModel(t, i18n.English, b, wideWidth, progressRows)
 	held := startUpdate(t, m, b, "demo-stack")
 	load(t, m)
 	// The run the update made is the action of the interface, no run of its own.
-	if h := header(m); !strings.Contains(h, "Update demo-stack 0:00 +1") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "Update demo-stack 0:00 +1") {
+		t.Fatalf("status bar %q", h)
 	}
 	send(m, "esc", "go:runs", "f3")
 	contains(t, m, "Update demo-stack 0:00", "Run web-shop", "show progress")
@@ -187,8 +193,8 @@ func TestOwnActionShowsInTheHeaderAndItsEnd(t *testing.T) {
 	endRun(b, "demo-stack")
 	answerHeld(t, m, &held)
 	load(t, m)
-	if h := header(m); !strings.Contains(h, "Update demo-stack: succeeded") || strings.Contains(h, "Run demo-stack") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "Update demo-stack: succeeded") || strings.Contains(h, "Run demo-stack") {
+		t.Fatalf("status bar %q", h)
 	}
 }
 

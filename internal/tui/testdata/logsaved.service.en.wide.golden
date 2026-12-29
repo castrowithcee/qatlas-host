@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                             ⠋ Run web-shop 3:00:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ search • follow • period • wrap lines • timestamps • save log • back         actions • help 
-  ▸ ◎ Host               ▐│  Service log                                                                      all levels
-  ▸ ▣ Security           ▐│  INFO service started version=1.2.3                                                         
-  ▸ ◈ Backups            ▐│  DEBUG poll tick                                                                            
-  ▸ ◷ Monitoring         ▐│  WARN maintenance window without a bound source window="night shift"                        
-  ▸ ▦ Software           ▐│  ERROR registry unreachable                                                                 
-  ▸ ◌ Network            ▕│                                                                                             
-  ▾ ▤ Deployment         ▕│                                                  ╭────────────────────────────────────────╮ 
+  ▸ ▣ Security           ▕│ search  follow  period  wrap lines  timestamps  save log  level  back         actions  help 
+  ▸ ◈ Backups            ▐│  Service log                                                                      all levels
+  ▸ ◷ Monitoring         ▐│  INFO service started version=1.2.3                                                         
+  ▸ ▦ Software           ▐│  DEBUG poll tick                                                                            
+  ▸ ◌ Network            ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▾ ▤ Deployment         ▕│  ERROR registry unreachable                      ╭────────────────────────────────────────╮ 
         Stacks           ▕│                                                  │ ✓ Log saved to /home/demo/qhost/qhost- │ 
         Changes          ▕│                                                  │   service-qhost-20261030-180000.log    │ 
        [Runs]            ▕│                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap╰────────────────────────────────────────╯4
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                  ⠋ Run web-shop 3:00:00

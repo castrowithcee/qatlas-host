@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • update • back               actions • help 
+  ◉  │ log  update  back                  actions  help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │╭───────────────────────────────────────────────╮▐
@@ -24,8 +24,8 @@
      │╭─ Changelog ───────────────────────────────────╮▐
      ││ APP_VERSION  1.4.2 -> 1.5.0                   │▐
      ││   source example/app                          │▐
-     ││   ▾ 1.5.0  Spring release  2026-10-29         │▐
-     ││     Adds a dark theme.                        │▐
+     ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
+     ││     Adds a dark theme.                        │▕
      ││                                               │▕
      ││     - faster start                            │▕
      ││     - fixes the upload limit                  │▕
@@ -42,6 +42,6 @@
      ││ under Deployment > Webhooks.                  │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Grants ──────────────────────────────────────╮▕
-     ││ A grant applies to the user and to every      │▕
-     ││ agent working under the account of the user.  │▕
-  »  ││ No grants for this stack. z grants an action  │▕
+  »  ││ A grant applies to the user and to every      │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

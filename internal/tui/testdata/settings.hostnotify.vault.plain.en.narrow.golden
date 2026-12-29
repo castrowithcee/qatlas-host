@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host channels     ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Settings › Host channels        
 ─────┬──────────────────────────────────────────────────
-  ◉  │ add • edit • send test • back     actions • help 
+  ◉  │ add  edit  send test  back         actions  help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Credentials of the host lie unencrypted. │
   ◈  ││     Credentials without a vault: 2. $ sets up  │
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

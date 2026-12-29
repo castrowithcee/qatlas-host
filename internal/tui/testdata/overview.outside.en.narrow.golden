@@ -1,15 +1,14 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉] │ open • menu • reload • back       actions • help 
+ [◉] │ open  menu  reload  quit  back     actions  help 
   ◎  │  Host ───────────────────────────────────────────
   ▣  │> Host service    reachable                       
-  ◈  │  Proposals       -                               
-  ◷  │  Monitoring ─────────────────────────────────────
-  ▦  │╭─ CPU ─────────────────╮ ╭─ Load ───────────────╮
-  ◌  ││         42 %          │ │         1.00         │
-  ▤  ││                       │ │       4 cores        │
-  ⚙  │╰───────────────────────╯ ╰──────────────────────╯
-     │╭─ Memory ──────────────╮ ╭─ Swap ───────────────╮
+  ◈  │  Monitoring ─────────────────────────────────────
+  ◷  │╭─ CPU ─────────────────╮ ╭─ Load ───────────────╮
+  ▦  ││         42 %          │ │         1.00         │
+  ◌  ││                       │ │       4 cores        │
+  ▤  │╰───────────────────────╯ ╰──────────────────────╯
+  ⚙  │╭─ Memory ──────────────╮ ╭─ Swap ───────────────╮
      ││         25 %          │ │          -           │
      ││      2.0/8.0 GiB      │ │                      │
      │╰───────────────────────╯ ╰──────────────────────╯
@@ -36,5 +35,6 @@
      │  mail-relay      ⚠ stopped outside Qatlas Host   
      │                  since 10-29 16:40               
      │  Recent runs                                     
-     │  web-shop        10-30 15:00  running            
-  »  │  demo-stack      10-30 14:02  succeeded          
+  »  │  web-shop        10-30 15:00  running            
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

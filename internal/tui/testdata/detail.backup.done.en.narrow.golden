@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup         ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                            actions  help 
   ◎  │  Backup of a stack                                                       
   ▣  │                                                                          
   ◈  │  Backup of the stack demo-stack. Update rules, check and compose files   
   ◷  │  stay as they are.                                                       
   ▦  │                                                                          
-  ◌  │  ╔═ Done ═══════════════════════════════════════════════════ × ═╗──────╮▕
- [▤] │  ║ Backup of the stack demo-stack saved.                        ║      │▕
-  ⚙  │  ║                                                              ║──────╯▕
-     │  ║ commit: 222222222222                                         ║──────╮▕
-     │  ║                                                              ║    ▾ │▕
-     │  ║                                                    > close < ║──────╯▕
-     │  ╚══════════════════════════════════════════════════════════════╝══════╗▐
-     │●> Keep (number)          ║ 5_                                   was: 3 ║▐
-     │                          ╚═════════════════════════════════════════════╝▐
-     │                          the newest backups kept, at least 1. Empty     ▐
-     │                          keeps 7 unless an age is set                   ▐
-     │                          ╭─────────────────────────────────────────────╮▐
-     │   Maximum age (days)     │ 30                                          │▐
-     │                          ╰─────────────────────────────────────────────╯▐
+  ◌  │ O╔═ Done ═══════════════════════════════════════════════════ × ═╗       ▕
+ [▤] │ n║ Backup of the stack demo-stack saved.                        ║     ▾ ▕
+  ⚙  │──║                                                              ║───────▕
+     │●K║ commit: 222222222222                                         ║       ▕
+     │ 5║                                                              ║was: 3 ▕
+     │━━║                                                    > close < ║━━━━━━━▕
+     │ t╚══════════════════════════════════════════════════════════════╝is set ▕
+     │ Maximum age (days)                                                      ▐
+     │ 30                                                                      ▐
+     │─────────────────────────────────────────────────────────────────────────▐
+     │                                                                         ▐
+     │                                                                         ▐
      │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

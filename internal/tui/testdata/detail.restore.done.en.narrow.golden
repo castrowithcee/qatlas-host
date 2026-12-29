@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • update • back               actions • help 
+  ◉  │ log  update  back                  actions  help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode      automatic                            ▐
   ◷  │  state     deployed                             ▐
   ▦  │  findings  1 warning                            ▐
-  ◌  │                                                 ▐
+  ◌  │                                                 ▕
  [▤] │╭─ Image versions ──────────────────────────────╮▕
   ⚙  ││ APP_VERSION  example/app                      │▕
      ││   1.4.2 -> 1.5.0  update available            │▕
@@ -15,10 +15,10 @@
      ││ No containers of this stack. Deploying it     │▕
      ││ creates them.                                 │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Changelog ───────────────────────────────────╮▕
-     ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
-     ││   sourc╭──────────────────────────────────────╮▕
-     ││   ▾ 1.5│ ✓ Backup 20261023T031000Z-4567cdef   │▕
-     ││     Add│   restored for the stack demo-stack. │▕
-     ││        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  »  ││     - f╰──────────────────────────────────────╯▕
+     │╭─ Change╭──────────────────────────────────────╮▕
+     ││ APP_VER│ ✓ Backup 20261023T031000Z-4567cdef   │▕
+     ││   sourc│   restored for the stack demo-stack. │▕
+     ││   ▾ 1.5│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  »  ││     Add╰──────────────────────────────────────╯▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

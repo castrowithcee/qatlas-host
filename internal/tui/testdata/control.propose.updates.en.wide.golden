@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▸ ◎ Host                │  Propose to install updates                                                                 
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Proposes to update the host when an administrator there applies it. Security updates alone   
   ▸ ◷ Monitoring          │are not offered, because they only run directly and the host does not permit that.           
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Updates           ║ all updates                                                        ▾ ║ 
-    ⌖[Control]            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Settings            │                    The host is never restarted.                                             
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Reason (optional) │ empty                                                                │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Network             │Updates                                                                                      
+  ▸ ▤ Deployment          │ all updates                                                                              ▾  
+    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Settings            │The host is never restarted.                                                                 
+                          │Reason (optional)                                                                            
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

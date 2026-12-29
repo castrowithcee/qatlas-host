@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Reposi… • abbrech… • leer an… • Aktionen • Hilfe 
+  ◉  │ Reposito…  abbrechen  leer anl…  Aktionen  Hilfe 
   ◎  │  ⚠ /srv/empty-example als leeren Stack-Ordner   ▐
   ▣  │    anlegen oder ein Repository hineinklonen?    ▐
   ◈  │                                                 ▐
@@ -12,13 +12,13 @@
      │  sich nichts.                                   ▐
      │                                                 ▐
      │    Ordner: /srv/empty-example                   ▐
-     │    Fall: leer (der Ordner fehlt oder ist leer.  ▐
-     │    Er wird ein leerer Stack-Ordner ohne Remote  ▐
-     │    oder bekommt einen Klon)                     ▐
+     │    Fall: leer (der Ordner fehlt oder ist leer.  ▕
+     │    Er wird ein leerer Stack-Ordner ohne Remote  ▕
+     │    oder bekommt einen Klon)                     ▕
      │    der Ordner fehlt. Der nächste vorhandene     ▕
      │    Ordner ist /srv                              ▕
      │    Eigentümer: root, Gruppe: root, Modus: 0755  ▕
      │    der Dienst kann ihn schreiben: nein          ▕
-     │    Rechte werden gesetzt: nein                  ▕
-     │                                                 ▕
-  »  │  Änderungen nach Ja                             ▕
+  »  │    Rechte werden gesetzt: nein                  ▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

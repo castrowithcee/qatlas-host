@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                            actions  help 
   ◎  │  Add a stack folder                              
   ▣  │                                                  
-  ◈  │         ╔══════════════════════════════════════╗ 
-  ◷  │> Folder ║ /srv/ex_                             ║ 
-  ▦  │         ╚══════════════════════════════════════╝ 
-  ◌  │         > ● /srv/example/blog/                   
- [▤] │           ● /srv/example/wiki/                   
-  ⚙  │         absolute path. It is only inspected,     
-     │         nothing changes before the questions     
-     │         ╭──────────────────────────────────────╮ 
-     │  Stacks │ start                              ▾ │ 
-     │         ╰──────────────────────────────────────╯ 
-     │                                                  
-     │                                                  
+  ◈  │Folder                                            
+  ◷  │ /srv/ex_                                         
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │> ● /srv/example/blog/                            
+ [▤] │  ● /srv/example/wiki/                            
+  ⚙  │absolute path. It is only inspected, nothing      
+     │changes before the questions                      
+     │Stacks                                            
+     │ start                                         ▾  
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

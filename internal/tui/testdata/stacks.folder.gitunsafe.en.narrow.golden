@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ add • fetch now • deploy key      actions • help 
+  ◉  │ add  fetch now  deploy key         actions  help 
   ◎  │          STACK                    CURRENT  AVAILA
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (0)   local        … 
@@ -12,8 +12,6 @@
      │      [ ] web-shop                 5.2.0,…  6.0.… 
      │      [ ] wiki                     1.41.0   unch… 
      │                                                  
-     │                                                  
-     │                                                  
      │╭─ /srv/stacks-example ──────────────────────────╮
      ││ address: ssh://git.example.test/ops/stacks.git │
      ││ last poll: Fri 2026-10-30 14:30                │
@@ -22,3 +20,5 @@
      ││ Nothing is fetched or deployed from it until   │
      ││ its .git is secured.                           │
   »  │╰────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                       ⠋ Run web-shop 0:42  ● Stop 3 stacks: failed
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ close                                                                        actions • help 
-  ▸ ◎ Host                │  stop finished: 1 ok, 1 failed                                                              
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  demo-stack  ok                                                                             
-  ▸ ◷ Monitoring          │    stopped, it stays stopped until it is started                                            
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │  mail-relay  failed                                                                         
-  ▾ ▤ Deployment          │    the stack action failed: compose stop failed                                             
-       [Stacks]           │                                                                                             
-        Changes           │  wiki  not run                                                                              
-        Runs              │    an earlier stack failed                                                                  
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ close                                                                         actions  help 
+  ▸ ◎ Host               ▐│  stop finished: 1 ok, 1 failed                                                              
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  demo-stack  ok                                                                             
+  ▸ ◷ Monitoring         ▐│    stopped, it stays stopped until it is started                                            
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Network            ▐│  mail-relay  failed                                                                         
+  ▾ ▤ Deployment         ▐│    the stack action failed: compose stop failed                                             
+       [Stacks]          ▐│                                                                                             
+        Changes          ▐│  wiki  not run                                                                              
+        Runs             ▐│    an earlier stack failed                                                                  
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                            ⠋ Run web-shop 0:42  ● Stop 3 stacks: failed

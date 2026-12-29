@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                               actions  help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  mode      automatic                                                                       ▐
@@ -20,8 +20,8 @@
         Proposals         ││║ rules, backup, compose files and check, and is pushed to its ║                          │▐
         Credentials       ││║ remote. Afterwards the stack is deployed but never updated.  ║                          │▐
         Maintenance wind… ││║                                                              ║                          │▐
-        Notifications     ││║                                   > cancel <  [!yes, do it ] ║                          │▐
-        Webhooks          ││╚══════════════════════════════════════════════════════════════╝                          │▐
+        Notifications     ││║                                   > cancel <  [!yes, do it ] ║                          │▕
+        Webhooks          ││╚══════════════════════════════════════════════════════════════╝                          │▕
         Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▕
         Limits            ││   more at https://example.invalid/app/releases                                           │▕
   ▸ ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
@@ -35,6 +35,6 @@
                           │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ A grant applies to the user and to every agent working under the account of the user.    │▕
                           ││ No grants for this stack. z grants an action on it.                                      │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
-  « Collapse              ││ 20261030T140100Z-0123abcd                                                                │▕
+  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

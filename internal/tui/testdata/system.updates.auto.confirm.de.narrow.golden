@@ -1,6 +1,6 @@
-◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗hop 0:42
+◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║────────
-  ◉  │  ║   mit Neustart, wenn ein Update ihn braucht?                 ║• Hilfe 
+  ◉  │  ║   mit Neustart, wenn ein Update ihn braucht?                 ║  Hilfe 
  [◎] │╭─║                                                              ║───────╮
   ▣  ││ ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║       │
   ◈  ││ ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║ alten │
@@ -19,6 +19,6 @@
      │  ║ Das Paket unattended-upgrades ist nicht installiert. Es wird▕║        
      │  ║ jetzt aus den Paketquellen dieses Hosts installiert.        ▕║        
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+  »  │  ║                                                              ║        
+─────┴──║                              > abbrechen <  [!ja, mit sudo ] ║────────
+        ╚══════════════════════════════════════════════════════════════╝hop 0:42

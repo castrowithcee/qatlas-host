@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                              ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                               actions  help 
   ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  running   1 warning             
@@ -21,6 +21,6 @@
         Limits            │                                                                                             
   ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                   ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded

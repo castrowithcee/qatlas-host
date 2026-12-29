@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Adresse • Zone • Menü • Neu laden • Beenden                                Aktionen • Hilfe 
-  ▸ ◎ Host                │╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
-  ▸ ▣ Sicherheit          ││ Hooks: 2                                                                                  │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Netzwerk            │   Adresse │ 127.0.0.1:8480                                                                │ 
-  ▾ ▤ Deployment          │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-        Stacks            │                                                                                             
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
->      [Webhooks]         │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ Adresse  Zone  Menü  Neu laden  Beenden                                     Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
+  ▸ ▣ Sicherheit         ▐││ Hooks: 2                                                                                  │
+  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▦ Software           ▐│ Adresse                                                                                     
+  ▸ ◌ Netzwerk           ▐│ 127.0.0.1:8480                                                                              
+  ▾ ▤ Deployment         ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Stacks           ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+>      [Webhooks]        ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

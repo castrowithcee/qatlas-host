@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3       ╔═ Host ändern ════════════════════════════════════════════ × ═╗        ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3       ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
 ──────────────────────────┬─║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║────────────────────────────
-  ▸ ◉ Übersicht           │ ║   mit Neustart, wenn ein Update ihn braucht?                 ║           Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ ║   mit Neustart, wenn ein Update ihn braucht?                 ║            Aktionen  Hilfe 
   ▾ ◎ Host                │╭║                                                              ║───────────────────────────╮
         Benutzer          ││║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║                           │
         Gruppen           ││║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║e alten Versionen weiter.  │
@@ -35,6 +35,6 @@
                           │ ║   f < <content>                                             ▕║                            
                           │ ║ $ [builtin] file-write                                      ▕║                            
                           │ ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║                            
-                          │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-  « Einklappen            │ ╚══════════════════════════════════════════════════════════════╝                            
+  « Einklappen            │ ║                                                              ║                            
+──────────────────────────┴─║                              > abbrechen <  [!ja, mit sudo ] ║────────────────────────────
+                            ╚══════════════════════════════════════════════════════════════╝        ⠋ Lauf web-shop 0:42

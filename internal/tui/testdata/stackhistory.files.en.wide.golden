@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ search • diff • menu • reload • quit • back                                  actions • help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││     ⚠ The list is not complete.                                                           │
-  ▸ ◈ Backups             ││     More files changed than are listed.                                                   │
-  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │  Files of commit 111111111111: Add the demo stack                                           
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │  FILE                     KIND                                                              
-       [Stacks]           │  ────────────────────────────────                                                           
-        Changes           │> demo-stack/compose.yaml  new                                                               
-        Runs              │  demo-stack/old.txt       deleted                                                           
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ search  diff  menu  reload  quit  back                                        actions  help 
+  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security           ▐││     ⚠ The list is not complete.                                                           │
+  ▸ ◈ Backups            ▐││     More files changed than are listed.                                                   │
+  ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software           ▐│  Files of commit 111111111111: Add the demo stack                                           
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│  FILE                     KIND                                                              
+       [Stacks]          ▐│  ────────────────────────────────                                                           
+        Changes          ▐│> demo-stack/compose.yaml  new                                                               
+        Runs             ▐│  demo-stack/old.txt       deleted                                                           
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

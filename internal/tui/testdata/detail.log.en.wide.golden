@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ search • follow • period • wrap lines • timestamps • save log • back         actions • help 
+  ▸ ◉ Overview            │ search  follow  period  wrap lines  timestamps  save log  menu  reload  back  actions  help 
   ▸ ◎ Host                │  demo-stack                                                                   all containers
   ▸ ▣ Security            │  demo-stack-app-1 app started on port 8080                                                  
   ▸ ◈ Backups             │  demo-stack-db-1  database system is ready                                                  
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-5 of 5
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

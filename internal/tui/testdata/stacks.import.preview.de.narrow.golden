@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
+  ◉  │ abbrechen  ja, ausführen         Aktionen  Hilfe 
   ◎  │  ⚠ Soll es mit dem Stack demo-stack weitergehen,▐
   ▣  │    im Ordner /srv/demo-stack, nachdem du gelesen▐
   ◈  │    hast, was er auf diesem Host darf?           ▐
@@ -18,8 +18,8 @@
      │    geschrieben am 2026-11-02T09:00:00Z von      ▐
      │    Qatlas Host v1.2.3 auf amd64.                ▐
      │    Der Stack stand beim Export still.           ▐
-     │    SHA-256 der Datei:                           ▐
-     │    ababababababababababababababababababababababa▐
+     │    SHA-256 der Datei:                           ▕
+     │    ababababababababababababababababababababababa▕
      │    bababababababababab                          ▕
      │                                                 ▕
      │  WARNUNG: Was der Stack auf diesem Host darf    ▕
@@ -35,6 +35,6 @@
      │    ! Die Einstellung backup.command führt diesen▕
      │    Befehl aus: "sh" "-c" "echo hi"              ▕
      │    ! web: cap_add NET_ADMIN                     ▕
-     │                                                 ▕
-     │  Images (2)                                     ▕
-  »  │    demo/web:1.2: schon hier                     ▕
+  »  │                                                 ▕
+─────┴──────────────────────────────────────────────────
+                                                        

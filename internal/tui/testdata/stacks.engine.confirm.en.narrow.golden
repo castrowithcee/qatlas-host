@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ with a remote • cancel • yes, do it                       actions • help 
+  ◉  │ with a remote  cancel  yes, do it                          actions  help 
   ◎  │  ⚠ Start a git repository in /srv/files-example and take it over?       ▐
   ▣  │                                                                         ▐
   ◈  │  Yes looks at the folder once more and makes the changes listed below   ▐
@@ -9,8 +9,8 @@
   ◌  │  would create duplicate containers and take their ports twice. Qatlas   ▐
  [▤] │  Host only warns.                                                       ▐
   ⚙  │                                                                         ▐
-     │    folder: /srv/files-example                                           ▐
-     │    case: files (files without a repository: a first commit takes the    ▐
+     │    folder: /srv/files-example                                           ▕
+     │    case: files (files without a repository: a first commit takes the    ▕
      │    listed files)                                                        ▕
      │    engine: rootless:alice                                               ▕
      │    owner: root, group: root, mode: 0755                                 ▕
@@ -19,6 +19,6 @@
      │                                                                         ▕
      │  Files of the first commit (2)                                          ▕
      │    demo/.env                                                            ▕
-     │    demo/compose.yaml                                                    ▕
-     │                                                                         ▕
-  »  │  Left out (2), not needed by the stacks, kept out of git by .gitignore  ▕
+  »  │    demo/compose.yaml                                                    ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

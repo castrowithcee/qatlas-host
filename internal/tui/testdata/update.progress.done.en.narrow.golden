@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks   ⠋ Run web-shop 19:00:30
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ search • log • follow • close     actions • help 
+  ◉  │ search  log  follow  close         actions  help 
   ◎  │  Update of 2 stacks      finished: 2 ok, 0 failed
   ▣  │                                                  
   ◈  │  demo-stack  ok                                  
@@ -14,13 +14,13 @@
      │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded        
      │                                                  
      │  Log of run 20261031T100000Z-demo-stack          
-     │  step   run demo-stack at 0123456789ab (update … 
-     │  step   data-dirs                                
-     │  step   backup                                   
-     │  info   backup 20261031T100001Z-0123abcd, 12.0 … 
-     │  step   pull                                     
-     │  info   pulling example/app:1.5.0                
-     │  info   half a line                              
-     │  step   up                                       
-     │  result succeeded                                
-  »  │[ following ]  [ search ]           lines 1-9 of 9
+     │  step   backup                                  ▕
+     │  info   backup 20261031T100001Z-0123abcd, 12.0 …▕
+     │  step   pull                                    ▐
+     │  info   pulling example/app:1.5.0               ▐
+     │  info   half a line                             ▐
+     │  step   up                                      ▐
+     │  result succeeded                               ▐
+  »  │[ following ]  [ search ]           lines 3-9 of 9
+─────┴──────────────────────────────────────────────────
+   ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded

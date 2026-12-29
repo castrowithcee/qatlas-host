@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│ verwerfen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host               ▐│  Datenordner anlegen                                                                        
   ▸ ▣ Sicherheit         ▐│                                                                                             
   ▸ ◈ Backups            ▐│  Fehlend unter /srv/stacks/demo-stack:                                                      
   ▸ ◷ Überwachung        ▐│    data/db                                                                                  
   ▸ ▦ Software           ▐│    data/files                                                                               
   ▸ ◌ Netzwerk           ▐│                                                                                             
-  ▾ ▤ Deployment         ▐│           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-        Stacks           ▐│> Besitzer ║ 1000:1000_                                                                    ║ 
-         [Übersicht]     ▐│           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-          Update-Regeln  ▐│           UID:GID des Benutzers, als der der Container läuft, z. B. 1000:1000               
-          Backup         ▐│           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-          Compose        ▐│  Modus    │ 0750                                                                          │ 
-          Prüfung        ▐│           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-        Änderungen       ▐│                                                                                             
-        Läufe            ▐│                                                                                             
-        Container        ▐│                                                                                             
-        Vorschläge       ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│Besitzer                                                                                     
+        Stacks           ▐│ 1000:1000_                                                                                  
+         [Übersicht]     ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Update-Regeln  ▐│UID:GID des Benutzers, als der der Container läuft, z. B. 1000:1000                          
+          Backup         ▐│Modus                                                                                        
+          Compose        ▐│ 0750                                                                                        
+          Prüfung        ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Änderungen       ▕│                                                                                             
+        Läufe            ▕│                                                                                             
+        Container        ▕│                                                                                             
+        Vorschläge       ▕│                                                                                             
         Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
-        Benachrichtigung…▕│                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

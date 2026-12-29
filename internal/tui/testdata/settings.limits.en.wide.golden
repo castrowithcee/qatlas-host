@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ change limits • zone • menu • reload • quit                                  actions • help 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││     ⚠ New stacks wait for your decision.                                                  │
-  ▸ ◈ Backups             ││     300 new stacks are held back. Decide about them in Deployment > Stacks.               │
-  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ◌ Network             ││ Stacks in total: at most 256 (default 256, highest 2000)                                  │
-  ▾ ▤ Deployment          ││ New stacks at once: at most 10 (default 10, highest 2000)                                 │
-        Stacks            ││ known stacks: 20                                                                          │
-        Changes           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Runs              │    When new stacks from Git go over a limit, none of them starts until you decide. Known    
-        Containers        │    stacks keep running.                                                                     
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
->      [Limits]           │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ change limits  zone  menu  reload  quit                                       actions  help 
+  ▸ ◎ Host               ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security           ▐││     ⚠ New stacks wait for your decision.                                                  │
+  ▸ ◈ Backups            ▐││     300 new stacks are held back. Decide about them in Deployment > Stacks.               │
+  ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software           ▐│╭─ system ──────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◌ Network            ▐││ Stacks in total: at most 256 (default 256, highest 2000)                                  │
+  ▾ ▤ Deployment         ▐││ New stacks at once: at most 10 (default 10, highest 2000)                                 │
+        Stacks           ▐││ known stacks: 20                                                                          │
+        Changes          ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Runs             ▐│    When new stacks from Git go over a limit, none of them starts until you decide. Known    
+        Containers       ▐│    stacks keep running.                                                                     
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+>      [Limits]          ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

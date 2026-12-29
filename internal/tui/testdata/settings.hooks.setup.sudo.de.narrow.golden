@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Webhooks    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ◎  │╭─ Webhooks ─────────────────────────────────────╮
   ▣  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
   ╔═ Webhook-Empfänger ══════════════════════════ × ═╗ │
@@ -10,15 +10,15 @@
 >[║ Das legt den Systembenutzer qhost-hook, seine    ║ │
   ║ Konfiguration und die Unit qhost-hook.service an ║─╯
   ║ und startet sie. An den Stacks ändert sich       ║  
-  ║ nichts.                                          ║╮ 
-  ║ $ sudo qhost hook-service setup --confirm --yes  ║│ 
-  ║   --output json                                  ║╯ 
+  ║ nichts.                                          ║  
+  ║ $ sudo qhost hook-service setup --confirm --yes  ║  
+  ║   --output json                                  ║─ 
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

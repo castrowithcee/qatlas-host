@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
   ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                           ╭───────────────────────────────────────────────────────────────╮▕
-  ▸ ◌ Netzwerk            │   Major-Sprung            │ direct                                                      ▾ │▕
-  ▾ ▤ Deployment          │                           ╰───────────────────────────────────────────────────────────────╯▕
-        Stacks            │                           ╭───────────────────────────────────────────────────────────────╮▕
-          Übersicht       │   Beobachtung (Minuten)   │ 15                                                            │▕
-         [Update-Regeln]  │                           ╰───────────────────────────────────────────────────────────────╯▐
-          Backup          │                           ╭───────────────────────────────────────────────────────────────╮▐
-          Compose         │   Höchstdauer eines Laufs │ 30m                                                           │▐
-          Prüfung         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Änderungen        │                           ╭───────────────────────────────────────────────────────────────╮▐
-        Läufe             │   Auslöser                │ Abfrage                                                     ▾ │▐
-        Container         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Vorschläge        │                           ╔═══════════════════════════════════════════════════════════════╗▐
-        Zugangsdaten      │●> Abstand (Sekunden)      ║ 29_                                                vorher: 45 ║▐
-        Wartungsfenster   │                           ╚═══════════════════════════════════════════════════════════════╝▐
-        Benachrichtigung… │                           zwischen zwei Abfragen, 30 bis 86400. Gilt nur bei Abfrage, sonst▐
-        Webhooks          │                           ignoriert                                                        ▐
-        Backups           │                           [!] Der Abstand ist eine ganze Zahl von Sekunden von 30 bis      ▐
-        Limits            │                           86400. Korrigiere das Feld.                                      ▐
-  ▸ ⚙ Einstellungen       │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                    │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Changelog-Repositories  │ APP_VERSION → example/app                                     │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Release-Linien          │ APP_VERSION → minor                                           │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Übernahme-Quelle        │ mail-relay                                                    │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
+  ▸ ▦ Software            │ Major-Sprung                                                                               ▕
+  ▸ ◌ Netzwerk            │ direct                                                                                   ▾ ▕
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▕
+        Stacks            │ Beobachtung (Minuten)                                                                      ▕
+          Übersicht       │ 15                                                                                         ▕
+         [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Backup          │ Höchstdauer eines Laufs                                                                    ▐
+          Compose         │ 30m                                                                                        ▐
+          Prüfung         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Änderungen        │ Auslöser                                                                                   ▐
+        Läufe             │ Abfrage                                                                                  ▾ ▐
+        Container         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Vorschläge        │●Abstand (Sekunden)                                                                         ▐
+        Zugangsdaten      │ 29_                                                                             vorher: 45 ▐
+        Wartungsfenster   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Benachrichtigung… │ zwischen zwei Abfragen, 30 bis 86400. Gilt nur bei Abfrage, sonst ignoriert                ▐
+        Webhooks          │ [!] Der Abstand ist eine ganze Zahl von Sekunden von 30 bis 86400. Korrigiere das Feld.    ▐
+        Backups           │ Tag-Filter                                                                                 ▐
+        Limits            │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▐
+  ▸ ⚙ Einstellungen       │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Changelog-Repositories                                                                     ▐
+                          │ APP_VERSION → example/app                                                                  ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Release-Linien                                                                             ▐
+                          │ APP_VERSION → minor                                                                        ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Übernahme-Quelle                                                                           ▐
+                          │ mail-relay                                                                                 ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▐
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

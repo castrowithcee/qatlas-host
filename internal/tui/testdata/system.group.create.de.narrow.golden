@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Host › Gruppen                      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Gruppen                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◉  │ verwerfen                                                Aktionen  Hilfe 
  [◎] │  Neue Gruppe                                                             
   ▣  │                                                                          
   ◈  │Das System gibt der Gruppe eine reguläre Gruppennummer.                   
   ◷  │                                                                          
-  ▦  │       ╔════════════════════════════════════════════════════════════════╗ 
-  ◌  │> Name ║ crew_                                                          ║ 
-  ▤  │       ╚════════════════════════════════════════════════════════════════╝ 
-  ⚙  │       Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                   
-     │                                                                          
-     │                                                                          
+  ▦  │Name                                                                      
+  ◌  │ crew_                                                                    
+  ▤  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⚙  │Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

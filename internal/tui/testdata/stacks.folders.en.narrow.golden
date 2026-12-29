@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ deploy • update • pause           actions • help 
+  ◉  │ deploy  update  pause              actions  help 
   ◎  │          STACK                    CURRENT  AVAILA
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (1)   local        … 
@@ -13,6 +13,6 @@
      │      [ ] web-shop                 5.2.0,…  6.0.… 
      │      [ ] wiki                     1.41.0   unch… 
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

@@ -63,13 +63,13 @@ func TestUncommittedFindingIsAWarningWord(t *testing.T) {
 	if cell = cells(row, m.text, m.loc, tones)[6]; !strings.Contains(cell, "uncommitted") || tones[cell] != kittui.StyleFail {
 		t.Fatalf("findings cell %q with tone %v, want an error tone", cell, tones[cell])
 	}
-	head := strings.SplitN(m.render(), "\n", 2)[0]
+	head := statusLine(m)
 	if !strings.Contains(head, "uncommitted") {
-		t.Fatalf("the header lacks the mark: %q", head)
+		t.Fatalf("the status bar lacks the mark: %q", head)
 	}
 	clean, _ := uncommittedModel(t, i18n.English, demoBackend(), true, wideWidth)
-	if strings.Contains(strings.SplitN(clean.render(), "\n", 2)[0], "uncommitted") {
-		t.Fatalf("the header marks changes of a host without any")
+	if strings.Contains(statusLine(clean), "uncommitted") {
+		t.Fatalf("the status bar marks changes of a host without any")
 	}
 }
 

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ let all start • leave as it is    actions • help 
+  ◉  │ let all start  leave as it is      actions  help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ New stacks wait for your decision.       │
   ◈  ││     12 new stacks are held back since Fri      │
@@ -19,8 +19,8 @@
      │> [ ] new-001  apps/new-001  cannot start: not r…▐
      │  [ ] new-002  apps/new-002  cannot start: uncom…▐
      │  [ ] new-003  apps/new-003  cannot start: name …▐
-     │  [ ] new-004  apps/new-004  starts              ▐
-     │  [ ] new-005  apps/new-005  starts              ▐
-     │  [ ] new-006  apps/new-006  starts              ▕
-     │  [ ] new-007  apps/new-007  starts              ▕
-  »  │  [ ] new-008  apps/new-008  starts              ▕
+     │  [ ] new-004  apps/new-004  starts              ▕
+     │  [ ] new-005  apps/new-005  starts              ▕
+  »  │  [ ] new-006  apps/new-006  starts              ▕
+─────┴──────────────────────────────────────────────────
+                                                        

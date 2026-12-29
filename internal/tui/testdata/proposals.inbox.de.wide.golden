@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ filtern • Details • Suchen • markieren • Menü • Neu laden • Zurück         Aktionen • Hilfe 
+  ▾ ◉ Übersicht           │ filtern  Details  Suchen  markieren  Menü  Neu laden  Beenden  Zurück       Aktionen  Hilfe 
         Übersicht         │      BEREICH                      ART            VON  BEGRÜNDUNG    LÄUFT AB     ZUSTAND    
        [Vorschläge (4)]   │      ────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◎ Host                │> [ ] Deployment (rootless:alice)  Wartungsfens…  ana  -             11-12 12:00  offen      
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

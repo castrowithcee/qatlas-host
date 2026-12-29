@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Benutzer                     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
  [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
   ▣  │      ────────────────────────────────────────────────────────────        
   ◈  │  ▾ ■ Benutzer (3)                                                        
@@ -12,13 +12,13 @@
      │  ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
      │  ║ rückgängig machen.                                           ║        
      │  ║ $ usermod -aG sudo,qhost cleo                                ║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-     │╭─╚══════════════════════════════════════════════════════════════╝───────╮
-     ││ Home: /home/cleo                                                       │
-     ││ Primäre Gruppe: cleo                                                   │
+     │╭─║                                                              ║───────╮
+     ││ ║                              > abbrechen <  [ ja, mit sudo ] ║       │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Weitere Gruppen: media                                                 │
      ││ Zugang: kein Administrator                                             │
      ││ Login: unbekannt                                                       │
      ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

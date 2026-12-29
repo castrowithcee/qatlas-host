@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ open • menu • reload • quit • back                                           actions • help 
-       [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
-        Proposals         │> Host service    unreachable                                                                
-  ▸ ◎ Host                │  Proposals       -                                                                          
-  ▸ ▣ Security            │  Monitoring ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◈ Backups             │  The host service cannot be reached. error: cannot talk to the service: connection refused  
-  ▸ ◷ Monitoring          │  Deployment ────────────────────────────────────────────────────────────────────────────────
-  ▸ ▦ Software            │  Attention                                                                                  
-  ▸ ◌ Network             │  photo-album     rollback                                                                   
-  ▸ ▤ Deployment          │  demo-stack      ⚠ warnings                                                                 
-  ▸ ⚙ Settings            │  wiki            ⚠ warnings                                                                 
-  « Collapse              │                                                                                             
+  ▾ ◉ Overview           ▐│ open  menu  reload  quit  back                                                actions  help 
+       [Overview]        ▐│  Host ──────────────────────────────────────────────────────────────────────────────────────
+        Proposals        ▐│> Host service    unreachable                                                                
+  ▸ ◎ Host               ▐│  Monitoring ────────────────────────────────────────────────────────────────────────────────
+  ▸ ▣ Security           ▐│  The host service cannot be reached. error: cannot talk to the service: connection refused  
+  ▸ ◈ Backups            ▐│  Deployment ────────────────────────────────────────────────────────────────────────────────
+  ▸ ◷ Monitoring         ▐│  Attention                                                                                  
+  ▸ ▦ Software           ▕│  photo-album     rollback                                                                   
+  ▸ ◌ Network            ▕│  demo-stack      ⚠ warnings                                                                 
+  « Collapse              │  wiki            ⚠ warnings                                                                 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

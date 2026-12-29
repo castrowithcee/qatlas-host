@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host                │  Changelog-Repositories                                                                     
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Variable   │ APP_VERSION                                                               ▾ │ 
-  ▸ ▦ Software            │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │             ╔═════════════════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │> Repository ║ nowhere_                                                                    ║ 
-        Stacks            │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
-          Übersicht       │             owner/name auf GitHub                                                           
-         [Update-Regeln]  │             [!] Gib ein GitHub-Repository als owner/name an. Korrigiere das Feld.           
+  ▸ ◈ Backups             │Variable                                                                                     
+  ▸ ◷ Überwachung         │ APP_VERSION                                                                              ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Repository                                                                                   
+  ▾ ▤ Deployment          │ nowhere_                                                                                    
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Übersicht       │owner/name auf GitHub                                                                        
+         [Update-Regeln]  │[!] Gib ein GitHub-Repository als owner/name an. Korrigiere das Feld.                        
           Backup          │                                                                                             
           Compose         │                                                                                             
           Prüfung         │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                               [ Verwerfen ]  [ übernehmen ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

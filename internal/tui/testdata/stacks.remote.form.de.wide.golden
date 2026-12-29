@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  Remote hinzufügen                                                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> SSH-URL ║ _                                                                              ║ 
-  ▸ ▦ Software            │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │          Adresse des Repositorys für den markierten Stack-Ordner. Sie wird verglichen,      
-  ▾ ▤ Deployment          │          bevor sich etwas ändert                                                            
-       [Stacks]           │                                                                                             
-        Änderungen        │                                                                                             
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ verwerfen                                                                   Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  Remote hinzufügen                                                                          
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│SSH-URL                                                                                      
+  ▸ ◷ Überwachung        ▐│ _                                                                                           
+  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk           ▐│Adresse des Repositorys für den markierten Stack-Ordner. Sie wird verglichen, bevor sich     
+  ▾ ▤ Deployment         ▐│etwas ändert                                                                                 
+       [Stacks]          ▐│                                                                                             
+        Änderungen       ▐│                                                                                             
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

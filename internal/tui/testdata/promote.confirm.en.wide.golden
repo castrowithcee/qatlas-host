@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◉ Overview           ▐│                                                                               actions  help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│ ╔═ Take over versions ═════════════════════════════════════ × ═╗                           ▐
   ▸ ◈ Backups            ▐│ ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                           ▐
   ▸ ◷ Monitoring         ▐│ ║   runs?                                                      ║                           ▐
   ▸ ▦ Software           ▐│ ║                                                              ║                           ▐
-  ▸ ◌ Network            ▐│ ║ The stack is stopped, backed up if it has backup rules, its  ║                           ▐
-  ▾ ▤ Deployment         ▐│╭║ .env gets the new versions in one commit, which is pushed,   ║──────────────────────────╮▐
+  ▸ ◌ Network            ▐│ ║ The stack is stopped, backed up if it has backup rules, its  ║                           ▕
+  ▾ ▤ Deployment         ▐│╭║ .env gets the new versions in one commit, which is pushed,   ║──────────────────────────╮▕
         Stacks           ▐││║ and the stack starts and is checked. A failing run is rolled ║                          │▕
          [Overview]      ▐││║ back. Only the images both stacks run are set.               ║                          │▕
           Update rules   ▐│╰║ Source mail-relay at commit 89abcdef0123: last run           ║──────────────────────────╯▕
           Backup         ▐│╭║ succeeded, healthy.                                          ║──────────────────────────╮▕
           Compose        ▐││║ The image fingerprints are not compared (setting             ║                          │▕
           Check          ▐│╰║ promote.compare_images is off).                              ║──────────────────────────╯▕
-        Changes          ▐│╭║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║──────────────────────────╮▕
-        Runs             ▐││║                                                              ║                          │▕
-        Containers       ▐││║                                   > cancel <  [ yes, do it ] ║                          │▕
-        Proposals        ▐││╚══════════════════════════════════════════════════════════════╝                          │▕
+        Changes          ▕│╭║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║──────────────────────────╮▕
+        Runs             ▕││║                                                              ║                          │▕
+        Containers       ▕││║                                   > cancel <  [ yes, do it ] ║                          │▕
+        Proposals        ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
         Credentials      ▕││     Adds a dark theme.                                                                   │▕
-        Maintenance wind…▕││                                                                                          │▕
-        Notifications    ▕││     - faster start                                                                       │▕
-  « Collapse              ││     - fixes the upload limit                                                             │▕
+  « Collapse              ││                                                                                          │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

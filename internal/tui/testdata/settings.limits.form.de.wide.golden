@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  Grenzen für neue Stacks                                                                    
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
-  ▸ ◷ Überwachung         │starten.                                                                                     
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                          ╔════════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │ > Stacks insgesamt       ║ 256_                                                           ║ 
-        Stacks            │                          ╚════════════════════════════════════════════════════════════════╝ 
-        Änderungen        │                          alle Stacks des Dienstes über alle seine Quellen, 1 bis 2000,      
-        Läufe             │                          Voreinstellung 256                                                 
-        Container         │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Vorschläge        │   Neue Stacks auf einmal │ 10                                                             │ 
-        Zugangsdaten      │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-       [Limits]           │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ verwerfen                                                                   Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  Grenzen für neue Stacks                                                                    
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│300 neue Stacks sind angehalten. Bevor sich etwas ändert, siehst du, wie viele davon         
+  ▸ ◷ Überwachung        ▐│starten.                                                                                     
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Netzwerk           ▐│ Stacks insgesamt                                                                            
+  ▾ ▤ Deployment         ▐│ 256_                                                                                        
+        Stacks           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Änderungen       ▐│ alle Stacks des Dienstes über alle seine Quellen, 1 bis 2000, Voreinstellung 256            
+        Läufe            ▐│ Neue Stacks auf einmal                                                                      
+        Container        ▐│ 10                                                                                          
+        Vorschläge       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+       [Limits]          ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it               actions • help 
+  ◉  │ cancel                             actions  help 
   ◎  │  ⚠ Update demo-stack?                            
   ▣  │                                                  
   ◈  │  Each stack is backed up, committed and deployed 
@@ -8,31 +8,31 @@
   ▦  │  step is rolled back. The versions shown are     
   ◌  │  from the last check, the service asks the       
  [▤] │  registries again.                               
+  ⚙  │                                                  
   ╔═ Actions ════════════════════════════════════ × ═╗  
-  ║ / search…                                        ║  
+  ║  _Search…                                        ║  
+  ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
   ║                                                  ║  
   ║ This screen                                      ║  
-  ║ > n/esc   cancel                                 ║  
-  ║ >         Declines the question.                 ║  
-  ║   enter   open or confirm                        ║  
-  ║           Gives the preselected answer of the    ║  
-  ║           question.                              ║  
-  ║   y       yes, do it                             ║  
-  ║           Confirms the question.                 ║  
+  ║ > cancel                                   n/esc ║  
+  ║ > Declines the question.                         ║  
+  ║   open or confirm                          enter ║  
+  ║   Gives the preselected answer of the question.  ║  
+  ║   yes, do it                                   y ║  
+  ║   Confirms the question.                         ║  
   ║                                                  ║  
   ║ Everywhere                                       ║  
-  ║   ?/F9    help                                   ║  
-  ║           Opens the help with topics and the     ║  
-  ║           keys of this screen.                   ║  
-  ║   ctrl+c  quit                                   ║  
-  ║           Ends the program at once, without      ║  
-  ║           asking.                                ║  
-  ║   k/F4    actions                                ║  
-  ║           Lists the actions of this screen and   ║  
-  ║           those that work everywhere, each with  ║  
-  ║           its key and a sentence.                ║  
+  ║   help                                      ?/F9 ║  
+  ║   Opens the help with topics and the keys of     ║  
+  ║   this screen.                                   ║  
+  ║   quit                                    ctrl+c ║  
+  ║   Ends the program at once, without asking.      ║  
+  ║   actions                        k/F4/ctrl+space ║  
+  ║   Lists the actions of this screen and those     ║  
+  ║   that work everywhere, each with its key and a  ║  
+  ║   sentence.                                      ║  
   ║                                                  ║  
-  ║ enter run  / search  esc/k close                 ║  
+  ║ enter run  esc/F4 close                          ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
@@ -42,6 +42,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

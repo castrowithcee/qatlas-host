@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
-  ▸ ◎ Host                │  Set a credential                                                                           
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Credential    │ registry login                                                         ▾ │ 
-  ▸ ▦ Software            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Registry host │ Registry.Example.test:5000                                               │ 
-        Stacks            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-        Changes           │                ╭──────────────────────────────────────────────────────────────────────────╮ 
-        Runs              │  Registry user │ alice                                                                    │ 
-        Containers        │                ╰──────────────────────────────────────────────────────────────────────────╯ 
-        Proposals         │                ╔══════════════════════════════════════════════════════════════════════════╗ 
-       [Credentials]      │> Token         ║ ••••••••••••••••••••••••_                                                ║ 
-        Maintenance wind… │                ╚══════════════════════════════════════════════════════════════════════════╝ 
-        Notifications     │                hidden: the registry token, or the GitHub token                              
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ discard                                                                       actions  help 
+  ▸ ◎ Host               ▐│  Set a credential                                                                           
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Credential                                                                                   
+  ▸ ◷ Monitoring         ▐│ registry login                                                                           ▾  
+  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network            ▐│Registry host                                                                                
+  ▾ ▤ Deployment         ▐│ Registry.Example.test:5000                                                                  
+        Stacks           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Changes          ▐│Registry user                                                                                
+        Runs             ▐│ alice                                                                                       
+        Containers       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Proposals        ▐│Token                                                                                        
+       [Credentials]     ▐│ ••••••••••••••••••••••••_                                                                   
+        Maintenance wind…▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Notifications    ▐│hidden: the registry token, or the GitHub token                                              
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

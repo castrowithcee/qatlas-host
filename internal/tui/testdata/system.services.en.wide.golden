@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ start • restart • open • search • menu • reload • quit • back                actions • help 
+  ▸ ◉ Overview            │ start  restart  open  search  menu  reload  quit  back                        actions  help 
   ▾ ◎ Host                │  SERVICE             STATE    AT BOOT      DESCRIPTION                                      
         Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │> demo-batch.service  failed   when needed  Demo nightly batch job                           
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                  ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Portwechsel bestätigen • Zone • Menü • Neu laden • Beenden                 Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Portwechsel bestätigen  Zone  Menü  Neu laden  Beenden                      Aktionen  Hilfe 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine Bestätigung.                   │ 
         Bewertung         ││     Frist: noch 7 Min..                                                                  │ 
@@ -27,8 +27,6 @@
                           │  zurückgenommen, wenn es nicht innerhalb von 10m eine neue Anmeldung bestätigt.             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │                                                 ╭─────────────────────────────────────────╮ 
                           │                                                 │ ⚠ Warnung: Eine Änderung an diesem Host │ 
                           │                                                 │   wird um 10-30 15:07 zurückgenommen,   │ 
@@ -38,3 +36,5 @@
                           │                                                 │   Menü (m), um sie zu sehen.            │ 
                           │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │                                                 ╰─────────────────────────────────────────╯ 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                       ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung

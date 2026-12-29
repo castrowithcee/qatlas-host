@@ -1,24 +1,22 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host                │  Einstellungen von Testwerkzeug                                                             
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was sich ändert,   
   ▸ ◷ Überwachung         │und die genauen Befehle, bevor etwas läuft. Ein Geheimnis wird nie angezeigt: Lass sein Feld 
   ▾ ▦ Software            │leer, um zu behalten, was der Tresor hält.                                                   
        [Rezepte]          │                                                                                             
-        Routen            │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◌ Netzwerk            │> Begrüßung ║ hello_                                                                       ║ 
-  ▸ ▤ Deployment          │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │            Ein Wort, das das Werkzeug zeigt.                                                
-                          │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-                          │  Modus     │ quiet                                                                      ▾ │ 
-                          │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
-                          │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-                          │  Token     │ leer                                                                         │ 
-                          │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+        Routen            │Begrüßung                                                                                    
+  ▸ ◌ Netzwerk            │ hello_                                                                                      
+  ▸ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │Ein Wort, das das Werkzeug zeigt.                                                            
+                          │Modus                                                                                        
+                          │ quiet                                                                                    ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Token                                                                                        
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

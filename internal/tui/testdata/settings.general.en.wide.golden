@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • back                                                                actions • help 
+  ▸ ◉ Overview            │ choose  back                                                                  actions  help 
   ▸ ◎ Host                │Each change applies at once, without saving.                                                 
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Appearance                                                                                  ▐
-  ▸ ◷ Monitoring          │             ╔═════════════════════════════════════════════════════════════════════════════╗▐
-  ▸ ▦ Software            │> theme      ║ terminal                                                                  ▾ ║▐
-  ▸ ◌ Network             │             ╚═════════════════════════════════════════════════════════════════════════════╝▐
-  ▸ ▤ Deployment          │             Interface colors. The value terminal uses those of your terminal.              ▐
-  ▾ ⚙ Settings            │             ╭─────────────────────────────────────────────────────────────────────────────╮▐
-       [General]          │  language   │ English                                                                   ▾ │▐
-        Schedule          │             ╰─────────────────────────────────────────────────────────────────────────────╯▐
-        Host channels     │             ╭─────────────────────────────────────────────────────────────────────────────╮▕
-        Storage           │  icons      │ Unicode                                                                   ▾ │▕
-        Areas             │             ╰─────────────────────────────────────────────────────────────────────────────╯▕
-                          │             ╭─────────────────────────────────────────────────────────────────────────────╮▕
-                          │  usage line │ off                                                                       ▾ │▕
-                          │             ╰─────────────────────────────────────────────────────────────────────────────╯▕
-                          │             ╭─────────────────────────────────────────────────────────────────────────────╮▕
-                          │  footer     │ up to two lines                                                           ▾ │▕
-                          │             ╰─────────────────────────────────────────────────────────────────────────────╯▕
-                          │                                                                                            ▕
-  « Collapse              │                                                                                            ▕
+  ▸ ◈ Backups             │Appearance                                                                     ▐             
+  ▸ ◷ Monitoring          │                                                                               ▐             
+  ▸ ▦ Software            │theme                                               > terminal               ▾ ▐             
+  ▸ ◌ Network             │Interface colors. The value terminal uses those of your terminal.              ▐             
+  ▸ ▤ Deployment          │                                                                               ▐             
+  ▾ ⚙ Settings            │language                                              English                ▾ ▐             
+       [General]          │The language of the interface. System follows this device.                     ▕             
+        Schedule          │                                                                               ▕             
+        Host channels     │icons                                                 Unicode                ▾ ▕             
+        Storage           │Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.       ▕             
+        Areas             │                                                                               ▕             
+                          │usage line                                            off                    ▾ ▕             
+                          │The load of this machine.                                                      ▕             
+                          │                                                                               ▕             
+                          │status                                                at the bottom          ▾ ▕             
+                          │Where states, messages, usage and the note on a release stand. At the bottom   ▕             
+  « Collapse              │they form a status bar.                                                        ▕             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

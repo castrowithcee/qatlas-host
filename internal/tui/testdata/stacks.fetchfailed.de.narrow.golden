@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop  ✗ 1
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ hinzufügen • jetzt abrufen      Aktionen • Hilfe 
+  ◉  │ hinzufügen  jetzt abrufen        Aktionen  Hilfe 
   ◎  │          STACK                    VERSION  VERFÜG
   ▣  │          ─────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (0)   lokal        … 
@@ -12,8 +12,6 @@
      │      [ ] web-shop                 5.2.0,…  6.0.… 
      │      [ ] wiki                     1.41.0   unge… 
      │                                                  
-     │                                                  
-     │                                                  
      │     ╭──────────────────────────────────────────╮ 
      │     │ ✗ Fehler: der Abruf von /srv/stacks-     │ 
      │     │   example ist fehlgeschlagen: der Dienst │ 
@@ -22,3 +20,5 @@
      ││ Adr│   refused                                ││
      ││ let│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ││
   »  │╰────╰──────────────────────────────────────────╯╯
+─────┴──────────────────────────────────────────────────
+                       ⠋ Lauf web-shop 0:42  ✗ 1 Meldung

@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                  ╭────────────────────────────────────────────────────────╮▐
-  ▾ ▤ Deployment          │●  Container-Prüfung              │ aus                                      ▾  vorher: an │▐
-        Stacks            │                                  ╰────────────────────────────────────────────────────────╯▐
-          Übersicht       │                                  ╭────────────────────────────────────────────────────────╮▐
-          Update-Regeln   │   HTTP-Prüfung                   │ an                                                   ▾ │▐
-          Backup          │                                  ╰────────────────────────────────────────────────────────╯▐
-          Compose         │                                  ╔════════════════════════════════════════════════════════╗▐
-         [Prüfung]        │ > Adresse (URL)                  ║ http://localhost:8080/health_                          ║▐
-        Änderungen        │                                  ╚════════════════════════════════════════════════════════╝▐
-        Läufe             │                                  Eine absolute http- oder https-URL, zum Beispiel          ▐
-        Container         │                                  http://localhost:8080/health. Leer, wenn unten ein Dienst ▐
-        Vorschläge        │                                  steht.                                                    ▐
-        Zugangsdaten      │                                  [!] der Dienst hat die Anfrage abgelehnt: stack settings: ▐
-        Wartungsfenster   │                                  check.http.url: must be an absolute http or https URL (got▐
-        Benachrichtigung… │                                  "x"): Korrigiere das Feld.                                ▐
-        Webhooks          │                                  ╭────────────────────────────────────────────────────────╮▐
-        Backups           │   Dienst                         │ leer                                                   │▐
-        Limits            │                                  ╰────────────────────────────────────────────────────────╯▐
-  ▸ ⚙ Einstellungen       │                                  ╭────────────────────────────────────────────────────────╮▐
-                          │   Port des Dienstes              │ leer                                                   │▐
-                          │                                  ╰────────────────────────────────────────────────────────╯▐
-                          │                                  ╭────────────────────────────────────────────────────────╮▕
-                          │   Pfad                           │ /                                                      │▕
-                          │                                  ╰────────────────────────────────────────────────────────╯▕
-                          │                                  ╭────────────────────────────────────────────────────────╮▕
-                          │   Schema                         │ http                                                 ▾ │▕
-                          │                                  ╰────────────────────────────────────────────────────────╯▕
-                          │                                  ╭────────────────────────────────────────────────────────╮▕
-                          │   Erwarteter Status              │ 200                                                    │▕
-                          │                                  ╰────────────────────────────────────────────────────────╯▕
+  ▸ ◌ Netzwerk            │●Container-Prüfung                                                                          ▐
+  ▾ ▤ Deployment          │ aus                                                                          ▾  vorher: an ▐
+        Stacks            │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Übersicht       │ HTTP-Prüfung                                                                               ▐
+          Update-Regeln   │ an                                                                                       ▾ ▐
+          Backup          │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Compose         │ Adresse (URL)                                                                              ▐
+         [Prüfung]        │ http://localhost:8080/health_                                                              ▐
+        Änderungen        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Läufe             │ Eine absolute http- oder https-URL, zum Beispiel http://localhost:8080/health. Leer, wenn  ▐
+        Container         │ unten ein Dienst steht.                                                                    ▐
+        Vorschläge        │ [!] der Dienst hat die Anfrage abgelehnt: stack settings: check.http.url: must be an       ▐
+        Zugangsdaten      │ absolute http or https URL (got "x"): Korrigiere das Feld.                                 ▐
+        Wartungsfenster   │ Dienst                                                                                     ▐
+        Benachrichtigung… │ leer                                                                                       ▐
+        Webhooks          │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Backups           │ Port des Dienstes                                                                          ▐
+        Limits            │ leer                                                                                       ▐
+  ▸ ⚙ Einstellungen       │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Pfad                                                                                       ▐
+                          │ /                                                                                          ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Schema                                                                                     ▕
+                          │ http                                                                                     ▾ ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Erwarteter Status                                                                          ▕
+                          │ 200                                                                                        ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                             Aktionen  Hilfe 
   ▸ ◎ Host                │  Adresse des zu klonenden Repositorys                                                       
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> SSH-URL ║ ssh://git.example.test/ops/stacks.git_                                         ║ 
-  ▸ ▦ Software            │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │          user@host:pfad oder ssh://[user@]host[:port]/pfad                                  
+  ▸ ◈ Backups             │SSH-URL                                                                                      
+  ▸ ◷ Überwachung         │ ssh://git.example.test/ops/stacks.git_                                                      
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk            │user@host:pfad oder ssh://[user@]host[:port]/pfad                                            
   ▾ ▤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Änderungen        │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

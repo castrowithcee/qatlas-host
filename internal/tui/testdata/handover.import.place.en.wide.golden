@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▸ ◎ Host                │  Handover: where the stack goes                                                             
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> Into   ║ a new stack folder of its own                                                 ▾ ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │         A new stack folder of its own, or a source that exists, where the stack becomes a   
-  ▾ ▤ Deployment          │         folder in one commit.                                                               
-        Stacks            │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
-        Changes           │  Folder │ empty                                                                           │ 
-        Runs              │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │Into                                                                                         
+  ▸ ◷ Monitoring          │ a new stack folder of its own                                                            ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network             │A new stack folder of its own, or a source that exists, where the stack becomes a folder in  
+  ▾ ▤ Deployment          │one commit.                                                                                  
+        Stacks            │Folder                                                                                       
+        Changes           │ empty                                                                                       
+        Runs              │──────────────────────────────────────────────────────────────────────────────────────────── 
         Containers        │                                                                                             
        [Proposals]        │                                                                                             
         Credentials       │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

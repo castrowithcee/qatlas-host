@@ -1,21 +1,21 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                             Aktionen  Hilfe 
   ▸ ◎ Host                │  Zugangsdaten setzen                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Zugangsdaten      │ Registry-Login                                                     ▾ │ 
-  ▸ ▦ Software            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Registry-Host     │ Registry.Example.test:5000                                           │ 
-        Stacks            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-        Änderungen        │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-        Läufe             │  Registry-Benutzer │ alice                                                                │ 
-        Container         │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-        Vorschläge        │ ╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗══════════════════════════╗ 
-       [Zugangsdaten]     │>║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║                          ║ 
-        Wartungsfenster   │ ║   speichern?                                                 ║══════════════════════════╝ 
-        Benachrichtigung… │ ║                                                              ║-Token                      
+  ▸ ◈ Backups             │Zugangsdaten                                                                                 
+  ▸ ◷ Überwachung         │ Registry-Login                                                                           ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Registry-Host                                                                                
+  ▾ ▤ Deployment          │ Registry.Example.test:5000                                                                  
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Änderungen        │Registry-Benutzer                                                                            
+        Läufe             │ alice                                                                                       
+        Container         │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Vorschläge        │T╔═ Zugangsdaten setzen ════════════════════════════════════ × ═╗                            
+       [Zugangsdaten]     │ ║ ⚠ Die Zugangsdaten registry.registry.example.test-5000       ║                            
+        Wartungsfenster   │━║   speichern?                                                 ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Benachrichtigung… │v║                                                              ║                            
         Webhooks          │ ║ Der Dienst speichert den Wert und zeigt ihn nie wieder.      ║                            
         Backups           │ ║ Zugangsdaten gleichen Namens werden ersetzt.                 ║                            
         Limits            │ ║ $ sudo qhost credential set --output json --                 ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                            actions  help 
   ◎  │  Add a remote                                    
   ▣  │                                                  
-  ◈  │          ╔═════════════════════════════════════╗ 
-  ◷  │> SSH URL ║ _                                   ║ 
-  ▦  │          ╚═════════════════════════════════════╝ 
-  ◌  │          address of the repository for the       
- [▤] │          marked stack folder. It is compared     
-  ⚙  │          before anything changes                 
-     │                                                  
-     │                                                  
+  ◈  │SSH URL                                           
+  ◷  │ _                                                
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │address of the repository for the marked stack    
+ [▤] │folder. It is compared before anything changes    
+  ⚙  │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │                            [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

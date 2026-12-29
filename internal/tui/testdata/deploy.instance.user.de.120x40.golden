@@ -1,6 +1,6 @@
-◆ Qatlas Host                                                                                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                             Aktionen  Hilfe 
   ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
   ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
   ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
@@ -12,11 +12,11 @@
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
         Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │ ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗                            
-        Wartungsfenster   │ ║ Benutzer der rootless Engine (mit Engine: demo_ops, bob)     ║                            
-        Benachrichtigung… │ ║                                                              ║                            
-        Webhooks          │ ║ _                                                            ║                            
+        Vorschläge        │ ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗                            
+        Zugangsdaten      │ ║ Benutzer der rootless Engine (mit Engine: demo_ops, bob)     ║                            
+        Wartungsfenster   │ ║                                                              ║                            
+        Benachrichtigung… │ ║  _                                                           ║                            
+        Webhooks          │ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║                            
         Backups           │ ║   demo_ops                                                   ║                            
         Limits            │ ║   bob                                                        ║                            
   ▸ ⚙ Einstellungen       │ ║                                                              ║                            
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

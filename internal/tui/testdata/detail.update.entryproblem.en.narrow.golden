@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                   actions • help 
+  ◉  │ discard                                                    actions  help 
   ◎  │  Changelog repositories                                                  
   ▣  │                                                                          
-  ◈  │             ╭──────────────────────────────────────────────────────────╮ 
-  ◷  │  Variable   │ APP_VERSION                                            ▾ │ 
-  ▦  │             ╰──────────────────────────────────────────────────────────╯ 
-  ◌  │             ╔══════════════════════════════════════════════════════════╗ 
- [▤] │> Repository ║ nowhere_                                                 ║ 
-  ⚙  │             ╚══════════════════════════════════════════════════════════╝ 
-     │             owner/name on GitHub                                         
-     │             [!] Use a GitHub repository as owner/name. Correct the       
-     │             field.                                                       
-     │                                                                          
+  ◈  │Variable                                                                  
+  ◷  │ APP_VERSION                                                           ▾  
+  ▦  │───────────────────────────────────────────────────────────────────────── 
+  ◌  │Repository                                                                
+ [▤] │ nowhere_                                                                 
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │owner/name on GitHub                                                      
+     │[!] Use a GitHub repository as owner/name. Correct the field.             
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                   [ discard ]  [ apply ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

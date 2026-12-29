@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▾ ◎ Host                │  Benutzer löschen                                                                           
        [Benutzer]         │                                                                                             
         Gruppen           │Sperren ist der übliche Weg, wenn jemand geht. Bleibt das Home, lässt sich das Löschen       
         Ordner            │rückgängig machen.                                                                           
         Vorschläge        │                                                                                             
-        Änderungen        │       ╔═══════════════════════════════════════════════════════════════════════════════════╗ 
-        Protokoll         │> Home ║ Home und Dateien behalten                                                       ▾ ║ 
-        Updates           │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
-        Leitstellen       │       Das Löschen des Homes lässt sich nicht rückgängig machen.                             
+        Änderungen        │Home                                                                                         
+        Protokoll         │ Home und Dateien behalten                                                                ▾  
+        Updates           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Leitstellen       │Das Löschen des Homes lässt sich nicht rückgängig machen.                                    
         Dienste           │                                                                                             
         Profile           │                                                                                             
   ▸ ▣ Sicherheit          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

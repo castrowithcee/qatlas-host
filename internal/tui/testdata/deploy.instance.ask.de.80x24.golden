@@ -1,6 +1,6 @@
-◆ Qatlas Host   Deployment › Stacks                         ⠋ Lauf web-shop 0:42
+◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
   ▣  │  ║ ⚠ Den Deploy-Dienst für die rootless Engine von demo_ops     ║──      
   ◈  │> ║   jetzt einrichten?                                          ║        
@@ -19,6 +19,6 @@
      │  ║                                                              ║        
      │  ║                             > abbrechen <  [ ja, ausführen ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

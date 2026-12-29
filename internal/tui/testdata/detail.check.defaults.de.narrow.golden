@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                     Aktionen  Hilfe 
   ◎  │  Prüfung eines Stacks                                                    
   ▣  │                                                                          
   ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │                            ╔═══════════════════════════════════════════╗▐
- [▤] │ > Container-Prüfung        ║ an                                      ▾ ║▐
-  ⚙  │                            ╚═══════════════════════════════════════════╝▐
-     │                            An: der Stack gilt nur als gesund, solange   ▐
-     │                            alle seine Container laufen.                 ▐
-     │                            ╭───────────────────────────────────────────╮▕
-     │   HTTP-Prüfung             │ aus                                     ▾ │▕
-     │                            ╰───────────────────────────────────────────╯▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Adresse (URL)            │ leer                                      │▕
-     │                            ╰───────────────────────────────────────────╯▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Dienst                   │ leer                                      │▕
-     │                            ╰───────────────────────────────────────────╯▕
+  ◌  │ Container-Prüfung                                                       ▐
+ [▤] │ an                                                                    ▾ ▐
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ An: der Stack gilt nur als gesund, solange alle seine Container laufen. ▕
+     │ HTTP-Prüfung                                                            ▕
+     │ aus                                                                   ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │ Adresse (URL)                                                           ▕
+     │ leer                                                                    ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

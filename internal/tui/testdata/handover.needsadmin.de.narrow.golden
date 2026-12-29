@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ beenden • Menü • Neu laden • Beenden • Zurück           Aktionen • Hilfe 
+  ◉  │ beenden  Menü  Neu laden  Beenden  Zurück                Aktionen  Hilfe 
   ◎  │  Stack-Übergabe: an                   m-00000000000000000000000000000002▐
   ▣  │                                                                         ▐
   ◈  │  Stack         shop                                                     ▐
@@ -16,9 +16,9 @@
      │                                                                         ▐
      │  Vergleiche Fingerabdruck und Prüfsumme mit dem, was der andere Host in ▐
      │  Deployment > Proposals oder mit 'qhost stack handover list' zeigt. Sie ▐
-     │  müssen gleich sein.                                                    ▐
-     │                                                                         ▐
-     │  Hinweis: the import broke off                                          ▐
+     │  müssen gleich sein.                                                    ▕
      │                                                                         ▕
-     │  Wartet auf einen Administrator                                         ▕
-  »  │    Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh ▕
+     │  Hinweis: the import broke off                                          ▕
+  »  │                                                                         ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

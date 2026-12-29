@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Updates einspielen                                                                         
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Spielt Updates direkt ein, weil der Host es erlaubt. Der Grund geht nur mit einem Vorschlag  
   ▸ ◷ Überwachung         │mit.                                                                                         
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Updates          ║ alle Updates                                                        ▾ ║ 
-    ⌖[Leitstelle]         │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │                   Der Host wird nie neu gestartet.                                          
-                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-                          │  Grund (optional) │ leer                                                                  │ 
-                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │Updates                                                                                      
+  ▸ ▤ Deployment          │ alle Updates                                                                             ▾  
+    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │Der Host wird nie neu gestartet.                                                             
+                          │Grund (optional)                                                                             
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -42,3 +40,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

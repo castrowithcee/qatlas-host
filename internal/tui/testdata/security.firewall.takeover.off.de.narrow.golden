@@ -1,6 +1,6 @@
-◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗hop 0:42
+◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗        
 ─────┬──║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║────────
-  ◉  │  ║   nftables abschalten?                                       ║• Hilfe 
+  ◉  │  ║   nftables abschalten?                                       ║  Hilfe 
   ◎  │╭─║                                                              ║──────╮ 
 >[▣] ││ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
   ◈  ││ ║ machen.                                                      ║tet s │ 
@@ -19,6 +19,6 @@
      │  ║ zurück. Die Frist beträgt 10m.                              ▐║        
      │  ║ $ nft 'flush chain <family> <table> <chain>; delete chain   ▐║        
      │  ║   <family> <table> <chain>'                                 ▕║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+  »  │  ║                                                              ║        
+─────┴──║                              > abbrechen <  [!ja, mit sudo ] ║────────
+        ╚══════════════════════════════════════════════════════════════╝hop 0:42

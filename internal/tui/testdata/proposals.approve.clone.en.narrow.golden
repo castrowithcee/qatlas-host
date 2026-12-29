@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it                                       actions • help 
+  ◉  │ cancel  yes, do it                                         actions  help 
   ◎  │  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can   
   ▣  │    deploy them.” Approve proposal p-0004 and apply these changes to      
   ◈  │    /srv/new-example?                                                     
@@ -19,6 +19,6 @@
      │    The host key is stored and the repository is cloned into the folder.  
      │    No permission changes: the service can write already.                 
      │    The folder is added to the systemd drop-in of the service, which      
-     │    restarts once.                                                        
-     │                                                                          
-  »  │                                                                          
+  »  │    restarts once.                                                        
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

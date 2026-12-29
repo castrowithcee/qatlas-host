@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ hinzufügen • jetzt abrufen • Deploy-Schlüssel • lösen • Details • Suchen • Aktionen • Hilfe 
-  ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◷ Überwachung         │> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Git läuft nicht: .… 
-  ▸ ▦ Software            │      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ◌ Netzwerk            │      [ ] mail-relay               3.1          aktuell        offen     keine               
-  ▾ ▤ Deployment          │      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-       [Stacks]           │      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Änderungen        │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Läufe             │      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
-        Backups           ││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
-        Limits            ││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
-  ▸ ⚙ Einstellungen       ││ In diesem Ordner läuft kein Git: .git is owned by qhost, not by root                      │
-                          ││ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.              │
+  ▸ ◉ Übersicht          ▐│ hinzufügen  jetzt abrufen  Deploy-Schlüssel  lösen  Details  Suchen         Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ◷ Überwachung        ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Git läuft nicht: .… 
+  ▸ ▦ Software           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▸ ◌ Netzwerk           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+  ▾ ▤ Deployment         ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+       [Stacks]          ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Änderungen       ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Läufe            ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
+        Benachrichtigung…▐││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
+        Webhooks         ▐││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
+        Backups          ▐││ In diesem Ordner läuft kein Git: .git is owned by qhost, not by root                      │
+        Limits           ▕││ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.              │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

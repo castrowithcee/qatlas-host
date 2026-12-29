@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control                              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel move • menu • reload • quit • back                 actions • help 
+  ◉  │ cancel move  menu  reload  quit  back                      actions  help 
   ◎  │  Move from web.example.org to spare.example.org                         ▐
   ▣  │                                                                         ▐
   ◈  │  running, started 10-28 09:00, moved 1 of 3, open 2                     ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  blog: waits for its turn                                               ▐
      │                                                                         ▐
-     │  To do outside of Qatlas Host                                           ▐
-     │    shop: Point the DNS records that lead to it at the new host:         ▐
-     │    shop.example.org                                                     ▐
-     │    shop: Whoever reaches it by an address of web.example.org now uses   ▐
-  »  │    spare.example.org. A firewall in front of it has to let these ports  ▕
+     │  To do outside of Qatlas Host                                           ▕
+     │    shop: Point the DNS records that lead to it at the new host:         ▕
+  »  │    shop.example.org                                                     ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

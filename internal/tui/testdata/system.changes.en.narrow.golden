@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Changes                       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Changes                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ undo • search • menu • reload • quit • back               actions • help 
+  ◉  │ undo  search  menu  reload  quit  back                     actions  help 
  [◎] │  TIME              BY    CHANGE                         RESULT  UNDO     
   ▣  │  ─────────────────────────────────────────────────────────────────────── 
   ◈  │> 2026-11-02 09:00  ada   Change /srv/media: owner cle…  done    possible 
@@ -14,11 +14,11 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │╭─ 20261102T090000.000000Z-a1b2c3 ───────────────────────────────────────╮
      ││ Undo: Restore the previous owner, group and permissions of the folder  │
      ││ /srv/media.                                                            │
      ││ $ chown -h -- 1000:1000 /srv/media                                     │
      ││ $ chmod -- 0755 /srv/media                                             │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

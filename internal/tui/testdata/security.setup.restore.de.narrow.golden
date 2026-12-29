@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung        ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Sicherheit › Ersteinrichtung                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ aus Backup wiederherstellen • überspringen • Zurück     Aktionen • Hilfe 
+  ◉  │ aus Backup wiederherstellen  überspringen  Zurück        Aktionen  Hilfe 
   ◎  │╭─ Ersteinrichtung ─────────────────────────────────────────────────────╮ 
  [▣] ││ Administrator mit SSH-Schlüssel: demo-admin                           │ 
   ◈  ││ Anmeldung mit dem Schlüssel getestet: erledigt                        │ 
@@ -19,6 +19,6 @@
      │  Ersetzt dieser Server einen anderen? Dann hole zuerst sein Backup       
      │  zurück, sonst überspringen.                                             
      │                                                                          
-     │  Das Backup bringt Konten, Daten, Stacks und Einstellungen zurück.       
-     │                                                                          
-  »  │                                                                          
+  »  │  Das Backup bringt Konten, Daten, Stacks und Einstellungen zurück.       
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3   Webhooks    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ◎  │╭─ Webhooks ───────────────────────────── läuft ─╮
   ╔═ Webhook-Empfänger ══════════════════════════ × ═╗ │
   ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480         ║─╯
   ║   lauschen lassen?                               ║  
-  ║                                                  ║╗ 
-  ║ Der Empfänger startet auf der neuen Adresse neu. ║║ 
- [║ Die Hooks bleiben, wie sie sind. Die Adresse ist ║║ 
-  ║ nicht lokal und der Empfänger spricht            ║╝ 
+  ║                                                  ║  
+  ║ Der Empfänger startet auf der neuen Adresse neu. ║  
+ [║ Die Hooks bleiben, wie sie sind. Die Adresse ist ║━ 
+  ║ nicht lokal und der Empfänger spricht            ║  
   ║ unverschlüsseltes HTTP: Ein Reverse Proxy sollte ║  
   ║ HTTPS bieten.                                    ║  
   ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480          ║  
@@ -19,6 +19,6 @@
   ╚══════════════════════════════════════════════════╝  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

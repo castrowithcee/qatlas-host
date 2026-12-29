@@ -165,6 +165,7 @@ func TestAServiceWithoutTheStreamOrWithItsLimitIsReadEveryRefresh(t *testing.T) 
 			f := newFakeUsage()
 			f.streamErr, f.read = control.NewError(code, "refused"), sample()
 			m, sent := ovUsageModel(t, f)
+			m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: goldenRows + 2}) // room for the reason below the tiles
 			send(m, "go:overview")
 			take(t, m, sent) // the end of the stream: the single read follows at once
 			if _, r := f.counts(); r != 1 {

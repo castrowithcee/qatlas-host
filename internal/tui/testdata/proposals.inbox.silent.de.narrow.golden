@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Übersicht › Vorschläge (3)                              
 ─────┬──────────────────────────────────────────────────────────────────────────
- [◉] │ freigeben • ablehnen • filtern • Details • Zurück       Aktionen • Hilfe 
+ [◉] │ freigeben  ablehnen  filtern  Details  Suchen  Zurück    Aktionen  Hilfe 
   ◎  │╭────────────────────────────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Nicht jeder Dienst liefert seine Vorschläge.                     │
   ◈  ││     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge │
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

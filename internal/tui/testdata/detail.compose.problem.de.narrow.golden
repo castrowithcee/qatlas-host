@@ -1,19 +1,17 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Bearbeiten • verwerfen                                  Aktionen • Hilfe 
+  ◉  │ Bearbeiten  verwerfen                                    Aktionen  Hilfe 
   ◎  │  Compose-Dateien eines Stacks                                            
   ▣  │                                                                          
   ◈  │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │           ╔════════════════════════════════════════════════════════════╗ 
- [▤] │ > Dateien ║ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3… ║ 
-  ⚙  │           ╚════════════════════════════════════════════════════════════╝ 
-     │           in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die 
-     │           Dateien, die Compose selbst findet                             
-     │           [!] Ein Stack hat höchstens 16 Compose-Dateien. Korrigiere das 
-     │           Feld.                                                          
-     │                                                                          
+  ◌  │ Dateien                                                                  
+ [▤] │ compose.0.yaml, compose.1.yaml, compose.2.yaml, compose.3.yaml, compos…  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │ in Merge-Reihenfolge, relativ zum Stack-Ordner. Leer nutzt die Dateien,  
+     │ die Compose selbst findet                                                
+     │ [!] Ein Stack hat höchstens 16 Compose-Dateien. Korrigiere das Feld.     
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Proposals                     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ close • approve                                           actions • help 
+  ◉  │ close  approve                                             actions  help 
  [◎] │  ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana          ▐
   ▣  │                                                                         ▐
   ◈  │  Yes runs the command shown. It marks the proposal as approved, reads   ▐
@@ -17,8 +17,8 @@
      │  Proposed                                                               ▐
      │    No further content: the proposal asks to restart the webhook receiver▐
      │    with the unit of this program.                                       ▐
-     │                                                                         ▐
-     │  Effect if applied now                                                  ▐
-     │    The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is         ▐
-     │    restarted, so it is not reachable for a moment and a call in that    ▕
-  »  │    moment is lost. If its unit file differs from the one of this        ▕
+     │                                                                         ▕
+     │  Effect if applied now                                                  ▕
+  »  │    The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is         ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

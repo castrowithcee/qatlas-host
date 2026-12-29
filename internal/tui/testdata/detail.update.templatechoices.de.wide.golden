@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen • Zurück                                             Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen  Zurück                                                Aktionen  Hilfe 
   ▸ ◎ Host                │  Tag-Filter                                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Variable │ APP_VERSION                                                                 ▾ │ 
-  ▸ ▦ Software            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Muster   │ leer                                                                          │ 
-        Stacks            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-          Übersicht       │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-         [Update-Regeln]  │> Vorlage  ║ wählen, um das Muster zu füllen                                             ▾ ║ 
-          Backup          │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-          Compose         │           ╔═══════════════════════════════════╗n kannst                                     
-          Prüfung         │           ║ > wählen, um das Muster zu füllen ║                                             
-        Änderungen        │           ║   SemVer (1.2.3)                  ║                                             
-        Läufe             │           ║   CalVer (2025.11.2)              ║                                             
-        Container         │           ║   Mit Präfix (v1.2.3)             ║                                             
-        Vorschläge        │           ║   Mit Endung (1.2.3-alpine)       ║                                             
-        Zugangsdaten      │           ╚═══════════════════════════════════╝                                             
+  ▸ ◈ Backups             │Variable                                                                                     
+  ▸ ◷ Überwachung         │ APP_VERSION                                                                              ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │Muster                                                                                       
+  ▾ ▤ Deployment          │ leer                                                                                        
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Übersicht       │Vorlage                                                                                      
+         [Update-Regeln]  │ wählen, um das Muster zu füllen                                                          ▾  
+          Backup          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Compose         │╔═══════════════════════════════════╗n kannst                                                
+          Prüfung         │║ > wählen, um das Muster zu füllen ║                                                        
+        Änderungen        │║   SemVer (1.2.3)                  ║                                                        
+        Läufe             │║   CalVer (2025.11.2)              ║                                                        
+        Container         │║   Mit Präfix (v1.2.3)             ║                                                        
+        Vorschläge        │║   Mit Endung (1.2.3-alpine)       ║                                                        
+        Zugangsdaten      │╚═══════════════════════════════════╝                                                        
         Wartungsfenster   │                                                                                             
         Benachrichtigung… │                                                                                             
         Webhooks          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                               [ Verwerfen ]  [ übernehmen ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

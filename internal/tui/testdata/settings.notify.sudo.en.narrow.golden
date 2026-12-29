@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Notifications           ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Notifications                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                            actions  help 
   ◎  │  Settings of the channel                                                 
   ▣  │                                                                          
-  ◈  │              ╭─────────────────────────────────────────────────────────╮ 
-  ◷  │  Webhook URL │ (entered, hidden)                                       │ 
-  ▦  │  ╔═ Add a notification channel ═════════════════════════════ × ═╗──────╯ 
-  ◌  │  ║ ⚠ Add the channel deploy-hook (webhook)?                     ║══════╗ 
- [▤] │> ║                                                              ║      ║ 
-  ⚙  │  ║ The service stores the secret parts and never shows them     ║══════╝ 
-     │  ║ again.                                                       ║        
-     │  ║ $ sudo qhost notify add --type webhook --events succeeded    ║──────╮ 
-     │  ║   --output json -- deploy-hook                               ║    ▾ │ 
-     │  ║                                                              ║──────╯ 
+  ◈  │Webhook URL                                                               
+  ◷  │ (entered, hidden)                                                        
+  ▦  │──╔═ Add a notification channel ═════════════════════════════ × ═╗─────── 
+  ◌  │Si║ ⚠ Add the channel deploy-hook (webhook)?                     ║        
+ [▤] │ •║                                                              ║        
+  ⚙  │━━║ The service stores the secret parts and never shows them     ║━━━━━━━ 
+     │hi║ again.                                                       ║        
+     │Se║ $ sudo qhost notify add --type webhook --events succeeded    ║        
+     │ o║   --output json -- deploy-hook                               ║     ▾  
+     │──║                                                              ║─────── 
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

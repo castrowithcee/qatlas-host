@@ -78,7 +78,7 @@ func TestUpdateInTheDetailStartsThePlanOfTheShownStack(t *testing.T) {
 	for _, click := range []bool{false, true} {
 		m.modal = nil
 		if click {
-			clickOn(t, m, "update •")
+			clickOn(t, m, "update  ")
 		} else {
 			send(m, "u")
 		}

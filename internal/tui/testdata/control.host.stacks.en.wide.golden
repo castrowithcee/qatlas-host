@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ group • way • show keys • move stacks • menu • reload • quit • back          actions • help 
+  ▸ ◉ Overview            │ group  way  show keys  move stacks  menu  reload  quit  back                  actions  help 
   ▸ ◎ Host                │  web.example.org                                                                           ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
@@ -51,10 +51,10 @@
                           ││ Group                           -                                                        │▐
                           ││ Host key fingerprint                                                                     │▐
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Backup keys ────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ This host is of an older version and does not offer to keep its backup keys. After its   │▐
-                          ││ update, remove this station on that host and invite it again.                            │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Proposals ──────────────────────────────────────────────────────────────────────────────╮▕
-  « Collapse              ││ This station has the role read on the host, so it can only look. To propose changes, an  │▕
+                          │╭─ Backup keys ────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ This host is of an older version and does not offer to keep its backup keys. After its   │▕
+                          ││ update, remove this station on that host and invite it again.                            │▕
+  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Suchen • mitlaufen • Zeitraum • Zurück                  Aktionen • Hilfe 
+  ◉  │ Suchen  mitlaufen  Zeitraum  Zeilen umbrechen  Zurück    Aktionen  Hilfe 
   ◎  │  demo-stack                                                alle Container
   ▣  │  demo-stack-app-1 app started on port 8080                               
   ◈  │  demo-stack-db-1  database system is ready                               
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]            Zeilen 1-5 von 5
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

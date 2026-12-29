@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
   ◷  │  ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
   ▦  │  ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║        
-  ◌  │  ║                                                              ║══════╗▐
- [▤] │●>║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║tisch ║▐
-  ⚙  │  ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║══════╝▐
-     │  ║ Update.                                                      ║ster,  ▐
-     │  ║ update.mode: "automatic" -> "manual"                         ║       ▐
-     │  ║ $ sudo qhost stack settings set --file - --output json --    ║──────╮▐
-     │  ║   demo-stack                                                 ║    ▾ │▕
-     │  ║                                                              ║──────╯▕
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║──────╮▕
-     │  ╚══════════════════════════════════════════════════════════════╝    ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Beobachtung (Minuten)   │ 15                                         │▕
-     │                           ╰────────────────────────────────────────────╯▕
+  ◌  │●M║                                                              ║       ▐
+ [▤] │ m║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║atisch ▐
+  ⚙  │━━║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║━━━━━━━▐
+     │ a║ Update.                                                      ║rderung▐
+     │ O║ update.mode: "automatic" -> "manual"                         ║       ▕
+     │ p║ $ sudo qhost stack settings set --file - --output json --    ║     ▾ ▕
+     │──║   demo-stack                                                 ║───────▕
+     │ M║                                                              ║       ▕
+     │ d║                              > abbrechen <  [ ja, mit sudo ] ║     ▾ ▕
+     │──╚══════════════════════════════════════════════════════════════╝───────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

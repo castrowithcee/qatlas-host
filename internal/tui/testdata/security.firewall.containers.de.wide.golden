@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Port öffnen • Firewall für Container • Zone • Menü • Neu laden • Beenden • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Port öffnen  Firewall für Container  Zone  Menü  Neu laden  Beenden         Aktionen  Hilfe 
   ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Sicherheit          ││ Firewall: ufw                                                                            │ 
         Bewertung         ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

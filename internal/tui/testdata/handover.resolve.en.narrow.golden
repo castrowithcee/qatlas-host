@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                            actions  help 
   ◎  │  End a handover                                                          
   ▣  │                                                                          
   ◈  │An import broke off or nobody reported its end. Look at the stack on this 
   ◷  │host first, then say how it ended.                                        
   ▦  │                                                                          
-  ◌  │          ╔═════════════════════════════════════════════════════════════╗ 
- [▤] │> Outcome ║ the stack runs rightly on this host                       ▾ ║ 
-  ⚙  │          ╚═════════════════════════════════════════════════════════════╝ 
-     │          Choose what you found out by looking at the stack on this host. 
-     │                                                                          
-     │                                                                          
+  ◌  │Outcome                                                                   
+ [▤] │ the stack runs rightly on this host                                   ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Choose what you found out by looking at the stack on this host.           
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ als bekannt markieren • Systemdateien prüfen • Zurück                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ als bekannt markieren  Systemdateien prüfen  automatische Reaktion  Zurück  Aktionen  Hilfe 
   ▸ ◎ Host                │  ZEIT              WAS GESCHAH                     BENUTZER  VON ODER DETAIL  BEKANNTER ORT 
   ▾ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
         Bewertung         │> 2026-10-30 09:45  geänderte Systemdateien                   /etc (2 Dateie…                
@@ -26,8 +26,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  Automatische Reaktion: aus.                                                                
                           │                                                                                             
                           │  geänderte Systemdateien: /etc (2 Dateien)                                                  
@@ -38,3 +36,5 @@
                           │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren,   
                           │  SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am  
   « Einklappen            │  Tag.                                                                                       
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

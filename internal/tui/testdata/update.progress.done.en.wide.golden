@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                              ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ search • log • follow • wrap lines • timestamps • menu • reload • close      actions • help 
+  ▸ ◉ Overview            │ search  log  follow  wrap lines  timestamps  menu  reload  quit  close        actions  help 
   ▸ ◎ Host                │  Update of 2 stacks                                                 finished: 2 ok, 0 failed
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  demo-stack  ok                                                                             
@@ -14,13 +14,13 @@
         Containers        │    APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                   
         Proposals         │                                                                                             
         Credentials       │  Log of run 20261031T100000Z-demo-stack                                                     
-        Maintenance wind… │  step   run demo-stack at 0123456789ab (update APP_VERSION 1.4.2 -> 1.5.0)                  
-        Notifications     │  step   data-dirs                                                                           
-        Webhooks          │  step   backup                                                                              
-        Backups           │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                          
-        Limits            │  step   pull                                                                                
-  ▸ ⚙ Settings            │  info   pulling example/app:1.5.0                                                           
-                          │  info   half a line                                                                         
-                          │  step   up                                                                                  
-                          │  result succeeded                                                                           
-  « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 1-9 of 9
+        Maintenance wind… │  step   backup                                                                             ▕
+        Notifications     │  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                         ▕
+        Webhooks          │  step   pull                                                                               ▐
+        Backups           │  info   pulling example/app:1.5.0                                                          ▐
+        Limits            │  info   half a line                                                                        ▐
+  ▸ ⚙ Settings            │  step   up                                                                                 ▐
+                          │  result succeeded                                                                          ▐
+  « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 3-9 of 9
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                   ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded

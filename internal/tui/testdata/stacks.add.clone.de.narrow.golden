@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • weiter              Aktionen • Hilfe 
+  ◉  │ abbrechen  weiter                Aktionen  Hilfe 
   ◎  │  ⚠ Ein Repository nach /srv/new-example klonen? ▐
   ▣  │                                                 ▐
   ◈  │  Als Nächstes werden die SSH-Adresse abgefragt  ▐
@@ -16,9 +16,9 @@
      │    der Dienst kann ihn schreiben: nein          ▐
      │    Rechte werden gesetzt: nein                  ▐
      │                                                 ▐
-     │  Änderungen nach Ja                             ▐
-     │    Der Ordner wird mit Eigentümer root:root und ▐
-     │    Modus 0755 angelegt.                         ▐
-     │    Der Hostschlüssel wird gespeichert und das   ▕
-     │    Repository in den Ordner geklont.            ▕
-  »  │    Keine Rechteänderung: Der Dienst kann bereits▕
+     │  Änderungen nach Ja                             ▕
+     │    Der Ordner wird mit Eigentümer root:root und ▕
+     │    Modus 0755 angelegt.                         ▕
+  »  │    Der Hostschlüssel wird gespeichert und das   ▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

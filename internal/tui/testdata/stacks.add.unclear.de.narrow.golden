@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ mit … • Date… • abbr… • ja, … • Aktionen • Hilfe 
+  ◉  │ mit R…  Datei…  abbre…  ja, au…  Aktionen  Hilfe 
   ◎  │  ⚠ In /srv/files-example ein Git-Repository     ▐
   ▣  │    anlegen und übernehmen?                      ▐
   ◈  │                                                 ▐
   ◷  │  Ja prüft den Ordner noch einmal und nimmt die  ▐
   ▦  │  unten aufgeführten Änderungen nur vor, wenn    ▐
   ◌  │  seine Liste unverändert ist. Container dieser  ▐
- [▤] │  Stacks laufen bereits, ein Deploy würde daher  ▐
+ [▤] │  Stacks laufen bereits, ein Deploy würde daher  ▕
   ⚙  │  doppelte Container erzeugen und deren Ports    ▕
      │  doppelt belegen. Qatlas Host warnt nur.        ▕
      │                                                 ▕
@@ -19,6 +19,6 @@
      │    Rechte werden gesetzt: ja                    ▕
      │                                                 ▕
      │  Dateien des ersten Commits (2)                 ▕
-     │    demo/.env                                    ▕
-     │    demo/compose.yaml                            ▕
-  »  │                                                 ▕
+  »  │    demo/.env                                    ▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

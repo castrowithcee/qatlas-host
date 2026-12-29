@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Maintenance window   ⠋ 1 running
+◆ Qatlas Host  v1.2.3   Deployment › Maintenance window 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ own window • follow host • zone • actions • help 
+  ◉  │ own window  follow host  zone      actions  help 
   ◎  │╭─ system ───────────────────────── host window ─╮
   ▣  ││ days: sun                                      │
   ◈  ││ start: 03:00, duration: 2h, time zone: UTC     │
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

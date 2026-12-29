@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  update  zurück auf Stand davor  Einstellungen entfernen  Zurück        Aktionen  Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -24,8 +24,8 @@
         Webhooks          ││       networks:                                                                          │▐
         Backups           ││         - qhost-proxy-demo-stack                                                         │▐
         Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-  ▸ ⚙ Einstellungen       │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+  ▸ ⚙ Einstellungen       │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
                           ││   Quelle example/app                                                                     │▕
                           ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
                           ││     Adds a dark theme.                                                                   │▕
@@ -42,6 +42,6 @@
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
-  « Einklappen            ││ arbeitet.                                                                                │▕
+  « Einklappen            │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

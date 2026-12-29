@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  update  zurück auf Stand davor  Einstellungen entfernen  Zurück        Aktionen  Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
@@ -18,8 +18,8 @@
         Läufe             ││   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: line 1                              │▐
         Container         ││ demo-stack-db-1  ungesund                                                                │▐
         Vorschläge        ││   example.invalid/db:16  1m                                                              │▐
-        Zugangsdaten      ││   Kommando: pg_isready -h localhost                                                      │▐
-        Wartungsfenster   ││   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no response        │▐
+        Zugangsdaten      ││   Kommando: pg_isready -h localhost                                                      │▕
+        Wartungsfenster   ││   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no response        │▕
         Benachrichtigung… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
         Webhooks          │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
         Backups           ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
@@ -35,6 +35,6 @@
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
                           ││ API_SIGNING_KEY                                                                          │▕
                           ││ DB_PASSWORD                                                                              │▕
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
-  « Einklappen            ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
+  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,4 +1,4 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
   ╔═ Versionen übernehmen ═══════════════════════ × ═╗e 
   ║ ⚠ Die Image-Versionen von demo-stack auf die     ║ ▐
@@ -6,7 +6,7 @@
   ║                                                  ║ ▐
   ║ Der Stack wird gestoppt, gesichert, wenn er      ║ ▐
   ║ Backup-Regeln hat, seine .env bekommt die neuen  ║ ▐
-  ║ Versionen in einem Commit, der gepusht wird, und ║ ▐
+  ║ Versionen in einem Commit, der gepusht wird, und ║ ▕
  [║ der Stack startet und wird geprüft. Ein          ║╮▕
   ║ fehlschlagender Lauf wird zurückgenommen.        ║│▕
   ║ Gesetzt werden nur die Images, die beide Stacks  ║│▕
@@ -20,5 +20,5 @@
   ║                                                  ║│▕
   ║                 > abbrechen <  [ ja, ausführen ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
-     ││                                               │▕
-  »  ││     - faster start                            │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

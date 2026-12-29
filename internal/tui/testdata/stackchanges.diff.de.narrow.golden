@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Suchen • Zurück                 Aktionen • Hilfe 
+  ◉  │ Suchen  Zurück                   Aktionen  Hilfe 
   ◎  │  demo-stack/.env                                 
   ▣  │  diff --git a/demo-stack/.env b/demo-stack/.env  
   ◈  │  index 1111111..2222222 100644                   
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │[ Suchen ]  [ Zeilen umbrechen aus ]         1-7/7
+─────┴──────────────────────────────────────────────────
+                 ⠋ Lauf web-shop 0:42  ● nicht committet

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • weiter                                                         Aktionen • Hilfe 
-  ▸ ◎ Host                │  ⚠ Den Klon /srv/clone-example mit der Adresse ssh://git.example.test/ops/stacks.git        
-  ▸ ▣ Sicherheit          │    übernehmen?                                                                              
-  ▸ ◈ Backups             │                                                                                             
-  ▸ ◷ Überwachung         │  Als Nächstes wird der Hostschlüssel gezeigt und der Deploy-Schlüssel des Ordners geprüft.  
-  ▸ ▦ Software            │  Vor der letzten Frage ändert sich nichts.                                                  
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▾ ▤ Deployment          │    Ordner: /srv/clone-example                                                               
-       [Stacks]           │    Fall: adopt-clone (ein Klon mit origin-Remote, der so übernommen wird)                   
-        Änderungen        │    Eigentümer: admin, Gruppe: admin, Modus: 0755                                            
-        Läufe             │    der Dienst kann ihn schreiben: nein                                                      
-        Container         │    Rechte werden gesetzt: ja                                                                
-        Vorschläge        │    der Dienst kann .git schreiben: nein                                                     
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │  Stacks (1)                                                                                 
-        Benachrichtigung… │    wiki (Ordner wiki)                                                                       
-        Webhooks          │      funktioniert: deploy                                                                   
-        Backups           │                                                                                             
-        Limits            │  Änderungen nach Ja                                                                         
-  ▸ ⚙ Einstellungen       │    Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.           
-                          │    9 paths get the group of the service account with group write; the owner stays           
-  « Einklappen            │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+  ▸ ◉ Übersicht          ▐│ abbrechen  weiter                                                           Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  ⚠ Den Klon /srv/clone-example mit der Adresse ssh://git.example.test/ops/stacks.git       ▐
+  ▸ ▣ Sicherheit         ▐│    übernehmen?                                                                             ▐
+  ▸ ◈ Backups            ▐│                                                                                            ▐
+  ▸ ◷ Überwachung        ▐│  Als Nächstes wird der Hostschlüssel gezeigt und der Deploy-Schlüssel des Ordners geprüft. ▐
+  ▸ ▦ Software           ▐│  Vor der letzten Frage ändert sich nichts.                                                 ▐
+  ▸ ◌ Netzwerk           ▐│                                                                                            ▐
+  ▾ ▤ Deployment         ▐│    Ordner: /srv/clone-example                                                              ▐
+       [Stacks]          ▐│    Fall: adopt-clone (ein Klon mit origin-Remote, der so übernommen wird)                  ▐
+        Änderungen       ▐│    Eigentümer: admin, Gruppe: admin, Modus: 0755                                           ▐
+        Läufe            ▐│    der Dienst kann ihn schreiben: nein                                                     ▐
+        Container        ▐│    Rechte werden gesetzt: ja                                                               ▐
+        Vorschläge       ▐│    der Dienst kann .git schreiben: nein                                                    ▐
+        Zugangsdaten     ▐│                                                                                            ▐
+        Wartungsfenster  ▐│  Stacks (1)                                                                                ▐
+        Benachrichtigung…▐│    wiki (Ordner wiki)                                                                      ▐
+        Webhooks         ▐│      funktioniert: deploy                                                                  ▐
+        Backups          ▐│                                                                                            ▐
+        Limits           ▕│  Änderungen nach Ja                                                                        ▕
+  « Einklappen            │    Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.          ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

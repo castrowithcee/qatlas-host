@@ -1,30 +1,28 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▸ ◎ Host                │  Role of the new device                                                                     
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │Compare the name and the key with what the new device shows itself. Next this control        
   ▸ ◷ Monitoring          │station asks its hosts how the device stands there, for which sudo may want your password.   
   ▸ ▦ Software            │Nothing is proposed before you confirm.                                                      
   ▸ ◌ Network             │                                                                                             
-  ▸ ▤ Deployment          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-    ⌖[Control]            │  New device        │ laptop                                                               │ 
-  ▸ ⚙ Settings            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Its key           │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                   │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-                          │> Role on the hosts ║ please choose                                                      ▾ ║ 
-                          │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-                          │                    Read only looks. Propose also sends proposals, and no more than this     
-                          │                    control station may.                                                     
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Hosts             │ all hosts                                                          ▾ │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Reason (optional) │ empty                                                                │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ▤ Deployment          │New device                                                                                   
+    ⌖[Control]            │ laptop                                                                                      
+  ▸ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Its key                                                                                      
+                          │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Role on the hosts                                                                            
+                          │ please choose                                                                            ▾  
+                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │Read only looks. Propose also sends proposals, and no more than this control station may.    
+                          │Hosts                                                                                        
+                          │ all hosts                                                                                ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Reason (optional)                                                                            
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -48,3 +46,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

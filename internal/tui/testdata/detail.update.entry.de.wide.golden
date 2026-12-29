@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Tag-Filter                                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │ > Variable ║ APP_VERSION                                                                ▾ ║ 
-  ▸ ▦ Software            │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │            eine Image-Versionsvariable des Stacks                                           
-  ▾ ▤ Deployment          │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-        Stacks            │   Muster   │ ^1\.[0-9.]+$                                                                 │ 
-          Übersicht       │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
-         [Update-Regeln]  │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-          Backup          │   Vorlage  │ wählen, um das Muster zu füllen                                            ▾ │ 
-          Compose         │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │ Variable                                                                                    
+  ▸ ◷ Überwachung         │ APP_VERSION                                                                              ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk            │ eine Image-Versionsvariable des Stacks                                                      
+  ▾ ▤ Deployment          │ Muster                                                                                      
+        Stacks            │ ^1\.[0-9.]+$                                                                                
+          Übersicht       │──────────────────────────────────────────────────────────────────────────────────────────── 
+         [Update-Regeln]  │ Vorlage                                                                                     
+          Backup          │ wählen, um das Muster zu füllen                                                          ▾  
+          Compose         │──────────────────────────────────────────────────────────────────────────────────────────── 
           Prüfung         │                                                                                             
         Änderungen        │                                                                                             
         Läufe             │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │                                                               [ Verwerfen ]  [ übernehmen ] 
                           │                                                                                             
   « Einklappen            │  Die Tags werden abgefragt…                                                                 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                   actions • help 
+  ◉  │                                    actions  help 
   ◎  │  Set a secret                                    
   ▣  │                                                  
-  ◈  │        ╔═══════════════════════════════════════╗ 
-  ◷  │> Name  ║ SERVICE_TOKEN_                        ║ 
-  ╔═ Quit ═══════════════════════════════════════ × ═╗╝ 
-  ║ ⚠ Quit anyway?                                   ║  
+  ◈  │Name                                              
+  ◷  │ SERVICE_TOKEN_                                   
+  ╔═ Quit ═══════════════════════════════════════ × ═╗━ 
+  ║ ⚠ Quit anyway?                                   ║r 
  [║                                                  ║  
-  ║ Quitting now loses or breaks off what is listed. ║╮ 
-  ║ The open form has changes that are not saved.    ║│ 
-  ║ They are lost.                                   ║╯ 
+  ║ Quitting now loses or breaks off what is listed. ║  
+  ║ The open form has changes that are not saved.    ║  
+  ║ They are lost.                                   ║─ 
   ║                                                  ║  
   ║                               > Stay <  [!Quit ] ║  
   ╚══════════════════════════════════════════════════╝  
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

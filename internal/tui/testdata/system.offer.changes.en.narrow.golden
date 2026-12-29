@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Proposals                     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Proposals                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel • yes, with sudo • tick • next change              actions • help 
+  ◉  │ cancel  yes, with sudo  tick  next change                  actions  help 
  [◎] │    [x] Change 1 of 5: updates, updates.auto-setup                       ▕
   ▣  │      Set up automatic updates.                                          ▕
   ◈  │      This change cannot be undone.                                      ▕
@@ -13,12 +13,12 @@
      │      SSH key of demo-user: ssh-ed25519 demo@example.test                ▐
      │      SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE                 ▐
      │      You enter the initial password of this administrator after this    ▐
-     │      sheet.                                                             ▐
+     │      sheet.                                                             ▕
      │      $ useradd demo-user                                                ▕
      │                                                                         ▕
      │    [x] Change 3 of 5: firewall, firewall.close                          ▕
      │      ⚠ Access: this change decides who gets into this host.             ▕
      │      Close port 8080/tcp.                                               ▕
-     │      Port 8080 (tcp) can no longer be reached from outside.             ▕
-     │      Reason in the firewall: old app                                    ▕
-  »  │      Listening on it: demo-web                                          ▕
+  »  │      Port 8080 (tcp) can no longer be reached from outside.             ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

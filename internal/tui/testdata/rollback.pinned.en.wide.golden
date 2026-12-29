@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ deploy • update • pause • check registries • check all • details • search    actions • help 
-  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
-  ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
-  ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  pinned    1 warning             
-  ▸ ◷ Monitoring          │  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
-  ▸ ▦ Software            │  [ ] old-tool     -            unchecked      -             removed   none                  
-  ▸ ◌ Network             │  [ ] photo-album  2.0.1        error          auto · major  rollback  1 error               
-  ▾ ▤ Deployment          │  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                  
-       [Stacks]           │  [ ] wiki         1.41.0       unchecked      none          pinned    2 warnings            
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ deploy  update  pause  check registries  check all  details  search  tick     actions  help 
+  ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups            ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  pinned    1 warning             
+  ▸ ◷ Monitoring         ▐│  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
+  ▸ ▦ Software           ▐│  [ ] old-tool     -            unchecked      -             removed   none                  
+  ▸ ◌ Network            ▐│  [ ] photo-album  2.0.1        error          auto · major  rollback  1 error               
+  ▾ ▤ Deployment         ▐│  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                  
+       [Stacks]          ▐│  [ ] wiki         1.41.0       unchecked      none          pinned    2 warnings            
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

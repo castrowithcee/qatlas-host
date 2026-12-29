@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Log • update • zurück auf Stand davor • Einstellungen entfernen • Zurück • Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Log  update  zurück auf Stand davor  Einstellungen entfernen  Zurück        Aktionen  Hilfe 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
@@ -29,8 +29,8 @@
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▐
                           ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▐
+                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
                           ││ arbeitet.                                                                                │▕
                           ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
@@ -42,6 +42,6 @@
                           ││ 20261016T031000Z-89abcdef                                                                │▕
                           ││   0 B  unvollständig                                                                     │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
-                          ││ erfolgreich  10-30 14:02  update  48s                                                    │▕
-  « Einklappen            ││   20261030T140200Z-0000000c                                                              │▕
+  « Einklappen            │╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

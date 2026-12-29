@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                    actions  help 
   ◎  │  Role of the new device                          
   ▣  │                                                  
   ◈  │Compare the name and the key with what the new    
@@ -9,27 +9,25 @@
   ◌  │which sudo may want your password. Nothing is     
   ▤  │proposed before you confirm.                      
  [⌖] │                                                  
-  ⚙  │                   ╭────────────────────────────╮ 
-     │  New device       │ laptop                     │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Its key          │ SHA256:doxiASlJnKSD9j+JpVo │ 
-     │                   │ WpfEFHjUrsF9ZYr+cir4FYjo   │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╔════════════════════════════╗ 
-     │> Role on the      ║ please choose            ▾ ║ 
-     │  hosts            ║                            ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Read only looks. Propose also  
-     │                   sends proposals, and no more   
-     │                   than this control station may. 
-     │                   ╭────────────────────────────╮ 
-     │  Hosts            │ all hosts                ▾ │ 
-     │                   ╰────────────────────────────╯ 
-     │                   ╭────────────────────────────╮ 
-     │  Reason           │ empty                      │ 
-     │  (optional)       │                            │ 
-     │                   ╰────────────────────────────╯ 
+  ⚙  │New device                                        
+     │ laptop                                           
+     │───────────────────────────────────────────────── 
+     │Its key                                           
+     │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4F  
+     │ Yjo                                              
+     │───────────────────────────────────────────────── 
+     │Role on the hosts                                 
+     │ please choose                                 ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Read only looks. Propose also sends proposals,    
+     │and no more than this control station may.        
+     │Hosts                                             
+     │ all hosts                                     ▾  
+     │───────────────────────────────────────────────── 
+     │Reason (optional)                                 
+     │ empty                                            
+     │───────────────────────────────────────────────── 
+     │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -48,3 +46,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

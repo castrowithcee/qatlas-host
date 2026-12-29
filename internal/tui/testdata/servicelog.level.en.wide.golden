@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ search • follow • period • wrap lines • timestamps • save log • back         actions • help 
-  ▸ ◎ Host               ▐│  Service log                                                                 level from warn
-  ▸ ▣ Security           ▐│  WARN maintenance window without a bound source window="night shift"                        
-  ▸ ◈ Backups            ▐│  ERROR registry unreachable                                                                 
-  ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
-  ▸ ◌ Network            ▕│                                                                                             
+  ▸ ▣ Security           ▕│ search  follow  period  wrap lines  timestamps  save log  level  back         actions  help 
+  ▸ ◈ Backups            ▐│  Service log                                                                 level from warn
+  ▸ ◷ Monitoring         ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▸ ▦ Software           ▐│  ERROR registry unreachable                                                                 
+  ▸ ◌ Network            ▐│                                                                                             
   ▾ ▤ Deployment         ▕│                                                                                             
         Stacks           ▕│                                                                                             
         Changes          ▕│                                                                                             
        [Runs]            ▕│                                                                                             
   « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-2 of 2
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

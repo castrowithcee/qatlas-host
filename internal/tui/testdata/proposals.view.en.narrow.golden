@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◉  │ approve  reject  menu  reload  quit  back                  actions  help 
   ◎  │  stack folder                                                     p-0005▐
   ▣  │                                                                         ▐
   ◈  │  why proposed: The demo stacks live in this folder and should be        ▐
@@ -8,7 +8,7 @@
   ▦  │                                                                         ▐
   ◌  │  from       ana (1001)                                                  ▐
  [▤] │  submitted  10-30 16:00                                                 ▐
-  ⚙  │  expires    11-13 16:00                                                 ▐
+  ⚙  │  expires    11-13 16:00                                                 ▕
      │  state      open                                                        ▕
      │                                                                         ▕
      │  Proposed                                                               ▕
@@ -19,6 +19,6 @@
      │                                                                         ▕
      │    folder: /srv/files-example                                           ▕
      │    case: files (files without a repository: a first commit takes the    ▕
-     │    listed files)                                                        ▕
-     │    owner: root, group: root, mode: 0755                                 ▕
-  »  │    the service can write it: no                                         ▕
+  »  │    listed files)                                                        ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it               actions • help 
+  ◉  │ cancel  yes, do it                 actions  help 
   ◎  │  ⚠ Take over the clone /srv/clone-example with   
   ▣  │    the address                                   
   ◈  │    ssh://git.example.test/ops/stacks.git?        
@@ -25,6 +25,6 @@
      │    the service, which restarts once.             
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

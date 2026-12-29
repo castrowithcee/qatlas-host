@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3       ╔═ Commands ═══════════════════════════════════════════════ × ═╗         ⠋ Run web-shop 0:42
-──────────────────────────┬─║ : res_                                                       ║────────────────────────────
-  ▸ ◉ Overview           ▐│ ║                                                              ║ • search    actions • help 
-  ▸ ◎ Host               ▐│ ║ > do resume                  Resume the marked or ti…      g ║E     FINDINGS              
-  ▸ ▣ Security           ▐│ ║   do restart stack           Restart the containers … ctrl+r ║────────────────            
-  ▸ ◈ Backups            ▐│>║   do restore backup          Choose a backup of the …      o ║oyed  1 warning             
-  ▸ ◷ Monitoring         ▐│ ║   do resource period         Change the period of th…      W ║ing   none                  
-  ▸ ▦ Software           ▐│ ║   go backups restore a host  Open the page Restore a…        ║ved   none                  
-  ▸ ◌ Network            ▕│ ║   go network addresses       Open the page Addresses…        ║back  1 error               
-  ▾ ▤ Deployment         ▕│ ║                                                              ║ing   none                  
-       [Stacks]          ▕│ ║ enter open or confirm  esc back                              ║ed    2 warnings            
-        Changes          ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-        Runs             ▕│                                                                                             
-  « Collapse              │                                                                                             
+◆ Qatlas Host  v1.2.3       ╔═ Commands ═══════════════════════════════════════════════ × ═╗                            
+──────────────────────────┬─║  res_                                                        ║────────────────────────────
+  ▸ ◉ Overview           ▐│ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║rch  tick     actions  help 
+  ▸ ◎ Host               ▐│ ║                                                              ║E     FINDINGS              
+  ▸ ▣ Security           ▐│ ║ > do resume                  Resume the marked or ti…      g ║────────────────            
+  ▸ ◈ Backups            ▐│>║   do restart stack           Restart the containers … ctrl+r ║oyed  1 warning             
+  ▸ ◷ Monitoring         ▕│ ║   do restore backup          Choose a backup of the …      o ║ing   none                  
+  ▸ ▦ Software           ▕│ ║   do resource period         Change the period of th…      W ║ved   none                  
+  ▸ ◌ Network            ▕│ ║   go backups restore a host  Open the page Restore a…        ║back  1 error               
+  ▾ ▤ Deployment         ▕│ ║   go network addresses       Open the page Addresses…        ║ing   none                  
+       [Stacks]          ▕│ ║                                                              ║ed    2 warnings            
+  « Collapse              │ ║ enter open or confirm  esc back                              ║                            
+──────────────────────────┴─╚══════════════════════════════════════════════════════════════╝────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

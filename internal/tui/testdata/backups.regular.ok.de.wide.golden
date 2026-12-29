@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ einschalten • durchsuchen • zurückholen • Stack zurückholen • Zurück       Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ einschalten  durchsuchen  zurückholen  Stack zurückholen  Zurück            Aktionen  Hilfe 
   ▸ ◎ Host                │╭─ Regelmäßiges Backup ───────────────────────────────────────────────────── eingeschaltet ─╮
   ▸ ▣ Sicherheit          ││ Ziel: disk (restic)                                                                       │
   ▾ ◈ Backups             ││ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                                    │
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:00

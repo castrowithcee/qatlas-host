@@ -53,8 +53,8 @@ func TestUsageLineShowsInEveryArea(t *testing.T) {
 	for _, key := range []string{"go:overview", "go:stacks", "go:runs", "go:settings", "go:containers", "go:proposals", "go:system"} {
 		send(m, "esc", "esc", key)
 		seen[m.area] = true
-		if lines := strings.SplitN(m.render(), "\n", 3); !strings.Contains(lines[1], "C  12%") {
-			t.Errorf("area %s has no usage line under the header:\n%s", key, strings.Join(lines[:2], "\n"))
+		if line := statusLine(m); !strings.Contains(line, "C  12%") {
+			t.Errorf("area %s has no usage in the status bar: %q", key, line)
 		}
 	}
 	if len(seen) != 7 {
@@ -79,8 +79,12 @@ func TestUsageLineMarksWarningAndFailure(t *testing.T) {
 func TestUsageLineShowsInitialsAtEveryWidth(t *testing.T) {
 	for _, width := range []int{narrowWidth, wideWidth, 200} {
 		m := usageModel(t, i18n.English, width, goldenRows)
-		line := strings.Split(m.render(), "\n")[1]
-		for _, want := range []string{"C  12%", "R  83%", "D  96%", "N ↓"} {
+		line := statusLine(m)
+		wants := []string{"C  12%", "R  83%", "D  96%", "N ↓"}
+		if width == narrowWidth {
+			wants = []string{"R  83%", "D  96%"} // what is not in trouble gives way to the states
+		}
+		for _, want := range wants {
 			if !strings.Contains(line, want) {
 				t.Errorf("width %d: the usage line lacks %q: %q", width, want, line)
 			}
@@ -187,8 +191,8 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 	send(m, toGeneral...)
 	contains(t, m, "usage line", "footer", "up to two lines")
 	toGeneralField(t, m, uiprefs.FieldUsageLine)
-	send(m, "pick:next")         // off
-	send(m, "down", "pick:prev") // footer: one line
+	send(m, "pick:next")                 // off
+	send(m, "down", "down", "pick:prev") // footer: one line, below the status bar
 	if len(s.calls) != 2 || s.calls[1].UsageLine || s.calls[1].FooterRows != 1 {
 		t.Fatalf("saved %+v, want the line off and one footer row", s.calls)
 	}

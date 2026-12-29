@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ next step • do it again • menu • reload • quit • back                        actions • help 
+  ▸ ◉ Overview            │ next step  do it again  menu  reload  quit  back                              actions  help 
   ▸ ◎ Host                │  Step 5 of 18: Package sources and packages                                                 
   ▸ ▣ Security            │  Installs the packages you had chosen on the old server, with their own sources.            
   ▾ ◈ Backups             │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │  no package source of this server offers it                                                 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:00

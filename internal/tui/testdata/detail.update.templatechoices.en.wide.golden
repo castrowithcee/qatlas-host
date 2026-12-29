@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard • back                                                      actions • help 
+  ▸ ◉ Overview            │ choose  discard  back                                                         actions  help 
   ▸ ◎ Host                │  Tag filters                                                                                
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Variable │ APP_VERSION                                                                 ▾ │ 
-  ▸ ▦ Software            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Pattern  │ empty                                                                         │ 
-        Stacks            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-          Overview        │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
-         [Update rules]   │> Template ║ choose to fill the pattern                                                  ▾ ║ 
-          Backup          │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
-          Compose         │           ╔══════════════════════════════╗ edit afterwards                                  
-          Check           │           ║ > choose to fill the pattern ║                                                  
-        Changes           │           ║   SemVer (1.2.3)             ║                                                  
-        Runs              │           ║   CalVer (2025.11.2)         ║                                                  
-        Containers        │           ║   With prefix (v1.2.3)       ║                                                  
-        Proposals         │           ║   With ending (1.2.3-alpine) ║                                                  
-        Credentials       │           ╚══════════════════════════════╝                                                  
+  ▸ ◈ Backups             │Variable                                                                                     
+  ▸ ◷ Monitoring          │ APP_VERSION                                                                              ▾  
+  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network             │Pattern                                                                                      
+  ▾ ▤ Deployment          │ empty                                                                                       
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Overview        │Template                                                                                     
+         [Update rules]   │ choose to fill the pattern                                                               ▾  
+          Backup          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Compose         │╔══════════════════════════════╗ edit afterwards                                             
+          Check           │║ > choose to fill the pattern ║                                                             
+        Changes           │║   SemVer (1.2.3)             ║                                                             
+        Runs              │║   CalVer (2025.11.2)         ║                                                             
+        Containers        │║   With prefix (v1.2.3)       ║                                                             
+        Proposals         │║   With ending (1.2.3-alpine) ║                                                             
+        Credentials       │╚══════════════════════════════╝                                                             
         Maintenance wind… │                                                                                             
         Notifications     │                                                                                             
         Webhooks          │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                      [ discard ]  [ apply ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

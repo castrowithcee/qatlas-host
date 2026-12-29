@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check          ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Check                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                            actions  help 
   ◎  │  Check of a stack                                                        
   ▣  │                                                                          
   ◈  │  Check of the stack demo-stack. Update rules, backup and compose files   
   ◷  │  stay as they are.                                                       
   ▦  │                                                                          
-  ◌  │                            ╔═══════════════════════════════════════════╗▐
- [▤] │ > Container check          ║ on                                      ▾ ║▐
-  ⚙  │                            ╚═══════════════════════════════════════════╝▐
-     │                            On: the stack counts as healthy only while   ▐
-     │                            all its containers run.                      ▐
-     │                            ╭───────────────────────────────────────────╮▕
-     │   HTTP check               │ off                                     ▾ │▕
-     │                            ╰───────────────────────────────────────────╯▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Address (URL)            │ empty                                     │▕
-     │                            ╰───────────────────────────────────────────╯▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Service                  │ empty                                     │▕
-     │                            ╰───────────────────────────────────────────╯▕
+  ◌  │ Container check                                                         ▐
+ [▤] │ on                                                                    ▾ ▐
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │ On: the stack counts as healthy only while all its containers run.      ▕
+     │ HTTP check                                                              ▕
+     │ off                                                                   ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │ Address (URL)                                                           ▕
+     │ empty                                                                   ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

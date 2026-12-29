@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◉ Overview           ▐│                                                                               actions  help 
   ▸ ◎ Host               ▐│      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
   ▸ ▣ Security           ▐│      ───────────────────────────────────────────────────────────────────────────            
   ▸ ◈ Backups            ▐│ ╔═ start ══════════════════════════════════════════════════ × ═╗oyed  1 warning             
@@ -11,10 +11,10 @@
        [Stacks]          ▐│ ║ the last rollout, without an update or a backup. A stack     ║ed    2 warnings            
         Changes          ▐│ ║ that was never deployed needs a deploy.                      ║                            
         Runs             ▐│ ║                                                              ║                            
-        Containers       ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
-        Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Credentials      ▐│                                                                                             
+        Containers       ▕│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Proposals        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+        Credentials      ▕│                                                                                             
         Maintenance wind…▕│                                                                                             
-        Notifications    ▕│                                                                                             
-        Webhooks         ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

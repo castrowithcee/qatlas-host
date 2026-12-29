@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ add • edit • remove • done                                actions • help 
+  ◉  │ add  edit  remove  done                                    actions  help 
   ◎  │  Tag filters                                                             
   ▣  │  Only tags that match the pattern are offered as updates of the variable.
   ◈  │                                                                          
@@ -18,7 +18,7 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │  Allows tags like 1.4.2: three numbers and nothing else. e takes it over 
   »  │  as an entry. It counts only once the form is saved.                     
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

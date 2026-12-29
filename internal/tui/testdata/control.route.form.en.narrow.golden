@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                    actions  help 
   ◎  │  Way to the host                                 
   ▣  │                                                  
   ◈  │How this control station reaches the host:        
@@ -11,24 +11,24 @@
  [⌖] │leads to the other way. Nothing is sent to the    
   ⚙  │host.                                             
      │                                                  
-     │                   ╔════════════════════════════╗▐
-     │> Change           ║ set the ways             ▾ ║▐
-     │                   ╚════════════════════════════╝▐
-     │                   Set the ways named below, or  ▐
-     │                   take the way over qrelay away.▐
-     │                   ╭────────────────────────────╮▐
-     │  Person in qrelay │ bob                        │▐
-     │                   ╰────────────────────────────╯▐
-     │                   ╭────────────────────────────╮▐
-     │  Machine in       │ web                        │▐
-     │  qrelay           │                            │▐
-     │                   ╰────────────────────────────╯▐
-     │                   ╭────────────────────────────╮▐
-     │  Service in       │ ssh                        │▐
-     │  qrelay           │                            │▐
-     │                   ╰────────────────────────────╯▐
-     │                   ╭────────────────────────────╮▕
-     │  Only over qrelay │ no                       ▾ │▕
-     │                   ╰────────────────────────────╯▕
+     │Change                                           ▐
+     │ set the ways                                  ▾ ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Set the ways named below, or take the way over   ▐
+     │qrelay away.                                     ▐
+     │Person in qrelay                                 ▐
+     │ bob                                             ▐
+     │─────────────────────────────────────────────────▐
+     │Machine in qrelay                                ▐
+     │ web                                             ▐
+     │─────────────────────────────────────────────────▐
+     │Service in qrelay                                ▐
+     │ ssh                                             ▐
+     │─────────────────────────────────────────────────▐
+     │Only over qrelay                                 ▕
+     │ no                                            ▾ ▕
+     │─────────────────────────────────────────────────▕
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

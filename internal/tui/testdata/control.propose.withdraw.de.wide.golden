@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Vorschlag zurückziehen                                                                     
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Schließt einen offenen Vorschlag dieser Leitstelle auf dem Host. Ein Vorschlag, über den ein 
   ▸ ◷ Überwachung         │Admin schon entschieden hat, bleibt, wie er ist.                                             
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Vorschlag ║ 10-28 10:00  Den Stack web aktualisieren                                   ▾ ║ 
-    ⌖[Leitstelle]         │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │            Nur offene Vorschläge lassen sich zurückziehen.                                  
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │Vorschlag                                                                                    
+  ▸ ▤ Deployment          │ 10-28 10:00  Den Stack web aktualisieren                                                 ▾  
+    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │Nur offene Vorschläge lassen sich zurückziehen.                                              
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

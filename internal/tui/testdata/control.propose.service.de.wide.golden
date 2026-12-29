@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host                │  Vorschlag: Einen Dienst neu starten                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Schlägt vor, einen Dienst neu zu starten: Er hält an und startet wieder, sobald ein Admin    
   ▸ ◷ Überwachung         │des Hosts den Vorschlag übernimmt.                                                           
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Dienst           ║ _                                                                     ║ 
-    ⌖[Leitstelle]         │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Einstellungen       │                   Der volle Name des Dienstes, etwa nginx.service. Der Host selbst wird     
-                          │                   nicht neu gestartet.                                                      
-                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
-                          │  Grund (optional) │ leer                                                                  │ 
-                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │Dienst                                                                                       
+  ▸ ▤ Deployment          │ _                                                                                           
+    ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Einstellungen       │Der volle Name des Dienstes, etwa nginx.service. Der Host selbst wird nicht neu gestartet.   
+                          │Grund (optional)                                                                             
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

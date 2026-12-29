@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen • auslassen • markieren • Menü • Zurück        Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  auslassen  markieren  Menü  Neu laden  Zurück  Aktionen  Hilfe 
   ▸ ◎ Host                │  Schritt 5 von 18: Paketquellen und Pakete                                                  
   ▸ ▣ Sicherheit          │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
   ▾ ◈ Backups             │  Quellen.                                                                                   
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │  repo.example.org                                                                           
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:00

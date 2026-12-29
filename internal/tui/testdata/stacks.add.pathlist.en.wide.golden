@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
-  ▸ ◎ Host                │  Add a stack folder                                                                         
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> Folder ║ /srv/ex_                                                                        ║ 
-  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │         > ● /srv/example/blog/                                                              
-  ▾ ▤ Deployment          │           ● /srv/example/wiki/                                                              
-       [Stacks]           │         absolute path. It is only inspected, nothing changes before the questions           
-        Changes           │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
-        Runs              │  Stacks │ start                                                                         ▾ │ 
-        Containers        │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ discard                                                                       actions  help 
+  ▸ ◎ Host               ▐│  Add a stack folder                                                                         
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Folder                                                                                       
+  ▸ ◷ Monitoring         ▐│ /srv/ex_                                                                                    
+  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network            ▐│> ● /srv/example/blog/                                                                       
+  ▾ ▤ Deployment         ▐│  ● /srv/example/wiki/                                                                       
+       [Stacks]          ▐│absolute path. It is only inspected, nothing changes before the questions                    
+        Changes          ▐│Stacks                                                                                       
+        Runs             ▐│ start                                                                                    ▾  
+        Containers       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

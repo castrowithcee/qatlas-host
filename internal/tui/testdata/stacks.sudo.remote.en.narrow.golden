@@ -1,16 +1,14 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ cancel • put and push             actions • help 
-  ◎  │  and pushes it. The remote history is kept and  ▕
-  ▣  │  never overwritten.                             ▕
-  ◈  │                                                 ▕
-  ◷  │    folder: /srv/local-example                   ▕
-  ▦  │    address: ssh://git.example.test/ops/local-   ▕
-  ◌  │    example.git                                  ▕
- [▤] │    branch: main                                 ▐
-  ⚙  │    commit: 111111111111                         ▐
-     │                                                 ▐
-     │  Paths that differ (12)                         ▐
+  ◉  │ cancel  put and push               actions  help 
+  ◎  │                                                 ▕
+  ▣  │    folder: /srv/local-example                   ▕
+  ◈  │    address: ssh://git.example.test/ops/local-   ▕
+  ◷  │    example.git                                  ▕
+  ▦  │    branch: main                                 ▕
+  ◌  │    commit: 111111111111                         ▕
+ [▤] │                                                 ▕
+  ⚙  │  Paths that differ (12)                         ▐
      │    demo/compose.yaml                            ▐
      │    demo/.env                                    ▐
      │    wiki/compose.yaml                            ▐
@@ -38,3 +36,5 @@
      │      --yes --output json -- /srv/local-example  ▐
      │      ssh://git.example.test/ops/local-example.gi▐
   »  │      t                                          ▐
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

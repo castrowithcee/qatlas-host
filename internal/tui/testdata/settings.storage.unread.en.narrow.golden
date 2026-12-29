@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Storage      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Settings › Storage              
 ─────┬──────────────────────────────────────────────────
-  ◉  │ clean up • details • back         actions • help 
+  ◉  │ clean up  details  menu  back      actions  help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ A service could not be read.             │
   ◈  ││     Deploy rootless:alice: cannot talk to the  │
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

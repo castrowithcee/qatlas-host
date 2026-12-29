@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht 
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ╔═ Zurück auf den Stand davor ═════════════════ × ═╗ ▐
   ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║ ▐
   ║   20261030T140200Z-0000000c zurücksetzen?        ║ ▐
   ║                                                  ║ ▐
   ║ Danach ist der Stack festgehalten, kein Update   ║ ▐
-  ║ und kein Fenster bewegt ihn weiter. Wähle, was   ║ ▐
+  ║ und kein Fenster bewegt ihn weiter. Wähle, was   ║ ▕
  [║ mit seinen Daten geschieht.                      ║╮▕
   ║ APP_VERSION: 2.0.0 -> 1.9.0                      ║│▕
   ║ DB_VERSION: 16.2 -> 16.1                         ║│▕
@@ -19,6 +19,6 @@
   ║                                                  ║│▕
   ║                   > abbrechen <  [ nur Version ] ║│▕
   ╚══════════════════════════════════════════════════╝│▕
-     ││     Adds a dark theme.                        │▕
-     ││                                               │▕
-  »  ││     - faster start                            │▕
+  »  ││     Adds a dark theme.                        │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

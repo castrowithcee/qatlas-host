@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
-  ▸ ▣ Security            │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │ ╔═ Add a stack folder ═════════════════════════════════════ × ═╗        poll failed: the w… 
-  ▸ ◷ Monitoring          │ ║ ⚠ Trust this host key for                                    ║        polled 2026-10-30 … 
-  ▸ ▦ Software            │>║   ssh://git.example.test/ops/stacks.git?                     ║ployed  1 warning           
-  ▸ ◌ Network             │ ║                                                              ║nding   none                
-  ▾ ▤ Deployment          │ ║ Compare the fingerprint with the git platform first. Nothing ║moved   none                
-       [Stacks]           │ ║ is stored yet. The key is passed on only after the last      ║llback  1 error             
-        Changes           │ ║ question.                                                    ║nning   none                
-        Runs              │ ║ host: example.test                                           ║nned    2 warnings          
-        Containers        │ ║ key type: ssh-ed25519                                        ║                            
-        Proposals         │ ║ fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000 ║                            
-        Credentials       │ ║ folder: /srv/clone-example                                   ║                            
-        Maintenance wind… │ ║                                                              ║                            
-        Notifications     │ ║                                   > cancel <  [ yes, do it ] ║                            
-        Webhooks          │ ╚══════════════════════════════════════════════════════════════╝                            
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                               actions  help 
+  ▸ ◎ Host               ▐│          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▣ Security           ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│ ╔═ Add a stack folder ═════════════════════════════════════ × ═╗        poll failed: the w… 
+  ▸ ◷ Monitoring         ▐│ ║ ⚠ Trust this host key for                                    ║        polled 2026-10-30 … 
+  ▸ ▦ Software           ▐│>║   ssh://git.example.test/ops/stacks.git?                     ║ployed  1 warning           
+  ▸ ◌ Network            ▐│ ║                                                              ║nding   none                
+  ▾ ▤ Deployment         ▐│ ║ Compare the fingerprint with the git platform first. Nothing ║moved   none                
+       [Stacks]          ▐│ ║ is stored yet. The key is passed on only after the last      ║llback  1 error             
+        Changes          ▐│ ║ question.                                                    ║nning   none                
+        Runs             ▐│ ║ host: example.test                                           ║nned    2 warnings          
+        Containers       ▐│ ║ key type: ssh-ed25519                                        ║                            
+        Proposals        ▐│ ║ fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000 ║                            
+        Credentials      ▐│ ║ folder: /srv/clone-example                                   ║                            
+        Maintenance wind…▐│ ║                                                              ║                            
+        Notifications    ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Webhooks         ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

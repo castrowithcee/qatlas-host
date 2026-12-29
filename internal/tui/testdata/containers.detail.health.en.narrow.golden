@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log • restart • stop • start • stack detail • back        actions • help 
+  ◉  │ log  restart  stop  start  stack detail  menu  back        actions  help 
   ◎  │  demo-stack-app-1                                                       ▐
   ▣  │                                                                         ▐
   ◈  │  group                             own stack demo-stack                 ▐
@@ -10,8 +10,8 @@
  [▤] │  restarts                          0                                    ▐
   ⚙  │  restarts by Qatlas Host (7 days)  0                                    ▐
      │                                                                         ▐
-     │╭─ Health check ────────────────────────────────────────────────────────╮▐
-     ││ shell command: curl --fail --silent --show-error                      │▐
+     │╭─ Health check ────────────────────────────────────────────────────────╮▕
+     ││ shell command: curl --fail --silent --show-error                      │▕
      ││ http://localhost:8080/ready --max-time 4 || exit 1                    │▕
      ││ every 30s, timeout 5s, retries 3                                      │▕
      ││ last result 2030-01-02 03:04:06, exit code 1                          │▕
@@ -19,6 +19,6 @@
      ││   line 2                                                              │▕
      ││   line 3                                                              │▕
      ││   line 4                                                              │▕
-     ││   line 5                                                              │▕
-     ││   [output shortened]                                                  │▕
-  »  │╰───────────────────────────────────────────────────────────────────────╯▕
+  »  ││   line 5                                                              │▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

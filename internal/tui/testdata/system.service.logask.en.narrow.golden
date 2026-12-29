@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Services                      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Services                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                            actions  help 
  [◎] │╭─ demo-web.service ─────────────────────────────────────────────────────╮
   ▣  ││ Description: Demo web server                                           │
   ◈  ││ State: running (systemd: active, running)                              │
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

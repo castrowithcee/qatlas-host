@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                            actions  help 
   ◎  │  Add a stack folder                                                      
   ▣  │                                                                          
-  ◈  │         ╔══════════════════════════════════════════════════════════════╗ 
-  ◷  │> Engine ║ rootless:alice (2 containers of the folder run here)       ▾ ║ 
-  ▦  │         ╚══════════════════════════════════════════════════════════════╝ 
-  ◌  │         preselected is the engine where containers of the folder run.    
- [▤] │         The folder is inspected again for another one                    
+  ◈  │Engine                                                                    
+  ◷  │ rootless:alice (2 containers of the folder run here)                  ▾  
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │preselected is the engine where containers of the folder run. The folder  
+ [▤] │is inspected again for another one                                        
   ⚙  │                                                                          
      │                                                                          
      │                                                                          
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

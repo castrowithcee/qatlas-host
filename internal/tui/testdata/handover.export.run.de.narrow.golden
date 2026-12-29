@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Stack-Übergabe: Export                                           p-0030 
   ▣  │  ╔═ Übergabe: Export ═══════════════════════════════════════ × ═╗        
   ◈  │  ║ ⚠ Vorschlag p-0030 freigeben und den Stack shop jetzt für    ║        
@@ -19,6 +19,6 @@
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝nur ein 
      │    Lauf mit root kann: die Umzugsprüfung, die Vorschau des Imports oder  
-     │    der Plan des Entfernens.                                              
-     │                                                                          
-  »  │                                                                          
+  »  │    der Plan des Entfernens.                                              
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

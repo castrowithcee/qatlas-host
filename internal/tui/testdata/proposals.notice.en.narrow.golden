@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ deploy • update • pause • check registries • check all    actions • help 
+  ◉  │ deploy  update  pause  check registries  check all         actions  help 
   ◎  │          STACK                    CURRENT  AVAILABLE  STATE  FINDINGS    
   ▣  │          ─────────────────────────────────────────────────────────────── 
   ◈  │  ▾ [ ] ■ /srv/local-example (0)   local                      poll faile… 
@@ -14,11 +14,11 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
      │                             ╭──────────────────────────────────────────╮ 
      │                             │ ● 3 open proposals wait for you. Open    │ 
      │                             │   Overview > Proposals from the menu (m) │ 
      │                             │   to review them.                        │ 
      │                             │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │                             ╰──────────────────────────────────────────╯ 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

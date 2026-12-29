@@ -62,7 +62,7 @@ func TestTheFirstCardIsOpenAndTheListKeepsItsRowsOnASmallScreen(t *testing.T) {
 	// Where not even the titles fit, a line counts the others.
 	m = troubledUpdates(t, 15)
 	s = flat(m.render())
-	lacks(t, "low page", s, titleReboot, "More notices need a taller window: 1.", "libdemo1")
+	lacks(t, "low page", s, titleReboot, "More notices need a taller window: 2.", "libdemo1")
 }
 
 func TestCardsAreReachedAndFoldedWithTheKeys(t *testing.T) {

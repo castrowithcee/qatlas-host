@@ -1,14 +1,15 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉] │ open • menu • reload • back       actions • help 
+ [◉] │ open  menu  reload  quit  back     actions  help 
   ◎  │  Host ───────────────────────────────────────────
   ▣  │> Host service      reachable                     
-  ◈  │  Security ───────────────────────────────────────
-  ◷  │╭─ Critical findings ───╮ ╭─ Important findings ─╮
-  ▦  ││           1           │ │          2           │
-  ◌  │╰───────────────────────╯ ╰──────────────────────╯
-  ▤  │╭─ Notes ────────────────────────────────────────╮
-  ⚙  ││                       0                        │
+  ◈  │  Proposals         -                             
+  ◷  │  Security ───────────────────────────────────────
+  ▦  │╭─ Critical findings ───╮ ╭─ Important findings ─╮
+  ◌  ││           1           │ │          2           │
+  ▤  │╰───────────────────────╯ ╰──────────────────────╯
+  ⚙  │╭─ Notes ────────────────────────────────────────╮
+     ││                       0                        │
      │╰────────────────────────────────────────────────╯
      │  Checks that need  ⚠ open Security > Assessment  
      │  root did not run  and press R                   
@@ -26,15 +27,14 @@
      ││                 95.0/100.0 GiB                 │
      │╰────────────────────────────────────────────────╯
      │  Deployment ─────────────────────────────────────
-     │╭─ Running ────╮ ╭─ Stopped ────╮ ╭─ Paused ─────╮
-     ││      4       │ │      0       │ │      1       │
-     │╰──────────────╯ ╰──────────────╯ ╰──────────────╯
-     │╭─ Findings ───╮ ╭─ Updates ────╮ ╭─ Unhealthy ──╮
-     ││      3       │ │      2       │ │      0       │
-     │╰──────────────╯ ╰──────────────╯ ╰──────────────╯
-     │╭─ Proposals ────────────────────────────────────╮
-     ││                       0                        │
-     │╰────────────────────────────────────────────────╯
      │  Attention                                       
      │  photo-album       rollback                      
-  »  │  demo-stack        ⚠ warnings                    
+     │  demo-stack        ⚠ warnings                    
+     │  wiki              ⚠ warnings                    
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

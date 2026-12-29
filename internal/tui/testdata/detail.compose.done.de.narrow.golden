@@ -1,17 +1,17 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Compose-Dateien eines Stacks                                            
   ▣  │                                                                          
   ◈  │  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │  ╔═ Erledigt ═══════════════════════════════════════════════ × ═╗══════╗ 
- [▤] │●>║ Compose-Dateien des Stacks demo-stack gespeichert.           ║      ║ 
-  ⚙  │  ║                                                              ║      ║ 
-     │  ║ Commit: 222222222222                                         ║══════╝ 
-     │  ║                                                              ║tzt die 
-     │  ║                                                > schließen < ║        
+  ◌  │●D╔═ Erledigt ═══════════════════════════════════════════════ × ═╗        
+ [▤] │ c║ Compose-Dateien des Stacks demo-stack gespeichert.           ║        
+  ⚙  │ v║                                                              ║        
+     │━━║ Commit: 222222222222                                         ║━━━━━━━ 
+     │ i║                                                              ║teien,  
+     │ d║                                                > schließen < ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

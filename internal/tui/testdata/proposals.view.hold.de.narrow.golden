@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ablehnen  Menü  Neu laden  Beenden  Zurück    Aktionen  Hilfe 
   ◎  │  Stack halten                                                     p-0021 
   ▣  │                                                                          
   ◈  │  von          ana (1001)                                                 
@@ -19,6 +19,6 @@
      │    der gescheiterte Commit bleibt markiert.                              
      │    Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf          
      │    20261029T031000Z-0000000a)                                            
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

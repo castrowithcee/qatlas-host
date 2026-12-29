@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
-  ▸ ◎ Host                │  Add a remote                                                                               
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> SSH URL ║ _                                                                              ║ 
-  ▸ ▦ Software            │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │          address of the repository for the marked stack folder. It is compared before       
-  ▾ ▤ Deployment          │          anything changes                                                                   
-       [Stacks]           │                                                                                             
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ discard                                                                       actions  help 
+  ▸ ◎ Host               ▐│  Add a remote                                                                               
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│SSH URL                                                                                      
+  ▸ ◷ Monitoring         ▐│ _                                                                                           
+  ▸ ▦ Software           ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network            ▐│address of the repository for the marked stack folder. It is compared before anything        
+  ▾ ▤ Deployment         ▐│changes                                                                                      
+       [Stacks]          ▐│                                                                                             
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

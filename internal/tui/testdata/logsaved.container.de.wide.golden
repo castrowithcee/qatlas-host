@@ -1,10 +1,8 @@
-◆ Qatlas Host  v1.2.3                                                                            ⠋ Lauf web-shop 3:00:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◎ Host               ▕│ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Zurück    Aktionen • Hilfe 
-  ▸ ▣ Sicherheit         ▐│  legacy-blog-db-1                                                                           
-  ▸ ◈ Backups            ▐│Noch keine Zeilen.                                                                           
-  ▸ ◷ Überwachung        ▐│                                                                                             
-  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◈ Backups            ▕│ Suchen  mitlaufen  Zeitraum  Zeilen umbrechen  Zeitstempel  Zurück          Aktionen  Hilfe 
+  ▸ ◷ Überwachung        ▐│  legacy-blog-db-1                                                                           
+  ▸ ▦ Software           ▐│Noch keine Zeilen.                                                                           
   ▸ ◌ Netzwerk           ▐│                                                                                             
   ▾ ▤ Deployment         ▐│                                                  ╭────────────────────────────────────────╮ 
         Stacks           ▕│                                                  │ ✓ Log gespeichert unter                │ 
@@ -12,3 +10,5 @@
         Läufe            ▕│                                                  │   legacy-blog-db-1-20261030-180000.log │ 
        [Container]       ▕│                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ ╰────────────────────────────────────────╯]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                 ⠋ Lauf web-shop 3:00:00

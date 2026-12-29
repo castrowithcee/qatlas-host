@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • ja, mit sudo • markieren • nächste Änderung                    Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ abbrechen  ja, mit sudo  markieren  nächste Änderung                        Aktionen  Hilfe 
   ▾ ◎ Host                │    [x] Änderung 1 von 5: updates, updates.auto-setup                                       ▕
         Benutzer          │      Set up automatic updates.                                                             ▕
         Gruppen           │      Diese Änderung lässt sich nicht rückgängig machen.                                    ▕
@@ -16,7 +16,7 @@
   ▸ ◈ Backups             │      $ useradd demo-user                                                                   ▕
   ▸ ◷ Überwachung         │                                                                                            ▕
   ▸ ▦ Software            │    [x] Änderung 3 von 5: firewall, firewall.close                                          ▕
-  ▸ ◌ Netzwerk            │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                      ▕
+  ▸ ◌ Netzwerk            │      ⚠ Zugang: Diese Änderung entscheidet, wer auf diesen Host kommt.                      ▐
   ▸ ▤ Deployment          │      Close port 8080/tcp.                                                                  ▐
   ▸ ⚙ Einstellungen       │      Port 8080 (tcp) ist danach von außen nicht mehr erreichbar.                           ▐
                           │      Begründung in der Firewall: old app                                                   ▐
@@ -28,13 +28,13 @@
                           │      Move SSH to port 40222.                                                               ▐
                           │      SSH lauscht danach auf beiden Ports. Bestätigst du aus einer neuen Anmeldung über Port▐
                           │      40222 nicht innerhalb von 10m, nimmt der Host die Änderung von selbst zurück. Eine    ▐
-                          │      Regel, die in der Firewall angelegt wurde, bleibt. Die Seite Firewall schließt sie.   ▐
-                          │      Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts,▐
-                          │      und Qatlas Host kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei,  ▐
+                          │      Regel, die in der Firewall angelegt wurde, bleibt. Die Seite Firewall schließt sie.   ▕
+                          │      Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts,▕
+                          │      und Qatlas Host kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei,  ▕
                           │      bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird ▕
                           │      nach ihrer Frist zurückgenommen.                                                      ▕
                           │      $ systemctl restart ssh                                                               ▕
                           │                                                                                            ▕
-                          │    [-] Änderung 5 von 5: firewall, firewall.enable                                         ▕
-                          │      Nicht in dieser Freigabe: Eine Änderung davor wird zurückgenommen, wenn keine neue    ▕
-  « Einklappen            │      Anmeldung sie bestätigt, und davon läuft nur eine auf einmal. Diese bleibt eine       ▕
+  « Einklappen            │    [-] Änderung 5 von 5: firewall, firewall.enable                                         ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Benutzer                     ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ neuer Benutzer • ändern • löschen • Suchen • Zurück     Aktionen • Hilfe 
+  ◉  │ neuer Benutzer  ändern  löschen  Suchen  Menü  Zurück    Aktionen  Hilfe 
  [◎] │      NAME          UID    ADMIN                 DOCKER  LOGIN            
   ▣  │      ────────────────────────────────────────────────────────────        
   ◈  │  ▾ ■ Benutzer (3)                                                        
@@ -12,8 +12,6 @@
      │      daemon        1      nein                  nein    unbekannt        
      │      nobody        65534  nein                  nein    unbekannt        
      │                                                                          
-     │                                                                          
-     │                                                                          
      │╭─ ada ──────────────────────────────────────────────────────────────────╮
      ││ Home: /home/ada                                                        │
      ││ Primäre Gruppe: ada                                                    │
@@ -22,3 +20,5 @@
      ││ Login: unbekannt                                                       │
      ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group • way • show keys • back    actions • help 
+  ◉  │ group  way  show keys  menu  back  actions  help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ The host does not answer.                │
   ◈  ││     Both ways failed: there is no direct       │
@@ -28,8 +28,8 @@
      ││ Version       -                               │▐
      ││ CPU           -                               │▐
      ││ Alerts        not available                   │▐
-     ││ Last backup   not available                   │▐
-     ││ Open updates  not available                   │▐
+     ││ Last backup   not available                   │▕
+     ││ Open updates  not available                   │▕
      ││                                               │▕
      ││ The host has not answered yet, so there are   │▕
      ││ no readings.                                  │▕
@@ -39,6 +39,6 @@
      ││ not known.                                    │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Pairing ─────────────────────────────────────╮▕
-     ││ Address                         db.example.o… │▕
-     ││ Port                            2222          │▕
-  »  ││ Over qrelay                     bob/db/ssh    │▕
+  »  ││ Address                         db.example.o… │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

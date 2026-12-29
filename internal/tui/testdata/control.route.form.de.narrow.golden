@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen             Aktionen  Hilfe 
   ◎  │  Weg zum Host                                    
   ▣  │                                                  
   ◈  │Wie diese Leitstelle den Host erreicht: direkt    
@@ -11,24 +11,24 @@
  [⌖] │und ein falscher führt nie zum anderen Weg. Es    
   ⚙  │wird nichts an den Host gesendet.                 
      │                                                  
-     │                   ╔════════════════════════════╗▐
-     │> Änderung         ║ Wege setzen              ▾ ║▐
-     │                   ╚════════════════════════════╝▐
-     │                   Die unten genannten Wege      ▐
-     │                   setzen oder den Weg über      ▐
-     │                   qrelay entfernen.             ▐
-     │                   ╭────────────────────────────╮▐
-     │  Person in qrelay │ bob                        │▐
-     │                   ╰────────────────────────────╯▐
-     │                   ╭────────────────────────────╮▐
-     │  Rechner in       │ web                        │▐
-     │  qrelay           │                            │▐
-     │                   ╰────────────────────────────╯▐
-     │                   ╭────────────────────────────╮▕
-     │  Dienst in qrelay │ ssh                        │▕
-     │                   ╰────────────────────────────╯▕
+     │Änderung                                         ▐
+     │ Wege setzen                                   ▾ ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Die unten genannten Wege setzen oder den Weg über▐
+     │qrelay entfernen.                                ▐
+     │Person in qrelay                                 ▐
+     │ bob                                             ▐
+     │─────────────────────────────────────────────────▐
+     │Rechner in qrelay                                ▐
+     │ web                                             ▐
+     │─────────────────────────────────────────────────▐
+     │Dienst in qrelay                                 ▕
+     │ ssh                                             ▕
+     │─────────────────────────────────────────────────▕
      │                                                 ▕
      │                                                 ▕
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

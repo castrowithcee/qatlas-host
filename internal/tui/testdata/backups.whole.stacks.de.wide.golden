@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen • auslassen • markieren • Menü • Zurück        Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen  auslassen  markieren  Menü  Neu laden  Zurück  Aktionen  Hilfe 
   ▸ ◎ Host                │  Schritt 12 von 18: Stacks mit ihren Daten                                                  
   ▸ ▣ Sicherheit          │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie.                    
   ▾ ◈ Backups             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  ausgelassen, wenn du es nicht anhakst                                                      
   « Einklappen            │  läuft hier schon: Die Wiederherstellung ERSETZT seine Daten                                
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:00

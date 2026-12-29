@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
+  ◉  │ abbrechen  ja, ausführen         Aktionen  Hilfe 
   ◎  │  ⚠ ssh://git.example.test/ops/stacks.git nach    
   ▣  │    /srv/new-example klonen?                      
   ◈  │                                                  
@@ -35,6 +35,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

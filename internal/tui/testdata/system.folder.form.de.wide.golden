@@ -1,32 +1,30 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▾ ◎ Host                │  /srv/media ändern                                                                          
         Benutzer          │                                                                                             
         Gruppen           │Besitzer, Gruppe und was jeder darf. Lesen erlaubt Öffnen und Auflisten, lesen und schreiben 
        [Ordner]           │auch das Ändern des Inhalts.                                                                 
         Vorschläge        │                                                                                             
-        Änderungen        │                       ╭───────────────────────────────────────────────────────────────────╮ 
-        Protokoll         │   Besitzer            │ cleo                                                            ▾ │ 
-        Updates           │                       ╰───────────────────────────────────────────────────────────────────╯ 
-        Leitstellen       │                       ╭───────────────────────────────────────────────────────────────────╮ 
-        Dienste           │   Gruppe              │ media                                                           ▾ │ 
-        Profile           │                       ╰───────────────────────────────────────────────────────────────────╯ 
-  ▸ ▣ Sicherheit          │                       ╔═══════════════════════════════════════════════════════════════════╗ 
-  ▸ ◈ Backups             │●> Besitzer darf       ║ lesen                              ▾  vorher: lesen und schreiben ║ 
-  ▸ ◷ Überwachung         │                       ╚═══════════════════════════════════════════════════════════════════╝ 
-  ▸ ▦ Software            │                       nichts, lesen oder lesen und schreiben.                               
-  ▸ ◌ Netzwerk            │                       ╭───────────────────────────────────────────────────────────────────╮ 
-  ▸ ▤ Deployment          │   Gruppe darf         │ lesen                                                           ▾ │ 
-  ▸ ⚙ Einstellungen       │                       ╰───────────────────────────────────────────────────────────────────╯ 
-                          │                       ╭───────────────────────────────────────────────────────────────────╮ 
-                          │   Alle anderen dürfen │ nichts                                                          ▾ │ 
-                          │                       ╰───────────────────────────────────────────────────────────────────╯ 
-                          │                       ╭───────────────────────────────────────────────────────────────────╮ 
-                          │   Alles darunter      │ nein                                                            ▾ │ 
-                          │                       ╰───────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+        Änderungen        │ Besitzer                                                                                    
+        Protokoll         │ cleo                                                                                     ▾  
+        Updates           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Leitstellen       │ Gruppe                                                                                      
+        Dienste           │ media                                                                                    ▾  
+        Profile           │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▣ Sicherheit          │●Besitzer darf                                                                               
+  ▸ ◈ Backups             │ lesen                                                       ▾  vorher: lesen und schreiben  
+  ▸ ◷ Überwachung         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▦ Software            │ nichts, lesen oder lesen und schreiben.                                                     
+  ▸ ◌ Netzwerk            │ Gruppe darf                                                                                 
+  ▸ ▤ Deployment          │ lesen                                                                                    ▾  
+  ▸ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Alle anderen dürfen                                                                         
+                          │ nichts                                                                                   ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Alles darunter                                                                              
+                          │ nein                                                                                     ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

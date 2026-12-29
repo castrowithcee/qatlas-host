@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▸ ◎ Host                │  Group of the host                                                                          
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │A group only orders the list of this control station. It is never sent to the host and gives 
   ▸ ◷ Monitoring          │nobody a right. A group exists as long as a host belongs to it.                              
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                        ╔══════════════════════════════════════════════════════════════════╗ 
-  ▸ ▤ Deployment          │> Group                 ║ no group                                                       ▾ ║ 
-    ⌖[Control]            │                        ╚══════════════════════════════════════════════════════════════════╝ 
-  ▸ ⚙ Settings            │                        Choose a group, no group, or a new group.                            
-                          │                        ╭──────────────────────────────────────────────────────────────────╮ 
-                          │  Name of the new group │ empty                                                            │ 
-                          │                        ╰──────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Network             │Group                                                                                        
+  ▸ ▤ Deployment          │ no group                                                                                 ▾  
+    ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ⚙ Settings            │Choose a group, no group, or a new group.                                                    
+                          │Name of the new group                                                                        
+                          │ empty                                                                                       
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -28,3 +26,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

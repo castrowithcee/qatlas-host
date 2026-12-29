@@ -117,7 +117,9 @@ func (m *Model) setUsageValues(snap hostmetrics.Snapshot) {
 	}
 	m.usage.values, _ = hostusage.Values(snap, hostusage.Options{Charset: charset}) // the default thresholds never fail
 	for i := range m.usage.values {
-		m.usage.values[i].Label = m.usage.values[i].Short
+		v := &m.usage.values[i]
+		v.Label = v.Short
+		v.Rank += 100 * int(v.Level) // where the status bar runs short, a value in trouble stays longest
 	}
 }
 

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ approve • reject • filter • details • search • tick • menu • reload • back • actions • help 
+  ▾ ◉ Overview            │ approve  reject  filter  details  search  tick  menu  reload  quit  back      actions  help 
         Overview          │  3 selected · open a proposal to see its full effect                                        
        [Proposals (4)]    │      AREA                         KIND            FROM  REASON        EXPIRES      STATE    
   ▸ ◎ Host                │      ────────────────────────────────────────────────────────────────────────────────────── 
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

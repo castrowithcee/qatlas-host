@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◉  │ approve  reject  menu  reload  quit  back                  actions  help 
   ◎  │  storage cleanup                                                  p-0040 
   ▣  │                                                                          
   ◈  │  why proposed: disk is filling up                                        
@@ -19,6 +19,6 @@
      │    (action log, service log, release note cache) are deleted for good,   
      │    as each store would delete them itself at its next write. Entries     
      │    inside their retention are kept. A deleted entry cannot be restored.  
-     │    Backups, run history, channels and settings are not touched.          
-     │                                                                          
-  »  │                                                                          
+  »  │    Backups, run history, channels and settings are not touched.          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe • Weg • Zurück           Aktionen • Hilfe 
+  ◉  │ Gruppe  Weg  Zurück              Aktionen  Hilfe 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ Zustand ─────────────────────────────────────╮▐
@@ -28,9 +28,9 @@
      ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Stacks ──────────────────────────────────────╮▐
-     ││ Dieser Host meldet seine Stacks nicht.        │▐
-     ││ Aktualisiere Qatlas Host dort, um sie zu      │▐
-     ││ sehen.                                        │▐
+     ││ Dieser Host meldet seine Stacks nicht.        │▕
+     ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
+     ││ sehen.                                        │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕
      ││ Adresse                                 web.… │▕
@@ -43,6 +43,6 @@
      ││ Gekoppelt seit                          2026… │▕
      ││ Gruppe                                  -     │▕
      ││ Fingerabdruck des Host-Keys                   │▕
-     ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
-     ││ 01234                                         │▕
-  »  ││                                               │▕
+  »  ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

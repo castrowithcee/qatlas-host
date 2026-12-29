@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ address • zone • menu • reload • quit                                        actions • help 
-  ▸ ◎ Host                │╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
-  ▸ ▣ Security            ││ Hooks: 1                                                                                  │
-  ▸ ◈ Backups             ││ The address is not local and the receiver speaks plain HTTP: a reverse proxy should       │
-  ▸ ◷ Monitoring          ││ provide HTTPS.                                                                            │
-  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◌ Network             │                                                                                             
-  ▾ ▤ Deployment          │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
-        Stacks            │   Address │ 0.0.0.0:8480                                                                  │ 
-        Changes           │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
->      [Webhooks]         │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ address  zone  menu  reload  quit                                             actions  help 
+  ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
+  ▸ ▣ Security           ▐││ Hooks: 1                                                                                  │
+  ▸ ◈ Backups            ▐││ The address is not local and the receiver speaks plain HTTP: a reverse proxy should       │
+  ▸ ◷ Monitoring         ▐││ provide HTTPS.                                                                            │
+  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│ Address                                                                                     
+        Stacks           ▐│ 0.0.0.0:8480                                                                                
+        Changes          ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+>      [Webhooks]        ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

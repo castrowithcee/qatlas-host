@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ toggle • discard                                                             actions • help 
-  ▸ ◎ Host                │  Add a notification channel                                                                 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Monitoring          │  Name   │ deploy-hook                                                                     │ 
-  ▸ ▦ Software            │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Network             │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Type   │ webhook                                                                       ▾ │ 
-        Stacks            │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
-        Changes           │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
-        Runs              │> Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed                ║ 
-        Containers        │         ║  [ ] container-failed  [ ] recovered  [ ] recovery-failed  [ ] stopped-outside  ║ 
-        Proposals         │         ║  [ ] stacks-held  [ ] update-available  [ ] patch-available  [ ] not-ready      ║ 
-        Credentials       │         ║  [ ] ready  [ ] check-failed  [ ] resource-limit-near  [ ] recurring-failure    ║ 
-        Maintenance wind… │         ║  [ ] proposal-submitted                                                         ║ 
-       [Notifications]    │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
-        Webhooks          │         space ticks. None ticked means all but proposal-submitted                           
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ toggle  discard                                                               actions  help 
+  ▸ ◎ Host               ▐│  Add a notification channel                                                                 
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Name                                                                                         
+  ▸ ◷ Monitoring         ▐│ deploy-hook                                                                                 
+  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Network            ▐│Type                                                                                         
+  ▾ ▤ Deployment         ▐│ webhook                                                                                  ▾  
+        Stacks           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Changes          ▐│Events                                                                                       
+        Runs             ▐│ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed      
+        Containers       ▐│  [ ] recovered  [ ] recovery-failed  [ ] stopped-outside  [ ] stacks-held                   
+        Proposals        ▐│  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready  [ ] check-failed      
+        Credentials      ▐│  [ ] resource-limit-near  [ ] recurring-failure  [ ] proposal-submitted                     
+        Maintenance wind…▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+       [Notifications]   ▐│space ticks. None ticked means all but proposal-submitted                                    
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

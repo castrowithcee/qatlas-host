@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                            actions  help 
   ◎  │  Settings of a recipe                            
   ▣  │                                                  
   ◈  │This station does not know what is set for caddy  
@@ -8,17 +8,15 @@
   ▦  │and what you save replaces every setting there.   
   ◌  │It runs directly, because the host permits it.    
   ▤  │                                                  
- [⌖] │                   ╔════════════════════════════╗ 
-  ⚙  │> E-mail for Let's ║ _                          ║ 
-     │  Encrypt          ║                            ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Let's Encrypt writes to this   
-     │                   address when a certificate is  
-     │                   about to expire and was not    
-     │                   renewed. It is not a secret    
-     │                   and stands in the Caddyfile of 
-     │                   the stack. Leave it empty to   
-     │                   register without an address.   
+ [⌖] │E-mail for Let's Encrypt                          
+  ⚙  │ _                                                
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Let's Encrypt writes to this address when a       
+     │certificate is about to expire and was not        
+     │renewed. It is not a secret and stands in the     
+     │Caddyfile of the stack. Leave it empty to         
+     │register without an address.                      
+     │                                                  
      │                                                  
      │                                                  
      │                                                  
@@ -42,3 +40,5 @@
      │                                                  
      │                                                  
   »  │                            [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

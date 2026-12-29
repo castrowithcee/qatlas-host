@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ schließen • Änderungen zeigen • Aktionen • Hilfe 
+  ◉  │ schließen  Änderungen zeigen     Aktionen  Hilfe 
   ◎  │  deploy beendet: 0 ok, 1 fehlgeschlagen          
   ▣  │                                                  
   ◈  │  demo-stack  fehlgeschlagen                      
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+           ⠋ 1 laufend  ● Deploy demo-stack: gescheitert

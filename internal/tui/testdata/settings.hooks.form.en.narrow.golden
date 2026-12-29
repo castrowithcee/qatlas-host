@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Webhooks     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                            actions  help 
   ◎  │╭─ Webhooks ─────────────────────────── running ─╮
   ▣  ││ Hooks: 2                                       │
   ◈  │╰────────────────────────────────────────────────╯
   ◷  │                                                  
-  ▦  │           ╔════════════════════════════════════╗ 
-  ◌  │ > Address ║ 127.0.0.1:8480_                    ║ 
- [▤] │           ╚════════════════════════════════════╝ 
-  ⚙  │           host:port with a port above 1024.      
-     │           127.0.0.1 reaches only this host.      
-     │                                                  
-     │                                                  
+  ▦  │ Address                                          
+  ◌  │ 127.0.0.1:8480_                                  
+ [▤] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ⚙  │ host:port with a port above 1024. 127.0.0.1      
+     │ reaches only this host.                          
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │                            [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

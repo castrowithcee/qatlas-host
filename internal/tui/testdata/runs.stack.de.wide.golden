@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ zurück auf Stand davor • Dienstlog • alle Stacks • Log • Suchen • Zurück • Aktionen • Hilfe 
-  ▸ ◎ Host               ▐│  Nur Läufe von demo-stack. f zeigt alle Stacks.                                             
-  ▸ ▣ Sicherheit         ▐│  STACK       START        ERGEBNIS        AUSLÖSER  DAUER  LAUF                       TAG   
-  ▸ ◈ Backups            ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
-  ▸ ◷ Überwachung        ▐│> demo-stack  10-30 14:02  erfolgreich     update    48s    20261030T140200Z-0000000c  -     
-  ▸ ▦ Software           ▐│  demo-stack  10-29 02:00  fehlgeschlagen  poll      850ms  20261029T020000Z-00000010  -     
-  ▸ ◌ Netzwerk           ▕│                                                                                             
-  ▾ ▤ Deployment         ▕│                                                                                             
+  ▸ ▣ Sicherheit         ▕│ zurück auf Stand davor  Dienstlog  alle Stacks  Log  Suchen  Zurück         Aktionen  Hilfe 
+  ▸ ◈ Backups            ▐│  Nur Läufe von demo-stack. f zeigt alle Stacks.                                             
+  ▸ ◷ Überwachung        ▐│  STACK       START        ERGEBNIS        AUSLÖSER  DAUER  LAUF                       TAG   
+  ▸ ▦ Software           ▐│  ────────────────────────────────────────────────────────────────────────────────────────   
+  ▸ ◌ Netzwerk           ▐│> demo-stack  10-30 14:02  erfolgreich     update    48s    20261030T140200Z-0000000c  -     
+  ▾ ▤ Deployment         ▕│  demo-stack  10-29 02:00  fehlgeschlagen  poll      850ms  20261029T020000Z-00000010  -     
         Stacks           ▕│                                                                                             
         Änderungen       ▕│                                                                                             
        [Läufe]           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

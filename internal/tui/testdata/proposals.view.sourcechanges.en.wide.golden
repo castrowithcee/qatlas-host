@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                 ⠋ Run web-shop 0:42  ● uncommitted
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
-  ▸ ◎ Host                │  local changes                                                                       p-0030 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  why proposed: Our bot changed the version of the demo stack.                               
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │  from       ana (1001)                                                                      
-  ▸ ◌ Network             │  submitted  10-30 18:00                                                                     
-  ▾ ▤ Deployment          │  expires    11-13 18:00                                                                     
-        Stacks            │  state      open                                                                            
-        Changes           │                                                                                             
-        Runs              │  Proposed                                                                                   
-        Containers        │    folder: /srv/stacks-example                                                              
-       [Proposals]        │    action: commit these files                                                               
-        Credentials       │    files (2):                                                                               
-        Maintenance wind… │      demo-stack/.env                                                                        
-        Notifications     │      demo-stack/compose.yaml                                                                
-        Webhooks          │                                                                                             
-        Backups           │  Effect if applied now                                                                      
-        Limits            │    affected stacks: demo-stack                                                              
-  ▸ ⚙ Settings            │    After the commit, a run deploys the affected stacks again with these files.              
-                          │    The commit is pushed to the remote of the folder, if it has one, after a check for       
-                          │    secrets.                                                                                 
-                          │                                                                                             
-                          │    demo-stack/.env                                                                          
-                          │       diff --git a/demo-stack/.env b/demo-stack/.env                                        
-                          │       index 1111111..2222222 100644                                                         
-                          │       --- a/demo-stack/.env                                                                 
-                          │       +++ b/demo-stack/.env                                                                 
-                          │       @@ -1 +1 @@                                                                           
-                          │       -APP_VERSION=1.4.2                                                                    
-                          │       +APP_VERSION=1.5.0                                                                    
-                          │    demo-stack/compose.yaml                                                                  
-                          │       diff --git a/demo-stack/compose.yaml b/demo-stack/compose.yaml                        
-                          │       --- a/demo-stack/compose.yaml                                                         
-                          │       +++ b/demo-stack/compose.yaml                                                         
-                          │       @@ -1 +1 @@                                                                           
-                          │       -image: web:1                                                                         
-  « Collapse              │       +image: web:2                                                                         
+  ▸ ◉ Overview            │ approve  reject  menu  reload  quit  back                                     actions  help 
+  ▸ ◎ Host                │  local changes                                                                       p-0030▐
+  ▸ ▣ Security            │                                                                                            ▐
+  ▸ ◈ Backups             │  why proposed: Our bot changed the version of the demo stack.                              ▐
+  ▸ ◷ Monitoring          │                                                                                            ▐
+  ▸ ▦ Software            │  from       ana (1001)                                                                     ▐
+  ▸ ◌ Network             │  submitted  10-30 18:00                                                                    ▐
+  ▾ ▤ Deployment          │  expires    11-13 18:00                                                                    ▐
+        Stacks            │  state      open                                                                           ▐
+        Changes           │                                                                                            ▐
+        Runs              │  Proposed                                                                                  ▐
+        Containers        │    folder: /srv/stacks-example                                                             ▐
+       [Proposals]        │    action: commit these files                                                              ▐
+        Credentials       │    files (2):                                                                              ▐
+        Maintenance wind… │      demo-stack/.env                                                                       ▐
+        Notifications     │      demo-stack/compose.yaml                                                               ▐
+        Webhooks          │                                                                                            ▐
+        Backups           │  Effect if applied now                                                                     ▐
+        Limits            │    affected stacks: demo-stack                                                             ▐
+  ▸ ⚙ Settings            │    After the commit, a run deploys the affected stacks again with these files.             ▐
+                          │    The commit is pushed to the remote of the folder, if it has one, after a check for      ▐
+                          │    secrets.                                                                                ▐
+                          │                                                                                            ▐
+                          │    demo-stack/.env                                                                         ▐
+                          │       diff --git a/demo-stack/.env b/demo-stack/.env                                       ▐
+                          │       index 1111111..2222222 100644                                                        ▐
+                          │       --- a/demo-stack/.env                                                                ▐
+                          │       +++ b/demo-stack/.env                                                                ▐
+                          │       @@ -1 +1 @@                                                                          ▐
+                          │       -APP_VERSION=1.4.2                                                                   ▐
+                          │       +APP_VERSION=1.5.0                                                                   ▐
+                          │    demo-stack/compose.yaml                                                                 ▐
+                          │       diff --git a/demo-stack/compose.yaml b/demo-stack/compose.yaml                       ▐
+                          │       --- a/demo-stack/compose.yaml                                                        ▐
+                          │       +++ b/demo-stack/compose.yaml                                                        ▕
+  « Collapse              │       @@ -1 +1 @@                                                                          ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                      ⠋ Run web-shop 0:42  ● uncommitted

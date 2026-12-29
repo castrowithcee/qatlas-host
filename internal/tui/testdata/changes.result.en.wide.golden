@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                 ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  ● uncommitted
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ search • log • follow • wrap lines • timestamps • menu • reload • close      actions • help 
-  ▸ ◎ Host                │  Commit and roll out                                            finished: 1 succeeded, 2 not
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  STACK        RESULT       REASON                                                           
-  ▸ ◷ Monitoring          │  ───────────────────────────────────────────────────────                                    
-  ▸ ▦ Software            │  demo-stack   succeeded                                                                     
-  ▸ ◌ Network             │> mail-relay   rolled back  the container exited                                             
-  ▾ ▤ Deployment          │  shop         not started  changed since it was selected                                    
-        Stacks            │  shop-worker  not started  changed since it was selected                                    
-       [Changes]          │╭─ mail-relay ──────────────────────────────────────────────────────────────── rolled back ─╮
-        Runs              ││ /srv/stacks-example                                                                       │
-        Containers        ││ Commit 222222222222                                                                       │
-        Proposals         ││ Run 20261031T100100Z-mail-relay                                                           │
-        Credentials       ││ the container exited                                                                      │
-        Maintenance wind… │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-        Notifications     │  Log of run 20261031T100100Z-mail-relay                                                     
-        Webhooks          │  step   run mail-relay at 222222222222 (commit)                                             
-        Backups           │  result rolled-back                                                                         
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ search  log  follow  wrap lines  timestamps  menu  reload  quit  close        actions  help 
+  ▸ ◎ Host               ▐│  Commit and roll out                                            finished: 1 succeeded, 2 not
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  STACK        RESULT       REASON                                                           
+  ▸ ◷ Monitoring         ▐│  ───────────────────────────────────────────────────────                                    
+  ▸ ▦ Software           ▐│  demo-stack   succeeded                                                                    ▐
+  ▸ ◌ Network            ▐│> mail-relay   rolled back  the container exited                                            ▐
+  ▾ ▤ Deployment         ▐│  shop         not started  changed since it was selected                                   ▕
+        Stacks           ▐│╭─ mail-relay ──────────────────────────────────────────────────────────────── rolled back ─╮
+       [Changes]         ▐││ /srv/stacks-example                                                                       │
+        Runs             ▐││ Commit 222222222222                                                                       │
+        Containers       ▐││ Run 20261031T100100Z-mail-relay                                                           │
+        Proposals        ▐││ the container exited                                                                      │
+        Credentials      ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Maintenance wind…▐│  Log of run 20261031T100100Z-mail-relay                                                     
+        Notifications    ▐│  step   run mail-relay at 222222222222 (commit)                                             
+        Webhooks         ▐│  result rolled-back                                                                         
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │[ following ]  [ search ]  [ wrap lines off ]  [ timestamps off ]              lines 1-2 of 2
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                      ⠋ Run web-shop 19:00:30  ● Commit 3 changes: failed  ● uncommitted

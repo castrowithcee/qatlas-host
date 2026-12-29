@@ -1,34 +1,32 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Update-Regeln • Backup • Compose • Prüfung • Zone • Menü • Zurück          Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Update-Regeln  Backup  Compose  Prüfung  Zone  Menü  Neu laden  Zurück      Aktionen  Hilfe 
   ▸ ◎ Host                │  Backup eines Stacks                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                            ╭──────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │   Backups für diesen Stack │ an                                                         ▾ │ 
-        Stacks            │                            ╰──────────────────────────────────────────────────────────────╯ 
-          Übersicht       │                            ╭──────────────────────────────────────────────────────────────╮ 
-          Update-Regeln   │   Datenordner              │ data/db                                                      │ 
->        [Backup]         │                            ╰──────────────────────────────────────────────────────────────╯ 
-          Compose         │                            ╭──────────────────────────────────────────────────────────────╮ 
-          Prüfung         │   Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data               │ 
-        Änderungen        │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Läufe             │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Container         │   Befehl                   │ pg_dump, --clean                                             │ 
-        Vorschläge        │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Zugangsdaten      │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Wartungsfenster   │   Andere Datenbank         │ keine: Dateien wie sie sind                                ▾ │ 
-        Benachrichtigung… │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Webhooks          │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Backups           │   Aufbewahren (Anzahl)     │ 3                                                            │ 
-        Limits            │                            ╰──────────────────────────────────────────────────────────────╯ 
-  ▸ ⚙ Einstellungen       │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │   Höchstalter (Tage)       │ 30                                                           │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │ Backups für diesen Stack                                                                    
+  ▾ ▤ Deployment          │ an                                                                                       ▾  
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Übersicht       │ Datenordner                                                                                 
+          Update-Regeln   │ data/db                                                                                     
+>        [Backup]         │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Compose         │ Volumes                                                                                     
+          Prüfung         │  [x] app-data  [x] old-volume (!)  [ ] db-data                                              
+        Änderungen        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Läufe             │ Befehl                                                                                      
+        Container         │ pg_dump, --clean                                                                            
+        Vorschläge        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Zugangsdaten      │ Andere Datenbank                                                                            
+        Wartungsfenster   │ keine: Dateien wie sie sind                                                              ▾  
+        Benachrichtigung… │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Webhooks          │ Aufbewahren (Anzahl)                                                                        
+        Backups           │ 3                                                                                           
+        Limits            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⚙ Einstellungen       │ Höchstalter (Tage)                                                                          
+                          │ 30                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

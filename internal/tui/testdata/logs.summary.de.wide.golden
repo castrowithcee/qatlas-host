@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Filter • Einträge • Suchen • Menü • Neu laden • Beenden • Zurück           Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Filter  Einträge  Suchen  Menü  Neu laden  Beenden  Zurück                  Aktionen  Hilfe 
   ▸ ◎ Host                │  Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach Dienst gruppiert. 
   ▸ ▣ Sicherheit          │  enter zeigt alle Einträge des markierten Dienstes.                                         
   ▸ ◈ Backups             │  Gelesen mit: sudo qhost logs --output json                                                 
@@ -25,8 +25,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │╭─ demo-failing.service ────────────────────────────────────────────────────────────────────╮
                           ││ Zuerst um 2026-03-02 08:00:00, zuletzt um 2026-03-02 09:00:00.                            │
                           ││ Beispiel (Fehler): demo-failing.service: Failed with result 'exit-code'.                  │
@@ -38,3 +36,5 @@
                           ││ scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im Log des  │
                           ││ Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                     │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

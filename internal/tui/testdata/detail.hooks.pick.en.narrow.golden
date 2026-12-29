@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • menu • reload • back     actions • help 
+  ◉  │ choose  menu  reload  quit  back   actions  help 
   ◎  │  Remove a webhook                                
   ▣  │                                                  
   ◈  │  ID                                              
@@ -59,6 +59,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

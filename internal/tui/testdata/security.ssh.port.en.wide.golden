@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                   ⠋ Run web-shop 0:42  ⚠ 1 message
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ confirm port change • zone • menu • reload • quit                            actions • help 
+  ▸ ◉ Overview            │ confirm port change  zone  menu  reload  quit                                 actions  help 
   ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ▣ Security            ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.                         │ 
         Assessment        ││     Deadline: 7 min left.                                                                │ 
@@ -28,8 +28,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │                                                  ╭────────────────────────────────────────╮ 
                           │                                                  │ ⚠ warning: A change to this host is    │ 
                           │                                                  │   taken back at 10-30 15:07 unless you │ 
@@ -38,3 +36,5 @@
                           │                                                  │   from the menu (m) to see it.         │ 
                           │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Collapse              │                                                  ╰────────────────────────────────────────╯ 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                        ⠋ Run web-shop 0:42  ⚠ 1 message

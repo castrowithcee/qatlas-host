@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group • way • show keys • back    actions • help 
-  ◎  ││ Last checked  2026-10-28 09:30:00             │▕
-  ▣  │╰───────────────────────────────────────────────╯▕
-  ◈  │╭─ Readings ────────────────────────────────────╮▕
-  ◷  ││ Version               v1.4.0                  │▕
-  ▦  ││ CPU                   12 %                    │▐
-  ◌  ││ Cores                 4                       │▐
-  ▤  ││ Load 1/5/15 min       0.50 / 0.40 / 0.30      │▐
- [⌖] ││ Memory                2.0 GiB / 8.0 GiB  25 % │▐
-  ⚙  ││ Swap                  0 B / 2.0 GiB  0 %      │▐
-     ││ Alerts                2                       │▐
-     ││ Last backup           2026-10-28 03:05:00 ok  │▐
+  ◉  │ group  way  show keys  menu  back  actions  help 
+  ◎  │╭─ Readings ────────────────────────────────────╮▕
+  ▣  ││ Version               v1.4.0                  │▕
+  ◈  ││ CPU                   12 %                    │▕
+  ◷  ││ Cores                 4                       │▕
+  ▦  ││ Load 1/5/15 min       0.50 / 0.40 / 0.30      │▕
+  ◌  ││ Memory                2.0 GiB / 8.0 GiB  25 % │▐
+  ▤  ││ Swap                  0 B / 2.0 GiB  0 %      │▐
+ [⌖] ││ Alerts                2                       │▐
+  ⚙  ││ Last backup           2026-10-28 03:05:00 ok  │▐
      ││ Open updates          7 (2 security), restart │▐
      ││ Restart needed        yes                     │▐
      ││ Package list updated  2026-10-28 06:00:00     │▐
@@ -58,3 +56,5 @@
      ││ invites it again with the role propose. Then  │▐
      ││ pair again under Host > Control stations.     │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

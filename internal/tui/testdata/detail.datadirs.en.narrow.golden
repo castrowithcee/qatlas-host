@@ -1,11 +1,11 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • update • back               actions • help 
+  ◉  │ log  update  back                  actions  help 
   ◎  │  demo-stack                                     ▐
   ▣  │                                                 ▐
   ◈  │╭───────────────────────────────────────────────╮▐
   ◷  ││   ▾ ⚠ The stack is missing data directories.  │▐
-  ▦  ││     data/db  owner 1000:1000                  │▐
+  ▦  ││     data/db  owner 1000:1000                  │▕
   ◌  ││     data/files  owner 1000:1000               │▕
  [▤] ││     The stack waits until these directories   │▕
   ⚙  ││     exist. D creates them with an owner and   │▕
@@ -19,6 +19,6 @@
      │╭─ Image versions ──────────────────────────────╮▕
      ││ APP_VERSION  example/app                      │▕
      ││   1.4.2 -> 1.5.0  update available            │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Containers ──────────────────────────────────╮▕
-  »  ││ No containers of this stack. Deploying it     │▕
+  »  │╰───────────────────────────────────────────────╯▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

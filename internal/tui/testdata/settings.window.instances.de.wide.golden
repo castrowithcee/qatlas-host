@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ eigenes Fenster • Instanz • Host folgen • Zone • Menü • Neu laden          Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ eigenes Fenster  Instanz  Host folgen  Zone  Menü  Neu laden  Beenden       Aktionen  Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││     ⚠ Das Wartungsfenster hat eine Warnung.                                               │
   ▸ ◈ Backups             ││     Warnung: the host window file is damaged; the default window applies                  │
@@ -25,6 +25,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

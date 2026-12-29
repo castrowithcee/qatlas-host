@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Webhooks    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Webhooks           
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Empfänger einrichten            Aktionen • Hilfe 
+  ◉  │ Empfänger einrichten  Adresse    Aktionen  Hilfe 
   ◎  │╭─ Webhooks ─────────────────────────────────────╮
   ▣  ││ Der Webhook-Empfänger ist nicht eingerichtet.  │
   ◈  ││ Er lässt den Aufruf einer geheimen Adresse     │
@@ -10,11 +10,9 @@
 >[▤] ││ Adresse steht.                                 │
   ⚙  │╰────────────────────────────────────────────────╯
      │                                                  
-     │           ╭────────────────────────────────────╮ 
-     │   Adresse │ leer                               │ 
-     │           ╰────────────────────────────────────╯ 
-     │                                                  
-     │                                                  
+     │ Adresse                                          
+     │ leer                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

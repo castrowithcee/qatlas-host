@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen             Aktionen  Hilfe 
   ◎  │  Vorschlag: Updates einspielen                   
   ▣  │                                                  
   ◈  │Schlägt vor, den Host zu aktualisieren, sobald    
@@ -9,15 +9,13 @@
   ◌  │weil sie nur direkt laufen und der Host das nicht 
   ▤  │erlaubt.                                          
  [⌖] │                                                  
-  ⚙  │                   ╔════════════════════════════╗ 
-     │> Updates          ║ alle Updates             ▾ ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Der Host wird nie neu          
-     │                   gestartet.                     
-     │                   ╭────────────────────────────╮ 
-     │  Grund (optional) │ leer                       │ 
-     │                   ╰────────────────────────────╯ 
-     │                                                  
+  ⚙  │Updates                                           
+     │ alle Updates                                  ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Der Host wird nie neu gestartet.                  
+     │Grund (optional)                                  
+     │ leer                                             
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

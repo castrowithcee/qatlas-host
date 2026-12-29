@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Umschalten • verwerfen                                                     Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Umschalten  verwerfen                                                       Aktionen  Hilfe 
   ▸ ◎ Host                │  Backup eines Stacks                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                            ╭──────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │   Backups für diesen Stack │ an                                                         ▾ │ 
-        Stacks            │                            ╰──────────────────────────────────────────────────────────────╯ 
-          Übersicht       │                            ╭──────────────────────────────────────────────────────────────╮ 
-          Update-Regeln   │   Datenordner              │ data/db                                                      │ 
-         [Backup]         │                            ╰──────────────────────────────────────────────────────────────╯ 
-          Compose         │                            ╔══════════════════════════════════════════════════════════════╗ 
-          Prüfung         │ > Volumes                  ║ >[x] app-data  [x] old-volume (!)  [ ] db-data               ║ 
-        Änderungen        │                            ╚══════════════════════════════════════════════════════════════╝ 
-        Läufe             │                            (!) ist gespeichert, steht aber nicht in den Compose-Dateien.    
-        Container         │                            Leertaste hakt ab                                                
-        Vorschläge        │                            [!] der Dienst hat die Anfrage abgelehnt: stack settings:        
-        Zugangsdaten      │                            backup.volumes[1]: "old volume" is not a volume name: Korrigiere 
-        Wartungsfenster   │                            das Feld.                                                        
-        Benachrichtigung… │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Webhooks          │   Befehl                   │ pg_dump, --clean                                             │ 
-        Backups           │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Limits            │                            ╭──────────────────────────────────────────────────────────────╮ 
-  ▸ ⚙ Einstellungen       │   Andere Datenbank         │ keine: Dateien wie sie sind                                ▾ │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │●  Aufbewahren (Anzahl)     │ 4                                                  vorher: 3 │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │   Höchstalter (Tage)       │ 30                                                           │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │ Backups für diesen Stack                                                                    
+  ▾ ▤ Deployment          │ an                                                                                       ▾  
+        Stacks            │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Übersicht       │ Datenordner                                                                                 
+          Update-Regeln   │ data/db                                                                                     
+         [Backup]         │──────────────────────────────────────────────────────────────────────────────────────────── 
+          Compose         │ Volumes                                                                                     
+          Prüfung         │ >[x] app-data  [x] old-volume (!)  [ ] db-data                                              
+        Änderungen        │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Läufe             │ (!) ist gespeichert, steht aber nicht in den Compose-Dateien. Leertaste hakt ab             
+        Container         │ [!] der Dienst hat die Anfrage abgelehnt: stack settings: backup.volumes[1]: "old volume"   
+        Vorschläge        │ is not a volume name: Korrigiere das Feld.                                                  
+        Zugangsdaten      │ Befehl                                                                                      
+        Wartungsfenster   │ pg_dump, --clean                                                                            
+        Benachrichtigung… │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Webhooks          │ Andere Datenbank                                                                            
+        Backups           │ keine: Dateien wie sie sind                                                              ▾  
+        Limits            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ⚙ Einstellungen       │●Aufbewahren (Anzahl)                                                                        
+                          │ 4                                                                                vorher: 3  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Höchstalter (Tage)                                                                          
+                          │ 30                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

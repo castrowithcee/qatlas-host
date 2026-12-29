@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Prüfung                           
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Prüfung eines Stacks                                                    
   ▣  │                                                                          
   ◈  │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien
   ◷  │  bleiben unverändert.                                                    
   ▦  │  ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗        
-  ◌  │  ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║══════╗▐
- [▤] │●>║                                                              ║r: an ║▐
-  ⚙  │  ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║══════╝▐
-     │  ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║ange   ▐
-     │  ║ Vergleich bei der nächsten Übernahme.                        ║       ▐
-     │  ║ check.containers: true -> false                              ║──────╮▕
-     │  ║                                                              ║    ▾ │▕
-     │  ║                             > abbrechen <  [ ja, ausführen ] ║──────╯▕
-     │  ╚══════════════════════════════════════════════════════════════╝──────╮▕
-     │   Adresse (URL)            │ http://localhost:8080/health              │▕
-     │                            ╰───────────────────────────────────────────╯▕
-     │                            ╭───────────────────────────────────────────╮▕
-     │   Dienst                   │ leer                                      │▕
-     │                            ╰───────────────────────────────────────────╯▕
+  ◌  │●C║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║       ▐
+ [▤] │ a║                                                              ║er: an ▐
+  ⚙  │━━║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║━━━━━━━▐
+     │ A║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║aufen. ▕
+     │ H║ Vergleich bei der nächsten Übernahme.                        ║       ▕
+     │ a║ check.containers: true -> false                              ║     ▾ ▕
+     │──║                                                              ║───────▕
+     │ A║                             > abbrechen <  [ ja, ausführen ] ║       ▕
+     │ h╚══════════════════════════════════════════════════════════════╝       ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

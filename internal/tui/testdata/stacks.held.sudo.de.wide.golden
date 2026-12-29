@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  ⚠ 12 neue Stacks trotz der Grenze zulassen?                                                
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │  Danach starten 9 Stacks. 3 davon können noch nicht starten, die Liste der Stacks nennt     
-  ▸ ◷ Überwachung         │  dann den Grund. Die Grenzen bleiben, wie sie sind.                                         
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │    new-001                                                                                  
-  ▾ ▤ Deployment          │    new-002                                                                                  
-       [Stacks]           │    new-003                                                                                  
-        Änderungen        │    new-004                                                                                  
-        Läufe             │    new-005                                                                                  
-        Container         │    new-006                                                                                  
-        Vorschläge        │    new-007                                                                                  
-        Zugangsdaten      │    new-008                                                                                  
-        Wartungsfenster   │    new-009                                                                                  
-        Benachrichtigung… │    new-010                                                                                  
-        Webhooks          │    ... und 2 weitere                                                                        
-        Backups           │                                                                                             
-        Limits            │    $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest     
-  ▸ ⚙ Einstellungen       │      digest-of-the-list --engine rootless:alice                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  ▸ ◉ Übersicht          ▐│ abbrechen  ja, ausführen                                                    Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  ⚠ 12 neue Stacks trotz der Grenze zulassen?                                                
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  Danach starten 9 Stacks. 3 davon können noch nicht starten, die Liste der Stacks nennt     
+  ▸ ◷ Überwachung        ▐│  dann den Grund. Die Grenzen bleiben, wie sie sind.                                         
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Netzwerk           ▐│    new-001                                                                                  
+  ▾ ▤ Deployment         ▐│    new-002                                                                                  
+       [Stacks]          ▐│    new-003                                                                                  
+        Änderungen       ▐│    new-004                                                                                  
+        Läufe            ▐│    new-005                                                                                  
+        Container        ▐│    new-006                                                                                  
+        Vorschläge       ▐│    new-007                                                                                  
+        Zugangsdaten     ▐│    new-008                                                                                  
+        Wartungsfenster  ▐│    new-009                                                                                  
+        Benachrichtigung…▐│    new-010                                                                                  
+        Webhooks         ▐│    ... und 2 weitere                                                                        
+        Backups          ▐│                                                                                             
+        Limits           ▕│    $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest     
+  « Einklappen            │      digest-of-the-list --engine rootless:alice                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

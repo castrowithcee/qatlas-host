@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │  ╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗══════╗▐
- [▤] │●>║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║tisch ║▐
-  ⚙  │  ║                                                              ║══════╝▐
-     │  ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║ster,  ▐
-     │  ║                                                              ║       ▐
-     │  ║                             > abbrechen <  [!ja, ausführen ] ║──────╮▐
-     │  ╚══════════════════════════════════════════════════════════════╝    ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Major-Sprung            │ direct                                   ▾ │▕
-     │                           ╰────────────────────────────────────────────╯▕
-     │                           ╭────────────────────────────────────────────╮▕
-     │   Beobachtung (Minuten)   │ 15                                         │▕
-     │                           ╰────────────────────────────────────────────╯▕
+  ◌  │●M╔═ Änderungen verwerfen ═══════════════════════════════════ × ═╗       ▐
+ [▤] │ m║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║atisch ▐
+  ⚙  │━━║                                                              ║━━━━━━━▐
+     │ a║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║rderung▐
+     │ O║                                                              ║       ▕
+     │ p║                             > abbrechen <  [!ja, ausführen ] ║     ▾ ▕
+     │──╚══════════════════════════════════════════════════════════════╝───────▕
+     │ Major-Sprung                                                            ▕
+     │ direct                                                                ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │                                                                         ▕
+     │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

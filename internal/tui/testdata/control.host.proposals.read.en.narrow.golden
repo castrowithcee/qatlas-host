@@ -1,21 +1,19 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group • way • show keys • back    actions • help 
-  ◎  ││ Package list updated  2026-10-28 06:00:00     │▕
-  ▣  │╰───────────────────────────────────────────────╯▕
-  ◈  │╭─ File systems ────────────────────────────────╮▕
-  ◷  ││ /  40.0 GiB / 100.0 GiB  40 %                 │▕
-  ▦  │╰───────────────────────────────────────────────╯▕
-  ◌  │╭─ Alerts: out of memory, last 24 h ────────────╮▕
-  ▤  ││ 2026-10-28 03:40:00  worker                   │▕
- [⌖] ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▕
-  ⚙  │╰───────────────────────────────────────────────╯▕
-     │╭─ Stacks ──────────────────────────────────────╮▕
-     ││ This host does not report its stacks. Update  │▕
+  ◉  │ group  way  show keys  menu  back  actions  help 
+  ◎  │╭─ File systems ────────────────────────────────╮▕
+  ▣  ││ /  40.0 GiB / 100.0 GiB  40 %                 │▕
+  ◈  │╰───────────────────────────────────────────────╯▕
+  ◷  │╭─ Alerts: out of memory, last 24 h ────────────╮▕
+  ▦  ││ 2026-10-28 03:40:00  worker                   │▕
+  ◌  ││ 2026-10-27 22:15:00  demo (demo-app.service)  │▕
+  ▤  │╰───────────────────────────────────────────────╯▕
+ [⌖] │╭─ Stacks ──────────────────────────────────────╮▕
+  ⚙  ││ This host does not report its stacks. Update  │▕
      ││ Qatlas Host there to see them.                │▕
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Pairing ─────────────────────────────────────╮▐
-     ││ Address                         web.example.… │▐
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Pairing ─────────────────────────────────────╮▕
+     ││ Address                         web.example.… │▕
      ││ Port                            22            │▐
      ││ Over qrelay                     -             │▐
      ││ Way used last                   -             │▐
@@ -42,3 +40,5 @@
      ││ invites it again with the role propose. Then  │▐
      ││ pair again under Host > Control stations.     │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

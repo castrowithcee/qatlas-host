@@ -1,14 +1,14 @@
-Qatlas Host  v1.2.3   Overview       | Run web-shop 0:42
+Qatlas Host  v1.2.3   Deployment > Stacks > Overview    
 -----+--------------------------------------------------
-  O  | log | update | back               actions | help 
+  O  | log  update  back                  actions  help 
   H  |  demo-stack                                     #
-  S  |                                                 #
+  S  |                                                 |
   B  |  mode      automatic                            |
   M  |  state     deployed                             |
   S  |  findings  1 warning                            |
   N  |                                                 |
  [D] |+- Image versions ------------------------------+|
   S  || APP_VERSION  example/app                      ||
-     ||   1.4.2 -> 1.5.0  update available            ||
-     |+-----------------------------------------------+|
- >>  |+- Containers ----------------------------------+|
+ >>  ||   1.4.2 -> 1.5.0  update available            ||
+-----+--------------------------------------------------
+                                     | Run web-shop 0:42

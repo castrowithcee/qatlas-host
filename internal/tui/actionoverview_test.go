@@ -15,11 +15,7 @@ func TestKAndF4OpenTheActionOverview(t *testing.T) {
 			t.Fatalf("%s did not open the action overview", key)
 		}
 		contains(t, m, "Actions")
-		send(m, key)
-		if m.actionOv != nil || m.helpOpen {
-			t.Fatalf("%s did not close the action overview", key)
-		}
-		send(m, key, "esc")
+		send(m, "esc")
 		if m.actionOv != nil || m.helpOpen {
 			t.Fatalf("esc did not close the action overview after %s", key)
 		}
@@ -53,7 +49,7 @@ func TestCtrlSpaceOpensTheActionOverviewFromATextField(t *testing.T) {
 func TestAClickOnTheActionsHintOpensTheActionOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m.mouseOn = true
-	if !strings.HasSuffix(strings.TrimSpace(barText(m)), "actions • help") {
+	if !strings.HasSuffix(strings.TrimSpace(barText(m)), "actions  help") {
 		t.Fatalf("the bar does not end with the action overview and the help: %q", barText(m))
 	}
 	x, y := cellOf(t, m, "actions")
@@ -67,7 +63,7 @@ func TestTheActionBarKeepsTheActionOverviewInATextField(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m.mouseOn = true
 	send(m, "/")
-	clickOn(t, m, "actions • ")
+	clickOn(t, m, "actions  ")
 	if m.actionOv == nil {
 		t.Fatalf("the click did not open the action overview from a text field: %q", barText(m))
 	}
@@ -76,7 +72,7 @@ func TestTheActionBarKeepsTheActionOverviewInATextField(t *testing.T) {
 func TestARowOfTheActionOverviewRunsItsAction(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	send(m, "k")
-	send(m, "/", "d", "e", "p", "l", "o", "y", "enter", "enter")
+	send(m, "d", "e", "p", "l", "o", "y", "enter")
 	if m.actionOv != nil || m.modal == nil {
 		t.Fatalf("deploy from the overview: overview %v, question %v", m.actionOv != nil, m.modal != nil)
 	}

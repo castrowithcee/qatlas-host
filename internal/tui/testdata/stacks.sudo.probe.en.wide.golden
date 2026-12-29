@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                               actions  help 
   ▸ ◎ Host                │  Address of the repository to clone                                                         
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │> SSH URL ║ ssh://git.example.test/ops/stacks.git_                                         ║ 
-  ▸ ▦ Software            │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │          user@host:path or ssh://[user@]host[:port]/path                                    
+  ▸ ◈ Backups             │SSH URL                                                                                      
+  ▸ ◷ Monitoring          │ ssh://git.example.test/ops/stacks.git_                                                      
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network             │user@host:path or ssh://[user@]host[:port]/path                                              
   ▾ ▤ Deployment          │                                                                                             
        [Stacks]           │                                                                                             
         Changes           │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

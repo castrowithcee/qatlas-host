@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ablehnen  Menü  Neu laden  Beenden  Zurück    Aktionen  Hilfe 
   ◎  │  Rückweg                                                          p-0030▐
   ▣  │                                                                         ▐
   ◈  │  Begründung: The update of the demo app broke the login.                ▐
@@ -17,8 +17,8 @@
      │  Wirkung bei Anwendung jetzt                                            ▐
      │    Der Stack demo würde auf den Stand vor dem Update-Lauf r-0001        ▐
      │    zurückgehen.                                                         ▐
-     │    Diese Versionen würden gesetzt:                                      ▐
-     │       APP_VERSION: 2.0.0 -> 1.9.0                                       ▐
-     │       DB_VERSION: 16.2 -> 16.1                                          ▐
-     │    Danach ist der Stack auf diesen Versionen festgehalten: Kein Update  ▕
-  »  │    und kein Wartungsfenster bewegt ihn weiter, bis du ihn freigibst.    ▕
+     │    Diese Versionen würden gesetzt:                                      ▕
+     │       APP_VERSION: 2.0.0 -> 1.9.0                                       ▕
+  »  │       DB_VERSION: 16.2 -> 16.1                                          ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

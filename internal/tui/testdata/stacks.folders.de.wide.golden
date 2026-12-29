@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│ deploy  update  pause  Registries prüfen  Alle prüfen  Details  Suchen      Aktionen  Hilfe 
   ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
   ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (1)   lokal                                 abgerufen 2026-10-… 
@@ -8,11 +8,11 @@
   ▸ ▦ Software           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Abruf fehlgeschlag… 
   ▸ ◌ Netzwerk           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
   ▾ ▤ Deployment         ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
-       [Stacks]          ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-        Änderungen       ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Läufe            ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+       [Stacks]          ▕│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+        Änderungen       ▕│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Läufe            ▕│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
         Container        ▕│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   1 Fehler, 2 Warnun… 
         Vorschläge       ▕│                                                                                             
-        Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

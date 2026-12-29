@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
-  ▸ ▣ Security            ││ Hooks: 2                                                                                  │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │ ╔═ Webhook receiver ═══════════════════════════════════════ × ═╗══════════════════════════╗ 
-  ▸ ◌ Network             │●║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║      was: 127.0.0.1:8480 ║ 
-  ▾ ▤ Deployment          │ ║                                                              ║══════════════════════════╝ 
-        Stacks            │ ║ The receiver restarts on the new address. The hooks stay as  ║ly this host.               
-        Changes           │ ║ they are. The address is not local and the receiver speaks   ║                            
-        Runs              │ ║ plain HTTP: a reverse proxy should provide HTTPS.            ║                            
-        Containers        │ ║ Address: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
-        Proposals         │ ║                                                              ║                            
-        Credentials       │ ║                                   > cancel <  [ yes, do it ] ║                            
-        Maintenance wind… │ ╚══════════════════════════════════════════════════════════════╝                            
-        Notifications     │                                                                                             
-       [Webhooks]         │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                               actions  help 
+  ▸ ◎ Host               ▐│╭─ Webhooks ────────────────────────────────────────────────────────────────────── running ─╮
+  ▸ ▣ Security           ▐││ Hooks: 2                                                                                  │
+  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ▦ Software           ▐│●╔═ Webhook receiver ═══════════════════════════════════════ × ═╗                            
+  ▸ ◌ Network            ▐│ ║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║       was: 127.0.0.1:8480  
+  ▾ ▤ Deployment         ▐│━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Stacks           ▐│ ║ The receiver restarts on the new address. The hooks stay as  ║st.                         
+        Changes          ▐│ ║ they are. The address is not local and the receiver speaks   ║                            
+        Runs             ▐│ ║ plain HTTP: a reverse proxy should provide HTTPS.            ║                            
+        Containers       ▐│ ║ Address: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
+        Proposals        ▐│ ║                                                              ║                            
+        Credentials      ▐│ ║                                   > cancel <  [ yes, do it ] ║                            
+        Maintenance wind…▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Notifications    ▐│                                                                                             
+       [Webhooks]        ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

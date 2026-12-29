@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ wählen • Menü • Neu laden • Beenden • Zurück                               Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│ wählen  Menü  Neu laden  Beenden  Zurück                                    Aktionen  Hilfe 
   ▸ ◎ Host               ▐│  Backup einspielen                                                                          
   ▸ ▣ Sicherheit         ▐│                                                                                             
   ▸ ◈ Backups            ▐│  BACKUP                     ERSTELLT     GRÖßE                                              
@@ -14,11 +14,11 @@
           Backup         ▐│                                                                                             
           Compose        ▐│                                                                                             
           Prüfung        ▐│                                                                                             
-        Änderungen       ▐│                                                                                             
-        Läufe            ▐│                                                                                             
-        Container        ▐│                                                                                             
-        Vorschläge       ▐│                                                                                             
+        Änderungen       ▕│                                                                                             
+        Läufe            ▕│                                                                                             
+        Container        ▕│                                                                                             
+        Vorschläge       ▕│                                                                                             
         Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
-        Benachrichtigung…▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

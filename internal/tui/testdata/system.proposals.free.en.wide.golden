@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ run • reject • details • search • tick • menu • reload • quit • back         actions • help 
+  ▸ ◉ Overview            │ run  reject  details  search  tick  menu  reload  quit  back                  actions  help 
   ▾ ◎ Host                │      PROPOSAL  KIND           FROM  REASON               SUBMITTED    EXPIRES      STATE    
         Users             │      ────────────────────────────────────────────────────────────────────────────────────── 
         Groups            │  [ ] h-0001    host change    ben   Cleo needs to buil…  10-30 16:00  11-13 16:00  open     
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

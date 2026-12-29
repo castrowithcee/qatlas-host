@@ -1,35 +1,33 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◉ Overview            │ discard                                                                       actions  help 
   ▸ ◎ Host                │  Backup of a stack                                                                          
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Network             │   Backups for this stack │ on                                                           ▾ │ 
-  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Stacks            │                          ╭────────────────────────────────────────────────────────────────╮ 
-          Overview        │   Data directories       │ data/db                                                        │ 
-          Update rules    │                          ╰────────────────────────────────────────────────────────────────╯ 
-         [Backup]         │                          ╭────────────────────────────────────────────────────────────────╮ 
-          Compose         │   Volumes                │  [x] app-data  [x] old-volume (!)  [ ] db-data                 │ 
-          Check           │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Changes           │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Runs              │   Command                │ pg_dump, --clean                                               │ 
-        Containers        │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Proposals         │                          ╭────────────────────────────────────────────────────────────────╮ 
-        Credentials       │   Other database         │ none: files as they are                                      ▾ │ 
-        Maintenance wind… │                          ╰────────────────────────────────────────────────────────────────╯ 
-        Notifications     │                          ╔════════════════════════════════════════════════════════════════╗ 
-        Webhooks          │●> Keep (number)          ║ 0_                                                      was: 3 ║ 
-        Backups           │                          ╚════════════════════════════════════════════════════════════════╝ 
-        Limits            │                          the newest backups kept, at least 1. Empty keeps 7 unless an age   
-  ▸ ⚙ Settings            │                          is set                                                             
-                          │                          [!] Keep is a whole number of at least 1, or empty. Correct the    
-                          │                          field.                                                             
-                          │                          ╭────────────────────────────────────────────────────────────────╮ 
-                          │   Maximum age (days)     │ 30                                                             │ 
-                          │                          ╰────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │ Backups for this stack                                                                      
+  ▸ ◌ Network             │ on                                                                                       ▾  
+  ▾ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Stacks            │ Data directories                                                                            
+          Overview        │ data/db                                                                                     
+          Update rules    │──────────────────────────────────────────────────────────────────────────────────────────── 
+         [Backup]         │ Volumes                                                                                     
+          Compose         │  [x] app-data  [x] old-volume (!)  [ ] db-data                                              
+          Check           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Changes           │ Command                                                                                     
+        Runs              │ pg_dump, --clean                                                                            
+        Containers        │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Proposals         │ Other database                                                                              
+        Credentials       │ none: files as they are                                                                  ▾  
+        Maintenance wind… │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Notifications     │●Keep (number)                                                                               
+        Webhooks          │ 0_                                                                                  was: 3  
+        Backups           │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Limits            │ the newest backups kept, at least 1. Empty keeps 7 unless an age is set                     
+  ▸ ⚙ Settings            │ [!] Keep is a whole number of at least 1, or empty. Correct the field.                      
+                          │ Maximum age (days)                                                                          
+                          │ 30                                                                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

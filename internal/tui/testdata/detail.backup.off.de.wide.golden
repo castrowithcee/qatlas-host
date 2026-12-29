@@ -1,36 +1,34 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Backup eines Stacks                                                                        
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                            ╔══════════════════════════════════════════════════════════════╗ 
-  ▾ ▤ Deployment          │ > Backups für diesen Stack ║ aus                                                        ▾ ║ 
-        Stacks            │                            ╚══════════════════════════════════════════════════════════════╝ 
-          Übersicht       │                            aus stoppt die automatischen Backups dieses Stacks vor einem     
-          Update-Regeln   │                            Lauf. Die Listen unten bleiben erhalten                          
-         [Backup]         │                            ╭──────────────────────────────────────────────────────────────╮ 
-          Compose         │   Datenordner              │ keine                                                        │ 
-          Prüfung         │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Änderungen        │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Läufe             │   Volumes                  │  [ ] app-data                                                │ 
-        Container         │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Vorschläge        │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Zugangsdaten      │   Befehl                   │ keine                                                        │ 
-        Wartungsfenster   │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Benachrichtigung… │                            ╭──────────────────────────────────────────────────────────────╮ 
-        Webhooks          │   Andere Datenbank         │ keine: Dateien wie sie sind                                ▾ │ 
-        Backups           │                            ╰──────────────────────────────────────────────────────────────╯ 
-        Limits            │                            ╭──────────────────────────────────────────────────────────────╮ 
-  ▸ ⚙ Einstellungen       │   Aufbewahren (Anzahl)     │ 7                                                            │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                            ╭──────────────────────────────────────────────────────────────╮ 
-                          │   Höchstalter (Tage)       │ leer                                                         │ 
-                          │                            ╰──────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◌ Netzwerk            │ Backups für diesen Stack                                                                    
+  ▾ ▤ Deployment          │ aus                                                                                      ▾  
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+          Übersicht       │ aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Die Listen unten bleiben 
+          Update-Regeln   │ erhalten                                                                                    
+         [Backup]         │ Datenordner                                                                                 
+          Compose         │ keine                                                                                       
+          Prüfung         │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Änderungen        │ Volumes                                                                                     
+        Läufe             │  [ ] app-data                                                                               
+        Container         │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Vorschläge        │ Befehl                                                                                      
+        Zugangsdaten      │ keine                                                                                       
+        Wartungsfenster   │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Benachrichtigung… │ Andere Datenbank                                                                            
+        Webhooks          │ keine: Dateien wie sie sind                                                              ▾  
+        Backups           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Limits            │ Aufbewahren (Anzahl)                                                                        
+  ▸ ⚙ Einstellungen       │ 7                                                                                           
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │ Höchstalter (Tage)                                                                          
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

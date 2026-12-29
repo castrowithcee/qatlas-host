@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen                                     Aktionen  Hilfe 
   ◎  │  Eine Übergabe beenden                                                   
   ▣  │                                                                          
   ◈  │Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir  
   ◷  │zuerst den Stack auf diesem Host an und sage dann, wie es ausging.        
   ▦  │                                                                          
-  ◌  │           ╔════════════════════════════════════════════════════════════╗ 
- [▤] │> Ergebnis ║ der Stack läuft auf diesem Host richtig                  ▾ ║ 
-  ⚙  │           ╚════════════════════════════════════════════════════════════╝ 
-     │           Wähle, was du beim Ansehen des Stacks auf diesem Host          
-     │           herausgefunden hast.                                           
-     │                                                                          
-     │                                                                          
+  ◌  │Ergebnis                                                                  
+ [▤] │ der Stack läuft auf diesem Host richtig                               ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Wähle, was du beim Ansehen des Stacks auf diesem Host herausgefunden      
+     │hast.                                                                     
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

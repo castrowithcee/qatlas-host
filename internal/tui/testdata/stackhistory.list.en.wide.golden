@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ files • search • diff • menu • reload • quit • back                          actions • help 
-  ▸ ◎ Host                │  History of /srv/stacks-example                                                             
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │  DATE              AUTHOR       SUBJECT                                                     
-  ▸ ◷ Monitoring          │  ───────────────────────────────────────────────────                                        
-  ▸ ▦ Software            │> 2026-11-02 09:30  Ada Example  Update the app image                                        
-  ▸ ◌ Network             │  2026-10-30 16:05  Ben Example  Add the demo stack                                          
-  ▾ ▤ Deployment          │                                                                                             
-       [Stacks]           │                                                                                             
-        Changes           │                                                                                             
-        Runs              │                                                                                             
-        Containers        │                                                                                             
-        Proposals         │                                                                                             
-        Credentials       │                                                                                             
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ files  search  diff  menu  reload  quit  back                                 actions  help 
+  ▸ ◎ Host               ▐│  History of /srv/stacks-example                                                             
+  ▸ ▣ Security           ▐│                                                                                             
+  ▸ ◈ Backups            ▐│  DATE              AUTHOR       SUBJECT                                                     
+  ▸ ◷ Monitoring         ▐│  ───────────────────────────────────────────────────                                        
+  ▸ ▦ Software           ▐│> 2026-11-02 09:30  Ada Example  Update the app image                                        
+  ▸ ◌ Network            ▐│  2026-10-30 16:05  Ben Example  Add the demo stack                                          
+  ▾ ▤ Deployment         ▐│                                                                                             
+       [Stacks]          ▐│                                                                                             
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

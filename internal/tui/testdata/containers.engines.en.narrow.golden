@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ log • start • adopt • details • search • stop • back      actions • help 
+  ◉  │ log  start  adopt  details  search  stop  restart  back    actions  help 
   ◎  │╔═ Engine system ════════════════════════════════════════════════════════╗
   ▣  │║       NAME               STATE       IMAGE           UPTIME  RESTARTS  ║
   ◈  │║       ───────────────────────────────────────────────────────────────  ║
@@ -18,7 +18,7 @@
      │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               STATE  IMAGE                UPTIME  RESTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
-     ││   ▾ ■ own stack photo-album (1)                                      ▐ │
      ││       photo-album-web-1  ok     example.invalid/ph…  10m     0       ▐ │
-     ││   ▾ ■ single containers (1)                                          ▕ │
   »  │╰────────────────────────────────────────────────────────────────────────╯
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

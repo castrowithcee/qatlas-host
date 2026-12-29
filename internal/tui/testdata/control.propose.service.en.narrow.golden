@@ -1,22 +1,20 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ discard                           actions • help 
+  ◉  │ discard                            actions  help 
   ◎  │  Propose to restart a service                    
   ▣  │                                                  
   ◈  │Proposes to restart one service: it stops and     
   ◷  │starts again when an administrator of the host    
   ▦  │applies the proposal.                             
   ◌  │                                                  
-  ▤  │                   ╔════════════════════════════╗ 
- [⌖] │> Service          ║ _                          ║ 
-  ⚙  │                   ╚════════════════════════════╝ 
-     │                   The full name of the service,  
-     │                   such as nginx.service. It does 
-     │                   not restart the host.          
-     │                   ╭────────────────────────────╮ 
-     │  Reason           │ empty                      │ 
-     │  (optional)       │                            │ 
-     │                   ╰────────────────────────────╯ 
+  ▤  │Service                                           
+ [⌖] │ _                                                
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │The full name of the service, such as             
+     │nginx.service. It does not restart the host.      
+     │Reason (optional)                                 
+     │ empty                                            
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

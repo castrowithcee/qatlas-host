@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ abbrechen  ja, ausführen                                                    Aktionen  Hilfe 
   ▸ ◎ Host                │  ⚠ ssh://git.example.test/ops/stacks.git nach /srv/new-example klonen?                      
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Erst jetzt wird der Hostschlüssel gespeichert, und die unten aufgeführten Änderungen       
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

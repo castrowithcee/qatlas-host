@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control                              ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ start move • menu • reload • quit • back                  actions • help 
+  ◉  │ start move  menu  reload  quit  back                       actions  help 
   ◎  │  Compare 2 stacks: web.example.org to spare.example.org                 ▐
   ▣  │                                                                         ▐
   ◈  │  Stacks                                                                 ▐
@@ -16,9 +16,9 @@
      │      sum is high                                                        ▐
      │                                                                         ▐
      │  Notes                                                                  ▐
-     │    The need for memory and CPU is unknown for web.                      ▐
-     │      Based on no load history of these stacks on the source             ▐
-     │    A rule of a later release.                                           ▐
-     │      Based on something new                                             ▕
-     │                                                                         ▕
-  »  │  What fits                                                              ▕
+     │    The need for memory and CPU is unknown for web.                      ▕
+     │      Based on no load history of these stacks on the source             ▕
+     │    A rule of a later release.                                           ▕
+  »  │      Based on something new                                             ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

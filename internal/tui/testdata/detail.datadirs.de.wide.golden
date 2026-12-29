@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Log • update • zurück auf Stand davor • Datenordner anlegen • Zurück       Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│ Log  update  zurück auf Stand davor  Datenordner anlegen  Zurück            Aktionen  Hilfe 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Sicherheit         ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
   ▸ ◷ Überwachung        ▐││   ▾ ⚠ Dem Stack fehlen Datenordner.                                                      │▐
   ▸ ▦ Software           ▐││     data/db  Besitzer 1000:1000                                                          │▐
-  ▸ ◌ Netzwerk           ▐││     data/files  Besitzer 1000:1000                                                       │▐
+  ▸ ◌ Netzwerk           ▐││     data/files  Besitzer 1000:1000                                                       │▕
   ▾ ▤ Deployment         ▐││     Der Stack wartet, bis diese Ordner existieren. D legt sie mit dem bestätigten        │▕
         Stacks           ▐││     Besitzer und Modus an und rollt den Stack danach aus.                                │▕
          [Übersicht]     ▐││     [ Datenordner anlegen (D) ]                                                          │▕
@@ -14,11 +14,11 @@
           Backup         ▐│  Modus    automatisch                                                                      ▕
           Compose        ▐│  Zustand  Datenordner fehlen                                                               ▕
           Prüfung        ▐│  Befunde  1 Warnung                                                                        ▕
-        Änderungen       ▐│                                                                                            ▕
-        Läufe            ▐│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
-        Container        ▐││ APP_VERSION  example/app                                                                 │▕
-        Vorschläge       ▐││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
+        Änderungen       ▕│                                                                                            ▕
+        Läufe            ▕│╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▕
+        Container        ▕││ APP_VERSION  example/app                                                                 │▕
+        Vorschläge       ▕││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▕
         Zugangsdaten     ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Wartungsfenster  ▕│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
-        Benachrichtigung…▕││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
-  « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Einklappen            │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

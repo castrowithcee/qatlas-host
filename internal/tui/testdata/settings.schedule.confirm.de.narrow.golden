@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Zeitplan    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Einstellungen › Zeitplan        
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ◎  │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, …
   ▣  │      Backup: 01:00, so, noch nicht eingerichtet  
   ◈  │      Deployment: 03:00, so, Dauer: 2h            
   ◷  │      Updates des Hosts: 05:00, so, noch nicht ei…
   ╔═ Zeitplan ändern ════════════════════════════ × ═╗  
-  ║ ⚠ Den Zeitplan des Hosts ändern?                 ║╗▐
-  ║                                                  ║║▐
- [║ Das Wartungsfenster folgt dem Platz des          ║╝▐
-  ║ Deployments innerhalb von Sekunden.              ║t▐
+  ║ ⚠ Den Zeitplan des Hosts ändern?                 ║ ▐
+  ║                                                  ║ ▐
+ [║ Das Wartungsfenster folgt dem Platz des          ║━▐
+  ║ Deployments innerhalb von Sekunden.              ║ ▐
   ║ Anker: 01:00 -> 02:30                            ║ ▐
-  ║                                                  ║╮▐
-  ║                 > abbrechen <  [ ja, ausführen ] ║│▐
-  ╚══════════════════════════════════════════════════╝╯▐
-     │            ╭───────────────────────────────────╮▕
-     │   Tage     │ sun                               │▕
-     │            ╰───────────────────────────────────╯▕
-     │                                                 ▕
-     │                                                 ▕
+  ║                                                  ║ ▐
+  ║                 > abbrechen <  [ ja, ausführen ] ║ ▐
+  ╚══════════════════════════════════════════════════╝─▕
+     │ Tage                                            ▕
+     │ sun                                             ▕
+     │─────────────────────────────────────────────────▕
      │                                                  
      │● 1 ungespeicherte Änderung                       
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

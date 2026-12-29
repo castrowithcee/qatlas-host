@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Menü • Neu laden • Beenden • Zurück                                        Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Menü  Neu laden  Beenden  Zurück                                            Aktionen  Hilfe 
   ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Benutzer          ││   ▾ ⓘ Die Änderungen am Host sind noch nicht gelesen.                                     │
         Gruppen           ││     Sie stehen in einem Journal, das nur root lesen kann. Das Lesen läuft über sudo und   │
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

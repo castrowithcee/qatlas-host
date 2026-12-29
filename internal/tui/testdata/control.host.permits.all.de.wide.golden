@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Updates einspielen • Rezept • Einen Dienst neu starten • Zurück            Aktionen • Hilfe 
-  ▸ ◎ Host                ││ neu ein.                                                                                 │▕
-  ▸ ▣ Sicherheit          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▸ ◈ Backups             │╭─ Berechtigungen ─────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ◷ Überwachung         ││ Das läuft direkt, ohne Genehmigung auf dem Host. Alles andere wird ein Vorschlag.        │▕
-  ▸ ▦ Software            ││ services  Dienste neu starten                                                            │▕
-  ▸ ◌ Netzwerk            ││ updates   Paketliste auffrischen                                                         │▕
-  ▸ ▤ Deployment          ││           alle Updates einspielen                                                        │▕
-    ⌖[Leitstelle]         ││           Sicherheitsupdates einspielen                                                  │▕
-  ▸ ⚙ Einstellungen       ││ recipes   einige Rezepte installieren                                                    │▕
-                          ││           einige Rezepte einstellen                                                      │▕
-                          ││                                                                                          │▕
+  ▸ ◉ Übersicht           │ Updates einspielen  Rezept  Einen Dienst neu starten  Zurück                Aktionen  Hilfe 
+  ▸ ◎ Host                │╭─ Berechtigungen ─────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ▣ Sicherheit          ││ Das läuft direkt, ohne Genehmigung auf dem Host. Alles andere wird ein Vorschlag.        │▕
+  ▸ ◈ Backups             ││ services  Dienste neu starten                                                            │▕
+  ▸ ◷ Überwachung         ││ updates   Paketliste auffrischen                                                         │▕
+  ▸ ▦ Software            ││           alle Updates einspielen                                                        │▕
+  ▸ ◌ Netzwerk            ││           Sicherheitsupdates einspielen                                                  │▕
+  ▸ ▤ Deployment          ││ recipes   einige Rezepte installieren                                                    │▕
+    ⌖[Leitstelle]         ││           einige Rezepte einstellen                                                      │▕
+  ▸ ⚙ Einstellungen       ││                                                                                          │▕
                           ││ Schlüssel dieser Leitstelle, den der Admin des Hosts zum Einschalten einer Gruppe unter  │▕
                           ││ Host > Leitstellen > Berechtigungen eingibt:                                             │▕
                           ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                       │▕
@@ -24,7 +22,7 @@
                           ││   Der Host brauchte danach einen Neustart, um die Updates zu nutzen. Nur ein Admin dort  │▕
                           ││   startet ihn neu.                                                                       │▕
                           ││ 10-28 09:03  erledigt: Die Sicherheitsupdates einspielen                                 │▕
-                          ││   Es gab nichts zu tun.                                                                  │▐
+                          ││   Es gab nichts zu tun.                                                                  │▕
                           ││ 10-28 09:02  erledigt: Das Rezept caddy installieren (acme-email=)                       │▐
                           ││   Es braucht 80/tcp, 443/tcp offen auf dem Host. Kein Port wurde geöffnet, das macht ein │▐
                           ││   Admin dort.                                                                            │▐
@@ -42,3 +40,5 @@
                           ││ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                       │▐
                           ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

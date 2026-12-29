@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen     ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Schritt öffnen • Fortschritt verwerfen • Zurück         Aktionen • Hilfe 
+  ◉  │ Schritt öffnen  Fortschritt verwerfen  Menü  Zurück      Aktionen  Hilfe 
   ◎  │  Aus dem Stand 89abcdef des Ziels disk.                                  
   ▣  │                                                                          
  [◈] │  SCHRITT                                     ZUSTAND        ERGEBNIS     
@@ -18,7 +18,7 @@
      │  11  Deploy-Dienste und Quellen                offen                    ▐
      │  12  Stacks mit ihren Daten                    offen                    ▐
      │> 13  Offene Ports der Firewall               ⚠ wartet       bis 12:08 b…▐
-     │  14  SSH-Schlüssel und SSH-Einstellungen       offen                    ▐
-     │  15  Leitstellen                               offen                    ▐
-     │  16  Regelmäßiges Backup einschalten           offen                    ▐
-  »  │  17  Host mit dem Doctor prüfen                offen                    ▕
+     │  14  SSH-Schlüssel und SSH-Einstellungen       offen                    ▕
+  »  │  15  Leitstellen                               offen                    ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:00

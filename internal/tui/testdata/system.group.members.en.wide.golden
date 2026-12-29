@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ toggle • discard                                                             actions • help 
+  ▸ ◉ Overview            │ toggle  discard                                                               actions  help 
   ▾ ◎ Host                │  Members of media                                                                           
         Users             │                                                                                             
        [Groups]           │One confirmation covers all changes. A user whose primary group this is cannot be added or   
         Folders           │removed.                                                                                     
         Proposals         │                                                                                             
-        Changes           │          ╭────────────────────────────────────────────────────────────────────────────────╮ 
-        Log               │●  Add    │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root                  was: none │ 
-        Updates           │          ╰────────────────────────────────────────────────────────────────────────────────╯ 
-        Control stations  │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
-        Services          │●> Remove ║ >[x] cleo                                                            was: none ║ 
-        Profiles          │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ▣ Security            │          Space ticks a user. Several at once are fine.                                      
+        Changes           │●Add                                                                                         
+        Log               │  [x] ada  [x] ben  [ ] daemon  [ ] nobody  [ ] root                              was: none  
+        Updates           │──────────────────────────────────────────────────────────────────────────────────────────── 
+        Control stations  │●Remove                                                                                      
+        Services          │ >[x] cleo                                                                        was: none  
+        Profiles          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ▣ Security            │ Space ticks a user. Several at once are fine.                                               
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Monitoring          │                                                                                             
   ▸ ▦ Software            │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │● 2 unsaved changes                                                     [ discard ]  [ save ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

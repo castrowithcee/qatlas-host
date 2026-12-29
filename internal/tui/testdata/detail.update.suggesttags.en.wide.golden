@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ add • edit • remove • done                                                   actions • help 
+  ▸ ◉ Overview            │ add  edit  remove  done                                                       actions  help 
   ▸ ◎ Host                │  Tag filters                                                                                
   ▸ ▣ Security            │  Only tags that match the pattern are offered as updates of the variable.                   
   ▸ ◈ Backups             │                                                                                             
@@ -34,7 +34,7 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │  Allows tags like 1.4.2: three numbers and nothing else. e takes it over as an entry. It    
   « Collapse              │  counts only once the form is saved.                                                        
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

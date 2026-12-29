@@ -1,17 +1,15 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ install updates • recipe • back • actions • help 
-  ◎  ││ 01234                                         │▕
-  ▣  │╰───────────────────────────────────────────────╯▕
-  ◈  │╭─ Backup keys ─────────────────────────────────╮▕
-  ◷  ││ This host is of an older version and does not │▕
-  ▦  ││ offer to keep its backup keys. After its      │▕
-  ◌  ││ update, remove this station on that host and  │▕
-  ▤  ││ invite it again.                              │▕
- [⌖] │╰───────────────────────────────────────────────╯▕
-  ⚙  │╭─ Permissions ─────────────────────────────────╮▕
-     ││ These run directly, without an approval on    │▕
-     ││ the host. Everything else becomes a proposal. │▕
+  ◉  │ install updates  recipe  back      actions  help 
+  ◎  │╭─ Backup keys ─────────────────────────────────╮▕
+  ▣  ││ This host is of an older version and does not │▕
+  ◈  ││ offer to keep its backup keys. After its      │▕
+  ◷  ││ update, remove this station on that host and  │▕
+  ▦  ││ invite it again.                              │▕
+  ◌  │╰───────────────────────────────────────────────╯▕
+  ▤  │╭─ Permissions ─────────────────────────────────╮▕
+ [⌖] ││ These run directly, without an approval on    │▕
+  ⚙  ││ the host. Everything else becomes a proposal. │▕
      ││ services  restart services                    │▕
      ││                                               │▕
      ││ Key of this station, which the administrator  │▕
@@ -23,8 +21,8 @@
      │╭─ Proposals ───────────────────────────────────╮▕
      ││ Nothing changes on the host until an          │▕
      ││ administrator there applies a proposal.       │▕
-     ││                                               │▐
-     ││ Direct actions:                               │▐
+     ││                                               │▕
+     ││ Direct actions:                               │▕
      ││ 10-28 09:04  running: Restart the service de… │▐
      ││ 10-28 09:03  done: Restart the service demo-… │▐
      ││ 10-28 09:02  failed: Restart the service dem… │▐
@@ -42,3 +40,5 @@
      ││ Why a change failed is shown on that host     │▐
      ││ only.                                         │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ Zustand ─────────────────────────────────────╮▐
@@ -18,7 +18,7 @@
   ║ ⚠ Den Dienst demo-app.service auf                ║│▐
   ║   web.example.org jetzt neu starten?             ║│▐
   ║                                                  ║│▐
-  ║ Es läuft direkt auf web.example.org, ohne        ║│▐
+  ║ Es läuft direkt auf web.example.org, ohne        ║│▕
   ║ Genehmigung dort. Es wird genau einmal gesendet. ║╯▕
   ║ $ sudo qhost control propose restart-service     ║╮▕
   ║   demo-app.service --host=web.example.org        ║│▕
@@ -39,6 +39,6 @@
      ││   4.1                                         │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕
-     ││ Adresse                                 web.… │▕
-     ││ Port                                    22    │▕
-  »  ││ Über qrelay                             -     │▕
+  »  ││ Adresse                                 web.… │▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

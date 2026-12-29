@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ stop • restart • boot off • menu • reload • quit • back                      actions • help 
+  ▸ ◉ Overview            │ stop  restart  boot off  menu  reload  quit  back                             actions  help 
   ▾ ◎ Host                │╭─ demo-web.service ────────────────────────────────────────────────────────────────────────╮
         Users             ││ Description: Demo web server                                                              │
         Groups            ││ State: running (systemd: active, running)                                                 │
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

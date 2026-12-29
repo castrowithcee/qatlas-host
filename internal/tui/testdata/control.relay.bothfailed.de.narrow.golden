@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Gruppe • Weg • Zurück           Aktionen • Hilfe 
+  ◉  │ Gruppe  Weg  Zurück              Aktionen  Hilfe 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ Der Host antwortet nicht.                │
   ◈  ││     Beide Wege sind gescheitert: Es gibt keine │
@@ -28,8 +28,8 @@
      │╭─ Messwerte ───────────────────────────────────╮▐
      ││ Version         -                             │▐
      ││ CPU             -                             │▐
-     ││ Alarme          nicht verfügbar               │▐
-     ││ Letztes Backup  nicht verfügbar               │▐
+     ││ Alarme          nicht verfügbar               │▕
+     ││ Letztes Backup  nicht verfügbar               │▕
      ││ Offene Updates  nicht verfügbar               │▕
      ││                                               │▕
      ││ Der Host hat noch nicht geantwortet, darum    │▕
@@ -39,6 +39,6 @@
      ││ Der Host hat nicht geantwortet, seine Stacks  │▕
      ││ sind daher nicht bekannt.                     │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Kopplung ────────────────────────────────────╮▕
-     ││ Adresse                                 db.e… │▕
-  »  ││ Port                                    2222  │▕
+  »  │╭─ Kopplung ────────────────────────────────────╮▕
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

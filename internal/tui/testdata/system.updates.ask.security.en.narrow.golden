@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Updates                       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Updates                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ • help 
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗s  help 
  [◎] │╭─║ ⚠ Install the security updates listed below?                 ║───────╮
   ▣  ││ ║                                                              ║       │
   ◈  ││ ║ Only these packages are updated, nothing else. This can take ║old    │
@@ -19,6 +19,6 @@
      │  ║                                                              ║        
      │  ║                               > cancel <  [!yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

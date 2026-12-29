@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ install updates • recipe • back • actions • help 
+  ◉  │ install updates  recipe  back      actions  help 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ✗ The proposals of the host cannot be      │
   ◈  ││       read.                                    │
@@ -11,8 +11,6 @@
  [⌖] ││     host, then press R.                        │
   ⚙  ││     [ reload (R) ]                             │
      │╰────────────────────────────────────────────────╯
-     ││ web  running                                  │▕
-     ││   1.2.3, update to 1.3.0, last run: ok 10-28  │▕
      ││   03:05                                       │▕
      ││ blog  rootless:alice  paused                  │▕
      ││ mail  rootless:alice  blocked                 │▕
@@ -26,8 +24,8 @@
      ││ Host key type                   ssh-ed25519   │▕
      ││ ID of this station on the host  office        │▕
      ││ Role                            propose       │▕
-     ││ Paired since                    2026-10-20 0… │▐
-     ││ Group                           -             │▐
+     ││ Paired since                    2026-10-20 0… │▕
+     ││ Group                           -             │▕
      ││ Host key fingerprint                          │▐
      ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▐
      ││ 01234                                         │▐
@@ -42,3 +40,5 @@
      ││ Nothing changes on the host until an          │▐
      ││ administrator there applies a proposal.       │▐
   »  │╰───────────────────────────────────────────────╯▐
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

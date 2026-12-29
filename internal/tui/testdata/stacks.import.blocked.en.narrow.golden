@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ close                             actions • help 
+  ◉  │ close                              actions  help 
   ◎  │  The stack demo-stack cannot be imported yet.   ▐
   ▣  │                                                 ▐
   ◈  │  Nothing was changed. Resolve what stands       ▐
@@ -18,8 +18,8 @@
      │    bababababababababab                          ▐
      │                                                 ▐
      │  What stands against the import (2)             ▐
-     │    A stack of this name exists already on this  ▐
-     │    host.                                        ▐
+     │    A stack of this name exists already on this  ▕
+     │    host.                                        ▕
      │      Detail: a stack named demo-stack exists    ▕
      │      To do: Remove or rename the other stack    ▕
      │      first.                                     ▕
@@ -35,6 +35,6 @@
      │    !! web mounts /var/run/docker.sock, which    ▕
      │    reaches the socket of the container engine   ▕
      │    (full control over this host)                ▕
-     │    ! db mounts the folder /etc/hosts of this    ▕
-     │    host (read-only)                             ▕
-  »  │    ! The setting backup.command runs this       ▕
+  »  │    ! db mounts the folder /etc/hosts of this    ▕
+─────┴──────────────────────────────────────────────────
+                                                        

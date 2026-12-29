@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Port schließen                                                                             
   ▾ ▣ Sicherheit          │                                                                                             
         Bewertung         │Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der Port des           
         SSH               │SSH-Servers wird nie geschlossen.                                                            
         Firewall          │                                                                                             
-         [Regeln und Po…] │                     ╔═════════════════════════════════════════════════════════════════════╗ 
-          Gesperrte Adre… │> Port zum Schließen ║ 8443/tcp: web server of the demo shop                             ▾ ║ 
-        Auffälligkeiten   │                     ╚═════════════════════════════════════════════════════════════════════╝ 
-        Ersteinrichtung   │                     Ports, die die Firewall durchlässt, mit ihrem Grund.                    
+         [Regeln und Po…] │Port zum Schließen                                                                           
+          Gesperrte Adre… │ 8443/tcp: web server of the demo shop                                                    ▾  
+        Auffälligkeiten   │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Ersteinrichtung   │Ports, die die Firewall durchlässt, mit ihrem Grund.                                         
   ▸ ◈ Backups             │                                                                                             
   ▸ ◷ Überwachung         │                                                                                             
   ▸ ▦ Software            │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

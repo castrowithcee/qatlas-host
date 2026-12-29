@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
-  ▸ ◎ Host                │  Zugangsdaten setzen                                                                        
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◷ Überwachung         │  Zugangsdaten      │ Registry-Login                                                     ▾ │ 
-  ▸ ▦ Software            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◌ Netzwerk            │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▾ ▤ Deployment          │  Registry-Host     │ Registry.Example.test:5000                                           │ 
-        Stacks            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-        Änderungen        │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-        Läufe             │  Registry-Benutzer │ alice                                                                │ 
-        Container         │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-        Vorschläge        │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-       [Zugangsdaten]     │> Token             ║ ••••••••••••••••••••••••_                                            ║ 
-        Wartungsfenster   │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-        Benachrichtigung… │                    verborgen: das Registry-Token oder das GitHub-Token                      
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ verwerfen                                                                   Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│  Zugangsdaten setzen                                                                        
+  ▸ ▣ Sicherheit         ▐│                                                                                             
+  ▸ ◈ Backups            ▐│Zugangsdaten                                                                                 
+  ▸ ◷ Überwachung        ▐│ Registry-Login                                                                           ▾  
+  ▸ ▦ Software           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk           ▐│Registry-Host                                                                                
+  ▾ ▤ Deployment         ▐│ Registry.Example.test:5000                                                                  
+        Stacks           ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Änderungen       ▐│Registry-Benutzer                                                                            
+        Läufe            ▐│ alice                                                                                       
+        Container        ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
+        Vorschläge       ▐│Token                                                                                        
+       [Zugangsdaten]    ▐│ ••••••••••••••••••••••••_                                                                   
+        Wartungsfenster  ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Benachrichtigung…▐│verborgen: das Registry-Token oder das GitHub-Token                                          
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

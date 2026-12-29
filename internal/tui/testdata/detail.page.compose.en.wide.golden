@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ update rules • backup • compose • checks • zone • menu • reload • back       actions • help 
+  ▸ ◉ Overview            │ update rules  backup  compose  checks  zone  menu  reload  quit  back         actions  help 
   ▸ ◎ Host                │  Compose files of a stack                                                                   
   ▸ ▣ Security            │                                                                                             
   ▸ ◈ Backups             │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
   ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │         ╭─────────────────────────────────────────────────────────────────────────────────╮ 
-  ▸ ◌ Network             │   Files │ compose.yaml, compose.prod.yaml                                                 │ 
-  ▾ ▤ Deployment          │         ╰─────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │ Files                                                                                       
+  ▸ ◌ Network             │ compose.yaml, compose.prod.yaml                                                             
+  ▾ ▤ Deployment          │──────────────────────────────────────────────────────────────────────────────────────────── 
         Stacks            │                                                                                             
           Overview        │                                                                                             
           Update rules    │                                                                                             
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

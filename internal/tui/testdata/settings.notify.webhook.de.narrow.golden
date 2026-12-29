@@ -1,20 +1,18 @@
-◆ Qatlas Host  v1.2.3   Benachrichtigungen   ⠋ 1 laufend
+◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◉  │ verwerfen                        Aktionen  Hilfe 
   ◎  │  Einstellungen des Kanals                        
   ▣  │                                                  
-  ◈  │                   ╭────────────────────────────╮ 
-  ◷  │  Webhook-URL      │ (eingegeben, verborgen)    │ 
-  ▦  │                   ╰────────────────────────────╯ 
-  ◌  │                   ╔════════════════════════════╗ 
- [▤] │> Signaturschlüsse ║ ••••••••••••••••••••••••_  ║ 
-  ⚙  │  l                ║                            ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   verborgen, signiert jede       
-     │                   Nachricht                      
-     │                   ╭────────────────────────────╮ 
-     │  Logs mitsenden   │ aus                      ▾ │ 
-     │                   ╰────────────────────────────╯ 
+  ◈  │Webhook-URL                                       
+  ◷  │ (eingegeben, verborgen)                          
+  ▦  │───────────────────────────────────────────────── 
+  ◌  │Signaturschlüssel                                 
+ [▤] │ ••••••••••••••••••••••••_                        
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │verborgen, signiert jede Nachricht                
+     │Logs mitsenden                                    
+     │ aus                                           ▾  
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -22,3 +20,5 @@
      │                                                  
      │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

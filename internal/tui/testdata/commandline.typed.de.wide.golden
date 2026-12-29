@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗        ⠋ Lauf web-shop 0:42
-──────────────────────────┬─║ : res_                                                       ║────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ║                                                              ║ils        Aktionen • Hilfe 
-  ▸ ◎ Host               ▐│ ║ > do wiederaufnehmen      Die markierten oder angeha…      g ║AND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│ ║   do stack neu starten    Die Container der markiert… ctrl+r ║─────────────────           
-  ▸ ◈ Backups            ▐│>║   do backup einspielen    Ein Backup des Stacks zum …      o ║oyt   1 Warnung             
-  ▸ ◷ Überwachung        ▐│ ║   do auslastung zeitraum  Den Zeitraum der gezeigten…      W ║n     keine                 
-  ▸ ▦ Software           ▐│ ║   go netzwerk adressen    Die Seite Adressen des Ber…        ║ernt  keine                 
-  ▸ ◌ Netzwerk           ▕│ ║   do tresor               Den Tresor der Host-Zugang…      $ ║back  1 Fehler              
-  ▾ ▤ Deployment         ▕│ ║   do ihres nehmen         Die markierte Konfliktdate…      > ║t     keine                 
-       [Stacks]          ▕│ ║                                                              ║nnt   2 Warnungen           
-        Änderungen       ▕│ ║ enter Öffnen oder bestätigen  esc Zurück                     ║                            
-        Läufe            ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-  « Einklappen            │                                                                                             
+◆ Qatlas Host  v1.2.3       ╔═ Befehle ════════════════════════════════════════════════ × ═╗                            
+──────────────────────────┬─║  res_                                                        ║────────────────────────────
+  ▸ ◉ Übersicht          ▐│ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║Suchen      Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│ ║                                                              ║AND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│ ║ > do wiederaufnehmen      Die markierten oder angeha…      g ║─────────────────           
+  ▸ ◈ Backups            ▐│>║   do stack neu starten    Die Container der markiert… ctrl+r ║oyt   1 Warnung             
+  ▸ ◷ Überwachung        ▕│ ║   do backup einspielen    Ein Backup des Stacks zum …      o ║n     keine                 
+  ▸ ▦ Software           ▕│ ║   do auslastung zeitraum  Den Zeitraum der gezeigten…      W ║ernt  keine                 
+  ▸ ◌ Netzwerk           ▕│ ║   go netzwerk adressen    Die Seite Adressen des Ber…        ║back  1 Fehler              
+  ▾ ▤ Deployment         ▕│ ║   do tresor               Den Tresor der Host-Zugang…      $ ║t     keine                 
+       [Stacks]          ▕│ ║   do ihres nehmen         Die markierte Konfliktdate…      > ║nnt   2 Warnungen           
+  « Einklappen            │ ║                                                              ║                            
+──────────────────────────┴─║ enter Öffnen oder bestätigen  esc Zurück                     ║────────────────────────────
+                            ╚══════════════════════════════════════════════════════════════╝        ⠋ Lauf web-shop 0:42

@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe • Weg • Schlüssel zeigen • Menü • Neu laden • Beenden • Zurück      Aktionen • Hilfe 
-  ▸ ◎ Host                ││ Speicher                 2.0 GiB / 8.0 GiB  25 %                                         │▕
-  ▸ ▣ Sicherheit          ││ Swap                     0 B / 2.0 GiB  0 %                                              │▕
-  ▸ ◈ Backups             ││ Alarme                   2                                                               │▕
-  ▸ ◷ Überwachung         ││ Letztes Backup           2026-10-28 03:05:00 ok                                          │▕
-  ▸ ▦ Software            ││ Offene Updates           7 (2 Sicherheit), Neustart                                      │▕
-  ▸ ◌ Netzwerk            ││ Neustart nötig           ja                                                              │▕
-  ▸ ▤ Deployment          ││ Paketliste aktualisiert  2026-10-28 06:00:00                                             │▕
-    ⌖[Leitstelle]         │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▸ ⚙ Einstellungen       │╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────╮▕
-                          ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▐
-                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          │╭─ Alarme: Speicher voll, letzte 24 h ─────────────────────────────────────────────────────╮▐
+  ▸ ◉ Übersicht           │ Gruppe  Weg  Schlüssel zeigen  Menü  Neu laden  Beenden  Zurück             Aktionen  Hilfe 
+  ▸ ◎ Host                ││ Alarme                   2                                                               │▕
+  ▸ ▣ Sicherheit          ││ Letztes Backup           2026-10-28 03:05:00 ok                                          │▕
+  ▸ ◈ Backups             ││ Offene Updates           7 (2 Sicherheit), Neustart                                      │▕
+  ▸ ◷ Überwachung         ││ Neustart nötig           ja                                                              │▕
+  ▸ ▦ Software            ││ Paketliste aktualisiert  2026-10-28 06:00:00                                             │▕
+  ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  ▸ ▤ Deployment          │╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────╮▕
+    ⌖[Leitstelle]         ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▕
+  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Alarme: Speicher voll, letzte 24 h ─────────────────────────────────────────────────────╮▕
                           ││ 2026-10-28 03:40:00  worker                                                              │▐
                           ││ 2026-10-27 22:15:00  demo (demo-app.service)                                             │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
@@ -42,3 +40,5 @@
                           ││ entfernt ein Admin des Hosts diese Leitstelle unter Host > Leitstellen und lädt sie mit  │▐
                           ││ der Rolle anfragen neu ein, danach koppelst du unter Host > Leitstellen neu.             │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

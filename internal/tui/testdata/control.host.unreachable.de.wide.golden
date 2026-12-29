@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Gruppe • Weg • Schlüssel zeigen • Menü • Neu laden • Beenden • Zurück      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Gruppe  Weg  Schlüssel zeigen  Menü  Neu laden  Beenden  Zurück             Aktionen  Hilfe 
   ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▣ Sicherheit          ││   ▾ ✗ Der Host antwortet nicht.                                                           │
   ▸ ◈ Backups             ││     Der Host-Key, den der Host gezeigt hat, ist nicht der, der beim Koppeln gespeichert   │
@@ -31,14 +31,14 @@
                           ││ Der Host hat nicht geantwortet, seine Stacks sind daher nicht bekannt.                   │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ Adresse                                 db.example.org                                   │▐
-                          ││ Port                                    2222                                             │▐
-                          ││ Über qrelay                             -                                                │▐
+                          ││ Adresse                                 db.example.org                                   │▕
+                          ││ Port                                    2222                                             │▕
+                          ││ Über qrelay                             -                                                │▕
                           ││ Zuletzt genutzter Weg                   -                                                │▕
                           ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
                           ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
                           ││ Rolle                                   lesen                                            │▕
                           ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
-                          ││ Gruppe                                  -                                                │▕
-                          ││ Fingerabdruck des Host-Keys                                                              │▕
-  « Einklappen            ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
+  « Einklappen            ││ Gruppe                                  -                                                │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

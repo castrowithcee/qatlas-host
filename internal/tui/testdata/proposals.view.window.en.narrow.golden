@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve • reject • show content • menu • reload • back    actions • help 
+  ◉  │ approve  reject  show content  menu  reload  quit  back    actions  help 
   ◎  │  maintenance window                                               p-0012 
   ▣  │                                                                          
   ◈  │  why proposed: Quiet hours for the demo team.                            
@@ -19,6 +19,6 @@
      │       - before: "03:00"                                                  
      │       + after:  "02:30"                                                  
      │                                                                          
-     │  ▸ Proposed, full content (3 values)                                     
-     │                                                                          
-  »  │                                                                          
+  »  │  ▸ Proposed, full content (3 values)                                     
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

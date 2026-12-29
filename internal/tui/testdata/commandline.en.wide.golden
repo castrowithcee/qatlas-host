@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3       ╔═ Commands ═══════════════════════════════════════════════ × ═╗         ⠋ Run web-shop 0:42
-──────────────────────────┬─║ : search or run a command…                                   ║────────────────────────────
-  ▸ ◉ Overview           ▐│ ║                                                              ║ • search    actions • help 
-  ▸ ◎ Host               ▐│ ║ > go overview    Open the area Overview                     ▐║E     FINDINGS              
-  ▸ ▣ Security           ▐│ ║   go host        Open the area Host                         ▕║────────────────            
-  ▸ ◈ Backups            ▐│>║   go security    Open the area Security                     ▕║oyed  1 warning             
-  ▸ ◷ Monitoring         ▐│ ║   go backups     Open the area Backups                      ▕║ing   none                  
-  ▸ ▦ Software           ▐│ ║   go monitoring  Open the area Monitoring                   ▕║ved   none                  
-  ▸ ◌ Network            ▕│ ║   go software    Open the area Software                     ▕║back  1 error               
-  ▾ ▤ Deployment         ▕│ ║   go network     Open the area Network                      ▕║ing   none                  
-       [Stacks]          ▕│ ║   go deployment  Open the area Deployment                   ▕║ed    2 warnings            
-        Changes          ▕│ ║                                                              ║                            
-        Runs             ▕│ ║ enter open or confirm  esc back                              ║                            
-  « Collapse              │ ╚══════════════════════════════════════════════════════════════╝                            
+◆ Qatlas Host  v1.2.3       ╔═ Commands ═══════════════════════════════════════════════ × ═╗                            
+──────────────────────────┬─║  _Search…                                                    ║────────────────────────────
+  ▸ ◉ Overview           ▐│ ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║rch  tick     actions  help 
+  ▸ ◎ Host               ▐│ ║                                                              ║E     FINDINGS              
+  ▸ ▣ Security           ▐│ ║ > go overview    Open the area Overview                     ▐║────────────────            
+  ▸ ◈ Backups            ▐│>║   go host        Open the area Host                         ▕║oyed  1 warning             
+  ▸ ◷ Monitoring         ▕│ ║   go security    Open the area Security                     ▕║ing   none                  
+  ▸ ▦ Software           ▕│ ║   go backups     Open the area Backups                      ▕║ved   none                  
+  ▸ ◌ Network            ▕│ ║   go monitoring  Open the area Monitoring                   ▕║back  1 error               
+  ▾ ▤ Deployment         ▕│ ║   go software    Open the area Software                     ▕║ing   none                  
+       [Stacks]          ▕│ ║   go network     Open the area Network                      ▕║ed    2 warnings            
+  « Collapse              │ ║                                                              ║                            
+──────────────────────────┴─║ enter open or confirm  esc back                              ║────────────────────────────
+                            ╚══════════════════════════════════════════════════════════════╝         ⠋ Run web-shop 0:42

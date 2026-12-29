@@ -1,18 +1,16 @@
-◆ Qatlas Host  v1.2.3   Software › Recipes                   ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Software › Recipes                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose • discard                                          actions • help 
+  ◉  │ choose  discard                                            actions  help 
   ◎  │  Settings of Qatlas Argus                                                
   ▣  │                                                                          
   ◈  │Qatlas Argus is set up with these settings. Saving shows what changes and 
   ◷  │the exact commands before anything runs.                                  
  [▦] │                                                                          
-  ◌  │       ╔════════════════════════════════════════════════════════════════╗ 
-  ▤  │> User ║ the administrator who confirms                               ▾ ║ 
-  ⚙  │       ╚════════════════════════════════════════════════════════════════╝ 
-     │       The program goes to ~/.local/bin of this user and runs with the    
-     │       rights of this user, never of root.                                
-     │                                                                          
-     │                                                                          
+  ◌  │User                                                                      
+  ▤  │ the administrator who confirms                                        ▾  
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │The program goes to ~/.local/bin of this user and runs with the rights of 
+     │this user, never of root.                                                 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -22,3 +20,5 @@
      │                                                                          
      │                                                                          
   »  │                                                    [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

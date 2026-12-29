@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                           actions • help 
+  ◉  │                                                            actions  help 
   ◎  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗ p-0030▐
   ▣  │  ║ ⚠ Why proposed: “The update of the demo app broke the        ║       ▐
   ◈  │  ║   login.” Approve proposal p-0030 and set the stack demo     ║       ▐
@@ -17,8 +17,8 @@
      │  ║ !! Restoring discards everything written to the data since   ║       ▐
      │  ║ that update. This cannot be undone.                          ║n r-   ▐
      │  ║                                                              ║       ▐
-     │  ║                  [ Keep data ]  > cancel <  [!Restore data ] ║       ▐
-     │  ╚══════════════════════════════════════════════════════════════╝       ▐
-     │       DB_VERSION: 16.2 -> 16.1                                          ▐
-     │    Afterwards the stack is pinned on these versions: no update and no   ▕
-  »  │    maintenance window moves it on until you release it.                 ▕
+     │  ║                  [ Keep data ]  > cancel <  [!Restore data ] ║       ▕
+     │  ╚══════════════════════════════════════════════════════════════╝       ▕
+  »  │       DB_VERSION: 16.2 -> 16.1                                          ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

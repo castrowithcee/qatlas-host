@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Sicherheit › SSH       ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung
+◆ Qatlas Host  v1.2.3   Sicherheit › SSH                                        
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Portwechsel bestätigen • Zone • Menü • Neu laden        Aktionen • Hilfe 
+  ◉  │ Portwechsel bestätigen  Zone  Menü  Neu laden  Beenden   Aktionen  Hilfe 
   ◎  │╭───────────────────────────────────────────────────────────────────────╮▐
 >[▣] ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine             │▐
   ◈  ││       Bestätigung.                                                    │▐
@@ -11,14 +11,14 @@
   ⚙  ││     von selbst zurück, und SSH behält den alten Port.                 │▐
      ││     Kommt diese Anmeldung nicht durch, sperrt womöglich eine Firewall │▐
      ││     deines Anbieters den Port. Gib ihn auch dort frei. Qatlas Host    │▐
-     ││     führt die Firewall dieses Hosts nicht, gib den Port darum auch    │▐
-     ││     dort selbst frei.                                                 │▐
-     ││     [ Portwechsel bestätigen╭─────────────────────────────────────────╮▐
-     │╰─────────────────────────────│ ⚠ Warnung: Eine Änderung an diesem Host │▐
-     │╭─ SSH ───────────────────────│   wird um 10-30 15:07 zurückgenommen,   │▐
-     ││ Anmeldung mit Passwort: no  │   wenn du sie nicht in einer neuen SSH- │▐
-     ││ Anmeldung mit getippter Antw│   Anmeldung bestätigst (nicht in tmux   │▕
-     ││ Anmeldung als root: no      │   oder screen). Öffne die Übersicht im  │▕
-     ││ Anmeldung mit Schlüssel: yes│   Menü (m), um sie zu sehen.            │▕
-     │╰─────────────────────────────│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-  »  │                              ╰─────────────────────────────────────────╯▕
+     ││     führt die Firewall diese╭─────────────────────────────────────────╮▐
+     ││     dort selbst frei.       │ ⚠ Warnung: Eine Änderung an diesem Host │▐
+     ││     [ Portwechsel bestätigen│   wird um 10-30 15:07 zurückgenommen,   │▐
+     │╰─────────────────────────────│   wenn du sie nicht in einer neuen SSH- │▕
+     │╭─ SSH ───────────────────────│   Anmeldung bestätigst (nicht in tmux   │▕
+     ││ Anmeldung mit Passwort: no  │   oder screen). Öffne die Übersicht im  │▕
+     ││ Anmeldung mit getippter Antw│   Menü (m), um sie zu sehen.            │▕
+     ││ Anmeldung als root: no      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  »  ││ Anmeldung mit Schlüssel: yes╰─────────────────────────────────────────╯▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                               ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung

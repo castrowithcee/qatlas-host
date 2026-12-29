@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ mit Remote • abbrechen • ja, ausführen                                     Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ mit Remote  abbrechen  ja, ausführen                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                        ▐
   ▸ ▣ Sicherheit          │                                                                                            ▐
   ▸ ◈ Backups             │  Ja prüft den Ordner noch einmal und nimmt die unten aufgeführten Änderungen nur vor, wenn ▐
@@ -32,9 +32,9 @@
                           │      .env                                                                                  ▐
                           │      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der      ▐
                           │      Engine system                                                                         ▐
-                          │                                                                                            ▐
-                          │  Änderungen nach Ja                                                                        ▐
-                          │    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien▐
-                          │    als qhost angelegt. Es wird als lokaler Stack-Ordner übernommen.                        ▕
-                          │    Eine .gitignore wird mit den 2 ausgelassenen Pfaden in einem von Qatlas Host markierten ▕
-  « Einklappen            │    Block angelegt, und der erste Commit enthält sie. Keine andere Datei im Ordner wird     ▕
+                          │                                                                                            ▕
+                          │  Änderungen nach Ja                                                                        ▕
+                          │    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien▕
+  « Einklappen            │    als qhost angelegt. Es wird als lokaler Stack-Ordner übernommen.                        ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

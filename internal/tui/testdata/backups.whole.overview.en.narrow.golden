@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Restore a host                                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ open step • discard progress • menu • reload • back       actions • help 
+  ◉  │ open step  discard progress  menu  reload  quit  back      actions  help 
   ◎  │  From the snapshot 89abcdef of the target disk.                          
   ▣  │                                                                          
  [◈] │  STEP                                        STATE       RESULT          
@@ -18,7 +18,7 @@
      │  11  Deploy services and sources               open                     ▐
      │  12  Stacks with their data                    open                     ▐
      │> 13  Open ports of the firewall              ⚠ waits     confirm it unt…▐
-     │  14  SSH keys and settings of the server       open                     ▐
-     │  15  Control stations                          open                     ▐
-     │  16  Switch the regular backup on              open                     ▐
-  »  │  17  Check the host with doctor                open                     ▕
+     │  14  SSH keys and settings of the server       open                     ▕
+  »  │  15  Control stations                          open                     ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:00

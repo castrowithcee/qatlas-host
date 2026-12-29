@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ close • show log                                          actions • help 
+  ◉  │ close  show log                                            actions  help 
   ◎  │  deploy finished: 1 ok, 0 failed                                         
   ▣  │                                                                          
   ◈  │  demo-stack  ok                                                          
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                             ⠋ Run web-shop 0:42  ● Deploy demo-stack: succeeded

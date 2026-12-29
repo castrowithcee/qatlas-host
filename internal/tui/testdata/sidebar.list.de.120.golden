@@ -1,6 +1,6 @@
-◆ Qatlas Host                                                                                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ hinzufügen • entfernen • Zone • Menü • Neu laden • Beenden                 Aktionen • Hilfe 
+  ▸ ◉ Übersicht          ▐│ hinzufügen  entfernen  Zone  Menü  Neu laden  Beenden                       Aktionen  Hilfe 
 > ▾ ◎ Host               ▐│  Keine Zugangsdaten gespeichert, darum werden Registries und GitHub ohne Anmeldung          
         Benutzer         ▐│  abgefragt. n legt eine an.                                                                 
         Gruppen          ▐│                                                                                             
@@ -12,13 +12,13 @@
         Leitstellen      ▐│                                                                                             
         Dienste          ▐│                                                                                             
         Profile          ▐│                                                                                             
-  ▸ ▣ Sicherheit         ▐│                                                                                             
-  ▸ ◈ Backups            ▐│                                                                                             
-  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▣ Sicherheit         ▕│                                                                                             
+  ▸ ◈ Backups            ▕│                                                                                             
+  ▸ ◷ Überwachung        ▕│                                                                                             
   ▸ ▦ Software           ▕│                                                                                             
   ▸ ◌ Netzwerk           ▕│                                                                                             
   ▾ ▤ Deployment         ▕│                                                                                             
         Stacks           ▕│                                                                                             
-        Änderungen       ▕│                                                                                             
-        Läufe            ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

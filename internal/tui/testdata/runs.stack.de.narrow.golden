@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Läufe       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Läufe              
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Zurück                          Aktionen • Hilfe 
+  ◉  │ zurück auf Stand davor  Zurück   Aktionen  Hilfe 
   ◎  │  Nur Läufe von demo-stack. f zeigt alle Stacks.  
   ▣  │  STACK       START        ERGEBNIS               
   ◈  │  ───────────────────────────────────────         
@@ -9,6 +9,6 @@
   ◌  │                                                  
  [▤] │                                                  
   ⚙  │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

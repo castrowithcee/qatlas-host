@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                 Aktionen • Hilfe 
+  ◉  │                                  Aktionen  Hilfe 
   ◎  │  Adresse des zu klonenden Repositorys            
   ▣  │                                                  
-  ◈  │          ╔═════════════════════════════════════╗ 
-  ◷  │> SSH-URL ║ ://git.example.test/ops/stacks.git_ ║ 
-  ▦  │          ╚═════════════════════════════════════╝ 
-  ◌  │          user@host:pfad oder                     
- [▤] │          ssh://[user@]host[:port]/pfad           
+  ◈  │SSH-URL                                           
+  ◷  │ ssh://git.example.test/ops/stacks.git_           
+  ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ◌  │user@host:pfad oder ssh://[user@]host[:port]/pfad 
+ [▤] │                                                  
   ⚙  │                                                  
      │                                                  
      │                                                  
@@ -35,6 +35,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ group • way • show keys • back    actions • help 
+  ◉  │ group  way  show keys  back        actions  help 
   ◎  │  web.example.org                                ▐
   ▣  │                                                 ▐
   ◈  │╭─ State ───────────────────────────────────────╮▐
@@ -41,9 +41,9 @@
      ││ The list is incomplete: a deploy service of   │▐
      ││ the host did not answer or could not be read  │▐
      ││ completely.                                   │▐
-     ││                                               │▐
-     ││ The list is cut: the host has more stacks     │▐
-     ││ than it reports.                              │▐
+     ││                                               │▕
+     ││ The list is cut: the host has more stacks     │▕
+     ││ than it reports.                              │▕
      ││                                               │▕
      ││ This station has the role read and only sees  │▕
      ││ the stacks. Proposing a change needs the role │▕
@@ -55,6 +55,6 @@
      ││ Over qrelay                     -             │▕
      ││ Way used last                   -             │▕
      ││ Host key type                   ssh-ed25519   │▕
-     ││ ID of this station on the host  office        │▕
-     ││ Role                            read          │▕
-  »  ││ Paired since                    2026-10-20 0… │▕
+  »  ││ ID of this station on the host  office        │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

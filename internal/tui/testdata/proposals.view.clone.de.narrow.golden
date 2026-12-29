@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◉  │ freigeben  ablehnen  Menü  Neu laden  Beenden  Zurück    Aktionen  Hilfe 
   ◎  │  Stack-Ordner                                                     p-0004▐
   ▣  │                                                                         ▐
   ◈  │  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy▐
@@ -13,12 +13,12 @@
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
      │    Pfad: /srv/new-example                                               ▐
-     │    Adresse: ssh://git.example.test/demo/stacks.git                      ▐
-     │                                                                         ▐
+     │    Adresse: ssh://git.example.test/demo/stacks.git                      ▕
+     │                                                                         ▕
      │  Wirkung bei Anwendung jetzt                                            ▕
      │                                                                         ▕
      │    Ordner: /srv/new-example                                             ▕
      │    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon   ▕
-     │    eines Repositorys)                                                   ▕
-     │    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv             ▕
-  »  │    Eigentümer: root, Gruppe: root, Modus: 0755                          ▕
+  »  │    eines Repositorys)                                                   ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

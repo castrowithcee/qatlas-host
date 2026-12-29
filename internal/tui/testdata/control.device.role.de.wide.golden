@@ -1,31 +1,29 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Rolle des neuen Geräts                                                                     
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │Vergleiche Namen und Schlüssel mit dem, was das neue Gerät selbst zeigt. Als Nächstes fragt  
   ▸ ◷ Überwachung         │diese Leitstelle ihre Hosts, wie das Gerät dort steht, dafür kann sudo dein Passwort         
   ▸ ▦ Software            │verlangen. Vorgeschlagen wird erst, wenn du bestätigst.                                      
   ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                      ╭────────────────────────────────────────────────────────────────────╮ 
-    ⌖[Leitstelle]         │  Neues Gerät         │ laptop                                                             │ 
-  ▸ ⚙ Einstellungen       │                      ╰────────────────────────────────────────────────────────────────────╯ 
-                          │                      ╭────────────────────────────────────────────────────────────────────╮ 
-                          │  Sein Schlüssel      │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                 │ 
-                          │                      ╰────────────────────────────────────────────────────────────────────╯ 
-                          │                      ╔════════════════════════════════════════════════════════════════════╗ 
-                          │> Rolle auf den Hosts ║ bitte wählen                                                     ▾ ║ 
-                          │                      ╚════════════════════════════════════════════════════════════════════╝ 
-                          │                      Lesen sieht nur an. Anfragen sendet auch Vorschläge, und nie mehr, als 
-                          │                      diese Leitstelle darf.                                                 
-                          │                      ╭────────────────────────────────────────────────────────────────────╮ 
-                          │  Hosts               │ alle Hosts                                                       ▾ │ 
-                          │                      ╰────────────────────────────────────────────────────────────────────╯ 
-                          │                      ╭────────────────────────────────────────────────────────────────────╮ 
-                          │  Grund (optional)    │ leer                                                               │ 
-                          │                      ╰────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ▤ Deployment          │Neues Gerät                                                                                  
+    ⌖[Leitstelle]         │ laptop                                                                                      
+  ▸ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Sein Schlüssel                                                                               
+                          │ SHA256:doxiASlJnKSD9j+JpVoWpfEFHjUrsF9ZYr+cir4FYjo                                          
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Rolle auf den Hosts                                                                          
+                          │ bitte wählen                                                                             ▾  
+                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │Lesen sieht nur an. Anfragen sendet auch Vorschläge, und nie mehr, als diese Leitstelle      
+                          │darf.                                                                                        
+                          │Hosts                                                                                        
+                          │ alle Hosts                                                                               ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Grund (optional)                                                                             
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -48,3 +46,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

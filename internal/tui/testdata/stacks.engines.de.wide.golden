@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ deploy  update  pause  Registries prüfen  Alle prüfen  Details  Suchen      Aktionen  Hilfe 
   ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
   ▸ ▣ Sicherheit          │║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  BEFUNDE          ║
   ▸ ◈ Backups             │║           ──────────────────────────────────────────────────────────────────────────────  ║
@@ -21,6 +21,6 @@
         Limits            │                                                                                             
   ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                                        

@@ -1,6 +1,6 @@
-◆ Qatlas╔═ Host ═══════════════════════════════════════════════════ × ═╗hop 0:42
+◆ Qatlas╔═ Host ═══════════════════════════════════════════════════ × ═╗        
 ─────┬──║ Key replaced                                                 ║────────
-  ◉  │  ║                                                              ║ • help 
+  ◉  │  ║                                                              ║s  help 
  [◎] │  ║ The new key is on 1 of 3 coupled hosts.                     ▐║        
   ▣  │  ║                                                             ▐║─────── 
   ◈  │> ║ 2 hosts still accept only the older key, which this host    ▐║9:30:00 
@@ -19,6 +19,6 @@
      │  ║                                                             ▐║        
      │  ║ If the key is lost or may be in other hands, replacing it   ▕║        
      │  ║ does not help, because whoever holds the old key could      ▕║        
-     │  ║                                                              ║        
-     │  ║                                                    > close < ║        
-  »  │  ╚══════════════════════════════════════════════════════════════╝        
+  »  │  ║                                                              ║        
+─────┴──║                                                    > close < ║────────
+        ╚══════════════════════════════════════════════════════════════╝hop 0:42

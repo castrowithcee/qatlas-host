@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                    actions  help 
   ◎  │  Add device                                      
   ▣  │                                                  
   ◈  │A new control station, on a server or on your own 
@@ -9,15 +9,13 @@
   ◌  │and each host decides itself whether it lets it   
   ▤  │in.                                               
  [⌖] │                                                  
-  ⚙  │                   ╔════════════════════════════╗ 
-     │> This control     ║ is coupled: propose a n… ▾ ║ 
-     │  station          ║                            ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   First the new device makes its 
-     │                   text, then the coupled control 
-     │                   station makes the list of the  
-     │                   hosts from it, then the new    
-     │                   device takes that list.        
+  ⚙  │This control station                              
+     │ is coupled: propose a new device              ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │First the new device makes its text, then the     
+     │coupled control station makes the list of the     
+     │hosts from it, then the new device takes that     
+     │list.                                             
      │                                                  
      │                                                  
      │                                                  
@@ -48,3 +46,5 @@
      │                                                  
      │                                                  
   »  │                            [ discard ]  [ save ] 
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

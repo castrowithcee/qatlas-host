@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                             ⠋ Run web-shop 3:00:00
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ save log • search • follow • period • wrap lines • timestamps • back         actions • help 
-  ▸ ◎ Host               ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
-  ▸ ▣ Security           ▐│  step check                                                                                 
-  ▸ ◈ Backups            ▐│  info compose file is valid                                                                 
-  ▸ ◷ Monitoring         ▐│  step backup                                                                                
-  ▸ ▦ Software           ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                            
-  ▸ ◌ Network            ▕│  step deploy                                     ╭────────────────────────────────────────╮ 
-  ▾ ▤ Deployment         ▕│  info pull example/app:1.4.2                     │ ✓ Log saved to /home/demo/qhost/qhost- │ 
-        Stacks           ▕│  info up -d finished                             │   run-20261030T140200Z-0000000c-       │ 
-        Changes          ▕│  step verify                                     │   20261030-180000.log                  │ 
-       [Runs]            ▕│  info all services healthy                       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  ▸ ▣ Security           ▕│ save log  search  follow  period  wrap lines  timestamps  menu  reload  back  actions  help 
+  ▸ ◈ Backups            ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
+  ▸ ◷ Monitoring         ▐│  step backup                                                                               ▕
+  ▸ ▦ Software           ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                           ▕
+  ▸ ◌ Network            ▐│  step deploy                                     ╭────────────────────────────────────────╮▐
+  ▾ ▤ Deployment         ▕│  info pull example/app:1.4.2                     │ ✓ Log saved to /home/demo/qhost/qhost- │▐
+        Stacks           ▕│  info up -d finished                             │   run-20261030T140200Z-0000000c-       │▐
+        Changes          ▕│  step verify                                     │   20261030-180000.log                  │▐
+       [Runs]            ▕│  info all services healthy                       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▐
   « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap╰────────────────────────────────────────╯9
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                  ⠋ Run web-shop 3:00:00

@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
   ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
   ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                           ╭───────────────────────────────────────────────────────────────╮▐
-  ▸ ◌ Netzwerk            │   Modus                   │ automatisch                                                 ▾ │▐
-  ▾ ▤ Deployment          │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Stacks            │                           ╭───────────────────────────────────────────────────────────────╮▐
-          Übersicht       │   Obergrenze              │ patch                                                       ▾ │▐
-         [Update-Regeln]  │                           ╰───────────────────────────────────────────────────────────────╯▐
-          Backup          │                           ╭───────────────────────────────────────────────────────────────╮▐
-          Compose         │   Major-Sprung            │ direct                                                      ▾ │▐
-          Prüfung         │                           ╰───────────────────────────────────────────────────────────────╯▐
-        Änderungen        │                           ╔═══════════════════════════════════════════════════════════════╗▐
-        Läufe             │●> Beobachtung (Minuten)   ║ 9999_                                              vorher: 15 ║▐
-        Container         │                           ╚═══════════════════════════════════════════════════════════════╝▐
-        Vorschläge        │                           ein Ausfall in dieser Zeit nach einem Update setzt es zurück.    ▐
-        Zugangsdaten      │                           Decke Migrationen nach Major-Updates ab, denn ein Healthcheck,   ▐
-        Wartungsfenster   │                           der während der Migration schon grün ist, erkennt deren Fehler   ▐
-        Benachrichtigung… │                           nicht (siehe check.http). 0 ist aus, höchstens 1440              ▐
-        Webhooks          │                           [!] Die Beobachtungszeit ist eine ganze Zahl von Minuten von 0   ▐
-        Backups           │                           bis 1440. Korrigiere das Feld.                                   ▐
-        Limits            │                           ╭───────────────────────────────────────────────────────────────╮▐
-  ▸ ⚙ Einstellungen       │   Höchstdauer eines Laufs │ 30m                                                           │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▐
-                          │   Auslöser                │ Wartungsfenster                                             ▾ │▐
-                          │                           ╰───────────────────────────────────────────────────────────────╯▐
-                          │                           ╭───────────────────────────────────────────────────────────────╮▕
-                          │   Abstand (Sekunden)      │ 60                                                            │▕
-                          │                           ╰───────────────────────────────────────────────────────────────╯▕
-                          │                           ╭───────────────────────────────────────────────────────────────╮▕
-                          │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                    │▕
-                          │                           ╰───────────────────────────────────────────────────────────────╯▕
-                          │                                                                                            ▕
+  ▸ ▦ Software            │ Modus                                                                                      ▐
+  ▸ ◌ Netzwerk            │ automatisch                                                                              ▾ ▐
+  ▾ ▤ Deployment          │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Stacks            │ Obergrenze                                                                                 ▐
+          Übersicht       │ patch                                                                                    ▾ ▐
+         [Update-Regeln]  │────────────────────────────────────────────────────────────────────────────────────────────▐
+          Backup          │ Major-Sprung                                                                               ▐
+          Compose         │ direct                                                                                   ▾ ▐
+          Prüfung         │────────────────────────────────────────────────────────────────────────────────────────────▐
+        Änderungen        │●Beobachtung (Minuten)                                                                      ▐
+        Läufe             │ 9999_                                                                           vorher: 15 ▐
+        Container         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+        Vorschläge        │ ein Ausfall in dieser Zeit nach einem Update setzt es zurück. Decke Migrationen nach Major-▐
+        Zugangsdaten      │ Updates ab, denn ein Healthcheck, der während der Migration schon grün ist, erkennt deren  ▐
+        Wartungsfenster   │ Fehler nicht (siehe check.http). 0 ist aus, höchstens 1440                                 ▐
+        Benachrichtigung… │ [!] Die Beobachtungszeit ist eine ganze Zahl von Minuten von 0 bis 1440. Korrigiere das    ▐
+        Webhooks          │ Feld.                                                                                      ▐
+        Backups           │ Höchstdauer eines Laufs                                                                    ▐
+        Limits            │ 30m                                                                                        ▐
+  ▸ ⚙ Einstellungen       │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Auslöser                                                                                   ▐
+                          │ Wartungsfenster                                                                          ▾ ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Abstand (Sekunden)                                                                         ▕
+                          │ 60                                                                                         ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Tag-Filter                                                                                 ▕
+                          │ APP_VERSION → ^1\.[0-9.]+$                                                                 ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

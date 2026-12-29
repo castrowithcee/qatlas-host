@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
-  ▸ ◎ Host                │          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▣ Sicherheit          │          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◈ Backups             │  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
-  ▸ ◷ Überwachung         │>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-  ▸ ▦ Software            │      [ ] mail-relay               3.1          aktuell        offen     keine               
-  ▸ ◌ Netzwerk            │      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-  ▾ ▤ Deployment          │      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-       [Stacks]           │      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Änderungen        │      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
-        Läufe             │                                                                                             
-        Container         │                                                                                             
-        Vorschläge        │                                                                                             
-        Zugangsdaten      │                                                                                             
-        Wartungsfenster   │                                                                                             
-        Benachrichtigung… │                                                                                             
-        Webhooks          │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│ deploy  update  pause  Registries prüfen  Alle prüfen  Details  Suchen      Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▣ Sicherheit         ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  abgerufen 2026-10-… 
+  ▸ ◷ Überwachung        ▐│>     [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▸ ▦ Software           ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+  ▸ ◌ Netzwerk           ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+  ▾ ▤ Deployment         ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+       [Stacks]          ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Änderungen       ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
+        Läufe            ▐│                                                                                             
+        Container        ▐│                                                                                             
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▐│                                                                                             
+        Benachrichtigung…▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

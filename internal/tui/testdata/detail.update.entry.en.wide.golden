@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◉ Overview            │ choose  discard                                                               actions  help 
   ▸ ◎ Host                │  Tag filters                                                                                
   ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Monitoring          │ > Variable ║ APP_VERSION                                                                ▾ ║ 
-  ▸ ▦ Software            │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Network             │            an image version variable of the stack                                           
-  ▾ ▤ Deployment          │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-        Stacks            │   Pattern  │ ^1\.[0-9.]+$                                                                 │ 
-          Overview        │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
-         [Update rules]   │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
-          Backup          │   Template │ choose to fill the pattern                                                 ▾ │ 
-          Compose         │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │ Variable                                                                                    
+  ▸ ◷ Monitoring          │ APP_VERSION                                                                              ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Network             │ an image version variable of the stack                                                      
+  ▾ ▤ Deployment          │ Pattern                                                                                     
+        Stacks            │ ^1\.[0-9.]+$                                                                                
+          Overview        │──────────────────────────────────────────────────────────────────────────────────────────── 
+         [Update rules]   │ Template                                                                                    
+          Backup          │ choose to fill the pattern                                                               ▾  
+          Compose         │──────────────────────────────────────────────────────────────────────────────────────────── 
           Check           │                                                                                             
         Changes           │                                                                                             
         Runs              │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
                           │                                                                      [ discard ]  [ apply ] 
                           │                                                                                             
   « Collapse              │  Looking up the tags…                                                                       
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

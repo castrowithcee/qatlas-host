@@ -151,7 +151,7 @@ func TestFilterTakesLettersAsText(t *testing.T) {
 		t.Fatalf("selected %q", id)
 	}
 	screen := m.render()
-	if strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "/ wik") {
+	if strings.Contains(screen, "demo-stack") || !strings.Contains(screen, "│ wik") {
 		t.Fatalf("filtered screen:\n%s", screen)
 	}
 	press(m, "esc")

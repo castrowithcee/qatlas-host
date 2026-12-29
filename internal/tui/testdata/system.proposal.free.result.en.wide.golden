@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ close                                                                        actions • help 
+  ▸ ◉ Overview            │ close                                                                         actions  help 
   ▾ ◎ Host                │  Proposal h-0005: command 2 of 3 did not succeed, 1 did not run.                            
         Users             │                                                                                             
         Groups            │  Nothing was undone and the commands after the failed one did not run. Journal entry        
@@ -35,6 +35,6 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

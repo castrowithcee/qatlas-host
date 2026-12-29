@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◉  │ approve  reject  menu  reload  quit  back                  actions  help 
   ◎  │  data directories                                                 p-0021▐
   ▣  │                                                                         ▐
   ◈  │  from       ana (1001)                                                  ▐
@@ -17,8 +17,8 @@
      │  Effect if applied now                                                  ▐
      │    Stack demo: these directories are missing and are created below its  ▐
      │    folder, with owner 999:999 and mode 0750:                            ▐
-     │      data/db  container user 999:999, host owner 999:999                ▐
-     │      logs  owner 999:999                                                ▐
-     │    No existing directory is changed and nothing outside the stack folder▐
-     │    is touched. Then a run of the stack starts at the commit of the      ▐
-  »  │    working copy. A deployed stack with backup rules is stopped for its  ▕
+     │      data/db  container user 999:999, host owner 999:999                ▕
+     │      logs  owner 999:999                                                ▕
+  »  │    No existing directory is changed and nothing outside the stack folder▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                                                

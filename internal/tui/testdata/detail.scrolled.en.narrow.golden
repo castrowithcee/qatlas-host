@@ -1,16 +1,16 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • update • back               actions • help 
-  ◎  ││ creates them.                                 │▕
-  ▣  │╰───────────────────────────────────────────────╯▕
-  ◈  │╭─ Changelog ───────────────────────────────────╮▐
-  ◷  ││ APP_VERSION  1.4.2 -> 1.5.0                   │▐
-  ▦  ││   source example/app                          │▕
-  ◌  ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
- [▤] ││     Adds a dark theme.                        │▕
-  ⚙  ││                                               │▕
-     ││     - faster start                            │▕
-     ││     - fixes the upload limit                  │▕
-     ││   ▸ 1.4.3  2026-10-20                         │▕
-     ││   more at                                     │▕
-  »  ││   https://example.invalid/app/releases        │▕
+  ◉  │ log  update  back                  actions  help 
+  ◎  │╭─ Containers ──────────────────────────────────╮▕
+  ▣  ││ No containers of this stack. Deploying it     │▐
+  ◈  ││ creates them.                                 │▐
+  ◷  │╰───────────────────────────────────────────────╯▕
+  ▦  │╭─ Changelog ───────────────────────────────────╮▕
+  ◌  ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
+ [▤] ││   source example/app                          │▕
+  ⚙  ││   ▾ 1.5.0  Spring release  2026-10-29         │▕
+     ││     Adds a dark theme.                        │▕
+     ││                                               │▕
+  »  ││     - faster start                            │▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   First setup       ⠋ Run web-shop
+◆ Qatlas Host  v1.2.3   Security › First setup          
 ─────┬──────────────────────────────────────────────────
-  ◉  │ turn on firewall • skip • back    actions • help 
+  ◉  │ turn on firewall  skip  back       actions  help 
   ◎  │╭─ First setup ─────────────────────────────────╮ 
  [▣] ││ Administrator with SSH key: demo-admin        │ 
   ◈  ││ Login with the key tested: done               │ 
@@ -27,6 +27,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

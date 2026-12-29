@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │                                                                             Aktionen  Hilfe 
   ▸ ◎ Host                │  Prüfung eines Stacks                                                                       
   ▸ ▣ Sicherheit          │                                                                                             
   ▸ ◈ Backups             │  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben           
   ▸ ◷ Überwachung         │  unverändert.                                                                               
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                  ╔════════════════════════════════════════════════════════╗▐
-  ▾ ▤ Deployment          │●> Container-Prüfung              ║ aus                                      ▾  vorher: an ║▐
-        Stacks            │                                  ╚════════════════════════════════════════════════════════╝▐
-          Übersicht       │                                  An: der Stack gilt nur als gesund, solange alle seine     ▐
-          Update-Regeln   │                                  Container laufen.                                         ▐
-          Backup          │                                  ╭────────────────────────────────────────────────────────╮▐
-          Compose         │   HTTP-Prüfung                   │ an                                                   ▾ │▐
-         [Prüfung]        │ ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗──────────────────────────╯▐
-        Änderungen        │ ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║──────────────────────────╮▐
-        Läufe             │ ║                                                              ║                          │▐
-        Container         │ ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║──────────────────────────╯▐
-        Vorschläge        │ ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║──────────────────────────╮▐
-        Zugangsdaten      │ ║ Vergleich bei der nächsten Übernahme.                        ║                          │▐
-        Wartungsfenster   │ ║ check.containers: true -> false                              ║──────────────────────────╯▐
-        Benachrichtigung… │ ║                                                              ║──────────────────────────╮▐
-        Webhooks          │ ║                             > abbrechen <  [ ja, ausführen ] ║                          │▐
-        Backups           │ ╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▐
-        Limits            │                                  ╭────────────────────────────────────────────────────────╮▐
-  ▸ ⚙ Einstellungen       │   Pfad                           │ /                                                      │▐
-                          │                                  ╰────────────────────────────────────────────────────────╯▐
-                          │                                  ╭────────────────────────────────────────────────────────╮▐
-                          │   Schema                         │ http                                                 ▾ │▐
-                          │                                  ╰────────────────────────────────────────────────────────╯▕
-                          │                                  ╭────────────────────────────────────────────────────────╮▕
-                          │   Erwarteter Status              │ 200                                                    │▕
-                          │                                  ╰────────────────────────────────────────────────────────╯▕
-                          │                                  ╭────────────────────────────────────────────────────────╮▕
-                          │   Bereit innerhalb               │ 5m                                                     │▕
-                          │                                  ╰────────────────────────────────────────────────────────╯▕
-                          │                                                                                            ▕
+  ▸ ◌ Netzwerk            │●Container-Prüfung                                                                          ▐
+  ▾ ▤ Deployment          │ aus                                                                          ▾  vorher: an ▐
+        Stacks            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+          Übersicht       │ An: der Stack gilt nur als gesund, solange alle seine Container laufen.                    ▐
+          Update-Regeln   │ HTTP-Prüfung                                                                               ▐
+          Backup          │ an                                                                                       ▾ ▐
+          Compose         │────────────────────────────────────────────────────────────────────────────────────────────▐
+         [Prüfung]        │ ╔═ Prüfung eines Stacks ═══════════════════════════════════ × ═╗                           ▐
+        Änderungen        │ ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║                           ▐
+        Läufe             │─║                                                              ║───────────────────────────▐
+        Container         │ ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║                           ▐
+        Vorschläge        │ ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║                           ▐
+        Zugangsdaten      │─║ Vergleich bei der nächsten Übernahme.                        ║───────────────────────────▐
+        Wartungsfenster   │ ║ check.containers: true -> false                              ║                           ▐
+        Benachrichtigung… │ ║                                                              ║                           ▐
+        Webhooks          │─║                             > abbrechen <  [ ja, ausführen ] ║───────────────────────────▐
+        Backups           │ ╚══════════════════════════════════════════════════════════════╝                           ▐
+        Limits            │ /                                                                                          ▐
+  ▸ ⚙ Einstellungen       │────────────────────────────────────────────────────────────────────────────────────────────▐
+                          │ Schema                                                                                     ▐
+                          │ http                                                                                     ▾ ▐
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Erwarteter Status                                                                          ▕
+                          │ 200                                                                                        ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+                          │ Bereit innerhalb                                                                           ▕
+                          │ 5m                                                                                         ▕
+                          │────────────────────────────────────────────────────────────────────────────────────────────▕
                           │                                                                                             
   « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

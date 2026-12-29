@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ cancel • yes, do it                                       actions • help 
+  ◉  │ cancel  yes, do it                                         actions  help 
   ◎  │  ⚠ Why proposed: “The new major version fixes the export we need.”      ▐
   ▣  │    Approve proposal p-0030 and update the stack demo-stack to this      ▐
   ◈  │    version?                                                             ▐
@@ -16,9 +16,9 @@
      │    would not take it on their own.                                      ▐
      │    !! Qatlas Host does not detect changes in how the app is built or    ▐
      │    configured, such as new settings, renamed volumes or a changed       ▐
-     │    database. Read the release notes before you approve.                 ▐
-     │    Steps: the new version is pulled, the stack is stopped and backed up ▐
-     │    if it has backup rules, the change of the .env file is committed and ▐
-     │    pushed, then the stack is started and checked. A step that fails is  ▕
-     │    rolled back.                                                         ▕
-  »  │    release notes: https://example.invalid/app/releases                  ▕
+     │    database. Read the release notes before you approve.                 ▕
+     │    Steps: the new version is pulled, the stack is stopped and backed up ▕
+     │    if it has backup rules, the change of the .env file is committed and ▕
+  »  │    pushed, then the stack is started and checked. A step that fails is  ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

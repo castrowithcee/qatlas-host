@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup        ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup                            
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Backup eines Stacks                                                     
   ▣  │                                                                          
   ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
   ◷  │  ╔═ Backup eines Stacks ════════════════════════════════════ × ═╗        
   ▦  │  ║ ⚠ Das Backup des Stacks demo-stack speichern?                ║        
-  ◌  │  ║                                                              ║──────╮▕
- [▤] │  ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║      │▕
-  ⚙  │  ║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║──────╯▕
-     │  ║ beim nächsten Update, die Einstellung für eine andere        ║──────╮▕
-     │  ║ Datenbank beim nächsten regelmäßigen Backup.                 ║    ▾ │▕
-     │  ║ backup.retention.keep: 3 -> 4                                ║──────╯▕
-     │  ║                                                              ║══════╗▐
-     │●>║                             > abbrechen <  [ ja, ausführen ] ║er: 3 ║▐
-     │  ╚══════════════════════════════════════════════════════════════╝══════╝▐
-     │                            so viele neueste Backups bleiben, mindestens ▐
-     │                            1. Leer behält 7, wenn kein Alter gesetzt ist▐
-     │                            ╭───────────────────────────────────────────╮▐
-     │   Höchstalter (Tage)       │ 30                                        │▐
-     │                            ╰───────────────────────────────────────────╯▐
+  ◌  │ A║                                                              ║       ▕
+ [▤] │ k║ Im Stack-Repository entsteht ein Commit mit den neuen        ║     ▾ ▕
+  ⚙  │──║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────▕
+     │●A║ beim nächsten Update, die Einstellung für eine andere        ║       ▕
+     │ 4║ Datenbank beim nächsten regelmäßigen Backup.                 ║her: 3 ▕
+     │━━║ backup.retention.keep: 3 -> 4                                ║━━━━━━━▕
+     │ s║                                                              ║nn kein▐
+     │ A║                             > abbrechen <  [ ja, ausführen ] ║       ▐
+     │ H╚══════════════════════════════════════════════════════════════╝       ▐
+     │ 30                                                                      ▐
+     │─────────────────────────────────────────────────────────────────────────▐
+     │                                                                         ▐
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

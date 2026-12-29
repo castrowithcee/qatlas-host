@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
-  ▸ ◎ Host                │╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring          │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │ ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
-  ▾ ▤ Deployment          │ ║ ⚠ Switch the backups of all stacks on this host off?         ║                            
-        Stacks            │ ║                                                              ║                            
-        Changes           │ ║ Then no run of any stack on this host is saved first, and a  ║                            
-        Runs              │ ║ rollback takes back only the commit, not the data.           ║                            
-        Containers        │ ║                                                              ║                            
-        Proposals         │ ║                                   > cancel <  [!yes, do it ] ║                            
-        Credentials       │ ╚══════════════════════════════════════════════════════════════╝                            
-        Maintenance wind… │                                                                                             
-        Notifications     │                                                                                             
-        Webhooks          │                                                                                             
-       [Backups]          │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│                                                                               actions  help 
+  ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security           ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
+  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Network            ▐│ ╔═ Backups on this host ═══════════════════════════════════ × ═╗                            
+  ▾ ▤ Deployment         ▐│ ║ ⚠ Switch the backups of all stacks on this host off?         ║                            
+        Stacks           ▐│ ║                                                              ║                            
+        Changes          ▐│ ║ Then no run of any stack on this host is saved first, and a  ║                            
+        Runs             ▐│ ║ rollback takes back only the commit, not the data.           ║                            
+        Containers       ▐│ ║                                                              ║                            
+        Proposals        ▐│ ║                                   > cancel <  [!yes, do it ] ║                            
+        Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Maintenance wind…▐│                                                                                             
+        Notifications    ▐│                                                                                             
+        Webhooks         ▐│                                                                                             
+       [Backups]         ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

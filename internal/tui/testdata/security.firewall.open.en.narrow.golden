@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › Firewall › Rules and ports                   
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                   actions • help 
+  ◉  │ discard                                                    actions  help 
   ◎  │  Open a port                                                             
  [▣] │                                                                          
   ◈  │This adds a rule to the firewall (ufw) that lets everyone on the internet 
@@ -8,17 +8,17 @@
   ▦  │stored as the comment of the rule, so anyone who reads the firewall later 
   ◌  │sees why the port is open.                                                
   ▤  │                                                                          
-  ⚙  │           ╭────────────────────────────────────────────────────────────╮ 
-     │  Port     │ 8080                                                       │ 
-     │           ╰────────────────────────────────────────────────────────────╯ 
-     │           ╭────────────────────────────────────────────────────────────╮ 
-     │  Protocol │ tcp                                                      ▾ │ 
-     │           ╰────────────────────────────────────────────────────────────╯ 
-     │           ╔════════════════════════════════════════════════════════════╗ 
-     │> Reason   ║ demo blog_                                                 ║ 
-     │           ╚════════════════════════════════════════════════════════════╝ 
-     │           Required: one line, at most 120 characters, for example: web   
-     │           server of the demo shop.                                       
-     │                                                                          
+  ⚙  │Protocol                                                                 ▕
+     │ tcp                                                                   ▾ ▕
+     │─────────────────────────────────────────────────────────────────────────▕
+     │Reason                                                                   ▐
+     │ demo blog_                                                              ▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │Required: one line, at most 120 characters, for example: web server of   ▐
+     │the demo shop.                                                           ▐
+     │                                                                         ▐
+     │                                                                         ▐
      │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
-  ▸ ◎ Host                │╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
-  ▸ ▣ Sicherheit          ││ Hooks: 2                                                                                  │
-  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Überwachung         │ ╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗                            
-  ▸ ▦ Software            │ ║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║══════════════════════════╗ 
-  ▸ ◌ Netzwerk            │●║                                                              ║   vorher: 127.0.0.1:8480 ║ 
-  ▾ ▤ Deployment          │ ║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║══════════════════════════╝ 
-        Stacks            │ ║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║ nur diesen Host.           
-        Änderungen        │ ║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║                            
-        Läufe             │ ║ sollte HTTPS bieten.                                         ║                            
-        Container         │ ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
-        Vorschläge        │ ║                                                              ║                            
-        Zugangsdaten      │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
-        Wartungsfenster   │ ╚══════════════════════════════════════════════════════════════╝                            
-        Benachrichtigung… │                                                                                             
-       [Webhooks]         │                                                                                             
-        Backups           │                                                                                             
-        Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+  ▸ ◉ Übersicht          ▐│                                                                             Aktionen  Hilfe 
+  ▸ ◎ Host               ▐│╭─ Webhooks ──────────────────────────────────────────────────────────────────────── läuft ─╮
+  ▸ ▣ Sicherheit         ▐││ Hooks: 2                                                                                  │
+  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Überwachung        ▐│ ╔═ Webhook-Empfänger ══════════════════════════════════════ × ═╗                            
+  ▸ ▦ Software           ▐│●║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║                            
+  ▸ ◌ Netzwerk           ▐│ ║                                                              ║    vorher: 127.0.0.1:8480  
+  ▾ ▤ Deployment         ▐│━║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Stacks           ▐│ ║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║n Host.                     
+        Änderungen       ▐│ ║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║                            
+        Läufe            ▐│ ║ sollte HTTPS bieten.                                         ║                            
+        Container        ▐│ ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
+        Vorschläge       ▐│ ║                                                              ║                            
+        Zugangsdaten     ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung…▐│                                                                                             
+       [Webhooks]        ▐│                                                                                             
+        Backups          ▐│                                                                                             
+        Limits           ▕│                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

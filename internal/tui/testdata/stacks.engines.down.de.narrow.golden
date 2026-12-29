@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ deploy • update • pause         Aktionen • Hilfe 
+  ◉  │ deploy  update  pause            Aktionen  Hilfe 
   ◎  │╭────────────────────────────────────────────────╮
   ▣  ││   ▾ ⚠ Eine Engine des Hosts wurde nicht        │
   ◈  ││       geprüft.                                 │
@@ -25,6 +25,6 @@
      │╭─ Engine rootless:bob ──────────────────────────╮
      │╰────────────────────────────────────────────────╯
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                                        

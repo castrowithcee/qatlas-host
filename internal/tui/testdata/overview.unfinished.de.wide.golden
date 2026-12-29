@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                                                                  ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Übersicht           │ öffnen • Menü • Neu laden • Beenden • Zurück                               Aktionen • Hilfe 
-       [Übersicht]        │  Host ──────────────────────────────────────────────────────────────────────────────────────
-        Vorschläge        │  Nicht abgeschlossene Änderungen                                                            
-  ▸ ◎ Host                │  Eine solche Änderung brach ab, ließ sich nicht zurücknehmen oder läuft noch, sie steht also
-  ▸ ▣ Sicherheit          │  womöglich nur zum Teil. Sie lässt sich nicht bestätigen. Der Host nimmt sie zur gezeigten  
-  ▸ ◈ Backups             │  Zeit von selbst zurück. Im Journal unter Host > Änderungen nimmst du sie früher zurück.    
-  ▸ ◷ Überwachung         │> Änderung 10-30 14:40  Rücknahme 10-30 15:04  Enter: Journal                                
-  ▸ ▦ Software            │  Überwachung ───────────────────────────────────────────────────────────────────────────────
-  ▸ ◌ Netzwerk            │  Die Auslastung des Hosts kann nicht gelesen werden.                                        
-  ▸ ▤ Deployment          │  Deployment ────────────────────────────────────────────────────────────────────────────────
-  ▸ ⚙ Einstellungen       │  Hinweise                                                                                   
-  « Einklappen            │  photo-album           Rollback                                                             
+  ▾ ◉ Übersicht          ▐│ öffnen  Menü  Neu laden  Beenden  Zurück                                    Aktionen  Hilfe 
+       [Übersicht]       ▐│  Host ──────────────────────────────────────────────────────────────────────────────────────
+        Vorschläge       ▐│  Nicht abgeschlossene Änderungen                                                            
+  ▸ ◎ Host               ▐│  Eine solche Änderung brach ab, ließ sich nicht zurücknehmen oder läuft noch, sie steht also
+  ▸ ▣ Sicherheit         ▐│  womöglich nur zum Teil. Sie lässt sich nicht bestätigen. Der Host nimmt sie zur gezeigten  
+  ▸ ◈ Backups            ▐│  Zeit von selbst zurück. Im Journal unter Host > Änderungen nimmst du sie früher zurück.    
+  ▸ ◷ Überwachung        ▐│> Änderung 10-30 14:40  Rücknahme 10-30 15:04  Enter: Journal                                
+  ▸ ▦ Software           ▕│  Überwachung ───────────────────────────────────────────────────────────────────────────────
+  ▸ ◌ Netzwerk           ▕│  Die Auslastung des Hosts kann nicht gelesen werden.                                        
+  « Einklappen            │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                       ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung

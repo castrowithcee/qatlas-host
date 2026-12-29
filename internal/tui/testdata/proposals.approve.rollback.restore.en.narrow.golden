@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Proposals                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗ • help 
+  ◉  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗s  help 
   ◎  │  ║ ⚠ Why proposed: “The update of the demo app broke the        ║ p-0030▐
   ▣  │  ║   login.” Approve proposal p-0030 and set the stack demo     ║       ▐
   ◈  │  ║   back? It is pinned afterwards.                             ║       ▐
@@ -17,8 +17,8 @@
      │  ║ that update. This cannot be undone.                          ║       ▐
      │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║n r-   ▐
      │  ║   --restore-data --confirm --output json                     ║       ▐
-     │  ║                                                              ║       ▐
-     │  ║                               > cancel <  [!yes, with sudo ] ║       ▐
-     │  ╚══════════════════════════════════════════════════════════════╝       ▐
-     │    Afterwards the stack is pinned on these versions: no update and no   ▕
-  »  │    maintenance window moves it on until you release it.                 ▕
+     │  ║                                                              ║       ▕
+     │  ║                               > cancel <  [!yes, with sudo ] ║       ▕
+  »  │  ╚══════════════════════════════════════════════════════════════╝       ▕
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

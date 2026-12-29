@@ -41,8 +41,8 @@ func TestANewerReleaseShowsAvailableAndAClickStartsTheSelfUpdate(t *testing.T) {
 	if *calls != 1 || *limit <= 0 || *limit > releaseTimeout {
 		t.Fatalf("calls %d, limit %v", *calls, *limit)
 	}
-	if h := header(m); !strings.Contains(h, "v1.3.0") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "v1.3.0") {
+		t.Fatalf("status bar %q", h)
 	}
 	m.mouseOn = true
 	m.render()
@@ -67,8 +67,8 @@ func TestAReleaseMarkIsGermanToo(t *testing.T) {
 	m, _, _ := releaseModel(t, SelfUpdateStatus{Latest: "v1.3.0", Available: true}, nil)
 	drain(m, m.releaseCmd())
 	m.relocalize(i18n.German)
-	if h := header(m); !strings.Contains(h, "v1.3.0") {
-		t.Fatalf("header %q", h)
+	if h := statusLine(m); !strings.Contains(h, "v1.3.0") {
+		t.Fatalf("status bar %q", h)
 	}
 }
 

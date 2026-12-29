@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ with a remote • choose files • cancel • yes, do it                           actions • help 
-  ▸ ◎ Host                │  ⚠ Start a git repository in /srv/files-example and take it over?                          ▐
-  ▸ ▣ Security            │                                                                                            ▐
-  ▸ ◈ Backups             │  Yes looks at the folder once more and makes the changes listed below only if its list is  ▐
-  ▸ ◷ Monitoring          │  unchanged. Containers of these stacks already run, so deploying would create duplicate    ▐
-  ▸ ▦ Software            │  containers and take their ports twice. Qatlas Host only warns.                            ▐
-  ▸ ◌ Network             │                                                                                            ▐
-  ▾ ▤ Deployment          │    folder: /srv/files-example                                                              ▐
-       [Stacks]           │    case: files (files without a repository: a first commit takes the listed files)         ▐
-        Changes           │    owner: root, group: root, mode: 0755                                                    ▐
-        Runs              │    the service can write it: no                                                            ▐
-        Containers        │    permissions are set: yes                                                                ▕
-        Proposals         │                                                                                            ▕
-        Credentials       │  Files of the first commit (3)                                                             ▕
-        Maintenance wind… │    demo/.env                                                                               ▕
-        Notifications     │    demo/acme.json                                                                          ▕
-        Webhooks          │    demo/compose.yaml                                                                       ▕
-        Backups           │                                                                                            ▕
-        Limits            │  Unclear files (2), data or a secret may be in them                                        ▕
-  ▸ ⚙ Settings            │    They stay out unless you choose them. Choosing replans the folder. A chosen file with   ▕
-                          │    secret content is still checked before anything is pushed.                              ▕
-  « Collapse              │    [x] demo/acme.json: writable-file                                                       ▕
+  ▸ ◉ Overview           ▐│ with a remote  choose files  cancel  yes, do it                               actions  help 
+  ▸ ◎ Host               ▐│  ⚠ Start a git repository in /srv/files-example and take it over?                          ▐
+  ▸ ▣ Security           ▐│                                                                                            ▐
+  ▸ ◈ Backups            ▐│  Yes looks at the folder once more and makes the changes listed below only if its list is  ▐
+  ▸ ◷ Monitoring         ▐│  unchanged. Containers of these stacks already run, so deploying would create duplicate    ▐
+  ▸ ▦ Software           ▐│  containers and take their ports twice. Qatlas Host only warns.                            ▐
+  ▸ ◌ Network            ▐│                                                                                            ▐
+  ▾ ▤ Deployment         ▐│    folder: /srv/files-example                                                              ▐
+       [Stacks]          ▐│    case: files (files without a repository: a first commit takes the listed files)         ▐
+        Changes          ▐│    owner: root, group: root, mode: 0755                                                    ▕
+        Runs             ▐│    the service can write it: no                                                            ▕
+        Containers       ▐│    permissions are set: yes                                                                ▕
+        Proposals        ▐│                                                                                            ▕
+        Credentials      ▐│  Files of the first commit (3)                                                             ▕
+        Maintenance wind…▐│    demo/.env                                                                               ▕
+        Notifications    ▐│    demo/acme.json                                                                          ▕
+        Webhooks         ▐│    demo/compose.yaml                                                                       ▕
+        Backups          ▐│                                                                                            ▕
+        Limits           ▕│  Unclear files (2), data or a secret may be in them                                        ▕
+  « Collapse              │    They stay out unless you choose them. Choosing replans the folder. A chosen file with   ▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

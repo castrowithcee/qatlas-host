@@ -1,6 +1,6 @@
-◆ Qatlas Host   Host › Groups                                                                        ⠋ Run web-shop 0:42
+◆ Qatlas Host   Host › Groups                                                                                           
 ─────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ◉  │ new group • members • rename • delete • search • zone • menu • reload • quit                      actions • help 
+  ◉  │ new group  members  rename  delete  search  zone  menu  reload  quit                               actions  help 
 >[◎] │      NAME        GID    MEMBERS                                                                                  
   ▣  │      ──────────────────────────                                                                                  
   ◈  │  ▾ ■ Groups (5)                                                                                                  
@@ -19,6 +19,6 @@
      │      docker      999    ada                                                                                      
      │      nogroup     65534  nobody                                                                                   
      │                                                                                                                  
-     │                                                                                                                  
-     │                                                                                                                  
   »  │                                                                                                                  
+─────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

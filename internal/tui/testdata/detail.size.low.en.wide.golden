@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◉ Overview           ▐│ log  update  back to before update  clear settings  check registries  back    actions  help 
   ▸ ◎ Host               ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▸ ▣ Security           ▐│╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ◈ Backups            ▐││ A grant applies to the user and to every agent working under the account of the user.    │▕
-  ▸ ◷ Monitoring         ▐││ No grants for this stack. z grants an action on it.                                      │▕
-  ▸ ▦ Software           ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-  ▸ ◌ Network            ▐│╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
-  ▾ ▤ Deployment         ▐││ 20261030T140100Z-0123abcd                                                                │▕
-        Stacks           ▐││   10-30 14:01  12.0 MiB                                                                  │▕
-         [Overview]      ▐││ 20261023T031000Z-4567cdef                                                                │▕
-          Update rules   ▐││   10-23 03:10  11.0 MiB                                                                  │▐
-          Backup         ▐││ 20261016T031000Z-89abcdef                                                                │▐
-          Compose        ▐││   0 B  incomplete                                                                        │▐
-          Check          ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-        Changes          ▐│╭─ Size ───────────────────────────────────────────────────────────────────────────────────╮▐
-        Runs             ▐││ Data (data/): 12.0 MiB                                                                   │▐
-        Containers       ▐││ Volume db: at least 2.0 GiB                                                              │▕
-        Proposals        ▐││ Images (1): 180.0 MiB, layers that images share count once per image                     │▕
-        Credentials      ▕││ Last backup: 1.0 GiB                                                                     │▕
-        Maintenance wind…▕││ Next backup expected: 1.0 GiB (last backup)                                              │▕
-        Notifications    ▕││ Free where backups are kept: 3.0 MiB                                                     │▕
-  « Collapse              ││ Measured 10-30 14:30                                                                     │▕
+  ▸ ▣ Security           ▐│╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ◈ Backups            ▐││ 20261030T140100Z-0123abcd                                                                │▕
+  ▸ ◷ Monitoring         ▐││   10-30 14:01  12.0 MiB                                                                  │▕
+  ▸ ▦ Software           ▐││ 20261023T031000Z-4567cdef                                                                │▕
+  ▸ ◌ Network            ▐││   10-23 03:10  11.0 MiB                                                                  │▕
+  ▾ ▤ Deployment         ▐││ 20261016T031000Z-89abcdef                                                                │▕
+        Stacks           ▐││   0 B  incomplete                                                                        │▕
+         [Overview]      ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+          Update rules   ▐│╭─ Size ───────────────────────────────────────────────────────────────────────────────────╮▐
+          Backup         ▐││ Data (data/): 12.0 MiB                                                                   │▐
+          Compose        ▐││ Volume db: at least 2.0 GiB                                                              │▐
+          Check          ▐││ Images (1): 180.0 MiB, layers that images share count once per image                     │▐
+        Changes          ▕││ Last backup: 1.0 GiB                                                                     │▐
+        Runs             ▕││ Next backup expected: 1.0 GiB (last backup)                                              │▕
+        Containers       ▕││ Free where backups are kept: 3.0 MiB                                                     │▕
+        Proposals        ▕││ Measured 10-30 14:30                                                                     │▕
+        Credentials      ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Collapse              │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

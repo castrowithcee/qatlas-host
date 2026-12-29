@@ -1,30 +1,28 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ verwerfen                                                                   Aktionen  Hilfe 
   ▾ ◎ Host                │  Mit einem Host koppeln                                                                     
         Benutzer          │                                                                                             
         Gruppen           │Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt, wird nie            
         Ordner            │gespeichert und steht nie in einer Befehlszeile. Erst nach deiner Bestätigung mit sudo wird  
         Vorschläge        │etwas gesendet.                                                                              
         Änderungen        │                                                                                             
-        Protokoll         │                    ╔══════════════════════════════════════════════════════════════════════╗ 
-        Updates           │> Token             ║ _                                                                    ║ 
-       [Leitstellen]      │                    ╚══════════════════════════════════════════════════════════════════════╝ 
-        Dienste           │                    Die ganze Zeile, die mit qhost-pair- beginnt.                            
-        Profile           │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▣ Sicherheit          │  Person in qrelay  │ leer                                                                 │ 
-  ▸ ◈ Backups             │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ◷ Überwachung         │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ▦ Software            │  Rechner in qrelay │ leer                                                                 │ 
-  ▸ ◌ Netzwerk            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-  ▸ ▤ Deployment          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-  ▸ ⚙ Einstellungen       │  Dienst in qrelay  │ ssh                                                                  │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
-                          │  Nur über qrelay   │ nein                                                               ▾ │ 
-                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+        Protokoll         │Token                                                                                        
+        Updates           │ _                                                                                           
+       [Leitstellen]      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Dienste           │Die ganze Zeile, die mit qhost-pair- beginnt.                                                
+        Profile           │Person in qrelay                                                                             
+  ▸ ▣ Sicherheit          │ leer                                                                                        
+  ▸ ◈ Backups             │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◷ Überwachung         │Rechner in qrelay                                                                            
+  ▸ ▦ Software            │ leer                                                                                        
+  ▸ ◌ Netzwerk            │──────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▤ Deployment          │Dienst in qrelay                                                                             
+  ▸ ⚙ Einstellungen       │ ssh                                                                                         
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Nur über qrelay                                                                              
+                          │ nein                                                                                     ▾  
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -38,3 +36,5 @@
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

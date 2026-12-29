@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:00
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview  
 ─────┬──────────────────────────────────────────────────
-  ◉  │ log • clear settings • back       actions • help 
+  ◉  │ log  clear settings  back          actions  help 
   ◎  │  mail-relay                                     ▐
   ▣  │                                                 ▐
   ◈  │  mode         manual                            ▐
@@ -37,11 +37,11 @@
      ││ A grant applies to the user and to every      │▐
      ││ agent working under the account of the user.  │▐
      ││ No grants for this stack. z grants an action  │▐
-     ││ on it.                                        │▐
-     │╰───────────────────────────────────────────────╯▐
-     │╭─ Backups ─────────────────────────────────────╮▐
-     ││ No backups.                                   │▐
+     ││ on it.                                        │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Last runs ───────────────────────────────────╮▕
-     ││ succeeded  10-28 03:10  poll  31s             │▕
-  »  ││   20261028T031000Z-0000000e                   │▕
+     │╭─ Backups ─────────────────────────────────────╮▕
+     ││ No backups.                                   │▕
+     │╰───────────────────────────────────────────────╯▕
+  »  │╭─ Last runs ───────────────────────────────────╮▕
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:00

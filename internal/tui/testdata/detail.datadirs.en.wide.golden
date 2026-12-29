@@ -1,12 +1,12 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ log • update • back to before update • create data directories • back        actions • help 
+  ▸ ◉ Overview           ▐│ log  update  back to before update  create data directories  back             actions  help 
   ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
   ▸ ▣ Security           ▐│                                                                                            ▐
   ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
   ▸ ◷ Monitoring         ▐││   ▾ ⚠ The stack is missing data directories.                                             │▐
   ▸ ▦ Software           ▐││     data/db  owner 1000:1000                                                             │▐
-  ▸ ◌ Network            ▐││     data/files  owner 1000:1000                                                          │▐
+  ▸ ◌ Network            ▐││     data/files  owner 1000:1000                                                          │▕
   ▾ ▤ Deployment         ▐││     The stack waits until these directories exist. D creates them with an owner and mode │▕
         Stacks           ▐││     you confirm, then deploys the stack.                                                 │▕
          [Overview]      ▐││     [ create data directories (D) ]                                                      │▕
@@ -14,11 +14,11 @@
           Backup         ▐│  mode      automatic                                                                       ▕
           Compose        ▐│  state     needs data dirs                                                                 ▕
           Check          ▐│  findings  1 warning                                                                       ▕
-        Changes          ▐│                                                                                            ▕
-        Runs             ▐│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
-        Containers       ▐││ APP_VERSION  example/app                                                                 │▕
-        Proposals        ▐││   1.4.2 -> 1.5.0  update available                                                       │▕
+        Changes          ▕│                                                                                            ▕
+        Runs             ▕│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
+        Containers       ▕││ APP_VERSION  example/app                                                                 │▕
+        Proposals        ▕││   1.4.2 -> 1.5.0  update available                                                       │▕
         Credentials      ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-        Maintenance wind…▕│╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▕
-        Notifications    ▕││ No containers of this stack. Deploying it creates them.                                  │▕
-  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Collapse              │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

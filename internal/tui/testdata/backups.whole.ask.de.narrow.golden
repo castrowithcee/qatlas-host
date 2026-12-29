@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen     ⠋ Lauf web-shop 0:00
+◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                         Aktionen • Hilfe 
+  ◉  │                                                          Aktionen  Hilfe 
   ◎  │  Schritt 13 von 18: Offene Ports der Firewall                            
   ▣  │  Öffnet die Ports, die auf dem alten Server für alle offen waren. Kein   
  [◈] │  Port wird geschlossen, und dein SSH-Zugang bleibt.                      
@@ -19,6 +19,6 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
   »  │  war auf dem alten Server offen                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:00

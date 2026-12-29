@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+◆ Qatlas Host  v1.2.3   Leitstelle                      
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Auswählen • verwerfen           Aktionen • Hilfe 
+  ◉  │ Auswählen  verwerfen             Aktionen  Hilfe 
   ◎  │  Vorschlag zurückziehen                          
   ▣  │                                                  
   ◈  │Schließt einen offenen Vorschlag dieser           
@@ -8,12 +8,10 @@
   ▦  │ein Admin schon entschieden hat, bleibt, wie er   
   ◌  │ist.                                              
   ▤  │                                                  
- [⌖] │            ╔═══════════════════════════════════╗ 
-  ⚙  │> Vorschlag ║ 10-28 10:00  Den Stack web akt… ▾ ║ 
-     │            ╚═══════════════════════════════════╝ 
-     │            Nur offene Vorschläge lassen sich     
-     │            zurückziehen.                         
-     │                                                  
+ [⌖] │Vorschlag                                         
+  ⚙  │ 10-28 10:00  Den Stack web aktualisieren      ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Nur offene Vorschläge lassen sich zurückziehen.   
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
+─────┴──────────────────────────────────────────────────
+                                    ⠋ Lauf web-shop 0:42

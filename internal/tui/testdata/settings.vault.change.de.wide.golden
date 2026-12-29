@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                        Aktionen  Hilfe 
   ▸ ◎ Host                │  Tresor ändern                                                                              
   ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │                         ╔═════════════════════════════════════════════════════════════════╗ 
-  ▸ ◷ Überwachung         │> Ändern                 ║ streng an: nur ein Mensch öffnet ihn                          ▾ ║ 
-  ▸ ▦ Software            │                         ╚═════════════════════════════════════════════════════════════════╝ 
-  ▸ ◌ Netzwerk            │                         jede Änderung fragt die Passphrase ab. Passphrase und               
-  ▸ ▤ Deployment          │                         Wiederherstellungsschlüssel werden nicht auf dem Server gespeichert 
-  ▾ ⚙ Einstellungen       │                         ╭─────────────────────────────────────────────────────────────────╮ 
-        Allgemein         │  Passphrase             │ leer                                                            │ 
-        Zeitplan          │                         ╰─────────────────────────────────────────────────────────────────╯ 
-       [Host-Kanäle]      │                         ╭─────────────────────────────────────────────────────────────────╮ 
-        Speicher          │  Neue Passphrase        │ leer                                                            │ 
-        Bereiche          │                         ╰─────────────────────────────────────────────────────────────────╯ 
-                          │                         ╭─────────────────────────────────────────────────────────────────╮ 
-                          │  Passphrase wiederholen │ leer                                                            │ 
-                          │                         ╰─────────────────────────────────────────────────────────────────╯ 
-                          │                                                                                             
-                          │                                                                                             
+  ▸ ◈ Backups             │Ändern                                                                                       
+  ▸ ◷ Überwachung         │ streng an: nur ein Mensch öffnet ihn                                                     ▾  
+  ▸ ▦ Software            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+  ▸ ◌ Netzwerk            │jede Änderung fragt die Passphrase ab. Passphrase und Wiederherstellungsschlüssel werden     
+  ▸ ▤ Deployment          │nicht auf dem Server gespeichert                                                             
+  ▾ ⚙ Einstellungen       │Passphrase                                                                                   
+        Allgemein         │ leer                                                                                        
+        Zeitplan          │──────────────────────────────────────────────────────────────────────────────────────────── 
+       [Host-Kanäle]      │Neue Passphrase                                                                              
+        Speicher          │ leer                                                                                        
+        Bereiche          │──────────────────────────────────────────────────────────────────────────────────────────── 
+                          │Passphrase wiederholen                                                                       
+                          │ leer                                                                                        
+                          │──────────────────────────────────────────────────────────────────────────────────────────── 
                           │                                                                                             
                           │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

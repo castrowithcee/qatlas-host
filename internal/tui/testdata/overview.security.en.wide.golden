@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ ◉ Overview            │ open • menu • reload • quit • back                                           actions • help 
+  ▾ ◉ Overview            │ open  menu  reload  quit  back                                                actions  help 
        [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
         Proposals         │> Host service                     reachable                                                 
   ▸ ◎ Host                │  Proposals                        -                                                         
@@ -35,6 +35,6 @@
                           │  Recent runs                                                                                
                           │  web-shop                         10-30 15:00  running                                      
                           │  demo-stack                       10-30 14:02  succeeded                                    
-                          │  web-shop                         10-30 12:00  rolled back                                  
-                          │  photo-album                      10-29 03:10  rollback failed                              
-  « Collapse              │  demo-stack                       10-29 02:00  failed                                       
+  « Collapse              │  web-shop                         10-30 12:00  rolled back                                  
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

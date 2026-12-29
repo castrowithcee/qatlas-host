@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ edit • new • rename • back        actions • help 
+  ◉  │ edit  new  rename  copy  back      actions  help 
   ◎  │  /srv/stacks-example                             
   ▣  │  NAME         SIZE  MODIFIED          RIGHTS     
   ◈  │  ──────────────────────────────────────────────  
@@ -19,6 +19,6 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
   »  │                                                  
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42

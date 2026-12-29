@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◉ Overview            │                                                                               actions  help 
   ▸ ◎ Host                │  web.example.org                                                                           ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
@@ -20,8 +20,8 @@
                           ││║ It runs directly on web.example.org, without an approval     ║                          │▐
                           ││║ there. It is sent once.                                      ║                          │▐
                           │╰║ $ sudo qhost control propose restart-stack shop              ║──────────────────────────╯▐
-                          │╭║   --engine=system --host=web.example.org --confirm --output  ║──────────────────────────╮▐
-                          ││║   json --direct-only                                         ║                          │▐
+                          │╭║   --engine=system --host=web.example.org --confirm --output  ║──────────────────────────╮▕
+                          ││║   json --direct-only                                         ║                          │▕
                           │╰║                                                              ║──────────────────────────╯▕
                           │╭║                               > cancel <  [ yes, with sudo ] ║──────────────────────────╮▕
                           ││╚══════════════════════════════════════════════════════════════╝                          │▕
@@ -39,6 +39,6 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Pairing ────────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Address                         web.example.org                                          │▕
-                          ││ Port                            22                                                       │▕
-                          ││ Over qrelay                     -                                                        │▕
-  « Collapse              ││ Way used last                   -                                                        │▕
+  « Collapse              ││ Port                            22                                                       │▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

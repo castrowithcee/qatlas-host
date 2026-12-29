@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Host › Leitstellen                  ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Leitstellen                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ schließen                                               Aktionen • Hilfe 
+  ◉  │ schließen                                                Aktionen  Hilfe 
  [◎] │  Token für die Leitstelle office                                         
   ▣  │                                                                          
   ◈  │  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9z 
@@ -19,6 +19,6 @@
      │  Leitstelle anmelden, und SSH weist ihn nach der Endzeit ab. Die         
      │  Leitstelle prüft den Host-Schlüssel im Token und tauscht dann den       
      │  Einmal-Schlüssel gegen ihren eigenen.                                   
-     │                                                                          
-     │                                                                          
   »  │                                                                          
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

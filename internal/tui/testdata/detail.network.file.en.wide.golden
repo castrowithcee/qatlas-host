@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◉ Overview            │ log  update  back to before update  clear settings  check registries  back    actions  help 
   ▸ ◎ Host                │  demo-stack                                                                                ▐
   ▸ ▣ Security            │                                                                                            ▐
   ▸ ◈ Backups             │  mode      automatic                                                                       ▐
@@ -24,8 +24,8 @@
         Webhooks          ││       networks:                                                                          │▐
         Backups           ││         - qhost-proxy-demo-stack                                                         │▐
         Limits            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-  ▸ ⚙ Settings            │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-                          ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▐
+  ▸ ⚙ Settings            │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
                           ││   source example/app                                                                     │▕
                           ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
                           ││     Adds a dark theme.                                                                   │▕
@@ -42,6 +42,6 @@
                           │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
                           ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
-                          ││ A grant applies to the user and to every agent working under the account of the user.    │▕
-  « Collapse              ││ No grants for this stack. z grants an action on it.                                      │▕
+  « Collapse              │╭─ Grants ─────────────────────────────────────────────────────────────────────────────────╮▕
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

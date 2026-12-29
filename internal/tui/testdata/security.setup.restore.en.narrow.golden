@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Security › First setup               ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Security › First setup                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ restore from a backup • skip • setup file • back          actions • help 
+  ◉  │ restore from a backup  skip  setup file  back              actions  help 
   ◎  │╭─ First setup ─────────────────────────────────────────────────────────╮ 
  [▣] ││ Administrator with SSH key: demo-admin                                │ 
   ◈  ││ Login with the key tested: done                                       │ 
@@ -19,6 +19,6 @@
      │  Does this server replace another one? Then restore its backup first,    
      │  else skip this.                                                         
      │                                                                          
-     │  The backup brings back accounts, data, stacks and settings.             
-     │                                                                          
-  »  │                                                                          
+  »  │  The backup brings back accounts, data, stacks and settings.             
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                             ⠋ Run web-shop 0:42

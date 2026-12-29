@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update-Regeln                     
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Bearbeiten • verwerfen                                  Aktionen • Hilfe 
+  ◉  │ Bearbeiten  verwerfen                                    Aktionen  Hilfe 
   ◎  │  Update-Regeln eines Stacks                                              
   ▣  │                                                                          
   ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
   ◷  │  bleiben unverändert.                                                    
   ▦  │                                                                          
-  ◌  │                           ╔════════════════════════════════════════════╗▕
- [▤] │ > Tag-Filter              ║ APP_VERSION → ^1\.[0-9.]+$                 ║▕
-  ⚙  │                           ╚════════════════════════════════════════════╝▕
-     │                           je Versionsvariable ein regulärer Ausdruck,   ▕
-     │                           den die Tags erfüllen müssen                  ▕
-     │                           [!] der Dienst hat die Anfrage abgelehnt:     ▕
-     │                           stack settings: update.tags.APP_VERSION: not  ▕
-     │                           an image variable of the stack: Korrigiere das▕
-     │                           Feld.                                         ▐
-     │                           ╭────────────────────────────────────────────╮▐
-     │   Changelog-Repositories  │ APP_VERSION → example/app                  │▐
-     │                           ╰────────────────────────────────────────────╯▐
+  ◌  │ Tag-Filter                                                              ▕
+ [▤] │ APP_VERSION → ^1\.[0-9.]+$                                              ▕
+  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
+     │ je Versionsvariable ein regulärer Ausdruck, den die Tags erfüllen müssen▕
+     │ [!] der Dienst hat die Anfrage abgelehnt: stack settings:               ▕
+     │ update.tags.APP_VERSION: not an image variable of the stack: Korrigiere ▕
+     │ das Feld.                                                               ▕
+     │ Changelog-Repositories                                                  ▐
+     │ APP_VERSION → example/app                                               ▐
+     │─────────────────────────────────────────────────────────────────────────▐
      │                                                                         ▕
      │                                                                         ▕
      │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
+─────┴──────────────────────────────────────────────────────────────────────────
+                                                            ⠋ Lauf web-shop 0:42

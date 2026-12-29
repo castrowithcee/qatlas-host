@@ -1,6 +1,6 @@
-◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Control                         
 ─────┬──────────────────────────────────────────────────
-  ◉  │ choose • discard                  actions • help 
+  ◉  │ choose  discard                    actions  help 
   ◎  │  Group of the host                               
   ▣  │                                                  
   ◈  │A group only orders the list of this control      
@@ -8,15 +8,13 @@
   ▦  │nobody a right. A group exists as long as a host  
   ◌  │belongs to it.                                    
   ▤  │                                                  
- [⌖] │                   ╔════════════════════════════╗ 
-  ⚙  │> Group            ║ no group                 ▾ ║ 
-     │                   ╚════════════════════════════╝ 
-     │                   Choose a group, no group, or a 
-     │                   new group.                     
-     │                   ╭────────────────────────────╮ 
-     │  Name of the new  │ empty                      │ 
-     │  group            │                            │ 
-     │                   ╰────────────────────────────╯ 
+ [⌖] │Group                                             
+  ⚙  │ no group                                      ▾  
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │Choose a group, no group, or a new group.         
+     │Name of the new group                             
+     │ empty                                            
+     │───────────────────────────────────────────────── 
      │                                                  
      │                                                  
      │                                                  
@@ -28,3 +26,5 @@
      │                                                  
      │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
+─────┴──────────────────────────────────────────────────
+                                     ⠋ Run web-shop 0:42
