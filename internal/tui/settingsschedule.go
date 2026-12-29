@@ -8,6 +8,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
 // ScheduleBackend is the part of the Backend for the schedule of the host. Schedule reads its file, or derives it
@@ -156,7 +158,7 @@ func (m *Model) scheduleChanges(v fieldValues) (changes []paneChange, problems [
 		{fieldDuration, dep.Duration, &args.Duration, textFieldDuration}, {fieldZone, s.Zone, &args.Zone, textFieldZone}} {
 		c.fields = append(c.fields, kittui.FieldID(part.id))
 		switch value := strings.TrimSpace(v[kittui.FieldID(part.id)].Text); {
-		case value == part.current:
+		case value == part.current, sameDuration(value, part.current):
 		case value == "":
 			problems = append(problems, m.bad(part.id, textProblemRequired))
 		default:
@@ -166,7 +168,7 @@ func (m *Model) scheduleChanges(v fieldValues) (changes []paneChange, problems [
 	}
 	want := splitList(v[fieldDays].Text)
 	switch {
-	case strings.Join(want, ",") == strings.Join(dep.Days, ","):
+	case strings.Join(want, ",") == strings.Join(dep.Days, ","), sameDays(want, dep.Days):
 	case len(want) == 0:
 		problems = append(problems, m.bad(fieldDays, textProblemRequired))
 	default:
@@ -178,6 +180,20 @@ func (m *Model) scheduleChanges(v fieldValues) (changes []paneChange, problems [
 	}
 	c.ask = func(then func()) { m.askSchedule(args, details, then) }
 	return []paneChange{c}, nil
+}
+
+// sameDays and sameDuration tell whether a typed value is the one in force in another spelling, such as daily for the seven
+// days the host names.
+func sameDays(typed, current []string) bool {
+	a, err := window.ParseDays(typed)
+	b, err2 := window.ParseDays(current)
+	return err == nil && err2 == nil && a == b
+}
+
+func sameDuration(typed, current string) bool {
+	a, err := window.ParseDuration(typed)
+	b, err2 := window.ParseDuration(current)
+	return err == nil && err2 == nil && a == b
 }
 
 // askSchedule asks to change the schedule with the old and the new values.

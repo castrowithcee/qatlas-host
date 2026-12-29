@@ -61,9 +61,32 @@ func TestChangingTheScheduleGoesThroughTheBackendWithTheChangedPartsOnly(t *test
 	}
 	contains(t, m, "The maintenance window is changed")
 	send(m, "enter")
-	contains(t, m, "02:30", "90m", "04:00, mon,thu")
+	contains(t, m, "02:30", "1h30m", "04:00, mon,thu")
 	if m.set.pane.view.Changed() {
 		t.Fatal("the saved schedule still waits")
+	}
+}
+
+// The host names the days and the durations in its own spelling; what was typed in another one is saved all the same.
+func TestASavedScheduleWaitsNoMoreInAnotherSpelling(t *testing.T) {
+	b := settingsBackend()
+	m := newTestModel(t, i18n.English, b, wideWidth, 40)
+	m.euid = func() int { return 0 }
+	daily := seq(keys("tab"), retype("120m"), keys("tab"), backspaces(30), typed("daily"))
+	send(m, seq(toSchedule, retype("02:30"), daily, keys("ctrl+s"))...)
+	contains(t, m, "Days: sun -> daily")
+	send(m, "y")
+	if m.set.pane.view.Changed() || held(m, fieldDays).Text != "mon,tue,wed,thu,fri,sat,sun" {
+		t.Fatalf("the saved schedule still waits:\n%s", m.render())
+	}
+	// The same value once more is no change of the host.
+	send(m, seq(keys("esc"), toSchedule, daily, keys("ctrl+s"))...)
+	if m.modal != nil || len(scheduleCalls[b]) != 1 || m.set.pane.view.Changed() {
+		t.Fatalf("the value in force was asked again:\n%s", m.render())
+	}
+	send(m, "esc")
+	if m.set.pane.open {
+		t.Fatalf("the settings stay open:\n%s", m.render())
 	}
 }
 

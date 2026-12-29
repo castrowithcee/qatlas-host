@@ -6,6 +6,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
 // The schedule of a fakeBackend lives beside it: schedules holds what each fake reads, scheduleCalls what was set.
@@ -51,17 +53,18 @@ func (f *fakeBackend) ScheduleSet(ctx context.Context, a ScheduleSetArgs) (Sched
 		return ScheduleInfo{}, errors.New(info.Problem)
 	}
 	if a.Gap != "" {
-		info.Gap = a.Gap
+		info.Gap = hostDuration(a.Gap)
 	}
 	if a.Zone != "" {
 		info.Zone = a.Zone
 	}
 	for i := range info.Places {
 		if len(a.Days) > 0 {
-			info.Places[i].Days = a.Days
+			days, _ := window.ParseDays(a.Days)
+			info.Places[i].Days = days.Names()
 		}
 		if a.Duration != "" && info.Places[i].Name == placeDeployment {
-			info.Places[i].Duration = a.Duration
+			info.Places[i].Duration = hostDuration(a.Duration)
 		}
 	}
 	anchor := info.Places[0].Start
@@ -75,6 +78,12 @@ func (f *fakeBackend) ScheduleSet(ctx context.Context, a ScheduleSetArgs) (Sched
 	}
 	schedules[f] = info
 	return info, nil
+}
+
+// hostDuration is s as the host spells it.
+func hostDuration(s string) string {
+	d, _ := window.ParseDuration(s)
+	return window.FormatDuration(d)
 }
 
 func scheduleRowsJSON(info ScheduleInfo) string {
