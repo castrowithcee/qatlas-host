@@ -108,7 +108,7 @@ scenario_tui_sudo() {
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
 	tui_area platform/schedule
-	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
+	# The section is the form of the schedule; a click takes the focus of its first field, wherever the focus
 	# stood before. The deployment place is the anchor plus the gap, so the anchor is two hours before the start.
 	tui_wait 'Time zone' 10
 	tui_click Anchor
@@ -136,9 +136,9 @@ scenario_tui_sudo() {
 	tui_type "$sa_login"
 	tui_send Enter
 	tui_wait 'The maintenance window is changed' 30
-	tui_send Enter
+	tui_wait Schedule 10 tui_settings_at
 	[ "$(window_field start)" = "$sa_start" ] || fail "the window was not set through sudo: $(qd --output json window show)"
-	tui_send Escape
+	tui_settings_close
 	log "scenario: the interface set the maintenance window to $sa_start through sudo"
 
 	step 'a Ctrl-C at the password prompt of a change in the Host area changes nothing and says the run was interrupted'

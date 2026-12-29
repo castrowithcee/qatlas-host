@@ -123,8 +123,8 @@ tui_menu_open() {
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
 # groups, folders, proposals, changes, log, updates, stations, services or profiles; monitoring/ usage, logs or
 # resources; deployment/ stacks, changes, runs, containers, proposals, creds, window, notify, hooks, backups or limits;
-# platform/ general, schedule, hostnotify, storage or areas. The titles are those of the language on the screen: the sidebar
-# shows Übersicht in German.
+# platform/ appearance, general, host, schedule, hostnotify, storage or areas, the sections of the window of the
+# settings. The titles are those of the language on the screen: the sidebar shows Übersicht in German.
 tui_place() {
 	tp_de=
 	tui_side_has Übersicht && tp_de=1
@@ -169,7 +169,9 @@ tui_place() {
 	backups/targets) tp_sub='Targets|Ziele' ;;
 	backups/regular) tp_sub='Regular backup|Regelmäßiges Backup' ;;
 	network/addresses) tp_sub='Addresses|Adressen' ;;
+	platform/appearance) tp_sub='Appearance|Aussehen' ;;
 	platform/general) tp_sub='General|Allgemein' ;;
+	platform/host) tp_sub=Host ;;
 	platform/schedule) tp_sub='Schedule|Zeitplan' ;;
 	platform/hostnotify) tp_sub='Host channels|Host-Kanäle' ;;
 	platform/storage) tp_sub='Storage|Speicher' ;;
@@ -189,15 +191,63 @@ tui_place() {
 
 # tui_area opens the place $1, see tui_place, by clicks on the main point and on the page in the sidebar and leads the
 # focus into the content. A main point opens on the page it showed last, so the click on the page follows at once. In
-# the stack detail the click leaves the detail.
+# the stack detail the click leaves the detail. The settings open over the page shown, see tui_settings_section.
 tui_area() {
 	tui_place "$1"
+	case $1 in platform/*)
+		tui_settings_open || tui_side_click main "$tp_click_title"
+		tui_settings_section "$tp_click_sub"
+		return
+		;;
+	esac
 	tui_side_click main "$tp_click_title"
 	# The entries below are those of the old main point until the click has drawn the new one.
 	tui_wait "$tp_click_title" 10 tui_main_shown
 	[ -z "$tp_page" ] || tui_side_click page "$tp_click_sub"
 	tui_send Tab
 	sleep 0.3
+}
+
+# tui_settings_open tells whether the window of the settings is on the screen, by its title in either language and the
+# cross that closes it.
+tui_settings_open() {
+	tui_screen | grep -qE '(─|═) (Settings|Einstellungen) .*× (─|═)'
+}
+
+# tui_settings_section waits for the window of the settings, clicks the section $1 in its list and leads the focus to
+# the first field. The section Host comes in once the host service has answered and moves the ones below it, so a click
+# that missed is repeated.
+tui_settings_section() {
+	tui_wait 'the settings' 10 tui_settings_open
+	i=0
+	while :; do
+		cell=$(tui_full | LC_ALL=C awk -v name="$1" "$tui_awk"'
+			match($0, "(│|║) [> ] " name " *(● *)?(│|║)") { print cells(substr($0, 1, RSTART - 1)) + 5, NR; exit }')
+		[ -n "$cell" ] || fail "cannot click '$1', the settings have no such section: $(tui_full)"
+		tui_press $cell
+		sleep 0.4
+		tui_settings_at "$1" && break
+		i=$((i + 1))
+		[ "$i" -lt 20 ] || fail "the click did not show the section $1 of the settings: $(tui_screen)"
+	done
+	tui_send Tab
+	sleep 0.3
+}
+
+# tui_settings_at tells whether the settings show the section $1; a change that waits marks it with a dot.
+tui_settings_at() {
+	tui_screen | grep -qE "(│|║) > $1 *(● *)?(│|║)"
+}
+
+# tui_settings_close closes the settings with Escape, which asks nothing: no change waits any more.
+tui_settings_close() {
+	tui_send Escape
+	i=0
+	while tui_settings_open; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "the settings stay open: $(tui_screen)"
+		sleep 0.25
+	done
 }
 
 # tui_page_shown tells whether the page $1 (containers, stacks or the changes of Deployment) is shown, by the head row
@@ -220,7 +270,8 @@ tui_main_shown() {
 # tui_area_menu opens the place $1, see tui_place, from the menu: m opens it, Home goes to its first row and Down
 # walks to the title of the main point and then to the title of the page below it, both unfolded in the menu.
 # Enter chooses it. The menu must be gone afterwards, and the focus ends in the content. The detail of a stack
-# shows its sections for the Stacks entry, so the detail is left with Escape before.
+# shows its sections for the Stacks entry, so the detail is left with Escape before. The settings are the last row and
+# have no pages below them: Enter opens their window, see tui_settings_section.
 tui_area_menu() {
 	tui_place "$1"
 	tui_send m
@@ -233,6 +284,15 @@ tui_area_menu() {
 		tui_send m
 		tui_wait 'the menu' 10 tui_menu_open
 	fi
+	case $1 in platform/*)
+		tui_send End
+		sleep 0.3
+		tui_walk_down 'the settings in the menu' tui_area_marked "$tp_title"
+		tui_send Enter
+		tui_settings_section "$tp_click_sub"
+		return
+		;;
+	esac
 	tui_send Home
 	sleep 0.3
 	tui_walk_down "the main point $1 in the menu" tui_area_marked "$tp_title"
@@ -319,9 +379,10 @@ tui_send() {
 
 # tui_toast prints the text of the toast at the lower right as one line, nothing where none stands: a toast wraps
 # at about 40 columns, so a longer sentence never stands on one line of the screen. It finds the card by its bar
-# and takes, line by line above it, the cells between the columns of the card's borders.
+# and takes, line by line above it, the cells between the columns of the card's borders. It reads the whole screen: over
+# a window that covers the edge of the sidebar the lines of the content alone would not line up.
 tui_toast() {
-	tui_screen | LC_ALL=C awk '
+	tui_full | LC_ALL=C awk '
 		function cells(s, c,    n) {
 			while (match(s, /^([\001-\177]|[\300-\367][\200-\277]*)/)) {
 				c[++n] = substr(s, 1, RLENGTH)
@@ -365,9 +426,16 @@ tui_has_action() {
 		grep -qE -- "(^ |  |\[[ !]|> )([^ -~]+ |\+ )?($1)(  | \]| <|\$)"
 }
 
-# tui_setting_focused tells whether the setting $1 of Settings > General has the focus: its value starts with '>'.
+# tui_setting_focused tells whether the field $1 in the window of the settings has the focus: its value, which stands
+# on the line of the name, starts with '>'.
 tui_setting_focused() {
-	tui_screen | grep -qE "(^|│) *$1 +> "
+	tui_screen | grep -qE "(│|║) *(● *)?$1 +> "
+}
+
+# tui_setting_is tells whether a field in the window of the settings holds a value; $1 is both, as in 'mouse: on'. The
+# former value stands behind that of a changed field.
+tui_setting_is() {
+	tui_screen | grep -qE "(│|║) *(● *)?${1%%: *} +(> )?${1#*: } *(▾|was: |▐|▕|│|║)"
 }
 
 # tui_field prints the value of the form field with the label $1, which stands on the line below its label.

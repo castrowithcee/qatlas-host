@@ -194,7 +194,7 @@ scenario_tui_setup() {
 	step 'Settings > Schedule: the maintenance window is moved away from now through the schedule'
 	win_start=$(date -u -d '+12 hours' +%H:%M)
 	tui_area platform/schedule
-	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
+	# The section is the form of the schedule; a click takes the focus of its first field, wherever the focus
 	# stood before. The deployment place is the anchor plus the gap, so the anchor is two hours before the start.
 	tui_wait 'Time zone' 10
 	tui_click Anchor
@@ -217,7 +217,7 @@ scenario_tui_setup() {
 	tui_wait 'Change the schedule of the host?' 10
 	tui_send y
 	tui_wait 'The maintenance window is changed' 20
-	tui_send Enter
+	tui_settings_close
 	[ "$(window_field start)" = "$win_start" ] && [ "$(window_field open)" = false ] ||
 		fail "the window was not set through the interface: $(qd --output json window show)"
 
@@ -827,7 +827,7 @@ scenario_tui_check() {
 	tui_send Enter
 	tui_send Escape
 
-	step 'Settings > Areas: hides Deployment and shows it again, and hiding stops and removes nothing'
+	step 'Settings > Areas: the choice hides Deployment and shows it again once it is saved, and hiding stops and removes nothing'
 	# The host has a deploy service and no file, so Deployment is shown by default; only root writes the file.
 	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "default"' >/dev/null ||
 		fail "area show does not say on by default: $(qd area show)"
@@ -835,22 +835,31 @@ scenario_tui_check() {
 	if docker exec "$host" test -e /etc/qhost/areas.json; then fail 'a refused area off wrote the file'; fi
 	tui_area platform/areas
 	tui_wait 'Deployment is shown' 10
-	tui_send e
+	tui_wait Deployment 10 tui_setting_focused
+	tui_wait 'Deployment: shown' 10 tui_setting_is
+	tui_next_choice
+	tui_wait 'Deployment: hidden' 10 tui_setting_is
+	tui_send C-s
 	tui_wait 'Hide Deployment?' 10
 	tui_has 'The deploy service keeps running' || fail "the question does not say that the service keeps running: $(tui_screen)"
 	tui_send y
 	tui_wait 'Deployment is hidden.' 20
-	tui_send Enter
+	tui_settings_close
 	qd_stdout --output json area show | jq -e '.deploy == "off" and .deploy_source == "file"' >/dev/null ||
 		fail "area show does not say off after hiding: $(qd area show)"
 	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'hiding Deployment stopped the deploy service'
 	service_serving || fail 'the services do not answer after hiding Deployment'
 	if tui_side_has "$tui_icon_deployment Deployment"; then fail "the sidebar still shows Deployment: $(tui_full)"; fi
-	tui_send e
+	tui_area platform/areas
+	tui_wait Deployment 10 tui_setting_focused
+	tui_wait 'Deployment: hidden' 10 tui_setting_is
+	tui_prev_choice
+	tui_wait 'Deployment: shown' 10 tui_setting_is
+	tui_send C-s
 	tui_wait 'Show Deployment?' 10
 	tui_send y
 	tui_wait 'Deployment is shown.' 20
-	tui_send Enter
+	tui_settings_close
 	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "file"' >/dev/null ||
 		fail "area show does not say on after showing: $(qd area show)"
 	tui_side_has "$tui_icon_deployment Deployment" || fail "the sidebar does not show Deployment again: $(tui_full)"
