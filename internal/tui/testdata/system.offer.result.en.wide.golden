@@ -1,11 +1,11 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
+   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services   Profiles              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  close • open Profiles                                                                                   actions • help 
   The profile is assigned to the layer Role. Matched: 3, failed: 0, open: 3.                                            
                                                                                                                         
-  What failed or is open stays a difference. Settings > Profiles compares the host again and offers it.                 
+  What failed or is open stays a difference. Host > Profiles compares the host again and offers it.                     
                                                                                                                         
   Change 1 of 5: updates, updates.auto-setup  matched                                                                   
     Set up automatic updates.                                                                                           

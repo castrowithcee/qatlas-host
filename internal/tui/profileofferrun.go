@@ -158,7 +158,7 @@ func (m *Model) showOfferResult(o *profileOffer, rows []offerRow) {
 		md.consequence = t.Lookup(textOfferDoneAll)
 	}
 	md.body = func(width int) []string { return m.offerResultLines(o, byChange, width) }
-	md.choose = func() tea.Cmd { return m.openTab(areaPlatform, kittui.TabID(pageProfiles)) }
+	md.choose = func() tea.Cmd { return m.openTab(areaHost, kittui.TabID(pageProfiles)) }
 	m.openOfferSheet(md, kittui.DialogSpec{Title: textTitleOfferDone, Notice: true, Details: dialogLines([]string{md.consequence}),
 		Answers: []kittui.Answer{{Action: actChoose, Label: textAnswerOfferProfiles}, {Action: actNo, Label: textAnswerClose}}})
 }

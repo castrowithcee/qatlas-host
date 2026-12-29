@@ -34,8 +34,8 @@ func toUpdatesPage(t *testing.T, m *Model, ov pkgmgr.Overview, err error) {
 		m.autoSrc = autoSource(demoAutoForeign(), nil)
 	}
 	m.setZone(kittui.ZoneSubtabs)
-	// Left from the first tab wraps to the last, the services; the control stations and the updates come before.
-	send(m, "left", "left", "left")
+	// Left from the first tab wraps to the last, the profiles; services, control stations and updates come before.
+	send(m, "left", "left", "left", "left")
 	if m.sys.page != pageUpdates {
 		t.Fatalf("page %s, want the updates page", m.sys.page)
 	}

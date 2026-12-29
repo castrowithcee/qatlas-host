@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Change the host ════════════════════════════════════════ × ═╗         ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ S║ ⚠ Set up automatic updates: security updates only, with a    ║Deployment   ⚙ Settings     
-   Users   Groups   Folders ║   restart when an update needs one?                          ║ces                         
+   Users   Groups   Folders ║   restart when an update needs one?                          ║ces   Profiles              
 ────────────────────────────║                                                              ║────────────────────────────
                             ║ The restart stops all services and all stacks of this host.  ║             actions • help 
 ╭───────────────────────────║ A late update run can hit the window of the deployment while ║───────────────────────────╮

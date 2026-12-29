@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
+   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services   Profiles              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  cancel • yes, with sudo • tick • next change                                                            actions • help 
     [x] Change 1 of 5: updates, updates.auto-setup                                                                     ▕
@@ -36,5 +36,5 @@
                                                                                                                        ▕
     [-] Change 5 of 5: firewall, firewall.enable                                                                       ▕
       Not in this approval: a change before it is taken back unless a new login confirms it, and only one of that kind ▕
-      runs at a time. It stays a difference under Settings > Profiles, or runs now when you leave every such change    ▕
-      before it out.                                                                                                   ▕
+      runs at a time. It stays a difference under Host > Profiles, or runs now when you leave every such change before ▕
+      it out.                                                                                                          ▕
