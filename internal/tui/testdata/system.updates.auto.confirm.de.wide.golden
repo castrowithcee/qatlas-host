@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Host ändern ════════════════════════════════════════════ × ═╗        ⠋ Lauf web-shop 0:42
    Übersicht  [Host]  Sicher║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║  Einstellungen             
-   Benutzer   Gruppen   Ordn║   mit Neustart, wenn ein Update ihn braucht?                 ║   Dienste                  
+   Benutzer   Gruppen   Ordn║   mit Neustart, wenn ein Update ihn braucht?                 ║   Dienste   Profile        
 ────────────────────────────║                                                              ║────────────────────────────
                             ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║           Aktionen • Hilfe 
 ╭───────────────────────────║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║───────────────────────────╮

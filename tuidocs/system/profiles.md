@@ -1,8 +1,8 @@
 ---
 title: Profiles
-order: 8
+order: 16
 keywords: [profiles, profile, layer, base, role, deviation, assign, remove, wanted state, building block, profile source, git, repository, deploy key, host key, fingerprint, commit, new state, compare, export, difference, apply, sudo, administrator, ssh, firewall, port]
-screens: ["platform/profiles", "title:title.profileassign", "title:title.profileremove", "title:title.profilesource", "title:title.profilesourceremove", "title:title.profiletake", "title:title.driftpassword", "title:title.profileexport", "title:title.profileexportadmin", "title:title.profilesave"]
+screens: ["host/profiles", "title:title.profileassign", "title:title.profileremove", "title:title.profilesource", "title:title.profilesourceremove", "title:title.profiletake", "title:title.driftpassword", "title:title.profileexport", "title:title.profileexportadmin", "title:title.profilesave"]
 ---
 # Profiles
 

@@ -38,7 +38,7 @@ func toStationsPage(t *testing.T, m *Model, h HostStations) {
 	t.Helper()
 	m.hostStations = h
 	m.setZone(kittui.ZoneSubtabs)
-	send(m, "left", "left") // the first tab wraps round to the last, the services, and one more to the stations
+	send(m, "left", "left", "left") // wraps round to the last tab, profiles; services and stations come before
 	if m.sys.page != pageStations {
 		t.Fatalf("page %s, want the control stations page", m.sys.page)
 	}

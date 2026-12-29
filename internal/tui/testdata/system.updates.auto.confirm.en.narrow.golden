@@ -1,6 +1,6 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗hop 0:42
   Overvi║ ⚠ Set up automatic updates: security updates only, with a    ║Settings
-  Users ║   restart when an update needs one?                          ║rvices  
+  ‹+2 Fo║   restart when an update needs one?                          ║ofiles  
 ────────║                                                              ║────────
         ║ The restart stops all services and all stacks of this host.  ║ • help 
 ╭───────║ A late update run can hit the window of the deployment while ║───────╮

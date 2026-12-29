@@ -267,7 +267,7 @@ func TestAnInterruptedProfileSaysWhatStaysAndLeadsToTheProfilesPage(t *testing.T
 		t.Fatalf("ran %v", f.reqs)
 	}
 	text := sheetText(m)
-	lacks(t, "the result", text, "Matched: 1, failed: 1, open: 4.", "Settings > Profiles compares the host again", "open, not reached", `the check\x1b[31m failed`)
+	lacks(t, "the result", text, "Matched: 1, failed: 1, open: 4.", "Host > Profiles compares the host again", "open, not reached", `the check\x1b[31m failed`)
 	if strings.Contains(text, "takes it back") {
 		t.Error("a change that does not stand is offered for an undo")
 	}
@@ -275,7 +275,7 @@ func TestAnInterruptedProfileSaysWhatStaysAndLeadsToTheProfilesPage(t *testing.T
 		t.Error("the Profiles page would show the comparison from before the run")
 	}
 	send(m, "c")
-	if m.tabArea() != areaPlatform || m.set.page != pageProfiles || m.modal != nil {
+	if m.tabArea() != areaHost || m.set.page != pageProfiles || m.modal != nil {
 		t.Fatalf("area %s, page %s", m.tabArea(), m.set.page)
 	}
 }

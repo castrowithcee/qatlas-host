@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
+   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services   Profiles              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  cancel • yes, with sudo • tick • next change                                                            actions • help 
   ⚠ Assign the profile of the control station office to the layer Role and run the ticked changes?                     ▐
                                                                                                                        ▐
   The profile is assigned first, then the changes run one after the other, each with its own entry under Host >        ▐
   Changes. The first that fails ends the run, and what ran before it stays. What does not run stays a difference under ▐
-  Settings > Profiles.                                                                                                 ▐
+  Host > Profiles.                                                                                                     ▐
                                                                                                                        ▐
   why proposed: The new web hosts.                                                                                     ▐
                                                                                                                        ▐
