@@ -1,11 +1,10 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ✐ einschalten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                     ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit         ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
-  ▸ ◈ Backups            ▐││ Commit wieder her.                                                                        │
-  ▸ ◷ Überwachung        ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◎ Host               ▕│ ✐ einschalten  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                     ↯ Aktionen  ⍰ Hilfe 
+  ▸ ▣ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups            ▐││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
+  ▸ ◷ Überwachung        ▐││ Commit wieder her.                                                                        │
+  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
   ▸ ◌ Netzwerk           ▐│                                                                                             
   ▾ ▤ Deployment         ▐│                                                                                             
         Stacks           ▐│                                                                                             
@@ -17,8 +16,9 @@
         Wartungsfenster  ▐│                                                                                             
         Benachrichtigung…▐│                                                                                             
         Webhooks         ▐│                                                                                             
-       [Backups]         ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Backups]         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

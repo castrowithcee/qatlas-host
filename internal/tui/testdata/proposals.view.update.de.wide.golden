@@ -19,7 +19,7 @@
         Webhooks          │    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von  
         Backups           │    allein nicht nehmen.                                                                     
         Limits            │    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert   
-  ▸ ⚙ Einstellungen       │    ist, etwa neue Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die 
+                          │    ist, etwa neue Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die 
                           │    Release Notes, bevor du freigibst.                                                       
                           │    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er   
                           │    Backup-Regeln hat, die Änderung der .env-Datei wird committet und gepusht, dann wird der 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

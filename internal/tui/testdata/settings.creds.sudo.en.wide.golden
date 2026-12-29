@@ -19,7 +19,7 @@
         Webhooks          │ ║ The service stores the value and never shows it again. A     ║                            
         Backups           │ ║ credential of that name is replaced.                         ║                            
         Limits            │ ║ $ sudo qhost credential set --output json --                 ║                            
-  ▸ ⚙ Settings            │ ║   registry.registry.example.test-5000                        ║                            
+                          │ ║   registry.registry.example.test-5000                        ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

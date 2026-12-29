@@ -8,7 +8,7 @@
   ▦  │Admin                                                                    ▕
   ◌  │ yes                                                                   ▾ ▕
   ▤  │─────────────────────────────────────────────────────────────────────────▕
-  ⚙  │Docker                                                                   ▕
+     │Docker                                                                   ▕
      │ no                                                                    ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▐
      │Further groups                                                           ▐
@@ -17,8 +17,8 @@
      │SSH keys                                                                 ▐
      │ (hidden, lines: 1)                                                      ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │Optional. Paste public keys, one per line. They are not shown.           ▐
-     │                                                                          
+─────│Optional. Paste public keys, one per line. They are not shown.           ▐
+  ⚙  │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

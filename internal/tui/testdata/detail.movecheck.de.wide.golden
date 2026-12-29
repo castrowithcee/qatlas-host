@@ -24,7 +24,7 @@
         Webhooks          │      Betrifft: db: /srv/db-data                                                            ▐
         Backups           │                                                                                            ▐
         Limits            │  Warnungen (1)                                                                             ▐
-  ▸ ⚙ Einstellungen       │  Der Umzug geht, aber das bleibt zurück oder braucht deine Aufmerksamkeit.                 ▐
+                          │  Der Umzug geht, aber das bleibt zurück oder braucht deine Aufmerksamkeit.                 ▐
                           │    Ein Webhook ruft diesen Stack auf. Seine geheime Adresse gehört zu diesem Host, der     ▐
                           │    andere Host braucht eine neue.                                                          ▐
                           │      Zu tun: Lege auf dem anderen Host einen Webhook für den Stack an und trage seine      ▐
@@ -40,8 +40,8 @@
                           │                                                                                            ▐
                           │  Images (2)                                                                                ▐
                           │    demo/web:1.2, Architektur: amd64                                                        ▕
-                          │    demo/db:9, Architektur: unbekannt                                                       ▕
-                          │                                                                                            ▕
+──────────────────────────│    demo/db:9, Architektur: unbekannt                                                       ▕
+    ⚙ Einstellungen       │                                                                                            ▕
   « Einklappen            │  Konnte nicht geprüft werden (2)                                                           ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

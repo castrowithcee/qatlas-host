@@ -8,7 +8,7 @@
   ▦  │───────────────────────────────────────────────── 
   ◌  │Registry-Host                                     
  [▤] │ _                                                
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │nur beim Registry-Login. Mit Port als host:port,  
      │Docker Hub als docker.io                          
      │[!] Das ist kein Registry-Host. Korrigiere das    
@@ -23,8 +23,8 @@
      │───────────────────────────────────────────────── 
      │[!] Nötig ist ein Wert von 4 bis 8192 Zeichen     
      │ohne Steuerzeichen. Korrigiere das Feld.          
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

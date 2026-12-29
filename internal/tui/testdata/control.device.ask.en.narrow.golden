@@ -43,8 +43,8 @@
   ║   --output json --role=read --confirm            ║  
   ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │  every 5 minutes only fixed read questions and   
+──╚══════════════════════════════════════════════════╝  
+  ⚙  │  every 5 minutes only fixed read questions and   
   »  │  changes nothing on its own.                     
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

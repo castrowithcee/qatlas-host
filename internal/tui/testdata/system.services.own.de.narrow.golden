@@ -8,7 +8,6 @@
   ▦  │> qhost-hook.service  läuft           ja               von Qatlas Host v… 
   ◌  │  ssh.service         läuft           ja               OpenBSD Secure Sh… 
   ▤  │  demo-idle.service   gestoppt        nein             Demo idle service  
-  ⚙  │                                                                          
      │                                                                          
      │                                                                          
      │                                                                          
@@ -18,7 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst        
+─────│                                                                          
+  ⚙  │  qhost-hook.service ist ein Dienst von Qatlas Host, den es selbst        
   »  │  verwaltet, deshalb bietet diese Seite dafür keine Aktion.               
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

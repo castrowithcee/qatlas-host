@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Save the update rules of the stack demo-stack?             ║        
   ◌  │●M║                                                              ║       ▐
  [▤] │ m║ A commit with the new rules is created in the stack          ║omatic ▐
-  ⚙  │━━║ repository and pushed to its remote. The rules act on the    ║━━━━━━━▐
+     │━━║ repository and pushed to its remote. The rules act on the    ║━━━━━━━▐
      │ a║ next update.                                                 ║st     ▐
      │ C║ update.mode: "automatic" -> "manual"                         ║       ▕
      │ p║ $ sudo qhost stack settings set --file - --output json --    ║     ▾ ▕
@@ -17,8 +17,8 @@
      │ d║                               > cancel <  [ yes, with sudo ] ║     ▾ ▕
      │──╚══════════════════════════════════════════════════════════════╝───────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

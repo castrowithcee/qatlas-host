@@ -8,7 +8,7 @@
   ▦  │    data/files                                    
   ◌  │                                                  
  [▤] │Besitzer                                          
-  ⚙  │ 1000:10x_                                        
+     │ 1000:10x_                                        
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │UID:GID des Benutzers, als der der Container      
      │läuft, z. B. 1000:1000                            
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

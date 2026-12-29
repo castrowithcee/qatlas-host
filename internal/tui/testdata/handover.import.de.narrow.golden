@@ -8,7 +8,7 @@
   ▦  │  Prüfungen eines Imports von Hand. Vergleiche die SHA-256-Prüfsumme mit ▐
   ◌  │  dem anderen Host, bevor du weitermachst.                               ▐
  [▤] │                                                                         ▐
-  ⚙  │  SHA-256-Prüfsumme des Archivs                                          ▐
+     │  SHA-256-Prüfsumme des Archivs                                          ▐
      │    abababababababababababababababababababababababababababababababab     ▐
      │    Vergleiche sie mit der Prüfsumme, die der andere Host zeigt. Weichen ▐
      │    sie ab, lehne den Vorschlag ab: Das Archiv kommt nicht von dort.     ▐
@@ -17,8 +17,8 @@
      │  submitted 2026-10-30 14:00, expires 2026-11-06 14:00:                  ▐
      │    handover: m-00000000000000000000000000000002                         ▐
      │    stack:    shop                                                       ▐
-     │    source:   host-a (the name the control station gives it; nothing     ▕
-     │  proves it)                                                             ▕
+─────│    source:   host-a (the name the control station gives it; nothing     ▕
+  ⚙  │  proves it)                                                             ▕
   »  │  Preview of the import:                                                 ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

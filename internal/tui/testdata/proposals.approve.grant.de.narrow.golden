@@ -8,7 +8,7 @@
   ▦  │  anlegt. Er lehnt ab und wendet nichts an, wenn der Vorschlag oder die  ▐
   ◌  │  Freigabe nicht die gezeigte ist. Die Freigabe gilt für den Benutzer und▐
  [▤] │  jeden Agenten unter diesem Konto.                                      ▐
-  ⚙  │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als      ▐
+     │    ana (UID 1001) darf ohne sudo den Stack demo aktualisieren, als      ▐
      │    dauerhafte Freigabe.                                                 ▐
      │    angefragter Ablauf: nach Ende von 2030-01-31 (UTC)                   ▐
      │    Begründung des Einreichers, wie geschrieben                          ▐
@@ -17,8 +17,8 @@
      │    Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.          ▐
      │    Backup des Stacks: eingerichtet                                      ▐
      │    Prüfung des Stacks: nicht eingerichtet                               ▐
-     │    !! Ein Update, das mit dieser Freigabe startet, committet und pusht  ▐
-     │    in die Quelle des Stacks.                                            ▕
+─────│    !! Ein Update, das mit dieser Freigabe startet, committet und pusht  ▐
+  ⚙  │    in die Quelle des Stacks.                                            ▕
   »  │                                                                         ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

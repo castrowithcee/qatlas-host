@@ -69,7 +69,6 @@ func TestGoldenSettingsUsageHistoryBroken(t *testing.T) {
 		drain(m, m.readFreeSwitch())
 		toHostPage(m)
 		toGeneralField(t, m, fieldFreeCmds)
-		send(m, "pgdown")
 	})
 }
 
@@ -148,10 +147,8 @@ func TestUsageHistoryWithAnUnusableFileNamesItAndOffersNoChange(t *testing.T) {
 	h := demoHistory(t)
 	h.err = control.NewError(control.CodeNoHistory, "the settings file /var/lib/qhost/usage-history.json of the usage history cannot be used")
 	toHistoryField(t, m, h)
-	send(m, "pgdown") // the read-only line takes no focus
-	screen := flat(m.render())
-	if !strings.Contains(screen, "/var/lib/qhost/usage-history.json") || strings.Contains(screen, "Keep raw values") {
-		t.Fatalf("the form does not name the file or still offers fields:\n%s", screen)
+	if got := held(m, fieldHistory).Text; !strings.Contains(got, "/var/lib/qhost/usage-history.json") || strings.Contains(m.render(), "Keep raw values") {
+		t.Fatalf("the section does not name the file or still offers fields: %q\n%s", got, m.render())
 	}
 	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {

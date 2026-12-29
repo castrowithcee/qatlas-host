@@ -9,7 +9,7 @@
   ▸ ◌ Network             │      db.example.org:2222  unreachable: host key changed  -         not available  -         
   ▸ ▤ Deployment          │  ▾ ■ Without a group (1)                                                                    
     ⌖[Control]            │      new.example.org      not checked yet                -         not available  -         
-  ▸ ⚙ Settings            │ ╔═ Take over the hosts ════════════════════════════════════ × ═╗                            
+                          │ ╔═ Take over the hosts ════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Take over the hosts of this list? New ones: 2.             ║                            
                           │ ║                                                              ║                            
                           │ ║ New hosts come with their group and wait here until they let ║                            
@@ -43,8 +43,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+──────────────────────────│                                                                                             
+    ⚙ Settings            │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
   « Collapse              │  and changes nothing on its own.                                                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

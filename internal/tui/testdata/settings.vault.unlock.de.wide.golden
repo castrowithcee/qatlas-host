@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Tresor öffnen                                                                              
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Öffnen mit                                                                                   
-  ▸ ◷ Überwachung         │ Wiederherstellungsschlüssel                                                              ▾  
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │Passphrase oder Wiederherstellungsschlüssel                                                  
-  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
-  ▾ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Allgemein         │verborgen, hier eingefügt und nie auf dem Server gespeichert                                 
-        Zeitplan          │                                                                                             
-       [Host-Kanäle]      │                                                                                             
-        Speicher          │                                                                                             
-        Bereiche          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║   Zeitplan      ╔═ Tresor öffnen ══════════════════════════════════════════ × ═╗────────────────╮║          
+  ▸ ▦ Soft║ > Host-Kanäle   ║ Öffnen mit                                                   ║                │║          
+  ▸ ◌ Netz║   Speicher      ║  Wiederherstellungsschlüssel                              ▾  ║ sind nicht     │║          
+  ▾ ▤ Depl║   Bereiche      ║ ──────────────────────────────────────────────────────────── ║hn mit          │║          
+       [St║                 ║ Passphrase oder Wiederherstellungsschlüssel                  ║                │║          
+        Än║                 ║  ••••••••••••••••••••••••_                                   ║                │║          
+        Lä║                 ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║────────────────╯║          
+        Co║                 ║ verborgen, hier eingefügt und nie auf dem Server gespeichert ║                 ║          
+        Vo║                 ║                                                              ║                 ║          
+        Zu║                 ║                                 [ Verwerfen ]  [ speichern ] ║                 ║          
+        Wa║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

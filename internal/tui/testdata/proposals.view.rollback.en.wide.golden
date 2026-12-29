@@ -19,7 +19,7 @@
         Webhooks          │    These versions would be set:                                                             
         Backups           │       APP_VERSION: 2.0.0 -> 1.9.0                                                           
         Limits            │       DB_VERSION: 16.2 -> 16.1                                                              
-  ▸ ⚙ Settings            │    Afterwards the stack is pinned on these versions: no update and no maintenance window    
+                          │    Afterwards the stack is pinned on these versions: no update and no maintenance window    
                           │    moves it on until you release it.                                                        
                           │    You choose what happens to the data when you approve. The proposal holds no choice, and  
                           │    none is preselected.                                                                     
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

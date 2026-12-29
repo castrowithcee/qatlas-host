@@ -8,7 +8,7 @@
   ▦  │  Deployment (rootless:alice) · maintenance window · p-0001               
   ◌  │    From ana                                                              
   ▤  │  Host · host change · h-0002: not included, approving it needs your      
-  ⚙  │  input                                                                   
+     │  input                                                                   
      │  Deployment (system) · maintenance window · p-0001                       
      │    From ana                                                              
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

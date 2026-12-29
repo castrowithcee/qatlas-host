@@ -9,7 +9,7 @@
   ▸ ◌ Network             │  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▤ Deployment          │> secure-base       shipped         Base   Secure base host: hardened SSH, firewall with no… 
     ⌖[Control]            │  web-host-traefik  shipped         Role   Web host with Docker and Traefik: ports 22, 80 a… 
-  ▸ ⚙ Settings            │  web-host-caddy    shipped         Role   Web host with Docker and Caddy: ports 22, 80 and… 
+                          │  web-host-caddy    shipped         Role   Web host with Docker and Caddy: ports 22, 80 and… 
                           │  test-server       shipped         Role   Test server: runs the tests of your projects wit… 
                           │  roles/web.yaml    Git repository  -                                                        
                           │  roles/draft.yaml  Git repository  -      Cannot be sent: it holds a password               
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

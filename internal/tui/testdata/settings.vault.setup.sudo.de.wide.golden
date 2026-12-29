@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  Tresor einrichten                                                                          
-  ▸ ▣ Sicherheit          │                                                                                             
-  ▸ ◈ Backups             │Passphrase                                                                                   
-  ▸ ◷ Überwachung         │ (eingegeben, verborgen)                                                                     
-  ▸ ▦ Software            │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ◌ Netzwerk            │Passphrase wiederholen                                                                       
-  ▸ ▤ Deployment          │ ••••••••••••••••••••••••_                                                                   
-  ▾ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Allgemein         │verborgen, später nötig, um den Tresor zu ändern. Der Wiederherstellungsschlüssel öffnet     
-        Zeitplan          │ihn, wenn du sie vergisst                                                                    
-       [Host-Kanäle]      │Öffnet nach einem Neustart                                                                   
-        Speicher          │ ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗                         ▾  
-        Bereiche          │─║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║─────────────────────────── 
-                          │ ║                                                              ║                            
-                          │ ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║                            
-                          │ ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║                            
-                          │ ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║                            
-                          │ ║ nicht hat.                                                   ║                            
-                          │ ║ $ sudo qhost vault setup --stdin --output json               ║                            
-                          │ ║                                                              ║                            
-                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
+  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ▣ Sich╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◈ Back║  ⌕ Suchen…                                                                                       ║          
+  ▸ ◷ Über║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▦ Soft║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
+  ▸ ◌ Netz║   Allgemein        │                                                                             ║          
+  ▾ ▤ Depl║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+       [St║ > Host-Kanäle      │ │   ▾ ⚠ Zugangsdaten des Hosts liegen unverschlüsselt.                     │║          
+        Än║   Speicher         │ │     Zugangsdaten ohne Tresor: 2. $ richtet einen Tresor ein, der sie     │║          
+        Lä║   Bereiche      ╔═ Tresor einrichten ══════════════════════════════════════ × ═╗                │║          
+        Co║                 ║ Passphrase                                                   ║                │║          
+        Vo║                 ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗────────────────╯║          
+        Zu║                 ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║                 ║          
+        Wa║                 ║                                                              ║                 ║          
+        Be║                 ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║                 ║          
+        We║                 ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║                 ║          
+        Ba║                 ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║                 ║          
+        Li║                 ║ nicht hat.                                                   ║                 ║          
+          ║                 ║ $ sudo qhost vault setup --stdin --output json               ║                 ║          
+          ║                 ║                                                              ║                 ║          
+          ║                 ║                              > abbrechen <  [ ja, mit sudo ] ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                 ║                                 [ Verwerfen ]  [ speichern ] ║                 ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+    ⚙ Einstellungen       │                                                                                             
+  « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

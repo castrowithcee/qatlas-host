@@ -8,7 +8,7 @@
   ▦  │  ╔═ Remove the settings of a stack ═════════════════════════ × ═╗       ▐
   ◌  │  ║ ⚠ Remove all settings of the stack demo-stack?               ║       ▕
  [▤] │╭─║                                                              ║──────╮▕
-  ⚙  ││ ║ A commit deletes the settings file of the stack, with update ║      │▕
+     ││ ║ A commit deletes the settings file of the stack, with update ║      │▕
      ││ ║ rules, backup, compose files and check, and is pushed to its ║      │▕
      │╰─║ remote. Afterwards the stack is deployed but never updated.  ║──────╯▕
      │╭─║                                                              ║──────╮▕
@@ -17,8 +17,8 @@
      │╭─ Changelog ───────────────────────────────────────────────────────────╮▕
      ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
      ││   source example/app                                                  │▕
-     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-     ││     Adds a dark theme.                                                │▕
+─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  ⚙  ││     Adds a dark theme.                                                │▕
   »  ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

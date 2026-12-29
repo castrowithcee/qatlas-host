@@ -8,7 +8,7 @@
   ▦  │                                                 ▕
   ◌  │  Routen und Ports des alten Hosts (7)           ▕
  [▤] │    Sie werden eingerichtet, sobald der Stack    ▕
-  ⚙  │    läuft. Scheitert etwas davon, bleibt der     ▕
+     │    läuft. Scheitert etwas davon, bleibt der     ▕
      │    Import bestehen, und das Ergebnis nennt es   ▕
      │    mit dem Befehl.                              ▕
      │    Route a.example.org zum Dienst web: wird     ▕
@@ -53,8 +53,8 @@
      │      nicht lesen. Der Import sieht als root noch▐
      │      einmal nach, bevor er den Port öffnet.     ▐
      │      Einzelheit: permission denied              ▐
-     │    Port 9090 von web: bleibt geschlossen        ▐
-     │      Die Firewall des alten Hosts hatte ihn     ▐
+─────│    Port 9090 von web: bleibt geschlossen        ▐
+  ⚙  │      Die Firewall des alten Hosts hatte ihn     ▐
   »  │      nicht offen.                               ▐
 ─────┴──────────────────────────────────────────────────
                                                         

@@ -39,6 +39,20 @@ type settingChange struct {
 	input func(ctx context.Context, b Backend) ([]byte, error)
 	// decode reads the answer of the command into what applySetting takes; false when the answer holds none.
 	decode func(sudoRun) (any, bool)
+	// then, where set, runs once the change has ended, however it ended.
+	then func()
+}
+
+// settingEndMsg carries the answer of a change of root that something waits for.
+type settingEndMsg struct {
+	answer tea.Msg
+	then   func()
+}
+
+func (msg settingEndMsg) step(m *Model) tea.Cmd {
+	defer msg.then()
+	_, cmd := m.dispatch(msg.answer)
+	return cmd
 }
 
 // askSetting asks for the confirmation of a change; without root the question shows the command.
@@ -54,8 +68,15 @@ func (m *Model) askSetting(c settingChange) {
 	}
 	if m.euid() == 0 {
 		m.askLines(c.title, c.question, c.consequence, lines, c.danger, func() tea.Cmd {
-			return m.writeCall(c.op, c.name, c.direct)
+			call := m.writeCall(c.op, c.name, c.direct)
+			if c.then == nil {
+				return call
+			}
+			return func() tea.Msg { return settingEndMsg{answer: call(), then: c.then} }
 		})
+		if m.modal != nil {
+			m.modal.drop = c.then
+		}
 		return
 	}
 	m.askSettingSudo(c)
@@ -74,7 +95,7 @@ func (m *Model) askSettingSudo(c settingChange) {
 	}
 	var gen int
 	m.askSudo(sudoAsk{title: c.title, question: c.question, consequence: c.consequence, remote: c.remote, lead: lines, body: c.body,
-		danger: c.danger, args: c.args, input: c.input,
+		danger: c.danger, args: c.args, input: c.input, drop: c.then,
 		begin: func() { gen = m.beginSetting(); m.workBegin(c.op, c.name) },
 		done: func(r sudoRun) tea.Cmd {
 			msg := settingMsg{gen: gen, op: c.op, name: c.name}
@@ -83,7 +104,11 @@ func (m *Model) askSettingSudo(c settingChange) {
 			} else {
 				msg.err = sudoFailed(r.problem, r.code)
 			}
-			return m.applySetting(msg)
+			cmd := m.applySetting(msg)
+			if c.then != nil {
+				c.then()
+			}
+			return cmd
 		}})
 }
 

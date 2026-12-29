@@ -125,8 +125,8 @@ func TestUsagePageShowsLiveValuesWithoutHistory(t *testing.T) {
 	m.mouseOn = true
 	m.render()
 	clickOn(t, m, "History is off")
-	if m.area != areaSettings || m.set.page != pageHost {
-		t.Fatalf("the hint led to %s/%s", m.area, m.set.page)
+	if !m.set.pane.open || m.set.pane.view.Section() != sectionHost {
+		t.Fatalf("the hint opened no settings of the host:\n%s", m.render())
 	}
 }
 

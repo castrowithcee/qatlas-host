@@ -12,13 +12,13 @@
          [Übersicht]     ▐││║ Die laufenden Container des Stacks werden sofort vom Netz    ║                          │▕
           Update-Regeln  ▐│╰║ getrennt, und das Netz wird entfernt. Der Dienst behält      ║──────────────────────────╯▕
           Backup         ▐│╭║ seine anderen Netze.                                         ║──────────────────────────╮▕
-          Compose        ▐││║                                                              ║                          │▕
-          Prüfung        ▐│╰║                             > abbrechen <  [!ja, ausführen ] ║──────────────────────────╯▕
+          Compose        ▕││║                                                              ║                          │▕
+          Prüfung        ▕│╰║                             > abbrechen <  [!ja, ausführen ] ║──────────────────────────╯▕
         Änderungen       ▕│╭╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▕
         Läufe            ▕││ qhost-proxy-demo-stack  Datei von Qatlas Host                                            │▕
         Container        ▕││ Dienste: app                                                                             │▕
-        Vorschläge       ▕││ Datei: /var/lib/qhost/join/demo-stack.yaml                                               │▕
-        Zugangsdaten     ▕││ Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:  │▕
+──────────────────────────││ Datei: /var/lib/qhost/join/demo-stack.yaml                                               │▕
+    ⚙ Einstellungen       ││ Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:  │▕
   « Einklappen            ││   services:                                                                              │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

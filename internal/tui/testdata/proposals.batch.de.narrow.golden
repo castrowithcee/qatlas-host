@@ -8,7 +8,7 @@
   ▦  │  Deployment (rootless:alice) · Wartungsfenster · p-0001                  
   ◌  │    Von ana                                                               
   ▤  │  Host · Host-Änderung · h-0002: nicht enthalten, die Freigabe braucht    
-  ⚙  │  deine Eingabe                                                           
+     │  deine Eingabe                                                           
      │  Deployment (system) · Wartungsfenster · p-0001                          
      │    Von ana                                                               
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

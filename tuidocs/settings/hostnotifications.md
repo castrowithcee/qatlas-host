@@ -6,13 +6,13 @@ screens: ["platform/hostnotifications", "title:title.vaultsetup", "title:title.v
 ---
 # Host channels
 
-This page lists the notification channels of the host itself. They belong to the host service and work on a host without a deploy service. The channels of a deploy service are on Notifications.
+This section of the settings lists the notification channels of the host itself. They belong to the host service and work on a host without a deploy service. The channels of a deploy service are on Deployment > Notifications.
 
-- {up} and {down} choose a channel.
+- {up} and {down} choose a channel. {left} leads back to the sections. The buttons above the list run its actions with a click, wherever the focus is. Their keys act while the list has the focus. The context menu of a channel holds those that act on it.
 - {new} adds a channel, {edit} changes the chosen one, {test} sends one test message through it and {delete} removes it with its stored secrets. The forms and questions are those of Notifications, and so is the rule for when a message is sent: important events at once, the rest collected for 5 minutes into one table, a webhook one message per event.
 - Besides the events of Notifications, a channel of the host can select the events of the host itself, listed under Events of the host.
 - Without root, the question shows the `sudo qhost notify` command that runs. A proposal of an agent for a channel of the host is approved on Host > Proposals.
-- {reload} reads the list again.
+- {reload} reads the list again. {search} searches the whole window of the settings, not this list.
 
 The secret parts of a channel are hidden and never shown again.
 

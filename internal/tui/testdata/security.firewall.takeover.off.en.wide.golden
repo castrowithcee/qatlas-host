@@ -15,7 +15,7 @@
   ▸ ▦ Software            │ ║ Step 1 is done: ufw is on next to nftables. Open another     ║                            
   ▸ ◌ Network             │ ║ terminal now and check that you can still log in.            ║                            
   ▸ ▤ Deployment          │ ║ Qatlas Host deletes the rules of nftables for incoming       ║                            
-  ▸ ⚙ Settings            │ ║ connections and keeps its services from loading them at the  ║                            
+                          │ ║ connections and keeps its services from loading them at the  ║                            
                           │ ║ next start. From then on ufw alone decides which connections ║                            
                           │ ║ come in. Answer no to keep both firewalls on. Step 2 then    ║                            
                           │ ║ waits: run sudo qhost host apply firewall.takeover-other-off ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

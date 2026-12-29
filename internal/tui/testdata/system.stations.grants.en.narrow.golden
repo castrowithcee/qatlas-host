@@ -8,7 +8,7 @@
   ▦  ││     [ reload (R) ]                                                     │
   ◌  │╰────────────────────────────────────────────────────────────────────────╯
   ▤  │  Permissions of the control station lab                                  
-  ⚙  │                                                                          
+     │                                                                          
      │  PERMISSION                        STATE        UNTIL                    
      │  ─────────────────────────────────────────────────────                   
      │  gone: check for updates (system)  stack gone   no end                  ▕
@@ -17,8 +17,8 @@
      │    Turn on to let this control station run every action on every stack of
      │    rootless:demo, also later ones, without an approval. Only an admin    
      │    with sudo on this host allows this.                                   
-     │                                                                          
-     │  Run without an approval                                                 
+─────│                                                                          
+  ⚙  │  Run without an approval                                                 
   »  │    2026-10-29 09:00  restart the stack: shop (system)  done              
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

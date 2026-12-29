@@ -36,13 +36,31 @@ func TestEveryStoredNavigationLoadsAsTheSidebar(t *testing.T) {
 	}
 }
 
+// The settings are a window, so a start stored in them begins on the default start, without a warning.
+func TestAStoredStartInTheSettingsLoadsAsTheDefault(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, start := range []string{"settings", "platform"} {
+		path := filepath.Join(t.TempDir(), "tui.yaml")
+		if err := os.WriteFile(path, []byte("start: "+start+"\n"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if got, warnings := uiprefs.Load(path, schema); len(warnings) != 0 || got.Start != "overview" {
+			t.Errorf("%s: start %q, warnings %v", start, got.Start, warnings)
+		}
+	}
+}
+
 // room is where the content starts, right of the sidebar.
 func room(u person) int { m := u.model(); return m.frame().Workspace(m.frameSpec()).X }
 
-func (u person) on(area kittui.AreaID, zone kittui.FocusZone) {
+// on checks the focus of the page and whether the settings stand over it.
+func (u person) on(zone kittui.FocusZone, settings bool) {
 	u.Helper()
-	if m := u.model(); m.area != area || m.zone != zone {
-		u.Fatalf("on %s with the focus on %s, want %s on %s:\n%s", m.area, m.zone, area, zone, u.p.View())
+	if m := u.model(); m.zone != zone || (m.settingsWindow != nil) != settings || m.windows.Active() != settings {
+		u.Fatalf("the focus is on %s, settings %v, want %s and %v:\n%s", m.zone, m.settingsWindow != nil, zone, settings, u.p.View())
 	}
 }
 
@@ -82,17 +100,15 @@ func TestTheSidebarKeepsItsWidthAndStateOverARestart(t *testing.T) {
 func TestTheKeysReachThePagesAndLeaveTheContent(t *testing.T) {
 	u := person{t, start(t, english, testConfig(t, english, t.TempDir(), demoStation()))}
 	u.p.Press("up")
-	u.on(areaControl, kittui.ZoneSidebar)
-	u.p.Press("down", "enter")
-	u.on(areaPlatform, kittui.ZoneSidebar)
-	u.p.Press("down")
-	u.on(areaPlatform, kittui.ZoneSidebar)
+	u.on(kittui.ZoneSidebar, false)
 	u.p.Press("enter") // the page shown
-	u.on(areaPlatform, kittui.ZoneForm)
+	u.on(kittui.ZoneRows, false)
+	u.p.Press("up", "down", "enter")
+	u.on(kittui.ZoneSidebar, true)
 	u.p.Press("esc")
-	u.on(areaPlatform, kittui.ZoneSidebar)
+	u.on(kittui.ZoneSidebar, false)
 	u.p.Press("tab")
-	u.on(areaPlatform, kittui.ZoneForm)
+	u.on(kittui.ZoneRows, false)
 	u.p.Press("ctrl+space")
 	if !u.model().windows.Active() {
 		t.Fatalf("ctrl+space opens no overview:\n%s", u.p.View())
@@ -114,12 +130,14 @@ func (u person) clickSidebar(title string) {
 
 func TestTheMouseReachesThePagesAndTheWheelLeavesThem(t *testing.T) {
 	u := person{t, start(t, english, testConfig(t, english, t.TempDir(), demoStation()))}
-	u.clickSidebar("Settings")
-	u.on(areaPlatform, kittui.ZoneSidebar)
 	u.p.Send(tea.MouseWheelMsg{X: 3, Y: 6, Button: tea.MouseWheelDown})
-	u.on(areaPlatform, kittui.ZoneSidebar)
+	u.on(kittui.ZoneRows, false)
+	u.clickSidebar("Settings")
+	u.on(kittui.ZoneRows, true)
+	u.p.Click(1, 20) // beside the window
+	u.on(kittui.ZoneRows, false)
 	u.clickSidebar("Control")
-	u.on(areaControl, kittui.ZoneSidebar)
+	u.on(kittui.ZoneSidebar, false)
 }
 
 // On a narrow terminal the strip stands; the names lie over the content and take every key until they close.

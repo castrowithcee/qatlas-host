@@ -8,8 +8,8 @@
   ▦  ││ next opening: Sat 2026-10-31 03:00             │
   ◌  │╰────────────────────────────────────────────────╯
 >[▤] │    The host window follows the Deployment place  
-  ⚙  │    of the schedule. Change it on the Schedule    
-     │    page.                                         
+     │    of the schedule. Change it in Settings >      
+     │    Schedule.                                     
      │                                                  
      │                                                  
      │                                                  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

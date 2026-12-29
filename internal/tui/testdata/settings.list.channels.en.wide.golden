@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                                                   
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ ➤ deploy  ⇩ update  pause  ⌕ check registries  ⌕ check all  details       ↯ actions  ⍰ help 
+  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Secu╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◈ Back║  ⌕ Search…                                                                                       ║          
+  ▸ ◷ Moni║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▦ Soft║   Appearance       │ [ add ]  [ edit ]  [ send test ]  [ remove ]  [ vault ]                     ║          
+  ▸ ◌ Netw║   General          │                                                                             ║          
+  ▾ ▤ Depl║   Schedule         │ ╭──────────────────────────────────────────────────────────────────────────╮║          
+       [St║ > Host channels    │ │   ▾ ✗ The vault is locked.                                               │║          
+        Ch║   Storage          │ │     only a person opens it. The credentials of the host cannot be used,  │║          
+        Ru║   Areas            │ │     so its channels cannot send. $ opens it with the passphrase or the   │║          
+        Co║                    │ │     recovery key.                                                        │║          
+        Pr║                    │ │     [ vault ($) ]                                                        │║          
+        Cr║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Ma║                    │   NAME       TYPE     EVENTS  REPORT  TARGET                                ║          
+        No║                    │   ──────────────────────────────────────────                                ║          
+        We║                    │ > host-hook  webhook  failed  daily   -                                     ║          
+        Ba║                    │                                                                             ║          
+        Li║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║ n add  e edit  t send test  delete/d remove  $ vault  R reload  / search  esc close              ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
+    ⚙ Settings            │                                                                                             
+  « Collapse              │                                                                                             
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     ⠋ Run web-shop 0:42

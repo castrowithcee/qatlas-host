@@ -19,7 +19,7 @@ import (
 // proposal as it was shown and the argument list as it is. The switch that allows these proposals is turned
 // with `sudo qhost proposal commands enable|disable` from Settings > Host.
 
-// fieldFreeCmds is the field of the Host form that holds the switch; it exists only once the switch was read.
+// fieldFreeCmds is the field of Settings > Host that holds the switch; it exists only once the switch was read.
 const fieldFreeCmds = "freecmds"
 
 // The two values of that field.
@@ -61,10 +61,9 @@ func (m *Model) readFreeSwitch() tea.Cmd {
 // applyFreeSwitch takes a read of the switch and of the settings read with it.
 func (m *Model) applyFreeSwitch(msg freeSwitchMsg) {
 	m.free = freeSwitch{known: msg.err == nil, enabled: msg.err == nil && msg.res.Enabled, hist: msg.hist, metrics: msg.metrics, display: msg.display}
-	m.refreshHost()
 }
 
-// freeSwitchField is the field of the Host form for the switch.
+// freeSwitchField is the field of Settings > Host for the switch.
 func (m *Model) freeSwitchField() kittui.FormField {
 	value := freeChoiceOff
 	if m.free.enabled {
@@ -101,7 +100,6 @@ func (m *Model) askFreeSwitch(on bool, then func()) {
 			}
 			m.msgs.Settle("freeswitch")
 			m.free.known, m.free.enabled = true, enabled
-			m.refreshHost()
 			if enabled {
 				m.done(t.Lookup(textFreeSwitchedOn))
 			} else {

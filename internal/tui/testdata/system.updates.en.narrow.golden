@@ -8,7 +8,7 @@
   ▦  ││     [ restart host (B) ]                                               │
   ◌  │╰────────────────────────────────────────────────────────────────────────╯
   ▤  │  Automatic updates run without Qatlas Host, through unattended-upgrades. 
-  ⚙  │  Package list refreshed 2 days ago. Newer updates are not shown.         
+     │  Package list refreshed 2 days ago. Newer updates are not shown.         
      │                                                                          
      │  PACKAGE      INSTALLED  AVAILABLE  STATUS                               
      │  ──────────────────────────────────────────────────────────────────      
@@ -17,8 +17,8 @@
      │  demo-server  3.1-2      3.2-1      held back: rolled out in stages      
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

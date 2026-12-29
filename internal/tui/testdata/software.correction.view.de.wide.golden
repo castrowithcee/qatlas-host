@@ -10,7 +10,7 @@
         Routen            ││ Korrektur dieses Release                                                                 │ 
   ▸ ◌ Netzwerk            ││ Das Werkzeug behält sein Log eine Woche.                                                 │ 
   ▸ ▤ Deployment          ││ Startet neu: demo-tool.service                                                           │ 
-  ▸ ⚙ Einstellungen       ││                                                                                          │ 
+                          ││                                                                                          │ 
                           ││ Pakete: demo-tool                                                                        │ 
                           ││ Installiert: demo-tool 1.0-1                                                             │ 
                           ││ Dienste: demo-tool.service                                                               │ 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

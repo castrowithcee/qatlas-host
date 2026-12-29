@@ -15,10 +15,10 @@
         Proposals        ▐│    the service can write .git: no                                                          ▐
         Credentials      ▐│                                                                                            ▐
         Maintenance wind…▐│  Stacks (1)                                                                                ▐
-        Notifications    ▐│    wiki (folder wiki)                                                                      ▐
-        Webhooks         ▐│      works: deploy                                                                         ▐
-        Backups          ▐│                                                                                            ▐
-        Limits           ▕│  Changes after yes                                                                         ▕
+        Notifications    ▕│    wiki (folder wiki)                                                                      ▐
+        Webhooks         ▕│      works: deploy                                                                         ▐
+──────────────────────────│                                                                                            ▐
+    ⚙ Settings            │  Changes after yes                                                                         ▕
   « Collapse              │    The host key is stored and the clone is taken over with its address.                    ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

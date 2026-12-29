@@ -9,12 +9,12 @@
   ▸ ◌ Network             │  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▤ Deployment          │> web.example.org      reachable                      open      not available  v1.4.0   12 % 
     ⌖[Control]            │  db.example.org:2222  unreachable: host key changed  -         not available  -           - 
-  ▸ ⚙ Settings            │  new.example.org      not checked yet                -         not available  -           - 
+                          │  new.example.org      not checked yet                -         not available  -           - 
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+──────────────────────────│                                                                                             
+    ⚙ Settings            │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
   « Collapse              │  and changes nothing on its own.                                                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

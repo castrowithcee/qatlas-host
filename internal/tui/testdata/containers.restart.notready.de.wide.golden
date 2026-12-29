@@ -19,7 +19,6 @@
         Webhooks          │                                                                                             
         Backups           │                                                                                             
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                            ⠋ Lauf web-shop 0:42  ● Restart demo-stack-app-1: gescheitert

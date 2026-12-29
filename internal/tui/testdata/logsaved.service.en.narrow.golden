@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ search  ► follow  back       ↯ actions  ⍰ help 
-  ◎  │  Service log                           all levels
-  ▣  │  INFO service started version=1.2.3              
-  ◈  │  DEBUG poll tick                                 
-  ◷  │  WARN maintenance window without a bound source… 
-  ▦  │  ERROR╭────────────────────────────────────────╮ 
-  ◌  │       │ ✓ Log saved to /home/demo/qhost/qhost- │ 
- [▤] │       │   service-qhost-20261030-180000.log    │ 
+  ◎ ▕│ ⌕ search  ► follow  back       ↯ actions  ⍰ help 
+  ▣ ▐│  Service log                           all levels
+  ◈ ▐│  INFO service started version=1.2.3              
+  ◷ ▐│  DEBUG poll tick                                 
+  ▦ ▐│  WARN maintenance window without a bound source… 
+  ◌ ▐│  ERROR╭────────────────────────────────────────╮ 
+ [▤]▐│       │ ✓ Log saved to /home/demo/qhost/qhost- │ 
+─────│       │   service-qhost-20261030-180000.log    │ 
   ⚙  │       │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   »  │[ follo╰────────────────────────────────────────╯4
 ─────┴──────────────────────────────────────────────────

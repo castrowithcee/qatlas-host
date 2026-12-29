@@ -12,13 +12,13 @@
          [Übersicht]     ▐││║ DB_VERSION: 16.2 -> 16.1                                     ║                          │▕
           Update-Regeln  ▐│╰║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║──────────────────────────╯▕
           Backup         ▐│╭║ verloren.                                                    ║──────────────────────────╮▕
-          Compose        ▐││║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                          │▕
-          Prüfung        ▐│╰║ migrierte Daten womöglich nicht.                             ║──────────────────────────╯▕
+          Compose        ▕││║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                          │▕
+          Prüfung        ▕│╰║ migrierte Daten womöglich nicht.                             ║──────────────────────────╯▕
         Änderungen       ▕│╭║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║──────────────────────────╮▕
         Läufe            ▕││║ Version zurück.                                              ║                          │▕
         Container        ▕││║                                                              ║                          │▕
-        Vorschläge       ▕││║                               > abbrechen <  [ nur Version ] ║                          │▕
-        Zugangsdaten     ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
+──────────────────────────││║                               > abbrechen <  [ nur Version ] ║                          │▕
+    ⚙ Einstellungen       ││╚══════════════════════════════════════════════════════════════╝                          │▕
   « Einklappen            ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

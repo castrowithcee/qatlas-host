@@ -8,7 +8,7 @@
   ▦  │  ╔═ Deploy-Dienst ══════════════════════════════════════════ × ═╗        
   ◌  │  ║ ⚠ Welchen Deploy-Dienst möchtest du einrichten?              ║        
  [▤] │  ║                                                              ║        
-  ⚙  │  ║ Die System-Engine bekommt einen Dienst mit eigenem           ║en      
+     │  ║ Die System-Engine bekommt einen Dienst mit eigenem           ║en      
      │  ║ Systembenutzer. Eine rootless Engine bekommt einen Dienst,   ║        
      │  ║ der als der Benutzer läuft, dem die Engine gehört.           ║        
      │  ║                                                              ║        
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Save the backup of the stack demo-stack?                   ║        
   ◌  │ O║                                                              ║       ▕
  [▤] │ n║ A commit with the new settings is created in the stack       ║     ▾ ▕
-  ⚙  │──║ repository and pushed to its remote. The backup acts on the  ║───────▕
+     │──║ repository and pushed to its remote. The backup acts on the  ║───────▕
      │●K║ next update, the setting for another database on the next    ║       ▕
      │ 4║ regular backup.                                              ║was: 3 ▕
      │━━║ backup.retention.keep: 3 -> 4                                ║━━━━━━━▕
@@ -17,8 +17,8 @@
      │ 3╚══════════════════════════════════════════════════════════════╝       ▐
      │─────────────────────────────────────────────────────────────────────────▐
      │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
+─────│                                                                         ▐
+  ⚙  │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

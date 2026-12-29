@@ -19,7 +19,6 @@
         Webhooks          │                                                                                             
         Backups           │                                                                                             
         Limits            │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

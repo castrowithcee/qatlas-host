@@ -8,7 +8,7 @@
   ▦  ││ Passwort von root gesperrt: erledigt          │ 
   ◌  ││ SSH-Port (optional): 24680                    │ 
   ▤  ││ Firewall: offen                               │ 
-  ⚙  ││ Automatische Sicherheitsupdates: offen        │ 
+     ││ Automatische Sicherheitsupdates: offen        │ 
      ││ Sperre bei Fehlanmeldungen: offen             │ 
      ││ Bereiche von Qatlas Host: offen               │ 
      │╰───────────────────────────────────────────────╯ 
@@ -25,8 +25,8 @@
      │  Anmeldung. Ohne das schaltet Qatlas Host die    
      │  Firewall nach 10m wieder aus.                   
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

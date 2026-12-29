@@ -9,7 +9,7 @@
   ◌  │which sudo may want your password. Nothing is     
   ▤  │proposed before you confirm.                      
  [⌖] │                                                  
-  ⚙  │New device                                        
+     │New device                                        
      │ laptop                                           
      │───────────────────────────────────────────────── 
      │Its key                                           
@@ -43,8 +43,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

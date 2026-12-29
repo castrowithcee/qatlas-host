@@ -8,7 +8,7 @@
   ▦  │  Nothing was changed so far. Anyone can make an ▐
   ◌  │  archive, and its stack runs with the rights its▐
  [▤] │  files ask for. Read every line, above all the  ▐
-  ⚙  │  warnings. Scroll with the arrow keys.          ▐
+     │  warnings. Scroll with the arrow keys.          ▐
      │                                                 ▐
      │    Stack demo-stack, folder /srv/stacks-        ▐
      │    example/demo-stack                           ▐
@@ -33,8 +33,8 @@
      │    (full control over this host)                ▕
      │    ! db mounts the folder /etc/hosts of this    ▕
      │    host (read-only)                             ▕
-     │    ! The setting backup.command runs this       ▕
-     │    command: "sh" "-c" "echo hi"                 ▕
+─────│    ! The setting backup.command runs this       ▕
+  ⚙  │    command: "sh" "-c" "echo hi"                 ▕
   »  │    ! web: cap_add NET_ADMIN                     ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

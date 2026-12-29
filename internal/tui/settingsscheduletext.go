@@ -2,11 +2,8 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the schedule page.
+// The texts of Settings > Schedule.
 const (
-	textScheduleTitle    kittui.TextID = "schedule.title"
-	textScheduleAnchor   kittui.TextID = "schedule.anchor"
-	textScheduleLine     kittui.TextID = "schedule.line"
 	textScheduleNotSet   kittui.TextID = "schedule.notset"
 	textScheduleProblem  kittui.TextID = "schedule.problem"
 	textPlaceBackup      kittui.TextID = "schedule.place.backup"
@@ -27,9 +24,6 @@ const (
 
 func scheduleEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textScheduleTitle:    "Schedule of the host",
-		textScheduleAnchor:   "%s: anchor %s, gap %s, time zone %s",
-		textScheduleLine:     "%s: %s, %s",
 		textScheduleNotSet:   "not set up yet",
 		textScheduleProblem:  "The schedule cannot be read: %s.",
 		textPlaceBackup:      "Backup",
@@ -45,15 +39,12 @@ func scheduleEnglish() map[kittui.TextID]string {
 		textTitleSchedule:    "Change the schedule",
 		textHintScheduleDays: "daily, or weekdays such as mon,thu. Applies to every place",
 		textHintScheduleLen:  "how long the deployment place stays open, 1m to 12h, such as 2h",
-		textWindowHostHint:   "The host window follows the Deployment place of the schedule. Change it on the Schedule page.",
+		textWindowHostHint:   "The host window follows the Deployment place of the schedule. Change it in Settings > Schedule.",
 	}
 }
 
 func scheduleGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textScheduleTitle:    "Zeitplan des Hosts",
-		textScheduleAnchor:   "%s: Anker %s, Abstand %s, Zeitzone %s",
-		textScheduleLine:     "%s: %s, %s",
 		textScheduleNotSet:   "noch nicht eingerichtet",
 		textScheduleProblem:  "Der Zeitplan kann nicht gelesen werden: %s.",
 		textPlaceBackup:      "Backup",
@@ -69,6 +60,6 @@ func scheduleGerman() map[kittui.TextID]string {
 		textTitleSchedule:    "Zeitplan ändern",
 		textHintScheduleDays: "daily oder Wochentage wie mon,thu. Gilt für jeden Platz",
 		textHintScheduleLen:  "wie lange der Platz Deployment offen bleibt, 1m bis 12h, etwa 2h",
-		textWindowHostHint:   "Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es auf der Seite Zeitplan.",
+		textWindowHostHint:   "Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es unter Einstellungen > Zeitplan.",
 	}
 }

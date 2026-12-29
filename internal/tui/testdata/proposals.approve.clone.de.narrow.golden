@@ -8,7 +8,7 @@
   ▦  │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten ▐
   ◌  │  Änderungen vor, so wie das Hinzufügen des Ordners von Hand. Direkt     ▐
  [▤] │  davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts   ▐
-  ⚙  │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▐
+     │  wird angewendet, wenn eines von beiden vom Gezeigten abweicht. Das     ▐
      │  Ergebnis bleibt am Vorschlag.                                          ▐
      │    Host: example.test                                                   ▐
      │    Schlüsseltyp: ssh-ed25519                                            ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  Änderungen nach Ja                                                     ▐
      │    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.    ▐
-     │    Der Hostschlüssel wird gespeichert und das Repository in den Ordner  ▐
-     │    geklont.                                                             ▕
+─────│    Der Hostschlüssel wird gespeichert und das Repository in den Ordner  ▐
+  ⚙  │    geklont.                                                             ▕
   »  │    Keine Rechteänderung: Der Dienst kann bereits schreiben.             ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ discard                                                                   ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│  Limits for new stacks                                                                      
-  ▸ ▣ Security           ▐│                                                                                             
-  ▸ ◈ Backups            ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ▣ Security           ▕│ discard                                                                   ↯ actions  ⍰ help 
+  ▸ ◈ Backups            ▕│  Limits for new stacks                                                                      
   ▸ ◷ Monitoring         ▐│                                                                                             
-  ▸ ▦ Software           ▐│ Stacks in total                                                                             
-  ▸ ◌ Network            ▐│ 256_                                                                                        
-  ▾ ▤ Deployment         ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Stacks           ▐│ all stacks of the service over all its sources, 1 to 2000, default 256                      
-        Changes          ▐│ New stacks at once                                                                          
-        Runs             ▐│ 10                                                                                          
-        Containers       ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
-        Proposals        ▐│                                                                                             
-        Credentials      ▐│                                                                                             
+  ▸ ▦ Software           ▐│300 new stacks are held back. Before anything changes you see how many of them start.        
+  ▸ ◌ Network            ▐│                                                                                             
+  ▾ ▤ Deployment         ▐│ Stacks in total                                                                             
+        Stacks           ▐│ 256_                                                                                        
+        Changes          ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+        Runs             ▐│ all stacks of the service over all its sources, 1 to 2000, default 256                      
+        Containers       ▐│ New stacks at once                                                                          
+        Proposals        ▐│ 10                                                                                          
+        Credentials      ▐│──────────────────────────────────────────────────────────────────────────────────────────── 
         Maintenance wind…▐│                                                                                             
         Notifications    ▐│                                                                                             
         Webhooks         ▐│                                                                                             
         Backups          ▐│                                                                                             
-       [Limits]          ▕│                                                                                             
+       [Limits]          ▐│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

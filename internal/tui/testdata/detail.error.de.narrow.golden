@@ -8,7 +8,7 @@
   ▦  ││       lesen.                                  │▐
   ◌  ││     Backups: Fehler: der Dienst hat die       │▐
  [▤] ││     Anfrage abgelehnt: the service is busy    │▐
-  ⚙  ││     [ Neu laden (R) ]                         │▐
+     ││     [ Neu laden (R) ]                         │▐
      │╰───────────────────────────────────────────────╯▐
      │  Modus    automatisch                           ▐
      │  Zustand  deployt                               ▐
@@ -40,8 +40,8 @@
      │╰───────────────────────────────────────────────╯▕
      │╭─ Webhooks ────────────────────────────────────╮▕
      ││ Kein Webhook-Empfänger eingerichtet. Richte   │▕
-     ││ ihn unter Deployment > Webhooks ein.          │▕
-     │╰───────────────────────────────────────────────╯▕
+─────││ ihn unter Deployment > Webhooks ein.          │▕
+  ⚙  │╰───────────────────────────────────────────────╯▕
   »  │╭─ Freigaben ───────────────────────────────────╮▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

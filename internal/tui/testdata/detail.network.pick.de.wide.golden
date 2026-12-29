@@ -12,13 +12,13 @@
          [Übersicht]     ▐│                                                                                             
           Update-Regeln  ▐│                                                                                             
           Backup         ▐│                                                                                             
-          Compose        ▐│                                                                                             
-          Prüfung        ▐│                                                                                             
+          Compose        ▕│                                                                                             
+          Prüfung        ▕│                                                                                             
         Änderungen       ▕│                                                                                             
         Läufe            ▕│                                                                                             
         Container        ▕│                                                                                             
-        Vorschläge       ▕│                                                                                             
-        Zugangsdaten     ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

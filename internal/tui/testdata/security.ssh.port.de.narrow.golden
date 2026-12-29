@@ -8,7 +8,7 @@
   ▦  ││     Öffne eine neue SSH-Anmeldung über Port 40222, starte dort Qatlas │▐
   ◌  ││     Host und bestätige auf dieser Seite. Nur eine Anmeldung über den  │▐
   ▤  ││     neuen Port kann bestätigen. Ohne sie nimmt der Host die Änderung  │▐
-  ⚙  ││     von selbst zurück, und SSH behält den alten Port.                 │▐
+     ││     von selbst zurück, und SSH behält den alten Port.                 │▐
      ││     Kommt diese Anmeldung nicht durch, sperrt womöglich eine Firewall │▐
      ││     deines Anbieters den Port. Gib ihn auch dort frei. Qatlas Host    │▐
      ││     führt die Firewall diese╭─────────────────────────────────────────╮▐
@@ -17,8 +17,8 @@
      │╰─────────────────────────────│   wenn du sie nicht in einer neuen SSH- │▕
      │╭─ SSH ───────────────────────│   Anmeldung bestätigst (nicht in tmux   │▕
      ││ Anmeldung mit Passwort: no  │   oder screen). Öffne die Übersicht im  │▕
-     ││ Anmeldung mit getippter Antw│   Menü (m), um sie zu sehen.            │▕
-     ││ Anmeldung als root: no      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+─────││ Anmeldung mit getippter Antw│   Menü (m), um sie zu sehen.            │▕
+  ⚙  ││ Anmeldung als root: no      │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
   »  ││ Anmeldung mit Schlüssel: yes╰─────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                ⠋ Lauf web-shop 0:42  ⚠ 1 Meldung

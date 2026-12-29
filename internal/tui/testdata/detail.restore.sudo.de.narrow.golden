@@ -8,7 +8,7 @@
   ▦  │  ║   einspielen?                                                ║       ▐
   ◌  │  ║                                                              ║       ▕
  [▤] │╭─║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║──────╮▕
-  ⚙  ││ ║ dem Backup überschrieben. Danach wird der Stack wieder       ║      │▕
+     ││ ║ dem Backup überschrieben. Danach wird der Stack wieder       ║      │▕
      ││ ║ gestartet. Das lässt sich nicht rückgängig machen.           ║      │▕
      │╰─║ 10-23 03:10                                                  ║──────╯▕
      │╭─║ 11.0 MiB                                                     ║──────╮▕
@@ -17,8 +17,8 @@
      │╭─║                                                              ║──────╮▕
      ││ ║                              > abbrechen <  [!ja, mit sudo ] ║      │▕
      ││ ╚══════════════════════════════════════════════════════════════╝      │▕
-     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-     ││     Adds a dark theme.                                                │▕
+─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  ⚙  ││     Adds a dark theme.                                                │▕
   »  ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -45,7 +45,7 @@ func (m *Model) setZone(z kittui.FocusZone) {
 	m.cards.marks.Mark("")
 	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.inbox.list, m.sec.an.list, m.sec.bn.list)
 	if m.set != nil {
-		lists = append(lists, m.set.credList, m.set.notifyList)
+		lists = append(lists, m.set.credList, m.set.notifyList.List)
 	}
 	if m.sys != nil {
 		lists = append(lists, m.sys.userList, m.sys.groupList, m.sys.changes, m.sys.jrnl.list, m.sys.hlog.list, m.sys.hlog.dlist, m.sys.upd.list)

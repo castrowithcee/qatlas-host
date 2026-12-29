@@ -14,7 +14,7 @@ import (
 // Settings > Host and is read with the switch for free proposals. It is the file only root
 // writes, so a change runs like the others there: `sudo qhost host display-name set|clear` after a question.
 
-// fieldDisplayName is the field of the Host form that holds the name; it exists once the file was read.
+// fieldDisplayName is the field of Settings > Host that holds the name; it exists once the file was read.
 const fieldDisplayName = "displayname"
 
 // DisplayNameBackend is the part of the Backend, which a Backend may leave out, for the display name of the host. DisplayName reads the file; it
@@ -46,7 +46,7 @@ func readDisplayName(ctx context.Context, b Backend) displayRead {
 	return displayRead{known: err == nil, info: info}
 }
 
-// displayNameFields is the field of the Host form: the name, or a read-only line naming the broken file.
+// displayNameFields is the field of Settings > Host: the name, or a read-only line naming the broken file.
 func (m *Model) displayNameFields() []kittui.FormField {
 	d := m.free.display
 	switch {
@@ -59,31 +59,33 @@ func (m *Model) displayNameFields() []kittui.FormField {
 	return []kittui.FormField{textField(fieldDisplayName, textFieldDisplayName, textHintDisplayName, d.info.Name)}
 }
 
-// displayNameChange compares the form with the name read and returns the arguments after qhost that set or clear
-// it, or nil when nothing changed. A text that is no valid name is returned as the cause to show.
-func (m *Model) displayNameChange(v map[kittui.FieldID]kittui.FormValue) (args []string, cause string) {
+// displayNameChange is the change of the name that v asks for, none where it is the one read. A text that is no valid name
+// is a problem.
+func (m *Model) displayNameChange(v fieldValues) (changes []paneChange, problems []kittui.FormProblem) {
 	d := m.free.display
-	if !d.known || d.info.Problem != "" {
-		return nil, ""
+	if _, ok := v[fieldDisplayName]; !ok || !d.known || d.info.Problem != "" {
+		return nil, nil
 	}
 	name, err := displayname.Parse(v[fieldDisplayName].Text)
 	if err != nil {
-		return nil, m.text.Lookup(textDisplayBad, displayname.MaxRunes)
+		return nil, []kittui.FormProblem{m.bad(fieldDisplayName, textDisplayBad, displayname.MaxRunes)}
 	}
-	switch {
-	case name == d.info.Name:
-		return nil, ""
-	case name == "":
-		return []string{"host", "display-name", "clear", "--output", "json"}, ""
+	if name == d.info.Name {
+		return nil, nil
 	}
-	return []string{"host", "display-name", "set", "--output", "json", "--", name}, ""
+	args := []string{"host", "display-name", "set", "--output", "json", "--", name}
+	if name == "" {
+		args = []string{"host", "display-name", "clear", "--output", "json"}
+	}
+	lead := m.changeLine(textFieldDisplayName, kittui.Escape(d.info.Name), kittui.Escape(name))
+	return []paneChange{{fields: []kittui.FieldID{fieldDisplayName}, ask: func(then func()) { m.askDisplayName(args, lead, then) }}}, nil
 }
 
 // askDisplayName asks to change the name; y runs the command through sudo. then runs after the question ended
 // however it ended, so a second change of the same save is asked next and never lost.
-func (m *Model) askDisplayName(args []string, then func()) {
+func (m *Model) askDisplayName(args []string, change string, then func()) {
 	t := m.text
-	m.askSudo(sudoAsk{title: textTitleDisplayName, question: t.Lookup(textAskDisplayName), consequence: t.Lookup(textWhatDisplayName), args: args, drop: then,
+	m.askSudo(sudoAsk{title: textTitleDisplayName, question: t.Lookup(textAskDisplayName), consequence: t.Lookup(textWhatDisplayName), lead: dialogLines([]string{change}), args: args, drop: then,
 		done: func(r sudoRun) tea.Cmd {
 			defer then()
 			var v struct {
@@ -95,7 +97,6 @@ func (m *Model) askDisplayName(args []string, then func()) {
 			}
 			m.msgs.Settle("displayname")
 			m.free.display = displayRead{known: true, info: DisplayNameInfo{Name: *v.Name}}
-			m.refreshHost()
 			m.done(t.Lookup(textDisplaySaved))
 			return nil
 		}})

@@ -57,7 +57,6 @@ func TestEnterAndTabLeadFromTheSidebarIntoEveryKindOfView(t *testing.T) {
 			"text":    {[]string{"tab", "enter"}, kittui.ZoneDetail},
 			"log":     {[]string{"go:runs", "enter"}, kittui.ZoneRows},
 			"section": {[]string{"tab:security/firewall"}, kittui.ZoneRows},
-			"form":    {[]string{"tab:platform/general"}, kittui.ZoneForm},
 		} {
 			t.Run(name+"."+key, func(t *testing.T) {
 				m := startedModel(t, demoBackend(), wideWidth, detailRows)
@@ -144,17 +143,6 @@ func TestUpAtTheTopOfATextLeadsToTheSidebar(t *testing.T) {
 	wantZone(t, m, kittui.ZoneSidebar)
 	if !m.ctv.open {
 		t.Fatal("the container view closed")
-	}
-}
-
-func TestUpInASettingsFormPageLeadsToTheSidebar(t *testing.T) {
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, toSchedule...)
-	wantZone(t, m, kittui.ZoneForm)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneSidebar)
-	if m.set.page != pageSchedule {
-		t.Fatalf("page %q", m.set.page)
 	}
 }
 

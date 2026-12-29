@@ -74,7 +74,7 @@ func TestAPasteReachesTheSearchOfAList(t *testing.T) {
 
 func TestGeneralShowsNoSaveBar(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
-	send(m, toGeneral...)
+	send(m, toLook...)
 	send(m, "pick:next")
 	if screen := m.render(); strings.Contains(screen, "unsaved change") || strings.Contains(screen, "ctrl+s") {
 		t.Fatalf("General offers a save:\n%s", screen)

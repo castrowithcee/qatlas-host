@@ -8,7 +8,7 @@
   ▦  │  ║                                                              ║        
   ◌  │  ║ Admin and Docker rights allow practically everything on this ║ media  
   ▤  │  ║ host. Runs with sudo, goes into the journal and can be       ║        
-  ⚙  │  ║ undone.                                                      ║        
+     │  ║ undone.                                                      ║        
      │  ║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
      │  ║   dora                                                       ║        
      │  ║ $ chpasswd < <password>                                      ║        
@@ -17,8 +17,8 @@
      ││ ║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║       │
      ││ ║                                                              ║       │
      ││ ║                               > cancel <  [ yes, with sudo ] ║       │
-     ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ Login state and SSH keys are shown to root only.                       │
+─────││ ╚══════════════════════════════════════════════════════════════╝       │
+  ⚙  ││ Login state and SSH keys are shown to root only.                       │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -59,6 +59,9 @@ func place(m *Model) kittui.PathChoice {
 // places are the entries of the sidebar without the areas that hold pages, in their order.
 func places(m *Model) (all []kittui.PathChoice) {
 	for _, a := range m.frameSpec().Areas {
+		if a.Window {
+			continue
+		}
 		if len(a.Tabs) == 0 {
 			all = append(all, kittui.PathChoice{Area: a.ID, Tab: kittui.TabID(a.ID)})
 		}
@@ -91,7 +94,7 @@ func TestTheKeysOfTheSidebarReachEveryPageAndSection(t *testing.T) {
 	for _, a := range m.shownAreas() {
 		// From the top: the areas above stay folded, so the area is as many entries down as it stands in the list.
 		if m.enter(areaOverview); a.ID == areaOverview {
-			m.enter(areaSettings)
+			m.enter(areaSystem)
 		}
 		m.setZone(kittui.ZoneSidebar)
 		send(m, "home", "left")
@@ -99,6 +102,14 @@ func TestTheKeysOfTheSidebarReachEveryPageAndSection(t *testing.T) {
 			send(m, "down")
 		}
 		send(m, "enter")
+		if a.ID == areaPlatform {
+			if !m.set.pane.open {
+				t.Fatal("Settings opens no window")
+			}
+			send(m, "esc")
+			wantZone(t, m, kittui.ZoneSidebar)
+			continue
+		}
 		if m.tabArea() != a.ID {
 			t.Fatalf("the entry of %s leads to %s", a.ID, m.tabArea())
 		}
@@ -211,7 +222,7 @@ func TestTheSidebarOverTheContentTakesAllInputUntilItCloses(t *testing.T) {
 func TestAQuestionClosesTheSidebarOverTheContent(t *testing.T) {
 	m := everyPlaceModel(t, 80)
 	send(m, "|")
-	m.askArea(false)
+	m.askArea(false, nil)
 	m.Update(nil)
 	if send(m, "n"); m.modal != nil || m.sidebarOpen() {
 		t.Fatal("the question does not have the keys, or the sidebar came back")
@@ -220,13 +231,13 @@ func TestAQuestionClosesTheSidebarOverTheContent(t *testing.T) {
 
 func TestTheWheelScrollsTheSidebarAndLeavesThePage(t *testing.T) {
 	m := everyPlaceModel(t, wideWidth)
-	if strings.Contains(m.render(), "Settings") {
+	if strings.Contains(m.render(), "Control") {
 		t.Fatal("the whole sidebar fits, so nothing scrolls")
 	}
 	for range 5 {
 		wheelAt(m, 8, 6, tea.MouseWheelDown)
 	}
-	if !strings.Contains(m.render(), "Settings") || m.area != areaOverview {
+	if !strings.Contains(m.render(), "Control") || m.area != areaOverview {
 		t.Fatalf("area %s:\n%s", m.area, m.render())
 	}
 }
@@ -336,7 +347,7 @@ func TestEveryStoredNavigationLoadsAsTheSidebar(t *testing.T) {
 func TestGeneralOffersNoNavigation(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	send(m, toGeneral...)
-	if _, ok := m.set.form.form.Values()[uiprefs.FieldNavigation]; ok {
+	if _, ok := m.set.pane.view.Values()[uiprefs.FieldNavigation]; ok {
 		t.Fatal("General offers a form of the navigation")
 	}
 }

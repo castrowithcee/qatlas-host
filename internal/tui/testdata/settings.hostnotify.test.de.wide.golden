@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │    Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem    
-  ▸ ▣ Sicherheit          │    Neustart selbst.                                                                         
-  ▸ ◈ Backups             │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                              
-  ▸ ◷ Überwachung         │  ─────────────────────────────────────────────                                              
-  ▸ ▦ Software            │> host-hook  webhook  failed      täglich  -                                                 
-  ▸ ◌ Netzwerk            │ ╔═ Benachrichtigungen ═════════════════════════════════════ × ═╗                            
-  ▸ ▤ Deployment          │ ║ ⚠ Eine Testnachricht über host-hook senden?                  ║                            
-  ▾ ⚙ Einstellungen       │ ║                                                              ║                            
-        Allgemein         │ ║ Eine kurze Nachricht geht einmal an den Kanal, ohne          ║                            
-        Zeitplan          │ ║ Wiederholung.                                                ║                            
-       [Host-Kanäle]      │ ║                                                              ║                            
-        Speicher          │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
-        Bereiche          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ ändern ]  [ Test senden ]  [ entfernen ]  [ Tresor ]      ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
+  ▸ ▦ Soft║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
+  ▸ ◌ Netz║   Speicher      ╔═ Benachrichtigungen ═════════════════════════════════════ × ═╗                 ║          
+  ▾ ▤ Depl║   Bereiche      ║ ⚠ Eine Testnachricht über host-hook senden?                  ║                 ║          
+       [St║                 ║                                                              ║                 ║          
+        Än║                 ║ Eine kurze Nachricht geht einmal an den Kanal, ohne          ║                 ║          
+        Lä║                 ║ Wiederholung.                                                ║                 ║          
+        Co║                 ║                                                              ║                 ║          
+        Vo║                 ║                             > abbrechen <  [ ja, ausführen ] ║                 ║          
+        Zu║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+        Wa║                    │                                                                             ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ n hinzufügen  e ändern  t Test senden  delete/d entfernen  R Neu laden  / Suchen  esc Schließen  ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

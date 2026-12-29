@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Speicher        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  DIENST                 NAME  GRÖßE  AUFBEWAHRUNG
-  ▣  │  ─────────────────────────────────────────────── 
-  ╔═ Gespeicherte Daten ═════════════════════════ × ═╗  
-  ║ Was dieser Speicher enthält und wie lange er es  ║… 
-  ║ aufbewahrt.                                      ║… 
+  ◉  │ Details  Schließen           ↯ Aktionen  ⍰ Hilfe 
+  ◎  │Einstellungen                                   × 
+  ▣  │ ⌕ Suchen…                                        
+  ╔═ Gespeicherte Daten ═════════════════════════ × ═╗─ 
+  ║ Was dieser Speicher enthält und wie lange er es  ║  
+  ║ aufbewahrt.                                      ║  
   ║                                                  ║  
-  ║ Dienst            Host                           ║  
- [║ Name              Usage history                  ║  
-  ║ Größe             3.0 MiB                        ║  
+ [║ Dienst            Host                           ║  
+  ║ Name              Usage history                  ║HR
+  ║ Größe             3.0 MiB                        ║─ 
   ║ Ältester Eintrag  2026-10-02 03:04               ║  
   ║ Aufbewahrung      365d                           ║  
   ║                   1000 Einträge                  ║  
-  ║                   raw 24h, minutes 7d            ║  
-  ║                                                  ║  
+  ║                   raw 24h, minutes 7d            ║… 
+  ║                                                  ║… 
   ║                     > schließen <  [ aufräumen ] ║  
   ╚══════════════════════════════════════════════════╝  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

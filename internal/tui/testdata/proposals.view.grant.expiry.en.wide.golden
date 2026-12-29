@@ -19,7 +19,7 @@
         Webhooks          │    You set this expiry. It is not the one asked for.                                        
         Backups           │    backup of the stack: set up                                                              
         Limits            │    health check of the stack: not set up                                                    
-  ▸ ⚙ Settings            │    !! An update started with this grant commits and pushes to the source of the stack.      
+                          │    !! An update started with this grant commits and pushes to the source of the stack.      
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

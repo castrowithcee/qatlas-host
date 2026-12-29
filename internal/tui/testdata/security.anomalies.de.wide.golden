@@ -15,7 +15,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │  viele fehlgeschlagene Anmeldungen: 203.0.113.9 12 Versuche                                 
                           │                                                                                             
-                          │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren,   
-                          │  SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am  
+──────────────────────────│  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen Administratoren,   
+    ⚙ Einstellungen       │  SSH-Schlüsseln, Ports, Diensten und Cronjobs und vergleicht die Programmdateien einmal am  
   « Einklappen            │  Tag.                                                                                       
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

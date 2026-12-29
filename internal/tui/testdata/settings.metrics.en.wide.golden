@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ discard                                                                   ↯ actions  ⍰ help 
-  ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Security            │ Display name                                                                                
-  ▸ ◈ Backups             │ empty                                                                                       
-  ▸ ◷ Monitoring          │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │Proposals                                                                                    
-  ▸ ◌ Network             │ Free proposals                                                                              
-  ▸ ▤ Deployment          │ off                                                                                      ▾  
-  ▾ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
-        General           │Usage history                                                                                
-       [Host]             │ Usage history                                                                               
-        Schedule          │ on                                                                                       ▾  
-        Host channels     │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Storage           │ Keep raw values                                                                             
-        Areas             │ 1d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Keep minutes                                                                                
-                          │ 7d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Keep hours                                                                                  
-                          │ 365d                                                                                        
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │Container metrics                                                                            
-                          │ Keep container metrics                                                                      
-                          │ 90d_                                                                                        
-                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-                          │ hourly values of CPU, memory and processes per container, 7d to 1825d, such as 90d. Minute  
-                          │ values always stay 48 hours                                                                 
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │                                                                                             
+  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
+  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+       [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Search…                                                                                       ║          
+        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Ch║   General          │                                                                             ║          
+        Lo║ > Host             │  Free proposals                                   off                    ▾ ▕║          
+        Up║   Schedule         │  agents may propose commands that Qatlas Host does not check and cannot    ▕║          
+        Co║   Host channels    │  undo                                                                      ▕║          
+        Se║   Storage          │                                                                            ▕║          
+        Pr║   Areas            │  Usage history                                    on                     ▾ ▐║          
+  ▸ ▣ Secu║                    │  records the load of the host. With off, recording stops and existing data ▐║          
+  ▸ ◈ Back║                    │  ages out                                                                  ▐║          
+  ▸ ◷ Moni║                    │                                                                            ▐║          
+  ▸ ▦ Soft║                    │  Keep raw values                                  1d                       ▐║          
+  ▸ ◌ Netw║                    │  10-second values, 1h to 7d, such as 24h or 1d                             ▐║          
+  ▸ ▤ Depl║                    │                                                                            ▐║          
+          ║                    │  Keep minutes                                     7d                       ▐║          
+          ║                    │  values per minute, 1d to 90d, at least as long as raw values              ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Keep hours                                       365d                     ▐║          
+          ║                    │  values per hour, 7d to 1825d, at least as long as minutes                 ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Keep container metrics                         > 90d_                     ▐║          
+          ║                    │  hourly values of CPU, memory and processes per container, 7d to 1825d,    ▐║          
+          ║                    │  such as 90d. Minute values always stay 48 hours                           ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │                                                                            ▐║─────────╮
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║ esc close                                                                                        ║         │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Settings            ││ Login state and SSH keys are shown to root only.                                          │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

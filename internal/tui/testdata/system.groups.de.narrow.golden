@@ -8,7 +8,7 @@
   ▦  │      ben          1001   ben                                             
   ◌  │      cleo         1002   cleo                                            
   ▤  │      media        1003   cleo                                            
-  ⚙  │      backup-ops   1004                                                   
+     │      backup-ops   1004                                                   
      │  ▾ ■ Systemgruppen (8)                                                   
      │      root         0      root                                            
      │      daemon       1      daemon                                          
@@ -17,8 +17,8 @@
      │      users        100                                                    
      │      qhost        998    ada                                             
      │      docker       999    ada                                             
-     │      nogroup      65534  nobody                                          
-     │                                                                          
+─────│      nogroup      65534  nobody                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

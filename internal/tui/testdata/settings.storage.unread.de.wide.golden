@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ aufräumen  Details  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit          ││   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                                   │
-  ▸ ◈ Backups             ││     Deploy rootless:alice: keine Verbindung zum Dienst: not running. Seine Speicher       │
-  ▸ ◷ Überwachung         ││     werden nicht gezeigt.                                                                 │
-  ▸ ▦ Software            ││     [ Neu laden (R) ]                                                                     │
-  ▸ ◌ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▤ Deployment          │  DIENST  NAME             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                             
-  ▾ ⚙ Einstellungen       │  ──────────────────────────────────────────────────────────────                             
-        Allgemein         │> Host    Usage history  1.0 KiB  -                 keine                                    
-        Zeitplan          │                                                                                             
-        Host-Kanäle       │                                                                                             
-       [Speicher]         │                                                                                             
-        Bereiche          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║═════════╗
+  ▸ ▣ Sich║   Aussehen         │ [ aufräumen ]                                                               ║         ║
+  ▸ ◈ Back║   Allgemein        │                                                                             ║         ║
+  ▸ ◷ Über║   Zeitplan         │ ╭──────────────────────────────────────────────────────────────────────────╮║═════════╝
+  ▸ ▦ Soft║   Host-Kanäle      │ │   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                  │║─────────╮
+  ▸ ◌ Netz║ > Speicher         │ │     Deploy rootless:alice: keine Verbindung zum Dienst: not running.     │║         │
+  ▾ ▤ Depl║   Bereiche         │ │     Seine Speicher werden nicht gezeigt.                                 │║         │
+       [St║                    │ │     [ Neu laden (R) ]                                                    │║─────────╯
+        Än║                    │ ╰──────────────────────────────────────────────────────────────────────────╯║          
+        Lä║                    │       NAME             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                ║          
+        Co║                    │       ──────────────────────────────────────────────────────                ║          
+        Vo║                    │   ▾ Host                                                                    ║          
+        Zu║                    │ >     Usage history  1.0 KiB  -                 keine                       ║          
+        Wa║                    │                                                                             ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

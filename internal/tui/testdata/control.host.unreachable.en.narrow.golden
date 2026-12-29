@@ -9,7 +9,7 @@
   ◌  ││     host logged in. The host may have been     │
   ▤  ││     reinstalled, or someone sits in between.   │
  [⌖] ││     Next step: Find out why the key changed.   │
-  ⚙  ││     If you trust the change, pair the host     │
+     ││     If you trust the change, pair the host     │
      ││     again under Host > Control stations. If    │
      ││     not, do not use the host until you know.   │
      ││     [ reload (R) ]                             │
@@ -37,8 +37,8 @@
      │╭─ Pairing ─────────────────────────────────────╮▕
      ││ Address                         db.example.o… │▕
      ││ Port                            2222          │▕
-     ││ Over qrelay                     -             │▕
-     ││ Way used last                   -             │▕
+─────││ Over qrelay                     -             │▕
+  ⚙  ││ Way used last                   -             │▕
   »  ││ Host key type                   ssh-ed25519   │▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │                                                 ▐
   ◌  │  The files differ. Yes adds one commit with the ▐
  [▤] │  files of the host on top of the remote history ▐
-  ⚙  │  and pushes it. The remote history is kept and  ▐
+     │  and pushes it. The remote history is kept and  ▐
      │  never overwritten.                             ▐
      │                                                 ▐
      │    folder: /srv/local-example                   ▕
@@ -17,8 +17,8 @@
      │    branch: main                                 ▕
      │    commit: 111111111111                         ▕
      │                                                 ▕
-     │  Paths that differ (12)                         ▕
-     │    demo/compose.yaml                            ▕
+─────│  Paths that differ (12)                         ▕
+  ⚙  │    demo/compose.yaml                            ▕
   »  │    demo/.env                                    ▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

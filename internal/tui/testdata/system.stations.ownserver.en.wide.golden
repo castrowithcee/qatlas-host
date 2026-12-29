@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ stays without them.                                          ║                            
   ▸ ◌ Network             │ ║ profiles: Assign a profile and, as root, match updates,      ║                            
   ▸ ▤ Deployment          │ ║ recipes and areas to it without an approval, also with       ║                            
-  ▸ ⚙ Settings            │ ║ recipes off. Never admins, SSH or the firewall.              ║                            
+                          │ ║ recipes off. Never admins, SSH or the firewall.              ║                            
                           │ ║ recipes: Install and set up software from a fixed list, as   ║                            
                           │ ║ root. Never with a secret, and no port is opened.            ║                            
                           │ ║ services: Restart services, except those for access and      ║                            
@@ -33,8 +33,8 @@
                           │ ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
                           │ ║   --keep-backup-keys=true                                    ║                            
                           │ ║                                                              ║                            
-                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
+──────────────────────────│ ║                               > cancel <  [!yes, with sudo ] ║                            
+    ⚙ Settings            │ ╚══════════════════════════════════════════════════════════════╝                            
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

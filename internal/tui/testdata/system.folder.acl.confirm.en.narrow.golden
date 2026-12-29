@@ -8,7 +8,7 @@
   ▦  ││ ║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║       │
   ◌  ││ ║   ).                                                         ║       │
   ▤  ││ ║                                                              ║       │
-  ⚙  ││ ║ If the entry needs more than the group level allows now, the ║l      │
+     ││ ║ If the entry needs more than the group level allows now, the ║l      │
      ││ ║ group level is raised to match. It is never lowered. Runs    ║       │
      ││ ║ with sudo, goes into the journal and can be undone.          ║       │
      ││ ║ $ [builtin] folder-acl-edit /srv/media once                  ║       │
@@ -17,8 +17,8 @@
      ││ ║                               > cancel <  [ yes, with sudo ] ║d to   │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
      │╰────────────────────────────────────────────────────────────────────────╯
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -10,7 +10,7 @@
   ▸ ▦ Software            │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
   ▸ ◌ Network             │  Checks that need root did not    ⚠ open Security > Assessment and press R                  
   ▸ ▤ Deployment          │  run                                                                                        
-  ▸ ⚙ Settings            │  Monitoring ────────────────────────────────────────────────────────────────────────────────
+                          │  Monitoring ────────────────────────────────────────────────────────────────────────────────
                           │╭─ CPU ───────────────────────╮ ╭─ Load ─────────────────────╮ ╭─ Memory ───────────────────╮
                           ││            42 %             │ │            1.00            │ │            25 %            │
                           ││                             │ │          4 cores           │ │        2.0/8.0 GiB         │
@@ -33,8 +33,8 @@
                           │  demo-stack                       ⚠ warnings                                                
                           │  wiki                             ⚠ warnings                                                
                           │  Recent runs                                                                                
-                          │  web-shop                         10-30 15:00  running                                      
-                          │  demo-stack                       10-30 14:02  succeeded                                    
+──────────────────────────│  web-shop                         10-30 15:00  running                                      
+    ⚙ Settings            │  demo-stack                       10-30 14:02  succeeded                                    
   « Collapse              │  web-shop                         10-30 12:00  rolled back                                  
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

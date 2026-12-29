@@ -19,7 +19,7 @@
         Webhooks          │ ║ Whatever it serves is unavailable until it is started again. ║                            
         Backups           │ ║ The stack is not marked as stopped: a run of the stack       ║                            
         Limits            │ ║ (deploy, update or the maintenance window) can start the     ║                            
-  ▸ ⚙ Settings            │ ║ container again.                                             ║                            
+                          │ ║ container again.                                             ║                            
                           │ ║ State: ok (running)                                          ║                            
                           │ ║                                                              ║                            
                           │ ║                                   > cancel <  [ yes, do it ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

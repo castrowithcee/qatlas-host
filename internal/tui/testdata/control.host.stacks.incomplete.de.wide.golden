@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
   ▸ ▤ Deployment          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
     ⌖[Leitstelle]         ││ Version                  v1.4.0                                                          │▐
-  ▸ ⚙ Einstellungen       ││ CPU                      12 %                                                            │▐
+                          ││ CPU                      12 %                                                            │▐
                           ││ Kerne                    4                                                               │▐
                           ││ Last 1/5/15 min          0.50 / 0.40 / 0.30                                              │▐
                           ││ Speicher                 2.0 GiB / 8.0 GiB  25 %                                         │▐
@@ -53,8 +53,8 @@
                           ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
                           ││ Rolle                                   lesen                                            │▕
                           ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
-                          ││ Gruppe                                  -                                                │▕
-                          ││ Fingerabdruck des Host-Keys                                                              │▕
+──────────────────────────││ Gruppe                                  -                                                │▕
+    ⚙ Einstellungen       ││ Fingerabdruck des Host-Keys                                                              │▕
   « Einklappen            ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

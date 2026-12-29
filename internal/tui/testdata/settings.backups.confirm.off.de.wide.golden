@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Sicherheit         ▐││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
-  ▸ ◈ Backups            ▐││ Lauf ihn ändert.                                                                          │
-  ▸ ◷ Überwachung        ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software           ▐│ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
-  ▸ ◌ Netzwerk           ▐│ ║ ⚠ Die Backups aller Stacks auf diesem Host ausschalten?      ║                            
-  ▾ ▤ Deployment         ▐│ ║                                                              ║                            
-        Stacks           ▐│ ║ Dann wird vor keinem Lauf eines Stacks auf diesem Host mehr  ║                            
-        Änderungen       ▐│ ║ gesichert, und ein Rollback nimmt nur den Commit zurück,     ║                            
-        Läufe            ▐│ ║ nicht die Daten.                                             ║                            
-        Container        ▐│ ║                                                              ║                            
-        Vorschläge       ▐│ ║                             > abbrechen <  [!ja, ausführen ] ║                            
-        Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Wartungsfenster  ▐│                                                                                             
+  ▸ ◎ Host               ▕│                                                                         ↯ Aktionen  ⍰ Hilfe 
+  ▸ ▣ Sicherheit         ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups            ▐││ Backups auf diesem Host sind an, und die Daten eines Stacks werden gesichert, bevor ein   │
+  ▸ ◷ Überwachung        ▐││ Lauf ihn ändert.                                                                          │
+  ▸ ▦ Software           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Netzwerk           ▐│ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
+  ▾ ▤ Deployment         ▐│ ║ ⚠ Die Backups aller Stacks auf diesem Host ausschalten?      ║                            
+        Stacks           ▐│ ║                                                              ║                            
+        Änderungen       ▐│ ║ Dann wird vor keinem Lauf eines Stacks auf diesem Host mehr  ║                            
+        Läufe            ▐│ ║ gesichert, und ein Rollback nimmt nur den Commit zurück,     ║                            
+        Container        ▐│ ║ nicht die Daten.                                             ║                            
+        Vorschläge       ▐│ ║                                                              ║                            
+        Zugangsdaten     ▐│ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Benachrichtigung…▐│                                                                                             
         Webhooks         ▐│                                                                                             
-       [Backups]         ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Backups]         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

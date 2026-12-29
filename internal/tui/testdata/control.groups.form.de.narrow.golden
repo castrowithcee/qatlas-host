@@ -9,7 +9,7 @@
   ◌  │ihr ein Host zugeordnet ist.                      
   ▤  │                                                  
  [⌖] │Gruppe                                            
-  ⚙  │ keine Gruppe                                  ▾  
+     │ keine Gruppe                                  ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Wähle eine Gruppe, keine Gruppe oder eine neue    
      │Gruppe.                                           
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

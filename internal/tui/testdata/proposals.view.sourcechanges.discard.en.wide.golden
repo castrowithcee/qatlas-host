@@ -19,7 +19,7 @@
         Webhooks          │                                                                                             
         Backups           │  Effect if applied now                                                                      
         Limits            │    affected stacks: demo-stack                                                              
-  ▸ ⚙ Settings            │    !! The local changes of these files are deleted. They cannot be brought back.            
+                          │    !! The local changes of these files are deleted. They cannot be brought back.            
                           │    Only root sees the diff of the files, because it can hold secrets. Open this interface   
                           │    as root, or run sudo qhost source diff.                                                  
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       ⠋ Run web-shop 0:42  ● uncommitted

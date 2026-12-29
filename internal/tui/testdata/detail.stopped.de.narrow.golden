@@ -8,7 +8,7 @@
   ▦  ││     Gestoppt seit 10-29 16:40                 │▐
   ◌  ││     Der Stack bleibt gestoppt: Commits, das   │▐
  [▤] ││     Wartungsfenster und Updates lassen ihn    │▐
-  ⚙  ││     aus. s in Deployment > Stacks startet ihn │▐
+     ││     aus. s in Deployment > Stacks startet ihn │▐
      ││     und hebt die Markierung auf.              │▐
      │╰───────────────────────────────────────────────╯▐
      │  Modus    manuell                               ▐
@@ -40,8 +40,8 @@
      ││ arbeitet.                                     │▕
      ││ Keine Freigaben für diesen Stack. z gibt eine │▕
      ││ Aktion darauf frei.                           │▕
-     │╰───────────────────────────────────────────────╯▕
-     │╭─ Backups ─────────────────────────────────────╮▕
+─────│╰───────────────────────────────────────────────╯▕
+  ⚙  │╭─ Backups ─────────────────────────────────────╮▕
   »  ││ Keine Backups.                                │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

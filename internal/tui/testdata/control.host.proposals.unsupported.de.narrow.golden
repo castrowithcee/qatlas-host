@@ -9,7 +9,7 @@
   ◌  ││     Nächster Schritt: Aktualisiere Qatlas Host │
   ▤  ││     auf dem Host und drücke dann R.            │
  [⌖] ││     [ Neu laden (R) ]                          │
-  ⚙  │╰────────────────────────────────────────────────╯
+     │╰────────────────────────────────────────────────╯
      ││   10-28 03:05                                 │▕
      ││ blog  rootless:alice  pausiert                │▕
      ││ mail  rootless:alice  gesperrt                │▕
@@ -37,8 +37,8 @@
      ││ ein.                                          │▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Vorschläge ──────────────────────────────────╮▐
-     ││ Auf dem Host ändert sich nichts, bis dort ein │▐
-     ││ Admin einen Vorschlag übernimmt.              │▐
+─────││ Auf dem Host ändert sich nichts, bis dort ein │▐
+  ⚙  ││ Admin einen Vorschlag übernimmt.              │▐
   »  │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

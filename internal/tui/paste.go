@@ -7,6 +7,9 @@ import (
 
 // paste gives a paste of the terminal to whatever takes text on the screen, the uppermost first.
 func (m *Model) paste(msg tea.PasteMsg) tea.Cmd {
+	if cmd, taken := m.paneInput(msg); taken {
+		return cmd
+	}
 	switch text := msg.Content; {
 	case m.cmdline != nil:
 		m.cmdline.Paste(text)

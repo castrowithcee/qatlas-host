@@ -8,7 +8,7 @@
   ▦  │                      Datei                /etc/demo.conf                ▐
   ◌  │  2026-10-29 02:00  neue Syste…            /usr/local/bin…               ▐
   ▤  │                      Datei                /usr/local/bin…               ▐
-  ⚙  │                                           und 6 weitere …               ▕
+     │                                           und 6 weitere …               ▕
      │  2026-10-30 09:05  viele fehl…            203.0.113.9 12…  nein         ▕
      │  Automatische Reaktion: aus.                                             
      │                                                                          
@@ -17,8 +17,8 @@
      │  Letzte Prüfung der Systemdateien: 2026-10-30 03:40, vollständig, 4321   
      │  Dateien verglichen, 12 Änderungen erklärt.                              
      │                                                                          
-     │  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen 
-     │  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und       
+─────│  Qatlas Host sucht alle paar Minuten nach auffälligen Anmeldungen, neuen 
+  ⚙  │  Administratoren, SSH-Schlüsseln, Ports, Diensten und Cronjobs und       
   »  │  vergleicht die Programmdateien einmal am Tag.                           
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

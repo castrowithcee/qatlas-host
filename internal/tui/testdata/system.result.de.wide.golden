@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║                                                              ║                            
   ▸ ◌ Netzwerk            │ ║ Journaleintrag 20261102T090000-0001. Host > Änderungen nimmt ║                            
   ▸ ▤ Deployment          │ ║ ihn zurück.                                                  ║                            
-  ▸ ⚙ Einstellungen       │ ║                                                              ║                            
+                          │ ║                                                              ║                            
                           │ ║ Prüfung: bestanden.                                          ║                            
                           │ ║                                                              ║                            
                           │ ║                                                > schließen < ║                            
@@ -33,8 +33,8 @@
                           ││ Primäre Gruppe: cleo                                                                      │
                           ││ Weitere Gruppen: media                                                                    │
                           ││ Zugang: kein Administrator                                                                │
-                          ││ Login: unbekannt                                                                          │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────────────────────││ Login: unbekannt                                                                          │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

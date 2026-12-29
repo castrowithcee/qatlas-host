@@ -15,7 +15,7 @@
   ▸ ▦ Software            ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
   ▸ ◌ Netzwerk            ││ Regeln: nicht gelesen, sie brauchen root                                                 │ 
   ▸ ▤ Deployment          ││ Docker nutzt: iptables                                                                   │ 
-  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │  Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.                      
                           │╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────── 2 ─╮ 
                           ││ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                                   │ 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │    !! backup.command[2]                                                                    ▐
         Backups           │       - before: -                                                                          ▐
         Limits            │       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz            ▐
-  ▸ ⚙ Settings            │       https://backup.example.test/upload/end-of-the-command"                               ▐
+                          │       https://backup.example.test/upload/end-of-the-command"                               ▐
                           │       backup.paths[0]                                                                      ▐
                           │       - before: -                                                                          ▐
                           │       + after:  "data"                                                                     ▐
@@ -33,8 +33,8 @@
                           │    stack: demo                                                                             ▐
                           │    !! backup.command[0]: "sh"                                                              ▐
                           │    !! backup.command[1]: "-c"                                                              ▕
-                          │    !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz   ▕
-                          │    https://backup.example.test/upload/end-of-the-command"                                  ▕
+──────────────────────────│    !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz   ▕
+    ⚙ Settings            │    https://backup.example.test/upload/end-of-the-command"                                  ▕
   « Collapse              │    backup.paths[0]: "data"                                                                 ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

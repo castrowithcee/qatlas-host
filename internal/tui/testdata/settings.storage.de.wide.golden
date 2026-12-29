@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ aufräumen  Details  Menü  ⇄ Neu laden  ✕ Beenden  Zurück                ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │  DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                
-  ▸ ▣ Sicherheit          │  ───────────────────────────────────────────────────────────────────────────                
-  ▸ ◈ Backups             │> Host           Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel                
-  ▸ ◷ Überwachung         │  Host           Host change records  4.0 KiB  -                 keine                       
-  ▸ ▦ Software            │  Deploy system  Action log           2.0 KiB  2026-10-05 03:04  90d                         
-  ▸ ◌ Netzwerk            │  Deploy system  Run history             10 B  -                 50 Einträge                 
-  ▸ ▤ Deployment          │                                                                                             
-  ▾ ⚙ Einstellungen       │                                                                                             
-        Allgemein         │                                                                                             
-        Zeitplan          │                                                                                             
-        Host-Kanäle       │                                                                                             
-       [Speicher]         │                                                                                             
-        Bereiche          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ [ aufräumen ]                                                               ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║   Zeitplan         │       NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG          ║          
+  ▸ ▦ Soft║   Host-Kanäle      │       ────────────────────────────────────────────────────────────          ║          
+  ▸ ◌ Netz║ > Speicher         │   ▾ Host                                                                    ║          
+  ▾ ▤ Depl║   Bereiche         │ >     Usage history        3.0 MiB  2026-10-02 03:04  eigene Regel          ║          
+       [St║                    │       Host change records  4.0 KiB  -                 keine                 ║          
+        Än║                    │   ▾ Deploy system                                                           ║          
+        Lä║                    │       Action log           2.0 KiB  2026-10-05 03:04  90d                   ║          
+        Co║                    │       Run history             10 B  -                 50 Einträge           ║          
+        Vo║                    │                                                                             ║          
+        Zu║                    │                                                                             ║          
+        Wa║                    │                                                                             ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ enter Details  u aufräumen  R Neu laden  / Suchen  esc Schließen                                 ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

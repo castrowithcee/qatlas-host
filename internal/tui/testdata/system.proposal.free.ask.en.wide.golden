@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ The submitter wrote them and nothing checks them. They run   ║                            
   ▸ ◌ Network             │ ║ one after the other, the run stops at the first one that     ║                            
   ▸ ▤ Deployment          │ ║ fails, and nothing can be undone. Runs with sudo.            ║                            
-  ▸ ⚙ Settings            │ ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║                            
+                          │ ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║                            
                           │ ║   --confirm --output json                                    ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [!yes, with sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

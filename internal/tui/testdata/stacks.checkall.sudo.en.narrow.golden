@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Ask the registries now about all stacks?                   ║        
   ◌  │  ║                                                              ║        
  [▤] │  ║ This asks the registries of the images, so the requests      ║        
-  ⚙  │  ║ leave the host. Asks the registries for newer image versions ║s       
+     │  ║ leave the host. Asks the registries for newer image versions ║s       
      │  ║ now. This can take minutes and changes nothing in the        ║        
      │  ║ stacks.                                                      ║        
      │  ║ $ sudo qhost stack updates --refresh --output json           ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▤ Deployment          │> secure-base       mitgeliefert    Grundlage  Sicherer Grundhost: gehärtetes SSH, Firewall… 
     ⌖[Leitstelle]         │  web-host-traefik  mitgeliefert    Rolle      Web-Host mit Docker und Traefik: Ports 22, 8… 
-  ▸ ⚙ Einstellungen       │  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: Ports 22, 80 … 
+                          │  web-host-caddy    mitgeliefert    Rolle      Web-Host mit Docker und Caddy: Ports 22, 80 … 
                           │  test-server       mitgeliefert    Rolle      Testserver: führt die Tests deiner Projekte … 
                           │  roles/web.yaml    Git-Repository  -                                                        
                           │  roles/draft.yaml  Git-Repository  -          Lässt sich nicht senden: it holds a password  
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

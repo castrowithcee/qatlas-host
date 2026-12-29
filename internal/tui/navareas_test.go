@@ -34,7 +34,6 @@ var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaMonitoring: {"usage", "logs", "resources"},
 	areaDeployment: {"stacks", "changes", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
 		"backups", "limits"},
-	areaPlatform: {"general", "host", "schedule", "hostnotifications", "storage", "areas"},
 	areaOverview: {"overview", "proposals"},
 	areaSecurity: {"assess", "ssh", "firewall", "anomalies", "setup"},
 	areaSoftware: {"software", "routes"},
@@ -65,9 +64,10 @@ func TestEveryPageStandsUnderItsArea(t *testing.T) {
 			t.Errorf("the Settings page %s has no place", p.page)
 		}
 	}
+}
+
+func TestEveryPageOpensUnderItsArea(t *testing.T) {
 	m := areaNavModels(t)["with deployment"]
-	// Settings > Host stands only once a setting of the host was read.
-	readSwitch(m, demoFreeProposals(t, false))
 	for area, tabs := range pagePlaces {
 		for _, tab := range tabs {
 			m.enter(areaOverview)
@@ -85,8 +85,8 @@ func TestEveryPageStandsUnderItsArea(t *testing.T) {
 // An area opens on the page it showed when it was left.
 func TestAnAreaOpensOnThePageItShowedLast(t *testing.T) {
 	m := areaNavModels(t)["with deployment"]
-	send(m, "tab:deployment/credentials", "tab:platform/storage", "tab:host/log")
-	for area, want := range map[kittui.AreaID]kittui.TabID{areaDeployment: "credentials", areaPlatform: "storage", areaHost: "log"} {
+	send(m, "tab:deployment/credentials", "tab:host/log")
+	for area, want := range map[kittui.AreaID]kittui.TabID{areaDeployment: "credentials", areaHost: "log"} {
 		m.setZone(kittui.ZoneSidebar)
 		m.areaClick(area)
 		if m.tabArea() != area || m.activeTab() != want {

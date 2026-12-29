@@ -8,7 +8,7 @@
   ▦  ││     14:00 angehalten, keiner davon läuft. Über │
   ◌  ││     der Grenze: 10 neue Stacks auf einmal.     │
  [▤] │╰────────────────────────────────────────────────╯
-  ⚙  │  Angehaltene neue Stacks in /srv/stacks-example  
+     │  Angehaltene neue Stacks in /srv/stacks-example  
      │  Lass sie einmalig starten, hebe die Grenze an   
      │  oder lass sie, wie sie sind. Die übrigen Stacks 
      │  laufen weiter wie bisher.                       
@@ -19,8 +19,8 @@
      │  [ ] new-001  apps/new-001  kann nicht starten:…▕
      │  [ ] new-002  apps/new-002  kann nicht starten:…▕
      │> [x] new-003  apps/new-003  kann nicht starten:…▕
-     │  [ ] new-004  apps/new-004  startet             ▕
-     │  [ ] new-005  apps/new-005  startet             ▕
+─────│  [ ] new-004  apps/new-004  startet             ▕
+  ⚙  │  [ ] new-005  apps/new-005  startet             ▕
   »  │  [ ] new-006  apps/new-006  startet             ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

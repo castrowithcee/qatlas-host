@@ -67,59 +67,65 @@ func readMetrics(b Backend, jobs []metricsJob) []metricsRead {
 }
 
 // metricsLabel is the label of the field of a service; with several services it names the instance.
-func (m *Model) metricsLabel(engine string) kittui.TextID {
+func (m *Model) metricsLabel(engine string) string {
 	if m.multiEngine() {
-		return kittui.TextID(m.text.Lookup(textFieldMetricsOf, kittui.Escape(engine)))
+		return m.text.Lookup(textFieldMetricsOf, kittui.Escape(engine))
 	}
-	return kittui.TextID(m.text.Lookup(textFieldMetrics))
+	return m.text.Lookup(textFieldMetrics)
 }
 
-// metricsFields are the fields of the Host form: a text field per service, or a read-only line naming the
+// metricsFields are the fields of Settings > Host: a text field per service, or a read-only line naming the
 // broken file.
 func (m *Model) metricsFields() []kittui.FormField {
 	var out []kittui.FormField
 	for _, r := range m.free.metrics {
-		id, label := fieldMetrics+r.engine, m.metricsLabel(r.engine)
-		if r.broken != "" {
-			out = append(out, kittui.FormField{ID: kittui.FieldID(id), Kind: kittui.FieldReadOnly, Label: label, Hint: textHintMetricsBroken,
-				Value: kittui.FormValue{Text: r.broken}})
-			continue
+		f := textField(fieldMetrics+r.engine, textFieldMetrics, textHintMetrics, control.FormatRetention(r.hours))
+		if m.multiEngine() {
+			f.Label, f.LabelText = "", m.metricsLabel(r.engine)
 		}
-		out = append(out, textField(id, label, textHintMetrics, control.FormatRetention(r.hours)))
+		if r.broken != "" {
+			f.Kind, f.Hint, f.Value.Text = kittui.FieldReadOnly, textHintMetricsBroken, r.broken
+		}
+		out = append(out, f)
 	}
 	return out
 }
 
-// metricsChange compares the form with the settings read and returns the arguments after qhost for each service
-// whose value changed. A text that is no duration is returned as the cause to show; the bounds are the deploy
-// service's to check. A field the form does not hold, as one read after it was built, is left alone.
-func (m *Model) metricsChange(v map[kittui.FieldID]kittui.FormValue) (changes [][]string, cause string) {
-	for _, r := range m.free.metrics {
-		f, ok := v[kittui.FieldID(fieldMetrics+r.engine)]
+// metricsChange are the changes of the retention that v asks for, one for each service whose value changed. A text that is
+// no duration is a problem; the bounds are the deploy service's to check. A field v does not hold, as one read after the
+// form was built, is left alone.
+func (m *Model) metricsChange(v fieldValues) (changes []paneChange, problems []kittui.FormProblem) {
+	for i, r := range m.free.metrics {
+		id := kittui.FieldID(fieldMetrics + r.engine)
+		f, ok := v[id]
 		if !ok || r.broken != "" {
 			continue
 		}
 		text := strings.TrimSpace(f.Text)
 		d, err := control.ParseRetention(text)
 		if err != nil {
-			return nil, m.text.Lookup(textHistBadDuration, string(m.metricsLabel(r.engine)), kittui.Escape(text))
+			problems = append(problems, m.bad(string(id), textHistBadDuration, m.metricsLabel(r.engine), kittui.Escape(text)))
+			continue
 		}
-		if int64(d.Seconds()) != r.hours {
-			args := []string{"container", "metrics-settings", "set", "--hours", text, "--output", "json"}
-			changes = append(changes, m.engineArgs(r.engine, args))
+		if hours := int64(d.Seconds()); hours != r.hours {
+			args := m.engineArgs(r.engine, []string{"container", "metrics-settings", "set", "--hours", text, "--output", "json"})
+			lead := m.text.Lookup(textChangeLine, m.metricsLabel(r.engine), control.FormatRetention(r.hours), control.FormatRetention(hours))
+			saved := func() {
+				if i < len(m.free.metrics) && m.free.metrics[i].engine == r.engine {
+					m.free.metrics[i].hours = hours // until the read below answers
+				}
+			}
+			changes = append(changes, paneChange{fields: []kittui.FieldID{id}, ask: func(then func()) { m.askMetrics(args, lead, saved, then) }})
 		}
 	}
-	return changes, ""
+	return changes, problems
 }
 
 // askMetrics asks to change the retention of one service; y runs the command through sudo and reads the settings
 // again. then runs after the question ended however it ended.
-func (m *Model) askMetrics(args []string, then func()) {
+func (m *Model) askMetrics(args []string, change string, saved, then func()) {
 	t := m.text
-	if then == nil {
-		then = func() {}
-	}
-	m.askSudo(sudoAsk{title: textTitleMetrics, question: t.Lookup(textAskMetrics), consequence: t.Lookup(textWhatMetrics), args: args, drop: then,
+	m.askSudo(sudoAsk{title: textTitleMetrics, question: t.Lookup(textAskMetrics), consequence: t.Lookup(textWhatMetrics), lead: dialogLines([]string{change}), args: args, drop: then,
 		done: func(r sudoRun) tea.Cmd {
 			defer then()
 			var v map[string]any
@@ -128,6 +134,7 @@ func (m *Model) askMetrics(args []string, then func()) {
 				return nil
 			}
 			m.msgs.Settle("metrics")
+			saved()
 			m.done(t.Lookup(textMetricsSaved))
 			return m.readFreeSwitch()
 		}})

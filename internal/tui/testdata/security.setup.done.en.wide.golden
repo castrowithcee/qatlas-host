@@ -15,7 +15,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Network             │  Next step                                                                                  
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Settings            │  The first setup is done: you log in as demo-admin with your key, and root and logins with  
+                          │  The first setup is done: you log in as demo-admin with your key, and root and logins with  
                           │  a password are off.                                                                        
                           │                                                                                             
                           │  Optional: move SSH from port 22 to another port, which keeps away bots that try port 22    
@@ -25,8 +25,8 @@
                           │  Qatlas Host can neither see nor change it: open the new port there too before you log in   
                           │  on it, or the login fails and the change is taken back at its deadline.                    
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

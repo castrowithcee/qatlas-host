@@ -6,7 +6,7 @@ keywords: [Einstellungen, Theme, Sprache, Seitenleiste, Icons, Maus, Rechtsklick
 
 Diese Einstellungen ändern nur, wie qhost auf diesem Gerät aussieht und reagiert: das Theme, die Sprache, die Icons, die Maus, den Rechtsklick, die Tooltips, den Ort der Statusangaben und die Höhe der Fußzeile. Die Fußzeile wirkt nicht, solange die Statusangaben unten stehen. Sie erreichen keinen Host und keine Leitstelle und brauchen keine Passphrase.
 
-Jede bestätigte Auswahl wird sofort gespeichert und gilt sofort, es gibt nichts zu speichern. {back} verlässt das Formular. Lässt sich eine Auswahl nicht speichern, steht der Grund unter dem Feld und der vorige Wert gilt weiter.
+Jede bestätigte Auswahl wird sofort gespeichert und gilt sofort, es gibt nichts zu speichern. Sie stehen in einem Fenster über der Seite, auf der du bist: {search} findet eine Einstellung über ihren Namen, ihren Hinweis oder einen Wert, den sie anbietet, und {back} schließt das Fenster und führt zu dieser Seite zurück. Lässt sich eine Auswahl nicht speichern, steht der Grund unter dem Feld und der vorige Wert gilt weiter.
 
 ## Das Kontextmenü
 

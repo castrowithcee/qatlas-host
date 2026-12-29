@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › General              
-─────┬──────────────────────────────────────────────────
-  ◉  │ choose  back                   ↯ actions  ⍰ help 
-  ◎  │Each change applies at once, without saving.      
-  ▣  │                                                  
-  ◈  │Appearance                                       ▐
-  ◷  │                                                 ▐
-  ▦  │theme                 > terminal               ▾ ▐
-  ◌  │Interface colors. The value terminal uses those  ▐
-  ▤  │of your terminal.                                ▐
- [⚙] │                                                 ▕
-     │language                English                ▾ ▕
-     │The language of the interface. System follows    ▕
-     │this device.                                     ▕
-     │                                                 ▕
-     │icons                   Unicode                ▾ ▕
-     │Nerd Font needs a patched font. A terminal       ▕
-     │without UTF-8 shows no icons.                    ▕
-     │                                                 ▕
-     │usage line              off                    ▾ ▕
-     │The load of this machine.                        ▕
-  »  │                                                 ▕
-─────┴──────────────────────────────────────────────────
-                                     ⠋ Run web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Users                                            
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+ [║ ──────────────────────────────────────────────────────────────────────── ║S 
+  ║   Appearance       │ Each change applies at once, without saving.        ║─ 
+  ║ > General          │                                                     ║  
+  ║   Schedule         │  language               > English                ▾ ▐║  
+  ║   Host channels    │  The language of the interface. System follows this▐║  
+  ║   Storage          │  device.                                           ▐║  
+  ║   Areas            │                                                    ▐║  
+  ║                    │  start view               Deployment             ▾ ▐║  
+  ║                    │  The view the program opens on. It applies from the▕║  
+  ║                    │  next start.                                       ▕║  
+  ║                    │                                                    ▕║  
+  ║                    │  mouse                    on                     ▾ ▕║─╮
+  ║                    │  Clicks and the wheel in the program. Off leaves   ▕║ │
+  ║                    │  the mouse to the terminal. The keys always work.  ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                    │                                                    ▕║ │
+──║                    │                                                    ▕║ │
+  ║                                                                          ║ │
+  ║ enter choose  / search  esc close                                        ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
+                                                             ⠋ Run web-shop 0:42

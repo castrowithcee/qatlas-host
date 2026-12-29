@@ -15,10 +15,10 @@
         Proposals        ▐│ ║                                           > Stay <  [!Quit ] ║                            
         Credentials      ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│                                                                                             
-        Notifications    ▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1

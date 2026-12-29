@@ -8,7 +8,7 @@
   ▦  │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.     
   ◌  │                                                                          
   ▤  │          EINTRAG                   GUT ZU WISSEN                         
-  ⚙  │          ─────────────────────────────────────────────────────────────── 
+     │          ─────────────────────────────────────────────────────────────── 
      │  ▾ Paketquellen                                                          
      │>     [x] demo.list                 repo.example.org                      
      │  ▾ Pakete                                                                
@@ -17,8 +17,8 @@
      │      [ ] restic                    dieser Server hat es schon            
      │  ▾ Wird nicht übernommen                                                 
      │      [ ] linux-image-demo          Kernel, Treiber, Bootloader und Pake… 
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │  repo.example.org                                                        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

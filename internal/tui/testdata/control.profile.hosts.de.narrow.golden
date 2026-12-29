@@ -9,7 +9,7 @@
   ◌  │                                                                          
   ▤  │      HOST                 PROFIL                GRUPPE                   
  [⌖] │      ─────────────────────────────────────────────────                   
-  ⚙  │  [-] Alle, die ein Profil annehmen (4)                                   
+     │  [-] Alle, die ein Profil annehmen (4)                                   
      │  [ ] Gruppe Family (2)                                                   
      │> [x] web.example.org      möglich               -                        
      │  [ ] db.example.org:2222  nur Rolle lesen       -                        
@@ -17,8 +17,8 @@
      │  [ ] spare.example.org    möglich               Family                   
      │  [ ] far.example.org      möglich               Family                   
      │  [ ] slow.example.org     möglich               -                        
-     │  [ ] old.example.org      braucht v0.13.0-rc.1  -                        
-     │                                                                          
+─────│  [ ] old.example.org      braucht v0.13.0-rc.1  -                        
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

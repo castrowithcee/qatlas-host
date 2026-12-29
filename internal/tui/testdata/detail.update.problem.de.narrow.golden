@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │●Beobachtung (Minuten)                                                   ▕
  [▤] │ 9999_                                                        vorher: 15 ▕
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
      │ ein Ausfall in dieser Zeit nach einem Update setzt es zurück. Decke     ▐
      │ Migrationen nach Major-Updates ab, denn ein Healthcheck, der während der▐
      │ Migration schon grün ist, erkennt deren Fehler nicht (siehe check.http).▐
@@ -17,8 +17,8 @@
      │ Korrigiere das Feld.                                                    ▕
      │ Höchstdauer eines Laufs                                                 ▕
      │ 30m                                                                     ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                          
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

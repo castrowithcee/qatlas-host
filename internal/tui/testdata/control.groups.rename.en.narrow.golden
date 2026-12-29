@@ -9,7 +9,7 @@
   ◌  │New name                                          
   ▤  │ Customers_                                       
  [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ⚙  │1 to 40 characters, without characters that do    
+     │1 to 40 characters, without characters that do    
      │not print.                                        
      │                                                  
      │                                                  
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                            [ discard ]  [ save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks    ║                         Seite.                                              ▐║                    
         Backups     ║     nächstes Feld       Setzt den Fokus auf den nächsten                 tab▐║                    
         Limits      ║                         Teil des Bildschirms.                               ▐║                    
-  ▸ ⚙ Einstellungen ║     voriges Feld        Setzt den Fokus auf den vorigen            shift+tab▐║                    
+                    ║     voriges Feld        Setzt den Fokus auf den vorigen            shift+tab▐║                    
                     ║                         Teil des Bildschirms.                               ▐║                    
                     ║   Stackzeile                                                                ▐║                    
                     ║   ➤ deploy              Rollt den Stack sofort aus seinem                  a▕║                    
@@ -40,8 +40,8 @@
                     ║                         aktualisieren.                                      ▕║                    
                     ║     pin                 Hält den Stack auf seiner aktuellen                y▕║                    
                     ║                         Version.                                            ▕║                    
-                    ║     unpin               Lässt den Stack wieder auf neuere                  Y▕║                    
-                    ║                         Versionen wechseln.                                 ▕║                    
+────────────────────║     unpin               Lässt den Stack wieder auf neuere                  Y▕║                    
+    ⚙ Einstellungen ║                         Versionen wechseln.                                 ▕║                    
   « Einklappen      ║                                                                              ║                    
 ────────────────────║ enter ausführen  esc/F4 Schließen                                            ║────────────────────
                     ╚══════════════════════════════════════════════════════════════════════════════╝⠋ Lauf web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │    den Stack schon gestoppt hat oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus 
         Backups           │    dem Backup des Laufs wiederhergestellt, und ein Commit, der den Stack-Ordner             
         Limits            │    zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt als gescheitert, darum       
-  ▸ ⚙ Einstellungen       │    startet dafür kein automatischer Lauf, bis jemand ausrollt. Ohne laufenden Lauf wird der 
+                          │    startet dafür kein automatischer Lauf, bis jemand ausrollt. Ohne laufenden Lauf wird der 
                           │    Befehl abgelehnt.                                                                        
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

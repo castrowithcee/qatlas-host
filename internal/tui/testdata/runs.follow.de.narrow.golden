@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Läufe              
 ─────┬──────────────────────────────────────────────────
-  ◉  │ Log speichern  Zurück        ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  web-shop        läuft  20261030T150000Z-0000000b
-  ▣  │  step check                                      
-  ◈  │  info compose file is valid                      
-  ◷  │  step backup                                     
-  ▦  │  info backup 20261030T150001Z-0123abcd, 48.0 MiB 
-  ◌  │  step deploy                                     
- [▤] │  info pull example/shop:5.2.0                    
+  ◎ ▕│ Log speichern  Zurück        ↯ Aktionen  ⍰ Hilfe 
+  ▣ ▐│  web-shop        läuft  20261030T150000Z-0000000b
+  ◈ ▐│  step check                                      
+  ◷ ▐│  info compose file is valid                      
+  ▦ ▐│  step backup                                     
+  ◌ ▐│  info backup 20261030T150001Z-0123abcd, 48.0 MiB 
+ [▤]▐│  step deploy                                     
+─────│  info pull example/shop:5.2.0                    
   ⚙  │                                                  
   »  │[ mitlaufend ]  [ Suchen ]        Zeilen 1-6 von 6
 ─────┴──────────────────────────────────────────────────

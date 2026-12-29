@@ -8,7 +8,7 @@
   ▦  │  ╔═ Update rules of a stack ════════════════════════════════ × ═╗        
   ◌  │●M║ ⚠ Save the update rules of the stack demo-stack?             ║       ▐
  [▤] │ m║                                                              ║omatic ▐
-  ⚙  │━━║ A commit with the new rules is created in the local stack    ║━━━━━━━▐
+     │━━║ A commit with the new rules is created in the local stack    ║━━━━━━━▐
      │ a║ folder. The rules act on the next update.                    ║st     ▐
      │ C║ update.mode: "automatic" -> "manual"                         ║       ▕
      │ p║                                                              ║     ▾ ▕
@@ -17,8 +17,8 @@
      │ direct                                                                ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

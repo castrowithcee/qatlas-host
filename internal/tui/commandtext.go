@@ -11,6 +11,11 @@ const (
 	textCmdNotHere  kittui.TextID = "cmd.nothere"
 	textCmdArea     kittui.TextID = "cmd.area"
 	textCmdTab      kittui.TextID = "cmd.tab"
+	// textCmdSettings opens the settings where the person left them, textCmdSection at one section.
+	textCmdSettings kittui.TextID = "cmd.settings"
+	textCmdSection  kittui.TextID = "cmd.section"
+	// textCmdVault are the names of what a section holds beside its title.
+	textCmdVault kittui.TextID = "cmd.vault"
 	// textCmdOpenDetail is the reason of a command of the stack detail elsewhere.
 	textCmdOpenDetail kittui.TextID = "cmd.opendetail"
 )
@@ -83,7 +88,6 @@ var commandRows = []commandRow{
 	{actPair, areaHost, "pair|pair with host", "Pair this host with another host by a token", "koppeln|mit host koppeln|pair", "Diesen Host mit einem anderen Host per Token koppeln"},
 	{actStationRekey, areaHost, "replace key", "Replace the key of this host as a control station on every coupled host", "schlüssel ersetzen|replace key", "Den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host ersetzen"},
 	{actInstance, areaDeployment, "instance", "Choose the deploy service whose settings are shown", "instanz|instance", "Den Deploy-Dienst wählen, dessen Einstellungen gezeigt werden"},
-	{actVault, areaPlatform, "vault", "Set up, open or change the vault of the host credentials", "tresor|vault", "Den Tresor der Host-Zugangsdaten einrichten, öffnen oder ändern"},
 	{actHookAdd, areaDetail, "add hook", "Add a webhook for the stack", "hook anlegen|add hook", "Einen Webhook für den Stack anlegen"},
 	{actCancelRun, "", "cancel run", "Cancel the run of the marked stack that is going", "lauf abbrechen|cancel run",
 		"Den laufenden Lauf des markierten Stacks abbrechen"},
@@ -157,6 +161,8 @@ func commandEnglish() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.en, r.enDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "open %s first", "not available in this view", "Open the area %s"
 	c[textCmdTab] = "Open the page %s of the area %s"
+	c[textCmdSettings], c[textCmdSection] = "Open the settings", "Open the settings at %s"
+	c[textCmdVault] = "vault"
 	c[textCmdOpenDetail] = "open the detail of a stack first"
 	return c
 }
@@ -165,6 +171,8 @@ func commandGerman() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.de, r.deDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "öffne zuerst %s", "in dieser Ansicht nicht verfügbar", "Den Bereich %s öffnen"
 	c[textCmdTab] = "Die Seite %s des Bereichs %s öffnen"
+	c[textCmdSettings], c[textCmdSection] = "Die Einstellungen öffnen", "Die Einstellungen bei %s öffnen"
+	c[textCmdVault] = "tresor|vault"
 	c[textCmdOpenDetail] = "öffne zuerst die Details eines Stacks"
 	return c
 }

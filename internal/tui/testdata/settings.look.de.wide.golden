@@ -1,0 +1,40 @@
+◆ Qatlas Host  v1.2.3                                                                                                   
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+       [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Suchen…                                                                                       ║          
+        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Vo║ > Aussehen         │ Jede Änderung gilt sofort, ohne Speichern.                                  ║          
+        Än║   Allgemein        │                                                                             ║          
+        Pr║   Zeitplan         │  Theme                                          > terminal               ▾  ║          
+        Up║   Host-Kanäle      │  Farben der Oberfläche. Der Wert terminal übernimmt die Ihres Terminals.    ║          
+        Le║   Speicher         │                                                                             ║          
+        Di║   Bereiche         │  Symbole                                          Unicode                ▾  ║          
+        Pr║                    │  Nerd Font braucht eine gepatchte Schrift. Ein Terminal ohne UTF-8 zeigt    ║          
+  ▸ ▣ Sich║                    │  keine Symbole.                                                             ║          
+  ▸ ◈ Back║                    │                                                                             ║          
+  ▸ ◷ Über║                    │  Auslastungszeile                                 aus                    ▾  ║          
+  ▸ ▦ Soft║                    │  Die Auslastung dieses Rechners.                                            ║          
+  ▸ ◌ Netz║                    │                                                                             ║          
+  ▸ ▤ Depl║                    │  Statusangaben                                    unten                  ▾  ║          
+          ║                    │  Wo Zustände, Meldungen, Auslastung und der Hinweis auf ein Release stehen. ║          
+          ║                    │  Unten bilden sie eine Statusleiste.                                        ║          
+          ║                    │                                                                             ║          
+          ║                    │  Fußzeile                                         bis zu zwei Zeilen     ▾  ║          
+          ║                    │  Wie viele Zeilen der Text unten belegen darf. Wirkt nicht mit dem Status   ║          
+          ║                    │  unten.                                                                     ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║─────────╮
+          ║                    │                                                                             ║         │
+          ║                    │                                                                             ║         │
+          ║                                                                                                  ║         │
+          ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    ⠋ Lauf web-shop 0:42

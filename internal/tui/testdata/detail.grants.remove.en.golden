@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║       ▐
   ◌  │  ║   stack)?                                                    ║       ▕
  [▤] │╭─║                                                              ║──────╮▕
-  ⚙  ││ ║ The user and every agent under the account need sudo for     ║      │▕
+     ││ ║ The user and every agent under the account need sudo for     ║      │▕
      ││ ║ this again.                                                  ║      │▕
      │╰─║ $ sudo qhost grant remove --confirm --output json --         ║──────╯▕
      │╭─║   g-0a1b2c3d                                                 ║──────╮▕
@@ -17,8 +17,8 @@
      │╭─╚══════════════════════════════════════════════════════════════╝──────╮▕
      ││ APP_VERSION  1.4.2 -> 1.5.0                                           │▕
      ││   source example/app                                                  │▕
-     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
-     ││     Adds a dark theme.                                                │▕
+─────││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+  ⚙  ││     Adds a dark theme.                                                │▕
   »  ││                                                                       │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

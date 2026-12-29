@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │                                                      ↯ Aktionen  ⍰ Hilfe 
-  ◎  │Verlauf der Auslastung                                                   ▕
-  ▣  │ Verlauf der Auslastung                                                  ▕
-  ◈  │ a╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗     ▾ ▕
-  ◷  │──║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║───────▕
-  ▦  │ R║                                                              ║       ▕
-  ◌  │ 1║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║       ▕
-  ▤  │──║ schreibt er nicht mehr, und vorhandene Daten werden          ║───────▐
- [⚙] │ M║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║       ▐
-     │ 7║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║       ▐
-     │──║ Stunde. Das läuft mit sudo.                                  ║───────▐
-     │ S║ $ sudo qhost host usage-history-settings set --enabled=false ║       ▐
-     │ 7║   --hours 730d --output json                                 ║       ▐
-     │━━║                                                              ║━━━━━━━▐
-     │ W║                              > abbrechen <  [ ja, mit sudo ] ║       ▐
-     │  ╚══════════════════════════════════════════════════════════════╝       ▐
-     │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
+──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Suchen…                                                               ║e 
+ [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Au╔═ Verlauf der Auslastung ═════════════════════════════════ × ═╗     ║  
+  ║   Al║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║     ║  
+  ║ > Ho║                                                              ║    ▕║  
+  ║   Ze║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║er  ▕║  
+  ║   Ho║ schreibt er nicht mehr, und vorhandene Daten werden          ║    ▕║  
+  ║   Sp║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║    ▕║  
+  ║   Be║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║    ▕║  
+  ║     ║ Stunde. Das läuft mit sudo.                                  ║ge  ▕║  
+  ║     ║ Verlauf der Auslastung: an -> aus                            ║    ▐║  
+  ║     ║ Stunden behalten: 365d -> 730d                               ║    ▐║  
+  ║     ║ $ sudo qhost host usage-history-settings set --enabled=false ║    ▐║─╮
+  ║     ║   --hours 730d --output json                                 ║    ▐║ │
+  ║     ║                                                              ║ange▐║ │
+  ║     ║                              > abbrechen <  [ ja, mit sudo ] ║    ▐║ │
+  ║     ╚══════════════════════════════════════════════════════════════╝     ║ │
+──║ ● 2 ungespeicherte Änderungen               [ Verwerfen ]  [ Speichern ] ║ │
+  ║                                                                          ║ │
+  ║ esc Schließen                                                            ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                             ⠋ Lauf web-shop 0:42

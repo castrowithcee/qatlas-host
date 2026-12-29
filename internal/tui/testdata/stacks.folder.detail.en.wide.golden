@@ -15,10 +15,10 @@
         Proposals        ▐│                                                                                             
         Credentials      ▐│                                                                                             
         Maintenance wind…▐│                                                                                             
-        Notifications    ▐│                                                                                             
-        Webhooks         ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
-        Backups          ▐││ address: ssh://git.example.test/ops/stacks.git                                            │
-        Limits           ▕││ last poll: Fri 2026-10-30 14:30                                                           │
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
+──────────────────────────││ address: ssh://git.example.test/ops/stacks.git                                            │
+    ⚙ Settings            ││ last poll: Fri 2026-10-30 14:30                                                           │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

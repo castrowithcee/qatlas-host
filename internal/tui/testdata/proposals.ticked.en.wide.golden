@@ -10,7 +10,6 @@
   ▸ ▦ Software            │  [ ] Host                         host change     ben   Cleo needs …  11-13 16:00  open     
   ▸ ◌ Network             │  [ ] Host                         host change     ada   -             11-12 12:00  applied  
   ▸ ▤ Deployment          │  [ ] Host                         host change     ben   -             11-11 08:00  rejected 
-  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

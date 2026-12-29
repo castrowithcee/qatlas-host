@@ -8,7 +8,7 @@
   ▦  │  oder gestartet.                                ▐
   ◌  │                                                 ▐
  [▤] │  Urteil                                         ▐
-  ⚙  │    Export auf einen anderen Host  gesperrt      ▐
+     │    Export auf einen anderen Host  gesperrt      ▐
      │    Import in eine bestehende Quelle  gesperrt   ▐
      │                                                 ▐
      │  Sperren (2)                                    ▐
@@ -40,8 +40,8 @@
      │      Webhook für den Stack an und trage seine   ▕
      │      Adresse dort ein, wo der alte aufgerufen   ▕
      │      wurde.                                     ▕
-     │      Betrifft: hook-1                           ▕
-     │                                                 ▕
+─────│      Betrifft: hook-1                           ▕
+  ⚙  │                                                 ▕
   »  │  Routen, die mitgehen (1)                       ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

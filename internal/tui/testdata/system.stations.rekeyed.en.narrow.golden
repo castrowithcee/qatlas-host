@@ -8,7 +8,7 @@
   ▦  │  ║                                                             ▐║        
   ◌  │  ║ db.example.org:2222 (station office): No connection to the  ▐║        
   ▤  │  ║ host.                                                       ▐║        
-  ⚙  │  ║ Next step: It is moved at its next contact while the purpose▐║        
+     │  ║ Next step: It is moved at its next contact while the purpose▐║        
      │  ║ area control is on, or by the next replacement of the key.  ▐║        
      │  ║                                                             ▐║        
      │  ║ old.example.org (station office): The host refused the swap.▐║        
@@ -17,8 +17,8 @@
      │  ║ host removes the station, then you pair again with a new    ▐║        
      │  ║ token.                                                      ▐║        
      │  ║                                                             ▐║        
-     │  ║ If the key is lost or may be in other hands, replacing it   ▕║        
-     │  ║ does not help, because whoever holds the old key could      ▕║        
+─────│  ║ If the key is lost or may be in other hands, replacing it   ▕║        
+  ⚙  │  ║ does not help, because whoever holds the old key could      ▕║        
   »  │  ║                                                              ║        
 ─────┴──║                                                    > close < ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

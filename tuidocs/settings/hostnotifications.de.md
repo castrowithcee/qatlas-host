@@ -4,13 +4,13 @@ keywords: [Host, Kanäle, Tresor, Passphrase, Wiederherstellungsschlüssel, gesp
 ---
 # Host-Kanäle
 
-Diese Seite listet die Benachrichtigungskanäle des Hosts selbst. Sie gehören dem Host-Dienst und funktionieren auf einem Host ohne Deploy-Dienst. Die Kanäle eines Deploy-Dienstes stehen unter Benachrichtigungen.
+Dieser Abschnitt der Einstellungen listet die Benachrichtigungskanäle des Hosts selbst. Sie gehören dem Host-Dienst und funktionieren auf einem Host ohne Deploy-Dienst. Die Kanäle eines Deploy-Dienstes stehen unter Deployment > Benachrichtigungen.
 
-- {up} und {down} wählen einen Kanal.
+- {up} und {down} wählen einen Kanal. {left} führt zurück zu den Abschnitten. Die Schaltflächen über der Liste führen ihre Aktionen mit einem Klick aus, egal wo der Fokus ist. Ihre Tasten wirken, solange die Liste den Fokus hat. Das Kontextmenü eines Kanals enthält die Aktionen, die auf ihn wirken.
 - {new} legt einen Kanal an, {edit} ändert den gewählten, {test} sendet eine Testnachricht darüber und {delete} entfernt ihn mit seinen gespeicherten Geheimnissen. Formulare und Fragen sind die von Benachrichtigungen, ebenso die Regel, wann eine Nachricht geht: Wichtiges sofort, der Rest 5 Minuten gesammelt in einer Tabelle, ein Webhook eine Nachricht je Ereignis.
 - Ein Kanal des Hosts kann außer den Ereignissen von Benachrichtigungen auch die Ereignisse des Hosts selbst wählen. Sie stehen unter Ereignisse des Hosts.
 - Ohne root zeigt die Frage den Befehl `sudo qhost notify`, der läuft. Ein Vorschlag eines Agenten für einen Kanal des Hosts wird unter Host > Vorschläge freigegeben.
-- {reload} liest die Liste neu.
+- {reload} liest die Liste neu. {search} durchsucht das ganze Fenster der Einstellungen, nicht diese Liste.
 
 Die geheimen Teile eines Kanals sind verborgen und werden nie wieder angezeigt.
 

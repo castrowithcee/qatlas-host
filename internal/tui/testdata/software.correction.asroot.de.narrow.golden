@@ -8,7 +8,7 @@
  [▦] ││ Pakete, die Qatlas Host installiert hat.                              │▐
   ◌  ││                                                                       │▐
   ▤  ││ Korrektur dieses Release                                              │▐
-  ⚙  ││ Erst root kann prüfen, ob dieses Release hier etwas korrigiert, weil  │▐
+     ││ Erst root kann prüfen, ob dieses Release hier etwas korrigiert, weil  │▐
      ││ nur root /etc/demo/demo.repo lesen darf. Gibt es nichts zu            │▐
      ││ korrigieren, ändert sich nichts.                                      │▐
      ││ Startet neu: demo-tool.service                                        │▐
@@ -17,8 +17,8 @@
      ││ Installiert: demo-tool 1.0-1                                          │▐
      ││ Dienste: demo-tool.service                                            │▐
      ││                                                                       │▐
-     ││ Einstellungen                                                         │▐
-     ││ Begrüßung (greeting): hi                                              │▕
+─────││ Einstellungen                                                         │▐
+  ⚙  ││ Begrüßung (greeting): hi                                              │▕
   »  ││ Modus (mode): loud                                                    │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

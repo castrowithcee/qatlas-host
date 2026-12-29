@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"strings"
 
@@ -15,7 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The Storage page lists every store of the host service and of each deploy service: its name in plain words, its
+// The section Storage of the settings lists every store under the service that has it: its name in plain words, its
 // size, its oldest entry and how long it keeps its data. It shows no raw data. Cleaning up applies every retention at
 // once and hands the space back; it is the command `storage clean`, which needs root, so it runs through sudo like the
 // other changes of the host. A service that cannot be read is named above the list and the others are still shown.
@@ -56,14 +57,14 @@ type storageRead struct {
 	err     error
 }
 
-// storageList is the answer of the read of the page, one entry per service in the order host, then the engines.
+// storageList is the answer of the read of the section, one entry per service in the order host, then the engines.
 type storageList []storageRead
 
-// storageReader is the read of the page. It takes what it needs from the model first, as it runs off the event loop.
-func (m *Model) storageReader() func() (any, error) {
+// readStorage reads the stores. It takes what it needs from the model first, as the read runs off the event loop.
+func (m *Model) readStorage(force bool) tea.Cmd {
 	ctx, host, engines := m.ctx, m.hostStorage, m.windowEngines()
 	b, _ := m.backend.(StorageBackend)
-	return func() (any, error) {
+	return m.set.storage.start(force, func() (func(), error) {
 		var out storageList
 		if host != nil {
 			res, err := host.Storage(ctx)
@@ -80,16 +81,16 @@ func (m *Model) storageReader() func() (any, error) {
 			res, err := b.Storage(c)
 			out = append(out, storageRead{service: e, res: res, err: err})
 		}
-		return out, nil
-	}
+		return func() { m.setStores(out) }, nil
+	})
 }
 
 func newStorageList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColStorageService}, {Title: textColName},
+	l, err := kittui.NewList(kittui.ListSpec{Menu: true, Outline: true, Columns: []kittui.Column{{Title: textColName},
 		{Title: textColSize, Right: true}, {Title: textColOldest, Optional: true}, {Title: textColRetention, Flex: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStorageEmpty, ClickOpens: true}, keys, text)
+		Keys: listKeys(), Search: kittui.SearchNone, Empty: textStorageEmpty, ClickOpens: true}, keys, text)
 	if err == nil {
-		l.SetFocused(true)
+		l.SetGrouped(true)
 	}
 	return l, err
 }
@@ -142,24 +143,22 @@ func storeID(service, key string) kittui.ItemID { return kittui.ItemID(service +
 func (m *Model) setStores(reads storageList) {
 	s := m.set
 	s.stores = reads
+	var groups []kittui.ListGroup
 	var items []kittui.ListItem
 	for _, r := range reads {
+		groups = append(groups, kittui.ListGroup{Key: string(storeID(r.service, "")), Title: m.serviceLabel(r.service)})
 		for _, st := range r.res.Stores {
-			items = append(items, kittui.ListItem{ID: storeID(r.service, st.Key),
-				Cells: []string{m.serviceLabel(r.service), st.Name, humanSize(max(st.SizeBytes, 0)), m.oldestText(st), m.retentionShort(st.Retention)}})
+			items = append(items, kittui.ListItem{ID: storeID(r.service, st.Key), Group: string(storeID(r.service, "")),
+				Cells: []string{st.Name, humanSize(max(st.SizeBytes, 0)), m.oldestText(st), m.retentionShort(st.Retention)}})
 		}
 	}
-	if err := s.storeList.SetItems(items); err != nil {
+	if err := errors.Join(s.storeList.SetGroups(groups), s.storeList.SetItems(items)); err != nil {
 		m.fail(err.Error())
 	}
 }
 
-// openStore shows every value of the store id, one per line, with the cleanup as its action. The lists of the other
-// pages open nothing.
+// openStore shows every value of the store id, one per line, with the cleanup as its action.
 func (m *Model) openStore(id kittui.ItemID) {
-	if id == "" || m.set.page != pageStorage {
-		return
-	}
 	for _, r := range m.set.stores {
 		for _, st := range r.res.Stores {
 			if storeID(r.service, st.Key) == id {
@@ -197,7 +196,7 @@ func (m *Model) showStore(service string, st control.StorageInfo) {
 		on: map[kittui.ActionID]func() tea.Cmd{actStorageClean: func() tea.Cmd { cmd, _ := m.storageAction(actStorageClean); return cmd }}}
 }
 
-// storageReady reports whether the page has read its stores, so that cleaning up is offered.
+// storageReady reports whether the section has read its stores, so that cleaning up is offered.
 func (m *Model) storageReady() bool { return m.set.storage.loaded && m.set.storage.err == nil }
 
 func (m *Model) storageHints() []kittui.Hint {
@@ -205,15 +204,6 @@ func (m *Model) storageHints() []kittui.Hint {
 		return nil
 	}
 	return []kittui.Hint{{Action: actStorageClean, Label: textKeyStorageClean, Priority: 3}}
-}
-
-// storageFooter are the hints of the page: enter opens the marked store.
-func (m *Model) storageFooter() []kittui.Hint {
-	hints := m.storageHints()
-	if _, ok := m.set.storeList.Selected(); ok && hints != nil {
-		hints = append([]kittui.Hint{{Action: actEnter, Label: textKeyDetails}}, hints...)
-	}
-	return hints
 }
 
 func (m *Model) storageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
@@ -235,7 +225,7 @@ type cleanedStore struct {
 	Message    string `json:"message"`
 }
 
-// storageCleaned shows what the cleanup gave back for each store and reads the page again.
+// storageCleaned shows what the cleanup gave back for each store and reads the stores again.
 func (m *Model) storageCleaned(r sudoRun) tea.Cmd {
 	t := m.text
 	var rows []cleanedStore
@@ -251,8 +241,7 @@ func (m *Model) storageCleaned(r sudoRun) tea.Cmd {
 		details[i] = m.cleanedLine(row)
 	}
 	m.tell(textSettingDoneTitle, t.Lookup(textDoneStorageClean, humanSize(total)), details)
-	m.set.storage = part{}
-	return m.loadPage(true)
+	return m.readStorage(true)
 }
 
 func (m *Model) cleanedLine(row cleanedStore) string {
@@ -267,7 +256,7 @@ func (m *Model) cleanedLine(row cleanedStore) string {
 	return t.Lookup(textStorageFreed, who, humanSize(row.FreedBytes))
 }
 
-// storeName is the name the page showed for a store, or its key where the page did not show it.
+// storeName is the name the list showed for a store, or its key where it did not show it.
 func (m *Model) storeName(service, key string) string {
 	for _, r := range m.set.stores {
 		if i := slices.IndexFunc(r.res.Stores, func(s control.StorageInfo) bool { return r.service == service && s.Key == key }); i >= 0 {

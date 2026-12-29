@@ -9,7 +9,7 @@
   ◌  │  Schritt lässt sich jederzeit wiederholen: Er    
   ▤  │  sendet nichts doppelt und erzeugt eine Liste    
  [⌖] │  mit dem Stand von dann.                         
-  ⚙  │                                                  
+     │                                                  
      │  offen: web.example.org, new.example.org         
      │  Nächster Schritt: Ein Admin des Hosts           
      │  vergleicht den Schlüssel und übernimmt den      
@@ -43,8 +43,8 @@
      │  DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem 
      │  oDemoDemoDemoDemoDemoDemoDemo                   
      │  DemoDemoDemoDemoDemo.                           
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

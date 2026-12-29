@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  Speicher mit Swap           90 %      95 %    10m                                          
   ▸ ◌ Netzwerk            │  CPU-Last                    1.5x        2x    15m                                          
   ▸ ▤ Deployment          │  Plattenvorhersage  unter 7 Tagen         -      -                                          
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │╭─ Plattenplatz ────────────────────────────────────────────────────────────────────────────╮
                           ││ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine volle Platte hindert  │
-                          ││ Datenbanken und Container am Schreiben. Warnung und kritisch gelten je, sobald der Anteil │
-                          ││ so lange wie unter Dauer an der Schwelle oder darüber blieb.                              │
+──────────────────────────││ Datenbanken und Container am Schreiben. Warnung und kritisch gelten je, sobald der Anteil │
+    ⚙ Einstellungen       ││ so lange wie unter Dauer an der Schwelle oder darüber blieb.                              │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -19,7 +19,6 @@
         Webhooks          │    nicht mehr. Weitere Webhooks des Stacks, die bleiben: 1.                                 
         Backups           │                                                                                             
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

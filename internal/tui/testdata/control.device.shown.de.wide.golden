@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │  gekoppelten Leitstelle 'Gerät hinzufügen'. Vergleiche dort Namen und Schlüssel. Komm dann  
   ▸ ▤ Deployment          │  mit der Liste zurück, die sie erzeugt.                                                     
     ⌖[Leitstelle]         │                                                                                             
-  ▸ ⚙ Einstellungen       │  qhost-device-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem               
+                          │  qhost-device-DemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem               
                           │  oDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDemoDem               
                           │  oDemoDemoDemoDemoDemo.                                                                     
                           │                                                                                             
@@ -43,8 +43,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

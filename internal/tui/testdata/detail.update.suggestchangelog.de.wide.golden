@@ -24,7 +24,6 @@
         Webhooks          │                                                                                             
         Backups           │                                                                                             
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │  Das Repository nennt das Image-Label der laufenden Version. e übernimmt ihn als Eintrag. Er
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │  Das Repository nennt das Image-Label der laufenden Version. e übernimmt ihn als Eintrag. Er
   « Einklappen            │  gilt erst, wenn das Formular gespeichert ist.                                              
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

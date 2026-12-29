@@ -9,7 +9,7 @@
   ▸ ◌ Network             │Proposal                                                                                     
   ▸ ▤ Deployment          │ 10-28 10:00  Update the stack web                                                        ▾  
     ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Settings            │Only open proposals can be withdrawn.                                                        
+                          │Only open proposals can be withdrawn.                                                        
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

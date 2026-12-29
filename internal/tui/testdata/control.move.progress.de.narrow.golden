@@ -9,7 +9,7 @@
   ◌  │                                                                         ▐
   ▤  │  web: wartet auf die Freigabe des Exports auf web.example.org           ▐
  [⌖] │    Ein Admin von web.example.org gibt das dort unter Deployment,        ▐
-  ⚙  │    Vorschläge frei.                                                     ▐
+     │    Vorschläge frei.                                                     ▐
      │    Vergleiche vor der Freigabe mit dem Schlüssel-Fingerabdruck, den     ▐
      │    spare.example.org zu dieser Übergabe zeigt:                          ▐
      │      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                 ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  blog: wartet, bis er an der Reihe ist                                  ▐
      │                                                                         ▐
-     │  Außerhalb von Qatlas Host zu tun                                       ▕
-     │    shop: Stelle die DNS-Einträge, die zu ihm führen, auf den neuen Host ▕
+─────│  Außerhalb von Qatlas Host zu tun                                       ▕
+  ⚙  │    shop: Stelle die DNS-Einträge, die zu ihm führen, auf den neuen Host ▕
   »  │    um: shop.example.org                                                 ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

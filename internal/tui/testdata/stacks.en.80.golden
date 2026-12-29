@@ -8,7 +8,7 @@
   ▦  │  [ ] c-unreadable-media    -             -            broken    none     
   ◌  │  [ ] d-removed-media-srv   3.1           4.0.0 (new…  removed   none     
  [▤] │  [ ] e-stopped-media-srv   1.0           error        stopped   none     
-  ⚙  │  [ ] f-paused-media-srv    latest        n/a          paused    none     
+     │  [ ] f-paused-media-srv    latest        n/a          paused    none     
      │  [ ] g-pinned-media-srv    1.41.0, 16.…  unchecked    pinned    none     
      │  [ ] h-down-media-srv      1.41.0, 16.…  unchecked    down      none     
      │  [ ] i-failed-media-srv    1.41.0, 16.…  unchecked    failed    none     
@@ -17,8 +17,8 @@
      │  [ ] l-new-media-srv       1.41.0, 16.…  unchecked    new       none     
      │  [ ] m-dirs-media-srv      1.41.0, 16.…  unchecked    no dirs   none     
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                   ⠋ Run a-running-media-srv 0:42

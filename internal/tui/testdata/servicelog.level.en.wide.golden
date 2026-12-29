@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ▣ Security           ▕│ ⌕ search  ► follow  period  ≣ wrap lines  timestamps  save log  back      ↯ actions  ⍰ help 
-  ▸ ◈ Backups            ▐│  Service log                                                                 level from warn
-  ▸ ◷ Monitoring         ▐│  WARN maintenance window without a bound source window="night shift"                        
-  ▸ ▦ Software           ▐│  ERROR registry unreachable                                                                 
-  ▸ ◌ Network            ▐│                                                                                             
-  ▾ ▤ Deployment         ▕│                                                                                             
+  ▸ ◷ Monitoring         ▕│ ⌕ search  ► follow  period  ≣ wrap lines  timestamps  save log  back      ↯ actions  ⍰ help 
+  ▸ ▦ Software           ▐│  Service log                                                                 level from warn
+  ▸ ◌ Network            ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▾ ▤ Deployment         ▐│  ERROR registry unreachable                                                                 
         Stacks           ▕│                                                                                             
         Changes          ▕│                                                                                             
        [Runs]            ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-2 of 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

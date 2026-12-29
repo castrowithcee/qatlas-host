@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Speicher        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │ aufräumen  Details  Zurück   ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  DIENST         NAME         GRÖßE  AUFBEWAHRUNG 
-  ▣  │  ─────────────────────────────────────────────── 
-  ◈  │> Host           Usage hi…  3.0 MiB  eigene Regel 
-  ◷  │  Host           Host cha…  4.0 KiB  keine        
-  ▦  │  Deploy system  Action l…  2.0 KiB  90d          
-  ◌  │  Deploy system  Run hist…     10 B  50 Einträge  
-  ▤  │                                                  
- [⚙] │                                                  
+  ◉  │ Details  Schließen           ↯ Aktionen  ⍰ Hilfe 
+  ◎  │Einstellungen                                   × 
+  ▣  │ ⌕ Suchen…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ◷  │  ‹+2 Zeitplan Host-Kanäle(Speicher)Bereiche      
+  ▦  │                                                  
+  ◌  │[ aufräumen ]                                     
+ [▤] │                                                  
+     │      NAME                   GRÖßE  AUFBEWAHRUNG  
+     │      ──────────────────────────────────────────  
+     │  ▾ Host                                          
+     │>     Usage history        3.0 MiB  eigene Regel  
+     │      Host change records  4.0 KiB  keine         
+     │  ▾ Deploy system                                 
+     │      Action log           2.0 KiB  90d           
+     │      Run history             10 B  50 Einträge   
      │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

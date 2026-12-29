@@ -19,7 +19,7 @@
         Webhooks          │    999:999 und Modus 0750:                                                                  
         Backups           │      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999                             
         Limits            │      logs  Besitzer 999:999                                                                 
-  ▸ ⚙ Einstellungen       │    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-Ordners berührt.    
+                          │    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-Ordners berührt.    
                           │    Danach startet ein Lauf des Stacks beim Commit der Arbeitskopie. Ein ausgerollter Stack  
                           │    mit Backup-Regeln wird für sein Backup gestoppt und ist dabei offline, ein gescheiterter 
                           │    Lauf wird zurückgerollt.                                                                 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

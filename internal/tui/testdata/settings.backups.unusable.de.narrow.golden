@@ -8,7 +8,7 @@
   ▦  ││     /etc/qhost-deploy/backup.json is           │
   ◌  ││     malformed. Die Datei bleibt, wie sie ist.  │
  [▤] ││     Behebe das oder lege sie beiseite.         │
-  ⚙  ││     [ Neu laden (R) ]                          │
+     ││     [ Neu laden (R) ]                          │
      │╰────────────────────────────────────────────────╯
      │╭─ Backups ──────────────────────────────────────╮
      ││ Die Wahl lässt sich hier nicht ändern.         │
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

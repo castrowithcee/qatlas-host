@@ -8,7 +8,7 @@
   ▦  │  step is rolled back. The versions shown are     
   ◌  │  from the last check, the service asks the       
  [▤] │  registries again.                               
-  ⚙  │                                                  
+     │                                                  
      │  demo-stack                                      
      │    APP_VERSION  example/app                      
      │      1.4.2 -> 1.5.0  update available            
@@ -40,8 +40,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

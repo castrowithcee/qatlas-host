@@ -10,7 +10,7 @@
   ▸ ▦ Software            │      AREA                 KIND                FROM  REASON            EXPIRES      STATE    
   ▸ ◌ Network             │      ────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▤ Deployment          │> [ ] Host                 host change         ada   -                 11-13 09:00  open     
-  ▸ ⚙ Settings            │  [ ] Deployment (system)  maintenance window  ana   -                 11-13 12:00  open     
+                          │  [ ] Deployment (system)  maintenance window  ana   -                 11-13 12:00  open     
                           │  [ ] Host                 host change         ben   Cleo needs to b…  11-13 16:00  open     
                           │  [ ] Host                 host change         ada   -                 11-12 12:00  applied  
                           │  [ ] Host                 host change         ben   -                 11-11 08:00  rejected 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

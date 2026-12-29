@@ -8,7 +8,7 @@
   ▦  │Name                                                                     ▐
   ◌  │ cleo_                                                                   ▐
   ▤  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-  ⚙  │Lower-case letters, digits, _ and -, at most 32.                         ▐
+     │Lower-case letters, digits, _ and -, at most 32.                         ▐
      │[!] This user exists already. Choose another name. Correct the field.    ▐
      │Initial password                                                         ▐
      │ (entered, hidden)                                                       ▐
@@ -17,8 +17,8 @@
      │ (entered, hidden)                                                       ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │[!] The two passwords differ. Correct the field.                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

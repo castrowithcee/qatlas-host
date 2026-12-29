@@ -18,7 +18,7 @@
   ▸ ▦ Software            │╰║                                                              ║───────────────────────────╯
   ▸ ◌ Netzwerk            │ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║                            
   ▸ ▤ Deployment          │ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║                            
-  ▸ ⚙ Einstellungen       │ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
+                          │ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
                           │ ║ rückgängig machen.                                           ║                            
                           │ ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
                           │ ║   access:user:ben=---                                        ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

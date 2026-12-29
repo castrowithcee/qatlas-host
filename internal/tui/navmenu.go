@@ -88,6 +88,9 @@ func (m *Model) navKeyOpen(msg tea.KeyPressMsg) tea.Cmd {
 // navMouse is the mouse of the navigation: the open menu takes every click, then the sidebar what hits it. Everything
 // else takes the way of the screen.
 func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
+	if cmd, taken := m.paneInput(msg); taken {
+		return cmd
+	}
 	res := m.mouseMap.Handle(msg) // once for each event: a second time would make a click a double one
 	switch {
 	case m.win.menu != nil || res.Menu:

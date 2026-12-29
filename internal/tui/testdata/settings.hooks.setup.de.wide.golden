@@ -15,10 +15,10 @@
         Vorschläge       ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
         Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│                                                                                             
->      [Webhooks]        ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+>      [Webhooks]        ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

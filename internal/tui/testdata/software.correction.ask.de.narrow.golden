@@ -8,7 +8,7 @@
  [▦] │> ║ machen.                                                      ║paket.… 
   ◌  │  ║ Qatlas Host bringt das Werkzeug auf den Stand dieses         ║        
   ▤  │  ║ Release. Die gespeicherten Einstellungen bleiben, wie sie    ║        
-  ⚙  │  ║ sind.                                                        ║        
+     │  ║ sind.                                                        ║        
      │  ║   Das Werkzeug behält sein Log eine Woche.                   ║        
      │  ║   Startet neu: demo-tool.service                             ║        
      │  ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║        
@@ -17,8 +17,8 @@
      │  ║ $ [builtin] recipe-state configure test-tool < <recorded     ║        
      │  ║   state>                                                     ║        
      │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
+─────│  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+  ⚙  │  ╚══════════════════════════════════════════════════════════════╝        
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

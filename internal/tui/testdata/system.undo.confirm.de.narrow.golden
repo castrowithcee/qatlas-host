@@ -8,7 +8,7 @@
   ▦  │  ║   group media; the owner gets read and write, the group      ║        
   ◌  │  ║   read, everyone else nothing.                               ║        
   ▤  │  ║                                                              ║        
-  ⚙  │  ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║        
+     │  ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║        
      │  ║ selbst lässt sich nicht rückgängig machen.                   ║        
      │  ║ Restore the previous owner, group and permissions of the     ║        
      │  ║ folder /srv/media.                                           ║        
@@ -17,8 +17,8 @@
      │╭─║                                                              ║───────╮
      ││ ║                              > abbrechen <  [!ja, mit sudo ] ║ the   │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ $ chown -h -- 1000:1000 /srv/media                                     │
-     ││ $ chmod -- 0755 /srv/media                                             │
+─────││ $ chown -h -- 1000:1000 /srv/media                                     │
+  ⚙  ││ $ chmod -- 0755 /srv/media                                             │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

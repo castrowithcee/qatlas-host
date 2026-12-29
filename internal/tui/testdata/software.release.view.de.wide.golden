@@ -10,7 +10,7 @@
         Routen            ││ Handbuchseite, die Qatlas Host installiert hat. Das Werkzeug aktualisiert sich selbst.   │ 
   ▸ ◌ Netzwerk            ││                                                                                          │ 
   ▸ ▤ Deployment          ││ Repository: castrowithcee/qatlas-argus                                                   │ 
-  ▸ ⚙ Einstellungen       ││ Benutzer: ben                                                                            │ 
+                          ││ Benutzer: ben                                                                            │ 
                           ││ Programm: /home/ben/.local/bin/qargus                                                    │ 
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│  Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter   
-        Limits           ▕│  einem Bind-Mount, der Daten enthält, gehören dem Host und sind nie Teil davon. Neue Dateien
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│  Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter   
+    ⚙ Einstellungen       │  einem Bind-Mount, der Daten enthält, gehören dem Host und sind nie Teil davon. Neue Dateien
   « Einklappen            │  in einem schreibgeschützt eingebundenen Konfigurationsordner gehören dazu.                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

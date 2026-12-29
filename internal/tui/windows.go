@@ -12,7 +12,7 @@ import (
 )
 
 // windowDrawer draws what stands over the page, the frame and the toast as the window stack of the kit does. The input
-// goes its own way, see press and pointer, so the stack is only drawn.
+// goes its own way, see press and pointer, so the stack is only drawn; the settings alone get theirs through it.
 type windowDrawer struct {
 	stack *kittui.WindowStack
 	parts []any
@@ -22,7 +22,7 @@ type windowDrawer struct {
 
 // openWindows are the parts over the page from the lowest to the uppermost.
 func (m *Model) openWindows() []any {
-	var parts []any
+	parts := m.paneParts()
 	if m.modal != nil && !m.modal.sheet() {
 		parts = append(parts, m.modal.dialog)
 	}
@@ -56,18 +56,37 @@ func (m *Model) openWindows() []any {
 // drawScreen draws the frame of spec with everything that stands over it. windows says that something does; the
 // targets are then those of the uppermost part alone.
 func (m *Model) drawScreen(spec kittui.FrameSpec) (view string, targets []kittui.Target, windows bool) {
+	frame := onPage(m, m.frame)
+	if m.paneFills() {
+		frame = m.frame()
+	}
+	stack, n, err := m.windowStack()
+	if err != nil {
+		view, targets = frame.Render(m.styles, spec)
+		return view, targets, false
+	}
+	spec.Toast, spec.Now = m.msgs.Toast(), m.now()
+	view, targets = stack.Draw(m.styles, frame, spec)
+	return view, targets, n > 0
+}
+
+// paneFills reports whether the settings take the whole workspace, as the kit draws them where no window has room. Their
+// actions then stand in the bar of the frame, which offers only what its keys know.
+func (m *Model) paneFills() bool {
+	const leastWidth, leastHeight = 60 + 4, 16 + 2
+	return m.set.pane.open && (m.width < leastWidth || m.height < leastHeight)
+}
+
+// windowStack is the stack with what stands over the page now, n parts. It lasts as long as these do.
+func (m *Model) windowStack() (stack *kittui.WindowStack, n int, err error) {
 	d, parts := &m.win, m.openWindows()
 	if d.stack == nil || !slices.Equal(d.parts, parts) {
-		stack, err := m.newWindows(parts)
-		if err != nil {
-			view, targets = m.frame().Render(m.styles, spec)
-			return view, targets, false
+		if stack, err = m.newWindows(parts); err != nil {
+			return nil, 0, err
 		}
 		d.stack, d.parts = stack, parts
 	}
-	spec.Toast, spec.Now = m.msgs.Toast(), m.now()
-	view, targets = d.stack.Draw(m.styles, m.frame(), spec)
-	return view, targets, len(parts) > 0
+	return d.stack, len(parts), nil
 }
 
 // newWindows is a stack with parts open. The help and the action overview stand in the bar of a part in the workspace
@@ -79,6 +98,8 @@ func (m *Model) newWindows(parts []any) (*kittui.WindowStack, error) {
 		case *kittui.Dialog, *kittui.InboxView:
 			spec.Help, spec.Overview = actHelp, overviewKeys()
 			spec.NewHelp = func(...string) *kittui.Help { return nil }
+		case *kittui.Settings, *kittui.Form:
+			m.paneStack(&spec)
 		}
 	}
 	stack, err := kittui.NewWindowStack(spec, m.pageKeys(), m.text)
@@ -93,6 +114,10 @@ func (m *Model) newWindows(parts []any) (*kittui.WindowStack, error) {
 				continue
 			}
 			stack.Open(p, nil)
+		case *kittui.Settings:
+			stack.OpenSettings(p, m.paneAnswer).OnMenu(m.paneMenu)
+		case *kittui.Form:
+			stack.Open(p, m.paneFormAnswer)
 		case *kittui.LogView:
 			stack.OpenLogFilter(p, func(kittui.LogFilter) tea.Cmd { return nil })
 		case *kittui.PathNav:

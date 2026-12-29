@@ -25,9 +25,6 @@ func (m *model) menuActions() []kittui.Hint {
 
 // menuMark marks the entry r asks the menu of, in the list of the station or of the start page.
 func (m *model) menuMark(r kittui.MouseResult) bool {
-	if m.area != areaControl {
-		return false
-	}
 	ok := false
 	if m.phase == phaseOpen {
 		ok = m.ctl.MenuEntry(r)

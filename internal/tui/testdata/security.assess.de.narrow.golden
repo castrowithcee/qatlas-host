@@ -8,7 +8,7 @@
   ▦  │      BEFUND                      BEHEBUNG ODER GRUND                     
   ◌  │      ───────────────────────────────────────────────────────             
   ▤  │  ▾ Kritisch                                                             ▐
-  ⚙  │>     SSH-Anmeldung mit Passwort  hier behebbar                          ▐
+     │>     SSH-Anmeldung mit Passwort  hier behebbar                          ▐
      │  ▾ Wichtig                                                              ▐
      │      Neustart nötig              hier behebbar                          ▐
      │  ▾ Akzeptiert                                                           ▐
@@ -17,8 +17,8 @@
      ││ Jeder im Internet kann Tag und Nacht Passwörter gegen deine SSH-       │
      ││ Anmeldung probieren. Schlüssel lassen sich so nicht erraten.           │
      ││ Behebung: Qatlas Host führt die Host-Änderung ssh.harden mit sudo aus, │
-     ││ nach deiner Bestätigung. Du kannst sie unter Host > Änderungen         │
-     ││ rückgängig machen.                                                     │
+─────││ nach deiner Bestätigung. Du kannst sie unter Host > Änderungen         │
+  ⚙  ││ rückgängig machen.                                                     │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

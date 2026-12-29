@@ -19,7 +19,7 @@
         Webhooks          │ ║ verlässt also den Host. Es wird nichts gespeichert. Der      ║                            
         Backups           │ ║ Hostschlüssel wird danach zum Vergleichen und Bestätigen     ║                            
         Limits            │ ║ angezeigt.                                                   ║                            
-  ▸ ⚙ Einstellungen       │ ║ $ sudo qhost repo probe --output json --                     ║                            
+                          │ ║ $ sudo qhost repo probe --output json --                     ║                            
                           │ ║   ssh://git.example.test/ops/stacks.git                      ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

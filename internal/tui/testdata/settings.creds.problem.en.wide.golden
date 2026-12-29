@@ -19,12 +19,12 @@
         Webhooks          │ empty                                                                                       
         Backups           │──────────────────────────────────────────────────────────────────────────────────────────── 
         Limits            │[!] A value of 4 to 8192 characters without control characters is required. Correct the      
-  ▸ ⚙ Settings            │field.                                                                                       
+                          │field.                                                                                       
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

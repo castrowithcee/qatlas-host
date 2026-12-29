@@ -8,7 +8,7 @@
   ▦  │  nach dem anderen. Ein fehlgeschlagener Schritt  
   ◌  │  wird zurückgerollt. Die gezeigten Versionen     
  [▤] │  stammen aus der letzten Prüfung, der Dienst     
-  ⚙  │  fragt die Registries erneut ab.                 
+     │  fragt die Registries erneut ab.                 
   ╔═ Aktionen ═══════════════════════════════════ × ═╗  
   ║  ⌕ _Suchen…                                      ║  
   ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  
@@ -40,8 +40,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │                                                  
   ◌  │  mail-relay  fehlgeschlagen                      
  [▤] │    der Dienst hat die Anfrage abgelehnt: the     
-  ⚙  │    stack has local changes                       
+     │    stack has local changes                       
      │                                                  
      │  wiki  ok                                        
      │    gepinnt                                       
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
        ⠋ Lauf web-shop 0:42  ● Pin 3 Stacks: gescheitert

@@ -65,7 +65,7 @@ func (h releaseHintMsg) step(m *Model) tea.Cmd {
 			m.rel.latest = h.latest
 		}
 	}
-	if m.modal != nil || m.set.form != nil || m.busy() || m.settingsBusy() {
+	if m.modal != nil || m.set.pane.open || m.set.form != nil || m.busy() || m.settingsBusy() {
 		h.drop()
 		m.info(m.text.Lookup(textActionBusy))
 		return nil

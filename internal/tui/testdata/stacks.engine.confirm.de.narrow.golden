@@ -8,7 +8,7 @@
   ▦  │  zur Engine rootless:alice. Container dieser Stacks laufen bereits, ein ▐
   ◌  │  Deploy würde daher doppelte Container erzeugen und deren Ports doppelt ▐
  [▤] │  belegen. Qatlas Host warnt nur.                                        ▐
-  ⚙  │                                                                         ▐
+     │                                                                         ▐
      │    Ordner: /srv/files-example                                           ▕
      │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die    ▕
      │    aufgeführten Dateien)                                                ▕
@@ -17,8 +17,8 @@
      │    der Dienst kann ihn schreiben: nein                                  ▕
      │    Rechte werden gesetzt: ja                                            ▕
      │                                                                         ▕
-     │  Dateien des ersten Commits (2)                                         ▕
-     │    demo/.env                                                            ▕
+─────│  Dateien des ersten Commits (2)                                         ▕
+  ⚙  │    demo/.env                                                            ▕
   »  │    demo/compose.yaml                                                    ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

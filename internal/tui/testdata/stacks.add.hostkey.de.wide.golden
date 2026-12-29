@@ -15,10 +15,10 @@
         Vorschläge       ▐│ ║ SHA256:ExampleFingerprintForTestsOnly0000000000              ║                            
         Zugangsdaten     ▐│ ║ Ordner: /srv/clone-example                                   ║                            
         Wartungsfenster  ▐│ ║                                                              ║                            
-        Benachrichtigung…▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
-        Webhooks         ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Webhooks         ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

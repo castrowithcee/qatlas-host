@@ -9,7 +9,7 @@
   ◌  │╭─ Stacks ──────────────────────────────────────╮▕
   ▤  ││ Dieser Host meldet seine Stacks nicht.        │▕
  [⌖] ││ Aktualisiere Qatlas Host dort, um sie zu      │▕
-  ⚙  ││ sehen.                                        │▕
+     ││ sehen.                                        │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Kopplung ────────────────────────────────────╮▕
      ││ Adresse                                 web.… │▕
@@ -37,8 +37,8 @@
      ││ lesen und kann nur zusehen. Für Vorschläge    │▐
      ││ entfernt ein Admin des Hosts diese Leitstelle │▐
      ││ unter Host > Leitstellen und lädt sie mit der │▐
-     ││ Rolle anfragen neu ein, danach koppelst du    │▐
-     ││ unter Host > Leitstellen neu.                 │▐
+─────││ Rolle anfragen neu ein, danach koppelst du    │▐
+  ⚙  ││ unter Host > Leitstellen neu.                 │▐
   »  │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

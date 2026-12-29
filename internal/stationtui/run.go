@@ -1,5 +1,5 @@
 // Package stationtui is the terminal interface of the own control station of a person, for a computer that qhost does
-// not administer: the main points Control and Settings > General, without root and without a service. The keys and the
+// not administer: the main point Control and the settings, without root and without a service. The keys and the
 // data of the station lie in a vault that a passphrase opens, see internal/ownstation. It builds for every system.
 package stationtui
 
@@ -50,7 +50,7 @@ type Options struct {
 
 // hostAreas are the start views the interface of a host stores in the same file of preferences. This one starts in
 // Control and keeps what is stored.
-var hostAreas = []string{"overview", "host", "security", "backups", "monitoring", "software", "network", "deployment", "control", "platform"}
+var hostAreas = []string{"overview", "host", "security", "backups", "monitoring", "software", "network", "deployment", "control"}
 
 // PrefsSchema is what the file of the preferences may hold, the same as for the interface of a host.
 func PrefsSchema() (uiprefs.Schema, error) {
@@ -59,7 +59,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 		return uiprefs.Schema{}, err
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: hostAreas, DefaultArea: hostAreas[0], DefaultNavigation: uiprefs.NavigationSidebar,
-		Navigations: tuiparts.Navigations(), UsageLine: true, StatusBar: true, ReleaseCheck: true, RightClick: true, Rewrite: tuiparts.DropNavigation}, nil
+		Navigations: tuiparts.Navigations(), UsageLine: true, StatusBar: true, ReleaseCheck: true, RightClick: true, Rewrite: tuiparts.RewritePrefs}, nil
 }
 
 // Open is Run on the station and the preferences of this user, for a computer qhost never administers.

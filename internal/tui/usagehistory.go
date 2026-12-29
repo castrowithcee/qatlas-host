@@ -18,7 +18,7 @@ import (
 // service and changed with `sudo qhost host usage-history-settings set`, as the switch for free proposals is. They
 // sit in Settings > Host after that switch and are read together with it.
 
-// The fields of the Host form for the usage history.
+// The fields of Settings > Host for the usage history.
 const (
 	fieldHistory        = "history"
 	fieldHistoryRaw     = "history.raw"
@@ -62,7 +62,7 @@ func readHistory(ctx context.Context, h HostProposals) histState {
 	return histState{}
 }
 
-// historyFields are the fields of the Host form: four, or one read-only line naming the broken file.
+// historyFields are the fields of Settings > Host: four, or one read-only line naming the broken file.
 func (m *Model) historyFields() []kittui.FormField {
 	h := m.free.hist
 	if h.broken != "" {
@@ -91,44 +91,58 @@ const (
 	histChoiceOff = "off"
 )
 
-// historyChange compares the form with the settings read and returns the arguments after qhost that set what
-// changed, or nil when nothing did. A text that is no duration is returned as the cause to show; the bounds and
-// the order of the tiers are the host service's to check.
-func (m *Model) historyChange(v map[kittui.FieldID]kittui.FormValue) (args []string, cause string) {
+// historyChange is the change of the settings of the usage history that v asks for, none where they are those read. A text
+// that is no duration is a problem; the bounds and the order of the tiers are the host service's to check.
+func (m *Model) historyChange(v fieldValues) (changes []paneChange, problems []kittui.FormProblem) {
 	h := m.free.hist
-	if !h.known {
-		return nil, ""
+	if _, ok := v[fieldHistory]; !ok || !h.known {
+		return nil, nil
 	}
-	args = []string{"host", "usage-history-settings", "set"}
-	if on := v[fieldHistory].Choice == histChoiceOn; on != h.cur.Enabled {
-		args = append(args, "--enabled="+strconv.FormatBool(on))
+	args, want := []string{"host", "usage-history-settings", "set"}, h.cur
+	c := paneChange{fields: []kittui.FieldID{fieldHistory}}
+	var lead []string
+	if want.Enabled = v[fieldHistory].Choice == histChoiceOn; want.Enabled != h.cur.Enabled {
+		args = append(args, "--enabled="+strconv.FormatBool(want.Enabled))
+		word := func(on bool) string {
+			if on {
+				return m.text.Lookup(textHistOn)
+			}
+			return m.text.Lookup(textHistOff)
+		}
+		lead = append(lead, m.changeLine(textFieldHistory, word(h.cur.Enabled), word(want.Enabled)))
 	}
 	for _, f := range []struct {
 		id, flag string
 		label    kittui.TextID
-		cur      int64
-	}{{fieldHistoryRaw, "--raw", textFieldHistoryRaw, h.cur.RawSeconds}, {fieldHistoryMinutes, "--minutes", textFieldHistoryMinutes, h.cur.MinuteSeconds},
-		{fieldHistoryHours, "--hours", textFieldHistoryHours, h.cur.HourSeconds}} {
+		value    *int64
+	}{{fieldHistoryRaw, "--raw", textFieldHistoryRaw, &want.RawSeconds}, {fieldHistoryMinutes, "--minutes", textFieldHistoryMinutes, &want.MinuteSeconds},
+		{fieldHistoryHours, "--hours", textFieldHistoryHours, &want.HourSeconds}} {
+		c.fields = append(c.fields, kittui.FieldID(f.id))
 		text := strings.TrimSpace(v[kittui.FieldID(f.id)].Text)
 		d, err := control.ParseRetention(text)
 		if err != nil {
-			return nil, m.text.Lookup(textHistBadDuration, m.text.Lookup(f.label), kittui.Escape(text))
+			problems = append(problems, m.bad(f.id, textHistBadDuration, m.text.Lookup(f.label), kittui.Escape(text)))
+			continue
 		}
-		if int64(d.Seconds()) != f.cur {
+		if now := int64(d.Seconds()); now != *f.value {
 			args = append(args, f.flag, text)
+			lead = append(lead, m.changeLine(f.label, control.FormatRetention(*f.value), control.FormatRetention(now)))
+			*f.value = now
 		}
 	}
-	if len(args) == 3 {
-		return nil, ""
+	if len(lead) == 0 || len(problems) > 0 {
+		return nil, problems
 	}
-	return append(args, "--output", "json"), ""
+	args = append(args, "--output", "json")
+	c.ask = func(then func()) { m.askHistory(args, lead, want, then) }
+	return []paneChange{c}, nil
 }
 
 // askHistory asks to change the settings; y runs the command through sudo and reads the settings again. then runs
 // after the question ended however it ended.
-func (m *Model) askHistory(args []string, then func()) {
+func (m *Model) askHistory(args, change []string, want control.HostUsageHistorySettings, then func()) {
 	t := m.text
-	m.askSudo(sudoAsk{title: textTitleHistory, question: t.Lookup(textAskHistory), consequence: t.Lookup(textWhatHistory), args: args, drop: then,
+	m.askSudo(sudoAsk{title: textTitleHistory, question: t.Lookup(textAskHistory), consequence: t.Lookup(textWhatHistory), lead: dialogLines(change), args: args, drop: then,
 		done: func(r sudoRun) tea.Cmd {
 			defer then()
 			var v map[string]any
@@ -137,6 +151,9 @@ func (m *Model) askHistory(args []string, then func()) {
 				return nil
 			}
 			m.msgs.Settle("history")
+			if m.free.hist.known {
+				m.free.hist.cur = want // until the read below answers
+			}
 			m.done(t.Lookup(textHistSaved))
 			return m.readFreeSwitch()
 		}})

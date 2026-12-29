@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│  Änderungen nach Ja                                                                         
         Wartungsfenster  ▐│    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                        
-        Benachrichtigung…▐│    Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.             
-        Webhooks         ▐│    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
-        Backups          ▐│    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│    Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.             
+        Webhooks         ▕│    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
+──────────────────────────│    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

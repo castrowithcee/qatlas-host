@@ -8,7 +8,7 @@
   ▦  │hat. Qatlas Host liest zuerst das ganze Archiv    
   ◌  │und zeigt dir, was der Import tun würde. Vor      
  [▤] │deiner Bestätigung ändert sich nichts.            
-  ⚙  │                                                  
+     │                                                  
      │Datei                                             
      │ _                                                
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
@@ -33,8 +33,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

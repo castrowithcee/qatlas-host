@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⌕ search  ► follow  back       ↯ actions  ⍰ help 
-  ◎  │  Service log                      level from warn
-  ▣  │  WARN maintenance window without a bound source… 
-  ◈  │  ERROR registry unreachable                      
-  ◷  │                                                  
-  ▦  │                                                  
-  ◌  │                                                  
- [▤] │                                                  
+  ◎ ▕│ ⌕ search  ► follow  back       ↯ actions  ⍰ help 
+  ▣ ▐│  Service log                      level from warn
+  ◈ ▐│  WARN maintenance window without a bound source… 
+  ◷ ▐│  ERROR registry unreachable                      
+  ▦ ▐│                                                  
+  ◌ ▐│                                                  
+ [▤]▐│                                                  
+─────│                                                  
   ⚙  │                                                  
   »  │[ following ]  [ search ]           lines 1-2 of 2
 ─────┴──────────────────────────────────────────────────

@@ -24,7 +24,7 @@
         Webhooks          ││     - fixes the upload limit                                                             │▐
         Backups           ││   ▸ 1.4.3  2026-10-20                                                                    │▐
         Limits            ││   mehr unter https://example.invalid/app/releases                                        │▐
-  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▐
                           ││ API_SIGNING_KEY                                                                          │▐
                           ││ DB_PASSWORD                                                                              │▐
@@ -57,8 +57,8 @@
                           │╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────╮▕
                           ││ Deploy  geht                                                                             │▕
                           ││   Compose starts the stack from compose.yaml                                             │▕
-                          ││ Update  geht, automatisch                                                                │▕
-                          ││   the maintenance window updates APP_VERSION by itself                                   │▕
+──────────────────────────││ Update  geht, automatisch                                                                │▕
+    ⚙ Einstellungen       ││   the maintenance window updates APP_VERSION by itself                                   │▕
   « Einklappen            ││ Rollback mit Daten  geht                                                                 │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

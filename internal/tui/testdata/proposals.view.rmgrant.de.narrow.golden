@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 14:00                                                
   ◌  │  Zustand      offen                                                      
  [▤] │                                                                          
-  ⚙  │  Vorgeschlagen                                                           
+     │  Vorgeschlagen                                                           
      │    Freigabe g-0123abcd: Benutzer ana, Aktion stack.restart, Stack demo   
      │                                                                          
      │  Wirkung bei Anwendung jetzt                                             
@@ -17,8 +17,8 @@
      │    ausführen. Ein Mensch kann sie erneut erteilen.                       
      │    WARNUNG: Danach braucht ana für die Aktion stack.restart auf dem      
      │    Stack demo wieder sudo, in der Terminal-Oberfläche, auf der           
-     │    Kommandozeile und über MCP. Das gilt auch für jeden Agenten unter     
-     │    diesem Konto.                                                         
+─────│    Kommandozeile und über MCP. Das gilt auch für jeden Agenten unter     
+  ⚙  │    diesem Konto.                                                         
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

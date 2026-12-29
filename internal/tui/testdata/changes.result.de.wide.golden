@@ -15,10 +15,10 @@
         Vorschläge       ▐││ the container exited                                                                      │
         Zugangsdaten     ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
         Wartungsfenster  ▐│  Log des Laufs 20261031T100100Z-mail-relay                                                  
-        Benachrichtigung…▐│  step   run mail-relay at 222222222222 (commit)                                             
-        Webhooks         ▐│  result rolled-back                                                                         
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│  step   run mail-relay at 222222222222 (commit)                                             
+        Webhooks         ▕│  result rolled-back                                                                         
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 1-2 von 2
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                       ⠋ Lauf web-shop 19:00:30  ● Committen 3 Änderungen: gescheitert  ● nicht committet

@@ -8,7 +8,7 @@
   ▦  │                      file                    /etc/demo.conf             ▐
   ◌  │  2026-10-29 02:00  new system files          /usr/local/bi…             ▐
   ▤  │                      file                    /usr/local/bi…             ▐
-  ⚙  │                                              and 6 more fi…             ▕
+     │                                              and 6 more fi…             ▕
      │  2026-10-30 09:05  many failed logi…         203.0.113.9 1…  no         ▕
      │  Automatic reaction: off.                                                
      │                                                                          
@@ -17,8 +17,8 @@
      │  Last check of the system files: 2026-10-30 03:40, complete, 4321 files  
      │  compared, 12 changes explained.                                         
      │                                                                          
-     │  Qatlas Host looks for unusual logins, new administrators, SSH keys,     
-     │  ports, services and cron jobs every few minutes and compares the program
+─────│  Qatlas Host looks for unusual logins, new administrators, SSH keys,     
+  ⚙  │  ports, services and cron jobs every few minutes and compares the program
   »  │  files once a day.                                                       
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

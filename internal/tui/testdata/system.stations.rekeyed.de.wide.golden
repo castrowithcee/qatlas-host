@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ nächsten Tausch des Schlüssels.                              ║                            
   ▸ ◌ Netzwerk            │ ║                                                              ║                            
   ▸ ▤ Deployment          │ ║ old.example.org (Leitstelle office): Der Host hat den Tausch ║                            
-  ▸ ⚙ Einstellungen       │ ║ abgelehnt.                                                   ║                            
+                          │ ║ abgelehnt.                                                   ║                            
                           │ ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile  ║                            
                           │ ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin   ║                            
                           │ ║ dieses Hosts entfernt die Leitstelle, danach koppelst du mit ║                            
@@ -33,8 +33,8 @@
                           │ ║                                                > schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

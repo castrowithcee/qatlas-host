@@ -8,7 +8,7 @@
   ▦  │  gegen den Import steht, und starte ihn dann    ▐
   ◌  │  erneut.                                        ▐
  [▤] │                                                 ▐
-  ⚙  │    Stack demo-stack, Ordner /srv/demo-stack     ▐
+     │    Stack demo-stack, Ordner /srv/demo-stack     ▐
      │    Der Ordner wird eine lokale Quelle für sich  ▐
      │    ohne Remote.                                 ▐
      │    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB,▐
@@ -33,8 +33,8 @@
      │    Jeder kann ein Archiv erzeugen. Lies jede    ▕
      │    Zeile, bevor du bestätigst.                  ▕
      │    !! web: privileged true (volle Kontrolle über▕
-     │    diesen Host)                                 ▕
-     │    !! web bindet /var/run/docker.sock ein, das  ▕
+─────│    diesen Host)                                 ▕
+  ⚙  │    !! web bindet /var/run/docker.sock ein, das  ▕
   »  │    den Socket der Container-Engine erreicht     ▕
 ─────┴──────────────────────────────────────────────────
                                                         

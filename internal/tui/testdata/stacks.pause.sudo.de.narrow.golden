@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Pause für 2 Stacks setzen?                                 ║        
   ◌  │  ║                                                              ║        
  [▤] │  ║ Das Wartungsfenster startet keinen Lauf des Stacks, bis du   ║        
-  ⚙  │  ║ die Pause aufhebst. Manuelle Läufe bleiben möglich.          ║en      
+     │  ║ die Pause aufhebst. Manuelle Läufe bleiben möglich.          ║en      
      │  ║ demo-stack                                                   ║        
      │  ║ mail-relay                                                   ║        
      │  ║ $ sudo qhost stack pause --output json -- demo-stack         ║        
@@ -17,8 +17,8 @@
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

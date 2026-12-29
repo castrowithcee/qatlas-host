@@ -15,10 +15,10 @@
         Vorschläge       ▐│T║                             > abbrechen <  [ ja, ausführen ] ║                            
        [Zugangsdaten]    ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Wartungsfenster  ▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Benachrichtigung…▐│verborgen: das Registry-Token oder das GitHub-Token                                          
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│verborgen: das Registry-Token oder das GitHub-Token                                          
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

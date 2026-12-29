@@ -9,7 +9,7 @@
   ◌  │                                                  
   ▤  │Dienst                                            
  [⌖] │ _                                                
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Der volle Name des Dienstes, etwa nginx.service.  
      │Der Host selbst wird nicht neu gestartet.         
      │Grund (optional)                                  
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

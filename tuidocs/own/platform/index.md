@@ -8,7 +8,7 @@ screens: [platform, "title:title.selfupdate"]
 
 These settings change only how qhost looks and answers on this device: the theme, the language, the icons, the mouse, the right click, the tooltips, the place of the status and the height of the footer. The footer has no effect while the status is at the bottom. They reach no host and no control station, and they need no passphrase.
 
-Each confirmed choice is stored and applies at once, so there is nothing to save. {back} leaves the form. If the choice cannot be stored, the form says why under the field and the earlier value stays in force.
+Each confirmed choice is stored and applies at once, so there is nothing to save. They stand in a window over the page you are on: {search} finds a setting by its name, its hint or a value it offers, and {back} closes the window and leads back to that page. If the choice cannot be stored, the reason stands under the field and the earlier value stays in force.
 
 ## The context menu
 

@@ -15,7 +15,7 @@
   ▸ ▦ Software            │  SSH key. Leave the password empty and Qatlas Host makes a random one, which it shows once. 
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │  Afterwards you log in as this user with your key in a new session to test it.              
-  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
                           │  Or press p and paste a setup file: Qatlas Host checks it, shows what it does and runs all  
                           │  of it after one confirmation, as far as this login can.                                    
                           │                                                                                             
@@ -25,8 +25,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -17,8 +17,8 @@
   ╚══════════════════════════════════════════════════╝╯▕
      │╭─ Netz ────────────────────────────────────────╮▕
      ││ qhost-proxy-demo-stack  Datei von Qatlas Host │▕
-     ││ Dienste: app                                  │▕
-     ││ Datei: /var/lib/qhost/join/demo-stack.yaml    │▕
+─────││ Dienste: app                                  │▕
+  ⚙  ││ Datei: /var/lib/qhost/join/demo-stack.yaml    │▕
   »  ││ Um den Beitritt stattdessen in der Compose-   │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

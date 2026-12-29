@@ -11,7 +11,7 @@
   ▸ ▦ Software            │> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.service: Failed with resu… 
   ▸ ◌ Netzwerk            │  2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.service: Main process exi… 
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           ││ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit einem Fehler. Das   │
                           ││ Ergebnis in der Meldung sagt, wie: exit-code (das Programm brach mit Fehler ab), signal   │
                           ││ (es wurde beendet), timeout (es antwortete nicht rechtzeitig) oder start-limit-hit (es    │
-                          ││ scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im Log des  │
-                          ││ Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                     │
+──────────────────────────││ scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht im Log des  │
+    ⚙ Einstellungen       ││ Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                     │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

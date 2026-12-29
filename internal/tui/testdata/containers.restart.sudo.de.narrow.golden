@@ -8,7 +8,7 @@
   ▦  │  ║   (restart)?                                                 ║        
   ◌  │  ║                                                              ║        
  [▤] │> ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
-  ⚙  │  ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
+     │  ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
      │  ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
      │  ║ nicht erreichbar.                                            ║        
      │  ║ Zustand: ok (running)                                        ║rdner]… 
@@ -17,8 +17,8 @@
      │  ║                                                              ║        
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

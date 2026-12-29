@@ -8,7 +8,7 @@
   ▦  │      example-cache      ok        example.invalid/…  45s       0         
   ◌  │  ▾ ■ fremdes Projekt legacy-blog (2)                                     
  [▤] │      legacy-blog-db-1   gestoppt  example.invalid/…  -         0         
-  ⚙  │      legacy-blog-web-1  ok        example.invalid/…  5d1h      0         
+     │      legacy-blog-web-1  ok        example.invalid/…  5d1h      0         
      │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner]… 
      │      wiki-app-1         Neustart  example.invalid/…  -         14        
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

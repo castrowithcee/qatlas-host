@@ -8,7 +8,7 @@
   ▦  │  Als Nächstes wird der Hostschlüssel gezeigt und▐
   ◌  │  der Deploy-Schlüssel des Ordners geprüft. Vor  ▐
  [▤] │  der letzten Frage ändert sich nichts.          ▐
-  ⚙  │                                                 ▐
+     │                                                 ▐
      │    Ordner: /srv/clone-example                   ▐
      │    Fall: adopt-clone (ein Klon mit origin-      ▐
      │    Remote, der so übernommen wird)              ▐
@@ -17,8 +17,8 @@
      │    Rechte werden gesetzt: ja                    ▕
      │    der Dienst kann .git schreiben: nein         ▕
      │                                                 ▕
-     │  Stacks (1)                                     ▕
-     │    wiki (Ordner wiki)                           ▕
+─────│  Stacks (1)                                     ▕
+  ⚙  │    wiki (Ordner wiki)                           ▕
   »  │      funktioniert: deploy                       ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

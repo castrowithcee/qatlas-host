@@ -19,7 +19,7 @@
         Webhooks          │ ║ sich nichts. Nur der zuvor bestätigte Hostschlüssel wird     ║                            
         Backups           │ ║ gespeichert, und der Vergleich wird danach angezeigt.        ║                            
         Limits            │ ║ $ sudo qhost source compare --fingerprint                    ║                            
-  ▸ ⚙ Einstellungen       │ ║   SHA256:ExampleFingerprintForTestsOnly0000000000 --output   ║                            
+                          │ ║   SHA256:ExampleFingerprintForTestsOnly0000000000 --output   ║                            
                           │ ║   json -- /srv/local-example                                 ║                            
                           │ ║   ssh://git.example.test/ops/local-example.git               ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
-                          ││ letzter Abruf: Fr 2026-10-30 14:25                                                        │
-                          ││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
+──────────────────────────││ letzter Abruf: Fr 2026-10-30 14:25                                                        │
+    ⚙ Einstellungen       ││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

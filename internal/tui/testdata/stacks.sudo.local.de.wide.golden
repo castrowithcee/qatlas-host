@@ -19,7 +19,6 @@
         Webhooks          │    $ sudo qhost source add --expect-effect                                                  
         Backups           │      sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json  
         Limits            │      -- /srv/repo-example                                                                   
-  ▸ ⚙ Einstellungen       │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

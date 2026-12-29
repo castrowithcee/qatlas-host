@@ -10,7 +10,7 @@
 >      [Routen]           │  ────────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◌ Netzwerk            │  app.example.org     Dienst web von Stack shop, Port 8080  vom Proxy erzeugt                
   ▸ ▤ Deployment          │  blog.example.org    Dienst web von Stack blog, Port 80    Let's Encrypt      ersetzt       
-  ▸ ⚙ Einstellungen       │  blog.example.org    Labels von blog/web                                      aktiv         
+                          │  blog.example.org    Labels von blog/web                                      aktiv         
                           │  files.example.org   Labels von files/web                                     nicht prüfbar 
                           │  legacy.example.org  Labels von legacy/web                                    nicht aktiv   
                           │  wiki.example.org    Labels von wiki/web                                      aktiv         
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

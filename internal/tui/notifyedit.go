@@ -61,12 +61,12 @@ var hostOnlyEvents = map[string]bool{control.NotifyEventRebootRequired: true, co
 	control.NotifyEventResourceWarning: true, control.NotifyEventResourceCritical: true, control.NotifyEventResourceResolved: true,
 	control.NotifyEventSecurityAlert: true, control.NotifyEventSecurityFinding: true, control.NotifyEventStationAction: true}
 
-// channelEvents are the events the channels of the page shown can receive, in the order of the notifier. Only the
+// channelEvents are the events the channels shown can receive, in the order of the notifier. Only the
 // channels of the host get the events of the host itself.
 func (m *Model) channelEvents() []string {
 	var out []string
 	for _, e := range notifyEvents {
-		if !hostOnlyEvents[e.id] || m.set.page == pageHostNotify {
+		if !hostOnlyEvents[e.id] || m.set.pane.open {
 			out = append(out, e.id)
 		}
 	}
@@ -254,7 +254,7 @@ type notifyChanged struct{ control.NotifyChannelInfo }
 
 func (n notifyChanged) finish(m *Model, done func(string, ...string)) tea.Cmd {
 	done(m.text.Lookup(textDoneNotifyChanged, n.Name))
-	return m.loadPage(true)
+	return m.reread()
 }
 
 func decodeNotifyChanged(r sudoRun) (any, bool) {

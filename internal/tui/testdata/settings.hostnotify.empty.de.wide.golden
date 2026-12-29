@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ + hinzufügen  Tresor  ✐ ändern  ⌖ Test senden  entfernen  Menü  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │    Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem    
-  ▸ ▣ Sicherheit          │    Neustart selbst.                                                                         
-  ▸ ◈ Backups             │  Keine Benachrichtigungskanäle. n legt einen an.                                            
-  ▸ ◷ Überwachung         │                                                                                             
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │                                                                                             
-  ▸ ▤ Deployment          │                                                                                             
-  ▾ ⚙ Einstellungen       │                                                                                             
-        Allgemein         │                                                                                             
-        Zeitplan          │                                                                                             
-       [Host-Kanäle]      │                                                                                             
-        Speicher          │                                                                                             
-        Bereiche          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ [ hinzufügen ]  [ Tresor ]                                                  ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║   Zeitplan         │   Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich║          
+  ▸ ▦ Soft║ > Host-Kanäle      │   nach einem Neustart selbst.                                               ║          
+  ▸ ◌ Netz║   Speicher         │   Keine Benachrichtigungskanäle. n legt einen an.                           ║          
+  ▾ ▤ Depl║   Bereiche         │                                                                             ║          
+       [St║                    │                                                                             ║          
+        Än║                    │                                                                             ║          
+        Lä║                    │                                                                             ║          
+        Co║                    │                                                                             ║          
+        Vo║                    │                                                                             ║          
+        Zu║                    │                                                                             ║          
+        Wa║                    │                                                                             ║          
+        Be║                    │                                                                             ║          
+        We║                    │                                                                             ║          
+──────────║                    │                                                                             ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ n hinzufügen  $ Tresor  R Neu laden  / Suchen  esc Schließen                                     ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

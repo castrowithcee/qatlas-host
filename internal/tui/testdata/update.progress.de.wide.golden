@@ -19,8 +19,8 @@
         Webhooks          │  info pulling example/app:1.5.0                                                             
         Backups           │                                                                                             
         Limits            │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]    Zeilen 1-6 von 6
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         ⠋ Update 1/2: demo-stack 0:00 +1

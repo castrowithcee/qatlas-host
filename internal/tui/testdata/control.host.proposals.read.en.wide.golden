@@ -9,7 +9,7 @@
   ▸ ◌ Network             ││ Package list updated  2026-10-28 06:00:00                                                │▕
   ▸ ▤ Deployment          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
     ⌖[Control]            │╭─ File systems ───────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ⚙ Settings            ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▕
+                          ││ /  40.0 GiB / 100.0 GiB  40 %                                                            │▕
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Alerts: out of memory, last 24 h ───────────────────────────────────────────────────────╮▐
                           ││ 2026-10-28 03:40:00  worker                                                              │▐
@@ -37,8 +37,8 @@
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
                           │╭─ Proposals ──────────────────────────────────────────────────────────────────────────────╮▐
                           ││ This station has the role read on the host, so it can only look. To propose changes, an  │▐
-                          ││ administrator of that host removes this station under Host > Control stations and        │▐
-                          ││ invites it again with the role propose. Then pair again under Host > Control stations.   │▐
+──────────────────────────││ administrator of that host removes this station under Host > Control stations and        │▐
+    ⚙ Settings            ││ invites it again with the role propose. Then pair again under Host > Control stations.   │▐
   « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

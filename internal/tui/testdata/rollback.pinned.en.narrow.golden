@@ -8,7 +8,7 @@
   ▦  │  [ ] old-tool     -        unchecked  remo…  no… 
   ◌  │  [ ] photo-album  2.0.1    error      roll…  1 … 
  [▤] │  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  no… 
-  ⚙  │  [ ] wiki         1.41.0   unchecked  pinn…  2 … 
+     │  [ ] wiki         1.41.0   unchecked  pinn…  2 … 
      │                                                  
      │                                                  
      │                                                  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

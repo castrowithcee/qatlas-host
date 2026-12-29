@@ -19,7 +19,7 @@
         Webhooks          │    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                        
         Backups           │    Im Ordner wird ein Git-Repository auf dem Branch main mit einem Commit über einen leeren 
         Limits            │    Baum und ohne Remote angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei 
-  ▸ ⚙ Einstellungen       │    geschrieben.                                                                             
+                          │    geschrieben.                                                                             
                           │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
                           │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

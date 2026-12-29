@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │E-Mail für Let's Encrypt                                                                     
     ⌖[Leitstelle]         │ _                                                                                           
-  ▸ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │An diese Adresse schreibt Let's Encrypt, wenn ein Zertifikat abläuft und nicht erneuert      
                           │wurde. Sie ist kein Geheimnis und steht im Caddyfile des Stacks. Leer lassen, um ohne        
                           │Adresse zu registrieren.                                                                     
@@ -37,8 +37,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

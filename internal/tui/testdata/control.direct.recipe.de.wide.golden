@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │Rezept                                                                                       
   ▸ ▤ Deployment          │ borg (direkt)                                                                            ▾  
     ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │Angeboten werden nur Rezepte, die sich von hier installieren oder einstellen lassen.         
+                          │Angeboten werden nur Rezepte, die sich von hier installieren oder einstellen lassen.         
                           │Aktion                                                                                       
                           │ installieren                                                                             ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -37,8 +37,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

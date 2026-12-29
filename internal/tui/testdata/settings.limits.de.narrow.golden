@@ -8,7 +8,7 @@
   ▦  ││     Entscheide darüber in Deployment > Stacks. │
   ◌  │╰────────────────────────────────────────────────╯
 >[▤] │╭─ system ───────────────────────────────────────╮
-  ⚙  ││ Stacks insgesamt: höchstens 256                │
+     ││ Stacks insgesamt: höchstens 256                │
      ││ (Voreinstellung 256, höchster Wert 2000)       │
      ││ Neue Stacks auf einmal: höchstens 10           │
      ││ (Voreinstellung 10, höchster Wert 2000)        │
@@ -17,8 +17,8 @@
      │    Überschreiten neue Stacks aus Git eine Grenze,
      │    startet keiner davon, bis du entscheidest.    
      │    Bekannte Stacks laufen weiter.                
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││ ║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║0m,   │▐
   ◌  ││ ║ rules, each for everyone, over IPv4 and IPv6, with the       ║e on  │▐
   ▤  ││ ║ comment "taken over from ...". nftables stays on, so for now ║      │▐
-  ⚙  ││ ║ a connection must pass both firewalls. Nothing is turned off ║      │▐
+     ││ ║ a connection must pass both firewalls. Nothing is turned off ║      │▐
      │╰─║ yet.                                                         ║──────╯▐
      │╭─║ Before the time is up, log in anew from another terminal and ║──────╮▐
      ││ ║ run sudo qhost host confirm <id> (the Overview lists it), or ║      │▐
@@ -17,8 +17,8 @@
      ││ ║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▕
      │╰─║ $ ufw --force enable                                         ║──────╯▕
      │╭─║ $ systemctl enable --now ufw.service                         ║over ─╮▕
-     ││ ║                                                              ║      │▕
-     ││ ║                               > cancel <  [ yes, with sudo ] ║      │▕
+─────││ ║                                                              ║      │▕
+  ⚙  ││ ║                               > cancel <  [ yes, with sudo ] ║      │▕
   »  ││ ╚══════════════════════════════════════════════════════════════╝      │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

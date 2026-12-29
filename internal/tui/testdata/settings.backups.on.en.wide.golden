@@ -1,10 +1,9 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ ✐ switch off  menu  ⇄ reload  ✕ quit  back                                ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security           ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
-  ▸ ◈ Backups            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ◷ Monitoring         ▐│                                                                                             
+  ▸ ◎ Host               ▕│ ✐ switch off  menu  ⇄ reload  ✕ quit  back                                ↯ actions  ⍰ help 
+  ▸ ▣ Security           ▐│╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ◈ Backups            ▐││ Backups on this host are on, and a stack's data is saved before a run changes it.         │
+  ▸ ◷ Monitoring         ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
   ▸ ▦ Software           ▐│                                                                                             
   ▸ ◌ Network            ▐│                                                                                             
   ▾ ▤ Deployment         ▐│                                                                                             
@@ -17,8 +16,9 @@
         Maintenance wind…▐│                                                                                             
         Notifications    ▐│                                                                                             
         Webhooks         ▐│                                                                                             
-       [Backups]         ▐│                                                                                             
-        Limits           ▕│                                                                                             
+       [Backups]         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

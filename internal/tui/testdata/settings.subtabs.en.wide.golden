@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ edit  zone  menu  ⇄ reload  ✕ quit                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │    Schedule of the host: anchor 01:00, gap 2h, time zone UTC                                
-  ▸ ▣ Security            │      Backup: 01:00, sun, not set up yet                                                     
-  ▸ ◈ Backups             │      Deployment: 03:00, sun, duration: 2h                                                   
-  ▸ ◷ Monitoring          │      Updates of the host: 05:00, sun, not set up yet                                        
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │ Anchor                                                                                     ▐
-  ▸ ▤ Deployment          │ 01:00                                                                                      ▐
-  ▾ ⚙ Settings            │────────────────────────────────────────────────────────────────────────────────────────────▐
-        General           │ Gap                                                                                        ▐
->      [Schedule]         │ 2h                                                                                         ▐
-        Host channels     │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Storage           │ Days                                                                                       ▐
-        Areas             │ sun                                                                                        ▐
-                          │────────────────────────────────────────────────────────────────────────────────────────────▐
-                          │ Duration                                                                                   ▐
-                          │ 2h                                                                                         ▕
-                          │────────────────────────────────────────────────────────────────────────────────────────────▕
-                          │                                                                                             
+  ▸ ◉ Overview           ▐│ + own window  follow host  zone  menu  ⇄ reload  ✕ quit                   ↯ actions  ⍰ help 
+  ▸ ◎ Host               ▐│╭─ system ──────────────────────────────────────────────────────────────────── host window ─╮
+  ▸ ▣ Security           ▐││ days: sun                                                                                 │
+  ▸ ◈ Backups            ▐││ start: 03:00, duration: 2h, time zone: UTC                                                │
+  ▸ ◷ Monitoring         ▐││ maintenance window closed                                                                 │
+  ▸ ▦ Software           ▐││ next opening: Sat 2026-10-31 03:00                                                        │
+  ▸ ◌ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▾ ▤ Deployment         ▐│    The host window follows the Deployment place of the schedule. Change it in Settings >    
+        Stacks           ▐│    Schedule.                                                                                
+        Changes          ▐│                                                                                             
+        Runs             ▐│                                                                                             
+        Containers       ▐│                                                                                             
+        Proposals        ▐│                                                                                             
+        Credentials      ▐│                                                                                             
+>      [Maintenance win…]▐│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║                                                              ║                            
   ▸ ◌ Netzwerk            │ ║ root ist das Konto mit allen Rechten auf diesem Host.        ║                            
   ▸ ▤ Deployment          │ ║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║                            
-  ▸ ⚙ Einstellungen       │ ║ sudo, steht im Journal und lässt sich rückgängig machen.     ║                            
+                          │ ║ sudo, steht im Journal und lässt sich rückgängig machen.     ║                            
                           │ ║ $ usermod -L root                                            ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
@@ -33,8 +33,8 @@
                           ││ Primäre Gruppe: root                                                                      │
                           ││ Weitere Gruppen: -                                                                        │
                           ││ Zugang: kein Administrator                                                                │
-                          ││ Login: unbekannt                                                                          │
-                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+──────────────────────────││ Login: unbekannt                                                                          │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

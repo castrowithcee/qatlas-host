@@ -8,7 +8,7 @@
   ▦  ││ ║   group media. The owner may read and write, the group read, ║       │
   ◌  ││ ║   everyone else nothing.                                     ║       │
   ▤  │╰─║                                                              ║───────╯
-  ⚙  │  ║ 42 entries change: the folder and everything below it. Runs  ║        
+     │  ║ 42 entries change: the folder and everything below it. Runs  ║        
      │  ║ with sudo, goes into the journal and can be undone.          ║        
      │  ║ $ chown -R -h -- cleo:media /srv/media                       ║        
      │  ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║        
@@ -17,8 +17,8 @@
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

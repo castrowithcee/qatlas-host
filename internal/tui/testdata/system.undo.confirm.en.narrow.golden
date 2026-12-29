@@ -8,7 +8,7 @@
   ▦  │  ║   media; the owner gets read and write, the group read,      ║        
   ◌  │  ║   everyone else nothing.                                     ║        
   ▤  │  ║                                                              ║        
-  ⚙  │  ║ Runs with sudo and goes into the journal. The undo itself    ║        
+     │  ║ Runs with sudo and goes into the journal. The undo itself    ║        
      │  ║ cannot be undone.                                            ║        
      │  ║ Restore the previous owner, group and permissions of the     ║        
      │  ║ folder /srv/media.                                           ║        
@@ -17,8 +17,8 @@
      │╭─║                                                              ║───────╮
      ││ ║                               > cancel <  [!yes, with sudo ] ║older  │
      ││ ╚══════════════════════════════════════════════════════════════╝       │
-     ││ $ chown -h -- 1000:1000 /srv/media                                     │
-     ││ $ chmod -- 0755 /srv/media                                             │
+─────││ $ chown -h -- 1000:1000 /srv/media                                     │
+  ⚙  ││ $ chmod -- 0755 /srv/media                                             │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

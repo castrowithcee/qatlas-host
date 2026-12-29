@@ -8,7 +8,7 @@
   ▦  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0          ║
   ◌  │║       demo-stack-db-1    ungesund  example.inva…  1m        2          ║
  [▤] │║   ▾ ■ einzelne Container (1)                                           ║
-  ⚙  │║       example-cache      ok        example.inva…  45s       0          ║
+     │║       example-cache      ok        example.inva…  45s       0          ║
      │║   ▾ ■ fremdes Projekt legacy-blog (2)                                  ║
      │║       legacy-blog-db-1   gestoppt  example.inva…  -         0          ║
      │║       legacy-blog-web-1  ok        example.inva…  5d1h      0          ║
@@ -17,8 +17,8 @@
      │╚════════════════════════════════════════════════════════════════════════╝
      │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               ZUSTAND  IMAGE           LAUFZEIT  NEUSTARTS  │
-     ││       ───────────────────────────────────────────────────────────────  │
-     ││       photo-album-web-1  ok       example.inval…  10m       0        ▐ │
+─────││       ───────────────────────────────────────────────────────────────  │
+  ⚙  ││       photo-album-web-1  ok       example.inval…  10m       0        ▐ │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

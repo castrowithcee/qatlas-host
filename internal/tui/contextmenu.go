@@ -32,6 +32,10 @@ func (m *Model) menuActions() []kittui.Hint {
 	return out
 }
 
+func menuKeys() kittui.ContextMenuKeys {
+	return kittui.ContextMenuKeys{Up: actUp, Down: actDown, Enter: actEnter, Back: actBack}
+}
+
 // menuLabel is the name of id as the screen hints it, else as the key table names it.
 func menuLabel(keys *kittui.Keymap, hints []kittui.Hint, id kittui.ActionID) kittui.TextID {
 	actions := keys.Actions()
@@ -90,7 +94,7 @@ func (m *Model) openContextMenu(r kittui.MouseResult) tea.Cmd {
 	if mark == nil || !mark() {
 		return nil
 	}
-	spec := kittui.ContextMenuSpec{X: r.X, Y: r.Y, Keys: kittui.ContextMenuKeys{Up: actUp, Down: actDown, Enter: actEnter, Back: actBack},
+	spec := kittui.ContextMenuSpec{X: r.X, Y: r.Y, Keys: menuKeys(),
 		Actions: m.menuActions(), Acts: func(id kittui.ActionID) bool {
 			return mark() && slices.ContainsFunc(m.menuActions(), func(h kittui.Hint) bool { return h.Action == id })
 		}}

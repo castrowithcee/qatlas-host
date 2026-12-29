@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 14:00                                                  
   ◌  │  state      open                                                         
  [▤] │                                                                          
-  ⚙  │  Proposed                                                                
+     │  Proposed                                                                
      │    channel: ops                                                          
      │                                                                          
      │  Effect if applied now                                                   
@@ -17,8 +17,8 @@
      │    mail.example.test. The message leaves this host. Nothing else         
      │    changes.                                                              
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

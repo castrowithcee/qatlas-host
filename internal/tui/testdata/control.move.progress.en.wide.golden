@@ -9,7 +9,7 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │  web: waits for the approval of the export on web.example.org                               
     ⌖[Control]            │    An administrator of web.example.org approves this in Deployment, Proposals there.        
-  ▸ ⚙ Settings            │    Compare with the key fingerprint spare.example.org shows for this handover before        
+                          │    Compare with the key fingerprint spare.example.org shows for this handover before        
                           │    approving:                                                                               
                           │      SHA256:DemoDemoDemoDemoDemoDemoDemoDemoDemoDemo012                                     
                           │    From the approval on the stack stands still until its move is over.                      
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

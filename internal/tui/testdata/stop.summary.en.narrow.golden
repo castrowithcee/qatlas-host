@@ -8,7 +8,7 @@
   ▦  │                                                  
   ◌  │  mail-relay  failed                              
  [▤] │    the stack action failed: compose stop failed  
-  ⚙  │                                                  
+     │                                                  
      │  wiki  not run                                   
      │    an earlier stack failed                       
      │                                                  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
             ⠋ Run web-shop 0:42  ● Stop 3 stacks: failed

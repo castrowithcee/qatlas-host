@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ alten Schlüssel durch den neuen, und dieser Host bestätigt   ║                            
   ▸ ◌ Netzwerk            │ ║ es, indem er sich mit dem neuen Schlüssel anmeldet. Ein      ║                            
   ▸ ▤ Deployment          │ ║ Host, der nicht erreichbar ist, behält den alten Schlüssel,  ║                            
-  ▸ ⚙ Einstellungen       │ ║ der dort weiter gilt, bis er beim nächsten Kontakt           ║                            
+                          │ ║ der dort weiter gilt, bis er beim nächsten Kontakt           ║                            
                           │ ║ nachgezogen wird, solange der Zweckbereich Leitstelle an     ║                            
                           │ ║ ist, oder beim nächsten Tausch. Ein neues Token ist nicht    ║                            
                           │ ║ nötig. Hängt ein Host, kann das mehrere Minuten dauern.      ║                            
@@ -33,8 +33,8 @@
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  unten aufgeführten Änderungen nur vor, wenn    ▐
   ◌  │  seine Liste unverändert ist. Container dieser  ▐
  [▤] │  Stacks laufen bereits, ein Deploy würde daher  ▕
-  ⚙  │  doppelte Container erzeugen und deren Ports    ▕
+     │  doppelte Container erzeugen und deren Ports    ▕
      │  doppelt belegen. Qatlas Host warnt nur.        ▕
      │                                                 ▕
      │    Ordner: /srv/files-example                   ▕
@@ -17,8 +17,8 @@
      │    Eigentümer: root, Gruppe: root, Modus: 0755  ▕
      │    der Dienst kann ihn schreiben: nein          ▕
      │    Rechte werden gesetzt: ja                    ▕
-     │                                                 ▕
-     │  Dateien des ersten Commits (3)                 ▕
+─────│                                                 ▕
+  ⚙  │  Dateien des ersten Commits (3)                 ▕
   »  │    demo/.env                                    ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -19,7 +19,7 @@ import (
 const (
 	// formFolder asks for the path of a folder to add; formFolderURL for the address a missing or empty one is
 	// cloned from.
-	formFolder    formKind = formGeneral + 1
+	formFolder    formKind = formKey + 1
 	formFolderURL formKind = formFolder + 1
 )
 

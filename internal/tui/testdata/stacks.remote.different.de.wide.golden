@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                            ▐
         Zugangsdaten     ▐│  Abweichende Pfade (12)                                                                    ▐
         Wartungsfenster  ▐│    demo/compose.yaml                                                                       ▕
-        Benachrichtigung…▐│    demo/.env                                                                               ▕
-        Webhooks         ▐│    wiki/compose.yaml                                                                       ▕
-        Backups          ▐│    wiki/data                                                                               ▕
-        Limits           ▕│    a                                                                                       ▕
+        Benachrichtigung…▕│    demo/.env                                                                               ▕
+        Webhooks         ▕│    wiki/compose.yaml                                                                       ▕
+──────────────────────────│    wiki/data                                                                               ▕
+    ⚙ Einstellungen       │    a                                                                                       ▕
   « Einklappen            │    b                                                                                       ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

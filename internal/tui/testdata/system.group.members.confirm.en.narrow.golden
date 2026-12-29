@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Add ada, ben to the group media. Remove cleo from the      ║        
   ◌  │  ║   group media.                                               ║        
   ▤  │> ║                                                              ║        
-  ⚙  │  ║ Runs with sudo, goes into the journal and can be undone.     ║        
+     │  ║ Runs with sudo, goes into the journal and can be undone.     ║        
      │  ║ $ gpasswd -a ada media                                       ║        
      │  ║ $ gpasswd -a ben media                                       ║        
      │  ║ $ gpasswd -d cleo media                                      ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │      qhost       998    ada                                              
      │      docker      999    ada                                              
-     │      nogroup     65534  nobody                                           
-     │                                                                          
+─────│      nogroup     65534  nobody                                           
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

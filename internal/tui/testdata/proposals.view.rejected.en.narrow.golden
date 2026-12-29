@@ -8,7 +8,7 @@
   ▦  │  expires    11-11 08:00                                                  
   ◌  │  state      rejected                                                     
  [▤] │    reason: the folder holds another project                              
-  ⚙  │                                                                          
+     │                                                                          
      │  Proposed                                                                
      │    path: /srv/repo-example                                               
      │    address: none proposed                                                
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

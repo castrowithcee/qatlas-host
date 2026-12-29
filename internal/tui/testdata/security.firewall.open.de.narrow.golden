@@ -8,7 +8,7 @@
   ▦  │Grund wird als Kommentar der Regel gespeichert, so sieht jeder, der die   
   ◌  │Firewall später liest, warum der Port offen ist.                          
   ▤  │                                                                          
-  ⚙  │Protokoll                                                                ▕
+     │Protokoll                                                                ▕
      │ tcp                                                                   ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │Grund                                                                    ▐
@@ -17,8 +17,8 @@
      │Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des  ▐
      │Demo-Shops.                                                              ▐
      │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
+─────│                                                                         ▐
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

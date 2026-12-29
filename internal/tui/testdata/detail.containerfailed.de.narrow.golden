@@ -8,7 +8,7 @@
   ▦  ││       ausgefallen.                            │▐
   ◌  ││     nicht gesund: mail-relay-relay-1, seit    │▐
  [▤] ││     10-30 11:05                               │▐
-  ⚙  ││     Sieh dir das Log des Containers an und    │▐
+     ││     Sieh dir das Log des Containers an und    │▐
      ││     behebe die Ursache.                       │▐
      ││     [ Log (l) ]                               │▐
      │╰───────────────────────────────────────────────╯▐
@@ -40,8 +40,8 @@
      ││ Eine Freigabe gilt für den Benutzer und für   │▕
      ││ jeden Agenten, der unter seinem Konto         │▕
      ││ arbeitet.                                     │▕
-     ││ Keine Freigaben für diesen Stack. z gibt eine │▕
-     ││ Aktion darauf frei.                           │▕
+─────││ Keine Freigaben für diesen Stack. z gibt eine │▕
+  ⚙  ││ Aktion darauf frei.                           │▕
   »  │╰───────────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

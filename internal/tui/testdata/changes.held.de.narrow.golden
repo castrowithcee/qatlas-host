@@ -8,7 +8,7 @@
   ▦  ││     waren nicht lesbar: cannot open the        │
   ◌  ││     repository                                 │
  [▤] ││     [ Neu laden (R) ]                          │
-  ⚙  │╰────────────────────────────────────────────────╯
+     │╰────────────────────────────────────────────────╯
      │      STACK                DATEIEN  ZUSTAND       
      │      ──────────────────────────────────────────  
      │  [ ] ▸ demo-stack         2        bereit       ▐
@@ -17,8 +17,8 @@
      │> [ ] ▸ wiki               1        Lauf im Gang ▕
      │╭─ wiki ────────────────────────── Lauf im Gang ─╮
      ││ /srv/stacks-example                            │
-     ││ invented detail of run-active                  │
-     ││ N öffnet den Ordner. Dort lässt sich eine      │
+─────││ invented detail of run-active                  │
+  ⚙  ││ N öffnet den Ordner. Dort lässt sich eine      │
   »  │╰────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────
              ⠋ Lauf web-shop 19:00:30  ● nicht committet

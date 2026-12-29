@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │Dienst                                                                                       
   ▸ ▤ Deployment          │ _                                                                                           
     ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │Der volle Name des Dienstes, etwa nginx.service. Der Host selbst wird nicht neu gestartet.   
+                          │Der volle Name des Dienstes, etwa nginx.service. Der Host selbst wird nicht neu gestartet.   
                           │Grund (optional)                                                                             
                           │ leer                                                                                        
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

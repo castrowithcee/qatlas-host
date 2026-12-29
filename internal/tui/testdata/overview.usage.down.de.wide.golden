@@ -5,10 +5,10 @@
         Vorschläge       ▐│> Host-Dienst    unerreichbar                                                                
   ▸ ◎ Host               ▐│  Überwachung ───────────────────────────────────────────────────────────────────────────────
   ▸ ▣ Sicherheit         ▐│  Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection      
-  ▸ ◈ Backups            ▐│  refused                                                                                    
-  ▸ ◷ Überwachung        ▐│  Deployment ────────────────────────────────────────────────────────────────────────────────
-  ▸ ▦ Software           ▕│  Hinweise                                                                                   
-  ▸ ◌ Netzwerk           ▕│  photo-album    Rollback                                                                    
+  ▸ ◈ Backups            ▕│  refused                                                                                    
+  ▸ ◷ Überwachung        ▕│  Deployment ────────────────────────────────────────────────────────────────────────────────
+──────────────────────────│  Hinweise                                                                                   
+    ⚙ Einstellungen       │  photo-album    Rollback                                                                    
   « Einklappen            │  demo-stack     ⚠ Warnungen                                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

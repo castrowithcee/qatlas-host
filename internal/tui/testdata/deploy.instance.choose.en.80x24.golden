@@ -8,7 +8,7 @@
   ▦  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
   ◌  │  ║ ⚠ Which deploy service do you want to set up?                ║        
  [▤] │  ║                                                              ║        
-  ⚙  │  ║ The system engine gets a service with its own system user. A ║s       
+     │  ║ The system engine gets a service with its own system user. A ║s       
      │  ║ rootless engine gets a service that runs as the user who     ║        
      │  ║ owns that engine.                                            ║        
      │  ║                                                              ║        
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

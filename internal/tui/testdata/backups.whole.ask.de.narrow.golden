@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Offene Ports der Firewall: die angehakten Einträge (1)     ║        
   ◌  │  ║   wiederherstellen?                                          ║        
   ▤  │  ║                                                              ║        
-  ⚙  │  ║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║en.     
+     │  ║ Die Änderung wird nach 10 Minuten zurückgenommen, wenn du    ║en.     
      │  ║ sie nicht aus einer neuen SSH-Anmeldung bestätigst. Offene   ║        
      │  ║ Sitzungen bleiben offen. Halte ein zweites Terminal bereit.  ║        
      │  ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║─────   
@@ -17,8 +17,8 @@
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │  war auf dem alten Server offen                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:00

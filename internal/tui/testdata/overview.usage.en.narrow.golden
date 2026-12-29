@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Overview › Overview             
 ─────┬──────────────────────────────────────────────────
- [◉] │ open  menu  ⇄ reload  back     ↯ actions  ⍰ help 
-  ◎  │  Monitoring ─────────────────────────────────────
-  ▣  │> CPU             42 %                            
-  ◈  │  Load            1.00                            
-  ◷  │  Memory          25 %                            
-  ▦  │  Swap            -                               
-  ◌  │  /srv/example    95 %                            
-  ▤  │                                                  
+ [◉]▐│ open  menu  ⇄ reload  back     ↯ actions  ⍰ help 
+  ◎ ▐│  Monitoring ─────────────────────────────────────
+  ▣ ▐│> CPU             42 %                            
+  ◈ ▐│  Load            1.00                            
+  ◷ ▐│  Memory          25 %                            
+  ▦ ▐│  Swap            -                               
+  ◌ ▕│  /srv/example    95 %                            
+─────│                                                  
   ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────

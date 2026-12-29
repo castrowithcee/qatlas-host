@@ -9,7 +9,7 @@
   ◌  │eigenen Schlüssel, und jeder Host entscheidet     
   ▤  │selbst, ob er sie zulässt.                        
  [⌖] │                                                  
-  ⚙  │Diese Leitstelle                                  
+     │Diese Leitstelle                                  
      │ ist gekoppelt: neues Gerät vorschlagen        ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Zuerst macht das neue Gerät seinen Text, dann     
@@ -43,8 +43,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

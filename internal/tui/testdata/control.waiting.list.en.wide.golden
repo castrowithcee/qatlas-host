@@ -9,14 +9,14 @@
   ▸ ◌ Network             │  HOST                 STATE                        KEY SWAP        FAILING  VERSION   CPU   
   ▸ ▤ Deployment          │  ────────────────────────────────────────────────────────────────────────────────────────   
     ⌖[Control]            │> web.example.org      reachable                    -                     1  v1.4.0   12 %   
-  ▸ ⚙ Settings            │  db.example.org:2222  waiting for admission: open  -         not available  -           -   
+                          │  db.example.org:2222  waiting for admission: open  -         not available  -           -   
                           │  new.example.org      unreachable: no connection   -         not available  -           -   
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
+──────────────────────────│                                                                                             
+    ⚙ Settings            │  This host asks every host in the list over SSH every 5 minutes only fixed read questions   
   « Collapse              │  and changes nothing on its own.                                                            
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

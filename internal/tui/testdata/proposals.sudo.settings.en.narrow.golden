@@ -8,7 +8,7 @@
   ▦  │  proposal as approved and then saves the         
   ◌  │  settings shown, the way qhost stack settings    
  [▤] │  set saves them. It refuses and applies nothing  
-  ⚙  │  if the proposal is not the one you see. The     
+     │  if the proposal is not the one you see. The     
      │  result is kept on the proposal.                 
      │    These settings would change:                  
      │    !! backup.command[0]                          
@@ -33,8 +33,8 @@
      │    !! The backup command runs on the host later, 
      │    before each update. Read every word of it.    
      │                                                  
-     │    $ sudo qhost proposal approve p-0011          
-     │      --fingerprint fp-p-0011 --confirm --output  
+─────│    $ sudo qhost proposal approve p-0011          
+  ⚙  │      --fingerprint fp-p-0011 --confirm --output  
   »  │      json                                        
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

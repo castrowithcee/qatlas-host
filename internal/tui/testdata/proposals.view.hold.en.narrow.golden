@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 14:00                                                  
   ◌  │  state      open                                                         
  [▤] │                                                                          
-  ⚙  │  Proposed                                                                
+     │  Proposed                                                                
      │    stack: demo                                                           
      │    action: resume                                                        
      │    reason: freeze before the release                                     
@@ -17,8 +17,8 @@
      │    Stack demo: the pause after a failed rollback and the halt of the     
      │    automatic repair are cleared. Nothing is started. The failed commit   
      │    stays marked.                                                         
-     │    The pause was set because: rollback of demo failed (run               
-     │    20261029T031000Z-0000000a)                                            
+─────│    The pause was set because: rollback of demo failed (run               
+  ⚙  │    20261029T031000Z-0000000a)                                            
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

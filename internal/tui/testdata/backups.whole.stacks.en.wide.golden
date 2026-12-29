@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  Compare again (step 3) to see possible conflicts here.                                     
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │          ENTRY  WHAT TO KNOW                                                                
-  ▸ ⚙ Settings            │          ────────────────────────────────────────────────────────                           
+                          │          ────────────────────────────────────────────────────────                           
                           │  ▾ Stacks                                                                                   
                           │      [x] shop   is stopped here                                                             
                           │>     [ ] blog   runs here already: restoring it REPLACES its data                           
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │  left out unless you tick it                                                                
+──────────────────────────│                                                                                             
+    ⚙ Settings            │  left out unless you tick it                                                                
   « Collapse              │  runs here already: restoring it REPLACES its data                                          
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

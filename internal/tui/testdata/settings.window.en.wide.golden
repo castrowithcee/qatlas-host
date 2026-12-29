@@ -7,18 +7,18 @@
   ▸ ◷ Monitoring         ▐││ maintenance window closed                                                                 │
   ▸ ▦ Software           ▐││ next opening: Sat 2026-10-31 03:00                                                        │
   ▸ ◌ Network            ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│    The host window follows the Deployment place of the schedule. Change it on the Schedule  
-        Stacks           ▐│    page.                                                                                    
+  ▾ ▤ Deployment         ▐│    The host window follows the Deployment place of the schedule. Change it in Settings >    
+        Stacks           ▐│    Schedule.                                                                                
         Changes          ▐│                                                                                             
         Runs             ▐│                                                                                             
         Containers       ▐│                                                                                             
         Proposals        ▐│                                                                                             
         Credentials      ▐│                                                                                             
 >      [Maintenance win…]▐│                                                                                             
-        Notifications    ▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Notifications    ▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

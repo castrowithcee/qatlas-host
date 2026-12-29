@@ -19,7 +19,7 @@
         Webhooks          │ ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
         Backups           │ ║ Keep data: the data stays as it is. The older version may    ║                            
         Limits            │ ║ not understand data that a newer one migrated.               ║                            
-  ▸ ⚙ Settings            │ ║ Restore data: the stack is stopped, its current data is      ║nd no maintenance window    
+                          │ ║ Restore data: the stack is stopped, its current data is      ║nd no maintenance window    
                           │ ║ backed up if it has backup rules, and the backup of that     ║                            
                           │ ║ update is put back.                                          ║posal holds no choice, and  
                           │ ║ !! Restoring discards everything written to the data since   ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

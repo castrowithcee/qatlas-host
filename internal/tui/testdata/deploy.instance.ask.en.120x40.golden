@@ -19,7 +19,7 @@
         Webhooks          │ ║ ! demo_ops is an administrator: the damage of a taken-over   ║                            
         Backups           │ ║   instance is not limited.                                   ║                            
         Limits            │ ║ These steps run as root:                                     ║                            
-  ▸ ⚙ Settings            │ ║ $ loginctl enable-linger demo_ops                            ║                            
+                          │ ║ $ loginctl enable-linger demo_ops                            ║                            
                           │ ║ $ write /etc/tmpfiles.d/qhost-deploy-demo_ops.conf (mode     ║                            
                           │ ║   0644)                                                      ║                            
                           │ ║ $ systemctl enable --now qhost-deploy@demo_ops.service       ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

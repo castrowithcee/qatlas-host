@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Schedule             
+◆ Qatlas Host  v1.2.3   Deployment › Maintenance window 
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ✐ edit  zone  menu  ⇄ reload   ↯ actions  ⍰ help 
-  ◎  │    Schedule of the host: anchor 01:00, gap 2h, t…
-  ▣  │      Backup: 01:00, sun, not set up yet          
-  ◈  │      Deployment: 03:00, sun, duration: 2h        
-  ◷  │      Updates of the host: 05:00, sun, not set up…
-  ▦  │                                                  
-  ◌  │ Anchor                                          ▐
-  ▤  │ 01:00                                           ▐
->[⚙] │─────────────────────────────────────────────────▐
-     │ Gap                                             ▐
-     │ 2h                                              ▐
-     │─────────────────────────────────────────────────▐
-     │ Days                                            ▐
-     │ sun                                             ▐
-     │─────────────────────────────────────────────────▐
-     │ Duration                                        ▐
-     │ 2h                                              ▕
-     │─────────────────────────────────────────────────▕
+  ◉  │ + own window  follow host      ↯ actions  ⍰ help 
+  ◎  │╭─ system ───────────────────────── host window ─╮
+  ▣  ││ days: sun                                      │
+  ◈  ││ start: 03:00, duration: 2h, time zone: UTC     │
+  ◷  ││ maintenance window closed                      │
+  ▦  ││ next opening: Sat 2026-10-31 03:00             │
+  ◌  │╰────────────────────────────────────────────────╯
+>[▤] │    The host window follows the Deployment place  
+     │    of the schedule. Change it in Settings >      
+     │    Schedule.                                     
      │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

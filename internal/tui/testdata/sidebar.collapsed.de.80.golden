@@ -1,24 +1,24 @@
 ◆ Qatlas Host   Host › Gruppen                                                  
 ────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │en  Zurück                       ↯ Aktionen  ⍰ Hilfe 
-  ▾ ◎ Host                │D    MITGLIEDER                                      
-        Benutzer          │───────────────                                      
->      [Gruppen]          │                                                     
-        Ordner            │00   ada                                             
-        Vorschläge        │01   ben                                             
-        Änderungen        │02   cleo                                            
-        Protokoll         │03   cleo                                            
-        Updates           │04                                                   
-        Leitstellen       │8)                                                   
-        Dienste           │     root                                            
-        Profile           │     daemon                                          
-  ▸ ▣ Sicherheit          │                                                     
-  ▸ ◈ Backups             │     ada,ben                                         
-  ▸ ◷ Überwachung         │0                                                    
-  ▸ ▦ Software            │8    ada                                             
-  ▸ ◌ Netzwerk            │9    ada                                             
-  ▸ ▤ Deployment          │534  nobody                                          
-  ▸ ⚙ Einstellungen       │                                                     
+  ▸ ◉ Übersicht          ▐│en  Zurück                       ↯ Aktionen  ⍰ Hilfe 
+  ▾ ◎ Host               ▐│D    MITGLIEDER                                      
+        Benutzer         ▐│───────────────                                      
+>      [Gruppen]         ▐│                                                     
+        Ordner           ▐│00   ada                                             
+        Vorschläge       ▐│01   ben                                             
+        Änderungen       ▐│02   cleo                                            
+        Protokoll        ▐│03   cleo                                            
+        Updates          ▐│04                                                   
+        Leitstellen      ▐│8)                                                   
+        Dienste          ▐│     root                                            
+        Profile          ▐│     daemon                                          
+  ▸ ▣ Sicherheit         ▐│                                                     
+  ▸ ◈ Backups            ▐│     ada,ben                                         
+  ▸ ◷ Überwachung        ▐│0                                                    
+  ▸ ▦ Software           ▐│8    ada                                             
+  ▸ ◌ Netzwerk           ▕│9    ada                                             
+──────────────────────────│534  nobody                                          
+    ⚙ Einstellungen       │                                                     
   « Einklappen            │                                                     
 ────────────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

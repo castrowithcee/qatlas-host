@@ -24,7 +24,7 @@
         Webhooks    ║     commands         Goes to a page or runs an action by                   : ║─────────────────── 
         Backups     ║                      its name.                                               ║                    
         Limits      ║     sidebar          Collapses the sidebar to a strip of                   | ║                    
-  ▸ ⚙ Settings      ║                      icons or expands it.                                    ║─────────────────── 
+                    ║                      icons or expands it.                                    ║─────────────────── 
                     ║     running work     Lists the work under way and how the                 F3 ║                    
                     ║                      last work ended.                                        ║                    
                     ║     messages         Shows the messages with their details.                ! ║─────────────────── 
@@ -40,8 +40,8 @@
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

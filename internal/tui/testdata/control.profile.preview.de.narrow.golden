@@ -9,7 +9,7 @@
   ◌  │    web.example.org: nimmt das Profil als Vorschlag an                   ▐
   ▤  │    spare.example.org: nimmt das Profil als Vorschlag an                 ▐
  [⌖] │    far.example.org: nimmt das Profil als Vorschlag an                   ▐
-  ⚙  │                                                                         ▐
+     │                                                                         ▐
      │  Inhalt des Profils                                                     ▐
      │    format: 1                                                            ▐
      │                                                                         ▐
@@ -17,8 +17,8 @@
      │      - docker                                                           ▕
      │      - traefik                                                          ▕
      │      - fail2ban                                                         ▕
-     │                                                                         ▕
-     │    firewall:                                                            ▕
+─────│                                                                         ▕
+  ⚙  │    firewall:                                                            ▕
   »  │      ports:                                                             ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

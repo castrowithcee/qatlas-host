@@ -11,7 +11,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  ▸ ⚙ Einstellungen       │ ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║                            
+                          │ ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║                            
                           │ ║   kurz, solange er neu startet, und alle angemeldeten        ║                            
                           │ ║   Personen werden getrennt. Sie starten von allein wieder,   ║                            
                           │ ║   sobald der Host oben ist.                                  ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

@@ -19,7 +19,7 @@
         Webhooks          │    station:  office leads the handover and carries the archive, which it cannot read        
         Backups           │    target:   host-b (the name the control station gives it; nothing proves it)              
         Limits            │  Move check:                                                                                
-  ▸ ⚙ Einstellungen       │    data: ok, 2 volumes                                                                      
+                          │    data: ok, 2 volumes                                                                      
                           │    ports: ok                                                                                
                           │  Effect: the stack stops, is exported for that key and stays stopped until it runs on the   
                           │  target.                                                                                    
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

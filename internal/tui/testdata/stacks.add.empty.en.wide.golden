@@ -15,10 +15,10 @@
         Proposals        ▐│    the service can write it: no                                                            ▐
         Credentials      ▐│    permissions are set: no                                                                 ▐
         Maintenance wind…▐│                                                                                            ▐
-        Notifications    ▐│  Changes after yes                                                                         ▐
-        Webhooks         ▐│    The folder is created with owner root:root and mode 0755.                               ▐
-        Backups          ▐│    A git repository is started in the folder on branch main with one commit over an empty  ▐
-        Limits           ▕│    tree and no remote, and bound as a local stack folder. No file is written.              ▐
+        Notifications    ▕│  Changes after yes                                                                         ▐
+        Webhooks         ▕│    The folder is created with owner root:root and mode 0755.                               ▐
+──────────────────────────│    A git repository is started in the folder on branch main with one commit over an empty  ▐
+    ⚙ Settings            │    tree and no remote, and bound as a local stack folder. No file is written.              ▐
   « Collapse              │    No permission changes: the service can write already.                                   ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

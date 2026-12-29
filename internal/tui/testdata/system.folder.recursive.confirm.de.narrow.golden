@@ -8,7 +8,7 @@
   ▦  ││ ║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
   ◌  ││ ║   Gruppe lesen, alle anderen nichts.                         ║       │
   ▤  │╰─║                                                              ║───────╯
-  ⚙  │  ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║        
+     │  ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║        
      │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
      │  ║ machen.                                                      ║        
      │  ║ $ chown -R -h -- cleo:media /srv/media                       ║        
@@ -17,8 +17,8 @@
      │  ║                                                              ║        
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                            ▕
         Zugangsdaten     ▐│  Dateien des ersten Commits (3)                                                            ▕
         Wartungsfenster  ▐│    demo/.env                                                                               ▕
-        Benachrichtigung…▐│    demo/acme.json                                                                          ▕
-        Webhooks         ▐│    demo/compose.yaml                                                                       ▕
-        Backups          ▐│                                                                                            ▕
-        Limits           ▕│  Unklare Dateien (2), Daten oder ein Secret können darin liegen                            ▕
+        Benachrichtigung…▕│    demo/acme.json                                                                          ▕
+        Webhooks         ▕│    demo/compose.yaml                                                                       ▕
+──────────────────────────│                                                                                            ▕
+    ⚙ Einstellungen       │  Unklare Dateien (2), Daten oder ein Secret können darin liegen                            ▕
   « Einklappen            │    Sie bleiben draußen, solange du sie nicht wählst. Die Wahl plant den Ordner neu. Eine   ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

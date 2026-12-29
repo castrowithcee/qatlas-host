@@ -8,7 +8,7 @@
   ▦  │  [x] Host                         hos…  ada   -           11-13 …  open  
   ◌  │> [x] Deployment (system)          mai…  ana   -           11-13 …  open  
   ▤  │  [ ] Host                         hos…  ben   Cleo need…  11-13 …  open  
-  ⚙  │  [ ] Host                         hos…  ada   -           11-12 …  appl… 
+     │  [ ] Host                         hos…  ada   -           11-12 …  appl… 
      │  [ ] Host                         hos…  ben   -           11-11 …  reje… 
      │                                                                          
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

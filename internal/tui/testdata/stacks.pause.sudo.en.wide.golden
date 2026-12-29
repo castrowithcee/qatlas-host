@@ -19,7 +19,7 @@
         Webhooks          │ ║ unpause it. Manual runs are not affected.                    ║                            
         Backups           │ ║ demo-stack                                                   ║                            
         Limits            │ ║ mail-relay                                                   ║                            
-  ▸ ⚙ Settings            │ ║ $ sudo qhost stack pause --output json -- demo-stack         ║                            
+                          │ ║ $ sudo qhost stack pause --output json -- demo-stack         ║                            
                           │ ║ $ sudo qhost stack pause --output json -- mail-relay         ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  Befunde  1 Warnung                             ▐
   ◌  │                                                 ▐
  [▤] │╭─ Image-Versionen ─────────────────────────────╮▐
-  ⚙  ││ APP_VERSION  example/app                      │▐
+     ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Container ───────────────────────────────────╮▐
@@ -40,8 +40,8 @@
      ││ jeden Agenten, der unter seinem Konto         │▕
      ││ arbeitet.                                     │▕
      ││ Keine Freigaben für diesen Stack. z gibt eine │▕
-     ││ Aktion darauf frei.                           │▕
-     │╰───────────────────────────────────────────────╯▕
+─────││ Aktion darauf frei.                           │▕
+  ⚙  │╰───────────────────────────────────────────────╯▕
   »  │╭─ Backups ─────────────────────────────────────╮▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

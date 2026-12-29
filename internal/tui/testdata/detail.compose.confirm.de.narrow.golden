@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Die Compose-Dateien des Stacks demo-stack speichern?       ║        
   ◌  │●D║                                                              ║        
  [▤] │ c║ Im Stack-Repository entsteht ein Commit mit den neuen        ║        
-  ⚙  │ v║ Einstellungen und wird zum Remote gepusht. Die Dateien       ║        
+     │ v║ Einstellungen und wird zum Remote gepusht. Die Dateien       ║        
      │━━║ wirken beim nächsten Deploy.                                 ║━━━━━━━ 
      │ i║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║teien,  
      │ d║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                             [ Verwerfen ]  [ speichern ] 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││     [ Host neu starten (B) ]                                           │
   ◌  │╰────────────────────────────────────────────────────────────────────────╯
   ▤  │  Automatische Updates jeden Sonntag um 05:00 (UTC).                      
-  ⚙  │  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.        
+     │  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.        
      │                                                                          
      │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                             
      │  ─────────────────────────────────────────────────────────────────────── 
@@ -17,8 +17,8 @@
      │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise vert… 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

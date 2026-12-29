@@ -8,7 +8,7 @@
   ▦  │  Befunde  1 Warnung                             ▐
   ◌  │                                                 ▐
  [▤] │╭─ Image-Versionen ─────────────────────────────╮▐
-  ⚙  ││ APP_VERSION  example/app                      │▐
+     ││ APP_VERSION  example/app                      │▐
      ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
      │╰───────────────────────────────────────────────╯▐
      │╭─ Container ───────────────────────────────────╮▐
@@ -57,8 +57,8 @@
      ││   20261029T020000Z-00000010                   │▕
      ││   compose pull failed: registry unreachable   │▕
      │╰───────────────────────────────────────────────╯▕
-     │╭─ Funktionen ──────────────────────────────────╮▕
-     ││ Deploy  geht                                  │▕
+─────│╭─ Funktionen ──────────────────────────────────╮▕
+  ⚙  ││ Deploy  geht                                  │▕
   »  ││   Compose starts the stack from compose.yaml  │▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

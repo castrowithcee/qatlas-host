@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Sicherheit          │ Anzeigename                                                                                 
-  ▸ ◈ Backups             │ leer                                                                                        
-  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │Vorschläge                                                                                   
-  ▸ ◌ Netzwerk            │ Freie Vorschläge                                                                            
-  ▸ ▤ Deployment          │ aus                                                                                      ▾  
-  ▾ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Allgemein         │Verlauf der Auslastung                                                                       
-       [Host]             │ Verlauf der Auslastung                                                                      
-        Zeitplan          │ an                                                                                       ▾  
-        Host-Kanäle       │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Speicher          │ Rohwerte behalten                                                                           
-        Bereiche          │ 1d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Minuten behalten                                                                            
-                          │ 7d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Stunden behalten                                                                            
-                          │ 365d                                                                                        
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │Container-Metriken                                                                           
-                          │ Container-Metriken behalten                                                                 
-                          │ 90d_                                                                                        
-                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-                          │ Stundenwerte von CPU, Speicher und Prozessen je Container, 7d bis 1825d, etwa 90d.          
-                          │ Minutenwerte bleiben immer 48 Stunden                                                       
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+       [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Suchen…                                                                                       ║          
+        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Än║   Allgemein        │                                                                             ║          
+        Pr║ > Host             │  Freie Vorschläge                                 aus                    ▾ ▕║          
+        Up║   Zeitplan         │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht ▕║          
+        Le║   Host-Kanäle      │  rückgängig machen kann                                                    ▕║          
+        Di║   Speicher         │                                                                            ▕║          
+        Pr║   Bereiche         │  Verlauf der Auslastung                           an                     ▾ ▐║          
+  ▸ ▣ Sich║                    │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene▐║          
+  ▸ ◈ Back║                    │  Daten altern aus                                                          ▐║          
+  ▸ ◷ Über║                    │                                                                            ▐║          
+  ▸ ▦ Soft║                    │  Rohwerte behalten                                1d                       ▐║          
+  ▸ ◌ Netz║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▐║          
+  ▸ ▤ Depl║                    │                                                                            ▐║          
+          ║                    │  Minuten behalten                                 7d                       ▐║          
+          ║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Stunden behalten                                 365d                     ▐║          
+          ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  Container-Metriken behalten                    > 90d_                     ▐║          
+          ║                    │  Stundenwerte von CPU, Speicher und Prozessen je Container, 7d bis 1825d,  ▐║          
+          ║                    │  etwa 90d. Minutenwerte bleiben immer 48 Stunden                           ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │                                                                            ▐║─────────╮
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║ esc Schließen                                                                                    ║         │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 17:00                                                 ▐
   ◌  │  state      open                                                        ▐
  [▤] │                                                                         ▐
-  ⚙  │  Effect if applied now                                                  ▐
+     │  Effect if applied now                                                  ▐
      │    These settings would change:                                         ▕
      │    !! backup.command[0]                                                 ▕
      │       - before: -                                                       ▕
@@ -17,8 +17,8 @@
      │       - before: -                                                       ▕
      │       + after:  "-c"                                                    ▕
      │    !! backup.command[2]                                                 ▕
-     │       - before: -                                                       ▕
-     │       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T          ▕
+─────│       - before: -                                                       ▕
+  ⚙  │       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T          ▕
   »  │       /backup/demo.tgz https://backup.example.test/upload/end-of-the-   ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

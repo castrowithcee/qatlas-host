@@ -167,9 +167,7 @@ func TestTheIdleTimeIsChosenInGeneralAndHandedToTheStore(t *testing.T) {
 		t.Fatalf("default %q", got)
 	}
 	send(c.m, toGeneral...)
-	for c.m.set.form != nil && string(c.m.set.form.form.Focused()) != fieldSudoForget {
-		send(c.m, "down")
-	}
+	toGeneralField(t, c.m, fieldSudoForget)
 	send(c.m, "pick:next")
 	if len(c.set) == 0 || c.set[len(c.set)-1] != 10 || c.m.sudo.Minutes != 10 {
 		t.Fatalf("store got %v, minutes %d", c.set, c.m.sudo.Minutes)
@@ -177,9 +175,7 @@ func TestTheIdleTimeIsChosenInGeneralAndHandedToTheStore(t *testing.T) {
 	// A failed write puts the old value back, so the store never keeps what was not saved.
 	s.err = errors.New("invented failure")
 	send(c.m, toGeneral...)
-	for c.m.set.form != nil && string(c.m.set.form.form.Focused()) != fieldSudoForget {
-		send(c.m, "down")
-	}
+	toGeneralField(t, c.m, fieldSudoForget)
 	send(c.m, "pick:next")
 	if c.set[len(c.set)-1] != 10 || c.m.sudo.Minutes != 10 {
 		t.Fatalf("store got %v, minutes %d", c.set, c.m.sudo.Minutes)

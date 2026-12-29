@@ -1,24 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzone UTC                                
-  ▸ ▣ Sicherheit          │      Backup: 01:00, so, noch nicht eingerichtet                                             
-  ▸ ◈ Backups             │      Deployment: 03:00, so, Dauer: 2h                                                       
-  ▸ ◷ Überwachung         │      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                  
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Anker                                                                                      ▐
-  ▸ ▤ Deployment          │ 01:00_                                                                                     ▐
-  ▾ ⚙ Einstellungen       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-        Allgemein         │ HH:MM, Beginn des Backups. Deployment und Updates folgen                                   ▐
-       [Zeitplan]         │ Abstand                                                                                    ▐
-        Host-Kanäle       │ 2h                                                                                         ▐
-        Speicher          │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Bereiche          │ Tage                                                                                       ▐
-                          │ sun                                                                                        ▕
-                          │────────────────────────────────────────────────────────────────────────────────────────────▕
-                          │                                                                                            ▕
-                          │                                                                                            ▕
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+       [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Suchen…                                                                                       ║          
+        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Än║   Allgemein        │                                                                             ║          
+        Pr║ > Zeitplan         │  Anker                                          > 01:00_                    ║          
+        Up║   Host-Kanäle      │  HH:MM, Beginn des Backups. Deployment und Updates folgen                   ║          
+        Le║   Speicher         │                                                                             ║          
+        Di║   Bereiche         │  Abstand                                          2h                        ║          
+        Pr║                    │  zwischen zwei Plätzen, 15m bis 8h, etwa 2h                                 ║          
+  ▸ ▣ Sich║                    │                                                                             ║          
+  ▸ ◈ Back║                    │  Tage                                             sun                       ║          
+  ▸ ◷ Über║                    │  daily oder Wochentage wie mon,thu. Gilt für jeden Platz                    ║          
+  ▸ ▦ Soft║                    │                                                                             ║          
+  ▸ ◌ Netz║                    │  Dauer                                            2h                        ║          
+  ▸ ▤ Depl║                    │  wie lange der Platz Deployment offen bleibt, 1m bis 12h, etwa 2h           ║          
+          ║                    │                                                                             ║          
+          ║                    │  Zeitzone                                         UTC                       ║          
+          ║                    │  local oder ein IANA-Name wie Europe/Berlin                                 ║          
+          ║                    │                                                                             ║          
+          ║                    │  Backup                                           01:00, so, noch nicht     ║          
+          ║                    │                                                   eingerichtet              ║          
+          ║                    │                                                                             ║          
+          ║                    │  Deployment                                       03:00, so, Dauer: 2h      ║          
+          ║                    │                                                                             ║          
+          ║                    │  Updates des Hosts                                05:00, so, noch nicht     ║          
+          ║                    │                                                   eingerichtet              ║─────────╮
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║ esc Schließen                                                                                    ║         │
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+    ⚙ Einstellungen       ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

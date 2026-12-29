@@ -15,10 +15,10 @@
         Vorschläge       ▐│    der Dienst kann ihn schreiben: nein                                                     ▐
         Zugangsdaten     ▐│    Rechte werden gesetzt: nein                                                             ▐
         Wartungsfenster  ▐│                                                                                            ▐
-        Benachrichtigung…▐│  Änderungen nach Ja                                                                        ▐
-        Webhooks         ▐│    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                       ▐
-        Backups          ▐│    Im Ordner wird ein Git-Repository auf dem Branch main mit einem Commit über einen leeren▐
-        Limits           ▕│    Baum und ohne Remote angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei▕
+        Benachrichtigung…▕│  Änderungen nach Ja                                                                        ▐
+        Webhooks         ▕│    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                       ▐
+──────────────────────────│    Im Ordner wird ein Git-Repository auf dem Branch main mit einem Commit über einen leeren▐
+    ⚙ Einstellungen       │    Baum und ohne Remote angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei▕
   « Einklappen            │    geschrieben.                                                                            ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

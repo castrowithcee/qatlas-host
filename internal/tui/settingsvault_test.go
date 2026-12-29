@@ -204,7 +204,7 @@ func TestVaultKeyIsOnlyOnTheHostChannelsPage(t *testing.T) {
 	if m.set.form != nil {
 		t.Fatal("the vault form opened on the page of an instance")
 	}
-	if !slices.Contains(actionPages[actVault], onHostNotify) || len(actionPages[actVault]) != 1 {
+	if !slices.Contains(actionPages[actVault], onSettings) || len(actionPages[actVault]) != 1 {
 		t.Fatalf("pages %v", actionPages[actVault])
 	}
 }

@@ -8,7 +8,7 @@
   ▦  │                                                                         ▐
   ◌  │  von          ben (1002)                                                ▐
  [▤] │  eingereicht  10-30 09:00                                               ▐
-  ⚙  │  läuft ab     11-13 09:00                                               ▐
+     │  läuft ab     11-13 09:00                                               ▐
      │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
@@ -17,8 +17,8 @@
      │                                                                         ▕
      │  Wirkung bei Anwendung jetzt                                            ▕
      │                                                                         ▕
-     │    Ordner: /srv/new-example                                             ▕
-     │    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon   ▕
+─────│    Ordner: /srv/new-example                                             ▕
+  ⚙  │    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon   ▕
   »  │    eines Repositorys)                                                   ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

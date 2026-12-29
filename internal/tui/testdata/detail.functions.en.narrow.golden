@@ -8,7 +8,7 @@
   ▦  ││ Deploy  works                                 │▕
   ◌  ││   Compose starts the stack from compose.yaml  │▕
  [▤] ││ Update  works, automatic                      │▕
-  ⚙  ││   the maintenance window updates APP_VERSION  │▕
+     ││   the maintenance window updates APP_VERSION  │▕
      ││   by itself                                   │▕
      ││ Rollback with data  works                     │▕
      ││   a failed run goes back to the previous      │▕
@@ -21,8 +21,8 @@
      ││   redacted in logs and messages               │▐
      ││ secrets-env-not-ignored  warning              │▐
      ││   secrets.env is not listed in .gitignore     │▐
-     ││   To do: Add the line 'secrets.env' to the    │▐
-     ││   .gitignore.                                 │▐
+─────││   To do: Add the line 'secrets.env' to the    │▐
+  ⚙  ││   .gitignore.                                 │▐
   »  │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

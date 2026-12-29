@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║                            
   ▸ ◌ Netzwerk            │ ║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║                            
   ▸ ▤ Deployment          │ ║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║                            
-  ▸ ⚙ Einstellungen       │ ║ Journal und lässt sich rückgängig machen.                    ║                            
+                          │ ║ Journal und lässt sich rückgängig machen.                    ║                            
                           │ ║ $ groupmod -n studio media                                   ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

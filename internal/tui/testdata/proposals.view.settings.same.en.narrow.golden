@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 17:00                                                  
   ◌  │  state      open                                                         
  [▤] │                                                                          
-  ⚙  │  Effect if applied now                                                   
+     │  Effect if applied now                                                   
      │    The settings equal those in force. Nothing would change.              
      │                                                                          
      │  ▸ Proposed, full content (7 values)                                     
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

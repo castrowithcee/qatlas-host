@@ -81,7 +81,7 @@ func TestOnlyChannelsOfTheHostOfferTheRebootEvent(t *testing.T) {
 	if slices.Contains(m.channelEvents(), "reboot-required") {
 		t.Error("a deploy service channel offers reboot-required")
 	}
-	m.set.page = pageHostNotify
+	m.set.pane.open = true
 	if !slices.Contains(m.channelEvents(), "reboot-required") {
 		t.Error("a channel of the host lacks reboot-required")
 	}

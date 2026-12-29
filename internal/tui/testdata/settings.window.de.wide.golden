@@ -7,18 +7,18 @@
   ▸ ◷ Überwachung        ▐││ Wartungsfenster zu                                                                        │
   ▸ ▦ Software           ▐││ nächste Öffnung: Sa 2026-10-31 03:00                                                      │
   ▸ ◌ Netzwerk           ▐│╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▾ ▤ Deployment         ▐│    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es auf der Seite  
-        Stacks           ▐│    Zeitplan.                                                                                
+  ▾ ▤ Deployment         ▐│    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es unter          
+        Stacks           ▐│    Einstellungen > Zeitplan.                                                                
         Änderungen       ▐│                                                                                             
         Läufe            ▐│                                                                                             
         Container        ▐│                                                                                             
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
 >      [Wartungsfenster] ▐│                                                                                             
-        Benachrichtigung…▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

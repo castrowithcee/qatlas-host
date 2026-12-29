@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │Neuer Name                                                                                   
   ▸ ▤ Deployment          │ Customers_                                                                                  
     ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │1 bis 40 Zeichen, keine nicht druckbaren Zeichen.                                            
+                          │1 bis 40 Zeichen, keine nicht druckbaren Zeichen.                                            
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

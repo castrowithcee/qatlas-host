@@ -8,7 +8,7 @@
   ▦  │  in die Quelle umbenannt, committet (und gepusht, wenn die Quelle ein    
   ◌  │  Remote hat) und dort deployt. Vor jedem Projekt wird die Vorschau neu   
  [▤] │  genommen, ein dann gesperrtes Projekt wird übersprungen. Ein            
-  ⚙  │  gescheitertes Projekt wird zurückgenommen, das nächste folgt. Ein       
+     │  gescheitertes Projekt wird zurückgenommen, das nächste folgt. Ein       
      │  Rückweg, der nicht fertig wird, hält den Rest an. Daten werden nie      
      │  kopiert oder gelöscht.                                                  
      │                                                                          
@@ -33,8 +33,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

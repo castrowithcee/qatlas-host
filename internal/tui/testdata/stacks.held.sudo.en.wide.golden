@@ -15,10 +15,10 @@
         Proposals        ▐│    new-007                                                                                  
         Credentials      ▐│    new-008                                                                                  
         Maintenance wind…▐│    new-009                                                                                  
-        Notifications    ▐│    new-010                                                                                  
-        Webhooks         ▐│    ... and 2 more                                                                           
-        Backups          ▐│                                                                                             
-        Limits           ▕│    $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest     
+        Notifications    ▕│    new-010                                                                                  
+        Webhooks         ▕│    ... and 2 more                                                                           
+──────────────────────────│                                                                                             
+    ⚙ Settings            │    $ sudo qhost stack admit --source srv-main --yes --output json --all --expect-digest     
   « Collapse              │      digest-of-the-list --engine rootless:alice                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

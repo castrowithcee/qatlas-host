@@ -8,7 +8,7 @@
   ▦  │                                                 ▐
   ◌  │  Ja markiert den Vorschlag als freigegeben und  ▐
  [▤] │  nimmt dann die gezeigten Änderungen vor, so wie▐
-  ⚙  │  das Hinzufügen des Ordners von Hand. Direkt    ▐
+     │  das Hinzufügen des Ordners von Hand. Direkt    ▐
      │  davor werden der Vorschlag und seine Wirkung   ▐
      │  neu gelesen, und nichts wird angewendet, wenn  ▐
      │  eines von beiden vom Gezeigten abweicht. Das   ▐
@@ -33,8 +33,8 @@
      │    demo/notes.txt: not-referenced               ▕
      │                                                 ▕
      │  Stacks (1)                                     ▕
-     │    demo (Ordner demo)                           ▕
-     │      funktioniert: deploy                       ▕
+─────│    demo (Ordner demo)                           ▕
+  ⚙  │      funktioniert: deploy                       ▕
   »  │      funktioniert nicht: backup                 ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

@@ -15,7 +15,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Network             │  Next step                                                                                  
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Settings            │  Turn on the firewall ufw. It blocks every incoming connection except the ports you open.   
+                          │  Turn on the firewall ufw. It blocks every incoming connection except the ports you open.   
                           │  Qatlas Host opens SSH on port 24680 first, so your login keeps working.                    
                           │                                                                                             
                           │  Then confirm it from a new SSH login: without that, Qatlas Host turns the firewall off     
@@ -25,8 +25,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

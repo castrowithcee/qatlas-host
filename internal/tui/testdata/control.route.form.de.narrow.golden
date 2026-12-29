@@ -9,7 +9,7 @@
   ◌  │und qrelay, wenn keine Verbindung zustande kommt. 
   ▤  │Der Host-Schlüssel wird auf jedem Weg geprüft,    
  [⌖] │und ein falscher führt nie zum anderen Weg. Es    
-  ⚙  │wird nichts an den Host gesendet.                 
+     │wird nichts an den Host gesendet.                 
      │                                                  
      │Änderung                                         ▐
      │ Wege setzen                                   ▾ ▐
@@ -27,8 +27,8 @@
      │─────────────────────────────────────────────────▕
      │                                                 ▕
      │                                                 ▕
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

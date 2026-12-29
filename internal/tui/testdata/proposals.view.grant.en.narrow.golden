@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 18:00                                                 ▐
   ◌  │  state      open                                                        ▐
  [▤] │                                                                         ▐
-  ⚙  │  Proposed                                                               ▐
+     │  Proposed                                                               ▐
      │    ana (uid 1001) may update the stack demo without sudo, as a standing ▐
      │    permission.                                                          ▐
      │    expiry asked for: after the end of 2030-01-31 (UTC)                  ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  Effect if applied now                                                  ▐
      │    expiry of the grant: after the end of 2030-01-31 (UTC)               ▐
-     │    backup of the stack: set up                                          ▐
-     │    health check of the stack: not set up                                ▐
+─────│    backup of the stack: set up                                          ▐
+  ⚙  │    health check of the stack: not set up                                ▐
   »  │    !! An update started with this grant commits and pushes to the source▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

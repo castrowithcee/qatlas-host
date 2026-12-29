@@ -15,10 +15,10 @@
         Vorschläge       ▐│ ║   --confirm --yes --output json                              ║                            
         Zugangsdaten     ▐│ ║                                                              ║                            
         Wartungsfenster  ▐│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-        Benachrichtigung…▐│ ╚══════════════════════════════════════════════════════════════╝                            
-       [Webhooks]        ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│ ╚══════════════════════════════════════════════════════════════╝                            
+       [Webhooks]        ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

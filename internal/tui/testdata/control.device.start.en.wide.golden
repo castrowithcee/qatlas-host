@@ -9,7 +9,7 @@
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │This control station                                                                         
     ⌖[Control]            │ is coupled: propose a new device                                                         ▾  
-  ▸ ⚙ Settings            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
                           │First the new device makes its text, then the coupled control station makes the list of the  
                           │hosts from it, then the new device takes that list.                                          
                           │                                                                                             
@@ -43,8 +43,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -10,9 +10,6 @@ import (
 // discarding them; a page form then starts again from the saved values and any other form is closed.
 func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 	f := m.set.form
-	if !m.confirmGeneral() {
-		return nil
-	}
 	if f == nil || !f.form.Changed() {
 		return leave()
 	}
@@ -31,7 +28,7 @@ func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 
 // isPage says the form is the whole page or view, with the focus first outside it.
 func (f *settingsForm) isPage() bool {
-	return f.ownSettings() || f.kind == formKey || f.kind == formSchedule || f.kind == formHookListen || f.onDetailTab()
+	return f.kind == formKey || f.kind == formHookListen || f.onDetailTab()
 }
 
 // restartPage starts a page form again from the saved state. A page of the detail reads it anew and keeps the
@@ -54,17 +51,10 @@ func (m *Model) discardPage(f *settingsForm) {
 
 // pageForm is the form of a page, built from the saved state.
 func (m *Model) pageForm(kind formKind) *settingsForm {
-	switch kind {
-	case formKey:
+	if kind == formKey {
 		return m.keyPageForm()
-	case formSchedule:
-		return m.scheduleForm()
-	case formHookListen:
-		return m.hookListenForm()
-	case formHost:
-		return m.hostForm()
 	}
-	return m.generalForm()
+	return m.hookListenForm()
 }
 
 // afterWrite closes the form a write answered; a page form starts again from the saved state.
@@ -78,13 +68,8 @@ func (m *Model) afterWrite() {
 	}
 }
 
-// ownSettings says the form is General or Host, which no write of the service answers.
-func (f *settingsForm) ownSettings() bool { return f.kind == formGeneral || f.kind == formHost }
-
 // tabPage says the form is the whole page of its Settings tab, so it shows no title of its own.
-func (f *settingsForm) tabPage() bool {
-	return f.ownSettings() || f.kind == formSchedule || f.kind == formHookListen
-}
+func (f *settingsForm) tabPage() bool { return f.kind == formHookListen }
 
 // refreshPageForm takes a read of what a tab page shows: the page gets its form, outside of it, and a form
 // without unsaved changes starts again from what was read.

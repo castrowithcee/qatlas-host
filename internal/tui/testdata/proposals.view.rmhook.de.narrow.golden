@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 15:00                                                
   ◌  │  Zustand      offen                                                      
  [▤] │                                                                          
-  ⚙  │  Vorgeschlagen                                                           
+     │  Vorgeschlagen                                                           
      │    Webhook h-0a1b2c3d: Stack demo, Instanz system                        
      │                                                                          
      │  Wirkung bei Anwendung jetzt                                             
@@ -17,8 +17,8 @@
      │    404 und lässt sich nicht zurückholen. Ein Mensch kann einen neuen     
      │    Webhook anlegen.                                                      
      │    WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den     
-     │    Stack demo danach nicht mehr. Weitere Webhooks des Stacks, die        
-     │    bleiben: 1.                                                           
+─────│    Stack demo danach nicht mehr. Weitere Webhooks des Stacks, die        
+  ⚙  │    bleiben: 1.                                                           
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -228,7 +228,8 @@ tui_side_strip() {
 	tui_side_has "$tui_icon_deployment" && ! tui_side_has Deployment
 }
 
-# tui_side_pick chooses the main point $1 with the keys of the sidebar, which has the focus and keeps it.
+# tui_side_pick chooses the main point $1 with the keys of the sidebar, which has the focus and keeps it. Settings opens
+# its window.
 tui_side_pick() {
 	tui_send Home
 	sleep 0.3
@@ -236,7 +237,11 @@ tui_side_pick() {
 	tui_walk_down "$1 in the sidebar" tui_side_marked "$1"
 	tui_walk_on=
 	tui_send Enter
-	tui_wait "$1" 10 tui_main_shown
+	if [ "$1" = Settings ]; then
+		tui_wait 'the settings' 10 tui_settings_open
+	else
+		tui_wait "$1" 10 tui_main_shown
+	fi
 }
 
 # scenario_window_instances proves the host window and the own window of an instance: sudo qhost window set without
@@ -843,19 +848,19 @@ scenario_tui() {
 	tui_has 'STARTED' || fail "Escape in Runs left the page: $(tui_screen)"
 	log 'scenario: Up and Escape led from the list back to the sidebar'
 
-	step 'Settings > General: Deutsch applies and is stored at once, keeps it after a restart, and English is chosen back'
+	step 'Settings > General: Deutsch applies and is stored at once, closing leads back to the page, a restart keeps it, and English is chosen back'
 	tui_area platform/general
-	tui_wait 'Start and controls' 10
-	# The language names stand only in the language field, so they are matched without its frame.
-	tui_wait 'English' 10
-	tui_send Tab
+	tui_wait 'start view' 10
+	tui_wait 'language: English' 10 tui_setting_is
 	tui_wait language 10 tui_setting_focused
 	tui_next_choice
-	tui_wait 'Deutsch' 10
-	tui_wait 'Start und Bedienung' 10
+	tui_wait 'Sprache: Deutsch' 10 tui_setting_is
+	tui_wait Allgemein 10 tui_settings_at
+	tui_wait 'Startansicht' 10
 	tui_wait 'Übersicht' 10 tui_side_has
-	tui_send Escape
-	tui_wait 'Zeitplan' 10 tui_side_has
+	tui_settings_close
+	tui_wait 'AUSLÖSER' 10
+	tui_wait 'Einstellungen' 10 tui_side_has
 	tui_area deployment/stacks
 	tui_wait 'Läufe' 10 tui_side_has
 	tui_wait_action 'Registries prüfen' 10
@@ -870,43 +875,53 @@ scenario_tui() {
 	tui_wait 'Überwachung' 30 tui_side_has
 	tui_wait_action Beenden 10
 	tui_area platform/general
-	tui_wait 'Start und Bedienung' 10
-	tui_send Tab
+	tui_wait 'Startansicht' 10
 	tui_wait Sprache 10 tui_setting_focused
 	tui_prev_choice
-	tui_wait 'English' 10
-	tui_wait 'Start and controls' 10
-	tui_send Escape
-	tui_wait 'Schedule' 10 tui_side_has
+	tui_wait 'language: English' 10 tui_setting_is
+	tui_wait General 10 tui_settings_at
+	tui_wait 'start view' 10
+	tui_settings_close
+	tui_wait 'Attention' 10
+	tui_wait 'Settings' 10 tui_side_has
 	tui_area deployment/stacks
 	tui_wait 'Runs' 10 tui_side_has
 	tui_side_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_full)"
 	log 'scenario: Deutsch stayed after the restart of the interface and English was saved back'
 
-	step 'the menu leads to a page, with the focus in its content'
-	tui_area_menu platform/general
+	step 'the menu leads to a page with the focus in its content, and to a section of the settings, whose closing leads back to that page'
+	tui_area_menu deployment/runs
+	tui_wait 'STARTED' 10
+	tui_cursor_shown
+	tui_area_menu platform/appearance
 	tui_wait theme 10 tui_setting_focused
-	tui_send Escape
+	tui_settings_close
+	tui_wait 'STARTED' 10
+	tui_cursor_shown
 	tui_wait_action menu 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 
-	step 'a tui.yaml with navigation: tabs of an earlier version shows the sidebar without a warning'
+	step 'a tui.yaml with navigation: tabs and start: platform of an earlier version shows the sidebar and the overview without a warning'
 	# The home of the interface under sudo is that of root or of the administrator, as sudo of the host sets it.
-	as_admin "sudo sh -c 'sed -i \"/^navigation:/d\" ~/.qatlas/qhost/tui.yaml && echo \"navigation: tabs\" >>~/.qatlas/qhost/tui.yaml'" ||
-		fail 'cannot write the former navigation into tui.yaml'
+	as_admin "sudo sh -c 'sed -i -e \"/^navigation:/d\" -e \"/^start:/d\" ~/.qatlas/qhost/tui.yaml && { echo \"navigation: tabs\"; echo \"start: platform\"; } >>~/.qatlas/qhost/tui.yaml'" ||
+		fail 'cannot write the former navigation and start into tui.yaml'
 	tui_nav_restart
 	tui_started
 	# A warning of the preferences comes up with the first screen and names the file.
 	sleep 1
-	tui_has 'tui.yaml' && fail "the interface warns about the former navigation: $(tui_full)"
+	tui_has 'tui.yaml' && fail "the interface warns about the former navigation or start: $(tui_full)"
+	tui_wait 'Attention' 10
+	tui_settings_open && fail "the former start opens the settings: $(tui_full)"
 	tui_side_pick Settings
-	tui_wait 'Start and controls' 10
+	tui_settings_close
+	tui_wait 'Attention' 10
 
 	step 'the key | collapses the sidebar to a strip, which stays after a restart and unfolds again'
+	tui_area deployment/runs
 	tui_send -l '|'
 	tui_wait 'the strip in place of the sidebar' 10 tui_side_strip
-	tui_wait 'Settings › General' 10
+	tui_wait 'Deployment › Runs' 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_nav_restart
@@ -914,7 +929,7 @@ scenario_tui() {
 	tui_wait 'Attention' 10
 	tui_send -l '|'
 	tui_started
-	log 'scenario: a former navigation showed the sidebar without a warning, and the collapsed sidebar stayed after a restart'
+	log 'scenario: a former navigation and start showed the sidebar and the overview without a warning, and the collapsed sidebar stayed after a restart'
 
 	step 'q ends the interface with exit code 0'
 	tui_send Escape

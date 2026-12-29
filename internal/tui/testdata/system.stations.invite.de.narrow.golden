@@ -8,7 +8,7 @@
   ▦  │erlaubt. Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token  
   ◌  │wird einmal gezeigt.                                                      
   ▤  │                                                                          
-  ⚙  │Kennung                                                                  ▐
+     │Kennung                                                                  ▐
      │ _                                                                       ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, ▐
@@ -17,8 +17,8 @@
      │ lesen                                                                 ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

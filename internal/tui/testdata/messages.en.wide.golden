@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview           ▐│ details  ⌕ search  tick  + add  menu  ⇄ reload  ✕ quit                    ↯ actions  ⍰ help 
-  ▸ ◎ Host               ▐│ ╔═ Messages ═══════════════════════════════════════════════ × ═╗E     FINDINGS              
-  ▸ ▣ Security           ▐│ ║ > ✗ error: cannot reach git.example.test        error  15:00 ║────────────────            
-  ▸ ◈ Backups            ▐│>║     dial tcp 192.0.2.10:443: connection refused              ║oyed  1 warning             
-  ▸ ◷ Monitoring         ▕│ ║   ⚠ warning: the folder was not fetched       warning  15:00 ║ing   none                  
-  ▸ ▦ Software           ▕│ ║     The last successful fetch is 2 hours old.                ║ved   none                  
-  ▸ ◌ Network            ▕│ ║                                                              ║back  1 error               
-  ▾ ▤ Deployment         ▕│ ║ [ remove ]  [ remove all ]  [ close ]                        ║ing   none                  
-       [Stacks]          ▕│ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
+  ▸ ▣ Security           ▕│ details  ⌕ search  tick  + add  menu  ⇄ reload  ✕ quit                    ↯ actions  ⍰ help 
+  ▸ ◈ Backups            ▐│ ╔═ Messages ═══════════════════════════════════════════════ × ═╗E     FINDINGS              
+  ▸ ◷ Monitoring         ▐│ ║ > ✗ error: cannot reach git.example.test        error  15:00 ║────────────────            
+  ▸ ▦ Software           ▐│>║     dial tcp 192.0.2.10:443: connection refused              ║oyed  1 warning             
+  ▸ ◌ Network            ▕│ ║   ⚠ warning: the folder was not fetched       warning  15:00 ║ing   none                  
+  ▾ ▤ Deployment         ▕│ ║     The last successful fetch is 2 hours old.                ║ved   none                  
+       [Stacks]          ▕│ ║                                                              ║back  1 error               
+──────────────────────────│ ║ [ remove ]  [ remove all ]  [ close ]                        ║ing   none                  
+    ⚙ Settings            │ ╚══════════════════════════════════════════════════════════════╝ed    2 warnings            
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                        ⠋ Run web-shop 0:42  ✗ 2 messages

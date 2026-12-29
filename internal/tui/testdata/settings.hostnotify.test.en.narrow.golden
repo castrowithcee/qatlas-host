@@ -1,15 +1,15 @@
-◆ Qatlas Host  v1.2.3   Settings › Host channels        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │    Vault: open. It encrypts the credentials of   
-  ▣  │    the host and opens by itself after a restart. 
-  ◈  │  NAME       TYPE     EVENTS  REPORT  TARGET      
-  ◷  │  ──────────────────────────────────────────      
-  ▦  │> host-hook  webhook  failed  daily   -           
+  ◉  │ + add  ✐ edit  close           ↯ actions  ⍰ help 
+  ◎  │Settings                                        × 
+  ▣  │ ⌕ Search…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ◷  │  ‹+1 General Schedule(Host channels)Storage Areas
+  ▦  │                                                  
   ╔═ Notifications ══════════════════════════════ × ═╗  
-  ║ ⚠ Send a test message through host-hook?         ║  
- [║                                                  ║  
-  ║ One short message is sent to the channel,        ║  
+ [║ ⚠ Send a test message through host-hook?         ║  
+  ║                                                  ║  
+  ║ One short message is sent to the channel,        ║e 
   ║ without retries.                                 ║  
   ║                                                  ║  
   ║                       > cancel <  [ yes, do it ] ║  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

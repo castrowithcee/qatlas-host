@@ -19,7 +19,7 @@
         Webhooks          │    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er   
         Backups           │    Backup-Regeln hat, die Änderung der .env-Datei wird committet und gepusht, dann wird der 
         Limits            │    Stack gestartet und geprüft. Ein Schritt, der fehlschlägt, wird zurückgesetzt.           
-  ▸ ⚙ Einstellungen       │    Release Notes: https://example.invalid/app/releases                                      
+                          │    Release Notes: https://example.invalid/app/releases                                      
                           │                                                                                             
                           │    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json     
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

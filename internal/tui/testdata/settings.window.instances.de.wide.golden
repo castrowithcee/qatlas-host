@@ -19,12 +19,12 @@
         Webhooks          ││ nächste Öffnung: Fr 2026-10-30 04:30                                                      │
         Backups           ││ letzte Arbeit begann: Di 2026-10-27 04:30                                                 │
         Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ⚙ Einstellungen       │    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es auf der Seite  
-                          │    Zeitplan.                                                                                
+                          │    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es unter          
+                          │    Einstellungen > Zeitplan.                                                                
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

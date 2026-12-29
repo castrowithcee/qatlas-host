@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │Vorschlag                                                                                    
   ▸ ▤ Deployment          │ 10-28 10:00  Den Stack web aktualisieren                                                 ▾  
     ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │Nur offene Vorschläge lassen sich zurückziehen.                                              
+                          │Nur offene Vorschläge lassen sich zurückziehen.                                              
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

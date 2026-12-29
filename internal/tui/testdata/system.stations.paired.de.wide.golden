@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ Der andere Host kennt diesen als Leitstelle office mit der   ║                            
   ▸ ◌ Netzwerk            │ ║ Rolle read.                                                  ║                            
   ▸ ▤ Deployment          │ ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║                            
-  ▸ ⚙ Einstellungen       │ ║ Dieser Host verwahrt keine Backup-Schlüssel des anderen      ║                            
+                          │ ║ Dieser Host verwahrt keine Backup-Schlüssel des anderen      ║                            
                           │ ║ Hosts.                                                       ║                            
                           │ ║ Das Token gilt nicht mehr.                                   ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

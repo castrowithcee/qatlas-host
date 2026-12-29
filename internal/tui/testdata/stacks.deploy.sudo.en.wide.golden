@@ -19,7 +19,7 @@
         Webhooks          │ ║ stopped and backed up, and the run starts and checks the     ║                            
         Backups           │ ║ stack and rolls back if a later step fails. Without backup   ║                            
         Limits            │ ║ rules the stack keeps running and only changed containers    ║                            
-  ▸ ⚙ Settings            │ ║ are recreated.                                               ║                            
+                          │ ║ are recreated.                                               ║                            
                           │ ║ $ sudo qhost stack deploy --output json -- demo-stack        ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

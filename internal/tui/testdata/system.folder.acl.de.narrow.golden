@@ -8,7 +8,7 @@
   ▦  ││ Alle anderen dürfen: nichts                                            │
   ◌  ││ Modus: 0750                                                            │
   ▤  ││ Zusätzliche Rechte (ACL) für einzelne Benutzer und Gruppen:            │
-  ⚙  ││ Benutzer ben erhält lesen, schreiben, ausführen (rwx), die Stufe der   │
+     ││ Benutzer ben erhält lesen, schreiben, ausführen (rwx), die Stufe der   │
      ││ Gruppe begrenzt das aber auf: lesen, ausführen (r-x)                   │
      ││ Gruppe dev darf: lesen, ausführen (r-x)                                │
      ││ Neue Dateien und Ordner darin erhalten diese zusätzlichen Rechte:      │
@@ -17,8 +17,8 @@
      ││ Eintrag hier kann mehr erlauben als die Stufe der Gruppe, und die      │
      ││ Gruppe selbst ist ebenfalls daran gebunden.                            │
      │╰────────────────────────────────────────────────────────────────────────╯
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -60,7 +60,7 @@ func (m *Model) reportLabel(r string) string {
 
 // reportFields is the report setting of a form; only the channels of the host have it.
 func (m *Model) reportFields(current string) []kittui.FormField {
-	if m.set.page != pageHostNotify {
+	if !m.set.pane.open {
 		return nil
 	}
 	return []kittui.FormField{{ID: "report", Kind: kittui.FieldChoice, Label: textFieldReport, Hint: textHintReport,

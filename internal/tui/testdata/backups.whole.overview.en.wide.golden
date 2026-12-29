@@ -11,7 +11,7 @@
   ▸ ▦ Software            │   4  Make sure that the old server is off    ✓ done                                         
   ▸ ◌ Network             │   5  Package sources and packages            ✓ done      1 to look at                       
   ▸ ▤ Deployment          │   6  Software recipes and Docker             ✗ failed    the package lists did not load     
-  ▸ ⚙ Settings            │   7  Accounts and groups                       left out                                     
+                          │   7  Accounts and groups                       left out                                     
                           │   8  Files of the accounts and services        open                                         
                           │   9  Jobs, own units and system settings       open                                         
                           │  10  Qatlas Host with its vault                open                                         
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:00

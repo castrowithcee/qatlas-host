@@ -8,7 +8,7 @@
   ▦  │  ║ as root, locked down by systemd to the stack folders and its ║        
   ◌  │  ║ own state. The host service gets no access to Docker. These  ║        
  [▤] │  ║ steps run as root:                                           ║        
-  ⚙  │  ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║        
+     │  ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║        
      │  ║   /run/qhost-deploy 2750 root qhost -                        ║        
      │  ║ $ systemd-tmpfiles --create                                  ║        
      │  ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║        
@@ -17,8 +17,8 @@
      │  ║   json                                                       ║        
      │  ║                                                              ║        
      │  ║                               > cancel <  [ yes, with sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

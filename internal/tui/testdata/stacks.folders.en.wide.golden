@@ -6,13 +6,13 @@
   ▸ ◈ Backups            ▐│  ▾ [ ] ■ /srv/local-example (1)   local                                 polled 2026-10-30 … 
   ▸ ◷ Monitoring         ▐│>     [ ] local-app                -            -              deployed  none                
   ▸ ▦ Software           ▐│  ▾ [ ] ■ /srv/stacks-example (6)  clone                                 poll failed: canno… 
-  ▸ ◌ Network            ▐│      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
-  ▾ ▤ Deployment         ▐│      [ ] mail-relay               3.1          up to date     pending   none                
+  ▸ ◌ Network            ▕│      [ ] demo-stack               1.4.2        1.5.0          deployed  1 warning           
+  ▾ ▤ Deployment         ▕│      [ ] mail-relay               3.1          up to date     pending   none                
        [Stacks]          ▕│      [ ] old-tool                 -            unchecked      removed   none                
         Changes          ▕│      [ ] photo-album              2.0.1        error          rollback  1 error             
         Runs             ▕│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  running   none                
-        Containers       ▕│      [ ] wiki                     1.41.0       unchecked      pinned    1 error, 2 warnings 
-        Proposals        ▕│                                                                                             
+──────────────────────────│      [ ] wiki                     1.41.0       unchecked      pinned    1 error, 2 warnings 
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  ║                                                              ║       ▐
   ◌  │  ║ Choose what happens to the data. Cancel changes nothing.     ║       ▐
  [▤] │  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║       ▐
-  ⚙  │  ║ DB_VERSION: 16.2 -> 16.1                                     ║       ▐
+     │  ║ DB_VERSION: 16.2 -> 16.1                                     ║       ▐
      │  ║ Keep data: the data stays as it is. The older version may    ║       ▐
      │  ║ not understand data that a newer one migrated.               ║       ▐
      │  ║ Restore data: the stack is stopped, its current data is      ║       ▐
@@ -17,8 +17,8 @@
      │  ║ !! Restoring discards everything written to the data since   ║       ▐
      │  ║ that update. This cannot be undone.                          ║n r-   ▐
      │  ║                                                              ║       ▐
-     │  ║                  [ Keep data ]  > cancel <  [!Restore data ] ║       ▕
-     │  ╚══════════════════════════════════════════════════════════════╝       ▕
+─────│  ║                  [ Keep data ]  > cancel <  [!Restore data ] ║       ▕
+  ⚙  │  ╚══════════════════════════════════════════════════════════════╝       ▕
   »  │       DB_VERSION: 16.2 -> 16.1                                          ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

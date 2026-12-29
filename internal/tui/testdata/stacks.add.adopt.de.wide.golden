@@ -15,10 +15,10 @@
         Vorschläge       ▐│    der Dienst kann .git schreiben: nein                                                    ▐
         Zugangsdaten     ▐│                                                                                            ▐
         Wartungsfenster  ▐│  Stacks (1)                                                                                ▐
-        Benachrichtigung…▐│    wiki (Ordner wiki)                                                                      ▐
-        Webhooks         ▐│      funktioniert: deploy                                                                  ▐
-        Backups          ▐│                                                                                            ▐
-        Limits           ▕│  Änderungen nach Ja                                                                        ▕
+        Benachrichtigung…▕│    wiki (Ordner wiki)                                                                      ▐
+        Webhooks         ▕│      funktioniert: deploy                                                                  ▐
+──────────────────────────│                                                                                            ▐
+    ⚙ Einstellungen       │  Änderungen nach Ja                                                                        ▕
   « Einklappen            │    Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.          ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  vergleicht den Host neu und bietet sie an.                             ▐
   ◌  │                                                                         ▐
   ▤  │  Änderung 1 von 5: updates, updates.auto-setup  angeglichen             ▐
-  ⚙  │    Set up automatic updates.                                            ▐
+     │    Set up automatic updates.                                            ▐
      │    Diese Änderung lässt sich nicht rückgängig machen.                   ▐
      │                                                                         ▐
      │  Änderung 2 von 5: admin, user.create  offen, abgewählt                 ▐
@@ -17,8 +17,8 @@
      │  Änderung 3 von 5: firewall, firewall.close  angeglichen                ▕
      │    Close port 8080/tcp.                                                 ▕
      │    Journaleintrag 20261102T090003-0002. Host > Änderungen nimmt ihn     ▕
-     │    zurück.                                                              ▕
-     │                                                                         ▕
+─────│    zurück.                                                              ▕
+  ⚙  │                                                                         ▕
   »  │  Änderung 4 von 5: ssh, ssh.port  angeglichen, aus einer neuen Anmeldun…▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

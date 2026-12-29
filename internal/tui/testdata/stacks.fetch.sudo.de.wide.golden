@@ -15,10 +15,10 @@
         Vorschläge       ▐│ ║                                                              ║                            
         Zugangsdaten     ▐│ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
         Wartungsfenster  ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-        Benachrichtigung…▐│                                                                                             
-        Webhooks         ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
-        Backups          ▐││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
-        Limits           ▕││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
+──────────────────────────││ Adresse: ssh://git.example.test/ops/stacks.git                                            │
+    ⚙ Einstellungen       ││ letzter Abruf: Fr 2026-10-30 14:30                                                        │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

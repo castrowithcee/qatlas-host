@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║   with sudo?                                                 ║                            
   ▸ ◌ Network             │ ║                                                              ║                            
   ▸ ▤ Deployment          │ ║ sudo asks for your password. Nothing is changed.             ║                            
-  ▸ ⚙ Settings            │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
+                          │ ║ $ sudo qhost host service --output json --lines 20 --        ║                            
                           │ ║   demo-web.service                                           ║                            
                           │ ║                                                              ║                            
                           │ ║                               > cancel <  [ yes, with sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

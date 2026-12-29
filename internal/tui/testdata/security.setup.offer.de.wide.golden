@@ -15,7 +15,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │  Nächster Schritt                                                                           
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │  Schalte die Firewall ufw ein. Sie blockiert jede eingehende Verbindung außer den Ports,    
+                          │  Schalte die Firewall ufw ein. Sie blockiert jede eingehende Verbindung außer den Ports,    
                           │  die du öffnest. Qatlas Host öffnet zuerst SSH auf Port 24680, damit deine Anmeldung weiter 
                           │  klappt.                                                                                    
                           │                                                                                             
@@ -25,8 +25,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

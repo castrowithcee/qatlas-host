@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 14:00                                                  
   ◌  │  state      open                                                         
  [▤] │                                                                          
-  ⚙  │  Proposed                                                                
+     │  Proposed                                                                
      │    grant g-0123abcd: user ana, action stack.restart, stack demo          
      │                                                                          
      │  Effect if applied now                                                   
@@ -17,8 +17,8 @@
      │    grant it again.                                                       
      │    WARNING: Afterwards ana needs sudo for the action stack.restart on    
      │    the stack demo, in the terminal interface, on the command line and    
-     │    over MCP. The same holds for every agent under this account.          
-     │                                                                          
+─────│    over MCP. The same holds for every agent under this account.          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

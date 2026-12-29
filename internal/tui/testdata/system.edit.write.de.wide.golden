@@ -18,7 +18,7 @@
 [90m  ▸ ▦ Software            │ [m[34m│[m   [1mzurückschreiben.[m                                           [34m│[m[90m                            [m
 [90m  ▸ ◌ Netzwerk            │ [m[34m│[m                                                              [34m│[m[90m                            [m
 [90m  ▸ ▤ Deployment          │ [m[34m│[m [90mLäuft mit sudo, steht im Journal und lässt sich rückgängig[m   [34m│[m[90m                            [m
-[90m  ▸ ⚙ Einstellungen       │ [m[34m│[m [90mmachen.[m                                                      [34m│[m[90m                            [m
+[90m                          │ [m[34m│[m [90mmachen.[m                                                      [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m [90m$ [m[90m[builtin] file-write /srv/media/motd.txt < <content>[m       [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                                                              [34m│[m[90m                            [m
 [90m                          │ [m[34m│[m                              [1;44m  [m[1;44mabbrechen  [m  [7m  [m[7mja, mit sudo  [m [34m│[m[90m                            [m
@@ -33,8 +33,8 @@
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
 [90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
-[90m                          │                                                                                             [m
+[90m──────────────────────────│                                                                                             [m
+[90m    ⚙ Einstellungen       │                                                                                             [m
 [90m  « Einklappen            │                                                                                             [m
 [90m──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────[m
 [90m                                                                                                    ⠋ Lauf web-shop 0:42[m

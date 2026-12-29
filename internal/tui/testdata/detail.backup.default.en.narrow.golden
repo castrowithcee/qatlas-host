@@ -8,7 +8,7 @@
   ▦  │  Default backup: data directories: data, volumes: app-data, keep the     
   ◌  │  newest 3. Saving stores it as the stack's own setting.                  
  [▤] │                                                                          
-  ⚙  │ Backups for this stack                                                  ▐
+     │ Backups for this stack                                                  ▐
      │ on                                                                    ▾ ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ off stops the automatic backups of this stack before a run. The lists   ▕
@@ -17,8 +17,8 @@
      │ data                                                                    ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

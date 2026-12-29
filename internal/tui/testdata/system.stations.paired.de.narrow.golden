@@ -8,7 +8,7 @@
   ▦  │  ║ Gekoppelt mit 203.0.113.7, Port 22                           ║        
   ◌  │  ║                                                              ║        
   ▤  │  ║ Der andere Host kennt diesen als Leitstelle office mit der   ║        
-  ⚙  │  ║ Rolle read.                                                  ║        
+     │  ║ Rolle read.                                                  ║        
      │  ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║        
      │  ║ Dieser Host verwahrt keine Backup-Schlüssel des anderen      ║        
      │  ║ Hosts.                                                       ║        
@@ -17,8 +17,8 @@
      │  ║                                                > schließen < ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

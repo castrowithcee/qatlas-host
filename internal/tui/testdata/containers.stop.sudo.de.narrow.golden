@@ -8,7 +8,7 @@
   ▦  │  ║                                                              ║        
   ◌  │  ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
  [▤] │  ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
-  ⚙  │  ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
+     │  ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
      │  ║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
      │  ║ update oder das Wartungsfenster) kann den Container wieder   ║        
      │  ║ starten.                                                     ║rdner]… 
@@ -17,8 +17,8 @@
      │  ║   0123456789ab                                               ║        
      │  ║                                                              ║        
      │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
-     │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
+─────│  ╚══════════════════════════════════════════════════════════════╝        
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

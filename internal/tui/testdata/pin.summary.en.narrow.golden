@@ -8,7 +8,7 @@
   ▦  │                                                  
   ◌  │  mail-relay  failed                              
  [▤] │    the service refused the request: the stack    
-  ⚙  │    has local changes                             
+     │    has local changes                             
      │                                                  
      │  wiki  ok                                        
      │    pinned                                        
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
              ⠋ Run web-shop 0:42  ● Pin 3 stacks: failed

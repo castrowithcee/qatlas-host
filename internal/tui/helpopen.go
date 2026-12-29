@@ -11,13 +11,21 @@ import (
 )
 
 func (m *Model) openHelp() {
-	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
+	help, err := m.newHelp()
 	if err != nil {
 		m.fail(err.Error())
 		return
 	}
-	help.OpenScreen(m.helpScreens()...)
 	m.help, m.helpOpen = help, true
+}
+
+// newHelp is the help on the page of the screen shown.
+func (m *Model) newHelp() (*kittui.Help, error) {
+	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
+	if err == nil {
+		help.OpenScreen(m.helpScreens()...)
+	}
+	return help, err
 }
 
 // helpKey routes the keys while the help is open and opens it on f9. f9 comes before the dialog and the form,

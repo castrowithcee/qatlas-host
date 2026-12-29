@@ -8,7 +8,7 @@
   ▦  │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als       ▐
   ◌  │  freigegeben und löscht dann die lokalen Änderungen genau dieser        ▐
  [▤] │  Dateien, so wie qhost source discard es tut. Sie lassen sich nicht     ▐
-  ⚙  │  zurückholen. Er lehnt ab und ändert nichts, wenn Head oder eine Datei  ▐
+     │  zurückholen. Er lehnt ab und ändert nichts, wenn Head oder eine Datei  ▐
      │  nicht mehr so ist wie beim Einreichen.                                 ▐
      │    Ordner: /srv/stacks-example                                          ▐
      │    Aktion: lokale Änderungen dieser Dateien VERWERFEN                   ▐
@@ -17,8 +17,8 @@
      │      demo-stack/compose.yaml                                            ▐
      │    betroffene Stacks: demo-stack                                        ▐
      │    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen ▐
-     │    sich nicht zurückholen.                                              ▕
-     │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. ▕
+─────│    sich nicht zurückholen.                                              ▕
+  ⚙  │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. ▕
   »  │    Öffne diese Oberfläche als root oder führe sudo qhost source diff    ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                          ⠋ Lauf web-shop 0:42  ● nicht committet

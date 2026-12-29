@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│                                                                                             
-        Webhooks         ▐│╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
-        Backups          ▐││ letzter Abruf: Fr 2026-10-30 14:25                                                        │
-        Limits           ▕││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│╭─ /srv/local-example ──────────────────────────────────────────────────────────────────────╮
+──────────────────────────││ letzter Abruf: Fr 2026-10-30 14:25                                                        │
+    ⚙ Einstellungen       ││ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml       │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

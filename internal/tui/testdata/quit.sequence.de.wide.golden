@@ -15,10 +15,10 @@
         Vorschläge       ▐│ ║                                     > Bleiben <  [!Beenden ] ║                            
         Zugangsdaten     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│                                                                                             
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1

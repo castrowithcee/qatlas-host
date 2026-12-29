@@ -19,7 +19,7 @@
         Webhooks          │ ║ Die System-Engine bekommt einen Dienst mit eigenem           ║                            
         Backups           │ ║ Systembenutzer. Eine rootless Engine bekommt einen Dienst,   ║                            
         Limits            │ ║ der als der Benutzer läuft, dem die Engine gehört.           ║                            
-  ▸ ⚙ Einstellungen       │ ║                                                              ║                            
+                          │ ║                                                              ║                            
                           │ ║        [ rootless Engine ]  > abbrechen <  [ System-Engine ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

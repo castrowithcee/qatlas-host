@@ -9,7 +9,7 @@
   ◌  │Recipe                                            
   ▤  │ aide                                          ▾  
  [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ⚙  │Only recipes that can be installed or set up from 
+     │Only recipes that can be installed or set up from 
      │here are offered.                                 
      │Action                                            
      │ install                                       ▾  
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

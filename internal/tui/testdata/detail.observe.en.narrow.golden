@@ -8,7 +8,7 @@
   ▦  │  findings     none                              ▐
   ◌  │  Observation  update bbbbbbbbbbbb until 12:00, …▐
  [▤] │  Update       APP_VERSION from 1.0.0 to 2.0.0   ▐
-  ⚙  │    A failure until the end gets a restart. If it▐
+     │    A failure until the end gets a restart. If it▐
      │    persists, Qatlas Host rolls the update back  ▐
      │    with the backup, and data written since the  ▐
      │    update is lost. After the end the normal     ▐
@@ -40,8 +40,8 @@
      ││ on it.                                        │▕
      │╰───────────────────────────────────────────────╯▕
      │╭─ Backups ─────────────────────────────────────╮▕
-     ││ No backups.                                   │▕
-     │╰───────────────────────────────────────────────╯▕
+─────││ No backups.                                   │▕
+  ⚙  │╰───────────────────────────────────────────────╯▕
   »  │╭─ Last runs ───────────────────────────────────╮▕
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:00

@@ -8,7 +8,7 @@
   ▦  │║ >     demo-stack-app-1   ok        example.inva…  3h2m      0        ▕ ║
   ◌  │║       demo-stack-db-1    ungesund  example.inva…  1m        2        ▕ ║
  [▤] │╚════════════════════════════════════════════════════════════════════════╝
-  ⚙  │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
+     │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               ZUSTAND  IMAGE           LAUFZEIT  NEUSTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
      ││       photo-album-web-1  ok       example.inval…  10m       0        ▐ │
@@ -17,8 +17,8 @@
      ││ Diese Engine hat keinen Deploy-Dienst: Ihre Container werden nur       │
      ││ gezeigt, keine Taste wirkt auf sie.                                    │
      ││       NAME            ZUSTAND   IMAGE             LAUFZEIT  NEUSTARTS  │
-     ││       ───────────────────────────────────────────────────────────────  │
-     ││       ghost           ok        example.invalid…  20s       0        ▐ │
+─────││       ───────────────────────────────────────────────────────────────  │
+  ⚙  ││       ghost           ok        example.invalid…  20s       0        ▐ │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

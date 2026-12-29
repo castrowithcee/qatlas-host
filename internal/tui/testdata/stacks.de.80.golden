@@ -8,7 +8,7 @@
   ▦  │  [ ] c-unreadable-media    -             -             unlesbar  keine   
   ◌  │  [ ] d-removed-media-srv   3.1           4.0.0 (neue…  entfernt  keine   
  [▤] │  [ ] e-stopped-media-srv   1.0           Fehler        gestoppt  keine   
-  ⚙  │  [ ] f-paused-media-srv    latest        n. v.         pausiert  keine   
+     │  [ ] f-paused-media-srv    latest        n. v.         pausiert  keine   
      │  [ ] g-pinned-media-srv    1.41.0, 16.…  ungeprüft     gepinnt   keine   
      │  [ ] h-down-media-srv      1.41.0, 16.…  ungeprüft     Ausfall   keine   
      │  [ ] i-failed-media-srv    1.41.0, 16.…  ungeprüft     Fehler    keine   
@@ -17,8 +17,8 @@
      │  [ ] l-new-media-srv       1.41.0, 16.…  ungeprüft     neu       keine   
      │  [ ] m-dirs-media-srv      1.41.0, 16.…  ungeprüft     Ordner    keine   
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                  ⠋ Lauf a-running-media-srv 0:42

@@ -19,7 +19,7 @@
         Webhooks          │                                                                                            ▐
         Backups           │  Dateien des ersten Commits (2)                                                            ▐
         Limits            │    demo/.env                                                                               ▐
-  ▸ ⚙ Einstellungen       │    demo/compose.yaml                                                                       ▐
+                          │    demo/compose.yaml                                                                       ▐
                           │                                                                                            ▐
                           │  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen       ▐
                           │    demo/data: bind-mount (Stack demo)                                                      ▐
@@ -33,8 +33,8 @@
                           │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▕
                           │      .env                                                                                  ▕
                           │      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der      ▕
-                          │      Engine system                                                                         ▕
-                          │                                                                                            ▕
+──────────────────────────│      Engine system                                                                         ▕
+    ⚙ Einstellungen       │                                                                                            ▕
   « Einklappen            │  Änderungen nach Ja                                                                        ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

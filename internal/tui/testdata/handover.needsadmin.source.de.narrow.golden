@@ -8,7 +8,7 @@
   ▦  │  Station       office                                                    
   ◌  │  Zustand       needs-admin                                               
  [▤] │  angelegt      10-30 07:00                                               
-  ⚙  │  läuft ab      10-31 07:00                                               
+     │  läuft ab      10-31 07:00                                               
      │                                                                          
      │  Wartet auf einen Administrator                                          
      │    Finde heraus, ob der Stack auf host-c läuft. Wenn nicht, starte ihn   
@@ -17,8 +17,8 @@
      │    selbst.                                                               
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

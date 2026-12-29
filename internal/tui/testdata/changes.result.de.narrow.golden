@@ -8,7 +8,7 @@
   ▦  │  demo-stack   erfolgreich                       ▐
   ◌  │> mail-relay   zurückgerollt   the container exi…▐
  [▤] │  shop         nicht begonnen  changed since it …▕
-  ⚙  │╭─ mail-relay ─────────────────── zurückgerollt ─╮
+     │╭─ mail-relay ─────────────────── zurückgerollt ─╮
      ││ /srv/stacks-example                            │
      ││ Commit 222222222222                            │
      ││ Lauf 20261031T100100Z-mail-relay               │
@@ -17,8 +17,8 @@
      │  Log des Laufs 20261031T100100Z-mail-relay       
      │  step   run mail-relay at 222222222222 (commit)  
      │  result rolled-back                              
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │[ mitlaufend ]  [ Suchen ]        Zeilen 1-2 von 2
 ─────┴──────────────────────────────────────────────────
       ⠋ 1 laufend  ● Committen 3 Änderungen: gescheitert

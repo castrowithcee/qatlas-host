@@ -12,8 +12,6 @@ import (
 )
 
 const (
-	textPageGeneral kittui.TextID = "page.general"
-
 	textKeyHost       kittui.TextID = "key.managehost"
 	textKeyPassphrase kittui.TextID = "key.passphrase"
 	textKeyContinue   kittui.TextID = "key.continue"
@@ -69,8 +67,8 @@ const (
 	textUpdated      kittui.TextID = "selfupdate.done"
 	textUpdateFailed kittui.TextID = "selfupdate.failed"
 
-	textGeneralCannotSave kittui.TextID = "general.cannotsave"
-	textGeneralSaveFailed kittui.TextID = "general.savefailed"
+	textSettingsCannotSave kittui.TextID = "settings.cannotsave"
+	textSettingsSaveFailed kittui.TextID = "settings.savefailed"
 
 	textCmdOpen       kittui.TextID = "cmd.open"
 	textCmdLocked     kittui.TextID = "cmd.locked"
@@ -87,8 +85,6 @@ const (
 )
 
 var texts = map[kittui.TextID]tuiparts.Pair{
-	textPageGeneral: {"General", "Allgemein"},
-
 	textKeyHost:       {"manage this host", "diesen Host verwalten"},
 	textKeyPassphrase: {"change passphrase", "Passphrase ändern"},
 	textKeyContinue:   {"continue", "weiter"},
@@ -163,8 +159,8 @@ var texts = map[kittui.TextID]tuiparts.Pair{
 	textUpdated:      {"Qatlas Host is updated. Quit and open it again to use the new release.", "Qatlas Host ist aktualisiert. Beende die Oberfläche und öffne sie neu, um das neue Release zu nutzen."},
 	textUpdateFailed: {"Qatlas Host was not updated: %s", "Qatlas Host wurde nicht aktualisiert: %s"},
 
-	textGeneralCannotSave: {"The settings cannot be saved here: this device has no place for them.", "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür."},
-	textGeneralSaveFailed: {"The settings could not be saved: %s", "Die Einstellungen konnten nicht gespeichert werden: %s"},
+	textSettingsCannotSave: {"The settings cannot be saved here: this device has no place for them.", "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür."},
+	textSettingsSaveFailed: {"The settings could not be saved: %s", "Die Einstellungen konnten nicht gespeichert werden: %s"},
 
 	textCmdOpen:       {"Open %s", "%s öffnen"},
 	textCmdLocked:     {"The control station is locked.", "Die Leitstelle ist gesperrt."},

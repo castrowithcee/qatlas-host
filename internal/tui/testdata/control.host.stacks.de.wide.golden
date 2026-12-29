@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
   ▸ ▤ Deployment          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
     ⌖[Leitstelle]         ││ Version                  v1.4.0                                                          │▐
-  ▸ ⚙ Einstellungen       ││ CPU                      12 %                                                            │▐
+                          ││ CPU                      12 %                                                            │▐
                           ││ Kerne                    4                                                               │▐
                           ││ Last 1/5/15 min          0.50 / 0.40 / 0.30                                              │▐
                           ││ Speicher                 2.0 GiB / 8.0 GiB  25 %                                         │▐
@@ -53,8 +53,8 @@
                           ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▐
                           │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
                           │╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────╮▕
-                          ││ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu       │▕
-                          ││ verwahren. Entferne diese Leitstelle nach dem Update auf jenem Host und lade sie dort    │▕
+──────────────────────────││ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu       │▕
+    ⚙ Einstellungen       ││ verwahren. Entferne diese Leitstelle nach dem Update auf jenem Host und lade sie dort    │▕
   « Einklappen            ││ neu ein.                                                                                 │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

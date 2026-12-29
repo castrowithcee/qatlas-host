@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Zeitplan        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                              ↯ Aktionen  ⍰ Hilfe 
-  ◎  │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, …
-  ▣  │      Backup: 01:00, so, noch nicht eingerichtet  
-  ◈  │      Deployment: 03:00, so, Dauer: 2h            
-  ◷  │      Updates des Hosts: 05:00, so, noch nicht ei…
+  ◉  │ Schließen                    ↯ Aktionen  ⍰ Hilfe 
+  ◎  │Einstellungen                                   × 
+  ▣  │ ⌕ Suchen…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ◷  │  Aussehen Allgemein(Zeitplan ●)Host-Kanäle +2›   
   ╔═ Zeitplan ändern ════════════════════════════ × ═╗  
   ║ ⚠ Den Zeitplan des Hosts ändern?                 ║ ▐
-  ║                                                  ║ ▐
- [║ Das Wartungsfenster folgt dem Platz des          ║━▐
+ [║                                                  ║ ▐
+  ║ Das Wartungsfenster folgt dem Platz des          ║ ▐
   ║ Deployments innerhalb von Sekunden.              ║ ▐
   ║ Anker: 01:00 -> 02:30                            ║ ▐
-  ║                                                  ║ ▐
-  ║                 > abbrechen <  [ ja, ausführen ] ║ ▐
-  ╚══════════════════════════════════════════════════╝─▕
-     │ Tage                                            ▕
-     │ sun                                             ▕
-     │─────────────────────────────────────────────────▕
-     │                                                  
-     │● 1 ungespeicherte Änderung                       
-  »  │                      [ Verwerfen ]  [ speichern ]
+  ║                                                  ║ ▕
+  ║                 > abbrechen <  [ ja, ausführen ] ║ ▕
+  ╚══════════════════════════════════════════════════╝ ▕
+     │ Tage                   sun                      ▕
+     │ daily oder Wochentage wie mon,thu. Gilt für     ▕
+     │ jeden Platz                                     ▕
+─────│                                                  
+  ⚙  │● 1 ungespeicherte Änderung                       
+  »  │                     [ Verwerfen ]  [ Speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

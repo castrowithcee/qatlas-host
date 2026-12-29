@@ -15,7 +15,7 @@
   ▸ ▦ Software            │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
   ▸ ◌ Netzwerk            │╭─ Firewall nach ufw übernehmen ───────────────────────────────────────────────────────────╮ 
   ▸ ▤ Deployment          ││ nftables inet filter input (both): jump demo-chain                                       │ 
-  ▸ ⚙ Einstellungen       ││   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum Ende lesen, etwa      │ 
+                          ││   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum Ende lesen, etwa      │ 
                           ││   einen Sprung in eine andere Kette oder eine Bedingung, die es nicht kennt              │ 
                           ││ nftables inet filter input (both): tcp dport 22 accept                                   │ 
                           ││   -> ufw allow 22/tcp                                                                    │ 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

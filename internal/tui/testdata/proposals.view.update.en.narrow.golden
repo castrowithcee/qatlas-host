@@ -8,7 +8,7 @@
   ▦  │  from       ana (1001)                                                  ▐
   ◌  │  submitted  10-30 18:00                                                 ▐
  [▤] │  expires    11-13 18:00                                                 ▐
-  ⚙  │  state      open                                                        ▐
+     │  state      open                                                        ▐
      │                                                                         ▐
      │  Proposed                                                               ▐
      │    stack: demo-stack                                                    ▐
@@ -17,8 +17,8 @@
      │                                                                         ▐
      │  Effect if applied now                                                  ▕
      │    !! This version is above the ceiling of the stack. The update rules  ▕
-     │    would not take it on their own.                                      ▕
-     │    !! Qatlas Host does not detect changes in how the app is built or    ▕
+─────│    would not take it on their own.                                      ▕
+  ⚙  │    !! Qatlas Host does not detect changes in how the app is built or    ▕
   »  │    configured, such as new settings, renamed volumes or a changed       ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ◌  │> ● /srv/example/blog/                            
  [▤] │  ● /srv/example/wiki/                            
-  ⚙  │absolute path. It is only inspected, nothing      
+     │absolute path. It is only inspected, nothing      
      │changes before the questions                      
      │Stacks                                            
      │ start                                         ▾  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │      legacy-blog-web-1  ok          example.invalid/b…  5d1h    0        
   ◌  │  ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)  
  [▤] │      wiki-app-1         restarting  example.invalid/w…  -       14       
-  ⚙  │  ▾ ■ own stack demo-stack (2)                                            
+     │  ▾ ■ own stack demo-stack (2)                                            
      │      demo-stack-app-1   ok          example.invalid/a…  3h2m    0        
      │      demo-stack-db-1    unhealthy   example.invalid/d…  1m      2        
      │  ▾ ■ single containers (1)                                               
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -9,7 +9,7 @@
   ◌  │  ─────────────────────────────────────────────────────────────────────── 
   ▤  │> secure-base       shipped         Base   Secure base host: hardened SS… 
  [⌖] │  web-host-traefik  shipped         Role   Web host with Docker and Trae… 
-  ⚙  │  web-host-caddy    shipped         Role   Web host with Docker and Cadd… 
+     │  web-host-caddy    shipped         Role   Web host with Docker and Cadd… 
      │  test-server       shipped         Role   Test server: runs the tests o… 
      │  roles/web.yaml    Git repository  -                                     
      │  roles/draft.yaml  Git repository  -      Cannot be sent: it holds a pa… 
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

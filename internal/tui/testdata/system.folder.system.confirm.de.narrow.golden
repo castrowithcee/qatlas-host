@@ -8,7 +8,7 @@
   ▦  ││ ║   anderen nichts.                                            ║       │
   ◌  ││ ║                                                              ║       │
   ▤  ││ ║ Das ist ein Systempfad: Falsche Besitzer oder Rechte können  ║ den … │
-  ⚙  │╰─║ hier Dienste stoppen und Anmeldungen auf diesem Host         ║───────╯
+     │╰─║ hier Dienste stoppen und Anmeldungen auf diesem Host         ║───────╯
      │  ║ blockieren. Läuft mit sudo, steht im Journal und lässt sich  ║        
      │  ║ rückgängig machen.                                           ║        
      │  ║ $ chown -- cleo:media /etc/demo                              ║        
@@ -17,8 +17,8 @@
      │  ║                                                              ║        
      │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 13:00                                                
   ◌  │  Zustand      offen                                                      
  [▤] │                                                                          
-  ⚙  │  Vorgeschlagen                                                           
+     │  Vorgeschlagen                                                           
      │    Kein weiterer Inhalt: Der Vorschlag bittet darum, das eigene          
      │    Wartungsfenster dieser Engine zu entfernen.                           
      │                                                                          
@@ -17,8 +17,8 @@
      │    wird entfernt. Ihre Wartungsläufe folgen dann dem Fenster des Hosts,  
      │    oder dem Standardfenster, solange der Host keines hat. Das Fenster    
      │    des Hosts bleibt unberührt.                                           
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

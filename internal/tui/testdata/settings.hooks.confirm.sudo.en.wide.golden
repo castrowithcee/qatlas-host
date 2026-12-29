@@ -15,10 +15,10 @@
         Proposals        ▐│ ║   --confirm --yes --output json                              ║                            
         Credentials      ▐│ ║                                                              ║                            
         Maintenance wind…▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
-        Notifications    ▐│ ╚══════════════════════════════════════════════════════════════╝                            
-       [Webhooks]        ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Notifications    ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+       [Webhooks]        ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

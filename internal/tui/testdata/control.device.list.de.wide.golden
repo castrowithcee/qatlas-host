@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │  offen: web.example.org, new.example.org                                                    
     ⌖[Leitstelle]         │  Nächster Schritt: Ein Admin des Hosts vergleicht den Schlüssel und übernimmt den Vorschlag 
-  ▸ ⚙ Einstellungen       │  dort unter Übersicht > Vorschläge.                                                         
+                          │  dort unter Übersicht > Vorschläge.                                                         
                           │                                                                                             
                           │  nur mit einem Token: db.example.org:2222                                                   
                           │  Der Host hat dieser Leitstelle die Rolle lesen gegeben, die nichts vorschlagen darf.       
@@ -43,8 +43,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

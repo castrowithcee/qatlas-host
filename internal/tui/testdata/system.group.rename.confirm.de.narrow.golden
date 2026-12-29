@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Die Gruppe media in studio umbenennen.                     ║        
   ◌  │  ║                                                              ║        
   ▤  │> ║ Konfigurationen wie sudoers sprechen eine Gruppe über ihren  ║        
-  ⚙  │  ║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║        
+     │  ║ Namen an und behalten den alten. Sie wirken nicht mehr, bis  ║        
      │  ║ sie ebenfalls geändert sind. Läuft mit sudo, steht im        ║        
      │  ║ Journal und lässt sich rückgängig machen.                    ║        
      │  ║ $ groupmod -n studio media                                   ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │      qhost        998    ada                                             
      │      docker       999    ada                                             
-     │      nogroup      65534  nobody                                          
-     │                                                                          
+─────│      nogroup      65534  nobody                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

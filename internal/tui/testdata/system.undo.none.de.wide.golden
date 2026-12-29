@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ its home and mail spool.                                     ║                            
   ▸ ◌ Netzwerk            │ ║                                                              ║                            
   ▸ ▤ Deployment          │ ║ Diese Änderung lässt sich nicht rückgängig machen, etwa ein  ║                            
-  ▸ ⚙ Einstellungen       │ ║ gelöschtes Home oder ein Rückgängigmachen selbst.            ║                            
+                          │ ║ gelöschtes Home oder ein Rückgängigmachen selbst.            ║                            
                           │ ║                                                              ║                            
                           │ ║                                                > schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │╭─ 20261101T170000.000000Z-d4e5f6 ──────────────────────────────────────────────────────────╮
-                          ││ Diese Änderung lässt sich nicht rückgängig machen, etwa ein gelöschtes Home oder ein      │
-                          ││ Rückgängigmachen selbst.                                                                  │
+──────────────────────────││ Diese Änderung lässt sich nicht rückgängig machen, etwa ein gelöschtes Home oder ein      │
+    ⚙ Einstellungen       ││ Rückgängigmachen selbst.                                                                  │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

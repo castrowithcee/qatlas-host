@@ -1,16 +1,16 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
-  ▸ ▣ Sicherheit         ▐││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
-  ▸ ◈ Backups            ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-  ▸ ◷ Überwachung        ▐│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
-  ▸ ▦ Software           ▕││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
-  ▸ ◌ Netzwerk           ▕││   Quelle example/app                                                                     │▕
-  ▾ ▤ Deployment         ▕││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-        Stacks           ▕││     Adds a dark theme.                                                                   │▕
-         [Übersicht]     ▕││                                                                                          │▕
-          Update-Regeln  ▕││     - faster start                                                                       │▕
+  ▸ ◎ Host               ▕│ Log  ⇩ update  zurück auf Stand davor  Einstellungen entfernen  Zurück  ↯ Aktionen  ⍰ Hilfe 
+  ▸ ▣ Sicherheit         ▐│╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▕
+  ▸ ◈ Backups            ▐││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▕
+  ▸ ◷ Überwachung        ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+  ▸ ▦ Software           ▕│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◌ Netzwerk           ▕││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
+  ▾ ▤ Deployment         ▕││   Quelle example/app                                                                     │▕
+        Stacks           ▕││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+         [Übersicht]     ▕││     Adds a dark theme.                                                                   │▕
+──────────────────────────││                                                                                          │▕
+    ⚙ Einstellungen       ││     - faster start                                                                       │▕
   « Einklappen            ││     - fixes the upload limit                                                             │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

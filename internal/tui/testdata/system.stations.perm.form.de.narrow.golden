@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │Fingerabdruck des Station-Schlüssels                                      
   ▤  │ _                                                                        
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Lies ihn auf der Leitstelle selbst ab: station_key in der Ausgabe von     
      │'qhost control allowed'. Nimm ihn nicht von diesem Host, dessen           
      │hinterlegter Schlüssel getauscht sein könnte.                             
@@ -17,8 +17,8 @@
      │───────────────────────────────────────────────────────────────────────── 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

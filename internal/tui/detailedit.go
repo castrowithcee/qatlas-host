@@ -301,10 +301,6 @@ func (m *Model) formView(width, height int) string {
 	if f.kind == formKey {
 		head = append(head, append(m.keyLines(width), "")...)
 	}
-	if f.kind == formSchedule {
-		f.form.SetFocused(m.focus() == kittui.ZoneForm)
-		head = append(head, append(m.scheduleLines(width), "")...)
-	}
 	if f.kind == formHookListen {
 		f.form.SetFocused(m.focus() == kittui.ZoneForm)
 		head = append(head, append(m.hookLines(width), "")...)

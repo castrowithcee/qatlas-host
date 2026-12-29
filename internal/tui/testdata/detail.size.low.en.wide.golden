@@ -12,13 +12,13 @@
          [Overview]      ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
           Update rules   ▐│╭─ Size ───────────────────────────────────────────────────────────────────────────────────╮▐
           Backup         ▐││ Data (data/): 12.0 MiB                                                                   │▐
-          Compose        ▐││ Volume db: at least 2.0 GiB                                                              │▐
-          Check          ▐││ Images (1): 180.0 MiB, layers that images share count once per image                     │▐
+          Compose        ▕││ Volume db: at least 2.0 GiB                                                              │▐
+          Check          ▕││ Images (1): 180.0 MiB, layers that images share count once per image                     │▐
         Changes          ▕││ Last backup: 1.0 GiB                                                                     │▐
         Runs             ▕││ Next backup expected: 1.0 GiB (last backup)                                              │▕
         Containers       ▕││ Free where backups are kept: 3.0 MiB                                                     │▕
-        Proposals        ▕││ Measured 10-30 14:30                                                                     │▕
-        Credentials      ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────││ Measured 10-30 14:30                                                                     │▕
+    ⚙ Settings            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
   « Collapse              │╭─ Last runs ──────────────────────────────────────────────────────────────────────────────╮▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Host                                         
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
-  ◎  │ Keep minutes                                                            ▕
-  ▣  │ 7d                                                                      ▕
-  ◈  │─────────────────────────────────────────────────────────────────────────▕
-  ◷  │ Keep hours                                                              ▕
-  ▦  │ 365d                                                                    ▕
-  ◌  │─────────────────────────────────────────────────────────────────────────▕
-  ▤  │Container metrics                                                        ▕
- [⚙] │ Keep container metrics (system)                                         ▕
-     │ 90d_                                                                    ▐
-     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │ hourly values of CPU, memory and processes per container, 7d to 1825d,  ▐
-     │ such as 90d. Minute values always stay 48 hours                         ▐
-     │ Keep container metrics (rootless:alice)                                 ▐
-     │ 30d                                                                     ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-     │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Users                                            
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+ [║ ──────────────────────────────────────────────────────────────────────── ║S 
+  ║   Appearance       │ Changes here take effect once you save them.        ║─ 
+  ║   General          │                                                     ║  
+  ║ > Host             │  Keep container metrics > 90d_                     ▕║  
+  ║   Schedule         │  (system)               >                          ▕║  
+  ║   Host channels    │  hourly values of CPU, memory and processes per    ▕║  
+  ║   Storage          │  container, 7d to 1825d, such as 90d. Minute values▕║  
+  ║   Areas            │  always stay 48 hours                              ▕║  
+  ║                    │                                                    ▕║  
+  ║                    │  Keep container metrics   30d                      ▕║  
+  ║                    │  (rootless:alice)                                  ▕║  
+  ║                    │  hourly values of CPU, memory and processes per    ▐║─╮
+  ║                    │  container, 7d to 1825d, such as 90d. Minute values▐║ │
+  ║                    │  always stay 48 hours                              ▐║ │
+  ║                    │                                                    ▐║ │
+  ║                                                                          ║ │
+──║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ esc close                                                                ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                              ⠋ Run web-shop 0:42

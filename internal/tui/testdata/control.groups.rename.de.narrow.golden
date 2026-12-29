@@ -9,7 +9,7 @@
   ◌  │Neuer Name                                        
   ▤  │ Customers_                                       
  [⌖] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ⚙  │1 bis 40 Zeichen, keine nicht druckbaren Zeichen. 
+     │1 bis 40 Zeichen, keine nicht druckbaren Zeichen. 
      │                                                  
      │                                                  
      │                                                  
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

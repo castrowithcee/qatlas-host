@@ -8,7 +8,7 @@
 >[▦] │╰────────────────────────────────────────────────────────────────────────╯
   ◌  │  DOMAIN              ZIEL               ZERTIFIKAT         STAND         
   ▤  │  ─────────────────────────────────────────────────────────────────────── 
-  ⚙  │  app.example.org     Dienst web von S…  vom Proxy erzeugt                
+     │  app.example.org     Dienst web von S…  vom Proxy erzeugt                
      │  blog.example.org    Dienst web von S…  Let's Encrypt      ersetzt       
      │  blog.example.org    Labels von blog/…                     aktiv         
      │  files.example.org   Labels von files…                     nicht prüfbar 
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │  Routen aus Labels stammen von den Stacks und Containern selbst, und     
-     │  Qatlas Host lässt sie in Ruhe.                                          
-     │                                                                          
+─────│  Qatlas Host lässt sie in Ruhe.                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

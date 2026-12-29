@@ -8,7 +8,7 @@
   ▦  ││     installiert nichts.                                                │
   ◌  ││     [ Liste auffrischen (l) ]                                          │
   ▤  │╰────────────────────────────────────────────────────────────────────────╯
-  ⚙  │  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades. 
+     │  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades. 
      │                                                                          
      │                                                                          
      │                                                                          
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

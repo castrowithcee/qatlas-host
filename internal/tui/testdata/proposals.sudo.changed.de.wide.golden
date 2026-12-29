@@ -19,7 +19,7 @@
         Webhooks          │ ║ angewendet.                                                  ║chts.                       
         Backups           │ ║                                                              ║                            
         Limits            │ ║ Gib den Vorschlag erneut frei, um ihn im aktuellen Stand zu  ║                            
-  ▸ ⚙ Einstellungen       │ ║ prüfen.                                                      ║                            
+                          │ ║ prüfen.                                                      ║                            
                           │ ║                                                              ║                            
                           │ ║                                                > schließen < ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

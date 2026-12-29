@@ -15,7 +15,7 @@
   ▸ ▦ Software            │  Passwort und deinem SSH-Schlüssel. Lässt du das Passwort leer, erzeugt Qatlas Host ein     
   ▸ ◌ Netzwerk            │  zufälliges und zeigt es einmal an.                                                         
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │  Danach meldest du dich in einer neuen Sitzung mit deinem Schlüssel als dieser Benutzer an, 
+                          │  Danach meldest du dich in einer neuen Sitzung mit deinem Schlüssel als dieser Benutzer an, 
                           │  um es zu testen.                                                                           
                           │                                                                                             
                           │  Oder drücke p und füge eine Einrichtungsdatei ein: Qatlas Host prüft sie, zeigt, was sie   
@@ -25,8 +25,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

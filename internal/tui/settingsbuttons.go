@@ -6,7 +6,7 @@ import (
 )
 
 // settingsButtons are the actions of the shown Settings page that work now, most important first, as
-// settingsAction runs them; the choice of the instance comes last. The General page has none.
+// settingsAction runs them; the choice of the instance comes last.
 func (m *Model) settingsButtons() []kittui.Hint {
 	var out []kittui.Hint
 	// The keys that change an instance wait until one is chosen.
@@ -16,12 +16,10 @@ func (m *Model) settingsButtons() []kittui.Hint {
 		out = m.credsButtons(ready)
 	case pageWindow:
 		out = m.windowButtons(ready)
-	case pageNotify, pageHostNotify:
-		out = append(append(m.notifyButtons(ready), m.followHints()...), m.vaultHints()...)
+	case pageNotify:
+		out = append(m.notifyButtons(ready), m.followHints()...)
 	case pageHooks:
 		out = m.hooksButtons()
-	case pageStorage:
-		out = m.storageHints()
 	case pageProfiles:
 		out = m.profileHints()
 	case pageLimits:

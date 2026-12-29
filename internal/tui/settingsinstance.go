@@ -54,9 +54,9 @@ func (m *Model) instanceChosen() bool {
 // settingsCtx is the context of a call of the page: it names the instance when there are several.
 func (m *Model) settingsCtx() context.Context { return m.engineCtx(m.settingsTarget()) }
 
-// settingsTarget is the engine the calls of the page go to: the host for the page of its channels.
+// settingsTarget is the engine the calls of the page go to: the host for the settings over it.
 func (m *Model) settingsTarget() string {
-	if m.set.page == pageHostNotify {
+	if m.set.pane.open {
 		return engineHost
 	}
 	return m.settingsEngine()
@@ -88,7 +88,7 @@ func (m *Model) nextInstance() tea.Cmd {
 	}
 	s.creds, s.notify = part{}, part{}
 	m.setCredentials(nil)
-	m.setChannels(nil)
+	m.setChannels(&s.notifyList, nil)
 	return m.loadPage(true)
 }
 
@@ -107,7 +107,7 @@ func (m *Model) instanceLines(width int) []string {
 
 // instanceHints is the key that chooses the instance, only where there is a choice.
 func (m *Model) instanceHints() []kittui.Hint {
-	if m.instances() == nil || m.set.page == pageHostNotify {
+	if m.instances() == nil {
 		return nil
 	}
 	return []kittui.Hint{{Action: actInstance, Label: textKeyInstance, Priority: 3}}

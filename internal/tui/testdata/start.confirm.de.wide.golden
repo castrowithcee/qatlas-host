@@ -9,12 +9,12 @@
   ▸ ◌ Netzwerk           ▐│ ║ Startet die Container des Stacks, hebt die Markierung        ║back  1 Fehler              
   ▾ ▤ Deployment         ▐│ ║ „gestoppt“ auf und prüft den Stack. Fehlende Container       ║t     keine                 
        [Stacks]          ▐│ ║ werden aus dem letzten Rollout angelegt, ohne Update und     ║nnt   2 Warnungen           
-        Änderungen       ▐│ ║ ohne Backup. Ein nie ausgerollter Stack braucht ein deploy.  ║                            
-        Läufe            ▐│ ║                                                              ║                            
+        Änderungen       ▕│ ║ ohne Backup. Ein nie ausgerollter Stack braucht ein deploy.  ║                            
+        Läufe            ▕│ ║                                                              ║                            
         Container        ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
         Vorschläge       ▕│ ╚══════════════════════════════════════════════════════════════╝                            
-        Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

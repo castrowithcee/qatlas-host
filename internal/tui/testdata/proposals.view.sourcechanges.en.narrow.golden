@@ -8,7 +8,7 @@
   ▦  │  from       ana (1001)                                                  ▐
   ◌  │  submitted  10-30 18:00                                                 ▐
  [▤] │  expires    11-13 18:00                                                 ▐
-  ⚙  │  state      open                                                        ▐
+     │  state      open                                                        ▐
      │                                                                         ▐
      │  Proposed                                                               ▐
      │    folder: /srv/stacks-example                                          ▕
@@ -17,8 +17,8 @@
      │      demo-stack/.env                                                    ▕
      │      demo-stack/compose.yaml                                            ▕
      │                                                                         ▕
-     │  Effect if applied now                                                  ▕
-     │    affected stacks: demo-stack                                          ▕
+─────│  Effect if applied now                                                  ▕
+  ⚙  │    affected stacks: demo-stack                                          ▕
   »  │    After the commit, a run deploys the affected stacks again with these ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                               ⠋ Run web-shop 0:42  ● uncommitted

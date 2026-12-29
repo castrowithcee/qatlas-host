@@ -8,7 +8,7 @@
   ▦  │    folder: /srv/demo-foreign                                             
   ◌  │                                                                          
  [▤] │  Foreign project                                                         
-  ⚙  │    project: legacy-blog                                                  
+     │    project: legacy-blog                                                  
      │    compose files (labels): /srv/demo-foreign/compose.yaml                
      │    env files (labels): /srv/elsewhere/blog.env                           
      │    reason: /srv/elsewhere/blog.env lies outside the working directory    
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

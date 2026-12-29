@@ -8,7 +8,7 @@
   ▦  ││ ║                                                              ║       │
   ◌  │╰─║ Die Paketverwaltung fragt die Paketquellen über das          ║───────╯
   ▤  │  ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║grades. 
-  ⚙  │  ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║        
+     │  ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║        
      │  ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║        
      │  ║ Minuten darauf.                                              ║        
      │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║─────── 
@@ -17,8 +17,8 @@
      │  ║                              > abbrechen <  [!ja, mit sudo ] ║e vert… 
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

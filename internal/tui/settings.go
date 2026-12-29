@@ -21,8 +21,7 @@ type settingsState struct {
 	// busy is set while a write is under way; the interface takes no key but quit then. addStopped is the answer of the
 	// last folder form, see keepStopped.
 	busy, addStopped bool
-	// instant is what a change of General, which takes effect at once, leaves behind.
-	instant instantState
+	pane             settingsPane
 	// work is what the write under way does, for the line of the form.
 	work workState
 	form *settingsForm
@@ -49,14 +48,13 @@ type settingsState struct {
 	// window is the read of the window page: one entry per deploy service in windows.
 	window  part
 	windows []windowRead
-	// schedPart is the read of the schedule page, sched what it answered.
-	schedPart part
+	// sched is the schedule read last, schedRead whether there was a read.
 	sched     ScheduleInfo
+	schedRead bool
 
+	// notify is the read of the channels of the instance, notifyList their list.
 	notify     part
-	notifyList *kittui.List
-	notifyData map[kittui.ItemID]control.NotifyChannelInfo
-	notifyRead []control.NotifyChannelInfo
+	notifyList channelList
 	// follow is whether the instance follows the host, known once the page read it.
 	follow      control.NotifyFollowInfo
 	followKnown bool
@@ -69,8 +67,8 @@ type settingsState struct {
 	backups    part
 	backupInfo HostBackupInfo
 
-	// storage is the read of the Storage page, stores what the services answered and storeList their stores.
-	storage   part
+	// storage is the read of the section Storage, stores what the services answered and storeList their stores.
+	storage   paneRead
 	stores    storageList
 	storeList *kittui.List
 
@@ -82,9 +80,12 @@ type settingsState struct {
 	limits    part
 	limitList limitsList
 
-	// vault is the read of the vault of the host service for the Host channels page, vaultInfo what it answered.
-	vault     part
-	vaultInfo control.VaultStatusResult
+	// host is the read of the channels of the host, hostChannels their list, vault the read of the vault of the host service
+	// and vaultInfo what it answered.
+	host         paneRead
+	hostChannels channelList
+	vault        paneRead
+	vaultInfo    control.VaultStatusResult
 }
 
 // settingsLoadMsg carries the answer of a read of one page.
@@ -95,8 +96,6 @@ type settingsLoadMsg struct {
 	engine string
 	res    any
 	err    error
-	// vault says the answer is the status of the vault, which the Host channels page reads beside its channels.
-	vault bool
 }
 
 // settingOp tells which write an answer belongs to.
@@ -159,7 +158,7 @@ type settingMsg struct {
 }
 
 func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, error) {
-	s := &settingsState{page: pageGeneral}
+	s := &settingsState{page: pageProfiles}
 	var err error
 	s.credList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textCredsEmpty}, keys.Page(onCreds), text)
@@ -167,14 +166,13 @@ func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, e
 		return nil, err
 	}
 	s.credList.SetFocused(true)
-	s.notifyList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
-		{Title: textColEvents, Optional: true}, {Title: textColReport, Optional: true}, {Title: textColTarget, Flex: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys.Page(onNotify), text)
-	if err != nil {
+	if s.notifyList.List, err = newChannelList(kittui.SearchByKey, keys.Page(onNotify), text); err != nil {
 		return nil, err
 	}
-	s.notifyList.SetFocused(true)
-	if s.storeList, err = newStorageList(keys.Page(onStorage), text); err != nil {
+	if s.hostChannels.List, err = newChannelList(kittui.SearchNone, keys.Page(onSettings), text); err != nil {
+		return nil, err
+	}
+	if s.storeList, err = newStorageList(keys.Page(onSettings), text); err != nil {
 		return nil, err
 	}
 	return s, nil
@@ -185,20 +183,10 @@ func (s *settingsState) activeList() *kittui.List {
 	switch s.page {
 	case pageCreds:
 		return s.credList
-	case pageNotify, pageHostNotify:
-		return s.notifyList
-	case pageStorage:
-		return s.storeList
+	case pageNotify:
+		return s.notifyList.List
 	}
 	return nil
-}
-
-// showPage fills the page shown: General and Host are their forms, the others read what they show.
-func (m *Model) showPage(force bool) tea.Cmd {
-	if m.set.page == pageGeneral || m.set.page == pageHost {
-		return m.openOwnPage()
-	}
-	return m.loadPage(force)
 }
 
 // selectTab shows the page of an entry of the sidebar and gives the focus to the sidebar. Unsaved changes of the open
@@ -213,15 +201,29 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 		if page == m.set.page {
 			return nil
 		}
-		m.swapChannels(page)
 		m.set.page, m.set.form = page, nil
-		return m.showPage(true)
+		return m.loadPage(true)
 	})
 }
 
-// loadPage reads what the page shows. The folder page shows the status the refresh reads.
+// reread reads the channels of the settings or else the page again after a write.
+func (m *Model) reread() tea.Cmd {
+	if m.set.pane.open {
+		return m.readHostChannels(true)
+	}
+	return m.loadPage(true)
+}
+
+// loadPage reads what the page shows, a page that is not on screen once it is opened. The folder page shows the status the
+// refresh reads.
 func (m *Model) loadPage(force bool) tea.Cmd {
 	s := m.set
+	if m.area != areaSettings {
+		if p := s.pagePart(s.page); p != nil && force {
+			*p = part{}
+		}
+		return nil
+	}
 	if perInstance(s.page) && !m.instanceChosen() {
 		return nil
 	}
@@ -242,22 +244,16 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 	switch page {
 	case pageCreds:
 		return read(&s.creds, func() (any, error) { return b.Credentials(ctx) })
-	case pageSchedule:
-		return read(&s.schedPart, func() (any, error) { return readSchedule(m.ctx, b), nil })
 	case pageWindow:
 		engines := m.windowEngines()
 		return read(&s.window, func() (any, error) { return readWindows(m.ctx, b, engines), nil })
-	case pageNotify, pageHostNotify:
-		channels := read(&s.notify, func() (any, error) { return readNotifyPage(ctx, b, page == pageNotify) })
-		if page == pageHostNotify {
-			return tea.Batch(channels, m.readVault(force))
-		}
-		return channels
+	case pageNotify:
+		return read(&s.notify, func() (any, error) { return readNotifyPage(ctx, b) })
 	case pageHooks:
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
 	case pageBackups:
 		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
-	case pageStorage, pageProfiles, pageLimits:
+	case pageProfiles, pageLimits:
 		return read(s.pagePart(page), m.pageReader(page))
 	}
 	return nil
@@ -287,19 +283,14 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		m.setCredentials(res.Credentials)
 	case windowList:
 		s.windows = res
-	case ScheduleInfo:
-		s.sched = res
-		m.refreshPageForm(formSchedule)
 	case notifyPage:
-		m.setChannels(res.list.Channels)
+		m.setChannels(&s.notifyList, res.list.Channels)
 		s.follow, s.followKnown = res.follow, res.known
 	case HookServiceInfo:
 		s.hookInfo = res
 		m.refreshPageForm(formHookListen)
 	case HostBackupInfo:
 		s.backupInfo = res
-	case storageList:
-		m.setStores(res)
 	case profilePage:
 		s.profilePage = res
 	case limitsList:
@@ -324,8 +315,6 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.openForm(m.credentialForm()), true
 	case id == actRemove && s.page == pageCreds:
 		return m.askCredentialDelete(), true
-	case id == actEdit && s.page == pageSchedule:
-		return m.focusPageForm(formSchedule), true
 	case id == actAdd && s.page == pageWindow:
 		return m.openOwnWindowForm(m.windowTarget()), true
 	case id == actRemove && s.page == pageWindow:
@@ -350,6 +339,9 @@ func (m *Model) writeCall(op settingOp, name string, fn func(b Backend) (any, er
 // toast; a success closes the form and says what was done.
 func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	s := m.set
+	if s.pane.open && msg.gen <= s.pane.gen {
+		return onPage(m, func() tea.Cmd { return m.applySetting(msg) })
+	}
 	if msg.gen != s.gen || !s.busy {
 		return nil
 	}
@@ -478,13 +470,9 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		s.window = part{}
 		done(t.Lookup(textDoneWindow))
 		cmds = append(cmds, m.loadPage(true), m.reloadNow())
-	case scheduleDone:
-		s.window, s.schedPart = part{}, part{}
-		done(t.Lookup(textDoneWindow))
-		cmds = append(cmds, m.loadPage(true), m.reloadNow())
 	case control.NotifyChannelInfo:
 		done(t.Lookup(textDoneAdded, res.Name))
-		cmds = append(cmds, m.loadPage(true))
+		cmds = append(cmds, m.reread())
 	case control.NotifyTestResult:
 		done(t.Lookup(textDoneTested, res.Name))
 	case HookSetupResult:
@@ -495,9 +483,6 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.hookAdded(res, msg.name))
 	case settingDone:
 		cmds = append(cmds, res.finish(m, done))
-	case hookRemoved:
-		done(t.Lookup(textDoneHookRemoved, res.id))
-		cmds = append(cmds, m.readHooks())
 	case control.SecretResult:
 		text := t.Lookup(textDoneSecretSet, res.Key, res.Stack)
 		switch {
@@ -539,7 +524,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		case opNotifyRemove:
 			done(t.Lookup(textDoneRemoved, msg.name))
 		}
-		cmds = append(cmds, m.loadPage(true))
+		cmds = append(cmds, m.reread())
 	}
 	return tea.Batch(append(cmds, m.proposalDecided(decided))...)
 }
@@ -558,7 +543,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 			return nil
 		}
 	}
-	if s.form != nil && !s.form.ownSettings() {
+	if s.form != nil {
 		if p, ok := m.keyProblem(s.form, msg); ok {
 			s.form.problems(p)
 			return nil
@@ -678,7 +663,7 @@ func (m *Model) askNotifyTest() tea.Cmd {
 func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.set
 	if s.form != nil && m.formFocused() {
-		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: s.form.leaveLabel()})
+		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
 	}
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	var own []kittui.Hint
@@ -686,28 +671,21 @@ func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	case pageCreds:
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
-	case pageSchedule:
-		own = append(own, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3})
 	case pageWindow:
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
-	case pageNotify, pageHostNotify:
+	case pageNotify:
 		own = append(own, m.instanceHints()...)
 		own = append(own, m.followHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3},
 			kittui.Hint{Action: actTest, Label: textKeyTest, Priority: 3},
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
-		own = append(own, m.vaultHints()...)
 	case pageHooks:
 		own = append(own, m.hookHints()...)
 	case pageBackups:
 		own = append(own, m.hostBackupHints()...)
-	case pageStorage:
-		own = append(own, m.storageFooter()...)
 	case pageLimits:
 		own = append(own, m.limitsFooter()...)
-	case pageAreas:
-		own = append(own, m.areaHints()...)
 	case pageProfiles:
 		own = append(own, m.profileHints()...)
 	}
@@ -723,7 +701,7 @@ func (m *Model) settingsView(width, height int) string {
 	list := s.activeList()
 	return m.cardsOver(list, m.settingsCards(), width, height, func(height int) string {
 		if list != nil {
-			head := append(append(m.instanceLines(width), m.followLines(width)...), m.vaultLines(width)...)
+			head := append(m.instanceLines(width), m.followLines(width)...)
 			height -= len(head)
 			if perInstance(s.page) && !m.instanceChosen() {
 				return strings.Join(head[:min(len(head), height+len(head))], "\n")
@@ -745,12 +723,8 @@ func (m *Model) settingsView(width, height int) string {
 
 // settingsTyped gives a key to the list of the page that has the text focus.
 func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
-	if cmd, ok := m.vaultKey(msg); ok {
-		return cmd, true
-	}
 	if l := m.set.activeList(); l != nil && m.set.form == nil {
-		open, handled := l.Update(msg)
-		m.openStore(open)
+		_, handled := l.Update(msg)
 		return nil, handled
 	}
 	return nil, false

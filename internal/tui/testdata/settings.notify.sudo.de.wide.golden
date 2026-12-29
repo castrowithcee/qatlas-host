@@ -19,7 +19,7 @@
         Webhooks          │ ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║                            
         Backups           │ ║ wieder.                                                      ║                            
         Limits            │ ║ $ sudo qhost notify add --type webhook --events succeeded    ║                            
-  ▸ ⚙ Einstellungen       │ ║   --output json -- deploy-hook                               ║                            
+                          │ ║   --output json -- deploy-hook                               ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

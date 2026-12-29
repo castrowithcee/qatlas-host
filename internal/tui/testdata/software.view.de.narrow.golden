@@ -8,7 +8,7 @@
  [▦] ││ geführt. Entfernen stoppt den Stack, seine Volumes und Daten bleiben. │ 
   ◌  ││                                                                       │ 
   ▤  ││ Dateien: /srv/qhost/stacks/test-stack/compose.yaml,                   │ 
-  ⚙  ││ /srv/qhost/stacks/test-stack/.env                                     │ 
+     ││ /srv/qhost/stacks/test-stack/.env                                     │ 
      ││                                                                       │ 
      ││ Einstellungen                                                         │ 
      ││ Image (image): registry.example/demo:1 (Standard)                     │ 
@@ -17,8 +17,8 @@
      │╰───────────────────────────────────────────────────────────────────────╯ 
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││     the limit: 256 stacks in total, 10 new     │
   ◌  ││     stacks at once.                            │
  [▤] │╰────────────────────────────────────────────────╯
-  ⚙  │  New stacks held back in /home/alice/stacks-exam…
+     │  New stacks held back in /home/alice/stacks-exam…
      │  Let them start once, raise the limit or leave   
      │  them as they are. The other stacks run as       
      │  before.                                         
@@ -19,8 +19,8 @@
      │> [ ] new-001  apps/new-001  cannot start: not r…▐
      │  [ ] new-002  apps/new-002  cannot start: uncom…▐
      │  [ ] new-003  apps/new-003  cannot start: name …▐
-     │  [ ] new-004  apps/new-004  starts              ▕
-     │  [ ] new-005  apps/new-005  starts              ▕
+─────│  [ ] new-004  apps/new-004  starts              ▕
+  ⚙  │  [ ] new-005  apps/new-005  starts              ▕
   »  │  [ ] new-006  apps/new-006  starts              ▕
 ─────┴──────────────────────────────────────────────────
                                                         

@@ -10,7 +10,7 @@
   ▸ ▦ Software            │  Warnung        ⚠ CPU-Last bei 1.7x (Grenze 1.5x), seit 03-04 11:30                         
   ▸ ◌ Netzwerk            │  Überwachung ───────────────────────────────────────────────────────────────────────────────
   ▸ ▤ Deployment          │╭─ CPU ───────────────────────╮ ╭─ Last ─────────────────────╮ ╭─ Arbeitsspeicher ──────────╮
-  ▸ ⚙ Einstellungen       ││            42 %             │ │            1.00            │ │            25 %            │
+                          ││            42 %             │ │            1.00            │ │            25 %            │
                           ││                             │ │          4 Kerne           │ │        2.0/8.0 GiB         │
                           │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
                           │╭─ Swap ─────────────────────────────────────╮ ╭─ /srv/example ─────────────────────────────╮
@@ -33,8 +33,8 @@
                           │  Letzte Läufe                                                                               
                           │  web-shop       10-30 15:00  läuft                                                          
                           │  demo-stack     10-30 14:02  erfolgreich                                                    
-                          │  web-shop       10-30 12:00  zurückgerollt                                                  
-                          │  photo-album    10-29 03:10  Rollback fehlgeschlagen                                        
+──────────────────────────│  web-shop       10-30 12:00  zurückgerollt                                                  
+    ⚙ Einstellungen       │  photo-album    10-29 03:10  Rollback fehlgeschlagen                                        
   « Einklappen            │  demo-stack     10-29 02:00  fehlgeschlagen                                                 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

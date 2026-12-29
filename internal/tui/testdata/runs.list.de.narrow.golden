@@ -1,13 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Läufe              
 ─────┬──────────────────────────────────────────────────
-  ◉  │ ⊗ Lauf abbrechen  Zurück     ↯ Aktionen  ⍰ Hilfe 
-  ◎  │  STACK        START        ERGEBNIS              
-  ▣  │  ─────────────────────────────────────────────── 
-  ◈  │> web-shop     10-30 15:00  läuft                 
-  ◷  │  demo-stack   10-30 14:02  erfolgreich           
-  ▦  │  web-shop     10-30 12:00  zurückgerollt         
-  ◌  │  photo-album  10-29 03:10  Rollback fehlgeschla… 
- [▤] │  demo-stack   10-29 02:00  fehlgeschlagen        
+  ◎ ▕│ ⊗ Lauf abbrechen  Zurück     ↯ Aktionen  ⍰ Hilfe 
+  ▣ ▐│  STACK        START        ERGEBNIS              
+  ◈ ▐│  ─────────────────────────────────────────────── 
+  ◷ ▐│> web-shop     10-30 15:00  läuft                 
+  ▦ ▐│  demo-stack   10-30 14:02  erfolgreich           
+  ◌ ▐│  web-shop     10-30 12:00  zurückgerollt         
+ [▤]▐│  photo-album  10-29 03:10  Rollback fehlgeschla… 
+─────│  demo-stack   10-29 02:00  fehlgeschlagen        
   ⚙  │  mail-relay   10-28 03:10  erfolgreich           
   »  │  wiki         10-27 03:10  erfolgreich           
 ─────┴──────────────────────────────────────────────────

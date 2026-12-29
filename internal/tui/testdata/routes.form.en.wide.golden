@@ -10,7 +10,7 @@
        [Routes]           │Domain                                                                                       
   ▸ ◌ Network             │ _                                                                                           
   ▸ ▤ Deployment          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Settings            │For example app.example.org. Plain ASCII, no wildcard.                                       
+                          │For example app.example.org. Plain ASCII, no wildcard.                                       
                           │Goes to                                                                                      
                           │ a service of a stack                                                                     ▾  
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

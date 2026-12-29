@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht          ▐│ ╔═ Laufende Arbeit ════════════════════════════════════════ × ═╗        ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host               ▐│ ║ 3 laufend                                                    ║AND   BEFUNDE               
-  ▸ ▣ Sicherheit         ▐│ ║                                                              ║─────────────────           
-  ▸ ◈ Backups            ▐│>║ Lauf mail-relay 1:42                                         ║oyt   1 Warnung             
-  ▸ ◷ Überwachung        ▕│ ║ Lauf web-shop 0:42                                           ║t     keine                 
-  ▸ ▦ Software           ▕│ ║ Wartungsfenster 5:00                                         ║ernt  keine                 
-  ▸ ◌ Netzwerk           ▕│ ║                                                              ║back  1 Fehler              
-  ▾ ▤ Deployment         ▕│ ║                                                > schließen < ║t     keine                 
-       [Stacks]          ▕│ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
+  ▸ ▣ Sicherheit         ▕│ ╔═ Laufende Arbeit ════════════════════════════════════════ × ═╗        ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◈ Backups            ▐│ ║ 3 laufend                                                    ║AND   BEFUNDE               
+  ▸ ◷ Überwachung        ▐│ ║                                                              ║─────────────────           
+  ▸ ▦ Software           ▐│>║ Lauf mail-relay 1:42                                         ║oyt   1 Warnung             
+  ▸ ◌ Netzwerk           ▕│ ║ Lauf web-shop 0:42                                           ║t     keine                 
+  ▾ ▤ Deployment         ▕│ ║ Wartungsfenster 5:00                                         ║ernt  keine                 
+       [Stacks]          ▕│ ║                                                              ║back  1 Fehler              
+──────────────────────────│ ║                                                > schließen < ║t     keine                 
+    ⚙ Einstellungen       │ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                               ⠋ Lauf mail-relay 1:42 +2  ● Wartung aktiv

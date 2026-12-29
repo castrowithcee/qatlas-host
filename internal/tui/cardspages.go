@@ -70,12 +70,8 @@ func (m *Model) settingsCards() []tuiparts.Card {
 		cards = m.readCards("settings.read", *p, textCardSetRead)
 	}
 	switch s.page {
-	case pageHostNotify:
-		return append(cards, m.vaultCards()...)
 	case pageProfiles:
 		return append(cards, m.profileCards()...)
-	case pageStorage:
-		return append(cards, m.storageCards()...)
 	case pageWindow:
 		return append(cards, m.windowCards()...)
 	case pageLimits:
@@ -94,15 +90,11 @@ func (m *Model) settingsProblem() (tuiparts.Card, bool) {
 		return m.pageCard(id, kind, title, t.Lookup(text, args...)), true
 	}
 	switch {
-	case s.page == pageSchedule && s.schedPart.loaded && s.sched.Problem != "":
-		return reloadable(m.pageCard("schedule.problem", kittui.NoticeError, textCardSchedule, s.sched.Problem)), true
 	case s.page == pageHooks:
 		return m.hookCard()
 	case s.page == pageBackups && s.backups.loaded && s.backupInfo.Problem != "":
 		c, ok := card("backups.problem", kittui.NoticeError, textCardBkSwitch, textCardFileDo, s.backupInfo.Problem)
 		return reloadable(c), ok
-	case s.page == pageAreas && m.choice.Problem != "":
-		return card("areas.problem", kittui.NoticeError, textCardChoice, textCardFileDo, m.choice.Problem)
 	}
 	return tuiparts.Card{}, false
 }

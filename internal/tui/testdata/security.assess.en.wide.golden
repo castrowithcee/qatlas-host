@@ -15,7 +15,7 @@
   ▸ ▦ Software            │      nothing bans attackers     demo host sits behind a VPN                                 
   ▸ ◌ Network             │      administrator demo-gone    left the team                                               
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │╭─ SSH login with a password ──────────────────────────────────────────────────── critical ─╮
                           ││ Anyone on the internet can try passwords against your SSH login day and night. Keys       │
                           ││ cannot be guessed that way.                                                               │
-                          ││ Fix: Qatlas Host runs the host change ssh.harden with sudo, after you confirm. You can    │
-                          ││ undo it in Host > Changes.                                                                │
+──────────────────────────││ Fix: Qatlas Host runs the host change ssh.harden with sudo, after you confirm. You can    │
+    ⚙ Settings            ││ undo it in Host > Changes.                                                                │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

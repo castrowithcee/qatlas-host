@@ -9,7 +9,7 @@
   ◌  │                                                  
   ▤  │Recipe                                            
  [⌖] │ borg (direct)                                 ▾  
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Only recipes that can be installed or set up from 
      │here are offered.                                 
      │Action                                            
@@ -37,8 +37,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │● not saved yet              [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

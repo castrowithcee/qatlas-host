@@ -199,11 +199,6 @@ func TestAnAreaEntryFromAnUnchangedFormClosesItWithoutAsking(t *testing.T) {
 			if m.modal != nil || m.area != areaSystem || formOpen(m) {
 				t.Fatalf("modal %v, area = %s, form open %v", m.modal != nil, m.area, formOpen(m))
 			}
-			m = newFormMouseModel(t)
-			enter(t, m) // the General form
-			if m.modal != nil || m.area != areaSystem || formOpen(m) {
-				t.Fatalf("General: modal %v, area = %s, form open %v", m.modal != nil, m.area, formOpen(m))
-			}
 		})
 	}
 }

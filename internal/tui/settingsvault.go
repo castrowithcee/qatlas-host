@@ -10,7 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The Host channels page shows the vault that encrypts the credentials of the host service above its channels:
+// The section Host channels of the settings shows the vault that encrypts the credentials of the host service above its channels:
 // whether it is open, locked, or missing while credentials lie unencrypted. The vault key sets it up, opens a
 // locked one and changes an open one. Every change is the public command `qhost vault …` run as root, and the
 // passphrase or the recovery key that a person pastes into a hidden field reaches it on standard input only, as
@@ -42,59 +42,33 @@ const (
 	vaultActRenew    = "renew"
 )
 
-// readVault reads the status for the Host channels page; a second read of its own leaves the list of channels alone.
-func (m *Model) readVault(force bool) tea.Cmd {
-	s := m.set
-	if s.vault.loading || s.vault.loaded && !force {
-		return nil
-	}
-	b, ok := m.backend.(VaultBackend)
+// readHostChannels reads the channels of the host and its vault; without one of them the other still shows.
+func (m *Model) readHostChannels(force bool) tea.Cmd {
+	s, b, ctx := m.set, m.backend, m.engineCtx(engineHost)
+	channels := s.host.start(force, func() (func(), error) {
+		list, err := b.Notifications(ctx)
+		return func() { m.setChannels(&s.hostChannels, list.Channels) }, err
+	})
+	vb, ok := b.(VaultBackend)
 	if !ok {
-		return nil
+		return channels
 	}
-	s.vault.loading = true
-	s.gen++
-	gen, ctx := s.gen, m.settingsCtx()
-	return func() tea.Msg {
-		info, err := b.VaultStatus(ctx)
-		return settingsLoadMsg{gen: gen, page: pageHostNotify, res: info, err: err, vault: true}
-	}
-}
-
-// settingsLoaded takes the answer of a read of a Settings page: the vault status here, the rest by page.
-func (m *Model) settingsLoaded(msg settingsLoadMsg) {
-	if msg.vault {
-		m.applyVaultLoad(msg)
-		return
-	}
-	m.applySettingsLoad(msg)
-}
-
-func (m *Model) applyVaultLoad(msg settingsLoadMsg) {
-	s := m.set
-	if s.page != pageHostNotify {
-		s.vault.loading = false
-		return
-	}
-	s.vault = part{err: msg.err, loaded: msg.err == nil}
-	if info, ok := msg.res.(control.VaultStatusResult); ok && msg.err == nil {
-		s.vaultInfo = info
-	}
+	return tea.Batch(channels, s.vault.start(force, func() (func(), error) {
+		info, err := vb.VaultStatus(ctx)
+		return func() { s.vaultInfo = info }, err
+	}))
 }
 
 // vaultLines are the lines above the channels of the host: the state of the vault and what to do about it. A
 // service that does not know the vault, an older one, shows none.
 func (m *Model) vaultLines(width int) []string {
 	s, t := m.set, m.text
-	if s.page != pageHostNotify {
-		return nil
-	}
 	if s.vault.err != nil || !s.vault.loaded {
 		return nil
 	}
 	lines := m.vaultStateLines(width)
 	if s.vaultInfo.RenewKeys {
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textVaultRenew), width)...)
+		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textVaultRenew), width)...)
 	}
 	return lines
 }
@@ -105,11 +79,11 @@ func (m *Model) vaultStateLines(width int) []string {
 	case info.State == control.VaultLocked, info.State == control.VaultNone && info.Plain > 0:
 		return nil
 	case info.State == control.VaultNone:
-		return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textVaultNone), width)
+		return m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textVaultNone), width)
 	case info.Strict:
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textVaultOpenStrict), width)
+		return m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textVaultOpenStrict), width)
 	}
-	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textVaultOpenMachine), width)
+	return m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textVaultOpenMachine), width)
 }
 
 func (m *Model) vaultReason(reason string) string {
@@ -127,42 +101,26 @@ func (m *Model) vaultReason(reason string) string {
 
 // vaultHints is the key of the vault, once its state is read.
 func (m *Model) vaultHints() []kittui.Hint {
-	if m.set.page != pageHostNotify || !m.set.vault.loaded {
+	if !m.set.vault.loaded {
 		return nil
 	}
 	return []kittui.Hint{{Action: actVault, Label: textKeyVault, Priority: 3}}
 }
 
-// vaultKeys is the key of the vault, a letter-level action of the Host channels page.
+// vaultKeys is the key of the vault, a letter-level action of the section Host channels.
 func vaultKeys() []kittui.Action {
 	return []kittui.Action{act(actVault, kittui.LevelLetter, textKeyVault, "$")}
 }
 
-// vaultKey acts on the vault key, which only the Host channels page has and only while no form is open.
-func (m *Model) vaultKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
-	if m.set.page != pageHostNotify || m.set.form != nil {
-		return nil, false
-	}
-	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); !ok || id != actVault {
-		return nil, false
-	}
-	return m.hostVaultAction()
-}
-
 // hostVaultAction opens the form that fits the state of the vault.
-func (m *Model) hostVaultAction() (tea.Cmd, bool) {
-	s := m.set
-	switch {
-	case !s.vault.loaded:
-		m.info(m.text.Lookup(textVaultWaiting))
-	case s.vaultInfo.State == control.VaultNone:
-		return m.openForm(m.vaultSetupForm()), true
-	case s.vaultInfo.State == control.VaultLocked:
-		return m.openForm(m.vaultUnlockForm()), true
-	default:
-		return m.openForm(m.vaultChangeForm()), true
+func (m *Model) hostVaultAction() tea.Cmd {
+	switch m.set.vaultInfo.State {
+	case control.VaultNone:
+		return m.openForm(m.vaultSetupForm())
+	case control.VaultLocked:
+		return m.openForm(m.vaultUnlockForm())
 	}
-	return nil, true
+	return m.openForm(m.vaultChangeForm())
 }
 
 func (m *Model) vaultSetupForm() *settingsForm {
@@ -308,8 +266,7 @@ func (d vaultDone) finish(m *Model, done func(string, ...string)) tea.Cmd {
 		details = []string{m.text.Lookup(textVaultRecoveryKey, kittui.Escape(d.recovery)), m.text.Lookup(textVaultRecoveryOnce)}
 	}
 	done(m.text.Lookup(d.done), details...)
-	m.set.vault = part{}
-	return m.loadPage(true)
+	return m.readHostChannels(true)
 }
 
 // decodeVault reads what `qhost vault …` prints as JSON; a setup and a new recovery key must carry the key.

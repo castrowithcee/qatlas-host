@@ -11,7 +11,7 @@
   ▸ ▦ Software            │          ────────────────────────────────────────────────────────────────────────────────── 
   ▸ ◌ Netzwerk            │  ▾ Paketquellen                                                                             
   ▸ ▤ Deployment          │>     [x] demo.list                 repo.example.org                                         
-  ▸ ⚙ Einstellungen       │  ▾ Pakete                                                                                   
+                          │  ▾ Pakete                                                                                   
                           │      [x] htop                                                                               
                           │  ▾ Schon hier, bleibt unverändert                                                           
                           │      [ ] restic                    dieser Server hat es schon                               
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │  repo.example.org                                                                           
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │ Adresse (URL)                                                           ▕
  [▤] │ http://localhost:8080/health_                                           ▕
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ Eine absolute http- oder https-URL, zum Beispiel                        ▐
      │ http://localhost:8080/health. Leer, wenn unten ein Dienst steht.        ▐
      │ [!] der Dienst hat die Anfrage abgelehnt: stack settings:               ▕
@@ -17,8 +17,8 @@
      │ Dienst                                                                  ▕
      │ leer                                                                    ▕
      │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

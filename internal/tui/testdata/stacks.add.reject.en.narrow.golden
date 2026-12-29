@@ -8,7 +8,7 @@
   ▦  │    folder: /srv/reject-example                   
   ◌  │    case: reject (the folder cannot be taken      
  [▤] │    over)                                         
-  ⚙  │    reason: the folder is a repository whose      
+     │    reason: the folder is a repository whose      
      │    origin is no SSH address                      
      │    what to do: Set an SSH origin, or choose      
      │    another folder.                               
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

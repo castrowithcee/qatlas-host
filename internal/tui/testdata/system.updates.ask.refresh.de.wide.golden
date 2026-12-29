@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
   ▸ ◌ Netzwerk            │ ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
   ▸ ▤ Deployment          │ ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
-  ▸ ⚙ Einstellungen       │ ║ Minuten darauf.                                              ║                            
+                          │ ║ Minuten darauf.                                              ║                            
                           │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
                           │ ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

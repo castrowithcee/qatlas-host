@@ -19,7 +19,7 @@
         Webhooks          │  Hinweis: the import broke off                                                              
         Backups           │                                                                                             
         Limits            │  Wartet auf einen Administrator                                                             
-  ▸ ⚙ Einstellungen       │    Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir den Stack shop  
+                          │    Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir den Stack shop  
                           │    auf diesem Host und seine Daten an. Beende die Übergabe dann mit der unten gezeigten     
                           │    Taste: Sie fragt, ob der Stack hier richtig läuft oder nichts von ihm übrig ist.         
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

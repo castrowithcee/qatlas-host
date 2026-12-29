@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │Gruppe                                                                                       
   ▸ ▤ Deployment          │ keine Gruppe                                                                             ▾  
     ⌖[Leitstelle]         │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Einstellungen       │Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.                                       
+                          │Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.                                       
                           │Name der neuen Gruppe                                                                        
                           │ leer                                                                                        
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

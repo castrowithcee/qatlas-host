@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
   ▸ ◌ Netzwerk            │>║ praktisch root. Pakete oder Dienste können von einer         ║                            
   ▸ ▤ Deployment          │ ║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
-  ▸ ⚙ Einstellungen       │ ║ im Journal und lässt sich rückgängig machen.                 ║                            
+                          │ ║ im Journal und lässt sich rückgängig machen.                 ║                            
                           │ ║ $ gpasswd -a ben docker                                      ║                            
                           │ ║                                                              ║                            
                           │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -298,7 +298,8 @@ func TestSettingsOfTheDevice(t *testing.T) {
 	c.Prefs.Start, c.Prefs.UsageLine = "deployment", false
 	c.SavePrefs = func(p uiprefs.Prefs) error { saved = append(saved, p); return nil }
 	u := person{t, start(t, english, c)}
-	u.p.Press("up", "down", "enter", "tab", "tab", "enter", "down", "enter")
+	u.openSettings()
+	u.p.Press("down", "enter", "enter", "down", "enter")
 	if len(saved) != 1 || saved[0].Language != uiprefs.LanguageGerman || saved[0].Start != "deployment" || saved[0].UsageLine {
 		t.Fatalf("saved %+v", saved)
 	}
@@ -322,12 +323,13 @@ func TestTheWayToTheHostIsOfferedOnlyWhereItLeadsSomewhere(t *testing.T) {
 }
 
 func TestMenuAndCommandLeadToTheSettings(t *testing.T) {
-	for name, keys := range map[string][]string{"menu": {"m", "down", "down", "enter"}, "command": {":", "s", "e", "t", "t", "enter"}} {
+	for name, keys := range map[string][]string{"menu": {"m", "down", "enter"}, "command": {":", "s", "e", "t", "t", "enter"}} {
 		u := person{t, start(t, english, testConfig(t, english, t.TempDir(), demoStation()))}
 		u.p.Press(keys...)
-		if u.model().area != areaPlatform || u.model().windows.Active() {
-			t.Errorf("%s stays on %s:\n%s", name, u.model().area, u.p.View())
+		if u.model().settingsWindow == nil {
+			t.Errorf("%s opens no settings:\n%s", name, u.p.View())
 		}
+		u.p.Press("esc")
 		u.p.Press("ctrl+l") // no station, so nothing to lock or to open
 		if u.model().windows.Active() {
 			t.Errorf("the lock opens a window without a station")

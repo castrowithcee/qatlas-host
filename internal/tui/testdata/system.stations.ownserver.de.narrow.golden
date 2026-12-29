@@ -8,7 +8,7 @@
   ▦  │  ║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║        
   ◌  │  ║ einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur ║        
   ▤  │  ║ den dauerhaften Schlüssel der Leitstelle anmelden kann. Das  ║        
-  ⚙  │  ║ Token mit dem privaten Teil erscheint einmal auf dem         ║        
+     │  ║ Token mit dem privaten Teil erscheint einmal auf dem         ║        
      │  ║ nächsten Bildschirm und wird nirgends gespeichert. Die Seite ║        
      │  ║ Änderungen nimmt die Einladung zurück. Die Leitstelle kann   ║        
      │  ║ außerdem die Schlüssel der Backups dieses Hosts verwahren,   ║        
@@ -17,8 +17,8 @@
      │  ║ profiles: Ein Profil zuweisen und Updates, Rezepte und      ▐║        
      │  ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,   ▕║        
      │  ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.   ▕║        
-     │  ║ recipes: Software aus einer festen Liste mit root-Rechten   ▕║        
-     │  ║ installieren und einstellen. Nie mit einem Geheimnis, kein  ▕║        
+─────│  ║ recipes: Software aus einer festen Liste mit root-Rechten   ▕║        
+  ⚙  │  ║ installieren und einstellen. Nie mit einem Geheimnis, kein  ▕║        
   »  │  ║                                                              ║        
 ─────┴──║                              > abbrechen <  [!ja, mit sudo ] ║────────
         ╚══════════════════════════════════════════════════════════════╝hop 0:42

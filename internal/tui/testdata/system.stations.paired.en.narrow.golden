@@ -8,7 +8,7 @@
   ▦  │  ║ Paired with 203.0.113.7, port 22                             ║        
   ◌  │  ║                                                              ║        
   ▤  │  ║ The other host knows this one as the control station office, ║        
-  ⚙  │  ║ role read.                                                   ║        
+     │  ║ role read.                                                   ║        
      │  ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║        
      │  ║ This host keeps no backup keys of the other host.            ║        
      │  ║ The token does not work any more.                            ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  +++ b/demo-stack/.env                           
   ◌  │  @@ -1 +1 @@                                     
  [▤] │  -APP_VERSION=1.4.2                              
-  ⚙  │  +APP_VERSION=1.5.0                              
+     │  +APP_VERSION=1.5.0                              
      │                                                  
      │                                                  
      │                                                  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │[ search ]  [ wrap lines off ]      lines 1-7 of 7
 ─────┴──────────────────────────────────────────────────
                       ⠋ Run web-shop 0:42  ● uncommitted

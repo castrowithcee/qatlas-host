@@ -8,7 +8,7 @@
   ▦  │      data-dirs  1s                               
   ◌  │      backup  9s                                  
  [▤] │      pull  30s                                   
-  ⚙  │      up  12s                                     
+     │      up  12s                                     
      │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich      
      │  mail-relay  ok                                  
      │    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich      
@@ -19,8 +19,8 @@
      │  step   pull                                    ▐
      │  info   pulling example/app:1.5.0               ▐
      │  info   half a line                             ▐
-     │  step   up                                      ▐
-     │  result succeeded                               ▐
+─────│  step   up                                      ▐
+  ⚙  │  result succeeded                               ▐
   »  │[ mitlaufend ]  [ Suchen ]        Zeilen 3-9 von 9
 ─────┴──────────────────────────────────────────────────
 ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich

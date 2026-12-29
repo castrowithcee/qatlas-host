@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │                                                                         ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzone UTC                                
-  ▸ ▣ Sicherheit          │      Backup: 01:00, so, noch nicht eingerichtet                                             
-  ▸ ◈ Backups             │      Deployment: 03:00, so, Dauer: 2h                                                       
-  ▸ ◷ Überwachung         │      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                  
-  ▸ ▦ Software            │ ╔═ Zeitplan ändern ════════════════════════════════════════ × ═╗                            
-  ▸ ◌ Netzwerk            │●║ ⚠ Den Zeitplan des Hosts ändern?                             ║                           ▐
-  ▸ ▤ Deployment          │ ║                                                              ║             vorher: 01:00 ▐
-  ▾ ⚙ Einstellungen       │━║ Das Wartungsfenster folgt dem Platz des Deployments          ║━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-        Allgemein         │ ║ innerhalb von Sekunden.                                      ║                           ▐
-       [Zeitplan]         │ ║ Anker: 01:00 -> 02:30                                        ║                           ▐
-        Host-Kanäle       │ ║ $ sudo qhost schedule set --anchor 02:30 --output json       ║                           ▐
-        Speicher          │─║                                                              ║───────────────────────────▐
-        Bereiche          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                           ▐
-                          │ ╚══════════════════════════════════════════════════════════════╝                           ▕
-                          │────────────────────────────────────────────────────────────────────────────────────────────▕
-                          │                                                                                            ▕
-                          │                                                                                            ▕
-                          │                                                                                             
-  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]
-──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
+──────────╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗──────────
+  ▸ ◉ Über║  ⌕ Suchen…                                                                                       ║  ⍰ Hilfe 
+  ▸ ◎ Host║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+  ▸ ▣ Sich║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+  ▸ ◈ Back║   Allgemein        │                                                                             ║          
+  ▸ ◷ Über║ > Zeitplan      ●  │ ●Anker                                          > 02:30_                   ▐║          
+  ▸ ▦ Soft║   Host-Kanäle   ╔═ Zeitplan ändern ════════════════════════════════════════ × ═╗1:00            ▐║          
+  ▸ ◌ Netz║   Speicher      ║ ⚠ Den Zeitplan des Hosts ändern?                             ║                ▐║          
+  ▾ ▤ Depl║   Bereiche      ║                                                              ║                ▐║          
+       [St║                 ║ Das Wartungsfenster folgt dem Platz des Deployments          ║                ▐║          
+        Än║                 ║ innerhalb von Sekunden.                                      ║                ▐║          
+        Lä║                 ║ Anker: 01:00 -> 02:30                                        ║                ▐║          
+        Co║                 ║ $ sudo qhost schedule set --anchor 02:30 --output json       ║                ▕║          
+        Vo║                 ║                                                              ║                ▕║          
+        Zu║                 ║                              > abbrechen <  [ ja, mit sudo ] ║                ▕║          
+        Wa║                 ╚══════════════════════════════════════════════════════════════╝                ▕║          
+        Be║                    │  wie lange der Platz Deployment offen bleibt, 1m bis 12h, etwa 2h          ▕║          
+        We║                                                                                                  ║          
+──────────║ ● 1 ungespeicherte Änderung                                         [ Verwerfen ]  [ Speichern ] ║          
+    ⚙ Eins║                                                                                                  ║          
+  « Einkla║ esc Schließen                                                                                    ║          
+──────────╚══════════════════════════════════════════════════════════════════════════════════════════════════╝──────────
                                                                                                     ⠋ Lauf web-shop 0:42

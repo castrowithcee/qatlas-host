@@ -18,7 +18,7 @@
   ▸ ▦ Software            │ ║                                                              ║                            
   ▸ ◌ Netzwerk            │ ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║                            
   ▸ ▤ Deployment          │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-  ▸ ⚙ Einstellungen       │ ║ machen.                                                      ║                            
+                          │ ║ machen.                                                      ║                            
                           │ ║ $ chown -R -h -- cleo:media /srv/media                       ║                            
                           │ ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║                            
                           │ ║ $ [builtin] folder-acl-group /srv/media recursive            ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

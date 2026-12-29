@@ -19,7 +19,7 @@
         Webhooks          │    Nothing beyond a plain container was found.                                              
         Backups           │                                                                                             
         Limits            │  Data                                                                                       
-  ▸ ⚙ Settings            │    12.0 MiB in all                                                                          
+                          │    12.0 MiB in all                                                                          
                           │    Folder data                                                                              
                           │                                                                                             
                           │  Routes and ports of the old host (7)                                                       
@@ -53,8 +53,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                         

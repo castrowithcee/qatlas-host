@@ -8,7 +8,7 @@
   ▦  ││     [ reload (R) ]                             │
   ◌  │╰────────────────────────────────────────────────╯
  [▤] │      STACK                FILES  STATE           
-  ⚙  │      ─────────────────────────────────────────   
+     │      ─────────────────────────────────────────   
      │  [ ] ▸ demo-stack         2      ready           
      │  [ ] ▸ mail-relay         1      ready           
      │  [ ] ▸ shop, shop-worker  1      ready           
@@ -17,8 +17,8 @@
      │╭─ wiki ───────────────────────── run under way ─╮
      ││ /srv/stacks-example                            │
      ││ invented detail of run-active                  │
-     ││ N opens the folder, where a change is          │
-     ││ discarded and a conflict settled.              │
+─────││ N opens the folder, where a change is          │
+  ⚙  ││ discarded and a conflict settled.              │
   »  │╰────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────
                   ⠋ Run web-shop 19:00:30  ● uncommitted

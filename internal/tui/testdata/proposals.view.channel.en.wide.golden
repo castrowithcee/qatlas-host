@@ -19,7 +19,7 @@
         Webhooks          │    to[1]: "dev@example.test"                                                                
         Backups           │    type: "smtp"                                                                             
         Limits            │    user: "qd"                                                                               
-  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
                           │  Effect if applied now                                                                      
                           │    The channel would be added. No channel of this name exists now. The proposal holds no    
                           │    secret parts: you enter them on approving.                                               
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

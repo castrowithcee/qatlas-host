@@ -8,7 +8,7 @@
   ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ◌  │Adresse des Repositorys für den markierten Stack- 
  [▤] │Ordner. Sie wird verglichen, bevor sich etwas     
-  ⚙  │ändert                                            
+     │ändert                                            
      │                                                  
      │                                                  
      │                                                  
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                     [ Verwerfen ]  [ speichern ] 
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

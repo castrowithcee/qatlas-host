@@ -9,7 +9,7 @@
   ◌  │geschieht nichts, bis dort ein Admin den          
   ▤  │Vorschlag freigibt.                               
  [⌖] │                                                  
-  ⚙  │Stack                                             
+     │Stack                                             
      │ shop, gestört                                 ▾  
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
      │Stacks, die der Host gemeldet hat, mit ihrer      
@@ -23,8 +23,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

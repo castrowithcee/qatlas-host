@@ -19,7 +19,7 @@
         Webhooks          │                                                                                             
         Backups           │  Wirkung bei Anwendung jetzt                                                                
         Limits            │    betroffene Stacks: demo-stack                                                            
-  ▸ ⚙ Einstellungen       │    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen sich nicht          
+                          │    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen sich nicht          
                           │    zurückholen.                                                                             
                           │    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese         
                           │    Oberfläche als root oder führe sudo qhost source diff aus.                               
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

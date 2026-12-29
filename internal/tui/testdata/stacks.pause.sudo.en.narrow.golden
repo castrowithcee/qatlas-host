@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Pause 2 stacks?                                            ║        
   ◌  │  ║                                                              ║        
  [▤] │  ║ The maintenance window starts no run of the stack until you  ║        
-  ⚙  │  ║ unpause it. Manual runs are not affected.                    ║s       
+     │  ║ unpause it. Manual runs are not affected.                    ║s       
      │  ║ demo-stack                                                   ║        
      │  ║ mail-relay                                                   ║        
      │  ║ $ sudo qhost stack pause --output json -- demo-stack         ║        
@@ -17,8 +17,8 @@
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

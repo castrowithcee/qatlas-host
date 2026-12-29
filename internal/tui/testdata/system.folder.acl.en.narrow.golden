@@ -8,7 +8,7 @@
   ▦  ││ Everyone else may: nothing                                             │
   ◌  ││ Mode: 0750                                                             │
   ▤  ││ Extra rights (ACL) for single users and groups:                        │
-  ⚙  ││ User ben is given read, write, execute (rwx), but the group level      │
+     ││ User ben is given read, write, execute (rwx), but the group level      │
      ││ limits this to: read, execute (r-x)                                    │
      ││ Group dev may: read, execute (r-x)                                     │
      ││ New files and folders inside get these extra rights:                   │
@@ -17,8 +17,8 @@
      ││ can grant more than the group level, and the group itself is held to   │
      ││ it too.                                                                │
      │╰────────────────────────────────────────────────────────────────────────╯
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

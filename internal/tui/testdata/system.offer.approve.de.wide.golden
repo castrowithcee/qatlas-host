@@ -18,7 +18,7 @@
   ▸ ▦ Software            │    >   port: 40222                                                                         ▕
   ▸ ◌ Netzwerk            │    > firewall:                                                                             ▕
   ▸ ▤ Deployment          │    >   ports: []                                                                           ▕
-  ▸ ⚙ Einstellungen       │    > updates:                                                                              ▕
+                          │    > updates:                                                                              ▕
                           │    >   automatic: true                                                                     ▕
                           │                                                                                            ▕
                           │  Was es ersetzt                                                                            ▕
@@ -33,8 +33,8 @@
                           │      Der Host weicht ab: SSH-Port 22 -> 40222.                                             ▕
                           │    firewall, aus der Ebene Rolle: {"ports":[]}                                             ▕
                           │      Der Host weicht ab: Offen, aber nicht im Profil, von Hand zu schließen: 3000:3010/tcp.▕
-                          │    updates, aus der Ebene Grundlage: {"automatic":true}                                    ▕
-                          │      Der Host weicht ab: automatische Updates sind aus.                                    ▕
+──────────────────────────│    updates, aus der Ebene Grundlage: {"automatic":true}                                    ▕
+    ⚙ Einstellungen       │      Der Host weicht ab: automatische Updates sind aus.                                    ▕
   « Einklappen            │                                                                                            ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

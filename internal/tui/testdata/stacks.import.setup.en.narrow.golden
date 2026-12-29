@@ -8,7 +8,7 @@
   ▦  │                                                 ▕
   ◌  │  Data                                           ▕
  [▤] │    12.0 MiB in all                              ▕
-  ⚙  │    Folder data                                  ▕
+     │    Folder data                                  ▕
      │                                                 ▕
      │  Routes and ports of the old host (7)           ▕
      │    They are set up once the stack runs. If one  ▕
@@ -53,8 +53,8 @@
      │      read. The import looks again as root before▐
      │      it opens the port.                         ▐
      │      Detail: permission denied                  ▐
-     │    Port 9090 of web: stays closed               ▐
-     │      The firewall of the old host did not have  ▐
+─────│    Port 9090 of web: stays closed               ▐
+  ⚙  │      The firewall of the old host did not have  ▐
   »  │      it open.                                   ▐
 ─────┴──────────────────────────────────────────────────
                                                         

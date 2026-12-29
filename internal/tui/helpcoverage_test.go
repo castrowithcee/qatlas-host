@@ -8,6 +8,7 @@ import (
 	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
 	"github.com/castrowithcee/qatlas-kit/helppages"
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/hostrestore/guided"
 )
@@ -26,6 +27,9 @@ var helpStateTable = []string{
 // helpOtherTitles are the titles of dialogs and forms whose text ID does not start with "title.".
 var helpOtherTitles = []string{string(textSetupTitle), string(textTitleMove), string(textTitleMulti), string(textSettingDoneTitle), string(textTitleDiscardChange)}
 
+// helpSections are the sections of the settings; those of the preferences share the page general.
+var helpSections = []kittui.SectionID{"general", sectionHost, sectionSchedule, sectionChannels, sectionStorage, sectionAreas}
+
 // helpScreenTable is every screen ID the interface can name: areas, tabs, states, the dialogs and forms of the
 // text catalog and the stack actions.
 func helpScreenTable() []string {
@@ -37,6 +41,9 @@ func helpScreenTable() []string {
 		for _, t := range a.Tabs {
 			ids = append(ids, string(a.ID)+"/"+string(t.ID))
 		}
+	}
+	for _, section := range helpSections {
+		ids = append(ids, string(areaPlatform)+"/"+string(section))
 	}
 	ids = append(ids, helpStateTable...)
 	for _, s := range guided.Steps {

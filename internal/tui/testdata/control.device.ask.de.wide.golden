@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │ ║                                                              ║                            
   ▸ ▤ Deployment          │ ║ Ein Vorschlag gibt keinen Zugang: Ein Admin jedes Hosts      ║                            
     ⌖[Leitstelle]         │ ║ entscheidet dort. Danach erscheint die Liste der Hosts, mit  ║                            
-  ▸ ⚙ Einstellungen       │ ║ Adressen, Host-Schlüsseln und Gruppen und ohne Geheimnis.    ║                            
+                          │ ║ Adressen, Host-Schlüsseln und Gruppen und ohne Geheimnis.    ║                            
                           │ ║ Berechtigungen und verwahrte Backup-Schlüssel dieser         ║                            
                           │ ║ Leitstelle gehen nicht mit.                                  ║                            
                           │ ║ Schlüssel des Geräts:                                        ║                            
@@ -43,8 +43,8 @@
                           │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
-                          │                                                                                             
-                          │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
   « Einklappen            │  ändert von sich aus nichts.                                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

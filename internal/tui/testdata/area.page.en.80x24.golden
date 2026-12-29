@@ -1,24 +1,24 @@
-◆ Qatlas Host   Settings › Areas                                                
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ ✐ show  zone  menu  ⇄ reload  ✕ quit                   ↯ actions  ⍰ help 
-  ◎  │╭─ Deployment ───────────────────────────────────────────────────────────╮
-  ▣  ││ Deployment is hidden, but a deploy service that is set up keeps        │
-  ◈  ││ deploying on its schedule, and nothing is removed.                     │
-  ◷  │╰────────────────────────────────────────────────────────────────────────╯
-  ▦  │                                                                          
-  ◌  │                                                                          
->[⚙] │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host   Overview › Overview                                             
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+ [║  ⌕ Search…                                                               ║p 
+  ║ ──────────────────────────────────────────────────────────────────────── ║──
+  ║   Appearance       │ Changes here take effect once you save them.        ║  
+  ║   General          │                                                     ║  
+  ║   Schedule         │  Deployment             > hidden                 ▾  ║──
+  ║   Host channels    │  Deployment is hidden, but a deploy service that is ║  
+  ║   Storage          │  set up keeps deploying on its schedule, and        ║  
+  ║ > Areas            │  nothing is removed.                                ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                                                                          ║  
+──║                                                                          ║  
+  ║                                                                          ║  
+  ║ enter choose  / search  esc close                                        ║  
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                                                 

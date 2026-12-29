@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                            ▕
         Zugangsdaten     ▐│  Dateien des ersten Commits (2)                                                            ▕
         Wartungsfenster  ▐│    demo/.env                                                                               ▕
-        Benachrichtigung…▐│    demo/compose.yaml                                                                       ▕
-        Webhooks         ▐│                                                                                            ▕
-        Backups          ▐│  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen       ▕
-        Limits           ▕│    demo/data: bind-mount (Stack demo)                                                      ▕
+        Benachrichtigung…▕│    demo/compose.yaml                                                                       ▕
+        Webhooks         ▕│                                                                                            ▕
+──────────────────────────│  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen       ▕
+    ⚙ Einstellungen       │    demo/data: bind-mount (Stack demo)                                                      ▕
   « Einklappen            │    demo/notes.txt: not-referenced                                                          ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

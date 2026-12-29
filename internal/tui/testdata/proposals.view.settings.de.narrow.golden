@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 17:00                                               ▐
   ◌  │  Zustand      offen                                                     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Wirkung bei Anwendung jetzt                                            ▐
+     │  Wirkung bei Anwendung jetzt                                            ▐
      │    Diese Einstellungen würden sich ändern:                              ▐
      │    !! backup.command[0]                                                 ▐
      │       - vorher:  -                                                      ▐
@@ -17,8 +17,8 @@
      │       - vorher:  -                                                      ▕
      │       + nachher: "-c"                                                   ▕
      │    !! backup.command[2]                                                 ▕
-     │       - vorher:  -                                                      ▕
-     │       + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T         ▕
+─────│       - vorher:  -                                                      ▕
+  ⚙  │       + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T         ▕
   »  │       /backup/demo.tgz https://backup.example.test/upload/end-of-the-   ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

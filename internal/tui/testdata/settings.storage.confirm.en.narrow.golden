@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3   Settings › Storage              
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │  SERVICE        NAME            SIZE  RETENTION  
-  ▣  │  ─────────────────────────────────────────────── 
-  ╔═ Clean up stored data ═══════════════════════ × ═╗  
-  ║ ⚠ Delete everything that is older than its       ║  
+  ◉  │ details  ⇄ reload  close       ↯ actions  ⍰ help 
+  ◎  │Settings                                        × 
+  ▣  │ ⌕ Search…                                        
+  ╔═ Clean up stored data ═══════════════════════ × ═╗─ 
+  ║ ⚠ Delete everything that is older than its       ║as
   ║   retention in every store, and give the space   ║  
-  ║   back?                                          ║s 
-  ║                                                  ║  
- [║ Only expired data goes, and it is gone for good. ║  
+  ║   back?                                          ║  
+ [║                                                  ║  
+  ║ Only expired data goes, and it is gone for good. ║  
   ║ A store with no retention keeps all it has.      ║  
   ║ Backups of a stack keep following the rules of   ║  
   ║ their stack.                                     ║  
@@ -17,8 +17,8 @@
   ║                   > cancel <  [!yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

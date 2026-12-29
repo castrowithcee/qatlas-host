@@ -8,7 +8,7 @@
   ▦  │  yNTY6ZGVtb0RlbW9EZW1vIiwiaWQiOiJvZmZpY2UiLCJyb2xlIjoicmVhZCIsImV4cGlyZX 
   ◌  │  MiOiIyMDI2LTEwLTMwVDE2OjAwOjQyWiIsImtleSI6ImRlbW8tc2luZ2xlLXVzZS1rZXkif 
   ▤  │  Q                                                                       
-  ⚙  │                                                                          
+     │                                                                          
      │  Es erscheint nur jetzt und nicht wieder. Kopiere es vor dem Schließen   
      │  und füge es dann auf dem anderen Host unter Mit Host koppeln oder in    
      │  'sudo qhost control redeem' ein.                                        
@@ -17,8 +17,8 @@
      │  Im Hintergrund: Der Einmal-Schlüssel ist das Einzige im Token, das      
      │  diesen Host öffnet. Er kann nur eines, den dauerhaften Schlüssel der    
      │  Leitstelle anmelden, und SSH weist ihn nach der Endzeit ab. Die         
-     │  Leitstelle prüft den Host-Schlüssel im Token und tauscht dann den       
-     │  Einmal-Schlüssel gegen ihren eigenen.                                   
+─────│  Leitstelle prüft den Host-Schlüssel im Token und tauscht dann den       
+  ⚙  │  Einmal-Schlüssel gegen ihren eigenen.                                   
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

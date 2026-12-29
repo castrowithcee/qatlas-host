@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            ││     Nächster Schritt: Der Host-Dienst verbindet als Benutzer qhost, der qrelay nicht      │
   ▸ ▤ Deployment          ││     nutzen darf, und Qatlas Host kann das von hier aus nicht vergeben. Ein Administrator  │
     ⌖[Leitstelle]         ││     dieses Servers nimmt den Benutzer in die Gruppe von qrelay auf, ordnet das Recht zu   │
-  ▸ ⚙ Einstellungen       ││     und startet den Host-Dienst neu. Dann drücke R.                                       │
+                          ││     und startet den Host-Dienst neu. Dann drücke R.                                       │
                           ││     [ Neu laden (R) ]                                                                     │
                           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                       ▐
@@ -37,8 +37,8 @@
                           ││ Zuletzt genutzter Weg                   -                                                │▕
                           ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
                           ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
-                          ││ Rolle                                   lesen                                            │▕
-                          ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
+──────────────────────────││ Rolle                                   lesen                                            │▕
+    ⚙ Einstellungen       ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
   « Einklappen            ││ Gruppe                                  -                                                │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

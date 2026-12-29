@@ -8,7 +8,7 @@
   ▦  │  [ ] rollback-failed  [ ] container-failed      ▕
   ◌  │  [ ] recovered  [ ] recovery-failed             ▕
  [▤] │  [ ] stopped-outside (außerhalb von Qatlas Host ▐
-  ⚙  │  [ ] stacks-held (neue Stacks angehalten)       ▐
+     │  [ ] stacks-held (neue Stacks angehalten)       ▐
      │  [ ] update-available  [ ] patch-available      ▐
      │  [ ] not-ready  [ ] ready  [ ] check-failed     ▐
      │  [ ] resource-limit-near (Container nahe an eine▐
@@ -17,8 +17,8 @@
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │Leertaste hakt an. Nichts angehakt heißt alle    ▐
      │außer proposal-submitted                         ▐
-     │                                                  
-     │● noch nicht gespeichert                          
+─────│                                                  
+  ⚙  │● noch nicht gespeichert                          
   »  │                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

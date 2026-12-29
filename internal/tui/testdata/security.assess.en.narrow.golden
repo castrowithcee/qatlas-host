@@ -8,7 +8,7 @@
   ▦  │      FINDING                    FIX OR REASON                            
   ◌  │      ──────────────────────────────────────────────────────              
   ▤  │  ▾ Critical                                                              
-  ⚙  │>     SSH login with a password  can be fixed here                        
+     │>     SSH login with a password  can be fixed here                        
      │  ▾ Important                                                             
      │      restart needed             can be fixed here                        
      │  ▾ Accepted                                                              
@@ -17,8 +17,8 @@
      │╭─ SSH login with a password ───────────────────────────────── critical ─╮
      ││ Anyone on the internet can try passwords against your SSH login day    │
      ││ and night. Keys cannot be guessed that way.                            │
-     ││ Fix: Qatlas Host runs the host change ssh.harden with sudo, after you  │
-     ││ confirm. You can undo it in Host > Changes.                            │
+─────││ Fix: Qatlas Host runs the host change ssh.harden with sudo, after you  │
+  ⚙  ││ confirm. You can undo it in Host > Changes.                            │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

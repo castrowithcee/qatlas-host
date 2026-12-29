@@ -15,10 +15,10 @@
         Vorschläge       ▐│  [ ] ▸ Andere Dateien     /srv/stacks-example  1        bereit                              
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│╭─ wiki ───────────────────────────────────────────────────────────────────── Lauf im Gang ─╮
-        Webhooks         ▐││ /srv/stacks-example                                                                       │
-        Backups          ▐││ invented detail of run-active                                                             │
-        Limits           ▕││ N öffnet den Ordner. Dort lässt sich eine Änderung verwerfen und ein Konflikt lösen.      │
+        Benachrichtigung…▕│╭─ wiki ───────────────────────────────────────────────────────────────────── Lauf im Gang ─╮
+        Webhooks         ▕││ /srv/stacks-example                                                                       │
+──────────────────────────││ invented detail of run-active                                                             │
+    ⚙ Einstellungen       ││ N öffnet den Ordner. Dort lässt sich eine Änderung verwerfen und ein Konflikt lösen.      │
   « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                              ⠋ Lauf web-shop 19:00:30  ● nicht committet

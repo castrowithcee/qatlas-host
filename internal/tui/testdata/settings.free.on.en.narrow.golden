@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Host                                         
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
-  ◎  │Name                                                                      
-  ▣  │ Display name                                                             
-  ◈  │ empty                                                                    
-  ◷  │───────────────────────────────────────────────────────────────────────── 
-  ▦  │Proposals                                                                 
-  ◌  │ Free proposals                                                           
-  ▤  │ on                                                                    ▾  
- [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-     │ agents may propose commands that Qatlas Host does not check and cannot   
-     │ undo                                                                     
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Users                                            
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+ [║ ──────────────────────────────────────────────────────────────────────── ║S 
+  ║   Appearance       │ Changes here take effect once you save them.        ║─ 
+  ║   General          │                                                     ║  
+  ║ > Host             │  Display name             empty                     ║  
+  ║   Schedule         │  a short name for people, such as Shop production,  ║  
+  ║   Host channels    │  shown next to the host name in messages. Changing  ║  
+  ║   Storage          │  it needs sudo                                      ║  
+  ║   Areas            │                                                     ║  
+  ║                    │  Free proposals         > on                     ▾  ║  
+  ║                    │  agents may propose commands that Qatlas Host does  ║  
+  ║                    │  not check and cannot undo                          ║  
+  ║                    │                                                     ║─╮
+  ║                    │                                                     ║ │
+  ║                    │                                                     ║ │
+  ║                    │                                                     ║ │
+  ║                                                                          ║ │
+──║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ enter choose  / search  esc close                                        ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                              ⠋ Run web-shop 0:42

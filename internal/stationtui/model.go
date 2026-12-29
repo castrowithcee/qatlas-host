@@ -26,6 +26,8 @@ const (
 const (
 	areaControl  kittui.AreaID = "control"
 	areaPlatform kittui.AreaID = "platform"
+
+	tabControl kittui.TabID = "control"
 )
 
 // refreshEvery is how often the view reads the results of the rounds in this process. It asks no host.
@@ -95,7 +97,6 @@ type model struct {
 	term   *kittui.TerminalColors
 
 	width, height int
-	area          kittui.AreaID
 	zone          kittui.FocusZone
 	msgs          tuiparts.Messages
 	windows       *kittui.WindowStack
@@ -104,10 +105,12 @@ type model struct {
 	cmdline       *kittui.CommandLine
 	pathnav       *kittui.PathNav // the menu
 	sidebar       *kittui.Sidebar
-	general       *kittui.Form
-	applied       []tea.Cmd    // the commands of changes of general, which take effect at once
-	start         *kittui.List // the startRows choices while the station is absent or locked
-	startRows     int
+	settings      *kittui.Settings
+	// settingsWindow is the window of the settings while it is open.
+	settingsWindow *kittui.Window
+	applied        []tea.Cmd    // the commands of changed settings, which take effect at once
+	start          *kittui.List // the startRows choices while the station is absent or locked
+	startRows      int
 
 	vaultState
 	ctl   *controlview.View
@@ -139,7 +142,7 @@ func newModel(c config) (*model, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := &model{config: c, prefs: c.Prefs, themes: themes, area: areaControl, msgs: tuiparts.Messages{After: c.pulse}}
+	m := &model{config: c, prefs: c.Prefs, themes: themes, msgs: tuiparts.Messages{After: c.pulse}}
 	if m.keys, err = tuiparts.NewKeymap(keyTable(c.OffersHost), c.charset); err != nil {
 		return nil, err
 	}
@@ -175,16 +178,24 @@ func (m *model) rebuildText() error {
 		return err
 	}
 	m.text = text
-	if m.general != nil {
-		// The form stays with its focus; only its texts change.
-		m.general.SetTranslator(text)
-		return m.buildStation()
+	if m.settings == nil {
+		return errors.Join(m.buildStation(), m.buildSettings())
 	}
-	return errors.Join(m.buildStation(), m.buildGeneral())
+	m.settings.SetTranslator(text)
+	open, choice := m.settingsWindow != nil, tuiparts.Remember(m.start)
+	m.settingsWindow = nil // the open window goes over to the new stack as it is
+	err = m.buildStation()
+	choice.Restore(m.start)
+	if open {
+		m.openSettings()
+	}
+	return err
 }
 
 // buildStation builds what may hold something of the station: the windows and the page Control.
 func (m *model) buildStation() error {
+	m.settingsWindow.Close()
+	m.settingsWindow = nil
 	return errors.Join(m.buildWindows(), m.buildLines(), m.buildStart(), m.ctl.Build(m.keys.Page(onControl), m.text))
 }
 
@@ -282,9 +293,7 @@ func (m *model) paste(msg tea.PasteMsg) tea.Cmd {
 	cmd, taken := m.windows.Update(msg, m.mouse)
 	switch {
 	case taken, m.sidebar.Open(m.width):
-	case m.zone == kittui.ZoneForm:
-		m.general.Paste(msg.Content)
-	case m.zone == kittui.ZoneRows && m.area == areaControl && m.phase == phaseOpen:
+	case m.zone == kittui.ZoneRows && m.phase == phaseOpen:
 		m.ctl.Paste(msg.Content)
 	}
 	return cmd
@@ -303,9 +312,7 @@ func (m *model) input() kittui.InputFocus {
 	switch {
 	case m.sidebar.Open(m.width):
 		return kittui.InputNavigation
-	case m.zone == kittui.ZoneForm:
-		return m.general.Input()
-	case m.zone == kittui.ZoneRows && m.area == areaControl && m.phase == phaseOpen:
+	case m.zone == kittui.ZoneRows && m.phase == phaseOpen:
 		return m.ctl.Input()
 	}
 	return kittui.InputNavigation
@@ -336,11 +343,8 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 // pageKey gives a key to the content of the page while it has the focus.
 func (m *model) pageKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	switch {
-	case m.area == areaControl && m.phase == phaseOpen && m.cardKey(msg):
+	case m.phase == phaseOpen && m.cardKey(msg):
 		return nil, true
-	case m.zone == kittui.ZoneForm:
-		act, handled := m.general.Update(msg)
-		return m.generalAnswer(act), handled || act != ""
 	case m.zone != kittui.ZoneRows:
 		return nil, false
 	case m.phase == phaseOpen:
@@ -370,15 +374,12 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 	switch {
 	case res.Menu:
 		return m.openContextMenu(res)
-	case m.unfoldedClick(res):
-		act, _ := m.general.Click(res)
-		return m.generalAnswer(act)
 	case !res.Handled:
 	case res.WheelSteps != 0:
 		if m.wheel != nil {
 			m.wheel(res.WheelSteps)
 		}
-	case res.Zone == kittui.ZoneForm || res.Zone == kittui.ZoneRows:
+	case res.Zone == kittui.ZoneRows:
 		m.zone = res.Zone
 		return m.contentClick(res)
 	case res.Action != "":
@@ -387,18 +388,9 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 	return nil
 }
 
-// unfoldedClick reports a click while the form of the page shows a list: one beside it closes it, wherever it lies.
-func (m *model) unfoldedClick(res kittui.MouseResult) bool {
-	return m.area == areaPlatform && m.general.Unfolded() && res.WheelSteps == 0 && (res.Handled || res.Missed)
-}
-
 // contentClick gives a click to the content of the page.
 func (m *model) contentClick(res kittui.MouseResult) tea.Cmd {
-	switch {
-	case res.Zone == kittui.ZoneForm:
-		act, _ := m.general.Click(res)
-		return m.generalAnswer(act)
-	case m.phase == phaseOpen:
+	if m.phase == phaseOpen {
 		if cmd, taken := m.cardClick(res); taken {
 			return cmd
 		}
@@ -455,7 +447,7 @@ func (m *model) runStation(action kittui.ActionID) (cmd tea.Cmd, done bool) {
 			m.openUnlock()
 		}
 		return nil, true
-	case m.area != areaControl || m.phase != phaseOpen:
+	case m.phase != phaseOpen:
 		return nil, false
 	}
 	return m.runControl(action)

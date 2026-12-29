@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 15:00                                               ▐
   ◌  │  Zustand      offen                                                     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Vorgeschlagen                                                          ▐
+     │  Vorgeschlagen                                                          ▐
      │    Stack: web                                                           ▐
      │    Ordner: /srv/example/web                                             ▐
      │    Quelle: /srv/stacks                                                  ▐
@@ -17,8 +17,8 @@
      │  Wirkung bei Anwendung jetzt                                            ▐
      │    Das Projekt web zieht von /srv/example/web in die Quelle /srv/stacks ▐
      │    um und bekommt den Ordner /srv/stacks/web.                           ▐
-     │    Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner     ▐
-     │    wieder gestartet. Schlägt ein Schritt fehl, wird alles               ▕
+─────│    Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner     ▐
+  ⚙  │    wieder gestartet. Schlägt ein Schritt fehl, wird alles               ▕
   »  │    zurückgenommen.                                                      ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  ││     darüber in Deployment > Stacks.            │
   ◌  │╰────────────────────────────────────────────────╯
 >[▤] │  Instanz: system                                 
-  ⚙  │╭─ system ───────────────────────────────────────╮
+     │╭─ system ───────────────────────────────────────╮
      ││ Diese Version des Deploy-Dienstes hat keine    │
      ││ Grenzen zum Einstellen.                        │
      │╰────────────────────────────────────────────────╯
@@ -23,8 +23,8 @@
      │    startet keiner davon, bis du entscheidest.    
      │    Bekannte Stacks laufen weiter.                
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                                         

@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │      HOST                 PROFIL                GRUPPE  ZUSTAND                             
     ⌖[Leitstelle]         │      ────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ⚙ Einstellungen       │  [-] Alle, die ein Profil annehmen (4)                                                      
+                          │  [-] Alle, die ein Profil annehmen (4)                                                      
                           │  [ ] Gruppe Family (2)                                                                      
                           │> [x] web.example.org      möglich               -       erreichbar                          
                           │  [ ] db.example.org:2222  nur Rolle lesen       -       nicht erreichbar: Host-Key geändert 
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -9,7 +9,7 @@
   ▸ ◌ Network             │New name                                                                                     
   ▸ ▤ Deployment          │ Customers_                                                                                  
     ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Settings            │1 to 40 characters, without characters that do not print.                                    
+                          │1 to 40 characters, without characters that do not print.                                    
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                       [ discard ]  [ save ] 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

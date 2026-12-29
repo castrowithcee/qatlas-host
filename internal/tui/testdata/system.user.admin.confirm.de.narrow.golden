@@ -8,7 +8,7 @@
   ▦  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
   ◌  │> ║ ⚠ cleo zum Administrator mit Zugang zu Qatlas Host machen.   ║        
   ▤  │  ║                                                              ║        
-  ⚙  │  ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
+     │  ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
      │  ║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
      │  ║ rückgängig machen.                                           ║        
      │  ║ $ usermod -aG sudo,qhost cleo                                ║        
@@ -17,8 +17,8 @@
      ││ ╚══════════════════════════════════════════════════════════════╝       │
      ││ Weitere Gruppen: media                                                 │
      ││ Zugang: kein Administrator                                             │
-     ││ Login: unbekannt                                                       │
-     ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
+─────││ Login: unbekannt                                                       │
+  ⚙  ││ Login-Zustand und SSH-Schlüssel sieht nur root.                        │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

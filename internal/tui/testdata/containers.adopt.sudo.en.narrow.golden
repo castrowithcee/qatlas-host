@@ -8,7 +8,7 @@
   ▦  │    folder: /srv/demo-foreign                                             
   ◌  │    case: local (a repository without a remote, deployed as it is)        
  [▤] │                                                                          
-  ⚙  │  Foreign project                                                         
+     │  Foreign project                                                         
      │    project: legacy-blog                                                  
      │    compose files (labels): /srv/demo-foreign/compose.yaml                
      │    env files (labels): /srv/demo-foreign/.env                            
@@ -33,8 +33,8 @@
      │      --yes --output json -- /srv/demo-foreign                            
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

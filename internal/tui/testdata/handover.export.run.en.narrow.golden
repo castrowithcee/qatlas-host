@@ -8,7 +8,7 @@
   ▦  │  ║                                                              ║        
   ◌  │  ║ Yes runs the command shown. It stops the stack, exports it   ║        
  [▤] │  ║ encrypted for the key of the other host and keeps the        ║        
-  ⚙  │  ║ archive for the control station to fetch. If the proposal or ║        
+     │  ║ archive for the control station to fetch. If the proposal or ║        
      │  ║ the effect differs from what you read, nothing is done. The  ║        
      │  ║ progress shows on the terminal.                              ║        
      │  ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║fXI     
@@ -17,8 +17,8 @@
      │  ║                                                              ║        
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
-     │    The whole effect is worked out when you approve, since only a run     
-     │    with root can: the move check, the preview of the import or the plan  
+─────│    The whole effect is worked out when you approve, since only a run     
+  ⚙  │    with root can: the move check, the preview of the import or the plan  
   »  │    of the removal.                                                       
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

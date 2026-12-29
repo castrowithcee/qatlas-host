@@ -8,7 +8,7 @@
   ▦  │stored as the comment of the rule, so anyone who reads the firewall later 
   ◌  │sees why the port is open.                                                
   ▤  │                                                                          
-  ⚙  │Protocol                                                                 ▕
+     │Protocol                                                                 ▕
      │ tcp                                                                   ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │Reason                                                                   ▐
@@ -17,8 +17,8 @@
      │Required: one line, at most 120 characters, for example: web server of   ▐
      │the demo shop.                                                           ▐
      │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
+─────│                                                                         ▐
+  ⚙  │                                                                          
   »  │● not saved yet                                      [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

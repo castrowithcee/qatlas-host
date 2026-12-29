@@ -8,7 +8,7 @@
  [▦] ││                                                                       │ 
   ◌  ││ A collection sets up several recipes with one confirmation, in this   │ 
   ▤  ││ order. Each one is its own change with its own journal entry: if one  │ 
-  ⚙  ││ stops, the ones before it stay and the report names the one that      │ 
+     ││ stops, the ones before it stay and the report names the one that      │ 
      ││ stopped.                                                              │ 
      ││                                                                       │ 
      ││ In this order                                                         │ 
@@ -17,8 +17,8 @@
      ││ 3. fail2ban: will be installed                                        │ 
      │╰───────────────────────────────────────────────────────────────────────╯ 
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

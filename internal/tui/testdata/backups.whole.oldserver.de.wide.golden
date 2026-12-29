@@ -11,7 +11,7 @@
   ▸ ▦ Software            │                                                                                             
   ▸ ◌ Netzwerk            │                                                                                             
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
                           │ ╔═ Alter Server ═══════════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Ist der alte Server endgültig ausgeschaltet?               ║                            
                           │ ║                                                              ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

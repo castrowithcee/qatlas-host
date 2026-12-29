@@ -8,7 +8,7 @@
   ▦  │  ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║        
   ◌  │  ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║        
   ▤  │  ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║        
-  ⚙  │  ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║        
+     │  ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║        
      │  ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║        
      │  ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║        
      │  ║ Schlüssel, Kennung und Rolle, wenn der andere Host ihn       ║        
@@ -17,8 +17,8 @@
      │  ║ Erwarteter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo   ║        
      │  ║ Das Token endet um 2026-10-30 16:00:42 UTC.                  ║        
      │  ║ $ sudo qhost control redeem --stdin --output json            ║        
-     │  ║                                                              ║        
-     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+─────│  ║                                                              ║        
+  ⚙  │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
   »  │  ╚══════════════════════════════════════════════════════════════╝        
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

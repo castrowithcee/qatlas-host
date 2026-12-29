@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Restart container example-cache (single container)?        ║        
   ◌  │  ║                                                              ║r] (1)  
  [▤] │  ║ Stops the container as stop does, starts it again and waits  ║4       
-  ⚙  │  ║ up to a minute until it runs and, if it has a health check,  ║        
+     │  ║ up to a minute until it runs and, if it has a health check,  ║        
      │  ║ is healthy. Whatever it serves is unavailable meanwhile.     ║        
      │  ║ State: ok (running)                                          ║        
      │  ║ $ sudo qhost container restart --yes --output json --        ║        
@@ -17,8 +17,8 @@
      │  ║                               > cancel <  [ yes, with sudo ] ║        
      │  ╚══════════════════════════════════════════════════════════════╝        
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

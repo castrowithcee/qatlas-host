@@ -19,7 +19,7 @@
         Webhooks          │    The folder is created with owner root:root and mode 0755.                                
         Backups           │    A git repository is started in the folder on branch main with one commit over an empty   
         Limits            │    tree and no remote, and bound as a local stack folder. No file is written.               
-  ▸ ⚙ Settings            │    No permission changes: the service can write already.                                    
+                          │    No permission changes: the service can write already.                                    
                           │    The folder is added to the systemd drop-in of the service, which restarts once.          
                           │                                                                                             
                           │    $ sudo qhost source add --expect-effect                                                  
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

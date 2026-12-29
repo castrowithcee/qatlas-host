@@ -8,7 +8,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
-	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
 
 // pressAll presses the keys without running what they start, so a call stays under way.
@@ -37,11 +37,11 @@ func TestQuitWithoutLossEndsAtOnce(t *testing.T) {
 			t.Fatalf("%s: no quit at once, notes %q", key, m.quitNotes)
 		}
 	}
-	// A page form without changes loses nothing.
+	// The settings without changes lose nothing.
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toGeneral...)
-	if !m.formFocused() || !isQuit(press(m, "ctrl+c")) {
-		t.Fatal("ctrl+c in an unchanged form does not quit at once")
+	if !isQuit(press(m, "ctrl+c")) {
+		t.Fatal("ctrl+c in unchanged settings does not quit at once")
 	}
 }
 
@@ -50,20 +50,26 @@ func TestQuitAsksForAnUnsavedForm(t *testing.T) {
 	changeHostPage(t, m)
 	wantQuitQuestion(t, m, press(m, "ctrl+c"), "not saved")
 	send(m, "n")
-	if m.modal != nil || !formUnsaved(m.set.form) {
-		t.Fatal("stay did not keep the form with its changes")
+	if m.modal != nil || !m.set.pane.open || !m.set.pane.view.Changed() {
+		t.Fatal("stay did not keep the settings with their changes")
 	}
-	// The focus outside the page form keeps its changes; q quits there, but asks first.
-	m.setZone(kittui.ZoneSidebar)
-	if m.formFocused() {
-		t.Fatal("the focus is still in the form")
-	}
-	wantQuitQuestion(t, m, press(m, "q"), "not saved")
+	wantQuitQuestion(t, m, press(m, "ctrl+c"), "not saved")
 	if cmd := press(m, "q"); isQuit(cmd) {
 		t.Fatal("q answers the question")
 	}
 	if !isQuit(press(m, "ctrl+c")) {
 		t.Fatal("a second ctrl+c does not quit")
+	}
+}
+
+func TestQuitStoresATextStillTypedInTheDeviceSettings(t *testing.T) {
+	s := &savedPrefs{}
+	m := generalModel(t, s)
+	send(m, toGeneral...)
+	toGeneralField(t, m, uiprefs.FieldEditor)
+	send(m, "v", "i")
+	if m.quitNow(); len(s.calls) != 1 || s.calls[0].Editor != "vi" {
+		t.Fatalf("saved %+v", s.calls)
 	}
 }
 

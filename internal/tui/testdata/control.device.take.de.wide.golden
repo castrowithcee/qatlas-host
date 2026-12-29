@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            │      db.example.org:2222  nicht erreichbar: Host-Key geändert  -                            
   ▸ ▤ Deployment          │  ▾ ■ Ohne Gruppe (1)                                                                        
     ⌖[Leitstelle]         │      new.example.org      noch nicht abgefragt                 -                            
-  ▸ ⚙ Einstellungen       │ ╔═ Hosts übernehmen ═══════════════════════════════════════ × ═╗                            
+                          │ ╔═ Hosts übernehmen ═══════════════════════════════════════ × ═╗                            
                           │ ║ ⚠ Die Hosts dieser Liste übernehmen? Neue: 2.                ║                            
                           │ ║                                                              ║                            
                           │ ║ Neue Hosts kommen mit ihrer Gruppe und warten hier, bis sie  ║                            
@@ -43,8 +43,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │  Dieser Host stellt jedem Host der Liste alle 5 Minuten per SSH nur feste Lesefragen und    
   « Einklappen            │  ändert von sich aus nichts.                                                                
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

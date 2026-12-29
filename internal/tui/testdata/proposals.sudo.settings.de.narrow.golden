@@ -8,7 +8,7 @@
   ▦  │  den Vorschlag als freigegeben und speichert    ▐
   ◌  │  dann die gezeigten Einstellungen, so wie qhost ▐
  [▤] │  stack settings set sie speichert. Er lehnt ab  ▐
-  ⚙  │  und wendet nichts an, wenn der Vorschlag nicht ▐
+     │  und wendet nichts an, wenn der Vorschlag nicht ▐
      │  der gezeigte ist. Das Ergebnis bleibt am       ▐
      │  Vorschlag.                                     ▐
      │    Diese Einstellungen würden sich ändern:      ▐
@@ -33,8 +33,8 @@
      │                                                 ▐
      │    !! Der Backup-Befehl läuft später auf dem    ▐
      │    Host, vor jedem Update. Lies jedes Wort      ▐
-     │    davon.                                       ▐
-     │                                                 ▕
+─────│    davon.                                       ▐
+  ⚙  │                                                 ▕
   »  │    $ sudo qhost proposal approve p-0011         ▕
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

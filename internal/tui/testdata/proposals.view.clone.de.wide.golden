@@ -19,7 +19,7 @@
         Webhooks          │    Ordner: /srv/new-example                                                                 
         Backups           │    Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)    
         Limits            │    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                 
-  ▸ ⚙ Einstellungen       │    Eigentümer: root, Gruppe: root, Modus: 0755                                              
+                          │    Eigentümer: root, Gruppe: root, Modus: 0755                                              
                           │    der Dienst kann ihn schreiben: nein                                                      
                           │    Rechte werden gesetzt: nein                                                              
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

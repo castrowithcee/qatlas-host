@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║        
   ◌  │●M║                                                              ║       ▐
  [▤] │ m║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║atisch ▐
-  ⚙  │━━║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║━━━━━━━▐
+     │━━║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║━━━━━━━▐
      │ a║ Update.                                                      ║rderung▐
      │ O║ update.mode: "automatic" -> "manual"                         ║       ▕
      │ p║ $ sudo qhost stack settings set --file - --output json --    ║     ▾ ▕
@@ -17,8 +17,8 @@
      │ d║                              > abbrechen <  [ ja, mit sudo ] ║     ▾ ▕
      │──╚══════════════════════════════════════════════════════════════╝───────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

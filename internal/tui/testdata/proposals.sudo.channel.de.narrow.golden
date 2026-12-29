@@ -8,7 +8,7 @@
   ▦  │  den Vorschlag als freigegeben und legt dann den 
   ◌  │  Kanal mit den eingegebenen geheimen Teilen an,  
  [▤] │  so wie qhost notify add ihn anlegt. Die         
-  ⚙  │  geheimen Teile gehen nur über die               
+     │  geheimen Teile gehen nur über die               
      │  Standardeingabe an den Befehl, nie in die       
      │  Befehlszeile, und bleiben nie am Vorschlag. Er  
      │  lehnt ab und wendet nichts an, wenn der         
@@ -33,8 +33,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

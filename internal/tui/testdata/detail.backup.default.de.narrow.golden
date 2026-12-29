@@ -8,7 +8,7 @@
   ▦  │  Standard-Backup: Datenordner: data, Volumes: app-data, die neuesten 3   
   ◌  │  behalten. Beim Speichern wird es zur eigenen Einstellung des Stacks.    
  [▤] │                                                                          
-  ⚙  │ Backups für diesen Stack                                                ▐
+     │ Backups für diesen Stack                                                ▐
      │ an                                                                    ▾ ▐
      │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
      │ aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Die  ▕
@@ -17,8 +17,8 @@
      │ data                                                                    ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -9,7 +9,7 @@
   ▸ ◌ Network             ││     Next step: Find out why the key changed. If you trust the change, pair the host again │
   ▸ ▤ Deployment          ││     under Host > Control stations. If not, do not use the host until you know.            │
     ⌖[Control]            ││     [ reload (R) ]                                                                        │
-  ▸ ⚙ Settings            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
                           │  db.example.org:2222                                                                       ▐
                           │                                                                                            ▐
                           │╭─ State ──────────────────────────────────────────────────────────────────────────────────╮▐
@@ -37,8 +37,8 @@
                           ││ ID of this station on the host  office                                                   │▕
                           ││ Role                            read                                                     │▕
                           ││ Paired since                    2026-10-20 08:00:00                                      │▕
-                          ││ Group                           -                                                        │▕
-                          ││ Host key fingerprint                                                                     │▕
+──────────────────────────││ Group                           -                                                        │▕
+    ⚙ Settings            ││ Host key fingerprint                                                                     │▕
   « Collapse              ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

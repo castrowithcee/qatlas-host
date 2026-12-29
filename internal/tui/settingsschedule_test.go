@@ -20,25 +20,28 @@ var reportSchedule = scheduleRowsJSON(ScheduleInfo{Gap: "2h", Zone: "UTC", Place
 	{Name: placeBackup, Start: "02:30", Days: []string{"sun"}}, {Name: placeDeployment, Start: "04:30", Days: []string{"sun"}, Duration: "2h", Set: true},
 	{Name: placeHostUpdates, Start: "06:30", Days: []string{"sun"}}}})
 
-// toGap leaves the form focused on the gap field, after the anchor.
+// toGap leaves the focus on the gap field, after the anchor.
 var toGap = seq(toSchedule, keys("tab"))
 
-func TestSchedulePageShowsTheThreePlacesOfTheSchedule(t *testing.T) {
+func TestScheduleShowsTheThreePlacesOfTheSchedule(t *testing.T) {
 	for _, tt := range []struct {
 		lang i18n.Lang
 		want []string
 	}{
-		{i18n.English, []string{"Schedule of the host: anchor 01:00, gap 2h, time zone UTC", "Backup: 01:00, sun, not set up yet",
-			"Deployment: 03:00, sun, duration: 2h", "Updates of the host: 05:00, sun, not set up yet", "Anchor", "Gap"}},
-		{i18n.German, []string{"Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzone UTC", "Backup: 01:00, so, noch nicht eingerichtet",
-			"Deployment: 03:00, so, Dauer: 2h", "Updates des Hosts: 05:00, so, noch nicht eingerichtet"}},
+		{i18n.English, []string{"Anchor", "Gap", "UTC", "Backup", "01:00, sun, not set up yet",
+			"03:00, sun, duration: 2h", "Updates of the host", "05:00, sun, not set up yet"}},
+		{i18n.German, []string{"Anker", "Abstand", "UTC", "Backup", "01:00, so, noch nicht eingerichtet",
+			"03:00, so, Dauer: 2h", "Updates des Hosts", "05:00, so, noch nicht eingerichtet"}},
 	} {
 		m := newTestModel(t, tt.lang, settingsBackend(), wideWidth, 40)
 		send(m, toSchedule...)
 		screen := m.render()
+		for _, place := range []string{placeBackup, placeDeployment, placeHostUpdates} {
+			screen += held(m, kittui.FieldID(fieldPlace+place)).Text + "\n"
+		}
 		for _, want := range tt.want {
 			if !strings.Contains(screen, want) {
-				t.Errorf("%v: the page lacks %q:\n%s", tt.lang, want, screen)
+				t.Errorf("%v: the section lacks %q:\n%s", tt.lang, want, screen)
 			}
 		}
 	}
@@ -58,50 +61,76 @@ func TestChangingTheScheduleGoesThroughTheBackendWithTheChangedPartsOnly(t *test
 	}
 	contains(t, m, "The maintenance window is changed")
 	send(m, "enter")
-	contains(t, m, "Schedule of the host: anchor 02:30, gap 90m", "Deployment: 04:00")
+	contains(t, m, "02:30", "1h30m", "04:00, mon,thu")
+	if m.set.pane.view.Changed() {
+		t.Fatal("the saved schedule still waits")
+	}
 }
 
-func TestScheduleFormWithoutAChangeIsRefused(t *testing.T) {
+// The host names the days and the durations in its own spelling; what was typed in another one is saved all the same.
+func TestASavedScheduleWaitsNoMoreInAnotherSpelling(t *testing.T) {
+	b := settingsBackend()
+	m := newTestModel(t, i18n.English, b, wideWidth, 40)
+	m.euid = func() int { return 0 }
+	daily := seq(keys("tab"), retype("120m"), keys("tab"), backspaces(30), typed("daily"))
+	send(m, seq(toSchedule, retype("02:30"), daily, keys("ctrl+s"))...)
+	contains(t, m, "Days: sun -> daily")
+	send(m, "y")
+	if m.set.pane.view.Changed() || held(m, fieldDays).Text != "mon,tue,wed,thu,fri,sat,sun" {
+		t.Fatalf("the saved schedule still waits:\n%s", m.render())
+	}
+	// The same value once more is no change of the host.
+	send(m, seq(keys("esc"), toSchedule, daily, keys("ctrl+s"))...)
+	if m.modal != nil || len(scheduleCalls[b]) != 1 || m.set.pane.view.Changed() {
+		t.Fatalf("the value in force was asked again:\n%s", m.render())
+	}
+	send(m, "esc")
+	if m.set.pane.open {
+		t.Fatalf("the settings stay open:\n%s", m.render())
+	}
+}
+
+func TestScheduleWithoutAChangeAsksNothing(t *testing.T) {
 	b := settingsBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
 	m.euid = func() int { return 0 }
 	send(m, seq(toSchedule, keys("ctrl+s"))...)
-	contains(t, m, "Nothing differs")
 	if m.modal != nil || len(scheduleCalls[b]) != 0 {
 		t.Fatal("an unchanged schedule was asked")
 	}
 }
 
-func TestScheduleFormSavesWithOldAndNewValue(t *testing.T) {
+func TestScheduleSavesWithOldAndNewValue(t *testing.T) {
 	m := newTestModel(t, i18n.German, settingsBackend(), wideWidth, settingsRows)
 	m.euid = func() int { return 0 }
 	send(m, seq(toSchedule, retype("04:30"), keys("ctrl+s"))...)
 	contains(t, m, "Anker: 01:00 -> 04:30")
 }
 
-func TestSchedulePageWithoutAReadableScheduleShowsTheReasonAndNoForm(t *testing.T) {
+func TestScheduleThatCannotBeReadShowsTheReasonAndNoField(t *testing.T) {
 	b := settingsBackend()
 	b.setSchedule(ScheduleInfo{Problem: "permission denied"})
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
 	send(m, toSchedule...)
-	contains(t, m, "The schedule cannot be read: permission denied")
-	if m.set.form != nil || strings.Contains(m.render(), "Anchor") {
-		t.Fatalf("the page offers a form:\n%s", m.render())
+	if got := held(m, fieldSchedNone).Text; got != "The schedule cannot be read: permission denied." {
+		t.Fatalf("the section shows %q", got)
+	}
+	if strings.Contains(m.render(), "Anchor") {
+		t.Fatalf("the section offers a field:\n%s", m.render())
 	}
 }
 
-func TestHiddenDeploymentKeepsTheSchedulePageAndHidesTheWindowPage(t *testing.T) {
+func TestHiddenDeploymentKeepsTheScheduleAndHidesTheWindowPage(t *testing.T) {
 	d := instanceDeploy()
 	d.hidden = true
 	m, _ := deployModel(t, i18n.English, d, 1000, wideWidth, goldenRows, true)
-	if m.pageHidden(pageSchedule) || !m.pageHidden(pageWindow) {
-		t.Fatalf("schedule hidden %v, window hidden %v", m.pageHidden(pageSchedule), m.pageHidden(pageWindow))
+	if !m.pageHidden(pageWindow) {
+		t.Fatal("the page of the window is not hidden")
 	}
-	m.enter(areaSettings)
-	m.selectTab(kittui.TabID(pageSchedule))
+	send(m, toSchedule...)
 	screen := m.render()
 	if !strings.Contains(screen, "Schedule") || strings.Contains(screen, "Maintenance window") {
-		t.Fatalf("the Settings tabs of a hidden Deployment:\n%s", screen)
+		t.Fatalf("the sections of a hidden Deployment:\n%s", screen)
 	}
 }
 

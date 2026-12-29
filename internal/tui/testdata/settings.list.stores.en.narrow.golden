@@ -1,0 +1,24 @@
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                                     
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+  ║ ──────────────────────────────────────────────────────────────────────── ║═╗
+  ║   Appearance       │ [ clean up ]                                        ║ ║
+  ║   General          │                                                     ║ ║
+  ║   Schedule         │       NAME                        SIZE  RETENTION   ║═╝
+  ║   Host channels    │       ───────────────────────────────────────────── ║─╮
+  ║ > Storage          │   ▾ Host                                            ║ │
+ [║   Areas            │ >     Usage history               3.0…  365d        ║ │
+  ║                    │   ▾ Deploy rootless:alice                           ║─╯
+  ║                    │       Orders of control stations  102…  1000 entri… ║  
+  ║                    │       Stack handovers             10 B  own rule    ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+  ║                    │                                                     ║  
+──║                    │                                                     ║  
+  ║                                                                          ║  
+  ║ enter details  u clean up  R reload  / search  esc close                 ║  
+──╚══════════════════════════════════════════════════════════════════════════╝──
+                                                             ⠋ Run web-shop 0:42

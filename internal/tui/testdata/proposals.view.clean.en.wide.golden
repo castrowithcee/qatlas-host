@@ -19,7 +19,6 @@
         Webhooks          │    service log, release note cache) are deleted for good, as each store would delete them   
         Backups           │    itself at its next write. Entries inside their retention are kept. A deleted entry       
         Limits            │    cannot be restored. Backups, run history, channels and settings are not touched.         
-  ▸ ⚙ Settings            │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -34,7 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

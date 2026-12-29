@@ -19,7 +19,7 @@
         Webhooks          │ ║ The system engine gets a service with its own system user. A ║                            
         Backups           │ ║ rootless engine gets a service that runs as the user who     ║                            
         Limits            │ ║ owns that engine.                                            ║                            
-  ▸ ⚙ Settings            │ ║                                                              ║                            
+                          │ ║                                                              ║                            
                           │ ║           [ rootless engine ]  > cancel <  [ system engine ] ║                            
                           │ ╚══════════════════════════════════════════════════════════════╝                            
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

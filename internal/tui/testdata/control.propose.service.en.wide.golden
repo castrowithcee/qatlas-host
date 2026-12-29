@@ -9,7 +9,7 @@
   ▸ ◌ Network             │Service                                                                                      
   ▸ ▤ Deployment          │ _                                                                                           
     ⌖[Control]            │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-  ▸ ⚙ Settings            │The full name of the service, such as nginx.service. It does not restart the host.           
+                          │The full name of the service, such as nginx.service. It does not restart the host.           
                           │Reason (optional)                                                                            
                           │ empty                                                                                       
                           │──────────────────────────────────────────────────────────────────────────────────────────── 
@@ -23,8 +23,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

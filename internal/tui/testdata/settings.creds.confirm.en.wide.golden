@@ -15,10 +15,10 @@
         Proposals        ▐│T║                                   > cancel <  [ yes, do it ] ║                            
        [Credentials]     ▐│ ╚══════════════════════════════════════════════════════════════╝                            
         Maintenance wind…▐│━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Notifications    ▐│hidden: the registry token, or the GitHub token                                              
-        Webhooks         ▐│                                                                                             
-        Backups          ▐│                                                                                             
-        Limits           ▕│                                                                                             
+        Notifications    ▕│hidden: the registry token, or the GitHub token                                              
+        Webhooks         ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │● not saved yet                                                         [ discard ]  [ save ]
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

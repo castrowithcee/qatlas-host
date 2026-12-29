@@ -8,7 +8,7 @@
   ▦  ││     [ reload (R) ]                             │
   ◌  │╰────────────────────────────────────────────────╯
  [▤] │      STACK                        FILES  STATE   
-  ⚙  │      ─────────────────────────────────────────── 
+     │      ─────────────────────────────────────────── 
      │> [x] ▾ demo-stack                 2      ready  ▐
      │  [x]     demo-stack/.env                 modifi…▐
      │  [x]     demo-stack/compose.yaml         modifi…▐
@@ -17,8 +17,8 @@
      │╭─ demo-stack ─────────────────────────── ready ─╮
      ││ /srv/stacks-example                            │
      ││ + commits these files as one commit, pushes it │
-     ││ where the folder has a remote, and rolls the   │
-     ││ stack out.                                     │
+─────││ where the folder has a remote, and rolls the   │
+  ⚙  ││ stack out.                                     │
   »  │╰────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────
                   ⠋ Run web-shop 19:00:30  ● uncommitted

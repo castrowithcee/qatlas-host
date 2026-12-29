@@ -18,11 +18,11 @@
         Läufe            ▐││   the change                                                                             │▕
         Container        ▐││ Backup  geht                                                                             │▐
         Vorschläge       ▐││   a backup saves the data directories data/db                                            │▐
-        Zugangsdaten     ▐││ Geheimnisse schwärzen  geht                                                              │▐
-        Wartungsfenster  ▐││   the values of secrets.env (2 key(s)) are redacted in logs and messages                 │▐
-        Benachrichtigung…▐││ secrets-env-not-ignored  Warnung                                                         │▐
-        Webhooks         ▕││   secrets.env is not listed in .gitignore                                                │▐
-        Backups          ▕││   Zu tun: Add the line 'secrets.env' to the .gitignore.                                  │▐
+        Zugangsdaten     ▕││ Geheimnisse schwärzen  geht                                                              │▐
+        Wartungsfenster  ▕││   the values of secrets.env (2 key(s)) are redacted in logs and messages                 │▐
+        Benachrichtigung…▕││ secrets-env-not-ignored  Warnung                                                         │▐
+──────────────────────────││   secrets.env is not listed in .gitignore                                                │▐
+    ⚙ Einstellungen       ││   Zu tun: Add the line 'secrets.env' to the .gitignore.                                  │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

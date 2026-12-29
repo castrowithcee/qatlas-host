@@ -19,8 +19,8 @@
         Webhooks          │  [ ] new-004  apps/new-004  starts                                                         ▕
         Backups           │  [ ] new-005  apps/new-005  starts                                                         ▕
         Limits            │  [ ] new-006  apps/new-006  starts                                                         ▕
-  ▸ ⚙ Settings            │  [ ] new-007  apps/new-007  starts                                                         ▕
-                          │  [ ] new-008  apps/new-008  starts                                                         ▕
+──────────────────────────│  [ ] new-007  apps/new-007  starts                                                         ▕
+    ⚙ Settings            │  [ ] new-008  apps/new-008  starts                                                         ▕
   « Collapse              │  [ ] new-009  apps/new-009  starts                                                         ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -9,7 +9,7 @@
   ◌  │╰───────────────────────────────────────────────╯▕
   ▤  │╭─ Permissions ─────────────────────────────────╮▕
  [⌖] ││ These run directly, without an approval on    │▕
-  ⚙  ││ the host. Everything else becomes a proposal. │▕
+     ││ the host. Everything else becomes a proposal. │▕
      ││ services  restart services                    │▕
      ││                                               │▕
      ││ Key of this station, which the administrator  │▕
@@ -37,8 +37,8 @@
      ││   maintenance window.                         │▐
      ││ 10-25 09:00  withdrawn: Install all availabl… │▐
      ││ 10-24 09:00  failed: Restart the service wor… │▐
-     ││ Why a change failed is shown on that host     │▐
-     ││ only.                                         │▐
+─────││ Why a change failed is shown on that host     │▐
+  ⚙  ││ only.                                         │▐
   »  │╰───────────────────────────────────────────────╯▐
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -18,7 +18,7 @@
   ▸ ▦ Software            │    this program.                                                                            
   ▸ ◌ Network             │                                                                                             
   ▸ ▤ Deployment          │  Effect if applied now                                                                      
-  ▸ ⚙ Settings            │    The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is restarted, so it is not     
+                          │    The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is restarted, so it is not     
                           │    reachable for a moment and a call in that moment is lost. If its unit file differs from  
                           │    the one of this program, the file is rewritten and systemd reloads its units first.      
                           │    Hooks, secrets and the address stay as they are.                                         
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Settings            │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

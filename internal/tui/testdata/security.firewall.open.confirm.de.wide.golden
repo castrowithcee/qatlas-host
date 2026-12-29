@@ -15,7 +15,7 @@
   ▸ ▦ Software            │╰╔═ Host ändern ════════════════════════════════════════════ × ═╗──────────────────────────╯ 
   ▸ ◌ Netzwerk            │ ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║                            
   ▸ ▤ Deployment          │ ║   Grund: demo blog                                           ║                            
-  ▸ ⚙ Einstellungen       │ ║                                                              ║                            
+                          │ ║                                                              ║                            
                           │ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
                           │ ║ machen.                                                      ║                            
                           │ ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

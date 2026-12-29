@@ -203,7 +203,7 @@ acc_first_setup() {
 	step 'Settings > Schedule: the maintenance window is moved away from now through the schedule'
 	win_start=$(date -u -d '+12 hours' +%H:%M)
 	tui_area platform/schedule
-	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
+	# The section is the form of the schedule; a click takes the focus of its first field, wherever the focus
 	# stood before. The deployment place is the anchor plus the gap, so the anchor is two hours before the start.
 	tui_wait 'Time zone' 10
 	tui_click Anchor
@@ -226,10 +226,7 @@ acc_first_setup() {
 	tui_wait 'Change the schedule of the host?' 10
 	tui_send y
 	tui_wait 'The maintenance window is changed' 20
-	tui_send Enter
-	# The saved form keeps the focus; Escape leaves it, so the next step can open another area.
-	tui_send Escape
-	sleep 0.3
+	tui_settings_close
 
 	step 'Deployment > Notifications: a webhook channel is added and its test message is sent'
 	own_channels

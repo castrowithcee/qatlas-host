@@ -12,13 +12,13 @@
          [Übersicht]     ▐││║ dem Backup überschrieben. Danach wird der Stack wieder       ║                          │▕
           Update-Regeln  ▐│╰║ gestartet. Das lässt sich nicht rückgängig machen.           ║──────────────────────────╯▕
           Backup         ▐│╭║ 10-23 03:10                                                  ║──────────────────────────╮▕
-          Compose        ▐││║ 11.0 MiB                                                     ║                          │▕
-          Prüfung        ▐│╰║                                                              ║──────────────────────────╯▕
+          Compose        ▕││║ 11.0 MiB                                                     ║                          │▕
+          Prüfung        ▕│╰║                                                              ║──────────────────────────╯▕
         Änderungen       ▕│╭║                             > abbrechen <  [!ja, ausführen ] ║──────────────────────────╮▕
         Läufe            ▕││╚══════════════════════════════════════════════════════════════╝                          │▕
         Container        ▕││   Quelle example/app                                                                     │▕
-        Vorschläge       ▕││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
-        Zugangsdaten     ▕││     Adds a dark theme.                                                                   │▕
+──────────────────────────││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+    ⚙ Einstellungen       ││     Adds a dark theme.                                                                   │▕
   « Einklappen            ││                                                                                          │▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

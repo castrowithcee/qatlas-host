@@ -8,7 +8,7 @@
   ▦  │  expires    11-13 11:00                                                 ▐
   ◌  │  state      open                                                        ▐
  [▤] │                                                                         ▐
-  ⚙  │  Proposed                                                               ▐
+     │  Proposed                                                               ▐
      │    stack: demo                                                          ▐
      │    action: cancel                                                       ▐
      │    reason: after the import                                             ▐
@@ -17,8 +17,8 @@
      │    Warning, stack demo: the run in progress ends. A run still waiting or▐
      │    pulling images ends failed and the stack runs unchanged. A run that  ▐
      │    already stopped the stack or went further is ROLLED BACK: its data is▐
-     │    restored from the backup of the run, and a commit that puts the stack▐
-     │    folder back is pushed to the branch. That commit counts as failed, so▐
+─────│    restored from the backup of the run, and a commit that puts the stack▐
+  ⚙  │    folder back is pushed to the branch. That commit counts as failed, so▐
   »  │    no automatic run starts for it until someone deploys. Without a run  ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                                                 

@@ -15,10 +15,10 @@
         Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│                                                                                             
-        Benachrichtigung…▐│                                                  ╭────────────────────────────────────────╮ 
-        Webhooks         ▐│                                                  │ ✓ Gespeichert, noch nicht committet. + │ 
-        Backups          ▐│                                                  │   committet den Ordner.                │ 
-        Limits           ▕│                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+        Benachrichtigung…▕│                                                  ╭────────────────────────────────────────╮ 
+        Webhooks         ▕│                                                  │ ✓ Gespeichert, noch nicht committet. + │ 
+──────────────────────────│                                                  │   committet den Ordner.                │ 
+    ⚙ Einstellungen       │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │                                                  ╰────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  ⠋ Lauf web-shop 0:42  ● nicht committet

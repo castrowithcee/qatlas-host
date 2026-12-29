@@ -11,7 +11,7 @@
   ▸ ▦ Software            │      Was du tun kannst: Füge Speicher oder Swap hinzu oder starte weniger Stacks            
   ▸ ◌ Netzwerk            │      gleichzeitig.                                                                          
   ▸ ▤ Deployment          │    Hinweis: Der Stand stammt von einem anderen Server, daher lässt eine Wiederherstellung   
-  ▸ ⚙ Einstellungen       │    an den alten Ort die Teile von /etc aus, die zu jenem Server gehören.                    
+                          │    an den alten Ort die Teile von /etc aus, die zu jenem Server gehören.                    
                           │      Was du tun kannst: Übernimm, was du aus den ausgelassenen Teilen brauchst, von Hand,   
                           │      oder stelle sie in einen anderen Ordner wieder her.                                    
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

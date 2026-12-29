@@ -13,28 +13,18 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
-// areas are the main points with the icons of the preference.
+// areas are the main points with the icons of the preference. The settings are a window, never the area shown.
 func (m *model) areas() []kittui.Area {
 	icons := map[string][3]string{uiprefs.IconsUnicode: {"◆", "⌖", "⚙"}, uiprefs.IconsNerdFont: {"\uf0c2", "\uf233", "\uf013"}}[m.prefs.Icons]
 	return []kittui.Area{
 		{ID: areaControl, Title: controlview.TextArea, Icon: icons[1]},
-		{ID: areaPlatform, Title: tuiparts.TextAreaPlatform, Icon: icons[2], Tabs: []kittui.Tab{{ID: "general", Title: textPageGeneral}}},
+		{ID: areaPlatform, Title: tuiparts.TextAreaPlatform, Icon: icons[2], Window: true},
 	}
-}
-
-func (m *model) tab() kittui.TabID {
-	if m.area == areaPlatform {
-		return "general"
-	}
-	return "control"
 }
 
 // workZone is the zone of the content of the page.
 func (m *model) workZone() kittui.FocusZone {
-	switch {
-	case m.area == areaPlatform:
-		return kittui.ZoneForm
-	case m.phase == phaseOpen && m.ctl.Open():
+	if m.phase == phaseOpen && m.ctl.Open() {
 		return kittui.ZoneDetail
 	}
 	return kittui.ZoneRows
@@ -46,19 +36,13 @@ func (m *model) zones() []kittui.FocusZone {
 
 func (m *model) onSidebar() bool { return m.zone == kittui.ZoneSidebar }
 
-// openArea shows an area; the focus stays on the sidebar where it is.
-func (m *model) openArea(id kittui.AreaID) {
-	side := m.onSidebar()
-	if m.area = id; !side {
-		m.zone = m.workZone()
-	}
-}
-
-// pickPlace shows the place a choice of the sidebar or of the menu names and leaves the focus on the sidebar; the zero
-// value is none.
+// pickPlace shows the page a choice of the sidebar or of the menu names and leaves the focus on the sidebar, or opens
+// the settings and leaves the focus where it is; the zero value is none.
 func (m *model) pickPlace(c kittui.PathChoice) {
-	if c.Area != "" {
-		m.openArea(c.Area)
+	switch c.Area {
+	case areaPlatform:
+		m.openSettings()
+	case areaControl:
 		m.zone = kittui.ZoneSidebar
 	}
 }
@@ -130,7 +114,7 @@ func stationHints() []kittui.Hint {
 // mainActions are the actions of the shown page that stand first in the action bar.
 func (m *model) mainActions() []kittui.Hint {
 	switch {
-	case m.area != areaControl || m.phase != phaseOpen || m.ctl.Input() == kittui.InputText:
+	case m.phase != phaseOpen || m.ctl.Input() == kittui.InputText:
 		return nil
 	case m.ctl.Covered():
 		return m.ctl.Hints()
@@ -142,10 +126,6 @@ func (m *model) footerHints() []kittui.Hint {
 	switch {
 	case m.sidebar.Open(m.width):
 		return tuiparts.SidebarHints()
-	case m.zone == kittui.ZoneForm:
-		return append(m.general.Hints(), m.everywhere()...)
-	case m.area == areaPlatform:
-		return append(m.navHints(), m.everywhere()...)
 	case m.phase != phaseOpen && m.zone == kittui.ZoneRows:
 		return append(append([]kittui.Hint{{Action: tuiparts.ActEnter, Label: kittui.TextKeyEnter}}, m.navHints()...), m.everywhere()...)
 	case m.phase != phaseOpen:
@@ -165,7 +145,7 @@ func (m *model) frame() *kittui.Frame { return kittui.NewFrame(m.pageKeys(), m.t
 func (m *model) frameSpec() kittui.FrameSpec {
 	icons := map[string]string{uiprefs.IconsUnicode: "◆", uiprefs.IconsNerdFont: "\uf0c2"}
 	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, StatusBar: m.prefs.StatusBar, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
-		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: kittui.NavSidebar, Sidebar: m.sidebar, Focus: m.zone, Input: m.input(),
+		Areas: m.areas(), ActiveArea: areaControl, ActiveTab: tabControl, Nav: kittui.NavSidebar, Sidebar: m.sidebar, Focus: m.zone, Input: m.input(),
 		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
 		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.cardHints(m.footerHints()))}
 	if mark, ok := m.msgs.Inbox.Mark(m.text); ok {
@@ -197,13 +177,7 @@ func (m *model) workspace(room kittui.Rect) string {
 	inside := !m.onSidebar() && (!m.windows.Active() || m.menuOpen())
 	m.start.SetFocused(inside)
 	m.ctl.SetFocused(inside)
-	m.general.SetFocused(inside)
-	switch {
-	case m.area == areaPlatform:
-		view, targets := m.general.View(m.styles, room.Width, room.Height)
-		m.body, m.wheel = targets, m.general.Wheel
-		return view
-	case m.phase == phaseOpen:
+	if m.phase == phaseOpen {
 		return m.ctl.Draw(room.Width, room.Height)
 	}
 	return m.drawStart(room.Width, room.Height)

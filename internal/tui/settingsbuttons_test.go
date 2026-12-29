@@ -20,10 +20,6 @@ func settingsButtonIDs(m *Model) []kittui.ActionID {
 
 func TestSettingsActionsOfferOnlyTheActionsOfTheRowAndPage(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	send(m, toGeneral...)
-	if got := settingsButtonIDs(m); got != nil {
-		t.Fatalf("General has actions: %v", got)
-	}
 	send(m, toCreds...)
 	if got := settingsButtonIDs(m); !slices.Equal(got, []kittui.ActionID{actAdd, actRemove}) {
 		t.Fatalf("credentials: %v", got)

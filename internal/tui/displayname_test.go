@@ -18,16 +18,8 @@ func toDisplayNameField(t *testing.T, m *Model, b *fakeBackend, info DisplayName
 	readSwitch(m, demoFreeProposals(t, false))
 	m.savePrefs = func(uiprefs.Prefs) error { return nil }
 	toHostPage(m)
-	if info.Problem != "" {
-		send(m, "pgup") // the read-only line takes no focus, so its section is paged to
-		return
-	}
-	focused := func() bool { return m.set.form != nil && m.set.form.form.Focused() == fieldDisplayName }
-	for i := 0; i < 40 && !focused(); i++ {
-		send(m, "down")
-	}
-	if !focused() {
-		t.Fatalf("no field Display name:\n%s", m.render())
+	if info.Problem == "" { // the read-only line takes no focus
+		toGeneralField(t, m, fieldDisplayName)
 	}
 }
 
@@ -101,7 +93,7 @@ func TestDisplayNameRefusesAnInvalidNameBeforeAsking(t *testing.T) {
 
 func TestDisplayNameWithAnUnusableFileNamesItAndOffersNoChange(t *testing.T) {
 	m, f := displayNameModel(t, DisplayNameInfo{Problem: "the display name file cannot be used: /etc/qhost-deploy/display-name.json is malformed"})
-	contains(t, m, "display-name.json is", "malformed")
+	contains(t, m, "deploy/display-name.json", "malformed")
 	send(m, "ctrl+s")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving asked or ran something: %v", f.reqs)

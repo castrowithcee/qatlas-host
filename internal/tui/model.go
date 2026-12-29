@@ -33,8 +33,7 @@ var (
 const (
 	areaStacks kittui.AreaID = "stacks"
 	areaRuns   kittui.AreaID = "runs"
-	// areaSettings holds the preferences of the device, the credentials, the maintenance window and the
-	// notifications.
+	// areaSettings holds the credentials, the maintenance window, the notifications and the profiles.
 	areaSettings kittui.AreaID = "settings"
 	// areaContainers lists every container of the host.
 	areaContainers kittui.AreaID = "containers"
@@ -320,9 +319,6 @@ func newModel(c config) (*Model, error) {
 	}
 	// The start area comes after newSystem: a start in Monitoring sets the page of the System screen.
 	m.startArea(c.start)
-	if m.area == areaSettings {
-		m.showPage(false)
-	}
 	if m.sidebar, err = tuiparts.NewSidebar(m.prefs, m.rememberSidebar, keys); err != nil {
 		return nil, err
 	}
@@ -440,7 +436,7 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case grantsMsg:
 		m.applyGrants(msg)
 	case settingsLoadMsg:
-		m.settingsLoaded(msg)
+		onPage(m, func() any { m.applySettingsLoad(msg); return nil })
 	case keyLoadMsg:
 		m.applyKeyLoad(msg)
 	case settingMsg:
@@ -760,7 +756,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actHeld, actAdmit, actAdmitAll, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actNotesCollapse, actNotesExpand, actProfileSource, actProfileSourceRemove, actProfileTake, actProfileCompare, actProfileExport, actHostReboot, actRebootList, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, controlview.ActCtlDevice, controlview.ActCtlMove, controlview.ActCtlMoves, controlview.ActCtlMoveCancel, controlview.ActCtlProfile, actBackupKeepKeys,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actHeld, actAdmit, actAdmitAll, actShowCommit, actCancelRun, actStackRemove, actNotesCollapse, actNotesExpand, actProfileSource, actProfileSourceRemove, actProfileTake, actProfileCompare, actProfileExport, actHostReboot, actRebootList, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, controlview.ActCtlContainer, controlview.ActCtlCheck, controlview.ActCtlDevice, controlview.ActCtlMove, controlview.ActCtlMoves, controlview.ActCtlMoveCancel, controlview.ActCtlProfile, actBackupKeepKeys,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actRecipeCorrect, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actClear, actProgramCheck, actFileCheck, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actGuideNext, actGuideAgain, actRights:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
@@ -959,7 +955,7 @@ func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 	case areaChanges:
 		return m.readChangesPage()
 	case areaSettings:
-		return m.showPage(false)
+		return m.loadPage(false)
 	case areaSystem:
 		return tea.Batch(m.loadSystem(true), m.showSystemPage())
 	case areaSecurity:
@@ -1037,9 +1033,13 @@ func (m *Model) render() string {
 		return m.styles.Paint(m.resizeView(), m.width, m.height)
 	}
 	m.styles = tuiparts.WithIcons(m.styles, m.prefs)
-	spec := m.frameSpec()
-	room := m.frame().Workspace(spec)
-	spec.Workspace = m.workspace(room.Width, room.Height)
+	var room kittui.Rect
+	spec := onPage(m, func() kittui.FrameSpec {
+		spec := m.frameSpec()
+		room = m.frame().Workspace(spec)
+		spec.Workspace = m.workspace(room.Width, room.Height)
+		return spec
+	})
 	view, targets, windows := m.drawScreen(spec)
 	switch {
 	case windows:

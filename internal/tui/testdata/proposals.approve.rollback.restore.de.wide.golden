@@ -19,7 +19,7 @@
         Webhooks          │ ║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║                            
         Backups           │ ║ Vorschlag.                                                   ║                            
         Limits            │ ║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
-  ▸ ⚙ Einstellungen       │ ║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║Update und kein             
+                          │ ║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║Update und kein             
                           │ ║ und das Backup dieses Updates wird eingespielt.              ║                            
                           │ ║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║Vorschlag enthält keine     
                           │ ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

@@ -19,7 +19,7 @@
         Webhooks          │    Anyone can make an archive. Read every line before you confirm.                         ▐
         Backups           │    !! web: privileged true (full control over this host)                                   ▐
         Limits            │    !! web mounts /var/run/docker.sock, which reaches the socket of the container engine    ▐
-  ▸ ⚙ Settings            │    (full control over this host)                                                           ▐
+                          │    (full control over this host)                                                           ▐
                           │    ! db mounts the folder /etc/hosts of this host (read-only)                              ▐
                           │    ! The setting backup.command runs this command: "sh" "-c" "echo hi"                     ▐
                           │    ! web: cap_add NET_ADMIN                                                                ▐
@@ -33,8 +33,8 @@
                           │  Images (2)                                                                                ▕
                           │    demo/web:1.2: here already                                                              ▕
                           │    demo/db:9: NOT for this architecture                                                    ▕
-                          │                                                                                            ▕
-                          │  Data                                                                                      ▕
+──────────────────────────│                                                                                            ▕
+    ⚙ Settings            │  Data                                                                                      ▕
   « Collapse              │    12.0 MiB in all                                                                         ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

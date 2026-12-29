@@ -8,7 +8,7 @@
   ▦  │                                                                          
   ◌  │●Observation (minutes)                                                   ▕
  [▤] │ 9999_                                                           was: 15 ▕
-  ⚙  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
+     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
      │ after an update a failure within this time rolls it back. Cover         ▐
      │ migrations after major updates, as a healthcheck that is green during   ▐
      │ the migration misses their errors (see check.http). 0 is off, at most   ▐
@@ -17,8 +17,8 @@
      │ Correct the field.                                                      ▕
      │ Run time limit                                                          ▕
      │ 30m                                                                     ▕
-     │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                          
+─────│─────────────────────────────────────────────────────────────────────────▕
+  ⚙  │                                                                          
   »  │● 1 unsaved change                                   [ discard ]  [ save ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

@@ -8,7 +8,7 @@
   ▦  │  läuft ab     11-13 14:00                                                
   ◌  │  Zustand      offen                                                      
  [▤] │                                                                          
-  ⚙  │  Vorgeschlagen                                                           
+     │  Vorgeschlagen                                                           
      │    Kanal: ops                                                            
      │                                                                          
      │  Wirkung bei Anwendung jetzt                                             
@@ -17,8 +17,8 @@
      │    mail.example.test. Die Nachricht verlässt diesen Host. Sonst ändert   
      │    sich nichts.                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

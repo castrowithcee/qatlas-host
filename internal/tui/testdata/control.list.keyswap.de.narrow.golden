@@ -9,12 +9,12 @@
   ◌  │  Leitstellen.                                    
   ▤  │                                                  
  [⌖] │  HOST                 ZUSTAND    SCHLÜSSELTAUSCH 
-  ⚙  │  ─────────────────────────────────────────────── 
+     │  ─────────────────────────────────────────────── 
      │> web.example.org      erreichb…  offen           
      │  db.example.org:2222  nicht er…  -               
      │  new.example.org      noch nic…  -               
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
                                     ⠋ Lauf web-shop 0:42

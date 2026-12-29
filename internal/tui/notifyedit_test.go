@@ -111,7 +111,7 @@ func TestOnlyChannelsOfTheHostOfferTheResourceEvents(t *testing.T) {
 			t.Errorf("a deploy service channel offers %s", e)
 		}
 	}
-	m.set.page = pageHostNotify
+	m.set.pane.open = true
 	for _, e := range events {
 		if !slices.Contains(m.channelEvents(), e) {
 			t.Errorf("a channel of the host lacks %s", e)
@@ -123,14 +123,14 @@ func TestOnlyChannelsOfTheHostOfferTheResourceEvents(t *testing.T) {
 // both pages and ticked only on purpose.
 func TestProposalSubmittedIsOfferedButNotTickedByDefault(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	for _, page := range []settingsPage{pageNotify, pageHostNotify} {
-		m.set.page = page
+	for _, page := range []bool{false, true} {
+		m.set.pane.open = page
 		if !slices.Contains(m.channelEvents(), control.NotifyEventProposalSubmitted) {
-			t.Errorf("page %v does not offer proposal-submitted", page)
+			t.Errorf("of the host %v: does not offer proposal-submitted", page)
 		}
 		def := m.defaultEvents()
 		if slices.Contains(def, control.NotifyEventProposalSubmitted) || len(def) != len(m.channelEvents())-1 {
-			t.Errorf("page %v ticks %v", page, def)
+			t.Errorf("of the host %v: ticks %v", page, def)
 		}
 	}
 }

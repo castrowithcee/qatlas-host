@@ -56,7 +56,7 @@ const (
 	actStackRestart                 = tuiparts.ActStackRestart
 	// The answers of a question, and of a result that started runs.
 	actYes = tuiparts.ActYes
-	// The keys of the Settings area and of its forms.
+	// The keys of the pages with settings and of their forms.
 	actNext                   = tuiparts.ActNext
 	actPrev                   = tuiparts.ActPrev
 	actSave                   = kittui.ActionSave
@@ -128,7 +128,7 @@ const (
 	// actInstance chooses the deploy service whose credentials or notification channels Settings shows.
 	actInstance kittui.ActionID = "instance"
 
-	// actVault sets up, opens or changes the vault of the host service on the Host channels page.
+	// actVault sets up, opens or changes the vault of the host service in the section Host channels.
 	actVault      kittui.ActionID = "vault"
 	actHookAdd    kittui.ActionID = "hookadd"
 	actHookRemove kittui.ActionID = "hookremove"

@@ -11,7 +11,7 @@
   ▸ ▦ Software            │  CPU load                  1.5x        2x       15m                                         
   ▸ ◌ Network             │  Disk forecast     under 7 days         -         -                                         
   ▸ ▤ Deployment          │                                                                                             
-  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │╭─ Disk space ──────────────────────────────────────────────────────────────────────────────╮
                           ││ The used share of every file system, each on its own, such as /srv. A full disk stops     │
-                          ││ databases and containers from writing. Warning and critical each apply once the share     │
-                          ││ stayed at or above the threshold for the time held.                                       │
+──────────────────────────││ databases and containers from writing. Warning and critical each apply once the share     │
+    ⚙ Settings            ││ stayed at or above the threshold for the time held.                                       │
   « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

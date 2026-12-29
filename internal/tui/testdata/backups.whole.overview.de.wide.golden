@@ -11,7 +11,7 @@
   ▸ ▦ Software            │   4  Alter Server ist aus                    ✓ erledigt                                     
   ▸ ◌ Netzwerk            │   5  Paketquellen und Pakete                 ✓ erledigt     1 ansehen                       
   ▸ ▤ Deployment          │   6  Software-Rezepte und Docker             ✗ gescheitert  the package lists did not load  
-  ▸ ⚙ Einstellungen       │   7  Konten und Gruppen                        ausgelassen                                  
+                          │   7  Konten und Gruppen                        ausgelassen                                  
                           │   8  Dateien der Konten und Dienste            offen                                        
                           │   9  Aufträge, eigene Units und Systemwerte    offen                                        
                           │  10  Qatlas Host mit seinem Vault              offen                                        
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:00

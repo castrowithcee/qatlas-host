@@ -9,7 +9,7 @@
   ▸ ◌ Netzwerk            ││           Sicherheitsupdates einspielen                                                  │▕
   ▸ ▤ Deployment          ││ recipes   einige Rezepte installieren                                                    │▕
     ⌖[Leitstelle]         ││           einige Rezepte einstellen                                                      │▕
-  ▸ ⚙ Einstellungen       ││                                                                                          │▕
+                          ││                                                                                          │▕
                           ││ Schlüssel dieser Leitstelle, den der Admin des Hosts zum Einschalten einer Gruppe unter  │▕
                           ││ Host > Leitstellen > Berechtigungen eingibt:                                             │▕
                           ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                       │▕
@@ -37,8 +37,8 @@
                           ││ 10-26 09:00  abgelehnt: Das Rezept fail2ban installieren                                 │▐
                           ││   Grund des Admins: Not before the maintenance window.                                   │▐
                           ││ 10-25 09:00  zurückgezogen: Alle verfügbaren Updates einspielen                          │▐
-                          ││ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                       │▐
-                          ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
+──────────────────────────││ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                       │▐
+    ⚙ Einstellungen       ││ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                               │▐
   « Einklappen            │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

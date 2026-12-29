@@ -8,7 +8,7 @@
   ▦  │║ >     legacy-blog-db-1   stopped     example.inval…  -       0       ▕ ║
   ◌  │║       legacy-blog-web-1  ok          example.inval…  5d1h    0       ▕ ║
  [▤] │╚════════════════════════════════════════════════════════════════════════╝
-  ⚙  │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
+     │╭─ Engine rootless:alice ────────────────────────────────────────────────╮
      ││       NAME               STATE  IMAGE                UPTIME  RESTARTS  │
      ││       ───────────────────────────────────────────────────────────────  │
      ││       photo-album-web-1  ok     example.invalid/ph…  10m     0       ▐ │
@@ -17,8 +17,8 @@
      ││ This engine has no deploy service: its containers are only shown, and  │
      ││ no key acts on them.                                                   │
      ││       NAME            STATE    IMAGE                 UPTIME  RESTARTS  │
-     ││       ───────────────────────────────────────────────────────────────  │
-     ││       old-shop-web-1  stopped  example.invalid/sho…  -       0       ▐ │
+─────││       ───────────────────────────────────────────────────────────────  │
+  ⚙  ││       old-shop-web-1  stopped  example.invalid/sho…  -       0       ▐ │
   »  │╰────────────────────────────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

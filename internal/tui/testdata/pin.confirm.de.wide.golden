@@ -9,12 +9,12 @@
   ▸ ◌ Netzwerk           ▐│ ║                                                              ║back  1 Fehler              
   ▾ ▤ Deployment         ▐│ ║ Wartungsfenster und update lassen die Image-Versionen des    ║t     keine                 
        [Stacks]          ▐│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║nnt   2 Warnungen           
-        Änderungen       ▐│ ║                                                              ║                            
-        Läufe            ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Änderungen       ▕│ ║                                                              ║                            
+        Läufe            ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
         Container        ▕│ ╚══════════════════════════════════════════════════════════════╝                            
         Vorschläge       ▕│                                                                                             
-        Zugangsdaten     ▕│                                                                                             
-        Wartungsfenster  ▕│                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

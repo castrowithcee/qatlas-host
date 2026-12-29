@@ -114,7 +114,9 @@ func TestContainerMetricsBrokenFileIsReadOnlyAndAsksNothing(t *testing.T) {
 	b := oneService()
 	b.errs = map[string]error{"system": control.NewError(control.CodeInternal, "the settings file /var/lib/qhost/container-metrics.json cannot be used")}
 	toMetricsField(t, m, b, "system")
-	contains(t, m, "/var/lib/qhost/container-metrics.json")
+	if got := held(m, fieldMetrics+"system").Text; !strings.Contains(got, "/var/lib/qhost/container-metrics.json") {
+		t.Fatalf("the section shows %q", got)
+	}
 	send(m, "ctrl+s")
 	if m.modal != nil || len(f.execs) != 0 {
 		t.Fatalf("saving asked or ran something: %v", f.execs)

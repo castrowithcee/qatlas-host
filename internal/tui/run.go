@@ -93,7 +93,9 @@ func PrefsSchema() (uiprefs.Schema, error) {
 	}
 	var ids []string
 	for _, a := range areas() {
-		ids = append(ids, string(a.ID))
+		if !a.Window {
+			ids = append(ids, string(a.ID))
+		}
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
 		Navigations: tuiparts.Navigations(), DefaultNavigation: uiprefs.NavigationSidebar, UsageLine: true, StatusBar: true, ReleaseCheck: true, RightClick: true,
@@ -103,7 +105,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 // formerStarts maps the start values of the areas the navigation had before it was grouped to their new area.
 var formerStarts = map[string]kittui.AreaID{
 	"stacks": areaDeployment, "runs": areaDeployment, "containers": areaDeployment, "proposals": areaDeployment,
-	"system": areaHost, "settings": areaPlatform,
+	"system": areaHost,
 }
 
 // rewritePrefs lets a file written by an earlier version load without a warning.
@@ -113,7 +115,7 @@ func rewritePrefs(raw map[string]any) {
 			raw["start"] = string(area)
 		}
 	}
-	tuiparts.DropNavigation(raw)
+	tuiparts.RewritePrefs(raw)
 	dropAreaBinding(raw)
 }
 

@@ -8,7 +8,7 @@
   ▦  │    wird                                          
   ◌  │                                                  
  [▤] │  mail-relay  fehlgeschlagen                      
-  ⚙  │    die Stack-Aktion ist fehlgeschlagen: compose  
+     │    die Stack-Aktion ist fehlgeschlagen: compose  
      │    stop failed                                   
      │                                                  
      │  wiki  nicht ausgeführt                          
@@ -17,8 +17,8 @@
      │                                                  
      │                                                  
      │                                                  
-     │                                                  
-     │                                                  
+─────│                                                  
+  ⚙  │                                                  
   »  │                                                  
 ─────┴──────────────────────────────────────────────────
       ⠋ Lauf web-shop 0:42  ● Stop 3 Stacks: gescheitert

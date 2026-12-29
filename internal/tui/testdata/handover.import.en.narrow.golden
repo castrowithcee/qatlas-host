@@ -8,7 +8,7 @@
   ▦  │  hand apply. Compare the SHA-256 checksum with the other host before you▐
   ◌  │  go on.                                                                 ▐
  [▤] │                                                                         ▐
-  ⚙  │  SHA-256 checksum of the archive                                        ▐
+     │  SHA-256 checksum of the archive                                        ▐
      │    abababababababababababababababababababababababababababababababab     ▐
      │    Compare it with the checksum the other host shows. If they differ,   ▐
      │    reject the proposal: the archive does not come from there.           ▐
@@ -17,8 +17,8 @@
      │  submitted 2026-10-30 14:00, expires 2026-11-06 14:00:                  ▐
      │    handover: m-00000000000000000000000000000002                         ▐
      │    stack:    shop                                                       ▐
-     │    source:   host-a (the name the control station gives it; nothing     ▕
-     │  proves it)                                                             ▕
+─────│    source:   host-a (the name the control station gives it; nothing     ▕
+  ⚙  │  proves it)                                                             ▕
   »  │  Preview of the import:                                                 ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

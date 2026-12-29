@@ -120,6 +120,17 @@ func (m *Model) overviewOpen() tea.Cmd {
 			return m.open(id)
 		}
 	}
+	if it.area == areaPlatform {
+		return m.openSettings(sectionHost) // the display name
+	}
+	m.overviewPage(it)
+	cmd := m.enter(it.area)
+	m.ov.from = it.area
+	return cmd
+}
+
+// overviewPage chooses the page of the area of it that the item stands for.
+func (m *Model) overviewPage(it ovItem) {
 	switch {
 	case strings.HasPrefix(it.key, unfinishedKey):
 		m.sys.page = pageChanges
@@ -142,9 +153,6 @@ func (m *Model) overviewOpen() tea.Cmd {
 	if it.key == backupKey {
 		m.bk.page = bkRegular
 	}
-	cmd := m.enter(it.area)
-	m.ov.from = it.area
-	return cmd
 }
 
 // overviewClick opens the clicked item: no other action acts on an entry of the overview.

@@ -17,8 +17,8 @@
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
   ║                                                  ║a 
   ║                   > cancel <  [ yes, with sudo ] ║  
-  ╚══════════════════════════════════════════════════╝  
-     │  only mounted configuration folder are part of   
+──╚══════════════════════════════════════════════════╝  
+  ⚙  │  only mounted configuration folder are part of   
   »  │  it.                                             
 ─────┴──────────────────────────────────────────────────
                       ⠋ Run web-shop 0:42  ● uncommitted

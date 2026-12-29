@@ -15,10 +15,10 @@
         Proposals        ▐│  mail-relay  /srv/stacks-example                                                           ▐
         Credentials      ▐│    mail-relay/.env  modified                                                               ▐
         Maintenance wind…▐│                                                                                            ▕
-        Notifications    ▐│  shop, shop-worker  /srv/stacks-example                                                    ▕
-        Webhooks         ▐│    shared/app.env  modified                                                                ▕
-        Backups          ▐│                                                                                            ▕
-        Limits           ▕│  Other files  /srv/stacks-example                                                          ▕
+        Notifications    ▕│  shop, shop-worker  /srv/stacks-example                                                    ▕
+        Webhooks         ▕│    shared/app.env  modified                                                                ▕
+──────────────────────────│                                                                                            ▕
+    ⚙ Settings            │  Other files  /srv/stacks-example                                                          ▕
   « Collapse              │    README.md  modified                                                                     ▕
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                   ⠋ Run web-shop 19:00:30  ● uncommitted

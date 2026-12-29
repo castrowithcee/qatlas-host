@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ Das Backup des Stacks demo-stack speichern?                ║        
   ◌  │ A║                                                              ║       ▕
  [▤] │ k║ Im Stack-Repository entsteht ein Commit mit den neuen        ║     ▾ ▕
-  ⚙  │──║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────▕
+     │──║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────▕
      │●A║ beim nächsten Update, die Einstellung für eine andere        ║       ▕
      │ 4║ Datenbank beim nächsten regelmäßigen Backup.                 ║her: 3 ▕
      │━━║ backup.retention.keep: 3 -> 4                                ║━━━━━━━▕
@@ -17,8 +17,8 @@
      │ H╚══════════════════════════════════════════════════════════════╝       ▐
      │ 30                                                                      ▐
      │─────────────────────────────────────────────────────────────────────────▐
-     │                                                                         ▐
-     │                                                                          
+─────│                                                                         ▐
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

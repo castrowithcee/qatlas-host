@@ -3,8 +3,6 @@ package tui
 import (
 	"strings"
 	"testing"
-
-	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
 func windowPageModel(t *testing.T, keys ...string) *Model {
@@ -18,7 +16,7 @@ func windowPageModel(t *testing.T, keys ...string) *Model {
 
 func TestWindowPageHasNoFormAndPointsToTheSchedule(t *testing.T) {
 	m := windowPageModel(t, toWindow...)
-	contains(t, m, "03:00", "Change it on the Schedule page")
+	contains(t, m, "03:00", "Change it in Settings > Schedule")
 	if m.set.page != pageWindow || m.set.form != nil {
 		t.Fatalf("page %q, form %+v", m.set.page, m.set.form)
 	}
@@ -38,42 +36,5 @@ func TestTheActionsOfTheWindowPageAct(t *testing.T) {
 	send(m, "esc")
 	if m.set.form != nil || m.set.page != pageWindow {
 		t.Fatalf("form %+v, page %q", m.set.form, m.set.page)
-	}
-}
-
-func TestSchedulePageShowsTheFormWithTheFocusOutside(t *testing.T) {
-	m := windowPageModel(t, toSchedule[:1]...)
-	contains(t, m, "Anchor", "Gap", "Days", "Duration", "Time zone", "01:00")
-	wantZone(t, m, kittui.ZoneSidebar)
-	if m.formFocused() {
-		t.Fatal("the form takes keys before tab or a click")
-	}
-	// Letters are shortcuts, not input, until the form has the focus.
-	send(m, "x")
-	if m.set.form.form.Changed() {
-		t.Fatal("a key outside the form changed it")
-	}
-	send(m, "tab")
-	wantZone(t, m, kittui.ZoneForm)
-	send(m, "x")
-	if !m.set.form.form.Changed() {
-		t.Fatal("typing did not reach the focused form")
-	}
-}
-
-func TestAClickIntoTheScheduleFormGivesItTheFocus(t *testing.T) {
-	m := windowPageModel(t, toSchedule[:1]...)
-	clickOn(t, m, "Duration")
-	wantZone(t, m, kittui.ZoneForm)
-}
-
-func TestLeavingTheScheduleFormWithChangesAsks(t *testing.T) {
-	m := windowPageModel(t, toSchedule...)
-	send(m, "x", "esc")
-	contains(t, m, "Discard")
-	send(m, "y")
-	wantZone(t, m, kittui.ZoneSidebar)
-	if m.set.form.form.Changed() {
-		t.Fatal("the discarded changes stayed")
 	}
 }

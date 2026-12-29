@@ -8,7 +8,7 @@
   ▦  │  ║ ⚠ ben zur Gruppe docker hinzufügen.                          ║        
   ◌  │  ║                                                              ║        
   ▤  │  ║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║        
-  ⚙  │  ║ praktisch root. Pakete oder Dienste können von einer         ║        
+     │  ║ praktisch root. Pakete oder Dienste können von einer         ║        
      │  ║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║        
      │  ║ im Journal und lässt sich rückgängig machen.                 ║        
      │  ║ $ gpasswd -a ben docker                                      ║        
@@ -17,8 +17,8 @@
      │  ╚══════════════════════════════════════════════════════════════╝        
      │      qhost        998    ada                                             
      │>     docker       999    ada                                             
-     │      nogroup      65534  nobody                                          
-     │                                                                          
+─────│      nogroup      65534  nobody                                          
+  ⚙  │                                                                          
   »  │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

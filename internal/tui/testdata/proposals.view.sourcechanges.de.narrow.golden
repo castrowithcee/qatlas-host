@@ -8,7 +8,7 @@
   ▦  │  von          ana (1001)                                                ▐
   ◌  │  eingereicht  10-30 18:00                                               ▐
  [▤] │  läuft ab     11-13 18:00                                               ▐
-  ⚙  │  Zustand      offen                                                     ▐
+     │  Zustand      offen                                                     ▐
      │                                                                         ▐
      │  Vorgeschlagen                                                          ▐
      │    Ordner: /srv/stacks-example                                          ▕
@@ -17,8 +17,8 @@
      │      demo-stack/.env                                                    ▕
      │      demo-stack/compose.yaml                                            ▕
      │                                                                         ▕
-     │  Wirkung bei Anwendung jetzt                                            ▕
-     │    betroffene Stacks: demo-stack                                        ▕
+─────│  Wirkung bei Anwendung jetzt                                            ▕
+  ⚙  │    betroffene Stacks: demo-stack                                        ▕
   »  │    Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen     ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                          ⠋ Lauf web-shop 0:42  ● nicht committet

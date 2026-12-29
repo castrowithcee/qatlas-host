@@ -8,7 +8,7 @@
   ▦  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
   ◌  │Ein Benutzer mit Zugang zu Qatlas Host oder eine Leitstelle mit der Rolle 
  [▤] │anfragen.                                                                 
-  ⚙  │Aktion                                                                    
+     │Aktion                                                                    
      │ Stack neu starten                                                     ▾  
      │───────────────────────────────────────────────────────────────────────── 
      │Letzter Tag                                                               
@@ -17,8 +17,8 @@
      │                                                                          
      │                                                                          
      │                                                                          
-     │                                                                          
-     │                                                                          
+─────│                                                                          
+  ⚙  │                                                                          
   »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

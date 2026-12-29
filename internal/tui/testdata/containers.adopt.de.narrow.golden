@@ -8,7 +8,7 @@
   ▦  │    Ordner: /srv/demo-foreign                                            ▐
   ◌  │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)     ▐
  [▤] │                                                                         ▐
-  ⚙  │  Fremdes Projekt                                                        ▐
+     │  Fremdes Projekt                                                        ▐
      │    Projekt: legacy-blog                                                 ▐
      │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml             ▐
      │    Env-Dateien (Labels): /srv/demo-foreign/.env                         ▐
@@ -17,8 +17,8 @@
      │    der Dienst kann ihn schreiben: ja                                    ▐
      │    Rechte werden gesetzt: nein                                          ▕
      │                                                                         ▕
-     │  Stacks (1)                                                             ▕
-     │    legacy-blog (Ordner .)                                               ▕
+─────│  Stacks (1)                                                             ▕
+  ⚙  │    legacy-blog (Ordner .)                                               ▕
   »  │      funktioniert: deploy                                               ▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

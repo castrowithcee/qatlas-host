@@ -8,7 +8,7 @@
   ▦  │  ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
   ◌  │●M║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║       ▐
  [▤] │ m║                                                              ║atisch ▐
-  ⚙  │━━║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║━━━━━━━▐
+     │━━║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║━━━━━━━▐
      │ a║ Regeln. Die Regeln wirken beim nächsten Update.              ║rderung▐
      │ O║ update.mode: "automatic" -> "manual"                         ║       ▕
      │ p║                                                              ║     ▾ ▕
@@ -17,8 +17,8 @@
      │ direct                                                                ▾ ▕
      │─────────────────────────────────────────────────────────────────────────▕
      │                                                                         ▕
-     │                                                                         ▕
-     │                                                                          
+─────│                                                                         ▕
+  ⚙  │                                                                          
   »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

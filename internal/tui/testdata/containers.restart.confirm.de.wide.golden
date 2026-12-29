@@ -19,7 +19,7 @@
         Webhooks          │ ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║                            
         Backups           │ ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║                            
         Limits            │ ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║                            
-  ▸ ⚙ Einstellungen       │ ║ nicht erreichbar.                                            ║                            
+                          │ ║ nicht erreichbar.                                            ║                            
                           │ ║ Zustand: ok (running)                                        ║                            
                           │ ║                                                              ║                            
                           │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
@@ -33,8 +33,8 @@
                           │                                                                                             
                           │                                                                                             
                           │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+──────────────────────────│                                                                                             
+    ⚙ Einstellungen       │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42
