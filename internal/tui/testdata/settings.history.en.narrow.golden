@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Host                                         
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ choose  discard                                        ↯ actions  ⍰ help 
-  ◎  │Proposals                                                                ▕
-  ▣  │ Free proposals                                                          ▕
-  ◈  │ off                                                                   ▾ ▕
-  ◷  │─────────────────────────────────────────────────────────────────────────▐
-  ▦  │Usage history                                                            ▐
-  ◌  │ Usage history                                                           ▐
-  ▤  │ on                                                                    ▾ ▐
- [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │ records the load of the host. With off, recording stops and existing    ▐
-     │ data ages out                                                           ▐
-     │ Keep raw values                                                         ▐
-     │ 1d                                                                      ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-     │ Keep minutes                                                            ▐
-     │ 7d                                                                      ▐
-     │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                         ▕
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Users                                            
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+ [║ ──────────────────────────────────────────────────────────────────────── ║S 
+  ║   Appearance       │ Changes here take effect once you save them.        ║─ 
+  ║   General          │                                                     ║  
+  ║ > Host             │  Free proposals           off                    ▾ ▕║  
+  ║   Schedule         │  agents may propose commands that Qatlas Host does ▕║  
+  ║   Areas            │  not check and cannot undo                         ▐║  
+  ║                    │                                                    ▐║  
+  ║                    │  Usage history          > on                     ▾ ▐║  
+  ║                    │  records the load of the host. With off, recording ▐║  
+  ║                    │  stops and existing data ages out                  ▐║  
+  ║                    │                                                    ▐║  
+  ║                    │  Keep raw values          1d                       ▕║─╮
+  ║                    │  10-second values, 1h to 7d, such as 24h or 1d     ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ enter choose  / search  esc close                                        ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                              ⠋ Run web-shop 0:42

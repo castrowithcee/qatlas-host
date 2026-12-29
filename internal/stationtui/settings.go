@@ -14,44 +14,38 @@ import (
 // deviceFields are the preferences this interface has. The others of the file belong to the interface of a host and stay.
 var deviceFields = []kittui.FieldID{uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldIcons, uiprefs.FieldMouse, uiprefs.FieldRightClick, uiprefs.FieldStatusBar, uiprefs.FieldFooter}
 
-// buildGeneral makes the form of Settings > General with the preferences in force.
-func (m *model) buildGeneral() error {
+// buildSettings makes the settings with the preferences in force. All of them apply at once.
+func (m *model) buildSettings() error {
 	schema, err := PrefsSchema()
 	if err != nil {
 		return err
 	}
-	fields, err := uiprefs.Settings{Schema: schema}.Fields(m.prefs)
+	sections, err := tuiparts.DeviceSections(uiprefs.Settings{Schema: schema}, m.prefs, m.Tooltips, func(id kittui.FieldID) bool {
+		return slices.Contains(deviceFields, id) || id == uiprefs.FieldReleaseCheck && m.SelfUpdate != nil
+	}, m.applySetting)
 	if err != nil {
 		return err
 	}
-	fields = slices.DeleteFunc(fields, func(f kittui.FormField) bool {
-		return !slices.Contains(deviceFields, f.ID) && (f.ID != uiprefs.FieldReleaseCheck || m.SelfUpdate == nil)
-	})
-	after := slices.IndexFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldRightClick })
-	fields = slices.Insert(fields, after+1, m.Tooltips.Field())
-	keys := tuiparts.FormKeys()
-	keys.Save = "" // the preferences of the device take effect at once
-	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: keys, Apply: m.applyGeneral}, m.keys.Page(onGeneral), m.text)
-	if err == nil {
-		m.general = form
-	}
+	m.settings, err = kittui.NewSettings(kittui.SettingsSpec{Sections: sections, Keys: tuiparts.SettingsKeys()}, m.keys.Page(onSettings), m.text)
 	return err
 }
 
-// generalAnswer runs what the form reported.
-func (m *model) generalAnswer(act kittui.ActionID) tea.Cmd {
-	if act == kittui.ActionBack {
-		m.move(act)
-	}
-	return nil
+// openSettings opens the settings over the page, which stays as it is.
+func (m *model) openSettings() {
+	m.settingsWindow = m.windows.OpenSettings(m.settings, func(act kittui.ActionID) tea.Cmd {
+		if act == kittui.ActionBack {
+			m.settingsWindow = nil
+		}
+		return nil
+	}).Screen(string(areaPlatform))
 }
 
-// applyGeneral checks, saves and puts in force one confirmed change. Nothing changes unless the write succeeded.
-func (m *model) applyGeneral(id kittui.FieldID, v kittui.FormValue) []kittui.FormProblem {
+// applySetting checks, saves and puts in force one confirmed change. Nothing changes unless the write succeeded.
+func (m *model) applySetting(id kittui.FieldID, v kittui.FormValue) []kittui.FormProblem {
 	t := m.text
 	refuse := func(cause string) []kittui.FormProblem { return []kittui.FormProblem{{Field: id, Cause: cause}} }
 	if m.SavePrefs == nil {
-		return refuse(t.Lookup(textGeneralCannotSave))
+		return refuse(t.Lookup(textSettingsCannotSave))
 	}
 	schema, err := PrefsSchema()
 	if err != nil {
@@ -65,7 +59,7 @@ func (m *model) applyGeneral(id kittui.FieldID, v kittui.FormValue) []kittui.For
 	m.Tooltips.Change(m.Tooltips.Take(id, v))
 	if err := m.SavePrefs(next); err != nil {
 		m.Tooltips.Change(oldTips)
-		return refuse(t.Lookup(textGeneralSaveFailed, err.Error()))
+		return refuse(t.Lookup(textSettingsSaveFailed, err.Error()))
 	}
 	relang := uiprefs.Language(next.Language) != uiprefs.Language(m.prefs.Language)
 	m.prefs = next
@@ -79,7 +73,7 @@ func (m *model) applyGeneral(id kittui.FieldID, v kittui.FormValue) []kittui.For
 	return nil
 }
 
-// appliedCmd hands out the commands of the changes of Settings > General since the last call.
+// appliedCmd hands out the commands of the changed settings since the last call.
 func (m *model) appliedCmd() tea.Cmd {
 	cmds := m.applied
 	m.applied = nil

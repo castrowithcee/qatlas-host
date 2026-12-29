@@ -173,7 +173,7 @@ func (m *Model) keepTab() {
 	m.lastTab[m.tabArea()] = m.activeTab()
 }
 
-// enterArea shows an area of the sidebar on the page it showed last, or on its first.
+// enterArea shows an area of the sidebar on the page it showed last, or on its first. The settings open over the page.
 func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 	shown := m.shownAreas()
 	i := slices.IndexFunc(shown, func(a kittui.Area) bool { return a.ID == id })
@@ -182,6 +182,8 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 		return nil
 	case len(shown[i].Tabs) == 0:
 		return m.enter(id)
+	case id == areaPlatform:
+		return m.openSettings("")
 	}
 	tab := shown[i].Tabs[0].ID
 	if last := m.lastTab[id]; slices.ContainsFunc(shown[i].Tabs, func(t kittui.Tab) bool { return t.ID == last }) {
@@ -212,6 +214,9 @@ func (m *Model) ownTabSelector(screen kittui.AreaID) func(kittui.TabID) tea.Cmd 
 // openTab shows a page of an area and gives the focus to the sidebar, as a click on it does. Unsaved
 // changes of the open form are asked about first.
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
+	if section, ok := paneTabs[settingsPage(tab)]; ok && area == areaPlatform {
+		return m.openSettings(section)
+	}
 	switch screen := screenOf(area, tab); {
 	case area != m.tabArea():
 		// Host and Monitoring share a screen, as Deployment and Settings do: another area changes the page below.

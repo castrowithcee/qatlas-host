@@ -13,16 +13,26 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
 
-// toGeneralField moves the focus of the General form down to the field id.
+// toGeneralField moves the focus in the open settings to the field id, whatever section it is in.
 func toGeneralField(t *testing.T, m *Model, id kittui.FieldID) {
 	t.Helper()
-	for range 30 {
-		if m.set.form.form.Focused() == id {
-			return
-		}
-		send(m, "down")
+	sections, err := m.paneSections()
+	if err != nil || !m.set.pane.open {
+		t.Fatalf("no settings, or %v", err)
 	}
-	t.Fatalf("the General form has no field %q", id)
+	for _, s := range sections {
+		if !slices.ContainsFunc(s.Fields, func(f kittui.FormField) bool { return f.ID == id }) {
+			continue
+		}
+		m.set.pane.view.Show(s.ID)
+		for range s.Fields {
+			if m.set.pane.view.Focused() == id {
+				return
+			}
+			send(m, "down")
+		}
+	}
+	t.Fatalf("the settings have no field %q to type into", id)
 }
 
 // savedPrefs records what the page saved and answers with err.
@@ -49,20 +59,16 @@ func generalModel(t *testing.T, s *savedPrefs) *Model {
 	return m
 }
 
-// The fields in focus order; a choice changes through its list and takes effect at once.
-var toLanguage = keys("down")
-
-func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
+func TestTheSettingsOpenOnTheirFirstSectionWithTheLoadedValues(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	m.prefs.MouseEnabled = false
-	send(m, "go:settings")
-	if m.set.page != pageGeneral {
-		t.Fatalf("the first page is %q", m.set.page)
+	drain(m, m.openSettings(""))
+	if got := m.set.pane.view.Section(); got != uiprefs.SectionLook {
+		t.Fatalf("the first section is %q", got)
 	}
-	contains(t, m, "General", "Appearance", "Start and controls", "Updates and sudo", "theme", "language", "terminal", "English",
-		"Interface colors.")
+	contains(t, m, "Appearance", "General", "Schedule", "Areas", "theme", "terminal", "Interface colors.")
 	toGeneralField(t, m, uiprefs.FieldMouse)
-	contains(t, m, "start view", "mouse", "off", "Clicks and the wheel in the program.")
+	contains(t, m, "language", "English", "start view", "mouse", "off", "Clicks and the wheel in the program.")
 }
 
 func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
@@ -70,10 +76,10 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 	m := generalModel(t, s)
 	old := m.prefs
 	themes := m.themes.Names()
-	send(m, toGeneral...)
+	send(m, toLook...)
 	send(m, "pick:next", "esc") // theme, whose list stays open
-	send(m, toLanguage...)      // language
-	send(m, "pick:next")        // deutsch
+	toGeneralField(t, m, uiprefs.FieldLanguage)
+	send(m, "pick:next") // deutsch
 	toGeneralField(t, m, uiprefs.FieldMouse)
 	send(m, "pick:next") // off
 	if len(s.calls) != 3 {
@@ -91,9 +97,7 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 		t.Fatalf("theme %q mouse %v lang %v", m.theme, m.mouseOn, m.lang)
 	}
 	// The form and the message are in the new language in the next frame.
-	contains(t, m, "Allgemein", "Start und Bedienung", "Maus", "aus")
-	send(m, "esc")
-	contains(t, m, "Allgemein", "Zeitplan")
+	contains(t, m, "Allgemein", "Startansicht", "Maus", "aus", "Zeitplan")
 }
 
 func TestGeneralLanguageRebuildsTheListsAndKeepsTheirState(t *testing.T) {
@@ -104,12 +108,12 @@ func TestGeneralLanguageRebuildsTheListsAndKeepsTheirState(t *testing.T) {
 		t.Fatalf("ticked %v", ticked)
 	}
 	send(m, toGeneral...)
-	send(m, toLanguage...)
 	send(m, "pick:next")
-	if got := m.set.form.form.Focused(); got != uiprefs.FieldLanguage || m.focus() != kittui.ZoneForm {
-		t.Fatalf("after the change of the language the focus is on %q in %v", got, m.focus())
+	if got := m.set.pane.view.Focused(); got != uiprefs.FieldLanguage {
+		t.Fatalf("after the change of the language the focus is on %q", got)
 	}
-	send(m, "esc", "go:stacks")
+	send(m, "esc")
+	wantZone(t, m, kittui.ZoneRows)
 	if !slices.Equal(m.list.Ticked(), ticked) || mustSelected(t, m.list) != selected {
 		t.Fatalf("ticked %v selected %q, before %v %q", m.list.Ticked(), mustSelected(t, m.list), ticked, selected)
 	}
@@ -145,7 +149,7 @@ func TestGeneralAThemeAppliesAndIsStoredAtOnce(t *testing.T) {
 	m := generalModel(t, nil)
 	m.savePrefs = func(p uiprefs.Prefs) error { return uiprefs.Save(path, p, schema) }
 	old := m.theme
-	send(m, toGeneral...)
+	send(m, toLook...)
 	send(m, "pick:next")
 	stored, warnings := uiprefs.Load(path, schema)
 	if len(warnings) != 0 || m.theme == old || stored.Theme != m.theme {
@@ -153,7 +157,7 @@ func TestGeneralAThemeAppliesAndIsStoredAtOnce(t *testing.T) {
 	}
 	send(m, "esc", "esc") // the list of themes stays open
 	if m.modal != nil {
-		t.Fatal("leaving General asks")
+		t.Fatal("closing the settings asks")
 	}
 }
 
@@ -161,7 +165,7 @@ func TestGeneralWriteErrorKeepsTheOldValueAndNamesTheReason(t *testing.T) {
 	s := &savedPrefs{err: errors.New("disk full in the example")}
 	m := generalModel(t, s)
 	old := m.prefs
-	send(m, toGeneral...)
+	send(m, toLook...)
 	send(m, "pick:next")
 	contains(t, m, "could not be saved", "disk full in the example")
 	if m.theme != old.Theme || m.prefs.Theme != old.Theme {
@@ -174,7 +178,7 @@ func TestGeneralWriteErrorKeepsTheOldValueAndNamesTheReason(t *testing.T) {
 	}
 	send(m, "esc")
 	if m.modal != nil {
-		t.Fatal("leaving General asks")
+		t.Fatal("closing the settings asks")
 	}
 }
 
@@ -202,16 +206,6 @@ func TestGeneralSavesDuringAServiceCall(t *testing.T) {
 	if !m.set.busy {
 		t.Fatal("the save ended the call")
 	}
-}
-
-func TestGeneralEscLeadsToTheSidebarWithoutAQuestionWhenNothingChanged(t *testing.T) {
-	m := generalModel(t, &savedPrefs{})
-	send(m, toGeneral...)
-	send(m, "esc")
-	if m.set.page != pageGeneral || m.set.form == nil || m.modal != nil {
-		t.Fatalf("page %q form %v modal %v", m.set.page, m.set.form, m.modal)
-	}
-	wantZone(t, m, kittui.ZoneSidebar)
 }
 
 // A typed text takes effect once its field is left, also by leaving the form.
@@ -321,10 +315,11 @@ func TestGeneralTakesTheCommonFieldsOfTheKit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	values := m.generalForm().form.Values()
+	send(m, toGeneral...)
+	values := m.set.pane.view.Values()
 	for _, f := range common {
 		if _, ok := values[f.ID]; !ok && f.ID != uiprefs.FieldNavigation {
-			t.Errorf("the page lacks the field %s", f.ID)
+			t.Errorf("the settings lack the field %s", f.ID)
 		}
 	}
 	if len(common) != 12 || len(values) <= len(common) {

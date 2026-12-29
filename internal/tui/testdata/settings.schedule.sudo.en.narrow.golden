@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Schedule             
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
 ─────┬──────────────────────────────────────────────────
-  ◉  │                                ↯ actions  ⍰ help 
-  ◎  │    Schedule of the host: anchor 01:00, gap 2h, t…
-  ▣  │      Backup: 01:00, sun, not set up yet          
-  ◈  │      Deployment: 03:00, sun, duration: 2h        
-  ╔═ Change the schedule ════════════════════════ × ═╗p…
+  ◉  │ close                          ↯ actions  ⍰ help 
+  ◎  │Settings                                        × 
+  ▣  │ ⌕ Search…                                        
+  ◈  │───────────────────────────────────────────────── 
+  ╔═ Change the schedule ════════════════════════ × ═╗  
   ║ ⚠ Change the schedule of the host?               ║  
-  ║                                                  ║ ▐
-  ║ The maintenance window follows the deployment    ║ ▐
- [║ place within seconds.                            ║━▐
+  ║                                                  ║  
+ [║ The maintenance window follows the deployment    ║  
+  ║ place within seconds.                            ║ ▐
   ║ Anchor: 01:00 -> 02:30                           ║ ▐
   ║ $ sudo qhost schedule set --anchor 02:30         ║ ▐
   ║   --output json                                  ║ ▐
-  ║                                                  ║ ▐
-  ║                   > cancel <  [ yes, with sudo ] ║─▐
+  ║                                                  ║ ▕
+  ║                   > cancel <  [ yes, with sudo ] ║ ▕
   ╚══════════════════════════════════════════════════╝ ▕
-     │ sun                                             ▕
-     │─────────────────────────────────────────────────▕
-     │                                                 ▕
+     │ Days                   sun                      ▕
+     │ daily, or weekdays such as mon,thu. Applies to  ▕
+     │ every place                                     ▕
      │                                                  
-  »  │● 1 unsaved change           [ discard ]  [ save ]
+  »  │● 1 unsaved change          [ discard ]  [ save ] 
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

@@ -33,8 +33,7 @@ var (
 const (
 	areaStacks kittui.AreaID = "stacks"
 	areaRuns   kittui.AreaID = "runs"
-	// areaSettings holds the preferences of the device, the credentials, the maintenance window and the
-	// notifications.
+	// areaSettings holds the credentials, the maintenance window, the notifications and the profiles.
 	areaSettings kittui.AreaID = "settings"
 	// areaContainers lists every container of the host.
 	areaContainers kittui.AreaID = "containers"
@@ -320,9 +319,6 @@ func newModel(c config) (*Model, error) {
 	}
 	// The start area comes after newSystem: a start in Monitoring sets the page of the System screen.
 	m.startArea(c.start)
-	if m.area == areaSettings {
-		m.showPage(false)
-	}
 	if m.sidebar, err = tuiparts.NewSidebar(m.prefs, m.rememberSidebar, keys); err != nil {
 		return nil, err
 	}
@@ -959,7 +955,7 @@ func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 	case areaChanges:
 		return m.readChangesPage()
 	case areaSettings:
-		return m.showPage(false)
+		return m.loadPage(false)
 	case areaSystem:
 		return tea.Batch(m.loadSystem(true), m.showSystemPage())
 	case areaSecurity:
@@ -1037,9 +1033,13 @@ func (m *Model) render() string {
 		return m.styles.Paint(m.resizeView(), m.width, m.height)
 	}
 	m.styles = tuiparts.WithIcons(m.styles, m.prefs)
-	spec := m.frameSpec()
-	room := m.frame().Workspace(spec)
-	spec.Workspace = m.workspace(room.Width, room.Height)
+	var room kittui.Rect
+	spec := onPage(m, func() kittui.FrameSpec {
+		spec := m.frameSpec()
+		room = m.frame().Workspace(spec)
+		spec.Workspace = m.workspace(room.Width, room.Height)
+		return spec
+	})
 	view, targets, windows := m.drawScreen(spec)
 	switch {
 	case windows:

@@ -279,7 +279,7 @@ func (m *Model) refusedForChanges(msg settingMsg, text string) bool {
 	if errorCode(msg.err) != control.CodeLocalChanges || !m.askLocalChanges(text, msg.name) {
 		return false
 	}
-	if f := m.set.form; f != nil && !f.ownSettings() {
+	if f := m.set.form; f != nil {
 		f.problem(text, m.text.Lookup(textFormRetry))
 	}
 	return true

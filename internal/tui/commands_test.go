@@ -34,14 +34,11 @@ func commandStates() []commandState {
 	states = append(states, commandState{"stacks sidebar", foldersBackend, []string{"tab"}, false},
 		commandState{"runs sidebar", svcBackend, []string{"go:runs", "esc"}, false},
 		commandState{"system sidebar", demoBackend, []string{"go:system", "esc"}, false},
-		commandState{"settings sidebar", settingsBackend, []string{"go:settings", "esc", "next"}, false})
-	for area, backend := range map[string]func() *fakeBackend{"settings": settingsBackend, "system": demoBackend} {
-		for _, page := range []int{1, 2} {
-			keys := append([]string{"go:" + area, "esc"}, slices.Repeat([]string{"next"}, page)...)
-			// The schedule page of Settings is a form: tab gives it the text focus.
-			text := area == "settings" && page == 1
-			states = append(states, commandState{"page " + area + "/" + string(rune('0'+page)), backend, append(keys, "tab"), text})
-		}
+		commandState{"settings sidebar", settingsBackend, []string{"tab:deployment/credentials"}, false},
+		commandState{"host channels", settingsBackend, []string{"go:settings", "esc", "tab"}, false})
+	for _, page := range []int{1, 2} {
+		keys := append([]string{"go:system", "esc"}, slices.Repeat([]string{"next"}, page)...)
+		states = append(states, commandState{"page system/" + string(rune('0'+page)), demoBackend, append(keys, "tab"), false})
 	}
 	// The file browser of Host > Folders and the preview of a text file, over the invented tree.
 	browser := []string{"go:system", "esc", "next", "next", "tab"}
@@ -303,9 +300,18 @@ func openEveryTab(t *testing.T, m *Model, from string, start func()) {
 	t.Helper()
 	for _, c := range tabCommands(m) {
 		m.modal = nil
-		start()
+		if start(); m.set.pane.open {
+			m.closePane()
+		}
 		m.modal = nil // a page that only root can read says so when it is shown, as there is no sudo here
 		runCommand(m, "go "+c.Name)
+		if section, ok := paneTabs[settingsPage(c.Tab)]; ok {
+			if got := m.set.pane.view.Section(); !m.set.pane.open || got != section {
+				t.Fatalf("%s from %s opens the settings at %q", c.Name, from, got)
+			}
+			m.closePane()
+			continue
+		}
 		if m.cmdline != nil || m.tabArea() != c.Area || m.activeTab() != c.Tab {
 			t.Fatalf("%s from %s: line open %v, shows %s %s", c.Name, from, m.cmdline != nil, m.tabArea(), m.activeTab())
 		}
@@ -325,9 +331,9 @@ func tabCommands(m *Model) []kittui.Command {
 
 // A form with input asks before a command leaves it, as a change of the area does.
 func TestSubTabCommandAsksBeforeItDropsAForm(t *testing.T) {
-	m := newTestModel(t, i18n.English, detailGrantBackend(), wideWidth, 30)
-	drain(m, m.openTab(areaPlatform, kittui.TabID(pageSchedule)))
-	send(m, "tab", "9")
+	m := newTestModel(t, i18n.English, hookBackend(hookRunning)(), wideWidth, 30)
+	send(m, toHooks...)
+	send(m, "e", "9")
 	if m.set.form == nil || !m.set.form.form.Changed() {
 		t.Fatalf("the form holds no input:\n%s", m.render())
 	}

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ◉ Overview            │                                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Security            │ Display name                                                                                
-  ▸ ◈ Backups             │ empty                                                                                       
-  ▸ ◷ Monitoring          │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │Proposals                                                                                    
-  ▸ ◌ Network             │ Free proposals                                                                              
-  ▸ ▤ Deployment          │ off                                                                                      ▾  
-  ▾ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
-        General           │Usage history                                                                                
-       [Host]             │ Usage history                                                                               
-        Schedule          │ off                                                                                      ▾  
-        Host channels     │─╔═ Usage history ══════════════════════════════════════════ × ═╗─────────────────────────── 
-        Storage           │ ║ ⚠ Change the settings of the usage history?                  ║                            
-        Areas             │ ║                                                              ║                            
-                          │─║ The host service follows at once. Turned off, it stops       ║─────────────────────────── 
-                          │ ║ measuring and writing, and existing data is deleted as it    ║                            
-                          │ ║ ages past its retention. A shorter retention deletes the     ║                            
-                          │─║ surplus within the hour. Runs with sudo.                     ║─────────────────────────── 
-                          │ ║ $ sudo qhost host usage-history-settings set --enabled=false ║                            
-                          │ ║   --hours 730d --output json                                 ║                            
-                          │━║                                                              ║━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
-                          │ ╚══════════════════════════════════════════════════════════════╝                            
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │                                                                                             
+  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+       [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Search…                                                                                       ║          
+        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Ch║   General          │                                                                             ║          
+        Lo║ > Host          ●  │  Display name                                     empty                     ║          
+        Up║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
+        Co║   Areas            │  name in messages. Changing it needs sudo                                   ║          
+        Se║                    │                                                                             ║          
+        Pr║                 ╔═ Usage history ══════════════════════════════════════════ × ═╗              ▾  ║          
+  ▸ ▣ Secu║                 ║ ⚠ Change the settings of the usage history?                  ║k and cannot     ║          
+  ▸ ◈ Back║                 ║                                                              ║                 ║          
+  ▸ ◷ Moni║                 ║ The host service follows at once. Turned off, it stops       ║                 ║          
+  ▸ ▦ Soft║                 ║ measuring and writing, and existing data is deleted as it    ║     ▾  was: on  ║          
+  ▸ ◌ Netw║                 ║ ages past its retention. A shorter retention deletes the     ║d existing data  ║          
+  ▸ ▤ Depl║                 ║ surplus within the hour. Runs with sudo.                     ║                 ║          
+  ▸ ⚙ Sett║                 ║ Usage history: on -> off                                     ║                 ║          
+          ║                 ║ Keep hours: 365d -> 730d                                     ║                 ║          
+          ║                 ║ $ sudo qhost host usage-history-settings set --enabled=false ║                 ║          
+          ║                 ║   --hours 730d --output json                                 ║                 ║          
+          ║                 ║                                                              ║                 ║          
+          ║                 ║                               > cancel <  [ yes, with sudo ] ║es               ║          
+          ║                 ╚══════════════════════════════════════════════════════════════╝                 ║          
+          ║                    │ ●Keep hours                                     > 730d_          was: 365d  ║          
+          ║                    │  values per hour, 7d to 1825d, at least as long as minutes                  ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║─────────╮
+          ║                                                                                                  ║         │
+          ║ ● 2 unsaved changes                                                        [ discard ]  [ save ] ║         │
+          ║                                                                                                  ║         │
+          ║ esc close                                                                                        ║         │
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+                          ││ Login state and SSH keys are shown to root only.                                          │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

@@ -47,6 +47,6 @@ const tuiLongMore = "\n\n" +
 	"update (without sudo as root). The interface then reports the new version and offers to quit; it does not\n" +
 	"restart itself, and the old version keeps running until you start it again.\n\n" +
 	"The header shows the running version. The states, the messages, the load of the host and the note on a newer stable release\n" +
-	"(\"Update <newer>\", which a click installs like U) stand in a status bar in the last line; Settings > General can\n" +
+	"(\"Update <newer>\", which a click installs like U) stand in a status bar in the last line; Settings > Appearance can\n" +
 	"put them into the header instead. qhost looks for it in the background at start and at most once a day, silently on failure and never\n" +
 	"in a development build. Switch the check off under Settings > General or with QHOST_NO_UPDATE_CHECK=1, which wins."

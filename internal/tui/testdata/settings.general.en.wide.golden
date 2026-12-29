@@ -1,24 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  back                                                              ↯ actions  ⍰ help 
-  ▸ ◎ Host                │Each change applies at once, without saving.                                                 
-  ▸ ▣ Security            │                                                                                             
-  ▸ ◈ Backups             │Appearance                                                                     ▐             
-  ▸ ◷ Monitoring          │                                                                               ▐             
-  ▸ ▦ Software            │theme                                               > terminal               ▾ ▐             
-  ▸ ◌ Network             │Interface colors. The value terminal uses those of your terminal.              ▐             
-  ▸ ▤ Deployment          │                                                                               ▐             
-  ▾ ⚙ Settings            │language                                              English                ▾ ▐             
-       [General]          │The language of the interface. System follows this device.                     ▕             
-        Schedule          │                                                                               ▕             
-        Host channels     │icons                                                 Unicode                ▾ ▕             
-        Storage           │Nerd Font needs a patched font. A terminal without UTF-8 shows no icons.       ▕             
-        Areas             │                                                                               ▕             
-                          │usage line                                            off                    ▾ ▕             
-                          │The load of this machine.                                                      ▕             
-                          │                                                                               ▕             
-                          │status                                                at the bottom          ▾ ▕             
-                          │Where states, messages, usage and the note on a release stand. At the bottom   ▕             
-  « Collapse              │they form a status bar.                                                        ▕             
+  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
+  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+       [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Search…                                                                                       ║          
+        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Pr║   Appearance       │ Each change applies at once, without saving.                                ║          
+        Ch║ > General          │                                                                             ║          
+        Lo║   Schedule         │  language                                       > English                ▾ ▐║          
+        Up║   Areas            │  The language of the interface. System follows this device.                ▐║          
+        Co║                    │                                                                            ▐║          
+        Se║                    │  start view                                       Deployment             ▾ ▐║          
+        Pr║                    │  The view the program opens on. It applies from the next start.            ▐║          
+  ▸ ▣ Secu║                    │                                                                            ▐║          
+  ▸ ◈ Back║                    │  mouse                                            on                     ▾ ▐║          
+  ▸ ◷ Moni║                    │  Clicks and the wheel in the program. Off leaves the mouse to the terminal.▐║          
+  ▸ ▦ Soft║                    │  The keys always work.                                                     ▐║          
+  ▸ ◌ Netw║                    │                                                                            ▐║          
+  ▸ ▤ Depl║                    │  right click                                      on                     ▾ ▐║          
+  ▸ ⚙ Sett║                    │  Opens the menu of what lies under the pointer. Off ignores it, for a      ▐║          
+          ║                    │  terminal that takes the right click itself.                               ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  tooltips                                         on                     ▾ ▐║          
+          ║                    │  What a click does and its key, beside the resting pointer.                ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  editor                                           empty                    ▐║          
+          ║                    │  The command line of your editor. Empty takes VISUAL, then EDITOR, then    ▐║          
+          ║                    │  micro, nano or vi.                                                        ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │  check for updates                                off                    ▾ ▕║─────────╮
+          ║                    │  Asks the release server whether a newer version exists. Off sends nothing.▕║         │
+          ║                    │                                                                            ▕║         │
+          ║                                                                                                  ║         │
+          ║ enter choose  / search  esc close                                                                ║         │
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+                          ││ Login state and SSH keys are shown to root only.                                          │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

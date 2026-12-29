@@ -32,7 +32,7 @@ func (m *Model) sidebarOpen() bool { return m.sidebar.Open(m.width) && m.uncover
 
 // uncovered reports whether nothing stands over the page and takes its keys and clicks.
 func (m *Model) uncovered() bool {
-	return m.modal == nil && !m.helpOpen && m.msgs.window == nil && m.cmdline == nil && m.win.menu == nil && !m.navOpen() &&
+	return m.modal == nil && !m.set.pane.open && !m.helpOpen && m.msgs.window == nil && m.cmdline == nil && m.win.menu == nil && !m.navOpen() &&
 		!m.overlayOpen() && !m.doctorConfirming()
 }
 
@@ -65,9 +65,9 @@ func (m *Model) shows(c kittui.PathChoice) bool {
 		(c.Section == m.activeSection() || c.Section == "" && m.area != areaDetail)
 }
 
-// closeSidebar takes a sidebar that lies over the content away once a question or result came up under it.
+// closeSidebar takes a sidebar that lies over the content away once a question, a result or the settings came up.
 func (m *Model) closeSidebar() {
-	if m.modal != nil {
+	if m.modal != nil || m.set.pane.open {
 		m.sidebar.Act(nil, kittui.FrameSpec{Width: m.width}, actBack)
 	}
 }
@@ -93,8 +93,8 @@ func (m *Model) sidebarMouse(res kittui.MouseResult) (cmd tea.Cmd, taken bool) {
 	return m.choose(to), taken || open
 }
 
-// choose shows the place a choice of the sidebar or of the menu names and leaves the focus on the sidebar; the zero
-// value is none.
+// choose shows the place a choice of the sidebar or of the menu names and leaves the focus on the sidebar, but where the
+// settings opened over the page; the zero value is none.
 func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	if c.Area == "" {
 		return nil
@@ -108,7 +108,7 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	case c.Area != m.tabArea() || m.area == areaDetail:
 		cmd = m.areaClick(c.Area)
 	}
-	if m.modal == nil {
+	if m.modal == nil && !m.set.pane.open {
 		m.setZone(kittui.ZoneSidebar)
 	}
 	return cmd

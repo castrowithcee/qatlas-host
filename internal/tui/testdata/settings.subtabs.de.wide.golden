@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ ✐ ändern  Zone  Menü  ⇄ Neu laden  ✕ Beenden                            ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzone UTC                                
-  ▸ ▣ Sicherheit          │      Backup: 01:00, so, noch nicht eingerichtet                                             
-  ▸ ◈ Backups             │      Deployment: 03:00, so, Dauer: 2h                                                       
-  ▸ ◷ Überwachung         │      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                  
+  ▸ ◉ Übersicht           │ aufräumen  Zone  Menü  ⇄ Neu laden  ✕ Beenden                           ↯ Aktionen  ⍰ Hilfe 
+  ▸ ◎ Host                │  Kein Speicher konnte gelesen werden.                                                       
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Netzwerk            │ Anker                                                                                      ▐
-  ▸ ▤ Deployment          │ 01:00                                                                                      ▐
-  ▾ ⚙ Einstellungen       │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Allgemein         │ Abstand                                                                                    ▐
->      [Zeitplan]         │ 2h                                                                                         ▐
-        Host-Kanäle       │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Speicher          │ Tage                                                                                       ▐
-        Bereiche          │ sun                                                                                        ▐
-                          │────────────────────────────────────────────────────────────────────────────────────────────▐
-                          │ Dauer                                                                                      ▐
-                          │ 2h                                                                                         ▕
-                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▾ ⚙ Einstellungen       │                                                                                             
+        Allgemein         │                                                                                             
+        Zeitplan          │                                                                                             
+        Host-Kanäle       │                                                                                             
+>      [Speicher]         │                                                                                             
+        Bereiche          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
                           │                                                                                             
   « Einklappen            │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

@@ -99,6 +99,14 @@ func TestTheKeysOfTheSidebarReachEveryPageAndSection(t *testing.T) {
 			send(m, "down")
 		}
 		send(m, "enter")
+		if a.ID == areaPlatform {
+			if !m.set.pane.open {
+				t.Fatal("Settings opens no window")
+			}
+			send(m, "esc")
+			wantZone(t, m, kittui.ZoneSidebar)
+			continue
+		}
 		if m.tabArea() != a.ID {
 			t.Fatalf("the entry of %s leads to %s", a.ID, m.tabArea())
 		}
@@ -139,6 +147,21 @@ func clickPlace(t *testing.T, m *Model, want kittui.PathChoice) {
 func TestAClickReachesEveryPageAndSection(t *testing.T) {
 	m := everyPlaceModel(t, wideWidth)
 	for _, want := range places(m) {
+		if section, ok := paneTabs[settingsPage(want.Tab)]; ok {
+			send(m, "tab:platform/storage") // its entries stand under the area shown
+			clickPlace(t, m, want)
+			if got := m.set.pane.view.Section(); !m.set.pane.open || got != section {
+				t.Errorf("a click on %v opens the settings at %q", want, got)
+			}
+			send(m, "esc")
+			continue
+		}
+		if want.Area == areaPlatform {
+			m.enter(areaSettings)
+			clickPlace(t, m, want)
+			wantZone(t, m, kittui.ZoneSidebar)
+			continue
+		}
 		clickPlace(t, m, kittui.PathChoice{Area: want.Area})
 		if m.tabArea() != want.Area {
 			t.Fatalf("a click on %s leads to %s", want.Area, m.tabArea())
@@ -211,7 +234,7 @@ func TestTheSidebarOverTheContentTakesAllInputUntilItCloses(t *testing.T) {
 func TestAQuestionClosesTheSidebarOverTheContent(t *testing.T) {
 	m := everyPlaceModel(t, 80)
 	send(m, "|")
-	m.askArea(false)
+	m.askArea(false, nil)
 	m.Update(nil)
 	if send(m, "n"); m.modal != nil || m.sidebarOpen() {
 		t.Fatal("the question does not have the keys, or the sidebar came back")
@@ -336,7 +359,7 @@ func TestEveryStoredNavigationLoadsAsTheSidebar(t *testing.T) {
 func TestGeneralOffersNoNavigation(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	send(m, toGeneral...)
-	if _, ok := m.set.form.form.Values()[uiprefs.FieldNavigation]; ok {
+	if _, ok := m.set.pane.view.Values()[uiprefs.FieldNavigation]; ok {
 		t.Fatal("General offers a form of the navigation")
 	}
 }

@@ -27,7 +27,7 @@ func (m *Model) pageFormArea() bool {
 }
 
 func (m *Model) formShown() bool {
-	return (m.area == areaSettings || m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaInbox ||
+	return (m.set.pane.open || m.area == areaSettings || m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaInbox ||
 		m.area == areaSystem || m.area == areaControl || m.area == areaBackups || m.area == areaSoftware || m.area == areaSecurity || m.area == areaNetwork) && m.set.form != nil
 }
 
@@ -324,6 +324,9 @@ func (m *Model) pressed(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	if m.navOpen() {
 		return m.navKeyOpen(msg)
+	}
+	if cmd, taken := m.paneInput(msg); taken {
+		return cmd
 	}
 	if m.cmdline == nil {
 		if cmd, taken := m.messagesKey(msg); taken {

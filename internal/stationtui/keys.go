@@ -17,11 +17,11 @@ const (
 
 // The pages of the key table.
 const (
-	onControl = string(areaControl) + "/control"
-	onGeneral = string(areaPlatform) + "/general"
+	onControl  = string(areaControl) + "/control"
+	onSettings = "window/settings"
 )
 
-func (m *model) pageKeys() *kittui.Keymap { return m.keys.Page(string(m.area) + "/" + string(m.tab())) }
+func (m *model) pageKeys() *kittui.Keymap { return m.keys.Page(onControl) }
 
 var moves = []kittui.ActionID{tuiparts.ActUp, tuiparts.ActDown, tuiparts.ActPageUp, tuiparts.ActPageDown, tuiparts.ActFirst, tuiparts.ActLast}
 

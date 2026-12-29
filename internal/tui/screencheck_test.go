@@ -29,7 +29,7 @@ type screenCase struct {
 	backend func() *fakeBackend
 	// open leads the model to the screen; nil takes the keys of the screen ID, which opens an area or a tab.
 	open func(t *testing.T, m *Model)
-	// window marks a dialog or form over a page, settings the page where theme and language change.
+	// window marks a dialog or form over a page, settings the part where theme and language change.
 	window, settings bool
 }
 
@@ -37,11 +37,15 @@ type screenCase struct {
 func screenCases() []screenCase {
 	var cases []screenCase
 	for _, a := range areas() {
-		cases = append(cases, screenCase{id: string(a.ID), settings: a.ID == areaPlatform})
+		cases = append(cases, screenCase{id: string(a.ID), window: a.ID == areaPlatform, settings: a.ID == areaPlatform})
 		for _, tab := range a.Tabs {
-			c := screenCase{id: string(a.ID) + "/" + string(tab.ID), settings: a.ID == areaPlatform && tab.ID == "general"}
+			c := screenCase{id: string(a.ID) + "/" + string(tab.ID)}
+			if a.ID == areaPlatform {
+				_, c.window = paneTabs[settingsPage(tab.ID)]
+				c.settings = c.window
+			}
 			if a.ID == areaPlatform && tab.ID == kittui.TabID(pageHost) {
-				// The page stands only once a setting of the host was read.
+				// The section stands only once a setting of the host was read.
 				c.open = func(t *testing.T, m *Model) {
 					m.hostProps = demoHistory(t)
 					drain(m, m.readFreeSwitch())
@@ -181,13 +185,19 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 	tt.Helper()
 	m := c.openModel(tt, env)
 	return tuitest.Start(t, screenModel{m}, env, tuitest.Options{
-		Mouse:    func(m tea.Model) *kittui.MouseMap { return m.(*Model).mouseMap },
-		Keys:     func(m tea.Model) *kittui.Keymap { return m.(*Model).pageKeys() },
-		Hints:    func(m tea.Model) []kittui.Hint { return m.(*Model).shownHints() },
-		Input:    func(m tea.Model) kittui.InputFocus { return m.(*Model).input() },
-		Overview: func(m tea.Model) *kittui.ActionOverview { return m.(*Model).actionOv },
-		State:    screenState,
-		Look:     func(m tea.Model) string { return m.(*Model).theme + " " + string(m.(*Model).lang) },
+		Mouse: func(m tea.Model) *kittui.MouseMap { return m.(*Model).mouseMap },
+		Keys:  func(m tea.Model) *kittui.Keymap { return m.(*Model).pageKeys() },
+		Hints: func(m tea.Model) []kittui.Hint { return m.(*Model).shownHints() },
+		Input: func(m tea.Model) kittui.InputFocus { return m.(*Model).input() },
+		Overview: func(tm tea.Model) *kittui.ActionOverview {
+			m := tm.(*Model)
+			if over, ok := m.paneTop().(*kittui.ActionOverview); ok {
+				return over
+			}
+			return m.actionOv
+		},
+		State: screenState,
+		Look:  func(m tea.Model) string { return m.(*Model).theme + " " + string(m.(*Model).lang) },
 		// The timers are recorded, so none sends a message; the refresh of the model never starts.
 		Ticks: func(msg tea.Msg) bool { _, tick := msg.(tickMsg); return tick },
 	})
@@ -199,6 +209,9 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 func screenState(tm tea.Model) string {
 	m := tm.(*Model)
 	state := m.render()
+	if v := m.set.pane.view; m.set.pane.open {
+		state += fmt.Sprint(v.Values(), v.Focused(), v.Section())
+	}
 	if m.formShown() {
 		f := m.set.form
 		state += fmt.Sprint(f.form.Values(), f.form.Focused(), f.editor != nil)
@@ -220,6 +233,9 @@ func (m *Model) shownHints() []kittui.Hint {
 		return m.msgs.window.Hints()
 	case m.modal != nil && !m.modal.sheet():
 		return m.modal.dialog.Hints()
+	}
+	if m.paneOnTop() {
+		return m.paneTop().(interface{ Hints() []kittui.Hint }).Hints()
 	}
 	return append(m.footer(), m.helpHint())
 }

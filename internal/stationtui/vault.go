@@ -259,7 +259,7 @@ func (m *model) takeVault(msg vaultMsg) tea.Cmd {
 		return nil
 	}
 	m.phase, m.station, m.session, m.live, m.stop = phaseOpen, msg.station, msg.session, msg.live, msg.stop
-	m.area, m.zone = areaControl, kittui.ZoneRows
+	m.zone = kittui.ZoneRows
 	m.before = m.msgs.Known()
 	msg.station.Poll()
 	if msg.key != "" {
@@ -324,7 +324,7 @@ func (m *model) lock() tea.Cmd {
 		m.failed(err)
 		return cmd
 	}
-	m.area, m.zone = areaControl, kittui.ZoneRows
+	m.zone = kittui.ZoneRows
 	m.say(kittui.MessageResult, m.text.Lookup(textLocked))
 	return cmd
 }

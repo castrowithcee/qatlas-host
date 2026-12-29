@@ -277,7 +277,7 @@ func TestFreeSwitchOnAsksWithTheConsequenceAndRunsEnableOverSudo(t *testing.T) {
 	if len(f.execs) != 1 || !slices.Equal(f.execs[0].Args, want) {
 		t.Fatalf("commands %v, want %q", f.execs, want)
 	}
-	if !m.free.enabled || !strings.Contains(flat(m.render()), "Proposals of free commands are on.") {
+	if !m.free.enabled || !strings.Contains(shown(m), "Proposals of free commands are on.") || m.set.pane.view.Changed() {
 		t.Fatalf("the switch is not on:\n%s", m.render())
 	}
 }

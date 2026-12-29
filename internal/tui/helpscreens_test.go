@@ -27,9 +27,12 @@ func TestHelpScreenIDsPerKind(t *testing.T) {
 	send(m, "esc")
 
 	m = newActionModel(t, demoBackend())
-	send(m, "go:settings")
-	if got := m.helpScreens(); !slices.Equal(got, []string{"platform/general", "platform"}) {
-		t.Errorf("tab: %v", got)
+	for tab, want := range map[string]string{"general": "platform/general", "schedule": "platform/schedule", "areas": "platform/areas"} {
+		send(m, "tab:platform/"+tab)
+		if got := m.helpScreens(); !slices.Equal(got, []string{want, "platform"}) {
+			t.Errorf("section: %v", got)
+		}
+		send(m, "esc")
 	}
 
 	m = newSettingsModel(t, settingsBackend())

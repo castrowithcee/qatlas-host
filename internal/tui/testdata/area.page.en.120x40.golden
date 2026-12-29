@@ -1,39 +1,39 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ show  zone  menu  ⇄ reload  ✕ quit                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │╭─ Deployment ──────────────────────────────────────────────────────────────────────────────╮
-  ▸ ▣ Security            ││ Deployment is hidden, but a deploy service that is set up keeps deploying on its          │
-  ▸ ◈ Backups             ││ schedule, and nothing is removed.                                                         │
-  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
-  ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │                                                                                             
-  ▾ ⚙ Settings            │                                                                                             
-        General           │                                                                                             
-        Schedule          │                                                                                             
-        Host channels     │                                                                                             
-        Storage           │                                                                                             
->      [Areas]            │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
+  ▾ ◉ Overview            │ open  menu  ⇄ reload  ✕ quit  back                                        ↯ actions  ⍰ help 
+       [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
+        Pr╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+  ▸ ◎ Host║  ⌕ Search…                                                                                       ║          
+  ▸ ▣ Secu║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║──────────
+  ▸ ◈ Back║   Appearance       │ Changes here take effect once you save them.                                ║          
+  ▸ ◷ Moni║   General          │                                                                             ║          
+  ▸ ▦ Soft║   Schedule         │  Deployment                                     > hidden                 ▾  ║          
+  ▸ ◌ Netw║ > Areas            │  Deployment is hidden, but a deploy service that is set up keeps deploying  ║          
+  ▸ ⚙ Sett║                    │  on its schedule, and nothing is removed.                                   ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║          
+          ║                                                                                                  ║          
+          ║                                                                                                  ║          
+          ║                                                                                                  ║          
+          ║ enter choose  / search  esc close                                                                ║          
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝          
                           │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

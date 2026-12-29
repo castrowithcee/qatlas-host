@@ -6,7 +6,7 @@ import (
 )
 
 // settingsButtons are the actions of the shown Settings page that work now, most important first, as
-// settingsAction runs them; the choice of the instance comes last. The General page has none.
+// settingsAction runs them; the choice of the instance comes last.
 func (m *Model) settingsButtons() []kittui.Hint {
 	var out []kittui.Hint
 	// The keys that change an instance wait until one is chosen.

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
-  ◎  │Name                                                                      
-  ▣  │ Anzeigename                                                              
-  ◈  │ leer                                                                     
-  ◷  │───────────────────────────────────────────────────────────────────────── 
-  ▦  │Vorschläge                                                                
-  ◌  │ Freie Vorschläge                                                         
-  ▤  │ aus                                                                   ▾  
- [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-     │ Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und      
-     │ nicht rückgängig machen kann                                             
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
+──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Suchen…                                                               ║e 
+ [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
+  ║   Allgemein        │                                                     ║  
+  ║ > Host             │  Anzeigename              leer                      ║  
+  ║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop            ║  
+  ║   Bereiche         │  production, der in Nachrichten neben dem Hostnamen ║  
+  ║                    │  steht. Ändern braucht sudo                         ║  
+  ║                    │                                                     ║  
+  ║                    │  Freie Vorschläge       > aus                    ▾  ║  
+  ║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas     ║  
+  ║                    │  Host nicht prüft und nicht rückgängig machen kann  ║  
+  ║                    │                                                     ║─╮
+  ║                    │                                                     ║ │
+  ║                    │                                                     ║ │
+  ║                    │                                                     ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                             ⠋ Lauf web-shop 0:42

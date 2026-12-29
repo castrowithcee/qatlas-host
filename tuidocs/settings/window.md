@@ -8,7 +8,7 @@ screens: ["deployment/window", "title:title.window.own", "title:title.window.own
 
 This page shows, for every deploy service, the window that applies to it and whether it is the host window or an own window, with the next opening, the last work and a warning. A service whose window cannot be read says why.
 
-The host window follows the place Deployment of the schedule and is changed on the Schedule page. This page sets an own window for one instance and lets it follow the host window again.
+The host window follows the place Deployment of the schedule and is changed in Settings > Schedule. This page sets an own window for one instance and lets it follow the host window again.
 
 - {new} opens Own window of the chosen instance, with Days (daily or weekdays such as mon,thu), Start (HH:MM), Duration (1m to 12h) and Time zone (local or an IANA name). {save} asks with the old and the new value, {back} discards the changes.
 - {delete} asks to let the instance follow the host window again.

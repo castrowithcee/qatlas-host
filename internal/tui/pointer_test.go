@@ -12,14 +12,13 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// pointerModel shows the General page with the mouse on and tooltips that come at once.
+// pointerModel shows a page with the mouse on and tooltips that come at once.
 func pointerModel(t *testing.T, s *savedPrefs) *Model {
 	t.Helper()
 	m := generalModel(t, s)
 	m.profile = kittui.ProfileTrueColor // the test terminal has no colours, so nothing would highlight
 	m.restyle()
 	m.ptr.Tip.Delay = time.Nanosecond
-	send(m, toGeneral...)
 	m.View()
 	return m
 }
@@ -101,8 +100,9 @@ func TestAMotionDoesNotPutOffForgettingSudo(t *testing.T) {
 func TestTooltipSwitchAndMouseOff(t *testing.T) {
 	s := &savedPrefs{}
 	m := pointerModel(t, s)
+	send(m, toGeneral...)
 	toGeneralField(t, m, "tooltips")
-	send(m, "pick:next")
+	send(m, "pick:next", "esc", "esc")
 	if !m.tips.Off || len(s.calls) != 1 {
 		t.Fatalf("off %v after %d saves", m.tips.Off, len(s.calls))
 	}
@@ -125,6 +125,7 @@ func TestTooltipSwitchAndMouseOff(t *testing.T) {
 func TestTheTooltipSwitchIsUndoneWhenItCannotBeSaved(t *testing.T) {
 	s := &savedPrefs{err: os.ErrPermission}
 	m := pointerModel(t, s)
+	send(m, toGeneral...)
 	toGeneralField(t, m, "tooltips")
 	send(m, "pick:next")
 	if m.tips.Off {

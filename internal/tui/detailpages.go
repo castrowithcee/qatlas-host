@@ -152,7 +152,7 @@ func (m *Model) detailTabKey(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 func (m *Model) detailTabRead() tea.Cmd {
 	e, ok := detailTabOf(func(e detailTabEntry) bool { return e.tab == m.detailTab() })
 	stack, chosen := m.detailStack()
-	if !ok || !m.formTab() || !chosen || m.area != areaDetail || m.detail.read || m.pick != nil ||
+	if !ok || !m.formTab() || !chosen || m.area != areaDetail || m.set.pane.open || m.detail.read || m.pick != nil ||
 		m.modal != nil || m.busy() || m.settingsBusy() {
 		return nil
 	}

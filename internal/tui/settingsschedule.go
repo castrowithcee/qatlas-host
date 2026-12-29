@@ -1,8 +1,11 @@
 package tui
 
 import (
+	"cmp"
 	"context"
 	"strings"
+
+	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
@@ -47,12 +50,18 @@ type ScheduleSetArgs struct {
 // scheduleDone is the answer of a change of the schedule.
 type scheduleDone struct{ ScheduleInfo }
 
-// scheduleReadable says whether the page has a schedule to show and to change.
+func (d scheduleDone) finish(m *Model, done func(string, ...string)) tea.Cmd {
+	m.set.sched, m.set.window = d.ScheduleInfo, part{}
+	done(m.text.Lookup(textDoneWindow))
+	return tea.Batch(m.loadPage(true), m.reloadNow())
+}
+
+// scheduleReadable says whether there is a schedule to show and to change.
 func (m *Model) scheduleReadable() bool {
 	return m.set.sched.Problem == "" && len(m.set.sched.Places) > 0
 }
 
-// readSchedule asks for the schedule; an error becomes the problem the page shows.
+// readSchedule asks for the schedule; an error becomes the problem Settings shows.
 func readSchedule(ctx context.Context, b Backend) ScheduleInfo {
 	info, err := b.Schedule(ctx)
 	if err != nil {
@@ -61,36 +70,125 @@ func readSchedule(ctx context.Context, b Backend) ScheduleInfo {
 	return info
 }
 
-func (m *Model) placeName(name string) string {
-	id := map[string]kittui.TextID{placeBackup: textPlaceBackup, placeDeployment: textPlaceDeployment, placeHostUpdates: textPlaceHostUpdates}[name]
-	if id == "" {
-		return name
-	}
-	return m.text.Lookup(id)
+// scheduleMsg carries a read of the schedule.
+type scheduleMsg struct{ info ScheduleInfo }
+
+func (msg scheduleMsg) applyTo(m *Model) { m.set.sched, m.set.schedRead = msg.info, true }
+
+// readScheduleSetting reads the schedule off the event loop.
+func (m *Model) readScheduleSetting() tea.Cmd {
+	ctx, b := m.ctx, m.backend
+	return func() tea.Msg { return scheduleMsg{readSchedule(ctx, b)} }
 }
 
-// scheduleLines are the lines above the schedule form that show the schedule, or why it cannot be shown. They have
-// no frame, so that the form keeps its room on a small screen.
-func (m *Model) scheduleLines(width int) []string {
-	s, t := m.set.sched, m.text
-	if s.Problem != "" {
-		return m.wrapped(detailIndent, m.formStyle(kittui.StyleFail), t.Lookup(textScheduleProblem, kittui.Escape(s.Problem)), width)
+// The fields of Settings > Schedule.
+const (
+	fieldAnchor    = "schedule.anchor"
+	fieldGap       = "schedule.gap"
+	fieldDays      = "schedule.days"
+	fieldDuration  = "schedule.duration"
+	fieldZone      = "schedule.zone"
+	fieldPlace     = "schedule.place."
+	fieldSchedNone = "schedule.none"
+)
+
+var placeTexts = map[string]kittui.TextID{placeBackup: textPlaceBackup, placeDeployment: textPlaceDeployment, placeHostUpdates: textPlaceHostUpdates}
+
+// deploymentPlace is the place of the schedule the window of the deploy services follows.
+func (m *Model) deploymentPlace() SchedulePlace {
+	for _, p := range m.set.sched.Places {
+		if p.Name == placeDeployment {
+			return p
+		}
 	}
-	if len(s.Places) == 0 {
-		return nil
+	return SchedulePlace{}
+}
+
+// scheduleFields are the values of the schedule with its places below them, or one line on why there is none to change.
+func (m *Model) scheduleFields() []kittui.FormField {
+	s, t, dep := m.set.sched, m.text, m.deploymentPlace()
+	if !m.scheduleReadable() {
+		text := t.Lookup(textDetailLoading)
+		if m.set.schedRead {
+			text = t.Lookup(textScheduleProblem, cmp.Or(s.Problem, t.Lookup(textNoValue)))
+		}
+		return []kittui.FormField{{ID: fieldSchedNone, Kind: kittui.FieldReadOnly, Label: textPageSchedule, Value: kittui.FormValue{Text: text}}}
 	}
-	lines := []string{m.line(detailIndent, kittui.StyleText, t.Lookup(textScheduleAnchor, t.Lookup(textScheduleTitle), s.Places[0].Start, s.Gap, s.Zone), width)}
+	fields := []kittui.FormField{
+		textField(fieldAnchor, textFieldAnchor, textHintAnchor, s.Places[0].Start),
+		textField(fieldGap, textFieldGap, textHintGap, s.Gap),
+		textField(fieldDays, textFieldDays, textHintScheduleDays, strings.Join(dep.Days, ",")),
+		textField(fieldDuration, textFieldDuration, textHintScheduleLen, dep.Duration),
+		textField(fieldZone, textFieldZone, textHintZone, s.Zone),
+	}
 	for _, p := range s.Places {
-		parts := []string{t.Lookup(textScheduleLine, m.placeName(p.Name), p.Start, m.dayList(p.Days))}
+		parts := []string{p.Start, m.dayList(p.Days)}
 		if p.Duration != "" {
 			parts = append(parts, t.Lookup(textDetailDuration, p.Duration))
 		}
 		if !p.Set {
 			parts = append(parts, t.Lookup(textScheduleNotSet))
 		}
-		lines = append(lines, m.line(detailIndent+2, kittui.StyleText, strings.Join(parts, ", "), width))
+		f := kittui.FormField{ID: kittui.FieldID(fieldPlace + p.Name), Kind: kittui.FieldReadOnly, Label: placeTexts[p.Name],
+			Value: kittui.FormValue{Text: strings.Join(parts, ", ")}}
+		if f.Label == "" {
+			f.LabelText = p.Name
+		}
+		fields = append(fields, f)
 	}
-	return lines
+	return fields
+}
+
+// scheduleChanges is the change of the schedule that v asks for: its parts that differ from the saved one in one question.
+func (m *Model) scheduleChanges(v fieldValues) (changes []paneChange, problems []kittui.FormProblem) {
+	if _, ok := v[fieldAnchor]; !ok || !m.scheduleReadable() {
+		return nil, nil
+	}
+	s, dep := m.set.sched, m.deploymentPlace()
+	var args ScheduleSetArgs
+	var details []string
+	c := paneChange{fields: []kittui.FieldID{fieldDays}}
+	for _, part := range []struct {
+		id, current string
+		set         *string
+		label       kittui.TextID
+	}{{fieldAnchor, s.Places[0].Start, &args.Anchor, textFieldAnchor}, {fieldGap, s.Gap, &args.Gap, textFieldGap},
+		{fieldDuration, dep.Duration, &args.Duration, textFieldDuration}, {fieldZone, s.Zone, &args.Zone, textFieldZone}} {
+		c.fields = append(c.fields, kittui.FieldID(part.id))
+		switch value := strings.TrimSpace(v[kittui.FieldID(part.id)].Text); {
+		case value == part.current:
+		case value == "":
+			problems = append(problems, m.bad(part.id, textProblemRequired))
+		default:
+			*part.set = value
+			details = append(details, m.changeLine(part.label, part.current, value))
+		}
+	}
+	want := splitList(v[fieldDays].Text)
+	switch {
+	case strings.Join(want, ",") == strings.Join(dep.Days, ","):
+	case len(want) == 0:
+		problems = append(problems, m.bad(fieldDays, textProblemRequired))
+	default:
+		args.Days = want
+		details = append(details, m.changeLine(textFieldDays, m.dayList(dep.Days), m.dayList(want)))
+	}
+	if len(details) == 0 || len(problems) > 0 {
+		return nil, problems
+	}
+	c.ask = func(then func()) { m.askSchedule(args, details, then) }
+	return []paneChange{c}, nil
+}
+
+// askSchedule asks to change the schedule with the old and the new values.
+func (m *Model) askSchedule(args ScheduleSetArgs, details []string, then func()) {
+	m.askSetting(settingChange{title: textTitleSchedule, question: m.text.Lookup(textAskSchedule),
+		consequence: m.text.Lookup(textWhatSchedule), details: details, op: opWindowSet,
+		direct: func(b Backend) (any, error) {
+			info, err := b.ScheduleSet(m.ctx, args)
+			return scheduleDone{info}, err
+		},
+		args: scheduleSetArgv(args), decode: decodeSchedule, then: then})
 }
 
 // scheduleSetArgv is the command line of schedule set for the values in args.

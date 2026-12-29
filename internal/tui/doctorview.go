@@ -74,6 +74,9 @@ func (m *Model) coverInput() (kittui.InputFocus, bool) {
 	if m.msgs.window != nil || m.sidebarOpen() {
 		return kittui.InputNavigation, true
 	}
+	if focus, ok := m.paneFocus(); ok {
+		return focus, true
+	}
 	switch {
 	case m.doctorShown():
 		return m.dv.view.Input(), true

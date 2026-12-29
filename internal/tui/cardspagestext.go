@@ -41,11 +41,9 @@ const (
 	textCardNotUsable     kittui.TextID = "card.notusable"
 	textCardSetRead       kittui.TextID = "card.settings.read"
 	textCardStorage       kittui.TextID = "card.storage"
-	textCardSchedule      kittui.TextID = "card.schedule"
 	textCardHooks         kittui.TextID = "card.hooks"
 	textCardHookProxy     kittui.TextID = "card.hookproxy"
 	textCardBkSwitch      kittui.TextID = "card.bkswitch"
-	textCardChoice        kittui.TextID = "card.choice"
 	textCardWindow        kittui.TextID = "card.window"
 	textCardHeld          kittui.TextID = "card.held"
 	textCardHeldRead      kittui.TextID = "card.held.read"
@@ -137,11 +135,9 @@ var pageCardTexts = map[kittui.TextID]tuiparts.Pair{
 	textCardNotUsable:     {"The choice cannot be changed here.", "Die Wahl lässt sich hier nicht ändern."},
 	textCardSetRead:       {"This page cannot be read.", "Diese Seite lässt sich nicht lesen."},
 	textCardStorage:       {"A service could not be read.", "Ein Dienst ließ sich nicht lesen."},
-	textCardSchedule:      {"The schedule cannot be read.", "Der Zeitplan lässt sich nicht lesen."},
 	textCardHooks:         {"The webhook receiver cannot be used.", "Der Webhook-Empfänger ist nicht nutzbar."},
 	textCardHookProxy:     {"The webhook receiver is reachable without encryption.", "Der Webhook-Empfänger ist ohne Verschlüsselung erreichbar."},
 	textCardBkSwitch:      {"The backup switch of this host cannot be used.", "Der Backup-Schalter dieses Hosts ist nicht nutzbar."},
-	textCardChoice:        {"The choice of this host cannot be used.", "Die Wahl dieses Hosts ist nicht nutzbar."},
 	textCardWindow:        {"The maintenance window has a warning.", "Das Wartungsfenster hat eine Warnung."},
 	textCardHeld:          {"New stacks wait for your decision.", "Neue Stacks warten auf deine Entscheidung."},
 	textCardHeldRead:      {"The held back stacks cannot be read.", "Die angehaltenen Stacks lassen sich nicht lesen."},

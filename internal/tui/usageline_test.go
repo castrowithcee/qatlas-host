@@ -188,7 +188,7 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 	m.usage.sample = fixedSample(1, 1, 1)
 	m.prefs.UsageLine = true
 	drain(m, m.usageCmd())
-	send(m, toGeneral...)
+	send(m, toLook...)
 	contains(t, m, "usage line", "footer", "up to two lines")
 	toGeneralField(t, m, uiprefs.FieldUsageLine)
 	send(m, "pick:next")                 // off

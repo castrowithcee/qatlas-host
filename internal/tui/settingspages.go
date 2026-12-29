@@ -5,16 +5,12 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 // pageLines are the lines of the pages that are text.
 func (m *Model) pageLines(width, height int) []string {
 	switch m.set.page {
-	case pageSchedule:
-		return m.scheduleLinesPage(width)
 	case pageWindow:
 		return m.windowLines(width, height)
 	case pageHooks:
 		return m.hookLines(width)
 	case pageBackups:
 		return m.hostBackupLines(width)
-	case pageAreas:
-		return m.areaLines(width)
 	case pageProfiles:
 		return m.profileLines(width)
 	case pageLimits:
@@ -39,8 +35,6 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 	switch p {
 	case pageCreds:
 		return &s.creds
-	case pageSchedule:
-		return &s.schedPart
 	case pageWindow:
 		return &s.window
 	case pageNotify, pageHostNotify:

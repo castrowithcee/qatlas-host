@@ -17,7 +17,7 @@ func (m *model) rememberSidebar(width int, collapsed bool) {
 	}
 	if err := m.SavePrefs(m.prefs); err != nil {
 		m.msgs.Report(m.now(), sidebarSaveCause, kittui.MessageError,
-			m.text.Lookup(kittui.TextError, m.text.Lookup(textGeneralSaveFailed, err.Error())))
+			m.text.Lookup(kittui.TextError, m.text.Lookup(textSettingsSaveFailed, err.Error())))
 		return
 	}
 	m.msgs.Settle(sidebarSaveCause)
@@ -37,7 +37,7 @@ func (m *model) sidebarKey(msg tea.KeyPressMsg) bool {
 		return false
 	}
 	to, taken := m.sidebar.Update(m.frame(), m.frameSpec(), msg)
-	if to.Area == m.area {
+	if to.Area == areaControl {
 		m.zone = m.workZone() // Enter on the page shown leads into it.
 		return true
 	}
@@ -53,11 +53,8 @@ func (m *model) closeSidebar() {
 }
 
 // sidebarMouse handles a click on the sidebar and the wheel over it. While it lies over the content, nothing else gets
-// the mouse; the open list of a form gets every click before it.
+// the mouse.
 func (m *model) sidebarMouse(res kittui.MouseResult) bool {
-	if m.area == areaPlatform && m.general.Unfolded() {
-		return false
-	}
 	open := m.sidebar.Open(m.width)
 	if res.Menu {
 		return open

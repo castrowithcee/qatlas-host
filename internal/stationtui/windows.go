@@ -105,8 +105,8 @@ func (m *model) newHelp(screens ...string) *kittui.Help {
 		m.failed(err)
 		return nil
 	}
-	page := string(m.area)
-	if m.area == areaControl && m.phase != phaseOpen {
+	page := string(areaControl)
+	if m.phase != phaseOpen {
 		page = "start"
 	}
 	if state := m.ctl.HelpState(); state != "" && page == string(areaControl) {
@@ -157,11 +157,6 @@ func (m *model) openOverview() {
 
 // runHint runs the action of a hint of the page as its key does, where the content of the page answers it.
 func (m *model) runHint(act kittui.ActionID) tea.Cmd {
-	if m.zone == kittui.ZoneForm {
-		if done, handled := m.general.Act(act); handled || done != "" {
-			return m.generalAnswer(done)
-		}
-	}
 	if m.zone == kittui.ZoneRows {
 		if m.phase == phaseOpen {
 			if cmd, handled := m.ctl.Act(act); handled {
@@ -211,14 +206,11 @@ func (m *model) commands() []kittui.Command {
 
 func (m *model) openCommandLine() {
 	m.cmdline.Reset()
-	m.cmdline.SetContext(kittui.Context{Area: m.area, Tab: m.tab(), Zone: m.zone, Focus: kittui.InputNavigation})
+	m.cmdline.SetContext(kittui.Context{Area: areaControl, Tab: tabControl, Zone: m.zone, Focus: kittui.InputNavigation})
 	m.windows.OpenCommandLine(m.cmdline, func(c kittui.Command) tea.Cmd {
-		if c.Area != "" {
-			m.openArea(c.Area)
+		if c.Area == areaPlatform {
+			m.openSettings()
 			return nil
-		}
-		if c.Action != kittui.ActionLock && c.Action != kittui.ActionHelp && c.Action != kittui.ActionInbox && c.Action != kittui.ActionQuit && c.Action != actHost {
-			m.openArea(areaControl)
 		}
 		return m.run(c.Action)
 	})

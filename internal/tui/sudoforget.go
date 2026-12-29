@@ -17,7 +17,7 @@ const fieldSudoForget = "sudo_forget"
 // DefaultSudoMinutes is the idle time of a device whose preferences do not name one.
 const DefaultSudoMinutes = 5
 
-// SudoMinutes are the idle times the General page offers, in minutes.
+// SudoMinutes are the idle times Settings > General offers, in minutes.
 var SudoMinutes = []int{1, 2, 5, 10, 15, 30, 60}
 
 // SudoForget is how the interface makes sudo forget the password it remembers. The idle time lives beside the

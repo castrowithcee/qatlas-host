@@ -1,16 +1,18 @@
 ---
 title: Settings
 order: 6
-keywords: [platform, settings, pages, instance]
+keywords: [platform, settings, window, search, sections, instance]
 screens: ["platform"]
 ---
 # Settings
 
-Settings has General for this device and one page for each job that applies to the whole host: Host, Schedule, Host channels, Storage and Areas. The settings of the deploy service instances (Credentials, Maintenance window, Notifications, Webhooks, Backups and Limits) work the same way and stand in Deployment. The sidebar has the focus when you arrive.
+Settings opens as a window over the page you are on, and closing it leads back to that page as you left it. Its sections are Appearance and General for this device, and Host, Schedule and Areas for the whole host. Host channels and Storage are pages in the sidebar. The settings of the deploy service instances (Credentials, Maintenance window, Notifications, Webhooks, Backups and Limits) stand in Deployment.
 
-- {up} and {down} move in the sidebar, {enter} shows a page, and {next} or {enter} once more leads into it.
-- {reload} reads the page again. {back} leaves the form or the page you are on.
-- {yes} confirms a question and {no} cancels. {enter} gives the default answer, which is Cancel.
+- {search} finds a setting in every section by its name, its hint or a value it offers.
+- {up} and {down} move between the sections and between the fields, {pageup} and {pagedown} show the section above and below. {enter} opens a section or the list of a field.
+- Each section says at its top when a change takes effect: at once in Appearance and General, after {save} in the others. A change that waits is marked, with the value before it beside it. {save} saves those of every section.
+- {back} closes the window. Where changes wait, it asks first.
+- {yes} confirms a question and {no} cancels. {enter} gives the default answer, which is Cancel. After a declined or failed change its input is still there.
 
 Every change to the host asks first. When it needs root, a further question follows before it runs.
 A secret you type is never shown again.

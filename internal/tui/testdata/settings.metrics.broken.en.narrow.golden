@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Settings › Host                                         
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ discard                                                ↯ actions  ⍰ help 
-  ◎  │ Keep raw values                                                         ▕
-  ▣  │ 1d                                                                      ▕
-  ◈  │─────────────────────────────────────────────────────────────────────────▕
-  ◷  │ Keep minutes                                                            ▕
-  ▦  │ 7d                                                                      ▕
-  ◌  │─────────────────────────────────────────────────────────────────────────▕
-  ▤  │ Keep hours                                                              ▕
- [⚙] │ 365d_                                                                   ▐
-     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │ values per hour, 7d to 1825d, at least as long as minutes               ▐
-     │Container metrics                                                        ▐
-     │ Keep container metrics                                                  ▐
-     │ the settings file /var/lib/qhost/container-metrics.json of the          ▐
-     │ container metrics cannot be used (invalid). Fix or remove the file;     ▐
-     │ until then the hourly values are kept for 1825 days (the settings file  ▐
-     │ cannot be used, so the retention is not changed here)                   ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Users                                            
+──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Search…                                                               ║p 
+ [║ ──────────────────────────────────────────────────────────────────────── ║S 
+  ║   Appearance       │ Changes here take effect once you save them.        ║─ 
+  ║   General          │                                                     ║  
+  ║ > Host             │  Keep raw values          1d                       ▕║  
+  ║   Schedule         │  10-second values, 1h to 7d, such as 24h or 1d     ▕║  
+  ║   Areas            │                                                    ▕║  
+  ║                    │  Keep minutes             7d                       ▕║  
+  ║                    │  values per minute, 1d to 90d, at least as long as ▐║  
+  ║                    │  raw values                                        ▐║  
+  ║                    │                                                    ▐║  
+  ║                    │  Keep hours             > 365d_                    ▐║  
+  ║                    │  values per hour, 7d to 1825d, at least as long as ▕║─╮
+  ║                    │  minutes                                           ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ esc close                                                                ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                              ⠋ Run web-shop 0:42

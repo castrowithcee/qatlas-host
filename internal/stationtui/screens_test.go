@@ -95,7 +95,7 @@ func screens(t *testing.T) []tuitest.Screen {
 	return append([]tuitest.Screen{newer,
 		page("start", absent, false), page("start/locked", existing, false, "esc"),
 		page("control", existing, true), page("control/host", existing, true, "enter"), page("control/group", existing, true, "home"),
-		{ID: "platform", Open: at("", absent, false, "up", "down", "enter", "tab"), Settings: true},
+		{ID: "platform", Open: at(string(kittui.TextSettingsTitle), absent, false, "up", "down", "enter"), Window: true, Settings: true},
 		{ID: "messages", Window: true, Open: at("", existing, true, "!")},
 		window("stationsetup", absent, false, "enter"), window("stationunlock", existing, false),
 		window("stationreset", existing, false, "esc", "down", "enter"), window("stationrecovery", absent, false, "enter", "new"),

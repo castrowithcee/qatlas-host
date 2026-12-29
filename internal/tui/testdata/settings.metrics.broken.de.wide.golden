@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ verwerfen                                                               ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Sicherheit          │ Anzeigename                                                                                 
-  ▸ ◈ Backups             │ leer                                                                                        
-  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │Vorschläge                                                                                   
-  ▸ ◌ Netzwerk            │ Freie Vorschläge                                                                            
-  ▸ ▤ Deployment          │ aus                                                                                      ▾  
-  ▾ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Allgemein         │Verlauf der Auslastung                                                                       
-       [Host]             │ Verlauf der Auslastung                                                                      
-        Zeitplan          │ an                                                                                       ▾  
-        Host-Kanäle       │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Speicher          │ Rohwerte behalten                                                                           
-        Bereiche          │ 1d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Minuten behalten                                                                            
-                          │ 7d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Stunden behalten                                                                            
-                          │ 365d_                                                                                       
-                          │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-                          │ Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten                              
-                          │Container-Metriken                                                                           
-                          │ Container-Metriken behalten                                                                 
-                          │ the settings file /var/lib/qhost/container-metrics.json of the container metrics cannot be  
-                          │ used (invalid). Fix or remove the file; until then the hourly values are kept for 1825      
-                          │ days (die Einstellungsdatei ist nicht nutzbar, daher wird die Aufbewahrung hier nicht       
-                          │ geändert)                                                                                   
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+       [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Suchen…                                                                                       ║          
+        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Än║   Allgemein        │                                                                             ║          
+        Pr║ > Host             │  Rohwerte behalten                                1d                       ▕║          
+        Up║   Zeitplan         │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                       ▕║          
+        Le║   Bereiche         │                                                                            ▕║          
+        Di║                    │  Minuten behalten                                 7d                       ▕║          
+        Pr║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte             ▕║          
+  ▸ ▣ Sich║                    │                                                                            ▕║          
+  ▸ ◈ Back║                    │  Stunden behalten                               > 365d_                    ▕║          
+  ▸ ◷ Über║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten            ▕║          
+  ▸ ▦ Soft║                    │                                                                            ▐║          
+  ▸ ◌ Netz║                    │  Container-Metriken behalten                      the settings file        ▐║          
+  ▸ ▤ Depl║                    │                                                   /var/lib/qhost/container ▐║          
+  ▸ ⚙ Eins║                    │                                                   -metrics.json of the     ▐║          
+          ║                    │                                                   container metrics cannot ▐║          
+          ║                    │                                                   be used (invalid). Fix   ▐║          
+          ║                    │                                                   or remove the file;      ▐║          
+          ║                    │                                                   until then the hourly    ▐║          
+          ║                    │                                                   values are kept for 1825 ▐║          
+          ║                    │                                                   days                     ▐║          
+          ║                    │  die Einstellungsdatei ist nicht nutzbar, daher wird die Aufbewahrung hier ▐║          
+          ║                    │  nicht geändert                                                            ▐║          
+          ║                    │                                                                            ▐║          
+          ║                    │                                                                            ▐║─────────╮
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║ esc Schließen                                                                                    ║         │
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

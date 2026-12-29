@@ -1,8 +1,6 @@
 package tui
 
 import (
-	"slices"
-
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -18,75 +16,32 @@ func (m *Model) generalSettings() (uiprefs.Settings, error) {
 	return uiprefs.Settings{Schema: schema, Areas: areas(), Editor: true}, err
 }
 
-// generalForm is the form of the General page: the common fields of the kit, then those only qhost has.
-func (m *Model) generalForm() *settingsForm {
+// deviceSections are the sections of the preferences of this device, which take effect at once: those of the kit, with the
+// fields only qhost has.
+func (m *Model) deviceSections() ([]kittui.SettingsSection, error) {
 	p := m.prefs
 	if p.Theme == "" {
 		p.Theme = m.theme
 	}
 	settings, err := m.generalSettings()
-	var fields []kittui.FormField
-	if err == nil {
-		fields, err = settings.Fields(p)
-	}
 	if err != nil {
-		m.fail(err.Error())
-		return nil
+		return nil, err
 	}
 	// The sidebar is the only navigation, so there is nothing to choose.
-	fields = slices.DeleteFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldNavigation })
-	fields = append(fields, m.sudoField())
-	after := slices.IndexFunc(fields, func(f kittui.FormField) bool { return f.ID == uiprefs.FieldRightClick })
-	fields = slices.Insert(fields, after+1, m.tips.Field())
-	for i := range fields {
-		fields[i].Section = generalSection(fields[i].ID)
+	sections, err := tuiparts.DeviceSections(settings, p, m.tips, func(id kittui.FieldID) bool { return id != uiprefs.FieldNavigation }, m.applyGeneral)
+	for i := range sections {
+		if sections[i].ID == uiprefs.SectionGeneral {
+			sections[i].Fields = append(sections[i].Fields, m.sudoField())
+		}
 	}
-	return m.newSectionForm(formGeneral, textPageGeneral, []kittui.FormSection{
-		{ID: sectionLook, Title: textSectionLook},
-		{ID: sectionControls, Title: textSectionControls},
-		{ID: sectionUpkeep, Title: textSectionUpkeep},
-	}, fields)
+	return sections, err
 }
 
-// The sections of the General form.
-const (
-	sectionLook     kittui.SectionID = "look"
-	sectionControls kittui.SectionID = "controls"
-	sectionUpkeep   kittui.SectionID = "upkeep"
-)
-
-// generalSection is the section a field of General stands in; a field not named here belongs to the controls.
-func generalSection(id kittui.FieldID) kittui.SectionID {
-	switch id {
-	case uiprefs.FieldTheme, uiprefs.FieldLanguage, uiprefs.FieldIcons, uiprefs.FieldUsageLine, uiprefs.FieldStatusBar, uiprefs.FieldFooter:
-		return sectionLook
-	case uiprefs.FieldReleaseCheck, fieldSudoForget:
-		return sectionUpkeep
-	}
-	return sectionControls
-}
-
-// instantState is what a change of General, which takes effect at once, leaves behind for the interface.
-type instantState struct {
-	// cmds are the commands of the changes; Update runs them.
-	cmds []tea.Cmd
-	// refused says a change was not taken, with its reason at the field.
-	refused bool
-}
-
-// instantCmd hands out the commands of the changes of General since the last call.
-func (m *Model) instantCmd() tea.Cmd {
-	cmds := m.set.instant.cmds
-	m.set.instant.cmds = nil
-	return tea.Batch(cmds...)
-}
-
-// applyGeneral checks, saves and puts in force one confirmed change of General. It reaches no service, so it
+// applyGeneral checks, saves and puts in force one confirmed change of these preferences. It reaches no service, so it
 // neither waits for nor blocks a call of the service. Nothing of the running state changes unless the write
 // succeeded.
 func (m *Model) applyGeneral(id kittui.FieldID, v kittui.FormValue) (problems []kittui.FormProblem) {
 	t := m.text
-	defer func() { m.set.instant.refused = m.set.instant.refused || len(problems) > 0 }()
 	refuse := func(cause, next string) []kittui.FormProblem {
 		return []kittui.FormProblem{{Field: id, Cause: cause, NextStep: next}}
 	}
@@ -114,29 +69,8 @@ func (m *Model) applyGeneral(id kittui.FieldID, v kittui.FormValue) (problems []
 		m.tips.Change(oldTips)
 		return refuse(t.Lookup(textGeneralSaveFailed, err.Error()), t.Lookup(textFormRetry))
 	}
-	m.set.instant.cmds = append(m.set.instant.cmds, m.applyPrefs(next), m.releaseCmd())
+	m.set.pane.cmds = append(m.set.pane.cmds, m.applyPrefs(next), m.releaseCmd())
 	return nil
-}
-
-// confirmGeneral hands General a text still typed into a field, as leaving the form does; false when it was
-// refused and the form shows why.
-func (m *Model) confirmGeneral() bool {
-	f := m.set.form
-	if f == nil || f.kind != formGeneral {
-		return true
-	}
-	m.set.instant.refused = false
-	f.form.SetFocused(false)
-	f.form.SetFocused(true)
-	return !m.set.instant.refused
-}
-
-// leaveLabel is what back does on the form: General has nothing left to discard.
-func (f *settingsForm) leaveLabel() kittui.TextID {
-	if f.kind == formGeneral {
-		return kittui.TextKeyBack
-	}
-	return textKeyCancelForm
 }
 
 // applyPrefs makes saved preferences effective at once, except the start area, which only the next start reads.
@@ -145,9 +79,7 @@ func (m *Model) applyPrefs(next uiprefs.Prefs) tea.Cmd {
 	startChanged := next.Start != m.prefs.Start
 	if lang := uiprefs.Language(next.Language); lang != m.lang {
 		cmds = append(cmds, m.relocalize(lang))
-		if f := m.set.form; f != nil && f.kind == formGeneral {
-			f.form.SetTranslator(m.text)
-		}
+		m.relocalizePane()
 	}
 	if next.Theme != m.theme {
 		m.theme = next.Theme
@@ -226,13 +158,9 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 			m.fillDeployLog(e)
 		}
 	}
-	// The choice of a change holds its rows only inside its list; e opens it again.
-	m.sys.changes = nil
 	for i, l := range fresh {
 		mem[i].Restore(l)
 	}
-	// A picker keeps its rows only inside its list; the detail opens it again.
-	m.pick = nil
 	m.setZone(m.zone)
 	return m.relocalizeLogs()
 }

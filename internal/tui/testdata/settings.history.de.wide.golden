@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Übersicht           │ Auswählen  verwerfen                                                    ↯ Aktionen  ⍰ Hilfe 
-  ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Sicherheit          │ Anzeigename                                                                                 
-  ▸ ◈ Backups             │ leer                                                                                        
-  ▸ ◷ Überwachung         │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │Vorschläge                                                                                   
-  ▸ ◌ Netzwerk            │ Freie Vorschläge                                                                            
-  ▸ ▤ Deployment          │ aus                                                                                      ▾  
-  ▾ ⚙ Einstellungen       │──────────────────────────────────────────────────────────────────────────────────────────── 
-        Allgemein         │Verlauf der Auslastung                                                                       
-       [Host]             │ Verlauf der Auslastung                                                                      
-        Zeitplan          │ an                                                                                       ▾  
-        Host-Kanäle       │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Speicher          │ zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene Daten altern aus 
-        Bereiche          │ Rohwerte behalten                                                                           
-                          │ 1d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Minuten behalten                                                                            
-                          │ 7d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Stunden behalten                                                                            
-                          │ 365d                                                                                        
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Einklappen            │                                                                                             
+  ▸ ◉ Übersicht           │ + neuer Benutzer  ✐ ändern  löschen  ⌕ Suchen  Menü  Zurück             ↯ Aktionen  ⍰ Hilfe 
+  ▾ ◎ Host                │      NAME          UID    ADMIN                 DOCKER  LOGIN      GRUPPEN                  
+       [Be╔═ Einstellungen ══════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Suchen…                                                                                       ║          
+        Or║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Vo║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.                             ║          
+        Än║   Allgemein        │                                                                             ║          
+        Pr║ > Host             │  Anzeigename                                      leer                      ║          
+        Up║   Zeitplan         │  ein kurzer Name für Menschen, etwa Shop production, der in Nachrichten     ║          
+        Le║   Bereiche         │  neben dem Hostnamen steht. Ändern braucht sudo                             ║          
+        Di║                    │                                                                             ║          
+        Pr║                    │  Freie Vorschläge                                 aus                    ▾  ║          
+  ▸ ▣ Sich║                    │  Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht prüft und nicht  ║          
+  ▸ ◈ Back║                    │  rückgängig machen kann                                                     ║          
+  ▸ ◷ Über║                    │                                                                             ║          
+  ▸ ▦ Soft║                    │  Verlauf der Auslastung                         > an                     ▾  ║          
+  ▸ ◌ Netz║                    │  zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen, vorhandene ║          
+  ▸ ▤ Depl║                    │  Daten altern aus                                                           ║          
+  ▸ ⚙ Eins║                    │                                                                             ║          
+          ║                    │  Rohwerte behalten                                1d                        ║          
+          ║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder 1d                        ║          
+          ║                    │                                                                             ║          
+          ║                    │  Minuten behalten                                 7d                        ║          
+          ║                    │  Werte je Minute, 1d bis 90d, mindestens so lange wie Rohwerte              ║          
+          ║                    │                                                                             ║          
+          ║                    │  Stunden behalten                                 365d                      ║          
+          ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten             ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║─────────╮
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║ enter Auswählen  / Suchen  esc Schließen                                                         ║         │
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+                          ││ Login-Zustand und SSH-Schlüssel sieht nur root.                                           │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                     ⠋ Lauf web-shop 0:42

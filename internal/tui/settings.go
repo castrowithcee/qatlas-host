@@ -21,8 +21,7 @@ type settingsState struct {
 	// busy is set while a write is under way; the interface takes no key but quit then. addStopped is the answer of the
 	// last folder form, see keepStopped.
 	busy, addStopped bool
-	// instant is what a change of General, which takes effect at once, leaves behind.
-	instant instantState
+	pane             settingsPane
 	// work is what the write under way does, for the line of the form.
 	work workState
 	form *settingsForm
@@ -49,9 +48,9 @@ type settingsState struct {
 	// window is the read of the window page: one entry per deploy service in windows.
 	window  part
 	windows []windowRead
-	// schedPart is the read of the schedule page, sched what it answered.
-	schedPart part
+	// sched is the schedule read last, schedRead whether there was a read.
 	sched     ScheduleInfo
+	schedRead bool
 
 	notify     part
 	notifyList *kittui.List
@@ -159,7 +158,7 @@ type settingMsg struct {
 }
 
 func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, error) {
-	s := &settingsState{page: pageGeneral}
+	s := &settingsState{page: pageHostNotify}
 	var err error
 	s.credList, err = kittui.NewList(kittui.ListSpec{Menu: true, Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textCredsEmpty}, keys.Page(onCreds), text)
@@ -193,14 +192,6 @@ func (s *settingsState) activeList() *kittui.List {
 	return nil
 }
 
-// showPage fills the page shown: General and Host are their forms, the others read what they show.
-func (m *Model) showPage(force bool) tea.Cmd {
-	if m.set.page == pageGeneral || m.set.page == pageHost {
-		return m.openOwnPage()
-	}
-	return m.loadPage(force)
-}
-
 // selectTab shows the page of an entry of the sidebar and gives the focus to the sidebar. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
@@ -215,7 +206,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 		}
 		m.swapChannels(page)
 		m.set.page, m.set.form = page, nil
-		return m.showPage(true)
+		return m.loadPage(true)
 	})
 }
 
@@ -242,8 +233,6 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 	switch page {
 	case pageCreds:
 		return read(&s.creds, func() (any, error) { return b.Credentials(ctx) })
-	case pageSchedule:
-		return read(&s.schedPart, func() (any, error) { return readSchedule(m.ctx, b), nil })
 	case pageWindow:
 		engines := m.windowEngines()
 		return read(&s.window, func() (any, error) { return readWindows(m.ctx, b, engines), nil })
@@ -287,9 +276,6 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		m.setCredentials(res.Credentials)
 	case windowList:
 		s.windows = res
-	case ScheduleInfo:
-		s.sched = res
-		m.refreshPageForm(formSchedule)
 	case notifyPage:
 		m.setChannels(res.list.Channels)
 		s.follow, s.followKnown = res.follow, res.known
@@ -324,8 +310,6 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.openForm(m.credentialForm()), true
 	case id == actRemove && s.page == pageCreds:
 		return m.askCredentialDelete(), true
-	case id == actEdit && s.page == pageSchedule:
-		return m.focusPageForm(formSchedule), true
 	case id == actAdd && s.page == pageWindow:
 		return m.openOwnWindowForm(m.windowTarget()), true
 	case id == actRemove && s.page == pageWindow:
@@ -350,6 +334,9 @@ func (m *Model) writeCall(op settingOp, name string, fn func(b Backend) (any, er
 // toast; a success closes the form and says what was done.
 func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	s := m.set
+	if s.pane.open && msg.gen <= s.pane.gen {
+		return onPage(m, func() tea.Cmd { return m.applySetting(msg) })
+	}
 	if msg.gen != s.gen || !s.busy {
 		return nil
 	}
@@ -478,10 +465,6 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		s.window = part{}
 		done(t.Lookup(textDoneWindow))
 		cmds = append(cmds, m.loadPage(true), m.reloadNow())
-	case scheduleDone:
-		s.window, s.schedPart = part{}, part{}
-		done(t.Lookup(textDoneWindow))
-		cmds = append(cmds, m.loadPage(true), m.reloadNow())
 	case control.NotifyChannelInfo:
 		done(t.Lookup(textDoneAdded, res.Name))
 		cmds = append(cmds, m.loadPage(true))
@@ -495,9 +478,6 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.hookAdded(res, msg.name))
 	case settingDone:
 		cmds = append(cmds, res.finish(m, done))
-	case hookRemoved:
-		done(t.Lookup(textDoneHookRemoved, res.id))
-		cmds = append(cmds, m.readHooks())
 	case control.SecretResult:
 		text := t.Lookup(textDoneSecretSet, res.Key, res.Stack)
 		switch {
@@ -558,7 +538,7 @@ func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 			return nil
 		}
 	}
-	if s.form != nil && !s.form.ownSettings() {
+	if s.form != nil {
 		if p, ok := m.keyProblem(s.form, msg); ok {
 			s.form.problems(p)
 			return nil
@@ -678,7 +658,7 @@ func (m *Model) askNotifyTest() tea.Cmd {
 func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.set
 	if s.form != nil && m.formFocused() {
-		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: s.form.leaveLabel()})
+		return append(s.form.form.Hints(), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
 	}
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	var own []kittui.Hint
@@ -686,8 +666,6 @@ func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	case pageCreds:
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
-	case pageSchedule:
-		own = append(own, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3})
 	case pageWindow:
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
@@ -706,8 +684,6 @@ func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 		own = append(own, m.storageFooter()...)
 	case pageLimits:
 		own = append(own, m.limitsFooter()...)
-	case pageAreas:
-		own = append(own, m.areaHints()...)
 	case pageProfiles:
 		own = append(own, m.profileHints()...)
 	}

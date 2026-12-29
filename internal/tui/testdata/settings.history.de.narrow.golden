@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ Auswählen  verwerfen                                 ↯ Aktionen  ⍰ Hilfe 
-  ◎  │Vorschläge                                                               ▕
-  ▣  │ Freie Vorschläge                                                        ▕
-  ◈  │ aus                                                                   ▾ ▕
-  ◷  │─────────────────────────────────────────────────────────────────────────▐
-  ▦  │Verlauf der Auslastung                                                   ▐
-  ◌  │ Verlauf der Auslastung                                                  ▐
-  ▤  │ an                                                                    ▾ ▐
- [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │ zeichnet die Last des Hosts auf. Mit aus endet das Aufzeichnen,         ▐
-     │ vorhandene Daten altern aus                                             ▐
-     │ Rohwerte behalten                                                       ▐
-     │ 1d                                                                      ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-     │ Minuten behalten                                                        ▐
-     │ 7d                                                                      ▐
-     │─────────────────────────────────────────────────────────────────────────▕
-     │                                                                         ▕
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
+──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Suchen…                                                               ║e 
+ [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
+  ║   Allgemein        │                                                     ║  
+  ║ > Host             │  Freie Vorschläge         aus                    ▾ ▕║  
+  ║   Zeitplan         │  Agenten dürfen Befehle vorschlagen, die Qatlas    ▕║  
+  ║   Bereiche         │  Host nicht prüft und nicht rückgängig machen kann ▐║  
+  ║                    │                                                    ▐║  
+  ║                    │  Verlauf der Auslastung > an                     ▾ ▐║  
+  ║                    │  zeichnet die Last des Hosts auf. Mit aus endet das▐║  
+  ║                    │  Aufzeichnen, vorhandene Daten altern aus          ▐║  
+  ║                    │                                                    ▐║  
+  ║                    │  Rohwerte behalten        1d                       ▕║─╮
+  ║                    │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder  ▕║ │
+  ║                    │  1d                                                ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ enter Auswählen  / Suchen  esc Schließen                                 ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                             ⠋ Lauf web-shop 0:42

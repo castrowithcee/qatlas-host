@@ -174,7 +174,6 @@ func (m *Model) toggleUsage() tea.Cmd {
 		m.fail(t.Lookup(textGeneralCannotSave))
 		return nil
 	}
-	m.confirmGeneral()
 	next := m.prefs
 	next.UsageLine = !next.UsageLine
 	if err := m.savePrefs(next); err != nil {
@@ -183,12 +182,6 @@ func (m *Model) toggleUsage() tea.Cmd {
 	}
 	m.msgs.Settle("usage.save")
 	m.prefs = next
-	if f := m.set.form; f != nil && f.kind == formGeneral {
-		focused := f.form.Focused()
-		if m.set.form = m.generalForm(); m.set.form != nil {
-			m.set.form.form.Focus(focused)
-		}
-	}
 	word := textUsageHidden
 	if next.UsageLine {
 		word = textUsageShown

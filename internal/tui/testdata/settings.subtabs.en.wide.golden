@@ -1,23 +1,23 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ ✐ edit  zone  menu  ⇄ reload  ✕ quit                                      ↯ actions  ⍰ help 
-  ▸ ◎ Host                │    Schedule of the host: anchor 01:00, gap 2h, time zone UTC                                
-  ▸ ▣ Security            │      Backup: 01:00, sun, not set up yet                                                     
-  ▸ ◈ Backups             │      Deployment: 03:00, sun, duration: 2h                                                   
-  ▸ ◷ Monitoring          │      Updates of the host: 05:00, sun, not set up yet                                        
+  ▸ ◉ Overview            │ clean up  zone  menu  ⇄ reload  ✕ quit                                    ↯ actions  ⍰ help 
+  ▸ ◎ Host                │  No store could be read.                                                                    
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
   ▸ ▦ Software            │                                                                                             
-  ▸ ◌ Network             │ Anchor                                                                                     ▐
-  ▸ ▤ Deployment          │ 01:00                                                                                      ▐
-  ▾ ⚙ Settings            │────────────────────────────────────────────────────────────────────────────────────────────▐
-        General           │ Gap                                                                                        ▐
->      [Schedule]         │ 2h                                                                                         ▐
-        Host channels     │────────────────────────────────────────────────────────────────────────────────────────────▐
-        Storage           │ Days                                                                                       ▐
-        Areas             │ sun                                                                                        ▐
-                          │────────────────────────────────────────────────────────────────────────────────────────────▐
-                          │ Duration                                                                                   ▐
-                          │ 2h                                                                                         ▕
-                          │────────────────────────────────────────────────────────────────────────────────────────────▕
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▾ ⚙ Settings            │                                                                                             
+        General           │                                                                                             
+        Schedule          │                                                                                             
+        Host channels     │                                                                                             
+>      [Storage]          │                                                                                             
+        Areas             │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
                           │                                                                                             
   « Collapse              │                                                                                             
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

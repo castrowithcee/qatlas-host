@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │ Minuten behalten                                                        ▕
-  ▣  │ 7d                                                                      ▕
-  ◈  │─────────────────────────────────────────────────────────────────────────▕
-  ◷  │ Stunden behalten                                                        ▕
-  ▦  │ 365d_                                                                   ▕
-  ◌  │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▕
-  ▤  │ Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten          ▕
- [⚙] │Container-Metriken                                                       ▕
-     │ Container-Metriken behalten                                             ▐
-     │ the settings file /var/lib/qhost/container-metrics.json of the          ▐
-     │ container metrics cannot be used (invalid). Fix or remove the file;     ▐
-     │ until then the hourly values are kept for 1825 days (die                ▐
-     │ Einstellungsdatei ist nicht nutzbar, daher wird die Aufbewahrung hier   ▐
-     │ nicht geändert)                                                         ▐
-     │─────────────────────────────────────────────────────────────────────────▐
-     │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
+──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Suchen…                                                               ║e 
+ [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
+  ║   Allgemein        │                                                     ║  
+  ║ > Host             │  Rohwerte behalten        1d                       ▕║  
+  ║   Zeitplan         │  Werte alle 10 Sekunden, 1h bis 7d, etwa 24h oder  ▕║  
+  ║   Bereiche         │  1d                                                ▕║  
+  ║                    │                                                    ▕║  
+  ║                    │  Minuten behalten         7d                       ▐║  
+  ║                    │  Werte je Minute, 1d bis 90d, mindestens so lange  ▐║  
+  ║                    │  wie Rohwerte                                      ▐║  
+  ║                    │                                                    ▐║  
+  ║                    │  Stunden behalten       > 365d_                    ▕║─╮
+  ║                    │  Werte je Stunde, 7d bis 1825d, mindestens so lange▕║ │
+  ║                    │  wie Minuten                                       ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ esc Schließen                                                            ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                             ⠋ Lauf web-shop 0:42

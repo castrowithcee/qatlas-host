@@ -13,6 +13,11 @@ import (
 // hookRemoved is the answer of a removed hook.
 type hookRemoved struct{ id string }
 
+func (r hookRemoved) finish(m *Model, done func(string, ...string)) tea.Cmd {
+	done(m.text.Lookup(textDoneHookRemoved, r.id))
+	return m.readHooks()
+}
+
 type hooksMsg struct {
 	stack string
 	gen   int

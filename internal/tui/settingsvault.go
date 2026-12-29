@@ -67,7 +67,7 @@ func (m *Model) settingsLoaded(msg settingsLoadMsg) {
 		m.applyVaultLoad(msg)
 		return
 	}
-	m.applySettingsLoad(msg)
+	onPage(m, func() any { m.applySettingsLoad(msg); return nil })
 }
 
 func (m *Model) applyVaultLoad(msg settingsLoadMsg) {

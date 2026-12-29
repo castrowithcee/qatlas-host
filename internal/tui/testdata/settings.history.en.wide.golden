@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ◉ Overview            │ choose  discard                                                           ↯ actions  ⍰ help 
-  ▸ ◎ Host                │Name                                                                                         
-  ▸ ▣ Security            │ Display name                                                                                
-  ▸ ◈ Backups             │ empty                                                                                       
-  ▸ ◷ Monitoring          │──────────────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ▦ Software            │Proposals                                                                                    
-  ▸ ◌ Network             │ Free proposals                                                                              
-  ▸ ▤ Deployment          │ off                                                                                      ▾  
-  ▾ ⚙ Settings            │──────────────────────────────────────────────────────────────────────────────────────────── 
-        General           │Usage history                                                                                
-       [Host]             │ Usage history                                                                               
-        Schedule          │ on                                                                                       ▾  
-        Host channels     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 
-        Storage           │ records the load of the host. With off, recording stops and existing data ages out          
-        Areas             │ Keep raw values                                                                             
-                          │ 1d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Keep minutes                                                                                
-                          │ 7d                                                                                          
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │ Keep hours                                                                                  
-                          │ 365d                                                                                        
-                          │──────────────────────────────────────────────────────────────────────────────────────────── 
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-                          │                                                                                             
-  « Collapse              │                                                                                             
+  ▸ ◉ Overview            │ + new user  ✐ change  delete  ⌕ search  menu  ⇄ reload  ✕ quit  back      ↯ actions  ⍰ help 
+  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+       [Us╔═ Settings ═══════════════════════════════════════════════════════════════════════════════════ × ═╗          
+        Gr║  ⌕ Search…                                                                                       ║          
+        Fo║ ──────────────────────────────────────────────────────────────────────────────────────────────── ║          
+        Pr║   Appearance       │ Changes here take effect once you save them.                                ║          
+        Ch║   General          │                                                                             ║          
+        Lo║ > Host             │  Display name                                     empty                     ║          
+        Up║   Schedule         │  a short name for people, such as Shop production, shown next to the host   ║          
+        Co║   Areas            │  name in messages. Changing it needs sudo                                   ║          
+        Se║                    │                                                                             ║          
+        Pr║                    │  Free proposals                                   off                    ▾  ║          
+  ▸ ▣ Secu║                    │  agents may propose commands that Qatlas Host does not check and cannot     ║          
+  ▸ ◈ Back║                    │  undo                                                                       ║          
+  ▸ ◷ Moni║                    │                                                                             ║          
+  ▸ ▦ Soft║                    │  Usage history                                  > on                     ▾  ║          
+  ▸ ◌ Netw║                    │  records the load of the host. With off, recording stops and existing data  ║          
+  ▸ ▤ Depl║                    │  ages out                                                                   ║          
+  ▸ ⚙ Sett║                    │                                                                             ║          
+          ║                    │  Keep raw values                                  1d                        ║          
+          ║                    │  10-second values, 1h to 7d, such as 24h or 1d                              ║          
+          ║                    │                                                                             ║          
+          ║                    │  Keep minutes                                     7d                        ║          
+          ║                    │  values per minute, 1d to 90d, at least as long as raw values               ║          
+          ║                    │                                                                             ║          
+          ║                    │  Keep hours                                       365d                      ║          
+          ║                    │  values per hour, 7d to 1825d, at least as long as minutes                  ║          
+          ║                    │                                                                             ║          
+          ║                    │                                                                             ║─────────╮
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║                                                                                                  ║         │
+          ║ enter choose  / search  esc close                                                                ║         │
+          ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝         │
+                          ││ Login state and SSH keys are shown to root only.                                          │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      ⠋ Run web-shop 0:42

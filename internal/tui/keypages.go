@@ -47,6 +47,7 @@ const (
 	onControl       = string(areaControl) + "/" + string(areaControl)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)
 	onFirewall      = string(areaSecurity) + "/" + string(secFirewall)
+	onSettings      = "window/settings"
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -217,6 +218,9 @@ func (m *Model) page() string {
 func (m *Model) pageKeys() *kittui.Keymap {
 	if m.msgs.window != nil {
 		return m.keys.Page(tuiparts.MessagesPage)
+	}
+	if m.set.pane.open {
+		return m.keys.Page(onSettings)
 	}
 	return m.keys.Page(m.page())
 }

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Zeitplan        
-─────┬──────────────────────────────────────────────────
-  ◉  │ verwerfen                    ↯ Aktionen  ⍰ Hilfe 
-  ◎  │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, …
-  ▣  │      Backup: 01:00, so, noch nicht eingerichtet  
-  ◈  │      Deployment: 03:00, so, Dauer: 2h            
-  ◷  │      Updates des Hosts: 05:00, so, noch nicht ei…
-  ▦  │                                                  
-  ◌  │ Anker                                           ▐
-  ▤  │ 01:00_                                          ▐
- [⚙] │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │ HH:MM, Beginn des Backups. Deployment und       ▐
-     │ Updates folgen                                  ▐
-     │ Abstand                                         ▐
-     │ 2h                                              ▐
-     │─────────────────────────────────────────────────▕
-     │ Tage                                            ▕
-     │ sun                                             ▕
-     │─────────────────────────────────────────────────▕
-     │                                                  
-     │                                                  
-  »  │                                                  
-─────┴──────────────────────────────────────────────────
-                                    ⠋ Lauf web-shop 0:42
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
+──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Suchen…                                                               ║e 
+ [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
+  ║   Allgemein        │                                                     ║  
+  ║ > Zeitplan         │  Anker                  > 01:00_                   ▐║  
+  ║   Bereiche         │  HH:MM, Beginn des Backups. Deployment und Updates ▐║  
+  ║                    │  folgen                                            ▐║  
+  ║                    │                                                    ▐║  
+  ║                    │  Abstand                  2h                       ▐║  
+  ║                    │  zwischen zwei Plätzen, 15m bis 8h, etwa 2h        ▕║  
+  ║                    │                                                    ▕║  
+  ║                    │  Tage                     sun                      ▕║  
+  ║                    │  daily oder Wochentage wie mon,thu. Gilt für jeden ▕║─╮
+  ║                    │  Platz                                             ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                    │                                                    ▕║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ esc Schließen                                                            ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
+                                                            ⠋ Lauf web-shop 0:42

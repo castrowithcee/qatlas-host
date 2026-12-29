@@ -65,11 +65,15 @@ func TestEveryPageStandsUnderItsArea(t *testing.T) {
 			t.Errorf("the Settings page %s has no place", p.page)
 		}
 	}
+}
+
+func TestEveryPageOpensUnderItsArea(t *testing.T) {
 	m := areaNavModels(t)["with deployment"]
-	// Settings > Host stands only once a setting of the host was read.
-	readSwitch(m, demoFreeProposals(t, false))
 	for area, tabs := range pagePlaces {
 		for _, tab := range tabs {
+			if _, window := paneTabs[settingsPage(tab)]; window {
+				continue // a section of the settings and no page
+			}
 			m.enter(areaOverview)
 			send(m, "tab:"+string(area)+"/"+string(tab))
 			if m.tabArea() != area || m.activeTab() != tab || m.page() != string(area)+"/"+string(tab) {
@@ -85,8 +89,8 @@ func TestEveryPageStandsUnderItsArea(t *testing.T) {
 // An area opens on the page it showed when it was left.
 func TestAnAreaOpensOnThePageItShowedLast(t *testing.T) {
 	m := areaNavModels(t)["with deployment"]
-	send(m, "tab:deployment/credentials", "tab:platform/storage", "tab:host/log")
-	for area, want := range map[kittui.AreaID]kittui.TabID{areaDeployment: "credentials", areaPlatform: "storage", areaHost: "log"} {
+	send(m, "tab:deployment/credentials", "tab:host/log")
+	for area, want := range map[kittui.AreaID]kittui.TabID{areaDeployment: "credentials", areaHost: "log"} {
 		m.setZone(kittui.ZoneSidebar)
 		m.areaClick(area)
 		if m.tabArea() != area || m.activeTab() != want {

@@ -9,13 +9,12 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// toAreasPage opens the Areas tab of Settings.
+// toAreasPage opens Settings > Areas.
 func toAreasPage(t *testing.T, m *Model) {
 	t.Helper()
-	m.enter(areaSettings)
-	m.selectTab(kittui.TabID(pageAreas))
-	if m.set.page != pageAreas {
-		t.Fatalf("page %q", m.set.page)
+	send(m, "tab:platform/areas")
+	if m.set.pane.view.Section() != sectionAreas {
+		t.Fatalf("section %q", m.set.pane.view.Section())
 	}
 }
 
@@ -88,7 +87,7 @@ func TestHidingAsRootAsksNamesTheRunningServiceAndWritesOnlyTheChoice(t *testing
 	d.installed = true
 	m, b := deployModel(t, i18n.English, d, 0, wideWidth, goldenRows, true)
 	toAreasPage(t, m)
-	send(m, "e")
+	send(m, "pick:next", "ctrl+s")
 	contains(t, m, "Hide Deployment?", "keeps running and keeps deploying on its schedule", "Nothing is stopped or removed")
 	if len(d.areaWrites) != 0 {
 		t.Fatal("written before the answer")
@@ -109,7 +108,7 @@ func TestHidingWithoutRootRunsTheCommandThroughSudoAfterY(t *testing.T) {
 	f := &fakeRoot{report: `{"deploy":"off","deploy_source":"file"}`}
 	m.root = f.hook()
 	toAreasPage(t, m)
-	send(m, "e")
+	send(m, "pick:next", "ctrl+s")
 	args := []string{"area", "off", "deploy", "--output", "json"}
 	showsCommand(t, m, args)
 	if len(f.reqs) != 0 {
@@ -129,7 +128,7 @@ func TestShowingWithoutAServiceLeadsIntoTheSetup(t *testing.T) {
 	d.hidden = true
 	m, _ := deployModel(t, i18n.English, d, 0, wideWidth, goldenRows, false)
 	toAreasPage(t, m)
-	send(m, "e")
+	send(m, "pick:prev", "ctrl+s")
 	containsFlat(t, m, "Show Deployment?", "No deploy service is set up yet")
 	send(m, "y")
 	if !slices.Equal(d.areaWrites, []bool{true}) {
@@ -146,7 +145,7 @@ func TestShowingWithAServiceOnlyShows(t *testing.T) {
 	d.installed, d.hidden = true, true
 	m, _ := deployModel(t, i18n.English, d, 0, wideWidth, goldenRows, true)
 	toAreasPage(t, m)
-	send(m, "e", "y")
+	send(m, "pick:prev", "ctrl+s", "y")
 	if !slices.Equal(d.areaWrites, []bool{true}) || d.ran != 0 || !m.deployShown() {
 		t.Fatalf("writes %v, setups %d", d.areaWrites, d.ran)
 	}
@@ -158,8 +157,10 @@ func TestAreasPageWithAnUnusableFileOffersNoSwitch(t *testing.T) {
 	d.areaProblem = "the purpose areas file cannot be used: /etc/qhost/areas.json is malformed"
 	m, _ := deployModel(t, i18n.English, d, 0, wideWidth, 30, true)
 	toAreasPage(t, m)
-	containsFlat(t, m, "cannot be used", "is malformed")
-	send(m, "e")
+	if got := held(m, fieldAreaDeploy).Text; !strings.Contains(got, "cannot be used") || !strings.Contains(got, "is malformed") {
+		t.Fatalf("the section shows %q", got)
+	}
+	send(m, "enter", "ctrl+s")
 	if m.modal != nil || len(d.areaWrites) != 0 {
 		t.Fatalf("the key opened a question or wrote: %v", d.areaWrites)
 	}

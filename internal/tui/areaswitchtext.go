@@ -2,16 +2,15 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the Areas page of the Settings area.
+// The texts of Settings > Areas.
 const (
 	textPageAreas            kittui.TextID = "page.areas"
-	textKeyAreaOff           kittui.TextID = "key.areaoff"
-	textKeyAreaOn            kittui.TextID = "key.areaon"
+	textAreaShown            kittui.TextID = "area.shown"
+	textAreaHidden           kittui.TextID = "area.hidden"
 	textAreaDeployment       kittui.TextID = "area.deployment"
 	textAreaOnBody           kittui.TextID = "area.onbody"
 	textAreaOnNoService      kittui.TextID = "area.onnoservice"
 	textAreaOffBody          kittui.TextID = "area.offbody"
-	textAreaProblem          kittui.TextID = "area.problem"
 	textTitleAreas           kittui.TextID = "title.areas"
 	textAskAreaOff           kittui.TextID = "ask.areaoff"
 	textWhatAreaOff          kittui.TextID = "what.areaoff"
@@ -26,13 +25,12 @@ const (
 func areasEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageAreas:       "Areas",
-		textKeyAreaOff:      "hide",
-		textKeyAreaOn:       "show",
+		textAreaShown:       "shown",
+		textAreaHidden:      "hidden",
 		textAreaDeployment:  "Deployment",
 		textAreaOnBody:      "Deployment is shown.",
 		textAreaOnNoService: "No deploy service is set up yet. Deployment > Stacks offers the setup.",
 		textAreaOffBody:     "Deployment is hidden, but a deploy service that is set up keeps deploying on its schedule, and nothing is removed.",
-		textAreaProblem:     "The choice of this host cannot be used: %s. The file is left as it is. Fix it or move it aside.",
 		textTitleAreas:      "Deployment",
 		textAskAreaOff:      "Hide Deployment?",
 		textWhatAreaOff: "The deploy service keeps running and keeps deploying on its schedule. Stacks, changes, runs, containers, proposals and the settings of the " +
@@ -50,13 +48,12 @@ func areasEnglish() map[kittui.TextID]string {
 func areasGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textPageAreas:       "Bereiche",
-		textKeyAreaOff:      "ausblenden",
-		textKeyAreaOn:       "einblenden",
+		textAreaShown:       "eingeblendet",
+		textAreaHidden:      "ausgeblendet",
 		textAreaDeployment:  "Deployment",
 		textAreaOnBody:      "Deployment ist eingeblendet.",
 		textAreaOnNoService: "Es ist noch kein Deploy-Dienst eingerichtet. Deployment > Stacks bietet die Einrichtung an.",
 		textAreaOffBody:     "Deployment ist ausgeblendet, aber ein eingerichteter Deploy-Dienst deployt weiter im Zeitplan, und nichts wird entfernt.",
-		textAreaProblem:     "Die Wahl dieses Hosts ist nicht nutzbar: %s. Die Datei bleibt, wie sie ist. Behebe das oder lege sie beiseite.",
 		textTitleAreas:      "Deployment",
 		textAskAreaOff:      "Deployment ausblenden?",
 		textWhatAreaOff: "Der Deploy-Dienst läuft weiter und deployt im Zeitplan. Stacks, Änderungen, Läufe, Container, Vorschläge und die Einstellungen der Instanzen " +

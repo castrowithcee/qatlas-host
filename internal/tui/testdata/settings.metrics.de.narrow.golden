@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   Einstellungen › Host                                    
-─────┬──────────────────────────────────────────────────────────────────────────
-  ◉  │ verwerfen                                            ↯ Aktionen  ⍰ Hilfe 
-  ◎  │ Rohwerte behalten                                                       ▕
-  ▣  │ 1d                                                                      ▕
-  ◈  │─────────────────────────────────────────────────────────────────────────▕
-  ◷  │ Minuten behalten                                                        ▕
-  ▦  │ 7d                                                                      ▕
-  ◌  │─────────────────────────────────────────────────────────────────────────▕
-  ▤  │ Stunden behalten                                                        ▕
- [⚙] │ 365d                                                                    ▕
-     │─────────────────────────────────────────────────────────────────────────▐
-     │Container-Metriken                                                       ▐
-     │ Container-Metriken behalten                                             ▐
-     │ 90d_                                                                    ▐
-     │━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━▐
-     │ Stundenwerte von CPU, Speicher und Prozessen je Container, 7d bis 1825d,▐
-     │ etwa 90d. Minutenwerte bleiben immer 48 Stunden                         ▐
-     │                                                                         ▐
-     │                                                                         ▐
-     │                                                                          
-  »  │                                                                          
-─────┴──────────────────────────────────────────────────────────────────────────
+◆ Qatlas Host  v1.2.3   Host › Benutzer                                         
+──╔═ Einstellungen ══════════════════════════════════════════════════════ × ═╗──
+  ║  ⌕ Suchen…                                                               ║e 
+ [║ ──────────────────────────────────────────────────────────────────────── ║  
+  ║   Aussehen         │ Änderungen gelten hier erst nach dem Speichern.     ║  
+  ║   Allgemein        │                                                     ║  
+  ║ > Host             │  Stunden behalten         365d                     ▕║  
+  ║   Zeitplan         │  Werte je Stunde, 7d bis 1825d, mindestens so lange▕║  
+  ║   Bereiche         │  wie Minuten                                       ▕║  
+  ║                    │                                                    ▕║  
+  ║                    │  Container-Metriken     > 90d_                     ▕║  
+  ║                    │  behalten               >                          ▕║  
+  ║                    │  Stundenwerte von CPU, Speicher und Prozessen je   ▕║  
+  ║                    │  Container, 7d bis 1825d, etwa 90d. Minutenwerte   ▕║  
+  ║                    │  bleiben immer 48 Stunden                          ▐║─╮
+  ║                    │                                                    ▐║ │
+  ║                    │                                                    ▐║ │
+  ║                    │                                                    ▐║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║                                                                          ║ │
+  ║ esc Schließen                                                            ║─╯
+──╚══════════════════════════════════════════════════════════════════════════╝──
                                                             ⠋ Lauf web-shop 0:42

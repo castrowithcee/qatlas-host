@@ -33,7 +33,9 @@ func (m *Model) quitAsked() bool {
 
 // quitNow ends the interface and keeps the lines Run writes after the end.
 func (m *Model) quitNow() tea.Cmd {
-	m.confirmGeneral()
+	if m.set.pane.open {
+		m.set.pane.view.SetFocused(false) // hands over a text still typed into a field that applies at once
+	}
 	m.closeUsage()
 	m.quitNotes = m.goingOn()
 	return tea.Quit
@@ -43,7 +45,7 @@ func (m *Model) quitNow() tea.Cmd {
 func (m *Model) quitLosses() []string {
 	t := m.text
 	var out []string
-	if formUnsaved(m.set.form) {
+	if p := &m.set.pane; formUnsaved(m.set.form) || p.open && (formUnsaved(p.page) || p.view.Changed()) {
 		out = append(out, t.Lookup(textQuitForm))
 	}
 	if r := m.run; r != nil {

@@ -11,10 +11,6 @@ func TestGoldenSettingsFocusedSidebar(t *testing.T) {
 	goldenScreens(t, "settings.subtabs", settingsRows, settingsBackend, seq(toSubtabs, keys("next"))...)
 }
 
-func TestGoldenSettingsGeneralForm(t *testing.T) {
-	goldenScreens(t, "settings.general", settingsRows, settingsBackend, toGeneral...)
-}
-
 func TestGoldenSettingsCredentials(t *testing.T) {
 	goldenScreens(t, "settings.creds", settingsRows, settingsBackend, toCreds...)
 }
@@ -49,10 +45,6 @@ func TestGoldenSettingsCredentialDeleteQuestion(t *testing.T) {
 
 func TestGoldenSettingsWindow(t *testing.T) {
 	goldenScreens(t, "settings.window", settingsRows, settingsBackend, toWindow...)
-}
-
-func TestGoldenSettingsSchedule(t *testing.T) {
-	goldenScreens(t, "settings.schedule", settingsRows, settingsBackend, toSchedule...)
 }
 
 func TestGoldenSettingsScheduleQuestion(t *testing.T) {

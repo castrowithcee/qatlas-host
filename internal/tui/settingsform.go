@@ -15,7 +15,7 @@ import (
 
 type formKind int
 
-const formNotifyEdit formKind = formSchedule + 1
+const formNotifyEdit formKind = formFileCopy + 1
 
 const (
 	formCred formKind = iota
@@ -137,17 +137,11 @@ func (k formKind) changesSaved() bool {
 }
 
 func (m *Model) newSettingsForm(kind formKind, title kittui.TextID, fields []kittui.FormField) *settingsForm {
-	return m.newSectionForm(kind, title, nil, fields)
-}
-
-// newSectionForm is newSettingsForm with named sections; every field names one of them.
-func (m *Model) newSectionForm(kind formKind, title kittui.TextID, sections []kittui.FormSection, fields []kittui.FormField) *settingsForm {
 	// The buttons of a form with one field stand always: without them tab, which the hints name, leads nowhere.
-	spec := kittui.FormSpec{Fields: fields, Sections: sections, Keys: formKeys(), Creates: !kind.changesSaved(), ButtonsBelow: len(fields) == 1,
+	spec := kittui.FormSpec{Fields: fields, Keys: formKeys(), Creates: !kind.changesSaved(), ButtonsBelow: len(fields) == 1,
 		Buttons: []kittui.FormButton{{Action: actSave, Label: textKeySave, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}
-	if kind == formGeneral {
-		// The preferences of the device take effect at once, so there is nothing to save.
-		spec.Keys.Save, spec.Buttons, spec.Apply = "", nil, m.applyGeneral
+	if m.set.pane.open {
+		spec.Title = title // in the window over the settings; on a page formView writes it above the form
 	}
 	form, err := kittui.NewForm(spec, m.pageKeys(), m.text)
 	if err != nil {
@@ -223,8 +217,6 @@ func (m *Model) submitForm() tea.Cmd {
 	v := f.form.Values()
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
 	switch f.kind {
-	case formHost:
-		return m.submitHost(f)
 	case formFolder:
 		return m.submitFolderForm(f, text("path"))
 	case formFolderURL:
@@ -241,8 +233,8 @@ func (m *Model) submitForm() tea.Cmd {
 		return m.submitGrantExpiry(f, text("expires"))
 	case formCred:
 		return m.submitCredential(f, string(v["kind"].Choice), text("host"), text("user"), v["token"].Text)
-	case formWindow, formSchedule:
-		return m.submitWindowOrSchedule(f, text)
+	case formWindow:
+		return m.submitWindow(f, text)
 	case formNotifyBasics:
 		return m.submitNotifyBasics(f, text("name"), string(v["type"].Choice), v["events"].Selected)
 	case formNotifyDetail:
@@ -398,12 +390,8 @@ func (m *Model) dropForm() {
 
 func (m *Model) settingsBusy() bool { return m.set.busy }
 
-// formBlocked says the open form takes no input: a write of the service is under way. The General form stays
-// usable, as saving it reaches no service.
-func (m *Model) formBlocked() bool {
-	f := m.set.form
-	return m.settingsBusy() && (f == nil || f.kind != formGeneral)
-}
+// formBlocked says the open form takes no input: a write of the service is under way.
+func (m *Model) formBlocked() bool { return m.settingsBusy() }
 
 // discardForm ends the form; nothing is kept of it. A form with changes asks first and stays open until the
 // answer, the question names no value.
