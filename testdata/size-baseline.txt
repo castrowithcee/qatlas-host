@@ -298,7 +298,7 @@ file internal/tui/backend.go 542
 file internal/tui/fakebackend_test.go 1190
 file internal/tui/folders.go 738
 file internal/tui/model.go 1109
-file internal/tui/settings.go 754
+file internal/tui/settings.go 745
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/systemproposals.go 537
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data

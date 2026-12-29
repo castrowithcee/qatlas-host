@@ -721,15 +721,6 @@ func (m *Model) settingsView(width, height int) string {
 	})
 }
 
-// settingsTyped gives a key to the list of the page that has the text focus.
-func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
-	if l := m.set.activeList(); l != nil && m.set.form == nil {
-		_, handled := l.Update(msg)
-		return nil, handled
-	}
-	return nil, false
-}
-
 // settingsInput is the input focus of the Settings area.
 func (m *Model) settingsInput() kittui.InputFocus {
 	if f := m.set.form; f != nil {

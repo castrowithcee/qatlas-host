@@ -230,6 +230,38 @@ func TestUnavailableCommandNamesTheNextStep(t *testing.T) {
 	}
 }
 
+// The search of Credentials and Notifications opens by its key exactly where the command line offers it: not in an
+// empty list, but in a filled one and in one whose filter finds nothing.
+func TestSearchCommandAndKeyAgree(t *testing.T) {
+	for name, page := range map[string][]string{"credentials": toCreds, "notifications": toNotify} {
+		for _, st := range []struct {
+			name string
+			keys []string
+			want bool
+		}{
+			{"empty", nil, false}, {"filled", nil, true},
+			{"no match while typing", []string{"/", "z", "z", "z"}, true}, {"no match", []string{"/", "z", "z", "z", "enter"}, true},
+		} {
+			t.Run(name+" "+st.name, func(t *testing.T) {
+				b := settingsBackend()
+				if !st.want {
+					b.creds, b.notify = nil, nil
+				}
+				m := newSettingsModel(t, b)
+				send(m, seq(page, st.keys)...)
+				offered, _ := m.commandAvailable(actSearch, "")(kittui.Context{})
+				if offered != st.want {
+					t.Errorf("the command line offers the search: %v, want %v", offered, st.want)
+				}
+				send(m, "/")
+				if got := m.set.activeList().Searching(); got != st.want {
+					t.Errorf("the key opens the search: %v, want %v", got, st.want)
+				}
+			})
+		}
+	}
+}
+
 // A command that asks, asks as its key does, and n answers it.
 func TestCommandAsksAsItsKeyDoes(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
