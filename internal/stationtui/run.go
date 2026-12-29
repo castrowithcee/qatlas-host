@@ -58,9 +58,8 @@ func PrefsSchema() (uiprefs.Schema, error) {
 	if err != nil {
 		return uiprefs.Schema{}, err
 	}
-	return uiprefs.Schema{Themes: themes.Names(), Areas: hostAreas, DefaultArea: hostAreas[0], DefaultNavigation: uiprefs.NavigationTabs,
-		Navigations: []string{uiprefs.NavigationTabs, uiprefs.NavigationPathLine, uiprefs.NavigationPathHeader, uiprefs.NavigationHeaderChoice},
-		UsageLine:   true, ReleaseCheck: true, RightClick: true}, nil
+	return uiprefs.Schema{Themes: themes.Names(), Areas: hostAreas, DefaultArea: hostAreas[0], DefaultNavigation: uiprefs.NavigationSidebar,
+		Navigations: tuiparts.Navigations(), UsageLine: true, ReleaseCheck: true, RightClick: true, Rewrite: tuiparts.DropNavigation}, nil
 }
 
 // Open is Run on the station and the preferences of this user, for a computer qhost never administers.

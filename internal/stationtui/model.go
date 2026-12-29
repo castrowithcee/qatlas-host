@@ -102,7 +102,8 @@ type model struct {
 	form          *kittui.Window // the open form of the view or of the vault
 	formOpen      *kittui.Form   // the form of the view whose values were given to it last
 	cmdline       *kittui.CommandLine
-	pathnav       *kittui.PathNav
+	pathnav       *kittui.PathNav // the menu
+	sidebar       *kittui.Sidebar
 	general       *kittui.Form
 	applied       []tea.Cmd    // the commands of changes of general, which take effect at once
 	start         *kittui.List // the startRows choices while the station is absent or locked
@@ -148,6 +149,9 @@ func newModel(c config) (*model, error) {
 	}
 	if exists {
 		m.phase = phaseLocked
+	}
+	if m.sidebar, err = tuiparts.NewSidebar(m.prefs, m.rememberSidebar, m.keys); err != nil {
+		return nil, err
 	}
 	m.ctl = controlview.New(shell{m: m})
 	if err := m.rebuildText(); err != nil {
@@ -227,6 +231,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	if !slices.Contains(m.zones(), m.zone) {
 		m.zone = m.workZone()
 	}
+	m.closeSidebar()
 	m.refresh()
 	return m, cmd
 }
@@ -276,7 +281,7 @@ func (m *model) handle(msg tea.Msg) tea.Cmd {
 func (m *model) paste(msg tea.PasteMsg) tea.Cmd {
 	cmd, taken := m.windows.Update(msg, m.mouse)
 	switch {
-	case taken:
+	case taken, m.sidebar.Open(m.width):
 	case m.zone == kittui.ZoneForm:
 		m.general.Paste(msg.Content)
 	case m.zone == kittui.ZoneRows && m.area == areaControl && m.phase == phaseOpen:
@@ -296,6 +301,8 @@ func (m *model) readHosts() tea.Cmd {
 // input is the input focus of the page.
 func (m *model) input() kittui.InputFocus {
 	switch {
+	case m.sidebar.Open(m.width):
+		return kittui.InputNavigation
 	case m.zone == kittui.ZoneForm:
 		return m.general.Input()
 	case m.zone == kittui.ZoneRows && m.area == areaControl && m.phase == phaseOpen:
@@ -313,6 +320,9 @@ func (m *model) key(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	if cmd, taken := m.windows.Update(msg, m.mouse); taken {
 		return cmd
+	}
+	if m.sidebarKey(msg) {
+		return nil
 	}
 	if cmd, taken := m.pageKey(msg); taken {
 		return cmd
@@ -354,6 +364,9 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 		return cmd
 	}
 	res := m.mouse.Handle(msg)
+	if m.sidebarMouse(res) {
+		return nil
+	}
 	switch {
 	case res.Menu:
 		return m.openContextMenu(res)
@@ -365,8 +378,6 @@ func (m *model) click(msg tea.MouseMsg) tea.Cmd {
 		if m.wheel != nil {
 			m.wheel(res.WheelSteps)
 		}
-	case res.Item == kittui.ItemTabsMore || res.Area != "":
-		m.clickNav(res)
 	case res.Zone == kittui.ZoneForm || res.Zone == kittui.ZoneRows:
 		m.zone = res.Zone
 		return m.contentClick(res)
@@ -397,23 +408,6 @@ func (m *model) contentClick(res kittui.MouseResult) tea.Cmd {
 	return m.choose(open)
 }
 
-// clickNav takes a click on the navigation in any of its forms.
-func (m *model) clickNav(res kittui.MouseResult) {
-	switch {
-	case res.Item == kittui.ItemTabsMore:
-		m.openPath(m.pathnav.OpenClick(m.frameSpec(), res))
-	case m.pathForm() && res.Zone == kittui.ZonePath:
-		m.zone = kittui.ZonePath
-		m.openPath(m.pathnav.OpenClick(m.frameSpec(), res))
-	case m.choiceForm() && res.Zone == kittui.ZoneTabs:
-		m.zone = kittui.ZoneTabs
-		m.openPath(m.pathnav.OpenAreas(m.frameSpec()))
-	default:
-		m.openArea(res.Area)
-		m.zone = res.Zone
-	}
-}
-
 // run does one action of the page, from its key, its hint, the command line or the overview.
 func (m *model) run(action kittui.ActionID) tea.Cmd {
 	if cmd, done := m.runStation(action); done {
@@ -431,15 +425,13 @@ func (m *model) run(action kittui.ActionID) tea.Cmd {
 	case kittui.ActionInbox:
 		m.openMessages()
 	case kittui.ActionMenu:
-		m.openPath(m.pathnav.OpenOverview(m.frameSpec()))
+		m.openMenu()
 	case tuiparts.ActNext:
 		m.zone = kittui.CycleZone(m.zones(), m.zone, 1)
 	case tuiparts.ActPrev:
 		m.zone = kittui.CycleZone(m.zones(), m.zone, -1)
-	case tuiparts.ActLeft:
-		m.step(-1)
-	case tuiparts.ActRight:
-		m.step(1)
+	case kittui.ActionSidebar:
+		m.sidebar.Act(m.frame(), m.frameSpec(), action)
 	default:
 		m.move(action)
 	}

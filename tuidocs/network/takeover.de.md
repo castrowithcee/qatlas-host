@@ -4,7 +4,7 @@ keywords: [Netzwerk, VPN, WireGuard, übernehmen, gefunden, erkennen, Zentrale, 
 ---
 # Auf diesem Host gefundene VPNs
 
-Der Reiter VPN sucht VPNs, die Qatlas Host nicht führt, und listet sie im Feld **Auf diesem Host gefunden**. Das Ansehen ändert nichts, und ein privater Schlüssel wird nie gelesen, angezeigt oder protokolliert. NetBird und Tailscale haben eigene Felder; das Feld hier ergänzt Headscale, das Qatlas Host nur anzeigt.
+Die Seite VPN sucht VPNs, die Qatlas Host nicht führt, und listet sie im Feld **Auf diesem Host gefunden**. Das Ansehen ändert nichts, und ein privater Schlüssel wird nie gelesen, angezeigt oder protokolliert. NetBird und Tailscale haben eigene Felder; das Feld hier ergänzt Headscale, das Qatlas Host nur anzeigt.
 
 Zu jedem WireGuard zeigt es die Schnittstelle, ob sie oben ist, ihre Rolle (Zentrale, Teilnehmer oder anderes), den Port, die Adressen und jede Gegenstelle mit öffentlichem Schlüssel, erlaubten Adressen, Endpunkt und letztem Kontakt. Die Konfigurationen in `/etc/wireguard/` und die Gegenstellen kann nur root lesen: Ohne root zeigt das Feld die Schnittstellen mit ihren Adressen und sagt, dass sudo mehr zeigt. Starte Qatlas Host dann mit `sudo`.
 

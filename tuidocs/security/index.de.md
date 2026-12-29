@@ -4,7 +4,7 @@ keywords: [Sicherheit, Bewertung, Punktzahl, SSH, Firewall, Auffälligkeiten, Po
 ---
 # Sicherheit
 
-Der Hauptpunkt für das, was den Host nach außen schützt. Er hat fünf Seiten, als Reiter unter dem Hauptpunkt:
+Der Hauptpunkt für das, was den Host nach außen schützt. Er hat fünf Seiten, unter dem Hauptpunkt in der Seitenleiste:
 
 - **Bewertung:** was am Host Aufmerksamkeit braucht, das Dringendste zuerst, mit einer Punktzahl über der Liste. Befunde lassen sich beheben, wo Qatlas Host es kann, oder mit einem Grund akzeptieren.
 - **SSH:** wie sich Menschen an diesem Host anmelden dürfen, und der Knopf, der nur noch SSH-Schlüssel zulässt.

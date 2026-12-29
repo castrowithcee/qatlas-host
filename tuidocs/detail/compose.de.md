@@ -13,6 +13,6 @@ Dieses Formular legt die Compose-Dateien des Stacks fest. Compose führt sie in 
 - {back} schließt den Editor und schreibt die Einträge ins Feld.
 - Im Formular eines Eintrags übernimmt {save} ihn und {back} verwirft ihn.
 - {save} im Hauptformular prüft die Einträge und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen. {yes} committet die neuen Einstellungen im Stack-Ordner und pusht, wo der Ordner ein Remote hat. {no} oder {enter} bricht ab.
-- Im Hauptformular: {back} verwirft die Änderungen und führt zur Unterreiter-Zeile. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
+- Im Hauptformular: {back} verwirft die Änderungen und führt zur Seitenleiste. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
 
 Details: `qhost help stack-settings`

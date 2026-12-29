@@ -4,9 +4,9 @@ keywords: [Deploy-Schlüssel, hinterlegen, erzeugen, ersetzen, Schlüsseldatei]
 ---
 # Deploy-Schlüssel setzen
 
-Das Formular hinterlegt einen vorhandenen Deploy-Schlüssel oder lässt den Dienst einen neuen erzeugen. Seine Felder sind sofort sichtbar, und der Fokus beginnt auf der Tab-Zeile.
+Das Formular hinterlegt einen vorhandenen Deploy-Schlüssel oder lässt den Dienst einen neuen erzeugen. Seine Felder sind sofort sichtbar, und der Fokus beginnt auf der Seitenleiste.
 
-- {down} oder ein Klick führt ins Formular, {edit} ebenfalls. {up} im ersten Feld führt zur Tab-Zeile zurück, nach einer Frage, wenn es ungespeicherte Änderungen gibt.
+- {next}, {enter} oder ein Klick führt ins Formular, {edit} ebenfalls. {up} im ersten Feld führt zur Seitenleiste zurück, nach einer Frage, wenn es ungespeicherte Änderungen gibt.
 - {enter} öffnet die Liste der Auswahl. Im Schlüsselfeld beginnt {enter} eine neue Zeile.
 - {next} und {prev} wechseln zwischen den Feldern.
 - {save} übernimmt das Formular. {back} verwirft es, nach einer Frage.

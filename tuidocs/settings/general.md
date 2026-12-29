@@ -1,17 +1,17 @@
 ---
 title: General
 order: 1
-keywords: [general, new versions, update check, usage line, footer, theme, language, mouse, right click, context menu, tooltips, icons, editor, navigation, sudo, password]
+keywords: [general, new versions, update check, usage line, footer, theme, language, mouse, right click, context menu, tooltips, icons, editor, sudo, password]
 screens: ["platform/general"]
 ---
 # General
 
-This tab is one form with the preferences of this device, in the sections Appearance (theme, language, icons, usage line, footer), Start and controls (start view, navigation, mouse, right click, tooltips, editor) and Updates and sudo (check for updates, Forget sudo after). Except Forget sudo after, these fields are the same in every Qatlas tool. What applies to the whole host is in Settings > Host.
+This page is one form with the preferences of this device, in the sections Appearance (theme, language, icons, usage line, footer), Start and controls (start view, mouse, right click, tooltips, editor) and Updates and sudo (check for updates, Forget sudo after). Except Forget sudo after, these fields are the same in every Qatlas tool. What applies to the whole host is in Settings > Host.
 
 - {next} and {prev} move between the fields.
 - {enter} opens the list of a field with choices, where {up} and {down} mark a value and {enter} takes it. Text fields take typing.
 - A choice applies and is stored at once, and a text once {enter} takes it or the field is left, so there is nothing to save. The start view applies from the next start.
-- {back} returns to the tab line without a question.
+- {back} returns to the sidebar without a question.
 
 With the mouse on, hold Shift to select text as the terminal does. Right click lets the right button open the context menu of an entry; switched off, a click with Alt and a long press still open it. With the mouse off none of them does. Tooltips (on by default) shows beside the resting pointer what a click would do and its key; switched off, the highlight under the pointer stays. It is stored as `tooltips` in `~/.qatlas/qhost/tui.yaml`, and an older version of Qatlas Host ignores that key.
 

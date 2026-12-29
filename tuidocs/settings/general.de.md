@@ -1,15 +1,15 @@
 ---
 title: Allgemein
-keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Theme, Design, Sprache, Maus, Rechtsklick, Kontextmenü, Tooltips, Symbole, Editor, Navigation, sudo, Passwort]
+keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Theme, Design, Sprache, Maus, Rechtsklick, Kontextmenü, Tooltips, Symbole, Editor, sudo, Passwort]
 ---
 # Allgemein
 
-Dieser Reiter ist ein Formular mit den Voreinstellungen dieses Geräts in den Abschnitten Darstellung (Theme, Sprache, Symbole, Auslastungszeile, Fußzeile), Start und Bedienung (Startansicht, Navigation, Maus, Rechtsklick, Tooltips, Editor) und Updates und sudo (Prüfung auf Updates, sudo vergessen nach). Bis auf sudo vergessen nach sind diese Felder in jedem Qatlas-Werkzeug gleich. Was für den ganzen Host gilt, steht unter Einstellungen > Host.
+Diese Seite ist ein Formular mit den Voreinstellungen dieses Geräts in den Abschnitten Darstellung (Theme, Sprache, Symbole, Auslastungszeile, Fußzeile), Start und Bedienung (Startansicht, Maus, Rechtsklick, Tooltips, Editor) und Updates und sudo (Prüfung auf Updates, sudo vergessen nach). Bis auf sudo vergessen nach sind diese Felder in jedem Qatlas-Werkzeug gleich. Was für den ganzen Host gilt, steht unter Einstellungen > Host.
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - {enter} öffnet die Liste eines Felds mit Auswahl, darin markieren {up} und {down} einen Wert und {enter} übernimmt ihn. Textfelder nehmen Eingaben.
 - Eine Auswahl gilt und speichert sofort, ein Text, sobald {enter} ihn übernimmt oder du das Feld verlässt. Es gibt nichts zu speichern. Die Startansicht gilt ab dem nächsten Start.
-- {back} führt ohne Rückfrage zur Reiterzeile zurück.
+- {back} führt ohne Rückfrage zur Seitenleiste zurück.
 
 Bei eingeschalteter Maus markierst du Text wie im Terminal mit gedrückter Umschalttaste. Mit Rechtsklick öffnet die rechte Taste das Kontextmenü eines Eintrags. Ausgeschaltet öffnen es ein Klick mit Alt und ein langes Drücken weiter. Bei ausgeschalteter Maus wirkt keines davon. Tooltips (standardmäßig an) zeigt neben dem ruhenden Mauszeiger, was ein Klick tut, und seine Taste. Ausgeschaltet bleibt die Hervorhebung unter dem Zeiger. Die Einstellung steht als `tooltips` in `~/.qatlas/qhost/tui.yaml`, und eine ältere Version von Qatlas Host ignoriert den Schlüssel.
 

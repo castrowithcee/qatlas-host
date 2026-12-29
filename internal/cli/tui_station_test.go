@@ -76,9 +76,7 @@ func TestBothInterfacesShareTheFileOfPreferences(t *testing.T) {
 		t.Fatal(err)
 	}
 	full, err := tui.PrefsSchema()
-	full.Rewrite = nil // for a file of an older version, which only the interface of a host wrote
-	// shortcut: the forms of the navigation differ, compare them again once the control station shows the sidebar
-	own.Navigations, own.DefaultNavigation = full.Navigations, full.DefaultNavigation
+	own.Rewrite, full.Rewrite = nil, nil // functions do not compare; each takes a file of an older version
 	if err != nil || !reflect.DeepEqual(own, full) {
 		t.Fatalf("own %+v, host %+v, %v", own, full, err)
 	}

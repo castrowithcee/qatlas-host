@@ -15,7 +15,7 @@ func general(t *testing.T, saves *[]uiprefs.Prefs, fail error) person {
 	c := testConfig(t, english, t.TempDir(), demoStation())
 	c.SavePrefs = func(p uiprefs.Prefs) error { *saves = append(*saves, p); return fail }
 	u := person{t, start(t, english, c)}
-	u.p.Press("up", "right", "down")
+	u.p.Press("up", "down", "enter", "tab")
 	return u
 }
 

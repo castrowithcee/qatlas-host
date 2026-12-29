@@ -6,7 +6,7 @@ screens: [backups]
 ---
 # Backups
 
-The main point for the backups of the host. It has three pages, as tabs under the main point:
+The main point for the backups of the host. It has three pages, below the main point in the sidebar:
 
 - **Targets** lists where the backups go, each with restic or borg: a folder, an SFTP server, an S3 bucket or a restic REST server. See "Backup targets".
 - **Regular backup** switches the backup of the host on to one target and shows its last run and its snapshots. See "Regular backup".

@@ -15,6 +15,6 @@ This form sets the compose files of the stack. Compose merges them in the order 
 - {back} closes the editor and writes the entries to the field.
 - In the form of an entry, {save} applies it and {back} discards it.
 - {save} in the main form checks the entries and opens a question that lists only the changed fields with old and new value. A save without a change is refused. {yes} commits the new settings in the stack folder and pushes where the folder has a remote. {no} or {enter} cancels.
-- In the main form, {back} discards the changes and leads to the sub-tab line. With changes it asks first, as does a change of page or area.
+- In the main form, {back} discards the changes and leads to the sidebar. With changes it asks first, as does a change of page or area.
 
 Details: `qhost help stack-settings`

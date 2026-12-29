@@ -12,6 +12,6 @@ Das Formular erscheint, wenn der markierte Benutzer laufende Prozesse hat. Es fr
 - {save} führt zur Frage mit den Befehlen. {yes} führt sie mit sudo aus, {no} verwirft sie.
 - {back} verwirft das Formular.
 
-Das Beenden der Prozesse ist ein eigener Eintrag auf dem Reiter Änderungen, das Sperren bleibt rückgängig zu machen.
+Das Beenden der Prozesse ist ein eigener Eintrag auf der Seite Änderungen, das Sperren bleibt rückgängig zu machen.
 
 Details: `qhost help host-tui`, `man qhost-host-user`.

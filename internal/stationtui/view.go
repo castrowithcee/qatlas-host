@@ -17,7 +17,7 @@ import (
 func (m *model) areas() []kittui.Area {
 	icons := map[string][3]string{uiprefs.IconsUnicode: {"◆", "⌖", "⚙"}, uiprefs.IconsNerdFont: {"\uf0c2", "\uf233", "\uf013"}}[m.prefs.Icons]
 	return []kittui.Area{
-		{ID: areaControl, Title: controlview.TextArea, Icon: icons[1], Tabs: []kittui.Tab{{ID: "control", Title: controlview.TextArea}}},
+		{ID: areaControl, Title: controlview.TextArea, Icon: icons[1]},
 		{ID: areaPlatform, Title: tuiparts.TextAreaPlatform, Icon: icons[2], Tabs: []kittui.Tab{{ID: "general", Title: textPageGeneral}}},
 	}
 }
@@ -27,24 +27,6 @@ func (m *model) tab() kittui.TabID {
 		return "general"
 	}
 	return "control"
-}
-
-func (m *model) pathForm() bool {
-	return m.prefs.Navigation == uiprefs.NavigationPathLine || m.prefs.Navigation == uiprefs.NavigationPathHeader
-}
-
-func (m *model) choiceForm() bool { return m.prefs.Navigation == uiprefs.NavigationHeaderChoice }
-
-func (m *model) navForm() kittui.NavForm {
-	switch m.prefs.Navigation {
-	case uiprefs.NavigationPathLine:
-		return kittui.NavPathLine
-	case uiprefs.NavigationPathHeader:
-		return kittui.NavPathHeader
-	case uiprefs.NavigationHeaderChoice:
-		return kittui.NavHeaderChoice
-	}
-	return kittui.NavTabs
 }
 
 // workZone is the zone of the content of the page.
@@ -59,58 +41,47 @@ func (m *model) workZone() kittui.FocusZone {
 }
 
 func (m *model) zones() []kittui.FocusZone {
-	if m.pathForm() {
-		return []kittui.FocusZone{kittui.ZonePath, m.workZone()}
-	}
-	return []kittui.FocusZone{kittui.ZoneTabs, m.workZone()}
+	return []kittui.FocusZone{kittui.ZoneSidebar, m.workZone()}
 }
 
-func (m *model) onNav() bool { return m.zone == kittui.ZoneTabs || m.zone == kittui.ZonePath }
+func (m *model) onSidebar() bool { return m.zone == kittui.ZoneSidebar }
 
-// openArea shows an area; the focus stays on the navigation where it is.
+// openArea shows an area; the focus stays on the sidebar where it is.
 func (m *model) openArea(id kittui.AreaID) {
-	nav := m.onNav()
-	if m.area = id; !nav {
+	side := m.onSidebar()
+	if m.area = id; !side {
 		m.zone = m.workZone()
 	}
 }
 
-func (m *model) step(by int) {
-	if m.zone == kittui.ZoneTabs {
-		m.openArea(kittui.StepArea(m.areas(), m.area, by))
+// pickPlace shows the place a choice of the sidebar or of the menu names and leaves the focus on the sidebar; the zero
+// value is none.
+func (m *model) pickPlace(c kittui.PathChoice) {
+	if c.Area != "" {
+		m.openArea(c.Area)
+		m.zone = kittui.ZoneSidebar
 	}
 }
 
-// move is a key that moves the focus between the navigation and the content.
+// move is a key that leads from the content back to the sidebar.
 func (m *model) move(action kittui.ActionID) {
 	switch action {
-	case tuiparts.ActDown:
-		m.zone = kittui.StepZoneLevel(m.zones(), m.zone, 1)
 	case tuiparts.ActUp:
 		// Up from the content goes to the cards above it first.
 		if m.zone == m.workZone() && m.cards.marks.Current(nil) < 0 && m.cards.marks.Last() {
 			return
 		}
-		m.zone = kittui.StepZoneLevel(m.zones(), m.zone, -1)
+		m.zone = kittui.ZoneSidebar
 	case kittui.ActionBack:
-		m.zone = kittui.StepZoneLevel(m.zones(), m.zone, -1)
-	case tuiparts.ActEnter:
-		switch {
-		case m.zone == kittui.ZonePath:
-			m.openPath(m.pathnav.OpenFocused(m.frameSpec()))
-		case m.choiceForm() && m.zone == kittui.ZoneTabs:
-			m.openPath(m.pathnav.OpenAreas(m.frameSpec()))
-		case m.onNav():
-			m.zone = m.workZone()
-		}
+		m.zone = kittui.ZoneSidebar
 	}
 }
 
-// openPath puts the overlay of the areas over the screen, where the call before opened one.
-func (m *model) openPath(opened bool) {
-	if opened {
+// openMenu puts the menu with all areas and their pages over the screen.
+func (m *model) openMenu() {
+	if m.pathnav.OpenOverview(m.frameSpec()) {
 		m.windows.OpenPathNav(m.pathnav, func(c kittui.PathChoice) tea.Cmd {
-			m.openArea(c.Area)
+			m.pickPlace(c)
 			return nil
 		})
 	}
@@ -122,19 +93,16 @@ func (m *model) navHints() []kittui.Hint {
 		return kittui.Hint{Action: id, Label: label, Kind: kittui.HintNavigation}
 	}
 	hints := []kittui.Hint{nav(tuiparts.ActNext, tuiparts.TextKeyZone)}
-	if !m.onNav() {
+	if !m.onSidebar() {
 		return append(hints, nav(tuiparts.ActUp, kittui.TextKeyUp))
 	}
-	if m.zone == kittui.ZoneTabs {
-		hints = append(hints, nav(tuiparts.ActLeft, kittui.TextKeyLeft), nav(tuiparts.ActRight, kittui.TextKeyRight))
-	}
-	return append(hints, nav(tuiparts.ActDown, kittui.TextKeyDown), nav(tuiparts.ActEnter, kittui.TextKeyEnter))
+	return append(hints, nav(tuiparts.ActEnter, kittui.TextKeyEnter))
 }
 
 // everywhere are the hints of every page, with the way back off the navigation.
 func (m *model) everywhere() []kittui.Hint {
 	var hints []kittui.Hint
-	if !m.onNav() {
+	if !m.onSidebar() {
 		hints = append(hints, kittui.Hint{Action: kittui.ActionBack, Label: kittui.TextKeyBack})
 	}
 	if m.phase != phaseAbsent {
@@ -172,6 +140,8 @@ func (m *model) mainActions() []kittui.Hint {
 
 func (m *model) footerHints() []kittui.Hint {
 	switch {
+	case m.sidebar.Open(m.width):
+		return tuiparts.SidebarHints()
 	case m.zone == kittui.ZoneForm:
 		return append(m.general.Hints(), m.everywhere()...)
 	case m.area == areaPlatform:
@@ -180,7 +150,7 @@ func (m *model) footerHints() []kittui.Hint {
 		return append(append([]kittui.Hint{{Action: tuiparts.ActEnter, Label: kittui.TextKeyEnter}}, m.navHints()...), m.everywhere()...)
 	case m.phase != phaseOpen:
 		return append(m.navHints(), m.everywhere()...)
-	case m.onNav():
+	case m.onSidebar():
 		return slices.Concat(stationHints(), m.navHints(), m.everywhere())
 	case m.ctl.Open():
 		return slices.Concat(m.ctl.Footer([]kittui.Hint{{Action: kittui.ActionReload, Label: kittui.TextKeyReload}}), m.ctl.Hints(), m.navHints()[:1], m.everywhere())
@@ -190,10 +160,12 @@ func (m *model) footerHints() []kittui.Hint {
 	return slices.Concat(m.ctl.Hints(), m.ctl.Footer(stationHints()), m.navHints(), m.everywhere())
 }
 
+func (m *model) frame() *kittui.Frame { return kittui.NewFrame(m.pageKeys(), m.text) }
+
 func (m *model) frameSpec() kittui.FrameSpec {
 	icons := map[string]string{uiprefs.IconsUnicode: "◆", uiprefs.IconsNerdFont: "\uf0c2"}
 	spec := kittui.FrameSpec{Width: m.width, Height: m.height, FooterRows: m.prefs.FooterRows, Product: tuiparts.ProductName, Icon: icons[m.prefs.Icons],
-		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: m.navForm(), Focus: m.zone, Input: m.input(),
+		Areas: m.areas(), ActiveArea: m.area, ActiveTab: m.tab(), Nav: kittui.NavSidebar, Sidebar: m.sidebar, Focus: m.zone, Input: m.input(),
 		Version: m.headerVersion(), Toast: m.msgs.Toast(), Now: m.now(),
 		Bar: tuiparts.Bar(m.mainActions()), Footer: unique(m.cardHints(m.footerHints()))}
 	if mark, ok := m.msgs.Inbox.Mark(m.text); ok {
@@ -222,7 +194,7 @@ func unique(hints []kittui.Hint) []kittui.Hint {
 func (m *model) workspace(room kittui.Rect) string {
 	m.body, m.wheel = nil, nil
 	m.cards.marks.Reset(0)
-	inside := !m.onNav() && (!m.windows.Active() || m.menuOpen())
+	inside := !m.onSidebar() && (!m.windows.Active() || m.menuOpen())
 	m.start.SetFocused(inside)
 	m.ctl.SetFocused(inside)
 	m.general.SetFocused(inside)
@@ -249,7 +221,7 @@ func (m *model) refresh() {
 		m.ptr.Frame(m.styles, m.screen, nil, kittui.TooltipSpec{})
 		return
 	}
-	frame := kittui.NewFrame(m.pageKeys(), m.text)
+	frame := m.frame()
 	spec := m.frameSpec()
 	room := frame.Workspace(spec)
 	spec.Workspace = m.workspace(room)

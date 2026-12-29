@@ -4,7 +4,7 @@ keywords: [Grenze, neue Stacks, max-stacks, max-new, Instanz, angehalten]
 ---
 # Grenzen für neue Stacks
 
-Zwei Grenzen schützen den Host vor einem Repository, das zu viele Stacks bringt. Dieser Reiter zeigt sie für jeden Deploy-Dienst, mit der Voreinstellung und dem höchsten Wert, dazu wie viele Stacks der Dienst kennt und wie viele neue er anhält.
+Zwei Grenzen schützen den Host vor einem Repository, das zu viele Stacks bringt. Diese Seite zeigt sie für jeden Deploy-Dienst, mit der Voreinstellung und dem höchsten Wert, dazu wie viele Stacks der Dienst kennt und wie viele neue er anhält.
 
 - Stacks insgesamt zählt die Stacks des Dienstes über alle seine Quellen.
 - Neue Stacks auf einmal zählt die neuen Stacks eines Abrufs zusammen mit den noch angehaltenen.
@@ -15,6 +15,6 @@ Zwei Grenzen schützen den Host vor einem Repository, das zu viele Stacks bringt
 - {instance} wählt die Instanz, wo mehrere Dienste existieren.
 - {reload} liest die Grenzen neu.
 
-Ohne root läuft die Änderung über sudo. Ein Deploy-Dienst einer älteren Version hat keine Grenzen zum Einstellen, und der Reiter sagt das.
+Ohne root läuft die Änderung über sudo. Ein Deploy-Dienst einer älteren Version hat keine Grenzen zum Einstellen, und die Seite sagt das.
 
 Details: `qhost help sources`, `man qhost-stack-limits`.

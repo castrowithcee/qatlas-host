@@ -6,9 +6,9 @@ screens: [title:title.key]
 ---
 # Set the deploy key
 
-The form stores an existing deploy key or lets the service generate a new one. Its fields are visible at once, and the focus starts on the tab line.
+The form stores an existing deploy key or lets the service generate a new one. Its fields are visible at once, and the focus starts on the sidebar.
 
-- {down} or a click moves into the form, {edit} too. {up} on the first field leads back to the tab line, after a question if there are unsaved changes.
+- {next}, {enter} or a click moves into the form, {edit} too. {up} on the first field leads back to the sidebar, after a question if there are unsaved changes.
 - {enter} opens the list of the choices. In the key field {enter} starts a new line.
 - {next} and {prev} move between the fields.
 - {save} takes the form. {back} discards it, after a question.

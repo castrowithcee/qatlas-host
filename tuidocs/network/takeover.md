@@ -6,7 +6,7 @@ screens: ["title:title.vpntakeover"]
 ---
 # VPNs found on this host
 
-The tab VPN looks for VPNs that Qatlas Host does not lead and lists them in the panel **Found on this host**. Looking changes nothing, and a private key is never read, shown or logged. NetBird and Tailscale have their own panels; the panel here adds Headscale, which Qatlas Host only shows.
+The page VPN looks for VPNs that Qatlas Host does not lead and lists them in the panel **Found on this host**. Looking changes nothing, and a private key is never read, shown or logged. NetBird and Tailscale have their own panels; the panel here adds Headscale, which Qatlas Host only shows.
 
 For each WireGuard it shows the interface, whether it is up, its role (hub, member or other), the port, the addresses and each peer with its public key, allowed addresses, endpoint and last contact. The configurations in `/etc/wireguard/` and the peers can only be read by root: without root the panel shows the interfaces with their addresses and says that sudo shows more, so start Qatlas Host with `sudo`.
 

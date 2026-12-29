@@ -27,7 +27,7 @@ In the background:
 - The host adds only the public half of that key to the key file of the account of the role, `qhost-control` for read or `qhost-control-propose` for propose, with the end time, which SSH enforces, and a command that can do nothing but register one permanent key.
 - The control station connects with it and accepts only a host with exactly the key fingerprint of the token. If it differs, it stops before it sends anything.
 - It then sends the public half of its own permanent key and a second public key that only the backup keys are encrypted to. This second key is made on first use and stays when the SSH key is replaced. The host replaces the single-use line by the line of the station. The token no longer works.
-- The token is kept nowhere and appears in no log. A token that was lost or has ended is replaced by a new one. The Changes tab takes an invitation back.
+- The token is kept nowhere and appears in no log. A token that was lost or has ended is replaced by a new one. The Changes page takes an invitation back.
 
 ## Replacing the key
 

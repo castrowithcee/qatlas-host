@@ -6,7 +6,7 @@ screens: ["deployment/limits", "title:title.stacklimits", "title:title.stacklimi
 ---
 # Limits for new stacks
 
-Two limits protect the host against a repository that brings in too many stacks. This tab shows them for every deploy service, with the default and the highest value, how many stacks the service knows and how many new ones it holds back.
+Two limits protect the host against a repository that brings in too many stacks. This page shows them for every deploy service, with the default and the highest value, how many stacks the service knows and how many new ones it holds back.
 
 - Stacks in total counts the stacks of the service over all its sources.
 - New stacks at once counts the new stacks of one fetch, together with those still held back.
@@ -17,6 +17,6 @@ When new stacks go over one of the limits, none of them starts until you decide 
 - {instance} chooses the instance where several services exist.
 - {reload} reads the limits again.
 
-Without root the change runs through sudo. A deploy service of an older version has no limits to set, and the tab says so.
+Without root the change runs through sudo. A deploy service of an older version has no limits to set, and the page says so.
 
 Details: `qhost help sources`, `man qhost-stack-limits`.
