@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QATLAS HOST, 7 T.              
-      ────────────────────────────────────────────────────────────────────────────────────────────────────              
-  ▾ ■ eigener Stack demo-stack (2)                                                                                      
-      demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0          0                                    
-      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2          2                                    
-  ▾ ■ einzelne Container (1)                                                                                            
->     example-cache      ok        example.invalid/cache:7    45s       0          -                                    
-  ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
-      legacy-blog-db-1   ges╔═ restart ════════════════════════════════════════════════ × ═╗                            
-      legacy-blog-web-1  ok ║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
-  ▾ ■ fremdes Projekt wiki [║   (restart)?                                                 ║                            
-      wiki-app-1         Neu║                                                              ║                            
-                            ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║                            
-                            ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║                            
-                            ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║                            
-                            ║ nicht erreichbar.                                            ║                            
-                            ║ Zustand: ok (running)                                        ║                            
-                            ║ $ sudo qhost container restart --yes --output json --        ║                            
-                            ║   feedfacecafe                                               ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
+  ▸ ▣ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups             │  ▾ ■ eigener Stack demo-stack (2)                                                           
+  ▸ ◷ Überwachung         │      demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                    
+  ▸ ▦ Software            │      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                    
+  ▸ ◌ Netzwerk            │  ▾ ■ einzelne Container (1)                                                                 
+  ▾ ▤ Deployment          │>     example-cache      ok        example.invalid/cache:7    45s       0                    
+        Stacks            │  ▾ ■ fremdes Projekt legacy-blog (2)                                                        
+        Änderungen        │      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                    
+        Läufe             │      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                    
+       [Container]        │ ╔═ restart ════════════════════════════════════════════════ × ═╗Ordner] (1)                 
+        Vorschläge        │ ║ ⚠ Container example-cache (einzelner Container) neu starten  ║       14                   
+        Zugangsdaten      │ ║   (restart)?                                                 ║                            
+        Wartungsfenster   │ ║                                                              ║                            
+        Benachrichtigung… │ ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║                            
+        Webhooks          │ ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║                            
+        Backups           │ ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║                            
+        Limits            │ ║ nicht erreichbar.                                            ║                            
+  ▸ ⚙ Einstellungen       │ ║ Zustand: ok (running)                                        ║                            
+                          │ ║ $ sudo qhost container restart --yes --output json --        ║                            
+                          │ ║   feedfacecafe                                               ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

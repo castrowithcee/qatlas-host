@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Tag-Filter                                                                                                            
-                                                                                                                        
-            ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
- > Variable ║ APP_VERSION                                                                                           ▾ ║ 
-            ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-            eine Image-Versionsvariable des Stacks                                                                      
-            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Muster   │ ^1\.[0-9.]+$                                                                                            │ 
-            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Vorlage  │ wählen, um das Muster zu füllen                                                                       ▾ │ 
-            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                          [ Verwerfen ]  [ übernehmen ] 
-                                                                                                                        
-  Die Tags werden abgefragt…                                                                                            
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Tag-Filter                                                                                 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Überwachung         │ > Variable ║ APP_VERSION                                                                ▾ ║ 
+  ▸ ▦ Software            │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Netzwerk            │            eine Image-Versionsvariable des Stacks                                           
+  ▾ ▤ Deployment          │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
+        Stacks            │   Muster   │ ^1\.[0-9.]+$                                                                 │ 
+          Übersicht       │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+         [Update-Regeln]  │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
+          Backup          │   Vorlage  │ wählen, um das Muster zu füllen                                            ▾ │ 
+          Compose         │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+          Prüfung         │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                               [ Verwerfen ]  [ übernehmen ] 
+                          │                                                                                             
+  « Einklappen            │  Die Tags werden abgefragt…                                                                 

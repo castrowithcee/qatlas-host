@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  stack hold                                                                                                     p-0021 
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 14:00                                                                                                
-  expires    11-13 14:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    stack: demo                                                                                                         
-    action: resume                                                                                                      
-    reason: freeze before the release                                                                                   
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    Stack demo: the pause after a failed rollback and the halt of the automatic repair are cleared. Nothing is started. 
-    The failed commit stays marked.                                                                                     
-    The pause was set because: rollback of demo failed (run 20261029T031000Z-0000000a)                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  stack hold                                                                          p-0021 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ana (1001)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-30 14:00                                                                     
+  ▸ ▦ Software            │  expires    11-13 14:00                                                                     
+  ▸ ◌ Network             │  state      open                                                                            
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Proposed                                                                                   
+        Changes           │    stack: demo                                                                              
+        Runs              │    action: resume                                                                           
+        Containers        │    reason: freeze before the release                                                        
+       [Proposals]        │                                                                                             
+        Credentials       │  Effect if applied now                                                                      
+        Maintenance wind… │    Stack demo: the pause after a failed rollback and the halt of the automatic repair are   
+        Notifications     │    cleared. Nothing is started. The failed commit stays marked.                             
+        Webhooks          │    The pause was set because: rollback of demo failed (run 20261029T031000Z-0000000a)       
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

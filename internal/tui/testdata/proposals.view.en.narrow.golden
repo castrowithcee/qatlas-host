@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                  actions • help 
-  stack folder                                                           p-0005▐
-                                                                               ▐
-  why proposed: The demo stacks live in this folder and should be deployed from▐
-  it.                                                                          ▐
-                                                                               ▐
-  from       ana (1001)                                                        ▐
-  submitted  10-30 16:00                                                       ▐
-  expires    11-13 16:00                                                       ▕
-  state      open                                                              ▕
-                                                                               ▕
-  Proposed                                                                     ▕
-    path: /srv/files-example                                                   ▕
-    address: none proposed                                                     ▕
-                                                                               ▕
-  Effect if applied now                                                        ▕
-                                                                               ▕
-    folder: /srv/files-example                                                 ▕
-    case: files (files without a repository: a first commit takes the listed   ▕
-    files)                                                                     ▕
+◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◎  │  stack folder                                                     p-0005▐
+  ▣  │                                                                         ▐
+  ◈  │  why proposed: The demo stacks live in this folder and should be        ▐
+  ◷  │  deployed from it.                                                      ▐
+  ▦  │                                                                         ▐
+  ◌  │  from       ana (1001)                                                  ▐
+ [▤] │  submitted  10-30 16:00                                                 ▐
+  ⚙  │  expires    11-13 16:00                                                 ▐
+     │  state      open                                                        ▕
+     │                                                                         ▕
+     │  Proposed                                                               ▕
+     │    path: /srv/files-example                                             ▕
+     │    address: none proposed                                               ▕
+     │                                                                         ▕
+     │  Effect if applied now                                                  ▕
+     │                                                                         ▕
+     │    folder: /srv/files-example                                           ▕
+     │    case: files (files without a repository: a first commit takes the    ▕
+     │    listed files)                                                        ▕
+     │    owner: root, group: root, mode: 0755                                 ▕
+  »  │    the service can write it: no                                         ▕

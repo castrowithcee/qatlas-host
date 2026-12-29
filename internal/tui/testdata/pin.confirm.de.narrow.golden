@@ -1,20 +1,20 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  ╔═ pin ════════════════════════════════════════ × ═╗E 
-  ║ ⚠ demo-stack pinnen?                             ║─ 
-> ║                                                  ║… 
-  ║ Wartungsfenster und update lassen die Image-     ║  
-  ║ Versionen des Stacks unverändert, bis du den Pin ║  
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ▣  │      ─────────────────────────────────────────── 
+  ╔═ pin ════════════════════════════════════════ × ═╗… 
+  ║ ⚠ demo-stack pinnen?                             ║… 
+  ║                                                  ║… 
+  ║ Wartungsfenster und update lassen die Image-     ║… 
+ [║ Versionen des Stacks unverändert, bis du den Pin ║… 
   ║ aufhebst.                                        ║… 
   ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║… 
+  ║                 > abbrechen <  [ ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

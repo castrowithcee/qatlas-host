@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Menü • Neu laden • Beenden • Zurück                                                                   Aktionen • Hilfe 
-  Stack-Übergabe: ab                                                                 m-00000000000000000000000000000004 
-                                                                                                                        
-  Stack         blog                                                                                                    
-  anderer Host  host-c                                                                                                  
-  Station       office                                                                                                  
-  Zustand       needs-admin                                                                                             
-  angelegt      10-30 07:00                                                                                             
-  läuft ab      10-31 07:00                                                                                             
-                                                                                                                        
-  Wartet auf einen Administrator                                                                                        
-    Finde heraus, ob der Stack auf host-c läuft. Wenn nicht, starte ihn hier mit: sudo qhost stack start blog. Wenn ja, 
-    entferne ihn hier mit: sudo qhost stack remove blog. Die Übergabe endet dann von selbst.                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Menü • Neu laden • Beenden • Zurück                                        Aktionen • Hilfe 
+  ▸ ◎ Host                │  Stack-Übergabe: ab                                      m-00000000000000000000000000000004 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Stack         blog                                                                         
+  ▸ ◷ Überwachung         │  anderer Host  host-c                                                                       
+  ▸ ▦ Software            │  Station       office                                                                       
+  ▸ ◌ Netzwerk            │  Zustand       needs-admin                                                                  
+  ▾ ▤ Deployment          │  angelegt      10-30 07:00                                                                  
+        Stacks            │  läuft ab      10-31 07:00                                                                  
+        Änderungen        │                                                                                             
+        Läufe             │  Wartet auf einen Administrator                                                             
+        Container         │    Finde heraus, ob der Stack auf host-c läuft. Wenn nicht, starte ihn hier mit: sudo qhost 
+       [Vorschläge]       │    stack start blog. Wenn ja, entferne ihn hier mit: sudo qhost stack remove blog. Die      
+        Zugangsdaten      │    Übergabe endet dann von selbst.                                                          
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

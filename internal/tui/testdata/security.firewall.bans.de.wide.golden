@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
-   Regeln und Ports   ▸Gesperrte Adressen                                                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Sperre aufheben • Suchen • Menü • Neu laden • Beenden • Zurück                                        Aktionen • Hilfe 
-  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen dieselben Anmeldungen und können dieselbe Adresse     
-  sperren. Wer die Sperre in einem Werkzeug aufhebt, lässt die Sperre des anderen bestehen.                             
-  WERKZEUG  JAIL ODER SZENARIO    ADRESSE         SEIT              ENDET                                               
-  ──────────────────────────────────────────────────────────────────────────────────                                    
-> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00  2026-10-30 12:00                                    
-  fail2ban  recidive              2001:db8::5     2026-10-30 09:00  ohne Ende                                           
-  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                 ohne Ende                                           
-  CrowdSec  cscli                 203.0.113.0/24  -                 ohne Ende                                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  Diese Adressen sperren fail2ban oder CrowdSec gerade.                                                                 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Sperre aufheben • Suchen • Menü • Neu laden • Beenden • Zurück             Aktionen • Hilfe 
+  ▸ ◎ Host                │  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen dieselben Anmeldungen und  
+  ▾ ▣ Sicherheit          │  können dieselbe Adresse sperren. Wer die Sperre in einem Werkzeug aufhebt, lässt die Sperre
+        Bewertung         │  des anderen bestehen.                                                                      
+        SSH               │  WERKZEUG  JAIL ODER SZENARIO    ADRESSE         SEIT              ENDET                    
+        Firewall          │  ──────────────────────────────────────────────────────────────────────────────────         
+          Regeln und Por… │> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00  2026-10-30 12:00         
+         [Gesperrte Adr…] │  fail2ban  recidive              2001:db8::5     2026-10-30 09:00  ohne Ende                
+        Auffälligkeiten   │  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                 ohne Ende                
+        Ersteinrichtung   │  CrowdSec  cscli                 203.0.113.0/24  -                 ohne Ende                
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │  Diese Adressen sperren fail2ban oder CrowdSec gerade.                                      

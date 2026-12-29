@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Recipes)  Routes                                                                                                     
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  RECIPE       STATE             VERSION  DESCRIPTION                                                                   
-  ───────────────────────────────────────────────────────────────────────────────────────────                           
-  Demo viewer  installed         2.0-1    An invented tool for the tests.                                               
-  Test stack   correction ready           Runs one test container as a stack. Only for tests.                           
-> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.                                    
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Apply the correction of Test tool?                         ║                            
-                            ║                                                              ║                            
-                            ║ Runs with sudo, goes into the journal and can be undone.     ║                            
-                            ║ Qatlas Host brings the tool to what this release sets up.    ║                            
-                            ║ The stored settings stay as they are.                        ║                            
-                            ║   The tool keeps its log for a week.                         ║                            
-                            ║   Restarts: demo-tool.service                                ║                            
-                            ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║                            
-                            ║   <content>                                                  ║                            
-                            ║ $ systemctl try-restart -- demo-tool.service                 ║                            
-                            ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
-                            ║   state>                                                     ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  RECIPE       STATE             VERSION  DESCRIPTION                                        
+  ▸ ▣ Security            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │  Demo viewer  installed         2.0-1    An invented tool for the tests.                    
+  ▸ ◷ Monitoring          │  Test stack   correction ready           Runs one test container as a stack. Only for test… 
+  ▾ ▦ Software            │> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.         
+       [Recipes]          │                                                                                             
+        Routes            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+                          │ ║ ⚠ Apply the correction of Test tool?                         ║                            
+                          │ ║                                                              ║                            
+                          │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+                          │ ║ Qatlas Host brings the tool to what this release sets up.    ║                            
+                          │ ║ The stored settings stay as they are.                        ║                            
+                          │ ║   The tool keeps its log for a week.                         ║                            
+                          │ ║   Restarts: demo-tool.service                                ║                            
+                          │ ║ $ [builtin] file-write /etc/default/qhost-test-tool <        ║                            
+                          │ ║   <content>                                                  ║                            
+                          │ ║ $ systemctl try-restart -- demo-tool.service                 ║                            
+                          │ ║ $ [builtin] recipe-state configure test-tool < <recorded     ║                            
+                          │ ║   state>                                                     ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

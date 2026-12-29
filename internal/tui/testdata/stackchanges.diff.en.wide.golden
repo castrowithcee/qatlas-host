@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                 ⠋ Run web-shop 0:42  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • wrap lines • line numbers • menu • reload • quit • back                                        actions • help 
-  demo-stack/.env                                                                                                       
-  diff --git a/demo-stack/.env b/demo-stack/.env                                                                        
-  index 1111111..2222222 100644                                                                                         
-  --- a/demo-stack/.env                                                                                                 
-  +++ b/demo-stack/.env                                                                                                 
-  @@ -1 +1 @@                                                                                                           
-  -APP_VERSION=1.4.2                                                                                                    
-  +APP_VERSION=1.5.0                                                                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ search ]  [ wrap lines off ]  [ line numbers off ]                                                      lines 1-7 of 7
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ search • wrap lines • line numbers • menu • reload • quit • back             actions • help 
+  ▸ ◎ Host                │  demo-stack/.env                                                                            
+  ▸ ▣ Security            │  diff --git a/demo-stack/.env b/demo-stack/.env                                             
+  ▸ ◈ Backups             │  index 1111111..2222222 100644                                                              
+  ▸ ◷ Monitoring          │  --- a/demo-stack/.env                                                                      
+  ▸ ▦ Software            │  +++ b/demo-stack/.env                                                                      
+  ▸ ◌ Network             │  @@ -1 +1 @@                                                                                
+  ▾ ▤ Deployment          │  -APP_VERSION=1.4.2                                                                         
+       [Stacks]           │  +APP_VERSION=1.5.0                                                                         
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │[ search ]  [ wrap lines off ]  [ line numbers off ]                           lines 1-7 of 7

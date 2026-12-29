@@ -1,24 +1,24 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗hop 0:42
-  Overvi║ ⚠ Replace the key of this host as a control station on every ║Settings
-  Users ║   coupled host?                                              ║rvices  
-────────║                                                              ║────────
-        ║ This host makes a new key and saves it first, keeping the    ║ • help 
-  STATIO║ old one. Then it logs in to each coupled host with the old   ║        
-  ──────║ key over the usual connection, checks the host key against   ║─────── 
-> office║ the pairing and sends the public half of the new key,        ║9:30:00 
-  lab   ║ nothing else. The host replaces the old key with the new one ║        
-        ║ in the line of this station, and this host confirms it by    ║        
-        ║ logging in with the new key. A host that cannot be reached   ║        
-        ║ keeps the old key, which still works there, until it is      ║        
-        ║ moved at its next contact while the purpose area control is  ║        
-        ║ on, or by the next replacement. No new token is needed. This ║        
-        ║ can take several minutes if a host hangs.                    ║        
-        ║ If the key is lost or may be in other hands, replacing it    ║        
-        ║ does not help, because whoever holds the old key could       ║        
-        ║ replace it too. Then remove this control station on every    ║        
-        ║ coupled host and pair again with a new token from each.      ║        
-        ║ $ sudo qhost control rekey --confirm --output json           ║        
-        ║                                                              ║        
-        ║                               > cancel <  [ yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
+─────┬──║ ⚠ Replace the key of this host as a control station on every ║────────
+  ◉  │  ║   coupled host?                                              ║ • help 
+ [◎] │  ║                                                              ║        
+  ▣  │  ║ This host makes a new key and saves it first, keeping the    ║─────── 
+  ◈  │> ║ old one. Then it logs in to each coupled host with the old   ║9:30:00 
+  ◷  │  ║ key over the usual connection, checks the host key against   ║        
+  ▦  │  ║ the pairing and sends the public half of the new key,        ║        
+  ◌  │  ║ nothing else. The host replaces the old key with the new one ║        
+  ▤  │  ║ in the line of this station, and this host confirms it by    ║        
+  ⚙  │  ║ logging in with the new key. A host that cannot be reached   ║        
+     │  ║ keeps the old key, which still works there, until it is      ║        
+     │  ║ moved at its next contact while the purpose area control is  ║        
+     │  ║ on, or by the next replacement. No new token is needed. This ║        
+     │  ║ can take several minutes if a host hangs.                    ║        
+     │  ║ If the key is lost or may be in other hands, replacing it    ║        
+     │  ║ does not help, because whoever holds the old key could       ║        
+     │  ║ replace it too. Then remove this control station on every    ║        
+     │  ║ coupled host and pair again with a new token from each.      ║        
+     │  ║ $ sudo qhost control rekey --confirm --output json           ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+  »  │                                                                          

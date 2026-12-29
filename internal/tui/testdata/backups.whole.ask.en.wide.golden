@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:00
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Targets   Regular backup  (Restore a host)                                                                           
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Step 13 of 18: Open ports of the firewall                                                                             
-  Opens the ports that everyone could reach on the old server. No port is closed, and your SSH access stays.            
-                                                                                                                        
-  Better do these steps first:                                                                                          
-    Jobs, own units and system settings                                                                                 
-    Stacks with their data                                                                                              
-  Compare again (step 3) to see possible conflicts here.                                                                
-                                                                                                                        
-          ENTRY                          WHAT TO KNOW                                                                   
-          ──────────────────╔═ Restore this step ══════════════════════════════════════ × ═╗                            
-  ▾ Ports                   ║ ⚠ Open ports of the firewall: restore the ticked entries     ║                            
->     [x] 443/tcp  web of th║   (1)?                                                       ║                            
-  ▾ Here already, stays as i║                                                              ║                            
-      [ ] 80/tcp            ║ The change is taken back after 10 minutes unless you confirm ║                            
-                            ║ it from a new SSH login. Open sessions stay open. Have a     ║                            
-                            ║ second terminal ready.                                       ║                            
-                            ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║                            
-                            ║   json --confirm                                             ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  open on the old server                                                                                                
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Step 13 of 18: Open ports of the firewall                                                  
+  ▸ ▣ Security            │  Opens the ports that everyone could reach on the old server. No port is closed, and your   
+  ▾ ◈ Backups             │  SSH access stays.                                                                          
+        Targets           │                                                                                             
+        Regular backup    │  Better do these steps first:                                                               
+       [Restore a host]   │    Jobs, own units and system settings                                                      
+  ▸ ◷ Monitoring          │    Stacks with their data                                                                   
+  ▸ ▦ Software            │  Compare again (step 3) to see possible conflicts here.                                     
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │          ENTRY                          WHAT TO KNOW                                        
+  ▸ ⚙ Settings            │          ─────────────────────────────────────────────────────                              
+                          │ ╔═ Restore this step ══════════════════════════════════════ × ═╗                            
+                          │>║ ⚠ Open ports of the firewall: restore the ticked entries     ║                            
+                          │ ║   (1)?                                                       ║                            
+                          │ ║                                                              ║                            
+                          │ ║ The change is taken back after 10 minutes unless you confirm ║                            
+                          │ ║ it from a new SSH login. Open sessions stay open. Have a     ║                            
+                          │ ║ second terminal ready.                                       ║                            
+                          │ ║ $ sudo qhost backup restore-firewall disk 89abcdef --output  ║                            
+                          │ ║   json --confirm                                             ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │  open on the old server                                                                     

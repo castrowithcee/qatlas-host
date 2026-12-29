@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                ⠋ Lauf web-shop 0:42  ✗ 2 Meldungen
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────╔═ Meldungen ══════════════════════════════════════════════ × ═╗────────────────────────────
- Details • Suchen • markiere║ > ✗ Fehler: cannot reach git.example.test      Fehler  15:00 ║           Aktionen • Hilfe 
-      STACK        VERSION  ║     dial tcp 192.0.2.10:443: connection refused              ║                BEFUNDE     
-      ──────────────────────║   ⚠ Warnung: the folder was not fetched       Warnung  15:00 ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║     The last successful fetch is 2 hours old.                ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║                                                              ║10              keine       
-  [ ] old-tool     -        ║ [ entfernen ]  [ alle entfernen ]  [ Schließen ]             ║                keine       
-  [ ] photo-album  2.0.1    ╚══════════════════════════════════════════════════════════════╝en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     zurückgerollt 10-30 12:00            keine       
-  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│ Details • Suchen • markieren • hinzufügen • Menü • Neu laden • Beenden     Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│ ╔═ Meldungen ══════════════════════════════════════════════ × ═╗AND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│ ║ > ✗ Fehler: cannot reach git.example.test      Fehler  15:00 ║─────────────────           
+  ▸ ◈ Backups            ▐│>║     dial tcp 192.0.2.10:443: connection refused              ║oyt   1 Warnung             
+  ▸ ◷ Überwachung        ▐│ ║   ⚠ Warnung: the folder was not fetched       Warnung  15:00 ║n     keine                 
+  ▸ ▦ Software           ▐│ ║     The last successful fetch is 2 hours old.                ║ernt  keine                 
+  ▸ ◌ Netzwerk           ▕│ ║                                                              ║back  1 Fehler              
+  ▾ ▤ Deployment         ▕│ ║ [ entfernen ]  [ alle entfernen ]  [ Schließen ]             ║t     keine                 
+       [Stacks]          ▕│ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
+        Änderungen       ▕│                                                                                             
+        Läufe            ▕│                                                                                             
+  « Einklappen            │                                                                                             

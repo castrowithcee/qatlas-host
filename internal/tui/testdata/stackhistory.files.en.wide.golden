@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • diff • menu • reload • quit • back                                                             actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ The list is not complete.                                                                                      │
-│     More files changed than are listed.                                                                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Files of commit 111111111111: Add the demo stack                                                                      
-                                                                                                                        
-  FILE                     KIND                                                                                         
-  ────────────────────────────────                                                                                      
-> demo-stack/compose.yaml  new                                                                                          
-  demo-stack/old.txt       deleted                                                                                      
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ search • diff • menu • reload • quit • back                                  actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ⚠ The list is not complete.                                                           │
+  ▸ ◈ Backups             ││     More files changed than are listed.                                                   │
+  ▸ ◷ Monitoring          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │  Files of commit 111111111111: Add the demo stack                                           
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │  FILE                     KIND                                                              
+       [Stacks]           │  ────────────────────────────────                                                           
+        Changes           │> demo-stack/compose.yaml  new                                                               
+        Runs              │  demo-stack/old.txt       deleted                                                           
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

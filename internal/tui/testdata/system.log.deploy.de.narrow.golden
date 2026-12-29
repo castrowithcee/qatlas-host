@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  ‹+1 Gruppen Ordner Vorschläge Änderungen(Protokoll)Updates Leitstellen Dienste
-────────────────────────────────────────────────────────────────────────────────
- Log speichern • Dienst • Suchen • Menü • Neu laden • Zurück • Aktionen • Hilfe 
-  Dienst: Deploy, Engine system                                                 
-                                                                                
-  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS      HERKUNFT   
-  ───────────────────────────────────────────────────────────────────────────   
-> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg        tui        
-  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy  mcp        
-  2026-11-02 09:03:00  root      log.list       -      Erfolg        cli        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Protokoll                    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Log speichern • Dienst • Suchen • Menü • Zurück         Aktionen • Hilfe 
+ [◎] │  Dienst: Deploy, Engine system                                           
+  ▣  │                                                                          
+  ◈  │  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS           
+  ◷  │  ─────────────────────────────────────────────────────────────────       
+  ▦  │> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg             
+  ◌  │  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy       
+  ▤  │  2026-11-02 09:03:00  root      log.list       -      Erfolg             
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

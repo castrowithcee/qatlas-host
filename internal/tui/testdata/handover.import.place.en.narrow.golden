@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                actions • help 
-  Handover: where the stack goes                                                
-                                                                                
-         ╔════════════════════════════════════════════════════════════════════╗ 
-> Into   ║ a new stack folder of its own                                    ▾ ║ 
-         ╚════════════════════════════════════════════════════════════════════╝ 
-         A new stack folder of its own, or a source that exists, where the      
-         stack becomes a folder in one commit.                                  
-         ╭────────────────────────────────────────────────────────────────────╮ 
-  Folder │ empty                                                              │ 
-         ╰────────────────────────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-● not saved yet                                            [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • discard                                          actions • help 
+  ◎  │  Handover: where the stack goes                                          
+  ▣  │                                                                          
+  ◈  │         ╔══════════════════════════════════════════════════════════════╗ 
+  ◷  │> Into   ║ a new stack folder of its own                              ▾ ║ 
+  ▦  │         ╚══════════════════════════════════════════════════════════════╝ 
+  ◌  │         A new stack folder of its own, or a source that exists, where    
+ [▤] │         the stack becomes a folder in one commit.                        
+  ⚙  │         ╭──────────────────────────────────────────────────────────────╮ 
+     │  Folder │ empty                                                        │ 
+     │         ╰──────────────────────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● not saved yet                                      [ discard ]  [ save ]

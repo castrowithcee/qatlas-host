@@ -1,44 +1,44 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
-                                         actions • help 
-  web.example.org                                      ▐
-                                                       ▐
-╭─ State ─────────────────────────────────────────────╮▐
-│ State         reachable                             │▐
-│ Last checked  2026-10-28 09:30:00                   │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Readings ──────────────────────────────────────────╮▐
-│ Version               v1.4.0                        │▐
-│ CPU                   12 %                          │▐
-│ ╔═ Settings of a recipe ═══════════════════════ × ═╗│▐
-│ ║ ⚠ Set up the recipe caddy on web.example.org     ║│▐
-│ ║   now?                                           ║│▐
-│ ║                                                  ║│▐
-│ ║ It runs directly on web.example.org, without an  ║│▐
-│ ║ approval there. It is sent once.                 ║│▐
-│ ║ acme-email: empty                                ║│▐
-│ ║ These values replace every setting on the host,  ║│▕
-│ ║ whatever is set there now. Secrets stay as they  ║│▕
-╰─║ are.                                             ║╯▕
-╭─║ It needs 80/tcp, 443/tcp open on the host. No    ║╮▕
-│ ║ port is opened.                                  ║│▕
-╰─║ $ sudo qhost control propose recipe caddy        ║╯▕
-╭─║   acme-email= --configure --host=web.example.org ║╮▕
-│ ║   --confirm --output json                        ║│▕
-│ ║                                                  ║│▕
-╰─║                   > cancel <  [ yes, with sudo ] ║╯▕
-╭─╚══════════════════════════════════════════════════╝╮▕
-│ shop  failing                                       │▕
-│   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to 16.2,   │▕
-│   last run: failed 10-28 03:05                      │▕
-│ web  running                                        │▕
-│   1.2.3, update to 1.3.0, last run: ok 10-28 03:05  │▕
-│ blog  rootless:alice  paused                        │▕
-│ mail  rootless:alice  blocked                       │▕
-│   4.1                                               │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Pairing ───────────────────────────────────────────╮▕
-│ Address                         web.example.org     │▕
-│ Port                            22                  │▕
-│ Over qrelay                     -                   │▕
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  web.example.org                                ▐
+  ▣  │                                                 ▐
+  ◈  │╭─ State ───────────────────────────────────────╮▐
+  ◷  ││ State         reachable                       │▐
+  ▦  ││ Last checked  2026-10-28 09:30:00             │▐
+  ◌  │╰───────────────────────────────────────────────╯▐
+  ▤  │╭─ Readings ────────────────────────────────────╮▐
+ [⌖] ││ Version               v1.4.0                  │▐
+  ⚙  ││ CPU                   12 %                    │▐
+     ││ Cores                 4                       │▐
+  ╔═ Settings of a recipe ═══════════════════════ × ═╗│▐
+  ║ ⚠ Set up the recipe caddy on web.example.org     ║│▐
+  ║   now?                                           ║│▐
+  ║                                                  ║│▐
+  ║ It runs directly on web.example.org, without an  ║│▐
+  ║ approval there. It is sent once.                 ║│▐
+  ║ acme-email: empty                                ║│▕
+  ║ These values replace every setting on the host,  ║│▕
+  ║ whatever is set there now. Secrets stay as they  ║╯▕
+  ║ are.                                             ║╮▕
+  ║ It needs 80/tcp, 443/tcp open on the host. No    ║│▕
+  ║ port is opened.                                  ║╯▕
+  ║ $ sudo qhost control propose recipe caddy        ║╮▕
+  ║   acme-email= --configure --host=web.example.org ║│▕
+  ║   --confirm --output json                        ║│▕
+  ║                                                  ║╯▕
+  ║                   > cancel <  [ yes, with sudo ] ║╮▕
+  ╚══════════════════════════════════════════════════╝│▕
+     ││   APP_IMAGE 2.0.1, DB_IMAGE 16.1, update to   │▕
+     ││   16.2, last run: failed 10-28 03:05          │▕
+     ││ web  running                                  │▕
+     ││   1.2.3, update to 1.3.0, last run: ok 10-28  │▕
+     ││   03:05                                       │▕
+     ││ blog  rootless:alice  paused                  │▕
+     ││ mail  rootless:alice  blocked                 │▕
+     ││   4.1                                         │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Pairing ─────────────────────────────────────╮▕
+     ││ Address                         web.example.… │▕
+     ││ Port                            22            │▕
+  »  ││ Over qrelay                     -             │▕

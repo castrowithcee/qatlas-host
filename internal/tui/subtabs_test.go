@@ -7,67 +7,42 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-func newSubtabModel(t *testing.T) *Model {
+func newPagesModel(t *testing.T) *Model {
 	t.Helper()
 	m := newTestModel(t, i18n.English, settingsBackend(), wideWidth, goldenRows)
 	m.mouseOn = true
 	return m
 }
 
-func TestArrowsAloneLeadThroughTheLinesAndTheContent(t *testing.T) {
-	m := newSubtabModel(t)
-	m.setZone(kittui.ZoneTabs)
-	send(m, "go:settings") // the digit shows the area on its first page, the form
+func TestTheSidebarLeadsThroughEveryPageOfSettings(t *testing.T) {
+	m := newPagesModel(t)
+	send(m, "go:settings") // the area opens on its first page, the form
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
-	send(m, "down")
-	wantZone(t, m, kittui.ZoneSubtabs)
-	// The arrows walk the sub-tabs with wrap-around, and each page is shown at once.
-	for _, want := range []settingsPage{pageSchedule, pageHostNotify, pageStorage, pageAreas, pageProfiles, pageGeneral} {
-		send(m, "right")
+	wantZone(t, m, kittui.ZoneSidebar)
+	for _, want := range []settingsPage{pageSchedule, pageHostNotify, pageStorage, pageAreas, pageProfiles} {
+		send(m, "next")
 		if m.set.page != want {
 			t.Fatalf("page %q, want %q", m.set.page, want)
 		}
-		wantZone(t, m, kittui.ZoneSubtabs)
+		wantZone(t, m, kittui.ZoneSidebar)
 	}
-	for _, want := range []settingsPage{pageProfiles, pageAreas, pageStorage, pageHostNotify} {
-		send(m, "left")
+	for _, want := range []settingsPage{pageAreas, pageStorage, pageHostNotify} {
+		send(m, "prev")
 		if m.set.page != want {
-			t.Fatalf("page %q after left, want %q", m.set.page, want)
+			t.Fatalf("page %q above, want %q", m.set.page, want)
 		}
 	}
-	send(m, "down")
+	send(m, "tab")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "down", "up")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneSubtabs)
-	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
-	// Left and right on the tab line still switch the area.
-	send(m, "left")
-	if m.tabArea() != areaDeployment {
-		t.Fatalf("area %s", m.tabArea())
-	}
+	wantZone(t, m, kittui.ZoneSidebar)
 }
 
-func TestEnterAndTabLeadFromTheSubtabLineIntoThePage(t *testing.T) {
-	for _, key := range []string{"enter", "down", "tab"} {
-		m := newSubtabModel(t)
-		send(m, "tab:deployment/window", "right", key)
-		wantZone(t, m, kittui.ZoneRows)
-		send(m, "shift+tab")
-		wantZone(t, m, kittui.ZoneSubtabs)
-	}
-}
-
-func TestTheSubtabIsKeptWhileTheAreaIsLeft(t *testing.T) {
-	m := newSubtabModel(t)
+func TestThePageIsKeptWhileTheAreaIsLeft(t *testing.T) {
+	m := newPagesModel(t)
 	send(m, toCreds...)
 	send(m, "go:stacks", "go:settings")
 	if m.set.page != pageCreds {
@@ -87,7 +62,7 @@ func changeHostPage(t *testing.T, m *Model) {
 }
 
 func TestUnsavedHostChangesAreAskedAboutBeforeTheFocusLeavesTheForm(t *testing.T) {
-	m := newSubtabModel(t)
+	m := newPagesModel(t)
 	changeHostPage(t, m)
 	if !m.set.form.form.Changed() {
 		t.Fatal("the form is unchanged")
@@ -109,17 +84,16 @@ func TestUnsavedHostChangesAreAskedAboutBeforeTheFocusLeavesTheForm(t *testing.T
 		}
 	}
 	send(m, "up", "y")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.set.form == nil || m.set.form.form.Changed() {
 		t.Fatal("the discarded changes are still in the form")
 	}
 }
 
-func TestUnsavedHostChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
-	m := newSubtabModel(t)
+func TestUnsavedHostChangesAreAskedAboutBeforeAnotherPage(t *testing.T) {
+	m := newPagesModel(t)
 	changeHostPage(t, m)
-	x, y := cellOf(t, m, "Schedule")
-	clickAt(m, x, y)
+	clickSidebar(t, m, "Schedule")
 	if m.modal == nil || m.set.page != pageHost {
 		t.Fatalf("a click changed the page without a question: page %q", m.set.page)
 	}
@@ -128,36 +102,35 @@ func TestUnsavedHostChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 		t.Fatal("cancelling did not keep the form")
 	}
 	wantZone(t, m, kittui.ZoneForm)
-	clickAt(m, x, y)
+	clickSidebar(t, m, "Schedule")
 	send(m, "y")
 	if m.set.page != pageSchedule || m.set.form == nil || m.set.form.kind != formSchedule {
 		t.Fatalf("page %q", m.set.page)
 	}
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 
-	// The arrows ask the same where the sub-tab line holds the focus over a changed form.
-	m = newSubtabModel(t)
+	// The keys ask the same where the sidebar holds the focus beside a changed form.
+	m = newPagesModel(t)
 	changeHostPage(t, m)
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next")
 	if m.modal == nil || m.set.page != pageHost {
-		t.Fatalf("an arrow changed the page without a question: page %q", m.set.page)
+		t.Fatalf("a key changed the page without a question: page %q", m.set.page)
 	}
 	send(m, "n")
 	if m.set.page != pageHost || !m.set.form.form.Changed() {
 		t.Fatal("cancelling did not keep the form")
 	}
-	send(m, "right", "y")
+	send(m, "enter", "y")
 	if m.set.page != pageSchedule {
 		t.Fatalf("page %q", m.set.page)
 	}
 }
 
 func TestUnsavedHostChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
-	m := newSubtabModel(t)
+	m := newPagesModel(t)
 	changeHostPage(t, m)
-	x, y := cellOf(t, m, "◎ Host")
-	clickAt(m, x, y)
+	clickSidebar(t, m, "◎ Host")
 	if m.modal == nil || m.area != areaSettings {
 		t.Fatalf("a click left the area without a question: area %s", m.area)
 	}
@@ -165,7 +138,7 @@ func TestUnsavedHostChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 	if m.area != areaSettings || m.set.form == nil || !m.set.form.form.Changed() {
 		t.Fatal("cancelling did not keep the form")
 	}
-	clickAt(m, x, y)
+	clickSidebar(t, m, "◎ Host")
 	send(m, "y")
 	if m.area != areaSystem {
 		t.Fatalf("area %s", m.area)
@@ -177,18 +150,17 @@ func TestUnsavedHostChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 }
 
 func TestAnUnchangedGeneralFormIsLeftWithoutAQuestion(t *testing.T) {
-	m := newSubtabModel(t)
+	m := newPagesModel(t)
 	send(m, toGeneral...)
-	x, y := cellOf(t, m, "◎ Host")
-	clickAt(m, x, y)
+	clickSidebar(t, m, "◎ Host")
 	if m.modal != nil || m.area != areaSystem || m.set.form != nil {
 		t.Fatalf("area %s, modal %v", m.area, m.modal)
 	}
 }
 
-func TestEveryPageOfAnotherSubtabKeepsItsActions(t *testing.T) {
+func TestEveryPageKeepsItsActions(t *testing.T) {
 	b := settingsBackend()
-	m := newSubtabModel(t)
+	m := newPagesModel(t)
 	m.backend = b
 	send(m, toNotify...)
 	send(m, "t", "y")

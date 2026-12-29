@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  ‹+1 Zeitplan Host-Kanäle(Speicher)Bereiche Profile    
-────────────────────────────────────────────────────────
- aufräumen • Details • Menü • Zurück • Aktionen • Hilfe 
-  DIENST         NAME               GRÖßE  AUFBEWAHRUNG 
-  ───────────────────────────────────────────────────── 
-> Host           Usage history    3.0 MiB  eigene Regel 
-  Host           Host change re…  4.0 KiB  keine        
-  Deploy system  Action log       2.0 KiB  90d          
-  Deploy system  Run history         10 B  50 Einträge  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Speicher    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ aufräumen • Details • Zurück    Aktionen • Hilfe 
+  ◎  │  DIENST         NAME         GRÖßE  AUFBEWAHRUNG 
+  ▣  │  ─────────────────────────────────────────────── 
+  ◈  │> Host           Usage hi…  3.0 MiB  eigene Regel 
+  ◷  │  Host           Host cha…  4.0 KiB  keine        
+  ▦  │  Deploy system  Action l…  2.0 KiB  90d          
+  ◌  │  Deploy system  Run hist…     10 B  50 Einträge  
+  ▤  │                                                  
+ [⚙] │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

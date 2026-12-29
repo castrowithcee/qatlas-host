@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  rollback                                                                                                       p-0030 
-                                                                                                                        
-  why proposed: The update of the demo app broke the login.                                                             
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 18:00    ╔═ Approve a proposal ═════════════════════════════════════ × ═╗                            
-  expires    11-13 18:00    ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
-  state      open           ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
-                            ║   back? It is pinned afterwards.                             ║                            
-  Proposed                  ║                                                              ║                            
-    stack: demo             ║ Yes runs the command shown. It marks the proposal as         ║                            
-    update run: r-0001      ║ approved and then sets the stack back with the data handling ║                            
-                            ║ you chose, the way qhost stack rollback does. It refuses and ║                            
-  Effect if applied now     ║ applies nothing if the proposal or the way back is not the   ║                            
-    The stack demo would go ║ one you see. The result is kept on the proposal.             ║                            
-    These versions would be ║ Restore data: the stack is stopped, its current data is      ║                            
-       APP_VERSION: 2.0.0 ->║ backed up if it has backup rules, and the backup of that     ║                            
-       DB_VERSION: 16.2 -> 1║ update is put back.                                          ║                            
-    Afterwards the stack is ║ !! Restoring discards everything written to the data since   ║ves it on until you release 
-    it.                     ║ that update. This cannot be undone.                          ║                            
-    You choose what happens ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║none is preselected.        
-                            ║   --restore-data --confirm --output json                     ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  rollback                                                                            p-0030 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  why proposed: The update of the demo app broke the login.                                  
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  from       ana (1001)                                                                      
+  ▸ ◌ Network             │  submitted  10-30 18:00                                                                     
+  ▾ ▤ Deployment          │  expires    11-13 18:00                                                                     
+        Stacks            │ ╔═ Approve a proposal ═════════════════════════════════════ × ═╗                            
+        Changes           │ ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
+        Runs              │ ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
+        Containers        │ ║   back? It is pinned afterwards.                             ║                            
+       [Proposals]        │ ║                                                              ║                            
+        Credentials       │ ║ Yes runs the command shown. It marks the proposal as         ║                            
+        Maintenance wind… │ ║ approved and then sets the stack back with the data handling ║                            
+        Notifications     │ ║ you chose, the way qhost stack rollback does. It refuses and ║un r-0001.                  
+        Webhooks          │ ║ applies nothing if the proposal or the way back is not the   ║                            
+        Backups           │ ║ one you see. The result is kept on the proposal.             ║                            
+        Limits            │ ║ Restore data: the stack is stopped, its current data is      ║                            
+  ▸ ⚙ Settings            │ ║ backed up if it has backup rules, and the backup of that     ║nd no maintenance window    
+                          │ ║ update is put back.                                          ║                            
+                          │ ║ !! Restoring discards everything written to the data since   ║posal holds no choice, and  
+                          │ ║ that update. This cannot be undone.                          ║                            
+                          │ ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
+                          │ ║   --restore-data --confirm --output json                     ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

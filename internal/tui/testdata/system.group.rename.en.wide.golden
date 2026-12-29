@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- discard                                                                                                 actions • help 
-  Rename media                                                                                                          
-                                                                                                                        
-Configurations such as sudoers address a group by its name. They keep the old name.                                     
-                                                                                                                        
-           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> New name ║ studio_                                                                                                  ║ 
-           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-           Lower-case letters, digits, _ and -, at most 32.                                                             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▾ ◎ Host                │  Rename media                                                                               
+        Users             │                                                                                             
+       [Groups]           │Configurations such as sudoers address a group by its name. They keep the old name.          
+        Folders           │                                                                                             
+        Proposals         │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
+        Changes           │> New name ║ studio_                                                                       ║ 
+        Log               │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
+        Updates           │           Lower-case letters, digits, _ and -, at most 32.                                  
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

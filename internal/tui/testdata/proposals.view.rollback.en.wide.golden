@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  rollback                                                                                                       p-0030 
-                                                                                                                        
-  why proposed: The update of the demo app broke the login.                                                             
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 18:00                                                                                                
-  expires    11-13 18:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    stack: demo                                                                                                         
-    update run: r-0001                                                                                                  
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The stack demo would go back to the state before the update run r-0001.                                             
-    These versions would be set:                                                                                        
-       APP_VERSION: 2.0.0 -> 1.9.0                                                                                      
-       DB_VERSION: 16.2 -> 16.1                                                                                         
-    Afterwards the stack is pinned on these versions: no update and no maintenance window moves it on until you release 
-    it.                                                                                                                 
-    You choose what happens to the data when you approve. The proposal holds no choice, and none is preselected.        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  rollback                                                                            p-0030 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  why proposed: The update of the demo app broke the login.                                  
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  from       ana (1001)                                                                      
+  ▸ ◌ Network             │  submitted  10-30 18:00                                                                     
+  ▾ ▤ Deployment          │  expires    11-13 18:00                                                                     
+        Stacks            │  state      open                                                                            
+        Changes           │                                                                                             
+        Runs              │  Proposed                                                                                   
+        Containers        │    stack: demo                                                                              
+       [Proposals]        │    update run: r-0001                                                                       
+        Credentials       │                                                                                             
+        Maintenance wind… │  Effect if applied now                                                                      
+        Notifications     │    The stack demo would go back to the state before the update run r-0001.                  
+        Webhooks          │    These versions would be set:                                                             
+        Backups           │       APP_VERSION: 2.0.0 -> 1.9.0                                                           
+        Limits            │       DB_VERSION: 16.2 -> 16.1                                                              
+  ▸ ⚙ Settings            │    Afterwards the stack is pinned on these versions: no update and no maintenance window    
+                          │    moves it on until you release it.                                                        
+                          │    You choose what happens to the data when you approve. The proposal holds no choice, and  
+                          │    none is preselected.                                                                     
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

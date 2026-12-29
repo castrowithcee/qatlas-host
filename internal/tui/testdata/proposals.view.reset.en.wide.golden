@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  window reset                                                                                                   p-0032 
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 13:00                                                                                                
-  expires    11-13 13:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    No further content: the proposal asks to remove the own maintenance window of this engine.                          
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The own maintenance window of this engine (mon,thu 02:30 / 2h / UTC) is removed. Its maintenance runs then follow   
-    the host window, or the default window while the host has none. The host window is not touched.                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  window reset                                                                        p-0032 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ana (1001)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-30 13:00                                                                     
+  ▸ ▦ Software            │  expires    11-13 13:00                                                                     
+  ▸ ◌ Network             │  state      open                                                                            
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Proposed                                                                                   
+        Changes           │    No further content: the proposal asks to remove the own maintenance window of this       
+        Runs              │    engine.                                                                                  
+        Containers        │                                                                                             
+       [Proposals]        │  Effect if applied now                                                                      
+        Credentials       │    The own maintenance window of this engine (mon,thu 02:30 / 2h / UTC) is removed. Its     
+        Maintenance wind… │    maintenance runs then follow the host window, or the default window while the host has   
+        Notifications     │    none. The host window is not touched.                                                    
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

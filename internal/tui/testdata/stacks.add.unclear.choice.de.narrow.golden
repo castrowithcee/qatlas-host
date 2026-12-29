@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- Umschalten • verwerfen                Aktionen • Hilfe 
-  Unklare Dateien wählen                                
-                                                        
-                     ╔════════════════════════════════╗ 
-> Dateien übernehmen ║ >[x] demo/acme.json (writable- ║ 
-                     ║  [ ] demo/secrets/db.txt (secr ║ 
-                     ╚════════════════════════════════╝ 
-                     Leertaste wählt eine Datei.        
-                     Gewählte Dateien kommen in den     
-                     ersten Commit, die anderen bleiben 
-                     draußen                            
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                           [ Verwerfen ]  [ speichern ] 
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ Umschalten • verwerfen          Aktionen • Hilfe 
+  ◎  │  Unklare Dateien wählen                          
+  ▣  │                                                  
+  ◈  │                   ╔════════════════════════════╗ 
+  ◷  │> Dateien          ║ >[x] demo/acme.json (writa ║ 
+  ▦  │  übernehmen       ║  [ ] demo/secrets/db.txt ( ║ 
+  ◌  │                   ╚════════════════════════════╝ 
+ [▤] │                   Leertaste wählt eine Datei.    
+  ⚙  │                   Gewählte Dateien kommen in den 
+     │                   ersten Commit, die anderen     
+     │                   bleiben draußen                
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                     [ Verwerfen ]  [ speichern ] 

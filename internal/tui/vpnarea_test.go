@@ -17,7 +17,7 @@ var demoHub = vpnhub.Hub{Interface: vpnhub.Interface, DNSName: "vpn.example.org"
 // vpnModel is a model on the tab VPN whose read returns r.
 func vpnModel(t *testing.T, lang i18n.Lang, r vpnRead) (*Model, *fakeRoot) {
 	t.Helper()
-	m := newTestModel(t, lang, demoBackend(), wideWidth, 45)
+	m := newTestModel(t, lang, demoBackend(), pageWidth, 45)
 	m.euid = func() int { return 1000 }
 	f := &fakeRoot{root: false}
 	m.root = f.hook()

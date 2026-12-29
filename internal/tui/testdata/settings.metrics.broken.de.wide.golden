@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein  (Host)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile                                            
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-╭──────────────────────────────╮ ╔═════════════════════════════════════════════════════════════════════════════════════╗
-│   1 Name                     │ ║ Verlauf der Auslastung                                                              ║
-│   2 Vorschläge               │ ║                                                                                     ║
-│ > 3 Verlauf der Auslastung   │ ║                           ╭───────────────────────────────────────────────────────╮ ║
-│   4 Container-Metriken       │ ║    Verlauf der Auslastung │ an                                                  ▾ │ ║
-╰──────────────────────────────╯ ║                           ╰───────────────────────────────────────────────────────╯ ║
-                                 ║                           ╭───────────────────────────────────────────────────────╮ ║
-                                 ║    Rohwerte behalten      │ 1d                                                    │ ║
-                                 ║                           ╰───────────────────────────────────────────────────────╯ ║
-                                 ║                           ╭───────────────────────────────────────────────────────╮ ║
-                                 ║    Minuten behalten       │ 7d                                                    │ ║
-                                 ║                           ╰───────────────────────────────────────────────────────╯ ║
-                                 ║                           ╔═══════════════════════════════════════════════════════╗ ║
-                                 ║  > Stunden behalten       ║ 365d_                                                 ║ ║
-                                 ║                           ╚═══════════════════════════════════════════════════════╝ ║
-                                 ║                           Werte je Stunde, 7d bis 1825d, mindestens so lange wie    ║
-                                 ║                           Minuten                                                   ║
-                                 ╚═════════════════════════════════════════════════════════════════════════════════════╝
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │Name                                                                                         
+  ▸ ▣ Sicherheit          │               ╭───────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◈ Backups             │   Anzeigename │ leer                                                                      │ 
+  ▸ ◷ Überwachung         │               ╰───────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │Vorschläge                                                                                   
+  ▸ ◌ Netzwerk            │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▤ Deployment          │   Freie Vorschläge │ aus                                                                ▾ │ 
+  ▾ ⚙ Einstellungen       │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+        Allgemein         │Verlauf der Auslastung                                                                       
+       [Host]             │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Zeitplan          │   Verlauf der Auslastung │ an                                                           ▾ │ 
+        Host-Kanäle       │                          ╰────────────────────────────────────────────────────────────────╯ 
+        Speicher          │                          ╭────────────────────────────────────────────────────────────────╮ 
+        Bereiche          │   Rohwerte behalten      │ 1d                                                             │ 
+        Profile           │                          ╰────────────────────────────────────────────────────────────────╯ 
+                          │                          ╭────────────────────────────────────────────────────────────────╮ 
+                          │   Minuten behalten       │ 7d                                                             │ 
+                          │                          ╰────────────────────────────────────────────────────────────────╯ 
+                          │                          ╔════════════════════════════════════════════════════════════════╗ 
+                          │ > Stunden behalten       ║ 365d_                                                          ║ 
+                          │                          ╚════════════════════════════════════════════════════════════════╝ 
+                          │                          Werte je Stunde, 7d bis 1825d, mindestens so lange wie Minuten     
+                          │Container-Metriken                                                                           
+                          │                               ╭───────────────────────────────────────────────────────────╮ 
+                          │   Container-Metriken behalten │ the settings file /var/lib/qhost/container-metrics.json   │ 
+                          │                               │ of the container metrics cannot be used (invalid). Fix or │ 
+                          │                               │ remove the file; until then the hourly values are kept    │ 
+                          │                               │ for 1825 days (die Einstellungsdatei ist nicht nutzbar,   │ 
+                          │                               │ daher wird die Aufbewahrung hier nicht geändert)          │ 
+                          │                               ╰───────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

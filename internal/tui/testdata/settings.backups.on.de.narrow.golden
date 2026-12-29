@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+7 Benachrichtigungen Webhooks(Backups)Limits        
-────────────────────────────────────────────────────────
- ausschalten • Menü • Zurück           Aktionen • Hilfe 
-╭─ Backups ────────────────────────────────────────────╮
-│ Backups auf diesem Host sind an, und die Daten eines │
-│ Stacks werden gesichert, bevor ein Lauf ihn ändert.  │
-╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Backups     ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ ausschalten • Menü • Zurück     Aktionen • Hilfe 
+  ◎  │╭─ Backups ──────────────────────────────────────╮
+  ▣  ││ Backups auf diesem Host sind an, und die Daten │
+  ◈  ││ eines Stacks werden gesichert, bevor ein Lauf  │
+  ◷  ││ ihn ändert.                                    │
+  ▦  │╰────────────────────────────────────────────────╯
+  ◌  │                                                  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

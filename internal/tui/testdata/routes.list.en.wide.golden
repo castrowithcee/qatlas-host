@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
->  Recipes  (Routes)                                                                                                    
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add route • remove route • menu • reload • quit • back                                                  actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Not every route could be read.                                                                                 │
-│     the stacks could not be read: no answer                                                                          │
-│     [ reload (R) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  DOMAIN              GOES TO                               CERTIFICATE        STATE                                    
-  ─────────────────────────────────────────────────────────────────────────────────────────                             
-  app.example.org     service web of stack shop, port 8080  made by the proxy                                           
-  blog.example.org    service web of stack blog, port 80    Let's Encrypt      replaced                                 
-  blog.example.org    labels of blog/web                                       active                                   
-  files.example.org   labels of files/web                                      cannot check                             
-  legacy.example.org  labels of legacy/web                                     not active                               
-  wiki.example.org    labels of wiki/web                                       active                                   
-                                                                                                                        
-                                                                                                                        
-  Routes from labels come from the stacks and containers themselves, and Qatlas Host leaves them alone.                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add route • remove route • zone • menu • reload • quit                       actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ⚠ Not every route could be read.                                                      │
+  ▸ ◈ Backups             ││     the stacks could not be read: no answer                                               │
+  ▸ ◷ Monitoring          ││     [ reload (R) ]                                                                        │
+  ▾ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Recipes           │  DOMAIN              GOES TO                               CERTIFICATE        STATE         
+>      [Routes]           │  ─────────────────────────────────────────────────────────────────────────────────────────  
+  ▸ ◌ Network             │  app.example.org     service web of stack shop, port 8080  made by the proxy                
+  ▸ ▤ Deployment          │  blog.example.org    service web of stack blog, port 80    Let's Encrypt      replaced      
+  ▸ ⚙ Settings            │  blog.example.org    labels of blog/web                                       active        
+                          │  files.example.org   labels of files/web                                      cannot check  
+                          │  legacy.example.org  labels of legacy/web                                     not active    
+                          │  wiki.example.org    labels of wiki/web                                       active        
+                          │                                                                                             
+                          │                                                                                             
+                          │  Routes from labels come from the stacks and containers themselves, and Qatlas Host leaves  
+                          │  them alone.                                                                                
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

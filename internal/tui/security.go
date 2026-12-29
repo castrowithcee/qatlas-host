@@ -23,7 +23,7 @@ const areaSecurity kittui.AreaID = "security"
 // sshRevertAfter is the time to log in anew and confirm before the root helper takes the hardening back.
 const sshRevertAfter = "10m"
 
-// securityPage is a sub-tab of the area: its tab ID.
+// securityPage is a page of the area: its tab ID.
 type securityPage string
 
 const (
@@ -32,10 +32,10 @@ const (
 	secAnomalies securityPage = "anomalies"
 )
 
-// securityTabs are the sub-tabs of the area.
+// securityTabs are the pages of the area.
 func securityTabs() []kittui.Tab {
 	return []kittui.Tab{{ID: kittui.TabID(secAssess), Title: textPageAssess}, {ID: kittui.TabID(secSSH), Title: textPageSSH},
-		{ID: kittui.TabID(secFirewall), Title: textPageFirewall}, {ID: kittui.TabID(secAnomalies), Title: textPageAnomalies},
+		{ID: kittui.TabID(secFirewall), Title: textPageFirewall, Sections: fwSections()}, {ID: kittui.TabID(secAnomalies), Title: textPageAnomalies},
 		{ID: kittui.TabID(secSetup), Title: textPageFirstSetup}}
 }
 
@@ -57,7 +57,7 @@ type securityState struct {
 	sshScroll *kittui.ScrollArea
 }
 
-// securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
+// securityTab is the page of an entry of the sidebar; an unknown tab leaves the page shown.
 func (m *Model) securityTab(tab kittui.TabID) securityPage {
 	if p := securityPage(tab); p == secAssess || p == secSSH || p == secFirewall || p == secAnomalies || p == secSetup {
 		return p
@@ -65,10 +65,10 @@ func (m *Model) securityTab(tab kittui.TabID) securityPage {
 	return m.sec.page
 }
 
-// selectSecurityTab shows the page of a sub-tab and starts what it reads on its own.
+// selectSecurityTab shows the page of an entry of the sidebar and starts what it reads on its own.
 func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
 	m.sec.page = m.securityTab(tab)
-	m.setZone(kittui.ZoneSubtabs)
+	m.setZone(kittui.ZoneSidebar)
 	return m.showSecurity()
 }
 

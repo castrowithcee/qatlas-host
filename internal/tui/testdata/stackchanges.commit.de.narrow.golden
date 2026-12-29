@@ -1,13 +1,13 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-  ╔═ Committen ══════════════════════════════════ × ═╗e 
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Nicht committete Änderungen in /srv/stacks-exam…
+  ╔═ Committen ══════════════════════════════════ × ═╗  
   ║ ⚠ 2 Dateien von /srv/stacks-example committen?   ║  
   ║                                                  ║  
   ║ Qatlas Host prüft, dass jeder Stack der Dateien  ║  
   ║ noch lädt und kein Secret mitgeht, committet     ║  
-> ║ sie, wie sie jetzt sind, und pusht den Commit.   ║  
+ [║ sie, wie sie jetzt sind, und pusht den Commit.   ║  
   ║ Danach rollt der normale Lauf ihre Stacks aus.   ║  
   ║ demo-stack/.env                                  ║  
   ║ demo-stack/compose.yaml                          ║  
@@ -17,8 +17,8 @@
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
-  ╚══════════════════════════════════════════════════╝, 
-  Datenordner und neue Dateien unter einem Bind-Mount,  
-  der Daten enthält, gehören dem Host und sind nie Teil 
-  davon. Neue Dateien in einem schreibgeschützt         
-  eingebundenen Konfigurationsordner gehören dazu.      
+  ╚══════════════════════════════════════════════════╝r 
+     │  einem Bind-Mount, der Daten enthält, gehören dem
+     │  Host und sind nie Teil davon. Neue Dateien in   
+     │  einem schreibgeschützt eingebundenen            
+  »  │  Konfigurationsordner gehören dazu.              

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups Folders Proposals Changes(Log)Updates Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
- save log • service • search • menu • reload • quit • back       actions • help 
-  Service: deploy, engine system                                                
-                                                                                
-  TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN        
-  ──────────────────────────────────────────────────────────────────────        
-> 2026-11-02 09:05:00  ada   stacks.deploy  web    success        tui           
-  2026-11-02 09:04:00  4242  stacks.update  db     failure: busy  mcp           
-  2026-11-02 09:03:00  root  log.list       -      success        cli           
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Log                           ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ save log • service • search • menu • reload • back        actions • help 
+ [◎] │  Service: deploy, engine system                                          
+  ▣  │                                                                          
+  ◈  │  TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN  
+  ◷  │  ──────────────────────────────────────────────────────────────────────  
+  ▦  │> 2026-11-02 09:05:00  ada   stacks.deploy  web    success        tui     
+  ◌  │  2026-11-02 09:04:00  4242  stacks.update  db     failure: busy  mcp     
+  ▤  │  2026-11-02 09:03:00  root  log.list       -      success        cli     
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-   ▸Overview   Update rules   Backup   Compose   Check  
-────────────────────────────────────────────────────────
- log • update • back                     actions • help 
-  demo-stack                                           ▐
-                                                       ▐
-  mode      automatic                                  ▐
-  state     deployed                                   ▐
-  findings  1 warning                                  ▐
-                                                       ▕
-╭─ Image versions ────────────────────────────────────╮▕
-│ APP_VERSION  example/app                            │▕
-│   1.4.2 -> 1.5.0  update available                  │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Containers ────────────────────────────────────────╮▕
-│ No containers of this stack. Deploying it creates   │▕
-│ them.                                               │▕
-╰──────────────╭──────────────────────────────────────╮▕
-╭─ Changelog ──│ ✓ Backup 20261023T031000Z-4567cdef   │▕
-│ APP_VERSION  │   restored for the stack demo-stack. │▕
-│   source exam│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-│   ▾ 1.5.0  Sp╰──────────────────────────────────────╯▕
+◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ log • update • back               actions • help 
+  ◎  │  demo-stack                                     ▐
+  ▣  │                                                 ▐
+  ◈  │  mode      automatic                            ▐
+  ◷  │  state     deployed                             ▐
+  ▦  │  findings  1 warning                            ▐
+  ◌  │                                                 ▐
+ [▤] │╭─ Image versions ──────────────────────────────╮▕
+  ⚙  ││ APP_VERSION  example/app                      │▕
+     ││   1.4.2 -> 1.5.0  update available            │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Containers ──────────────────────────────────╮▕
+     ││ No containers of this stack. Deploying it     │▕
+     ││ creates them.                                 │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Changelog ───────────────────────────────────╮▕
+     ││ APP_VERSION  1.4.2 -> 1.5.0                   │▕
+     ││   sourc╭──────────────────────────────────────╮▕
+     ││   ▾ 1.5│ ✓ Backup 20261023T031000Z-4567cdef   │▕
+     ││     Add│   restored for the stack demo-stack. │▕
+     ││        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  »  ││     - f╰──────────────────────────────────────╯▕

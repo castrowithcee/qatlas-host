@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals  (Changes)  Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- menu • reload • quit • back                                                                             actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⓘ The changes of the host are not read yet.                                                                      │
-│     They are in a journal that only root can read. Reading it runs through sudo and changes nothing.                 │
-│     [ reload (R) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ menu • reload • quit • back                                                  actions • help 
+  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Users             ││   ▾ ⓘ The changes of the host are not read yet.                                           │
+        Groups            ││     They are in a journal that only root can read. Reading it runs through sudo and       │
+        Folders           ││     changes nothing.                                                                      │
+        Proposals         ││     [ reload (R) ]                                                                        │
+       [Changes]          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Log               │                                                                                             
+        Updates           │                                                                                             
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  Stacks Changes(Runs)Containers Proposals +6›          
-────────────────────────────────────────────────────────
- search • follow • period • back         actions • help 
-  Service log                            level from warn
-  WARN maintenance window without a bound source windo… 
-  ERROR registry unreachable                            
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-[ following ]  [ search ]                 lines 1-2 of 2
+◆ Qatlas Host  v1.2.3   Runs         ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ search • follow • period • back • actions • help 
+  ◎  │  Service log                      level from warn
+  ▣  │  WARN maintenance window without a bound source… 
+  ◈  │  ERROR registry unreachable                      
+  ◷  │                                                  
+  ▦  │                                                  
+  ◌  │                                                  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+  »  │[ following ]  [ search ]           lines 1-2 of 2

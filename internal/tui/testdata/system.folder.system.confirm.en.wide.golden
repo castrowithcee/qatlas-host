@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups  (Folders)  Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭─ /etc/demo ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Type: folder                                                                                                         │
-│ Owner cleo may: read and write                                                                                       │
-│ Group media may: read                                                                                                │
-│ Everyone else may: nothing                                                                                           │
-│ Mode: 0750                                                                                                           │
-│ This is a system path: a wrong owner or permission here can break the host.                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
-                            ║   read and write, the group read, everyone else nothing.     ║                            
-                            ║                                                              ║                            
-                            ║ This is a system path: wrong owners or permissions here can  ║                            
-                            ║ stop services and block logins on this host. Runs with sudo, ║                            
-                            ║ goes into the journal and can be undone.                     ║                            
-                            ║ $ chown -- cleo:media /etc/demo                              ║                            
-                            ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
-                            ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │╭─ /etc/demo ───────────────────────────────────────────────────────────────────────────────╮
+        Users             ││ Type: folder                                                                              │
+        Groups            ││ Owner cleo may: read and write                                                            │
+       [Folders]          ││ Group media may: read                                                                     │
+        Proposals         ││ Everyone else may: nothing                                                                │
+        Changes           ││ Mode: 0750                                                                                │
+        Log               ││ This is a system path: a wrong owner or permission here can break the host.               │
+        Updates           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Change /etc/demo: owner cleo, group media. The owner may   ║                            
+  ▸ ◷ Monitoring          │ ║   read and write, the group read, everyone else nothing.     ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ This is a system path: wrong owners or permissions here can  ║                            
+  ▸ ▤ Deployment          │ ║ stop services and block logins on this host. Runs with sudo, ║                            
+  ▸ ⚙ Settings            │ ║ goes into the journal and can be undone.                     ║                            
+                          │ ║ $ chown -- cleo:media /etc/demo                              ║                            
+                          │ ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
+                          │ ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

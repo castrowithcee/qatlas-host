@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- schließen • freigeben                                                                                 Aktionen • Hilfe 
-  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                                           
-                                                                                                                        
-  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den Vorschlag und das, worauf er  
-  wirkt, noch einmal und führt dann denselben Befehl aus wie Qatlas Host von Hand. Weicht eines von beiden vom          
-  Gezeigten ab, geschieht nichts. Das Ergebnis bleibt am Vorschlag.                                                     
-  Begründung: disk is filling up                                                                                        
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 15:00                                                                                              
-  läuft ab     11-13 15:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-Empfänger mit der Unit dieses Programms neu zu        
-    starten.                                                                                                            
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet, ist also kurz nicht erreichbar, und    
-    ein Aufruf in diesem Moment geht verloren. Weicht seine Unit-Datei von der dieses Programms ab, wird die Datei neu  
-    geschrieben und systemd lädt seine Units zuerst neu. Hooks, Geheimnisse und Adresse bleiben, wie sie sind.          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ schließen • freigeben                                                      Aktionen • Hilfe 
+  ▾ ◎ Host                │  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                
+        Benutzer          │                                                                                             
+        Gruppen           │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den    
+        Ordner            │  Vorschlag und das, worauf er wirkt, noch einmal und führt dann denselben Befehl aus wie    
+       [Vorschläge]       │  Qatlas Host von Hand. Weicht eines von beiden vom Gezeigten ab, geschieht nichts. Das      
+        Änderungen        │  Ergebnis bleibt am Vorschlag.                                                              
+        Protokoll         │  Begründung: disk is filling up                                                             
+        Updates           │                                                                                             
+        Leitstellen       │  von          ana (1001)                                                                    
+        Dienste           │  eingereicht  10-30 15:00                                                                   
+  ▸ ▣ Sicherheit          │  läuft ab     11-13 15:00                                                                   
+  ▸ ◈ Backups             │  Zustand      offen                                                                         
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │  Vorgeschlagen                                                                              
+  ▸ ◌ Netzwerk            │    Kein weiterer Inhalt: Der Vorschlag bittet darum, den Webhook-Empfänger mit der Unit     
+  ▸ ▤ Deployment          │    dieses Programms neu zu starten.                                                         
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │  Wirkung bei Anwendung jetzt                                                                
+                          │    Der Webhook-Empfänger (hört auf 127.0.0.1:8099, 2 Hooks) wird neu gestartet, ist also    
+                          │    kurz nicht erreichbar, und ein Aufruf in diesem Moment geht verloren. Weicht seine Unit- 
+                          │    Datei von der dieses Programms ab, wird die Datei neu geschrieben und systemd lädt seine 
+                          │    Units zuerst neu. Hooks, Geheimnisse und Adresse bleiben, wie sie sind.                  
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -99,7 +99,7 @@ func TestPastedKeyIsStoredAndNeverShown(t *testing.T) {
 	contains(t, m, "The deploy key is stored.", "SHA256:StoredKey")
 	sendKeyChecked(t, m, key, "enter")
 	contains(t, m, "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIStoredKey")
-	if m.set.form == nil || m.set.form.form.Changed() || m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneForm {
+	if m.set.form == nil || m.set.form.form.Changed() || m.focus() != kittui.ZoneSidebar && m.focus() != kittui.ZoneForm {
 		t.Fatal("the page did not start again from the saved state")
 	}
 }
@@ -188,7 +188,7 @@ func TestKeyViewIsForTheMarkedFolderAlone(t *testing.T) {
 	}
 	send(m, "enter")
 	contains(t, m, "SHA256:ExampleKey")
-	// Esc leaves the form for the tab line and once more the view, with the marked row still on the folder.
+	// Esc leaves the form for the sidebar and once more the view, with the marked row still on the folder.
 	send(m, "esc", "esc")
 	if key, ok := m.list.SelectedGroup(); m.set.keyOpen || !ok || key != second {
 		t.Fatalf("key view %v, marked folder %q (%v)", m.set.keyOpen, key, ok)
@@ -277,20 +277,20 @@ func TestKeyFormGoldenFramesHideTheKey(t *testing.T) {
 	}
 }
 
-func TestKeyPageShowsItsFieldsAndTakesInputOnlyAfterDown(t *testing.T) {
+func TestKeyPageShowsItsFieldsAndTakesInputOnlyInItsForm(t *testing.T) {
 	b := keyBackend()
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
 	contains(t, m, "Private key", "Key file")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	send(m, "x")
 	if m.set.form.form.Changed() {
 		t.Fatal("a key typed outside the form changed it")
 	}
-	send(m, "down")
+	send(m, "tab")
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "esc")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	send(m, "e")
 	wantZone(t, m, kittui.ZoneForm)
 }
@@ -308,7 +308,7 @@ func TestKeyPageLeavingWithChangesAsksAndDiscards(t *testing.T) {
 	send(m, "n")
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "up", "up", "y")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.set.form == nil || m.set.form.form.Changed() {
 		t.Fatal("the page did not start again from the saved state")
 	}

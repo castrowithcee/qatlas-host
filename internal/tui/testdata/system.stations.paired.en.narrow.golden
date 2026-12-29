@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-  STATION  ROLE     KEY FINGERPRINT              KEYS KEPT  LAST ACCESS         
-  ──────╔═ Host ═══════════════════════════════════════════════════ × ═╗─────── 
-> office║ Paired with 203.0.113.7, port 22                             ║9:30:00 
-  lab   ║                                                              ║        
-        ║ The other host knows this one as the control station office, ║        
-        ║ role read.                                                   ║        
-        ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║        
-        ║ This host keeps no backup keys of the other host.            ║        
-        ║ The token does not work any more.                            ║        
-        ║                                                              ║        
-        ║                                                    > close < ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Control stations              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │  STATION  ROLE     KEY FINGERPRINT        KEYS KEPT  LAST ACCESS         
+  ▣  │  ─────────────────────────────────────────────────────────────────────── 
+  ◈  │> office   read     SHA256:AbCdEf0123456…  no         2026-10-28 09:30:00 
+  ◷  │  ╔═ Host ═══════════════════════════════════════════════════ × ═╗        
+  ▦  │  ║ Paired with 203.0.113.7, port 22                             ║        
+  ◌  │  ║                                                              ║        
+  ▤  │  ║ The other host knows this one as the control station office, ║        
+  ⚙  │  ║ role read.                                                   ║        
+     │  ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║        
+     │  ║ This host keeps no backup keys of the other host.            ║        
+     │  ║ The token does not work any more.                            ║        
+     │  ║                                                              ║        
+     │  ║                                                    > close < ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

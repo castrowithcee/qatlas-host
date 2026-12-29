@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Delete user                                                                                                           
-                                                                                                                        
-Locking is the usual way when someone leaves. Keeping the home keeps the delete undoable.                               
-                                                                                                                        
-       ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Home ║ keep the home and its files                                                                                ▾ ║ 
-       ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-       Deleting the home cannot be undone.                                                                              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▾ ◎ Host                │  Delete user                                                                                
+       [Users]            │                                                                                             
+        Groups            │Locking is the usual way when someone leaves. Keeping the home keeps the delete undoable.    
+        Folders           │                                                                                             
+        Proposals         │       ╔═══════════════════════════════════════════════════════════════════════════════════╗ 
+        Changes           │> Home ║ keep the home and its files                                                     ▾ ║ 
+        Log               │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
+        Updates           │       Deleting the home cannot be undone.                                                   
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

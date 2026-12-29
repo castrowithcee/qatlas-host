@@ -18,7 +18,7 @@ func windowPageModel(t *testing.T, keys ...string) *Model {
 
 func TestWindowPageHasNoFormAndPointsToTheSchedule(t *testing.T) {
 	m := windowPageModel(t, toWindow...)
-	contains(t, m, "Maintenance window", "03:00", "Change it on the Schedule page")
+	contains(t, m, "03:00", "Change it on the Schedule page")
 	if m.set.page != pageWindow || m.set.form != nil {
 		t.Fatalf("page %q, form %+v", m.set.page, m.set.form)
 	}
@@ -44,16 +44,16 @@ func TestTheActionsOfTheWindowPageAct(t *testing.T) {
 func TestSchedulePageShowsTheFormWithTheFocusOutside(t *testing.T) {
 	m := windowPageModel(t, toSchedule[:1]...)
 	contains(t, m, "Anchor", "Gap", "Days", "Duration", "Time zone", "01:00")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.formFocused() {
-		t.Fatal("the form takes keys before down or a click")
+		t.Fatal("the form takes keys before tab or a click")
 	}
 	// Letters are shortcuts, not input, until the form has the focus.
 	send(m, "x")
 	if m.set.form.form.Changed() {
 		t.Fatal("a key outside the form changed it")
 	}
-	send(m, "down")
+	send(m, "tab")
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "x")
 	if !m.set.form.form.Changed() {
@@ -72,7 +72,7 @@ func TestLeavingTheScheduleFormWithChangesAsks(t *testing.T) {
 	send(m, "x", "esc")
 	contains(t, m, "Discard")
 	send(m, "y")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.set.form.form.Changed() {
 		t.Fatal("the discarded changes stayed")
 	}

@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- cancel • yes, do it                     actions • help 
-  ⚠ Take over the repository /srv/repo-example as a     
-    local stack folder?                                 
-                                                        
-  Yes makes the changes listed below.                   
-                                                        
-    folder: /srv/repo-example                           
-    case: local (a repository without a remote,         
-    deployed as it is)                                  
-    owner: qhost, group: qhost, mode: 0755              
-    the service can write it: yes                       
-    permissions are set: no                             
-                                                        
-  Changes after yes                                     
-    The repository is taken over as a local stack       
-    folder.                                             
-    No permission changes: the service can write        
-    already.                                            
-    The folder is added to the systemd drop-in of the   
-    service, which restarts once.                       
-                                                        
-    $ sudo qhost source add --expect-effect             
-      sha256:example-effect-for-tests-only-000000000000 
-      0000000000000000 --yes --output json --           
-      /srv/repo-example                                 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ cancel • yes, do it               actions • help 
+  ◎  │  ⚠ Take over the repository /srv/repo-example as 
+  ▣  │    a local stack folder?                         
+  ◈  │                                                  
+  ◷  │  Yes makes the changes listed below.             
+  ▦  │                                                  
+  ◌  │    folder: /srv/repo-example                     
+ [▤] │    case: local (a repository without a remote,   
+  ⚙  │    deployed as it is)                            
+     │    owner: qhost, group: qhost, mode: 0755        
+     │    the service can write it: yes                 
+     │    permissions are set: no                       
+     │                                                  
+     │  Changes after yes                               
+     │    The repository is taken over as a local stack 
+     │    folder.                                       
+     │    No permission changes: the service can write  
+     │    already.                                      
+     │    The folder is added to the systemd drop-in of 
+     │    the service, which restarts once.             
+     │                                                  
+     │    $ sudo qhost source add --expect-effect       
+     │      sha256:example-effect-for-tests-only-000000 
+     │      0000000000000000000000 --yes --output json  
+     │      -- /srv/repo-example                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

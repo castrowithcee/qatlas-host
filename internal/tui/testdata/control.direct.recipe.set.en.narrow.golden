@@ -1,44 +1,44 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
- discard                                 actions • help 
-  Settings of a recipe                                  
-                                                        
-This station does not know what is set for caddy on the 
-host now. The fields show the defaults, and what you    
-save replaces every setting there. It runs directly,    
-because the host permits it.                            
-                                                        
-                     ╔════════════════════════════════╗ 
-> E-mail for Let's   ║ _                              ║ 
-  Encrypt            ║                                ║ 
-                     ╚════════════════════════════════╝ 
-                     Let's Encrypt writes to this       
-                     address when a certificate is      
-                     about to expire and was not        
-                     renewed. It is not a secret and    
-                     stands in the Caddyfile of the     
-                     stack. Leave it empty to register  
-                     without an address.                
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                  [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ discard                           actions • help 
+  ◎  │  Settings of a recipe                            
+  ▣  │                                                  
+  ◈  │This station does not know what is set for caddy  
+  ◷  │on the host now. The fields show the defaults,    
+  ▦  │and what you save replaces every setting there.   
+  ◌  │It runs directly, because the host permits it.    
+  ▤  │                                                  
+ [⌖] │                   ╔════════════════════════════╗ 
+  ⚙  │> E-mail for Let's ║ _                          ║ 
+     │  Encrypt          ║                            ║ 
+     │                   ╚════════════════════════════╝ 
+     │                   Let's Encrypt writes to this   
+     │                   address when a certificate is  
+     │                   about to expire and was not    
+     │                   renewed. It is not a secret    
+     │                   and stands in the Caddyfile of 
+     │                   the stack. Leave it empty to   
+     │                   register without an address.   
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                            [ discard ]  [ save ] 

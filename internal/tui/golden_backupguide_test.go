@@ -37,7 +37,7 @@ func TestGoldenBackupGuide(t *testing.T) {
 	})
 	goldenGuide(t, "backups.whole.start", func(t *testing.T, m *Model) {
 		personHost(m)
-		send(m, "tab:backups/whole", "down")
+		send(m, "tab:backups/whole", "tab")
 	})
 }
 

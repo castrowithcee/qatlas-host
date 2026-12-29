@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +2›   
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  Diese Instanz sendet über ihre eigenen Kanäle unten,  
-  nicht über die des Hosts.                             
-  NAME      TYP      EREIGNISSE          ZIEL           
-  ╔═ Benachrichtigungen ═════════════════════════ × ═╗─ 
-  ║ ⚠ Den Kanal ops-mail entfernen?                  ║  
-> ║                                                  ║… 
+◆ Qatlas Host  v1.2.3   Benachrichtigungen   ⠋ 1 laufend
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Diese Instanz sendet über ihre eigenen Kanäle   
+  ▣  │  unten, nicht über die des Hosts.                
+  ◈  │  NAME      TYP      ZIEL                         
+  ◷  │  ─────────────────────────────────────────────── 
+  ▦  │  ops-hook  webhook  -                            
+  ╔═ Benachrichtigungen ═════════════════════════ × ═╗… 
+ [║ ⚠ Den Kanal ops-mail entfernen?                  ║  
+  ║                                                  ║  
   ║ Der Kanal und seine gespeicherten Geheimnisse    ║  
   ║ werden gelöscht.                                 ║  
   ║                                                  ║  
   ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

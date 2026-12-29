@@ -1,22 +1,22 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-  ▸Übersicht Update-Regeln Backup Compose Prüfung       
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  Geheimnis setzen                                      
-                                                        
-       ╭──────────────────────────────────────────────╮ 
-  Name │ SERVICE_TOKEN                                │ 
-       ╰──────────────────────────────────────────────╯ 
-       ╔══════════════════════════════════════════════╗ 
-> Wert ║ ••••••••••••••••••••••••_                    ║ 
-       ╚══════════════════════════════════════════════╝ 
-       verborgen, 4 bis 8192 Zeichen                    
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Geheimnis setzen                                
+  ▣  │                                                  
+  ◈  │       ╭────────────────────────────────────────╮ 
+  ◷  │  Name │ SERVICE_TOKEN                          │ 
+  ▦  │       ╰────────────────────────────────────────╯ 
+  ◌  │       ╔════════════════════════════════════════╗ 
+ [▤] │> Wert ║ ••••••••••••••••••••••••_              ║ 
+  ⚙  │       ╚════════════════════════════════════════╝ 
+     │       verborgen, 4 bis 8192 Zeichen              
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
   ╔═ Änderungen verwerfen ═══════════════════════ × ═╗  
   ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║  
   ║                                                  ║  
@@ -25,23 +25,23 @@
   ║                                                  ║  
   ║                 > abbrechen <  [!ja, ausführen ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │● noch nicht gespeichert                          
+  »  │                      [ Verwerfen ]  [ speichern ]

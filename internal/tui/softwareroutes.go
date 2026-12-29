@@ -24,7 +24,7 @@ import (
 // and in the same list the routes from Traefik labels that stacks and containers carry already, each with its state.
 // qhost never changes labels. n adds a route to a service of a stack and d removes the marked one, both through the question of a root action as every change does.
 
-// softwarePage is a sub-tab of the area: its tab ID. The recipes keep the ID the area has always had.
+// softwarePage is a page of the area: its tab ID. The recipes keep the ID the area has always had.
 type softwarePage string
 
 const (
@@ -39,7 +39,7 @@ func softwareTabs() []kittui.Tab {
 	return []kittui.Tab{{ID: kittui.TabID(swRecipes), Title: textPageRecipes}, {ID: kittui.TabID(swRoutes), Title: textPageRoutes}}
 }
 
-// screenTab is the sub-tab of a screen that is an area of its own: the area, or the page of Software.
+// screenTab is the page of a screen that is an area of its own: the area, or the page of Software.
 func (m *Model) screenTab() kittui.TabID {
 	if m.area == areaSoftware && m.sw.page == swRoutes {
 		return kittui.TabID(swRoutes)
@@ -186,10 +186,10 @@ func (m *Model) readRoutes() tea.Cmd {
 	}
 }
 
-// selectSoftwareTab shows the page of a sub-tab and reads what it shows.
+// selectSoftwareTab shows the page of an entry of the sidebar and reads what it shows.
 func (m *Model) selectSoftwareTab(tab kittui.TabID) tea.Cmd {
 	m.sw.page = softwarePageOf(tab)
-	m.setZone(kittui.ZoneSubtabs)
+	m.setZone(kittui.ZoneSidebar)
 	return m.readOwnArea()
 }
 
@@ -214,7 +214,7 @@ func (m *Model) routesKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, boo
 	p := &m.sw.rt
 	if !p.read || p.list == nil {
 		if id == actBack || id == actUp {
-			m.setZone(m.above())
+			m.leaveContent()
 			return nil, true
 		}
 		return nil, false
@@ -224,7 +224,7 @@ func (m *Model) routesKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, boo
 		return m.addRouteInstead(), true
 	}
 	if !handled && (id == actUp || id == actBack) {
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	return nil, handled

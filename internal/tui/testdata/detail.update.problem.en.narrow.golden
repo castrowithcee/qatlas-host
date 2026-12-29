@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   ▸Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- discard                                                         actions • help 
-  Update rules of a stack                                                       
-                                                                                
-  Rules of the stack demo-stack. Backup, check and compose files stay as they   
-  are.                                                                          
-                                                                                
-                          ╔═══════════════════════════════════════════════════╗▕
-●> Observation (minutes)  ║ 9999_                                     was: 15 ║▕
-                          ╚═══════════════════════════════════════════════════╝▐
-                          after an update a failure within this time rolls it  ▐
-                          back. Cover migrations after major updates, as a     ▐
-                          healthcheck that is green during the migration misses▕
-                          their errors (see check.http). 0 is off, at most 1440▕
-                          [!] The observation time is a whole number of minutes▕
-                          from 0 to 1440. Correct the field.                   ▕
-                                                                               ▕
-                                                                               ▕
-                                                                                
-● 1 unsaved change                                         [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ discard                                                   actions • help 
+  ◎  │  Update rules of a stack                                                 
+  ▣  │                                                                          
+  ◈  │  Rules of the stack demo-stack. Backup, check and compose files stay as  
+  ◷  │  they are.                                                               
+  ▦  │                                                                          
+  ◌  │                          ╔═════════════════════════════════════════════╗▕
+ [▤] │●> Observation (minutes)  ║ 9999_                               was: 15 ║▕
+  ⚙  │                          ╚═════════════════════════════════════════════╝▕
+     │                          after an update a failure within this time     ▐
+     │                          rolls it back. Cover migrations after major    ▐
+     │                          updates, as a healthcheck that is green during ▐
+     │                          the migration misses their errors (see         ▐
+     │                          check.http). 0 is off, at most 1440            ▐
+     │                          [!] The observation time is a whole number of  ▕
+     │                          minutes from 0 to 1440. Correct the field.     ▕
+     │                          ╭─────────────────────────────────────────────╮▕
+     │   Run time limit         │ 30m                                         │▕
+     │                          ╰─────────────────────────────────────────────╯▕
+     │                                                                         ▕
+     │                                                                          
+  »  │● 1 unsaved change                                   [ discard ]  [ save ]

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- mark known • check system files • automatic reaction • search • menu • reload • quit • back             actions • help 
-  TIME              WHAT HAPPENED           USER   FROM OR DETAIL            KNOWN PLACE                                
-  ──────────────────────────────────────────────────────────────────────────────────────                                
-> 2026-10-30 09:45  changed system files           /etc (2 files)                                                       
-                      file                         /etc/hosts                                                           
-                      file                         /etc/demo.conf                                                       
-  2026-10-29 02:00  new system files               /usr/local/bin (7 files)                                             
-                      file                         /usr/local/bin/demo-tool                                             
-                                                   and 6 more files                                                     
-  2026-10-30 09:05  many failed logins             203.0.113.9 12 attempts   no                                         
-  2026-10-30 08:40  login from a new place  ben    198.51.100.7              no                                         
-  2026-10-29 17:02  new open port                  tcp/8443                                                             
-  2026-10-28 07:30  login from a new place  alice  192.0.2.44                yes                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  Automatic reaction: off.                                                                                              
-                                                                                                                        
-  changed system files: /etc (2 files)                                                                                  
-                                                                                                                        
-  Last check of the system files: 2026-10-30 03:40, complete, 4321 files compared, 12 changes explained.                
-                                                                                                                        
-  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and cron jobs every few minutes   
-  and compares the program files once a day.                                                                            
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ mark known • check system files • automatic reaction • search • back         actions • help 
+  ▸ ◎ Host                │  TIME              WHAT HAPPENED           USER   FROM OR DETAIL            KNOWN PLACE     
+  ▾ ▣ Security            │  ──────────────────────────────────────────────────────────────────────────────────────     
+        Assessment        │> 2026-10-30 09:45  changed system files           /etc (2 files)                            
+        SSH               │                      file                         /etc/hosts                                
+        Firewall          │                      file                         /etc/demo.conf                            
+          Rules and ports │  2026-10-29 02:00  new system files               /usr/local/bin (7 files)                  
+          Blocked addres… │                      file                         /usr/local/bin/demo-tool                  
+       [Unusual activity] │                                                   and 6 more files                          
+        First setup       │  2026-10-30 09:05  many failed logins             203.0.113.9 12 attempts   no              
+  ▸ ◈ Backups             │  2026-10-30 08:40  login from a new place  ben    198.51.100.7              no              
+  ▸ ◷ Monitoring          │  2026-10-29 17:02  new open port                  tcp/8443                                  
+  ▸ ▦ Software            │  2026-10-28 07:30  login from a new place  alice  192.0.2.44                yes             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │  Automatic reaction: off.                                                                   
+                          │                                                                                             
+                          │  changed system files: /etc (2 files)                                                       
+                          │                                                                                             
+                          │  Last check of the system files: 2026-10-30 03:40, complete, 4321 files compared, 12 changes
+                          │  explained.                                                                                 
+                          │                                                                                             
+                          │  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports, services and    
+  « Collapse              │  cron jobs every few minutes and compares the program files once a day.                     

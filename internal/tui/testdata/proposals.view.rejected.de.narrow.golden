@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
-────────────────────────────────────────────────────────────────────────────────
- Menü • Neu laden • Beenden • Zurück                           Aktionen • Hilfe 
-  Stack-Ordner                                                           p-0002 
-                                                                                
-  von          ben (1002)                                                       
-  eingereicht  10-28 08:00                                                      
-  läuft ab     11-11 08:00                                                      
-  Zustand      abgelehnt                                                        
-    Grund: the folder holds another project                                     
-                                                                                
-  Vorgeschlagen                                                                 
-    Pfad: /srv/repo-example                                                     
-    Adresse: keine vorgeschlagen                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge             ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Menü • Neu laden • Beenden • Zurück                     Aktionen • Hilfe 
+  ◎  │  Stack-Ordner                                                     p-0002 
+  ▣  │                                                                          
+  ◈  │  von          ben (1002)                                                 
+  ◷  │  eingereicht  10-28 08:00                                                
+  ▦  │  läuft ab     11-11 08:00                                                
+  ◌  │  Zustand      abgelehnt                                                  
+ [▤] │    Grund: the folder holds another project                               
+  ⚙  │                                                                          
+     │  Vorgeschlagen                                                           
+     │    Pfad: /srv/repo-example                                               
+     │    Adresse: keine vorgeschlagen                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

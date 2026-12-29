@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   ▸Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Update rules of a stack                                                                                               
-                                                                                                                        
-  Rules of the stack demo-stack. Backup, check and compose files stay as they are.                                      
-                                                                                                                        
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Mode                   │ automatic                                                                               ▾ │▐
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          ╔═══════════════════════════════════════════════════════════════════════════════════════════╗▐
-●> Ceiling                ║ major                                                                       ▾  was: patch ║▐
-                          ╚═╔═ Update rules of a stack ════════════════════════════════ × ═╗══════════════════════════╝▐
-                          th║ ⚠ Save the update rules of the stack demo-stack?             ║ollows the newest version, ▐
-                          al║                                                              ║iew)                       ▐
-                          ╭─║ A commit with the new rules is created in the stack          ║──────────────────────────╮▐
-   Major jump             │ ║ repository and pushed to its remote. The rules act on the    ║                        ▾ │▐
-                          ╰─║ next update.                                                 ║──────────────────────────╯▐
-                          ╭─║ ! update.ceiling: "patch" -> "major"                         ║──────────────────────────╮▐
-   Observation (minutes)  │ ║                                                              ║                          │▐
-                          ╰─║                                   > cancel <  [!yes, do it ] ║──────────────────────────╯▐
-                          ╭─╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
-   Run time limit         │ 30m                                                                                       │▐
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Trigger                │ Maintenance window                                                                      ▾ │▐
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯▐
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Interval (seconds)     │ 60                                                                                        │▕
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯▕
-                          ╭───────────────────────────────────────────────────────────────────────────────────────────╮▕
-   Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                                                │▕
-                          ╰───────────────────────────────────────────────────────────────────────────────────────────╯▕
-                                                                                                                       ▕
-                                                                                                                       ▕
-                                                                                                                        
-● 1 unsaved change                                                                                 [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Update rules of a stack                                                                    
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Rules of the stack demo-stack. Backup, check and compose files stay as they are.           
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                          ╭────────────────────────────────────────────────────────────────╮▐
+  ▸ ◌ Network             │   Mode                   │ automatic                                                    ▾ │▐
+  ▾ ▤ Deployment          │                          ╰────────────────────────────────────────────────────────────────╯▐
+        Stacks            │                          ╔════════════════════════════════════════════════════════════════╗▐
+          Overview        │●> Ceiling                ║ major                                            ▾  was: patch ║▐
+         [Update rules]   │                          ╚════════════════════════════════════════════════════════════════╝▐
+          Backup          │                          the largest version step taken by itself. The value major always  ▐
+          Compose         │                          follows the newest version, also across majors (a single jump:    ▐
+          Check           │ ╔═ Update rules of a stack ════════════════════════════════ × ═╗                           ▐
+        Changes           │ ║ ⚠ Save the update rules of the stack demo-stack?             ║──────────────────────────╮▐
+        Runs              │ ║                                                              ║                        ▾ │▐
+        Containers        │ ║ A commit with the new rules is created in the stack          ║──────────────────────────╯▐
+        Proposals         │ ║ repository and pushed to its remote. The rules act on the    ║──────────────────────────╮▐
+        Credentials       │ ║ next update.                                                 ║                          │▐
+        Maintenance wind… │ ║ ! update.ceiling: "patch" -> "major"                         ║──────────────────────────╯▐
+        Notifications     │ ║                                                              ║──────────────────────────╮▐
+        Webhooks          │ ║                                   > cancel <  [!yes, do it ] ║                          │▐
+        Backups           │ ╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▐
+        Limits            │                          ╭────────────────────────────────────────────────────────────────╮▐
+  ▸ ⚙ Settings            │   Trigger                │ Maintenance window                                           ▾ │▐
+                          │                          ╰────────────────────────────────────────────────────────────────╯▐
+                          │                          ╭────────────────────────────────────────────────────────────────╮▐
+                          │   Interval (seconds)     │ 60                                                             │▐
+                          │                          ╰────────────────────────────────────────────────────────────────╯▐
+                          │                          ╭────────────────────────────────────────────────────────────────╮▐
+                          │   Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                     │▐
+                          │                          ╰────────────────────────────────────────────────────────────────╯▕
+                          │                          ╭────────────────────────────────────────────────────────────────╮▕
+                          │   Changelog repositories │ APP_VERSION → example/app                                      │▕
+                          │                          ╰────────────────────────────────────────────────────────────────╯▕
+                          │                                                                                            ▕
+                          │                                                                                             
+  « Collapse              │● 1 unsaved change                                                      [ discard ]  [ save ]

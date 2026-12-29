@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- markierte starten lassen • alle starten lassen • Grenze anheben • markieren • Suchen • so lassen      Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                                                     │
-│     300 neue Stacks sind seit Fr 2026-10-30 14:00 angehalten, keiner davon läuft. Über der Grenze: 10 neue Stacks    │
-│     auf einmal.                                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Angehaltene neue Stacks in /srv/stacks-example                                                                        
-  Lass sie einmalig starten, hebe die Grenze an oder lass sie, wie sie sind. Die übrigen Stacks laufen weiter wie       
-  bisher.                                                                                                               
-                                                                                                                        
-      STACK    ORDNER        NACH DEM ZULASSEN                                                                          
-      ──────────────────────────────────────────────────────────────────────                                            
-  [-] alle (300)                                                                                                       ▐
-  [ ] new-001  apps/new-001  kann nicht starten: nicht lesbar                                                          ▕
-  [ ] new-002  apps/new-002  kann nicht starten: nicht committete Änderungen                                           ▕
-> [x] new-003  apps/new-003  kann nicht starten: Name schon vergeben                                                   ▕
-  [ ] new-004  apps/new-004  startet                                                                                   ▕
-  [ ] new-005  apps/new-005  startet                                                                                   ▕
-  [ ] new-006  apps/new-006  startet                                                                                   ▕
-  [ ] new-007  apps/new-007  startet                                                                                   ▕
-  [ ] new-008  apps/new-008  startet                                                                                   ▕
-  [ ] new-009  apps/new-009  startet                                                                                   ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ markierte starten lassen • alle starten lassen • so lassen                 Aktionen • Hilfe 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││   ▾ ⚠ Neue Stacks warten auf deine Entscheidung.                                          │
+  ▸ ◈ Backups             ││     300 neue Stacks sind seit Fr 2026-10-30 14:00 angehalten, keiner davon läuft. Über    │
+  ▸ ◷ Überwachung         ││     der Grenze: 10 neue Stacks auf einmal.                                                │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Netzwerk            │  Angehaltene neue Stacks in /srv/stacks-example                                             
+  ▾ ▤ Deployment          │  Lass sie einmalig starten, hebe die Grenze an oder lass sie, wie sie sind. Die übrigen     
+       [Stacks]           │  Stacks laufen weiter wie bisher.                                                           
+        Änderungen        │                                                                                             
+        Läufe             │      STACK    ORDNER        NACH DEM ZULASSEN                                               
+        Container         │      ──────────────────────────────────────────────────────────────────────                 
+        Vorschläge        │  [-] alle (300)                                                                            ▐
+        Zugangsdaten      │  [ ] new-001  apps/new-001  kann nicht starten: nicht lesbar                               ▕
+        Wartungsfenster   │  [ ] new-002  apps/new-002  kann nicht starten: nicht committete Änderungen                ▕
+        Benachrichtigung… │> [x] new-003  apps/new-003  kann nicht starten: Name schon vergeben                        ▕
+        Webhooks          │  [ ] new-004  apps/new-004  startet                                                        ▕
+        Backups           │  [ ] new-005  apps/new-005  startet                                                        ▕
+        Limits            │  [ ] new-006  apps/new-006  startet                                                        ▕
+  ▸ ⚙ Einstellungen       │  [ ] new-007  apps/new-007  startet                                                        ▕
+                          │  [ ] new-008  apps/new-008  startet                                                        ▕
+                          │  [ ] new-009  apps/new-009  startet                                                        ▕
+                          │  [ ] new-010  apps/new-010  startet                                                        ▕
+  « Einklappen            │  [ ] new-011  apps/new-011  startet                                                        ▕

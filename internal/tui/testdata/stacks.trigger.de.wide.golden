@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- deploy • update • pause • Registries prüfen • Alle prüfen • Details • Suchen • markieren              Aktionen • Hilfe 
-          STACK            VERSION      VERFÜGBAR      MODUS                      ZUSTAND   BEFUNDE                     
-          ─────────────────────────────────────────────────────────────────────────────────────────────                 
-  ▾ [ ] ■ /srv/stacks (0)  Klon                                                             -                           
-  ▾ [ ] ■ ohne Gruppe (6)                                                                                               
->     [ ] demo-stack       1.4.2        1.5.0          auto · minor               deployt   1 Warnung                   
-      [ ] mail-relay       3.1          aktuell        man · major, Webhook       offen     keine                       
-      [ ] old-tool         -            ungeprüft      -                          entfernt  keine                       
-      [ ] photo-album      2.0.1        Fehler         auto · major               Rollback  1 Fehler                    
-      [ ] web-shop         5.2.0, 16.4  6.0.0 (neuer)  automatisch, Abfrage 120s  läuft     keine                       
-      [ ] wiki             1.41.0       ungeprüft      keiner                     gepinnt   2 Warnungen                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
+  ▸ ◎ Host                │          STACK            VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                     
+  ▸ ▣ Sicherheit          │          ──────────────────────────────────────────────────────────────────                 
+  ▸ ◈ Backups             │  ▾ [ ] ■ /srv/stacks (0)  Klon                                  -                           
+  ▸ ◷ Überwachung         │  ▾ [ ] ■ ohne Gruppe (6)                                                                    
+  ▸ ▦ Software            │>     [ ] demo-stack       1.4.2        1.5.0          deployt   1 Warnung                   
+  ▸ ◌ Netzwerk            │      [ ] mail-relay       3.1          aktuell        offen     keine                       
+  ▾ ▤ Deployment          │      [ ] old-tool         -            ungeprüft      entfernt  keine                       
+       [Stacks]           │      [ ] photo-album      2.0.1        Fehler         Rollback  1 Fehler                    
+        Änderungen        │      [ ] web-shop         5.2.0, 16.4  6.0.0 (neuer)  läuft     keine                       
+        Läufe             │      [ ] wiki             1.41.0       ungeprüft      gepinnt   2 Warnungen                 
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

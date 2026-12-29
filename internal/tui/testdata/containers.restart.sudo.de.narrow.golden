@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-      NA╔═ restart ════════════════════════════════════════════════ × ═╗USTARTS 
-      ──║ ⚠ Container example-cache (einzelner Container) neu starten  ║─────── 
-  ▾ ■ ei║   (restart)?                                                 ║        
-      de║                                                              ║        
-      de║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
-  ▾ ■ ei║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
->     ex║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
-  ▾ ■ fr║ nicht erreichbar.                                            ║        
-      le║ Zustand: ok (running)                                        ║        
-      le║ $ sudo qhost container restart --yes --output json --        ║        
-  ▾ ■ fr║   feedfacecafe                                               ║ (1)    
-      wi║                                                              ║        
-        ║                              > abbrechen <  [ ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ╔═ restart ════════════════════════════════════════════════ × ═╗        
+  ◷  │  ║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
+  ▦  │  ║   (restart)?                                                 ║        
+  ◌  │  ║                                                              ║        
+ [▤] │> ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
+  ⚙  │  ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
+     │  ║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
+     │  ║ nicht erreichbar.                                            ║        
+     │  ║ Zustand: ok (running)                                        ║rdner]… 
+     │  ║ $ sudo qhost container restart --yes --output json --        ║        
+     │  ║   feedfacecafe                                               ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      NAME               STATE       IMAGE                     UPTIME  RESTARTS 
-      ───────────────────────────────────────────────────────────────────────── 
-  ▾ ■ fo╔═ restart ════════════════════════════════════════════════ × ═╗        
-      le║ ⚠ Restart container example-cache (single container)?        ║        
-      le║                                                              ║        
-  ▾ ■ fo║ Stops the container as stop does, starts it again and waits  ║        
-      wi║ up to a minute until it runs and, if it has a health check,  ║4       
-  ▾ ■ ow║ is healthy. Whatever it serves is unavailable meanwhile.     ║        
-      de║ State: ok (running)                                          ║        
-      de║                                                              ║        
-  ▾ ■ si║                                   > cancel <  [ yes, do it ] ║        
->     ex╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Containers              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │      NAME               STATE       IMAGE               UPTIME  RESTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ▾ ■ foreign project legacy-blog (2)                                     
+  ◷  │      legacy-blog-db-1   stopped     example.invalid/d…  -       0        
+  ▦  │  ╔═ restart ════════════════════════════════════════════════ × ═╗        
+  ◌  │  ║ ⚠ Restart container example-cache (single container)?        ║r] (1)  
+ [▤] │  ║                                                              ║4       
+  ⚙  │  ║ Stops the container as stop does, starts it again and waits  ║        
+     │  ║ up to a minute until it runs and, if it has a health check,  ║        
+     │  ║ is healthy. Whatever it serves is unavailable meanwhile.     ║        
+     │  ║ State: ok (running)                                          ║        
+     │> ║                                                              ║        
+     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

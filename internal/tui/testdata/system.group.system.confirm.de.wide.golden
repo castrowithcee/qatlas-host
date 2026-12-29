@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      NAME         GID    MITGLIEDER                                                                                    
-      ──────────────────────────────                                                                                    
-  ▾ ■ Gruppen (5)                                                                                                       
-      ada          1000   ada                                                                                           
-      ben          1001   ben                                                                                           
-      cleo         1002   cleo                                                                                          
-      media        1003   cleo                                                                                          
-      backup-ops   1004                                                                                                 
-  ▾ ■ Systemgruppen (8)                                                                                                 
-      root         0      ro╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-      daemon       1      da║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
-      adm          4        ║                                                              ║                            
-      sudo         27     ad║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
-      users        100      ║ praktisch root. Pakete oder Dienste können von einer         ║                            
-      qhost        998    ad║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
->     docker       999    ad║ im Journal und lässt sich rückgängig machen.                 ║                            
-      nogroup      65534  no║ $ gpasswd -a ben docker                                      ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │      NAME         GID    MITGLIEDER                                                         
+        Benutzer          │      ──────────────────────────────                                                         
+       [Gruppen]          │  ▾ ■ Gruppen (5)                                                                            
+        Ordner            │      ada          1000   ada                                                                
+        Vorschläge        │      ben          1001   ben                                                                
+        Änderungen        │      cleo         1002   cleo                                                               
+        Protokoll         │      media        1003   cleo                                                               
+        Updates           │      backup-ops   1004                                                                      
+        Leitstellen       │  ▾ ■ Systemgruppen (8)                                                                      
+        Dienste           │      root         0      root                                                               
+  ▸ ▣ Sicherheit          │      daemon       1      daemon                                                             
+  ▸ ◈ Backups             │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Überwachung         │ ║ ⚠ ben zur Gruppe docker hinzufügen.                          ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Netzwerk            │ ║ Mitglieder der Gruppe docker nutzen Docker, und das ist      ║                            
+  ▸ ▤ Deployment          │>║ praktisch root. Pakete oder Dienste können von einer         ║                            
+  ▸ ⚙ Einstellungen       │ ║ Systemgruppe dieser Änderung abhängen. Läuft mit sudo, steht ║                            
+                          │ ║ im Journal und lässt sich rückgängig machen.                 ║                            
+                          │ ║ $ gpasswd -a ben docker                                      ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

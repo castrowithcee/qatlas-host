@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- erneut versuchen • auslassen • nächster Schritt • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
-  Schritt 6 von 18: Software-Rezepte und Docker                                                                         
-  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit ihren alten Einstellungen.               
-                                                                                                                        
-  Der Schritt ist gescheitert: the package lists did not load                                                           
-  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ erneut versuchen • auslassen • nächster Schritt • Menü • Zurück            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schritt 6 von 18: Software-Rezepte und Docker                                              
+  ▸ ▣ Sicherheit          │  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte, mit ihren alten   
+  ▾ ◈ Backups             │  Einstellungen.                                                                             
+        Ziele             │                                                                                             
+        Regelmäßiges Bac… │  Der Schritt ist gescheitert: the package lists did not load                                
+       [Host wiederhers…] │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

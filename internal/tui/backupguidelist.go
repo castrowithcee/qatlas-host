@@ -163,7 +163,7 @@ func (m *Model) guideKey(id kittui.ActionID) (tea.Cmd, bool) {
 	case id == actBack && g.open != "":
 		return m.openGuideStep(""), true
 	case id == actUp || id == actBack:
-		m.setZone(m.above())
+		m.leaveContent()
 		return nil, true
 	}
 	return m.tabKey(id)

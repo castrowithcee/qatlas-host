@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
-   ▸Rules and ports   Blocked addresses                                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Close a port                                                                                                          
-                                                                                                                        
-This deletes the ufw rule that lets everyone reach the port. The port of the SSH server is never closed.                
-                                                                                                                        
-                ╔═════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Port to close ║ 8443/tcp: web server of the demo shop                                                             ▾ ║ 
-                ╚═════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                Ports that the firewall lets through, with their reason.                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  Close a port                                                                               
+  ▾ ▣ Security            │                                                                                             
+        Assessment        │This deletes the ufw rule that lets everyone reach the port. The port of the SSH server is   
+        SSH               │never closed.                                                                                
+        Firewall          │                                                                                             
+         [Rules and por…] │                ╔══════════════════════════════════════════════════════════════════════════╗ 
+          Blocked addres… │> Port to close ║ 8443/tcp: web server of the demo shop                                  ▾ ║ 
+        Unusual activity  │                ╚══════════════════════════════════════════════════════════════════════════╝ 
+        First setup       │                Ports that the firewall lets through, with their reason.                     
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

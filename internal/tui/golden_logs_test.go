@@ -18,7 +18,7 @@ func logsGoldenSteps(keys ...string) func(t *testing.T, m *Model) {
 			return sum
 		}}
 		m.root = fake.hook()
-		send(m, "tab:monitoring/logs", "down")
+		send(m, "tab:monitoring/logs", "tab")
 		send(m, keys...)
 	}
 }

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  demo-stack                                                                                                           ▐
-                                                                                                                       ▐
-  Modus    automatisch                                                                                                 ▐
-  Zustand  deployt                                                                                                     ▐
-  Befunde  1 Warnung                                                                                                   ▐
-                                                                                                                       ▐
-╭─ Image-Versionen ───────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  example/app                                                                                            │▐
-│   1.4.2 -> 1.5.0  Update verfügbar                                                                                  │▐
-╰───────────────────────────╔═ Einstellungen eines Stacks entfernen ═══════════════════ × ═╗──────────────────────────╯▐
-╭─ Container ───────────────║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║──────────────────────────╮▐
-│ Keine Container dieses Sta║                                                              ║                          │▐
-╰───────────────────────────║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║──────────────────────────╯▐
-╭─ Changelog ───────────────║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║──────────────────────────╮▐
-│ APP_VERSION  1.4.2 -> 1.5.║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║                          │▐
-│   Quelle example/app      ║ und nie aktualisiert.                                        ║                          │▐
-│   ▾ 1.5.0  Spring release ║                                                              ║                          │▐
-│     Adds a dark theme.    ║                             > abbrechen <  [!ja, ausführen ] ║                          │▐
-│                           ╚══════════════════════════════════════════════════════════════╝                          │▕
-│     - faster start                                                                                                  │▕
-│     - fixes the upload limit                                                                                        │▕
-│   ▸ 1.4.3  2026-10-20                                                                                               │▕
-│   mehr unter https://example.invalid/app/releases                                                                   │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Geheimnisse ───────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ API_SIGNING_KEY                                                                                                     │▕
-│ DB_PASSWORD                                                                                                         │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Webhooks ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.                                    │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Freigaben ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                         │▕
-│ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                                                   │▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  demo-stack                                                                                ▐
+  ▸ ▣ Sicherheit          │                                                                                            ▐
+  ▸ ◈ Backups             │  Modus    automatisch                                                                      ▐
+  ▸ ◷ Überwachung         │  Zustand  deployt                                                                          ▐
+  ▸ ▦ Software            │  Befunde  1 Warnung                                                                        ▐
+  ▸ ◌ Netzwerk            │                                                                                            ▐
+  ▾ ▤ Deployment          │╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────╮▐
+        Stacks            ││ APP_VERSION  example/app                                                                 │▐
+         [Übersicht]      ││   1.4.2 -> 1.5.0  Update verfügbar                                                       │▐
+          Update-Regeln   │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Backup          │╭─ Container ──────────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ Keine Container dieses Stacks. Sein Deploy legt sie an.                                  │▐
+          Prüfung         │╰╔═ Einstellungen eines Stacks entfernen ═══════════════════ × ═╗──────────────────────────╯▐
+        Änderungen        │╭║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║──────────────────────────╮▐
+        Läufe             ││║                                                              ║                          │▐
+        Container         ││║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║                          │▐
+        Vorschläge        ││║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║                          │▐
+        Zugangsdaten      ││║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║                          │▐
+        Wartungsfenster   ││║ und nie aktualisiert.                                        ║                          │▐
+        Benachrichtigung… ││║                                                              ║                          │▐
+        Webhooks          ││║                             > abbrechen <  [!ja, ausführen ] ║                          │▕
+        Backups           ││╚══════════════════════════════════════════════════════════════╝                          │▕
+        Limits            ││   mehr unter https://example.invalid/app/releases                                        │▕
+  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ API_SIGNING_KEY                                                                          │▕
+                          ││ DB_PASSWORD                                                                              │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.         │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto        │▕
+                          ││ arbeitet.                                                                                │▕
+                          ││ Keine Freigaben für diesen Stack. z gibt eine Aktion darauf frei.                        │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+  « Einklappen            │╭─ Backups ────────────────────────────────────────────────────────────────────────────────╮▕

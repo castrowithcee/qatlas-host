@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-  Update-Regeln eines Stacks                                                    
-        ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
-  Regeln║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║ben     
-  unverä║                                                              ║        
-        ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║        
-        ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║══════╗▕
-●> Oberg║ Update.                                                      ║patch ║▐
-        ║ ! update.ceiling: "patch" -> "major"                         ║══════╝▐
-        ║                                                              ║olgt.  ▐
-        ║                             > abbrechen <  [!ja, ausführen ] ║on,    ▕
-        ╚══════════════════════════════════════════════════════════════╝: Auf  ▕
-                           neueste aktualisieren in der Stack-Ansicht)         ▕
-                           ╭──────────────────────────────────────────────────╮▕
-   Major-Sprung            │ direct                                         ▾ │▕
-                           ╰──────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                                
-● 1 ungespeicherte Änderung                         [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │  Update-Regeln eines Stacks                                              
+  ▣  │                                                                          
+  ◈  │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien       
+  ◷  │  bleiben unverändert.                                                    
+  ▦  │  ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗        
+  ◌  │  ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║──────╮▐
+ [▤] │  ║                                                              ║    ▾ │▐
+  ⚙  │  ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║──────╯▐
+     │  ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║══════╗▐
+     │●>║ Update.                                                      ║patch ║▐
+     │  ║ ! update.ceiling: "patch" -> "major"                         ║══════╝▕
+     │  ║                                                              ║st     ▕
+     │  ║                             > abbrechen <  [!ja, ausführen ] ║       ▕
+     │  ╚══════════════════════════════════════════════════════════════╝en (ein▕
+     │                           einzelner Sprung: Auf neueste aktualisieren in▕
+     │                           der Stack-Ansicht)                            ▕
+     │                           ╭────────────────────────────────────────────╮▕
+     │   Major-Sprung            │ direct                                   ▾ │▕
+     │                           ╰────────────────────────────────────────────╯▕
+     │                                                                          
+  »  │● 1 ungespeicherte Änderung                   [ Verwerfen ]  [ speichern ]

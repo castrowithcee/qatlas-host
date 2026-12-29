@@ -1,18 +1,18 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-          STACK                    VERSION  VERFÜGBAR  Z
-          ───────────────────────────────────────────── 
-> ▾ [ ] ■ /srv/local-example (0)   lokal              … 
-  ▾ [ ] ■ /srv/stacks-example (6)  Klon               … 
-      [ ] demo-stack               1.4.2    1.5.0     … 
-      [ ] mail-relay               3.1      aktuell   … 
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │          STACK                    VERSION  VERFÜG
+  ▣  │          ─────────────────────────────────────── 
+  ◈  │> ▾ [ ] ■ /srv/local-example (0)   lokal        … 
+  ◷  │  ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
+  ▦  │      [ ] demo-stack               1.4.2    1.5.… 
+  ◌  │      [ ] mail-relay               3.1      aktu… 
+ [▤] │      [ ] old-tool                 -        unge… 
+  ⚙  │      [ ] photo-album              2.0.1    Fehl… 
   ╔═ Remote hinzufügen ══════════════════════════ × ═╗… 
   ║ ⚠ /srv/local-example mit dem Repository unter    ║… 
-  ║   ssh://git.example.test/ops/local-example.git   ║… 
-  ║   vergleichen?                                   ║… 
+  ║   ssh://git.example.test/ops/local-example.git   ║  
+  ║   vergleichen?                                   ║  
   ║                                                  ║  
   ║ Dafür wird der Git-Server der Adresse angefragt, ║  
   ║ die Anfrage verlässt also den Host. Am Ordner    ║  
@@ -26,15 +26,15 @@
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-╭─ /srv/local-example ─────────────────────────────────╮
-│ letzter Abruf: Fr 2026-10-30 14:25                   │
-│ Abruf fehlgeschlagen: the working copy has           │
-│ uncommitted changes in demo/compose.yaml             │
-╰──────────────────────────────────────────────────────╯
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │╭─ /srv/local-example ───────────────────────────╮
+     ││ letzter Abruf: Fr 2026-10-30 14:25             │
+     ││ Abruf fehlgeschlagen: the working copy has     │
+     ││ uncommitted changes in demo/compose.yaml       │
+  »  │╰────────────────────────────────────────────────╯

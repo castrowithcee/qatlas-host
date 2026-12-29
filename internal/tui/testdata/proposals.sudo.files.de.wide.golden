@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- mit Remote • abbrechen • ja, ausführen                                                                Aktionen • Hilfe 
-  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“ Vorschlag p-0005 freigeben und   ▐
-    diese Änderungen an /srv/files-example anwenden?                                                                   ▐
-                                                                                                                       ▐
-  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so wie das Hinzufügen des     ▐
-  Ordners von Hand. Direkt davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts wird angewendet, wenn  ▐
-  eines von beiden vom Gezeigten abweicht. Das Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits,   ▐
-  ein Deploy würde daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas Host warnt nur.           ▐
-                                                                                                                       ▐
-    Ordner: /srv/files-example                                                                                         ▐
-    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien)                            ▐
-    Eigentümer: root, Gruppe: root, Modus: 0755                                                                        ▐
-    der Dienst kann ihn schreiben: nein                                                                                ▐
-    Rechte werden gesetzt: nein                                                                                        ▐
-                                                                                                                       ▐
-  Dateien des ersten Commits (2)                                                                                       ▐
-    demo/.env                                                                                                          ▐
-    demo/compose.yaml                                                                                                  ▐
-                                                                                                                       ▐
-  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen                                  ▐
-    demo/data: bind-mount (Stack demo)                                                                                 ▐
-    demo/notes.txt: not-referenced                                                                                     ▐
-                                                                                                                       ▐
-  Stacks (1)                                                                                                           ▐
-    demo (Ordner demo)                                                                                                 ▐
-      funktioniert: deploy                                                                                             ▐
-      funktioniert nicht: backup                                                                                       ▐
-      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                         ▐
-      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                          ▐
-      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der Engine system                   ▐
-                                                                                                                       ▐
-  Änderungen nach Ja                                                                                                   ▐
-    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien als qhost angelegt. Es    ▕
-    wird als lokaler Stack-Ordner übernommen.                                                                          ▕
-    Eine .gitignore wird mit den 2 ausgelassenen Pfaden in einem von Qatlas Host markierten Block angelegt, und der    ▕
-    erste Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.                                           ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ mit Remote • abbrechen • ja, ausführen                                     Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“       ▐
+  ▸ ▣ Sicherheit          │    Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example anwenden?         ▐
+  ▸ ◈ Backups             │                                                                                            ▐
+  ▸ ◷ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so ▐
+  ▸ ▦ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine      ▐
+  ▸ ◌ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten      ▐
+  ▾ ▤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag. Container dieser Stacks laufen bereits, ein   ▐
+        Stacks            │  Deploy würde daher doppelte Container erzeugen und deren Ports doppelt belegen. Qatlas    ▐
+        Änderungen        │  Host warnt nur.                                                                           ▐
+        Läufe             │                                                                                            ▐
+        Container         │    Ordner: /srv/files-example                                                              ▐
+       [Vorschläge]       │    Fall: files (Dateien ohne Repository: ein erster Commit nimmt die aufgeführten Dateien) ▐
+        Zugangsdaten      │    Eigentümer: root, Gruppe: root, Modus: 0755                                             ▐
+        Wartungsfenster   │    der Dienst kann ihn schreiben: nein                                                     ▐
+        Benachrichtigung… │    Rechte werden gesetzt: nein                                                             ▐
+        Webhooks          │                                                                                            ▐
+        Backups           │  Dateien des ersten Commits (2)                                                            ▐
+        Limits            │    demo/.env                                                                               ▐
+  ▸ ⚙ Einstellungen       │    demo/compose.yaml                                                                       ▐
+                          │                                                                                            ▐
+                          │  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen       ▐
+                          │    demo/data: bind-mount (Stack demo)                                                      ▐
+                          │    demo/notes.txt: not-referenced                                                          ▐
+                          │                                                                                            ▐
+                          │  Stacks (1)                                                                                ▐
+                          │    demo (Ordner demo)                                                                      ▐
+                          │      funktioniert: deploy                                                                  ▐
+                          │      funktioniert nicht: backup                                                            ▐
+                          │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▐
+                          │      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in    ▐
+                          │      .env                                                                                  ▕
+                          │      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der      ▕
+                          │      Engine system                                                                         ▕
+                          │                                                                                            ▕
+                          │  Änderungen nach Ja                                                                        ▕
+                          │    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien▕
+  « Einklappen            │    als qhost angelegt. Es wird als lokaler Stack-Ordner übernommen.                        ▕

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Datenordner                                                                                                    p-0021 
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 14:00                                                                                              
-  läuft ab     11-13 14:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Stack: demo                                                                                                         
-    Besitzer: der, den der Befund vorschlägt                                                                            
-    Modus: 0750                                                                                                         
-    Grund: after the import                                                                                             
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Stack demo: Diese Ordner fehlen und werden unter seinem Ordner angelegt, mit Eigentümer 999:999 und Modus 0750:     
-      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999                                                        
-      logs  Besitzer 999:999                                                                                            
-    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-Ordners berührt. Danach startet ein Lauf des   
-    Stacks beim Commit der Arbeitskopie. Ein ausgerollter Stack mit Backup-Regeln wird für sein Backup gestoppt und ist 
-    dabei offline, ein gescheiterter Lauf wird zurückgerollt.                                                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
+  ▸ ◎ Host                │  Datenordner                                                                         p-0021 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  von          ana (1001)                                                                    
+  ▸ ◷ Überwachung         │  eingereicht  10-30 14:00                                                                   
+  ▸ ▦ Software            │  läuft ab     11-13 14:00                                                                   
+  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Vorgeschlagen                                                                              
+        Änderungen        │    Stack: demo                                                                              
+        Läufe             │    Besitzer: der, den der Befund vorschlägt                                                 
+        Container         │    Modus: 0750                                                                              
+       [Vorschläge]       │    Grund: after the import                                                                  
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │  Wirkung bei Anwendung jetzt                                                                
+        Benachrichtigung… │    Stack demo: Diese Ordner fehlen und werden unter seinem Ordner angelegt, mit Eigentümer  
+        Webhooks          │    999:999 und Modus 0750:                                                                  
+        Backups           │      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999                             
+        Limits            │      logs  Besitzer 999:999                                                                 
+  ▸ ⚙ Einstellungen       │    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-Ordners berührt.    
+                          │    Danach startet ein Lauf des Stacks beim Commit der Arbeitskopie. Ein ausgerollter Stack  
+                          │    mit Backup-Regeln wird für sein Backup gestoppt und ist dabei offline, ein gescheiterter 
+                          │    Lauf wird zurückgerollt.                                                                 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

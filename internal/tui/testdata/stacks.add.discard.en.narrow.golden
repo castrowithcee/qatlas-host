@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-                                         actions • help 
-  Add a stack folder                                    
-                                                        
-         ╔════════════════════════════════════════════╗ 
-> ╔═ Discard the changes ════════════════════════ × ═╗║ 
-  ║ ⚠ Discard the changes to this form?              ║╝ 
-  ║                                                  ║  
-  ║ The changes you made here are lost.              ║  
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  Add a stack folder                              
+  ▣  │                                                  
+  ◈  │         ╔══════════════════════════════════════╗ 
+  ◷  │> Folder ║ /srv/stacks-example_                 ║ 
+  ▦  │         ╚══════════════════════════════════════╝ 
+  ╔═ Discard the changes ════════════════════════ × ═╗  
+ [║ ⚠ Discard the changes to this form?              ║  
   ║                                                  ║╮ 
-  ║                       > cancel <  [!yes, do it ] ║│ 
-  ╚══════════════════════════════════════════════════╝╯ 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● not saved yet                    [ discard ]  [ save ]
+  ║ The changes you made here are lost.              ║│ 
+  ║                                                  ║╯ 
+  ║                       > cancel <  [!yes, do it ] ║  
+  ╚══════════════════════════════════════════════════╝  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │● not saved yet              [ discard ]  [ save ]

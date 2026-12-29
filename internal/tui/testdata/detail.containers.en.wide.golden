@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   ▸Overview   Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
-  demo-stack                                                                                                           ▐
-                                                                                                                       ▐
-  mode      automatic                                                                                                  ▐
-  state     deployed                                                                                                   ▐
-  findings  1 warning                                                                                                  ▐
-                                                                                                                       ▐
-╭─ Image versions ────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ APP_VERSION  example/app                                                                                            │▐
-│   1.4.2 -> 1.5.0  update available                                                                                  │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Containers ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ demo-stack-app-1  ok                                                                                                │▐
-│   example.invalid/app:1.4.2  3h2m                                                                                   │▐
-│   no health check                                                                                                   │▐
-│ demo-stack-db-1  unhealthy                                                                                          │▐
-│   example.invalid/db:16  1m                                                                                         │▐
-│   command: pg_isready -h localhost                                                                                  │▕
-│   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response                                        │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Changelog ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ APP_VERSION  1.4.2 -> 1.5.0                                                                                         │▕
-│   source example/app                                                                                                │▕
-│   ▾ 1.5.0  Spring release  2026-10-29                                                                               │▕
-│     Adds a dark theme.                                                                                              │▕
-│                                                                                                                     │▕
-│     - faster start                                                                                                  │▕
-│     - fixes the upload limit                                                                                        │▕
-│   ▸ 1.4.3  2026-10-20                                                                                               │▕
-│   more at https://example.invalid/app/releases                                                                      │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Secrets ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ API_SIGNING_KEY                                                                                                     │▕
-│ DB_PASSWORD                                                                                                         │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◎ Host                │  demo-stack                                                                                ▐
+  ▸ ▣ Security            │                                                                                            ▐
+  ▸ ◈ Backups             │  mode      automatic                                                                       ▐
+  ▸ ◷ Monitoring          │  state     deployed                                                                        ▐
+  ▸ ▦ Software            │  findings  1 warning                                                                       ▐
+  ▸ ◌ Network             │                                                                                            ▐
+  ▾ ▤ Deployment          │╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+        Stacks            ││ APP_VERSION  example/app                                                                 │▐
+         [Overview]       ││   1.4.2 -> 1.5.0  update available                                                       │▐
+          Update rules    │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+          Backup          │╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▐
+          Compose         ││ demo-stack-app-1  ok                                                                     │▐
+          Check           ││   example.invalid/app:1.4.2  3h2m                                                        │▐
+        Changes           ││   no health check                                                                        │▐
+        Runs              ││ demo-stack-db-1  unhealthy                                                               │▐
+        Containers        ││   example.invalid/db:16  1m                                                              │▐
+        Proposals         ││   command: pg_isready -h localhost                                                       │▐
+        Credentials       ││   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response             │▐
+        Maintenance wind… │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+        Notifications     │╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
+        Webhooks          ││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
+        Backups           ││   source example/app                                                                     │▕
+        Limits            ││   ▾ 1.5.0  Spring release  2026-10-29                                                    │▕
+  ▸ ⚙ Settings            ││     Adds a dark theme.                                                                   │▕
+                          ││                                                                                          │▕
+                          ││     - faster start                                                                       │▕
+                          ││     - fixes the upload limit                                                             │▕
+                          ││   ▸ 1.4.3  2026-10-20                                                                    │▕
+                          ││   more at https://example.invalid/app/releases                                           │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Secrets ────────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ API_SIGNING_KEY                                                                          │▕
+                          ││ DB_PASSWORD                                                                              │▕
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+                          │╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────╮▕
+                          ││ No webhook receiver is set up. Set it up under Deployment > Webhooks.                    │▕
+  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   ▸Overview   Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
-        ╔═ Restore a backup ═══════════════════════════════════════ × ═╗ • help 
-  demo-s║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║       ▐
-        ║   demo-stack?                                                ║       ▐
-  mode  ║                                                              ║       ▐
-  state ║ The stack is stopped and its current data is overwritten     ║       ▐
-  findin║ with the backup. The stack is started again afterwards. This ║       ▐
-        ║ cannot be undone.                                            ║       ▕
-╭─ Image║ 10-23 03:10                                                  ║──────╮▕
-│ APP_VE║ 11.0 MiB                                                     ║      │▕
-│   1.4.║ $ sudo qhost stack backup restore --yes --output json --     ║      │▕
-╰───────║   demo-stack 20261023T031000Z-4567cdef                       ║──────╯▕
-╭─ Conta║                                                              ║──────╮▕
-│ No con║                               > cancel <  [!yes, with sudo ] ║      │▕
-╰───────╚══════════════════════════════════════════════════════════════╝──────╯▕
-╭─ Changelog ─────────────────────────────────────────────────────────────────╮▕
-│ APP_VERSION  1.4.2 -> 1.5.0                                                 │▕
-│   source example/app                                                        │▕
-│   ▾ 1.5.0  Spring release  2026-10-29                                       │▕
-│     Adds a dark theme.                                                      │▕
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Overview       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  demo-stack                                                             ▐
+  ▣  │                                                                         ▐
+  ◈  │  ╔═ Restore a backup ═══════════════════════════════════════ × ═╗       ▐
+  ◷  │  ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║       ▐
+  ▦  │  ║   demo-stack?                                                ║       ▐
+  ◌  │  ║                                                              ║       ▐
+ [▤] │╭─║ The stack is stopped and its current data is overwritten     ║──────╮▕
+  ⚙  ││ ║ with the backup. The stack is started again afterwards. This ║      │▕
+     ││ ║ cannot be undone.                                            ║      │▕
+     │╰─║ 10-23 03:10                                                  ║──────╯▕
+     │╭─║ 11.0 MiB                                                     ║──────╮▕
+     ││ ║ $ sudo qhost stack backup restore --yes --output json --     ║      │▕
+     │╰─║   demo-stack 20261023T031000Z-4567cdef                       ║──────╯▕
+     │╭─║                                                              ║──────╮▕
+     ││ ║                               > cancel <  [!yes, with sudo ] ║      │▕
+     ││ ╚══════════════════════════════════════════════════════════════╝      │▕
+     ││   ▾ 1.5.0  Spring release  2026-10-29                                 │▕
+     ││     Adds a dark theme.                                                │▕
+     ││                                                                       │▕
+     ││     - faster start                                                    │▕
+  »  ││     - fixes the upload limit                                          │▕

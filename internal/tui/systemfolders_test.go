@@ -36,8 +36,8 @@ func fakeHostFolders(m *Model, n int) *int {
 // toFolderPage opens the folders page of the System area.
 func toFolderPage(t *testing.T, m *Model) {
 	t.Helper()
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "right", "down")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "next", "tab")
 	if m.sys.page != pageFolders || m.focus() != kittui.ZoneRows {
 		t.Fatalf("page %s in zone %v, want the content of the folders page", m.sys.page, m.focus())
 	}

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      NAME        GID    MEMBERS                                                                                        
-      ──────────────────────────                                                                                        
-  ▾ ■ Groups (5)                                                                                                        
-      ada         1000   ada                                                                                            
-      ben         1001   ben                                                                                            
-      cleo        1002   cleo                                                                                           
->     media       1003   cleo                                                                                           
-      backup-ops  1004                                                                                                  
-  ▾ ■ System groups (8)                                                                                                 
-      root        0      roo╔═ Change the host ════════════════════════════════════════ × ═╗                            
-      daemon      1      dae║ ⚠ Rename the group media to studio.                          ║                            
-      adm         4         ║                                                              ║                            
-      sudo        27     ada║ Configurations such as sudoers address a group by its name   ║                            
-      users       100       ║ and keep the old one. They stop working until they are       ║                            
-      qhost       998    ada║ changed too. Runs with sudo, goes into the journal and can   ║                            
-      docker      999    ada║ be undone.                                                   ║                            
-      nogroup     65534  nob║ $ groupmod -n studio media                                   ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
+        Users             │      ──────────────────────────                                                             
+       [Groups]           │  ▾ ■ Groups (5)                                                                             
+        Folders           │      ada         1000   ada                                                                 
+        Proposals         │      ben         1001   ben                                                                 
+        Changes           │      cleo        1002   cleo                                                                
+        Log               │>     media       1003   cleo                                                                
+        Updates           │      backup-ops  1004                                                                       
+        Control stations  │  ▾ ■ System groups (8)                                                                      
+        Services          │      root        0      root                                                                
+  ▸ ▣ Security            │      daemon      1      daemon                                                              
+  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ ⚠ Rename the group media to studio.                          ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Configurations such as sudoers address a group by its name   ║                            
+  ▸ ▤ Deployment          │ ║ and keep the old one. They stop working until they are       ║                            
+  ▸ ⚙ Settings            │ ║ changed too. Runs with sudo, goes into the journal and can   ║                            
+                          │ ║ be undone.                                                   ║                            
+                          │ ║ $ groupmod -n studio media                                   ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

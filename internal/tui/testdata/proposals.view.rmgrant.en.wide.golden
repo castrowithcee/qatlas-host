@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  grant removal                                                                                                  p-0051 
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 14:00                                                                                                
-  expires    11-13 14:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    grant g-0123abcd: user ana, action stack.restart, stack demo                                                        
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The grant g-0123abcd is removed. User ana can no longer take the action stack.restart for the stack demo without    
-    sudo. A person can grant it again.                                                                                  
-    WARNING: Afterwards ana needs sudo for the action stack.restart on the stack demo, in the terminal interface, on    
-    the command line and over MCP. The same holds for every agent under this account.                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  grant removal                                                                       p-0051 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ana (1001)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-30 14:00                                                                     
+  ▸ ▦ Software            │  expires    11-13 14:00                                                                     
+  ▸ ◌ Network             │  state      open                                                                            
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Proposed                                                                                   
+        Changes           │    grant g-0123abcd: user ana, action stack.restart, stack demo                             
+        Runs              │                                                                                             
+        Containers        │  Effect if applied now                                                                      
+       [Proposals]        │    The grant g-0123abcd is removed. User ana can no longer take the action stack.restart    
+        Credentials       │    for the stack demo without sudo. A person can grant it again.                            
+        Maintenance wind… │    WARNING: Afterwards ana needs sudo for the action stack.restart on the stack demo, in    
+        Notifications     │    the terminal interface, on the command line and over MCP. The same holds for every agent 
+        Webhooks          │    under this account.                                                                      
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
- [Overview]Host Security Backups Monitoring Software +3›
-  (Overview)  Proposals                                 
-────────────────────────────────────────────────────────
- open • menu • reload • quit • back      actions • help 
-  Host ─────────────────────────────────────────────────
-> Host service    reachable                             
-  Attention                                             
-  critical        ⚠ Disk space /srv at 96.5 % (limit 95 
-                  %), since 03-04 09:30                 
-  warning         ⚠ disk /var full in 3.2 days (limit   
-                  7), since 03-04 10:30                 
-  warning         ⚠ CPU load at 1.7x (limit 1.5x), since
-                  03-04 11:30                           
-  Monitoring ───────────────────────────────────────────
-╭─ CPU ──────────╮ ╭─ Load ─────────╮ ╭─ Memory ───────╮
-│      42 %      │ │      1.00      │ │      25 %      │
-│                │ │    4 cores     │ │  2.0/8.0 GiB   │
-╰────────────────╯ ╰────────────────╯ ╰────────────────╯
-╭─ Swap ───────────────────╮ ╭─ /srv/example ──────────╮
-│            -             │ │          95 %           │
-│                          │ │     95.0/100.0 GiB      │
-╰──────────────────────────╯ ╰─────────────────────────╯
-  Deployment ───────────────────────────────────────────
-╭─ Running ──────╮ ╭─ Stopped ──────╮ ╭─ Paused ───────╮
-│       4        │ │       0        │ │       1        │
-╰────────────────╯ ╰────────────────╯ ╰────────────────╯
-╭─ Findings ─────╮ ╭─ Updates ──────╮ ╭─ Unhealthy ────╮
-│       3        │ │       2        │ │       0        │
-╰────────────────╯ ╰────────────────╯ ╰────────────────╯
-╭─ Proposals ──────────────────────────────────────────╮
-│                          0                           │
-╰──────────────────────────────────────────────────────╯
-  Services                                              
-  Deploy service  reachable                             
-  Attention                                             
-  photo-album     rollback                              
-  demo-stack      ⚠ warnings                            
-  Recent runs                                           
-  web-shop        10-30 15:00  running                  
+◆ Qatlas Host  v1.2.3   Overview     ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+ [◉] │ open • menu • reload • back       actions • help 
+  ◎  │  Host ───────────────────────────────────────────
+  ▣  │> Host service    reachable                       
+  ◈  │  Attention                                       
+  ◷  │  critical        ⚠ Disk space /srv at 96.5 %     
+  ▦  │                  (limit 95 %), since 03-04 09:30 
+  ◌  │  warning         ⚠ disk /var full in 3.2 days    
+  ▤  │                  (limit 7), since 03-04 10:30    
+  ⚙  │  Monitoring ─────────────────────────────────────
+     │╭─ CPU ─────────────────╮ ╭─ Load ───────────────╮
+     ││         42 %          │ │         1.00         │
+     ││                       │ │       4 cores        │
+     │╰───────────────────────╯ ╰──────────────────────╯
+     │╭─ Memory ──────────────╮ ╭─ Swap ───────────────╮
+     ││         25 %          │ │          -           │
+     ││      2.0/8.0 GiB      │ │                      │
+     │╰───────────────────────╯ ╰──────────────────────╯
+     │╭─ /srv/example ─────────────────────────────────╮
+     ││                      95 %                      │
+     ││                 95.0/100.0 GiB                 │
+     │╰────────────────────────────────────────────────╯
+     │  Deployment ─────────────────────────────────────
+     │╭─ Running ────╮ ╭─ Stopped ────╮ ╭─ Paused ─────╮
+     ││      4       │ │      0       │ │      1       │
+     │╰──────────────╯ ╰──────────────╯ ╰──────────────╯
+     │╭─ Findings ───╮ ╭─ Updates ────╮ ╭─ Unhealthy ──╮
+     ││      3       │ │      2       │ │      0       │
+     │╰──────────────╯ ╰──────────────╯ ╰──────────────╯
+     │╭─ Proposals ────────────────────────────────────╮
+     ││                       0                        │
+     │╰────────────────────────────────────────────────╯
+     │  Services                                        
+     │  Deploy service  reachable                       
+     │  Attention                                       
+     │  photo-album     rollback                        
+     │  Recent runs                                     
+     │  web-shop        10-30 15:00  running            
+  »  │                                                  

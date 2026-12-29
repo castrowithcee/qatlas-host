@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- details • search • tick • menu • reload • quit • back                                                   actions • help 
-      KIND          FROM  REASON                                        SUBMITTED    EXPIRES      STATE                 
-      ────────────────────────────────────────────────────────────────────────────────────────────────────              
-> [ ] stack folder  ana   The demo stacks live in this folder and …     10-30 16:00  11-13 16:00  open                  
-  [ ] stack folder  ben   Clone the shared demo stacks \x1b[31mso the…  10-30 09:00  11-13 09:00  open                  
-  [ ] network-rule  ana   -                                             10-29 12:00  11-12 12:00  open                  
-  [ ] stack folder  ben   -                                             10-28 08:00  11-11 08:00  rejected              
-  [ ] stack folder  ana   -                                             10-27 15:00  11-10 15:00  failed                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ details • search • tick • menu • reload • quit • back                        actions • help 
+  ▸ ◎ Host                │      KIND          FROM  REASON                          SUBMITTED    EXPIRES      STATE    
+  ▸ ▣ Security            │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │> [ ] stack folder  ana   The demo stacks live in this …  10-30 16:00  11-13 16:00  open     
+  ▸ ◷ Monitoring          │  [ ] stack folder  ben   Clone the shared demo stacks …  10-30 09:00  11-13 09:00  open     
+  ▸ ▦ Software            │  [ ] network-rule  ana   -                               10-29 12:00  11-12 12:00  open     
+  ▸ ◌ Network             │  [ ] stack folder  ben   -                               10-28 08:00  11-11 08:00  rejected 
+  ▾ ▤ Deployment          │  [ ] stack folder  ana   -                               10-27 15:00  11-10 15:00  failed   
+        Stacks            │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+       [Proposals]        │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

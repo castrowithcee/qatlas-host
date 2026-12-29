@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3   ⠋ Deploy 1/2: demo-stack 0:00 +1
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-      STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
-  ╔═ Beenden ════════════════════════════════════ × ═╗─ 
+◆ Qatlas Host  v1.2.3   Stacks               ⠋ 2 laufend
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │      STACK        VERSION  VERFÜGBAR  ZUSTAND  BE
+  ▣  │      ─────────────────────────────────────────── 
+  ◈  │  [x] demo-stack   1.4.2    1.5.0      deployt  … 
+  ╔═ Beenden ════════════════════════════════════ × ═╗… 
   ║ ⚠ Trotzdem beenden?                              ║… 
-> ║                                                  ║  
-  ║ Das Beenden verliert oder bricht ab, was hier    ║  
+  ║                                                  ║… 
+ [║ Das Beenden verliert oder bricht ab, was hier    ║… 
   ║ steht.                                           ║… 
   ║ Stacks, die die Aktion deploy noch nicht         ║  
-  ║ gestartet hat: 1. Ohne die Oberfläche starten    ║… 
+  ║ gestartet hat: 1. Ohne die Oberfläche starten    ║  
   ║ sie nicht.                                       ║  
   ║                                                  ║  
   ║                         > Bleiben <  [!Beenden ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

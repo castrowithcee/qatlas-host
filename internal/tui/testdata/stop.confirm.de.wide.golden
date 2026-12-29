@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      STACK        VERSION  ╔═ stop ═══════════════════════════════════════════════════ × ═╗                BEFUNDE     
-      ──────────────────────║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, bis er      ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║   gestartet wird?                                            ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║                                                              ║10              keine       
-  [ ] old-tool     -        ║ Stoppt die Container des Stacks, ohne sie zu entfernen. Der  ║                keine       
-  [ ] photo-album  2.0.1    ║ Stack bleibt gestoppt, bis er gestartet wird: Commits, das   ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ Wartungsfenster und Updates lassen ihn aus.                  ║2:00            keine       
-  [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
-                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ◈ Backups            ▐│>╔═ stop ═══════════════════════════════════════════════════ × ═╗oyt   1 Warnung             
+  ▸ ◷ Überwachung        ▐│ ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, bis er      ║oppt  keine                 
+  ▸ ▦ Software           ▐│ ║   gestartet wird?                                            ║ernt  keine                 
+  ▸ ◌ Netzwerk           ▐│ ║                                                              ║back  1 Fehler              
+  ▾ ▤ Deployment         ▐│ ║ Stoppt die Container des Stacks, ohne sie zu entfernen. Der  ║t     keine                 
+       [Stacks]          ▐│ ║ Stack bleibt gestoppt, bis er gestartet wird: Commits, das   ║nnt   2 Warnungen           
+        Änderungen       ▐│ ║ Wartungsfenster und Updates lassen ihn aus.                  ║                            
+        Läufe            ▐│ ║                                                              ║                            
+        Container        ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Vorschläge       ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+  « Einklappen            │                                                                                             

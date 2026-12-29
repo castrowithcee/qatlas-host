@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   ▸Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- add • edit • remove • done                                      actions • help 
-  Changelog repositories                                                        
-  The releases of this repository are shown as the changelog of the variable.   
-                                                                                
-  VARIABLE     REPOSITORY                                                       
-  ──────────────────────────────────────                                        
-> APP_VERSION  example/app  (suggestion)                                        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-  The repository is named by the image label of the running version. e takes it 
-  over as an entry. It counts only once the form is saved.                      
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ add • edit • remove • done                                actions • help 
+  ◎  │  Changelog repositories                                                  
+  ▣  │  The releases of this repository are shown as the changelog of the       
+  ◈  │  variable.                                                               
+  ◷  │                                                                          
+  ▦  │  VARIABLE     REPOSITORY                                                 
+  ◌  │  ──────────────────────────────────────                                  
+ [▤] │> APP_VERSION  example/app  (suggestion)                                  
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │  The repository is named by the image label of the running version. e    
+  »  │  takes it over as an entry. It counts only once the form is saved.       

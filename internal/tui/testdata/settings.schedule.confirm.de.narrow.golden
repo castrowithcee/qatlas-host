@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  Allgemein(Zeitplan)Host-Kanäle Speicher Bereiche +1›  
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzo…
-      Backup: 01:00, so, noch nicht eingerichtet        
+◆ Qatlas Host  v1.2.3   Zeitplan    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, …
+  ▣  │      Backup: 01:00, so, noch nicht eingerichtet  
+  ◈  │      Deployment: 03:00, so, Dauer: 2h            
+  ◷  │      Updates des Hosts: 05:00, so, noch nicht ei…
   ╔═ Zeitplan ändern ════════════════════════════ × ═╗  
-  ║ ⚠ Den Zeitplan des Hosts ändern?                 ║c…
-  ║                                                  ║  
-  ║ Das Wartungsfenster folgt dem Platz des          ║╗▐
-●>║ Deployments innerhalb von Sekunden.              ║║▐
-  ║ Anker: 01:00 -> 02:30                            ║╝▐
-  ║                                                  ║ ▐
-  ║                 > abbrechen <  [ ja, ausführen ] ║ ▐
-  ╚══════════════════════════════════════════════════╝╮▐
-   Abstand  │ 2h                                      │▐
-            ╰─────────────────────────────────────────╯▕
-            ╭─────────────────────────────────────────╮▕
-   Tage     │ sun                                     │▕
-            ╰─────────────────────────────────────────╯▕
-                                                        
-● 1 ungespeicherte Änderung                             
-                            [ Verwerfen ]  [ speichern ]
+  ║ ⚠ Den Zeitplan des Hosts ändern?                 ║╗▐
+  ║                                                  ║║▐
+ [║ Das Wartungsfenster folgt dem Platz des          ║╝▐
+  ║ Deployments innerhalb von Sekunden.              ║t▐
+  ║ Anker: 01:00 -> 02:30                            ║ ▐
+  ║                                                  ║╮▐
+  ║                 > abbrechen <  [ ja, ausführen ] ║│▐
+  ╚══════════════════════════════════════════════════╝╯▐
+     │            ╭───────────────────────────────────╮▕
+     │   Tage     │ sun                               │▕
+     │            ╰───────────────────────────────────╯▕
+     │                                                 ▕
+     │                                                 ▕
+     │                                                  
+     │● 1 ungespeicherte Änderung                       
+  »  │                      [ Verwerfen ]  [ speichern ]

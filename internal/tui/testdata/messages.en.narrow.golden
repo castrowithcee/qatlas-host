@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3  ⠋ Run web-shop 0:42  ✗ 2 messages
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (╔═ Messages ═══════════════════════════════════ × ═╗  
-──║ > ✗ error: cannot reach             error  15:00 ║──
- d║ >   git.example.test                             ║p 
-  ║     dial tcp 192.0.2.10:443: connection refused  ║  
-  ║   ⚠ warning: the folder was not   warning  15:00 ║─ 
-> ║     fetched                                      ║g 
-  ║     The last successful fetch is 2 hours old.    ║  
-  ║                                                  ║  
-  ║ [ remove ]  [ remove all ]  [ close ]            ║  
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run web-shop  ✗ 2
+─────┬──────────────────────────────────────────────────
+  ╔═ Messages ═══════════════════════════════════ × ═╗p 
+  ║ > ✗ error: cannot reach             error  15:00 ║ND
+  ║ >   git.example.test                             ║─ 
+  ║     dial tcp 192.0.2.10:443: connection refused  ║… 
+  ║   ⚠ warning: the folder was not   warning  15:00 ║… 
+  ║     fetched                                      ║… 
+  ║     The last successful fetch is 2 hours old.    ║… 
+ [║                                                  ║… 
+  ║ [ remove ]  [ remove all ]  [ close ]            ║… 
   ╚══════════════════════════════════════════════════╝  
-  [ ] wiki         1.41.0   unchecked  pinn…  2 warnin… 
-                                                        
+     │                                                  
+  »  │                                                  

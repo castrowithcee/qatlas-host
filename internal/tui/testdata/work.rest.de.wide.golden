@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- deploy • update • pause • Registries prüfen • Alle prüfen • Details • Suchen • markieren              Aktionen • Hilfe 
-      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
-      ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   erfolgreich 10-30 14:02              1 Warnung   
-  [ ] mail-relay   3.1          aktuell        man · major   offen     erfolgreich 10-28 03:10              keine       
-  [ ] old-tool     -            ungeprüft      -             entfernt  erfolgreich                          keine       
-  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  Rollback fehlgeschlagen 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   Fehler    zurückgerollt 10-30 12:00            keine       
-  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ◈ Backups            ▐│> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
+  ▸ ◷ Überwachung        ▐│  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
+  ▸ ▦ Software           ▐│  [ ] old-tool     -            ungeprüft      -             entfernt  keine                 
+  ▸ ◌ Netzwerk           ▕│  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  1 Fehler              
+  ▾ ▤ Deployment         ▕│  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   Fehler    keine                 
+       [Stacks]          ▕│  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen           
+        Änderungen       ▕│                                                                                             
+        Läufe            ▕│                                                                                             
+  « Einklappen            │                                                                                             

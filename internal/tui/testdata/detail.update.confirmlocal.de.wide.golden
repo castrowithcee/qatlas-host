@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Update-Regeln eines Stacks                                                                                            
-                                                                                                                        
-  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.                                
-                                                                                                                        
-                           ╔══════════════════════════════════════════════════════════════════════════════════════════╗▐
-●> Modus                   ║ manuell                                                           ▾  vorher: automatisch ║▐
-                           ╚══════════════════════════════════════════════════════════════════════════════════════════╝▐
-                           automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung                    ▐
-                           ╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Obergrenze              │╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗                        ▾ │▐
-                           ╰║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║──────────────────────────╯▐
-                           ╭║                                                              ║──────────────────────────╮▐
-   Major-Sprung            │║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║                        ▾ │▐
-                           ╰║ Regeln. Die Regeln wirken beim nächsten Update.              ║──────────────────────────╯▐
-                           ╭║ update.mode: "automatic" -> "manual"                         ║──────────────────────────╮▐
-   Beobachtung (Minuten)   │║                                                              ║                          │▐
-                           ╰║                             > abbrechen <  [ ja, ausführen ] ║──────────────────────────╯▐
-                           ╭╚══════════════════════════════════════════════════════════════╝──────────────────────────╮▐
-   Höchstdauer eines Laufs │ 30m                                                                                      │▐
-                           ╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                           ╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Auslöser                │ Wartungsfenster                                                                        ▾ │▐
-                           ╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                           ╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Abstand (Sekunden)      │ 60                                                                                       │▐
-                           ╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
-                           ╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
-   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                                               │▕
-                           ╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                           ╭──────────────────────────────────────────────────────────────────────────────────────────╮▕
-   Changelog-Repositories  │ APP_VERSION → example/app                                                                │▕
-                           ╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
-                                                                                                                        
-● 1 ungespeicherte Änderung                                                                 [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Update-Regeln eines Stacks                                                                 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.     
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                           ╔═══════════════════════════════════════════════════════════════╗▐
+  ▸ ◌ Netzwerk            │●> Modus                   ║ manuell                                ▾  vorher: automatisch ║▐
+  ▾ ▤ Deployment          │                           ╚═══════════════════════════════════════════════════════════════╝▐
+        Stacks            │                           automatisch aktualisiert im Wartungsfenster, manuell nur auf     ▐
+          Übersicht       │                           Anforderung                                                      ▐
+         [Update-Regeln]  │                           ╭───────────────────────────────────────────────────────────────╮▐
+          Backup          │   Obergrenze              │ patch                                                       ▾ │▐
+          Compose         │                           ╰───────────────────────────────────────────────────────────────╯▐
+          Prüfung         │ ╔═ Update-Regeln eines Stacks ═════════════════════════════ × ═╗──────────────────────────╮▐
+        Änderungen        │ ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║                        ▾ │▐
+        Läufe             │ ║                                                              ║──────────────────────────╯▐
+        Container         │ ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║──────────────────────────╮▐
+        Vorschläge        │ ║ Regeln. Die Regeln wirken beim nächsten Update.              ║                          │▐
+        Zugangsdaten      │ ║ update.mode: "automatic" -> "manual"                         ║──────────────────────────╯▐
+        Wartungsfenster   │ ║                                                              ║──────────────────────────╮▐
+        Benachrichtigung… │ ║                             > abbrechen <  [ ja, ausführen ] ║                          │▐
+        Webhooks          │ ╚══════════════════════════════════════════════════════════════╝──────────────────────────╯▐
+        Backups           │                           ╭───────────────────────────────────────────────────────────────╮▐
+        Limits            │   Auslöser                │ Wartungsfenster                                             ▾ │▐
+  ▸ ⚙ Einstellungen       │                           ╰───────────────────────────────────────────────────────────────╯▐
+                          │                           ╭───────────────────────────────────────────────────────────────╮▐
+                          │   Abstand (Sekunden)      │ 60                                                            │▐
+                          │                           ╰───────────────────────────────────────────────────────────────╯▐
+                          │                           ╭───────────────────────────────────────────────────────────────╮▐
+                          │   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                    │▐
+                          │                           ╰───────────────────────────────────────────────────────────────╯▐
+                          │                           ╭───────────────────────────────────────────────────────────────╮▕
+                          │   Changelog-Repositories  │ APP_VERSION → example/app                                     │▕
+                          │                           ╰───────────────────────────────────────────────────────────────╯▕
+                          │                                                                                            ▕
+                          │                                                                                            ▕
+                          │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]

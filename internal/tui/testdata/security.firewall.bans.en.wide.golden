@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
-   Rules and ports   ▸Blocked addresses                                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- lift ban • search • menu • reload • quit • back                                                         actions • help 
-  fail2ban and CrowdSec both run on this host. Both read the same logins, so both can block the same address. Lifting a 
-  ban in one tool leaves the ban of the other.                                                                          
-  TOOL      JAIL OR SCENARIO      ADDRESS         SINCE             ENDS                                                
-  ──────────────────────────────────────────────────────────────────────────────────                                    
-> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00  2026-10-30 12:00                                    
-  fail2ban  recidive              2001:db8::5     2026-10-30 09:00  no end                                              
-  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                 no end                                              
-  CrowdSec  cscli                 203.0.113.0/24  -                 no end                                              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  These addresses are blocked by fail2ban or CrowdSec right now.                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ lift ban • search • menu • reload • quit • back                              actions • help 
+  ▸ ◎ Host                │  fail2ban and CrowdSec both run on this host. Both read the same logins, so both can block  
+  ▾ ▣ Security            │  the same address. Lifting a ban in one tool leaves the ban of the other.                   
+        Assessment        │  TOOL      JAIL OR SCENARIO      ADDRESS         SINCE             ENDS                     
+        SSH               │  ──────────────────────────────────────────────────────────────────────────────────         
+        Firewall          │> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00  2026-10-30 12:00         
+          Rules and ports │  fail2ban  recidive              2001:db8::5     2026-10-30 09:00  no end                   
+         [Blocked addre…] │  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                 no end                   
+        Unusual activity  │  CrowdSec  cscli                 203.0.113.0/24  -                 no end                   
+        First setup       │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │  These addresses are blocked by fail2ban or CrowdSec right now.                             

@@ -65,7 +65,7 @@ func iconsOn(screen string) bool {
 
 func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 	for name, set := range allIcons() {
-		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
 		m.prefs.Icons = name
 		screen := m.render()
 		for _, want := range []string{set.logo + " " + tuiparts.ProductName, set.areas[areaOverview] + " Overview", set.areas[areaHost] + " Host",
@@ -74,7 +74,7 @@ func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 				t.Errorf("%s: the screen lacks %q:\n%s", name, want, screen)
 			}
 		}
-		checkScreen(t, screen, wideWidth, goldenRows)
+		checkScreen(t, screen, wideWidth, detailRows)
 	}
 }
 

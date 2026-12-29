@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Einstellungen             
->  Rezepte  (Routen)                                                                                                    
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Route anlegen • Route entfernen • Menü • Neu laden • Beenden • Zurück                                 Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Nicht jede Route ließ sich lesen.                                                                              │
-│     the stacks could not be read: no answer                                                                          │
-│     [ Neu laden (R) ]                                                                                                │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  DOMAIN              ZIEL                                  ZERTIFIKAT         STAND                                    
-  ──────────────────────────────────────────────────────────────────────────────────────────                            
-  app.example.org     Dienst web von Stack shop, Port 8080  vom Proxy erzeugt                                           
-  blog.example.org    Dienst web von Stack blog, Port 80    Let's Encrypt      ersetzt                                  
-  blog.example.org    Labels von blog/web                                      aktiv                                    
-  files.example.org   Labels von files/web                                     nicht prüfbar                            
-  legacy.example.org  Labels von legacy/web                                    nicht aktiv                              
-  wiki.example.org    Labels von wiki/web                                      aktiv                                    
-                                                                                                                        
-                                                                                                                        
-  Routen aus Labels stammen von den Stacks und Containern selbst, und Qatlas Host lässt sie in Ruhe.                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Route anlegen • Route entfernen • Zone • Menü • Neu laden • Beenden        Aktionen • Hilfe 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││     ⚠ Nicht jede Route ließ sich lesen.                                                   │
+  ▸ ◈ Backups             ││     the stacks could not be read: no answer                                               │
+  ▸ ◷ Überwachung         ││     [ Neu laden (R) ]                                                                     │
+  ▾ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Rezepte           │  DOMAIN              ZIEL                                  ZERTIFIKAT         STAND         
+>      [Routen]           │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │  app.example.org     Dienst web von Stack shop, Port 8080  vom Proxy erzeugt                
+  ▸ ▤ Deployment          │  blog.example.org    Dienst web von Stack blog, Port 80    Let's Encrypt      ersetzt       
+  ▸ ⚙ Einstellungen       │  blog.example.org    Labels von blog/web                                      aktiv         
+                          │  files.example.org   Labels von files/web                                     nicht prüfbar 
+                          │  legacy.example.org  Labels von legacy/web                                    nicht aktiv   
+                          │  wiki.example.org    Labels von wiki/web                                      aktiv         
+                          │                                                                                             
+                          │                                                                                             
+                          │  Routen aus Labels stammen von den Stacks und Containern selbst, und Qatlas Host lässt sie  
+                          │  in Ruhe.                                                                                   
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

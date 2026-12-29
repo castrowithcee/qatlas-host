@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                         ⠋ Run web-shop 0:42  ● uncommitted
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                  actions • help 
-  local changes                                                          p-0030▐
-                                                                               ▐
-  why proposed: Our bot changed the version of the demo stack.                 ▐
-                                                                               ▐
-  from       ana (1001)                                                        ▐
-  submitted  10-30 18:00                                                       ▐
-  expires    11-13 18:00                                                       ▐
-  state      open                                                              ▐
-                                                                               ▐
-  Proposed                                                                     ▐
-    folder: /srv/stacks-example                                                ▕
-    action: commit these files                                                 ▕
-    files (2):                                                                 ▕
-      demo-stack/.env                                                          ▕
-      demo-stack/compose.yaml                                                  ▕
-                                                                               ▕
-  Effect if applied now                                                        ▕
-    affected stacks: demo-stack                                                ▕
-    After the commit, a run deploys the affected stacks again with these files.▕
+◆ Qatlas Host  v1.2.3   Proposals             ⠋ Run web-shop 0:42  ● uncommitted
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ approve • reject • menu • reload • quit • back            actions • help 
+  ◎  │  local changes                                                    p-0030▐
+  ▣  │                                                                         ▐
+  ◈  │  why proposed: Our bot changed the version of the demo stack.           ▐
+  ◷  │                                                                         ▐
+  ▦  │  from       ana (1001)                                                  ▐
+  ◌  │  submitted  10-30 18:00                                                 ▐
+ [▤] │  expires    11-13 18:00                                                 ▐
+  ⚙  │  state      open                                                        ▐
+     │                                                                         ▐
+     │  Proposed                                                               ▐
+     │    folder: /srv/stacks-example                                          ▐
+     │    action: commit these files                                           ▐
+     │    files (2):                                                           ▕
+     │      demo-stack/.env                                                    ▕
+     │      demo-stack/compose.yaml                                            ▕
+     │                                                                         ▕
+     │  Effect if applied now                                                  ▕
+     │    affected stacks: demo-stack                                          ▕
+     │    After the commit, a run deploys the affected stacks again with these ▕
+     │    files.                                                               ▕
+  »  │    The commit is pushed to the remote of the folder, if it has one,     ▕

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups[Überwachung]Software Netzwerk Deployment +1›
-   Auslastung  (Logs)  Alarme                                                   
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  Systemprotokoll filtern                                                       
-                                                                                
-Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. Ein   
-leeres Feld schränkt nichts ein.                                                
-                                                                                
-          ╔═══════════════════════════════════════════════════════════════════╗▐
-> Dienst  ║ demo-failing.service_                                             ║▐
-          ╚═══════════════════════════════════════════════════════════════════╝▐
-          die systemd-Unit, etwa ssh.service oder ssh. Leer für alle Dienste   ▐
-          ╭───────────────────────────────────────────────────────────────────╮▐
-  Schwere │ alle                                                            ▾ │▐
-          ╰───────────────────────────────────────────────────────────────────╯▐
-          ╭───────────────────────────────────────────────────────────────────╮▐
-  Seit    │ leer                                                              │▕
-          ╰───────────────────────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                               ▕
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Überwachung › Logs                  ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◎  │  Systemprotokoll filtern                                                 
+  ▣  │                                                                          
+  ◈  │Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. 
+ [◷] │Ein leeres Feld schränkt nichts ein.                                      
+  ▦  │                                                                          
+  ◌  │          ╔═════════════════════════════════════════════════════════════╗▐
+  ▤  │> Dienst  ║ demo-failing.service_                                       ║▐
+  ⚙  │          ╚═════════════════════════════════════════════════════════════╝▐
+     │          die systemd-Unit, etwa ssh.service oder ssh. Leer für alle     ▐
+     │          Dienste                                                        ▐
+     │          ╭─────────────────────────────────────────────────────────────╮▐
+     │  Schwere │ alle                                                      ▾ │▐
+     │          ╰─────────────────────────────────────────────────────────────╯▐
+     │          ╭─────────────────────────────────────────────────────────────╮▐
+     │  Seit    │ leer                                                        │▐
+     │          ╰─────────────────────────────────────────────────────────────╯▐
+     │          ╭─────────────────────────────────────────────────────────────╮▐
+     │  Bis     │ leer                                                        │▕
+     │          ╰─────────────────────────────────────────────────────────────╯▕
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

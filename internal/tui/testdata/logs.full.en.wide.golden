@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Usage  (Logs)  Alerts                                                                                                
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- filter • next page • search • menu • reload • quit • summary                                            actions • help 
-  Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h, until: now, text: -.          
-  Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 --output json               
-                                                                                                                        
-  TIME                 LEVEL  SERVICE               MESSAGE                                                             
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Failed with result 'exit-code'.               
-  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exited, code=exited, status=1/F… 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ demo-failing.service ───────────────────────────────────────────────────────────────────────── 2026-03-02 09:00:00 ─╮
-│ error: demo-failing.service: Failed with result 'exit-code'.                                                         │
-│                                                                                                                      │
-│ A service failed                                                                                                     │
-│ systemd started or ran a service, and it ended with an error. The result in the message tells how: exit-code (the    │
-│ program quit with an error), signal (it was killed), timeout (it did not answer in time) or start-limit-hit (it      │
-│ failed repeatedly and systemd stopped retrying). Read the log of the service for the cause with `journalctl -u       │
-│ <service>`, and see `systemctl status <service>`.                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ filter • next page • search • menu • reload • quit • summary                 actions • help 
+  ▸ ◎ Host                │  Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h,    
+  ▸ ▣ Security            │  until: now, text: -.                                                                       
+  ▸ ◈ Backups             │  Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 -
+  ▾ ◷ Monitoring          │  -output json                                                                               
+        Usage             │                                                                                             
+       [Logs]             │  TIME                 LEVEL  SERVICE               MESSAGE                                  
+        Alerts            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▦ Software            │> 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Failed with resul… 
+  ▸ ◌ Network             │  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exit… 
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ demo-failing.service ────────────────────────────────────────────── 2026-03-02 09:00:00 ─╮
+                          ││ error: demo-failing.service: Failed with result 'exit-code'.                              │
+                          ││                                                                                           │
+                          ││ A service failed                                                                          │
+                          ││ systemd started or ran a service, and it ended with an error. The result in the message   │
+                          ││ tells how: exit-code (the program quit with an error), signal (it was killed), timeout    │
+                          ││ (it did not answer in time) or start-limit-hit (it failed repeatedly and systemd stopped  │
+                          ││ retrying). Read the log of the service for the cause with `journalctl -u <service>`, and  │
+                          ││ see `systemctl status <service>`.                                                         │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

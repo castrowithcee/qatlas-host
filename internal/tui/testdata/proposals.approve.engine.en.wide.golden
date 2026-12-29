@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- with a remote • cancel • yes, do it                                                                     actions • help 
-  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.” Approve proposal p-0005 and    ▐
-    apply these changes to /srv/files-example?                                                                         ▐
-                                                                                                                       ▐
-  Yes marks the proposal as approved and then makes the changes shown, the way adding the folder by hand makes them.   ▐
-  Right before that the proposal and its effect are read again, and nothing is applied if either differs from what you ▐
-  saw. The result is kept on the proposal. The folder belongs to the engine rootless:alice. Containers of these stacks ▐
-  already run, so deploying would create duplicate containers and take their ports twice. Qatlas Host only warns.      ▐
-                                                                                                                       ▐
-    folder: /srv/files-example                                                                                         ▐
-    case: files (files without a repository: a first commit takes the listed files)                                    ▐
-    engine: rootless:alice                                                                                             ▐
-    Containers of the folder run in the engine system, not in rootless:alice. Deploying would start a second set in    ▐
-    rootless:alice and leave the others running. Nothing moves them.                                                   ▐
-    owner: root, group: root, mode: 0755                                                                               ▐
-    the service can write it: no                                                                                       ▐
-    permissions are set: yes                                                                                           ▐
-                                                                                                                       ▐
-  Files of the first commit (2)                                                                                        ▐
-    demo/.env                                                                                                          ▐
-    demo/compose.yaml                                                                                                  ▐
-                                                                                                                       ▐
-  Left out (2), not needed by the stacks, kept out of git by .gitignore                                                ▐
-    demo/data: bind-mount (stack demo)                                                                                 ▐
-    demo/notes.txt: not-referenced                                                                                     ▐
-                                                                                                                       ▐
-  Stacks (1)                                                                                                           ▐
-    demo (folder demo)                                                                                                 ▐
-      works: deploy                                                                                                    ▐
-      does not work: backup                                                                                            ▐
-      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                         ▐
-      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                           ▕
-      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the engine system              ▕
-      conflict: the container demo-web-1 of the project demo runs in the folder, in the engine system                  ▕
-                                                                                                                       ▕
-  Changes after yes                                                                                                    ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ with a remote • cancel • yes, do it                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.”     ▐
+  ▸ ▣ Security            │    Approve proposal p-0005 and apply these changes to /srv/files-example?                  ▐
+  ▸ ◈ Backups             │                                                                                            ▐
+  ▸ ◷ Monitoring          │  Yes marks the proposal as approved and then makes the changes shown, the way adding the   ▐
+  ▸ ▦ Software            │  folder by hand makes them. Right before that the proposal and its effect are read again,  ▐
+  ▸ ◌ Network             │  and nothing is applied if either differs from what you saw. The result is kept on the     ▐
+  ▾ ▤ Deployment          │  proposal. The folder belongs to the engine rootless:alice. Containers of these stacks     ▐
+        Stacks            │  already run, so deploying would create duplicate containers and take their ports twice.   ▐
+        Changes           │  Qatlas Host only warns.                                                                   ▐
+        Runs              │                                                                                            ▐
+        Containers        │    folder: /srv/files-example                                                              ▐
+       [Proposals]        │    case: files (files without a repository: a first commit takes the listed files)         ▐
+        Credentials       │    engine: rootless:alice                                                                  ▐
+        Maintenance wind… │    Containers of the folder run in the engine system, not in rootless:alice. Deploying     ▐
+        Notifications     │    would start a second set in rootless:alice and leave the others running. Nothing moves  ▐
+        Webhooks          │    them.                                                                                   ▐
+        Backups           │    owner: root, group: root, mode: 0755                                                    ▐
+        Limits            │    the service can write it: no                                                            ▐
+  ▸ ⚙ Settings            │    permissions are set: yes                                                                ▐
+                          │                                                                                            ▐
+                          │  Files of the first commit (2)                                                             ▐
+                          │    demo/.env                                                                               ▐
+                          │    demo/compose.yaml                                                                       ▐
+                          │                                                                                            ▐
+                          │  Left out (2), not needed by the stacks, kept out of git by .gitignore                     ▐
+                          │    demo/data: bind-mount (stack demo)                                                      ▐
+                          │    demo/notes.txt: not-referenced                                                          ▐
+                          │                                                                                            ▐
+                          │  Stacks (1)                                                                                ▐
+                          │    demo (folder demo)                                                                      ▐
+                          │      works: deploy                                                                         ▕
+                          │      does not work: backup                                                                 ▕
+                          │      warning secrets-env-not-ignored: secrets.env is not listed in .gitignore              ▕
+                          │      not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env▕
+                          │      conflict: the container demo-app-1 of the project old-demo runs in the folder, in the ▕
+                          │      engine system                                                                         ▕
+  « Collapse              │      conflict: the container demo-web-1 of the project demo runs in the folder, in the     ▕

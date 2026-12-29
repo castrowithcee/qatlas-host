@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge  (Änderungen)  Protokoll   Updates   Leitstellen   Dienste                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- rückgängig • Suchen • Menü • Neu laden • Beenden • Zurück                                             Aktionen • Hilfe 
-  ZEIT              VON   ÄNDERUNG                                                       ERGEBNIS            RÜCKGÄNGIG 
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> 2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the owner gets r…  erledigt            möglich    
-  2026-11-01 17:00  ada   Delete the user ben together with its home and mail spool.     erledigt            -          
-  2026-11-01 08:00  root  Lock cleo: no login is possible any more, with a password or…  rückgängig gemacht  -          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ 20261102T090000.000000Z-a1b2c3 ─────────────────────────────────────────────────────────────────────────────────────╮
-│ Rückgängig: Restore the previous owner, group and permissions of the folder /srv/media.                              │
-│ $ chown -h -- 1000:1000 /srv/media                                                                                   │
-│ $ chmod -- 0755 /srv/media                                                                                           │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ rückgängig • Suchen • Menü • Neu laden • Beenden • Zurück                  Aktionen • Hilfe 
+  ▾ ◎ Host                │  ZEIT              VON   ÄNDERUNG                            ERGEBNIS            RÜCKGÄNGIG 
+        Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Gruppen           │> 2026-11-02 09:00  ada   Change /srv/media: owner cleo, gr…  erledigt            möglich    
+        Ordner            │  2026-11-01 17:00  ada   Delete the user ben together with…  erledigt            -          
+        Vorschläge        │  2026-11-01 08:00  root  Lock cleo: no login is possible a…  rückgängig gemacht  -          
+       [Änderungen]       │                                                                                             
+        Protokoll         │                                                                                             
+        Updates           │                                                                                             
+        Leitstellen       │                                                                                             
+        Dienste           │                                                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ 20261102T090000.000000Z-a1b2c3 ──────────────────────────────────────────────────────────╮
+                          ││ Rückgängig: Restore the previous owner, group and permissions of the folder /srv/media.   │
+                          ││ $ chown -h -- 1000:1000 /srv/media                                                        │
+                          ││ $ chmod -- 0755 /srv/media                                                                │
+  « Einklappen            │╰───────────────────────────────────────────────────────────────────────────────────────────╯

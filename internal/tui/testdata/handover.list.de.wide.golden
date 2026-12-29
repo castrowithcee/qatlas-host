@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Details • Suchen • markieren • Menü • Neu laden • Beenden • Zurück                                    Aktionen • Hilfe 
-      ART                        VON                BEGRÜNDUNG                EINGEREICHT  LÄUFT AB     ZUSTAND         
-      ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> [ ] Wartungsfenster            ana                Quiet hours for the dem…  10-30 18:00  11-13 18:00  offen           
-  [ ] Stack-Einstellungen        ana                -                         10-30 17:00  11-13 17:00  offen           
-  [ ] Stack-Einstellungen        ana                -                         10-30 16:00  11-13 16:00  offen           
-  [ ] Stack-Übergabe: Export     Leitstelle office  -                         10-30 15:00  11-13 15:00  offen           
-  [ ] Stack-Übergabe: Import     Leitstelle office  -                         10-30 14:00  11-13 14:00  offen           
-  [ ] Stack-Übergabe: Entfernen  Leitstelle office  -                         10-30 13:00  11-13 13:00  offen           
-  [ ] Stack-Übergabe: ab         office             shop mit host-b           10-30 09:00  10-31 09:00  export-proposed 
-  [ ] Stack-Übergabe: an         office             shop mit host-a           10-30 08:00  10-31 08:00  needs-admin     
-  [ ] Stack-Übergabe: ab         office             blog mit host-c           10-30 07:00  10-31 07:00  needs-admin     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Details • Suchen • markieren • Menü • Neu laden • Beenden • Zurück         Aktionen • Hilfe 
+  ▸ ◎ Host                │      ART                        VON              BEGRÜNDUNG    EINGEREICHT  ZUSTAND         
+  ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │> [ ] Wartungsfenster            ana              Quiet hours…  10-30 18:00  offen           
+  ▸ ◷ Überwachung         │  [ ] Stack-Einstellungen        ana              -             10-30 17:00  offen           
+  ▸ ▦ Software            │  [ ] Stack-Einstellungen        ana              -             10-30 16:00  offen           
+  ▸ ◌ Netzwerk            │  [ ] Stack-Übergabe: Export     Leitstelle off…  -             10-30 15:00  offen           
+  ▾ ▤ Deployment          │  [ ] Stack-Übergabe: Import     Leitstelle off…  -             10-30 14:00  offen           
+        Stacks            │  [ ] Stack-Übergabe: Entfernen  Leitstelle off…  -             10-30 13:00  offen           
+        Änderungen        │  [ ] Stack-Übergabe: ab         office           shop mit ho…  10-30 09:00  export-proposed 
+        Läufe             │  [ ] Stack-Übergabe: an         office           shop mit ho…  10-30 08:00  needs-admin     
+        Container         │  [ ] Stack-Übergabe: ab         office           blog mit ho…  10-30 07:00  needs-admin     
+       [Vorschläge]       │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -36,7 +36,7 @@ func stationPermissionsCase() screenCase {
 // stateCases are the states of an area, a tab or the stack detail that cover its page, and the findings of the
 // doctor: every ID of helpStateTable and the doctor. A screen that is a dialog or a form over a page is a window.
 func stateCases() []screenCase {
-	browser := []string{"tab:host/folders", "down"}
+	browser := []string{"tab:host/folders", "tab"}
 	preview := append([]string(nil), browser...)
 	for _, name := range []string{"etc", "demo-app", "app.yaml"} {
 		preview = append(append(append(preview, "/"), typed(name)...), "enter", "enter")
@@ -90,7 +90,7 @@ func stateCases() []screenCase {
 			m.hostProps = demoBans(t)
 			send(m, "tab:security/firewall")
 			m.sec.fw.src = nil
-			send(m, "tab", "right")
+			send(m, "next")
 		}},
 		{id: kitview.ScreenID, open: pressKeys(":", "d", "o", "c", "t", "o", "r", "enter")},
 	}

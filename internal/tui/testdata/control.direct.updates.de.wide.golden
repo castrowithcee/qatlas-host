@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Updates einspielen                                                                                                    
-                                                                                                                        
-Spielt Updates direkt ein, weil der Host es erlaubt. Der Grund geht nur mit einem Vorschlag mit.                        
-                                                                                                                        
-                   ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Updates          ║ alle Updates                                                                                   ▾ ║ 
-                   ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                   Der Host wird nie neu gestartet.                                                                     
-                   ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Grund (optional) │ leer                                                                                             │ 
-                   ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Updates einspielen                                                                         
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │Spielt Updates direkt ein, weil der Host es erlaubt. Der Grund geht nur mit einem Vorschlag  
+  ▸ ◷ Überwachung         │mit.                                                                                         
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Updates          ║ alle Updates                                                        ▾ ║ 
+    ⌖[Leitstelle]         │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Einstellungen       │                   Der Host wird nie neu gestartet.                                          
+                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
+                          │  Grund (optional) │ leer                                                                  │ 
+                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

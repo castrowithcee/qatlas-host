@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Schritt 18 von 18: Server zur Probe neu starten                                                                       
-  Erst ein Neustart zeigt, dass alles von selbst hochkommt. Er beendet deine Sitzung. Melde dich danach neu an und öffne
-  diese Seite: Hier geht es weiter.                                                                                     
-                                                                                                                        
-  Mache besser zuerst diese Schritte:                                                                                   
-    Host mit dem Doctor prüfen                                                                                          
-                                                                                                                        
-                            ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║                            
-                            ║   kurz, solange er neu startet, und alle angemeldeten        ║                            
-                            ║   Personen werden getrennt. Sie starten von allein wieder,   ║                            
-                            ║   sobald der Host oben ist.                                  ║                            
-                            ║                                                              ║                            
-                            ║ Läuft mit sudo. Der Host startet eine Minute nach Ihrer      ║                            
-                            ║ Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher    ║                            
-                            ║ ab. Das lässt sich nicht rückgängig machen. Melde dich       ║                            
-                            ║ danach neu an, starte Qatlas Host und öffne Backups > Host   ║                            
-                            ║ wiederherstellen. Dort geht es weiter.                       ║                            
-                            ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║                            
-                            ║   updates'                                                   ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schritt 18 von 18: Server zur Probe neu starten                                            
+  ▸ ▣ Sicherheit          │  Erst ein Neustart zeigt, dass alles von selbst hochkommt. Er beendet deine Sitzung. Melde  
+  ▾ ◈ Backups             │  dich danach neu an und öffne diese Seite: Hier geht es weiter.                             
+        Ziele             │                                                                                             
+        Regelmäßiges Bac… │  Mache besser zuerst diese Schritte:                                                        
+       [Host wiederhers…] │    Host mit dem Doctor prüfen                                                               
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+  ▸ ⚙ Einstellungen       │ ║ ⚠ Den Host neu starten? Alle Dienste und alle Stacks stoppen ║                            
+                          │ ║   kurz, solange er neu startet, und alle angemeldeten        ║                            
+                          │ ║   Personen werden getrennt. Sie starten von allein wieder,   ║                            
+                          │ ║   sobald der Host oben ist.                                  ║                            
+                          │ ║                                                              ║                            
+                          │ ║ Läuft mit sudo. Der Host startet eine Minute nach Ihrer      ║                            
+                          │ ║ Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher    ║                            
+                          │ ║ ab. Das lässt sich nicht rückgängig machen. Melde dich       ║                            
+                          │ ║ danach neu an, starte Qatlas Host und öffne Backups > Host   ║                            
+                          │ ║ wiederherstellen. Dort geht es weiter.                       ║                            
+                          │ ║ $ shutdown -r +1 'qhost: the host restarts to finish         ║                            
+                          │ ║   updates'                                                   ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

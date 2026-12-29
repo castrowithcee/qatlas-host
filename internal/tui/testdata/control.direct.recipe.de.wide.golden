@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Rezept installieren oder einstellen                                                                                   
-                                                                                                                        
-Installiert ein Software-Rezept oder stellt das auf dem Host ein. Als direkt markierte Rezepte laufen ohne Genehmigung, 
-jedes andere wird ein Vorschlag.                                                                                        
-                                                                                                                        
-                   ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Rezept           ║ borg (direkt)                                                                                  ▾ ║ 
-                   ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                   Angeboten werden nur Rezepte, die sich von hier installieren oder einstellen lassen.                 
-                   ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Aktion           │ installieren                                                                                   ▾ │ 
-                   ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                   ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Grund (optional) │ leer                                                                                             │ 
-                   ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Rezept installieren oder einstellen                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │Installiert ein Software-Rezept oder stellt das auf dem Host ein. Als direkt markierte       
+  ▸ ◷ Überwachung         │Rezepte laufen ohne Genehmigung, jedes andere wird ein Vorschlag.                            
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Rezept           ║ borg (direkt)                                                       ▾ ║ 
+    ⌖[Leitstelle]         │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Einstellungen       │                   Angeboten werden nur Rezepte, die sich von hier installieren oder         
+                          │                   einstellen lassen.                                                        
+                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
+                          │  Aktion           │ installieren                                                        ▾ │ 
+                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
+                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
+                          │  Grund (optional) │ leer                                                                  │ 
+                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

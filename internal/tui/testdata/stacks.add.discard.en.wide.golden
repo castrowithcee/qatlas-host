@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Add a stack folder                                                                                                    
-                                                                                                                        
-         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Folder ║ /srv/stacks-examp╔═ Discard the changes ════════════════════════════════════ × ═╗                          ║ 
-         ╚══════════════════║ ⚠ Discard the changes to this form?                          ║══════════════════════════╝ 
-         absolute path. It i║                                                              ║                            
-         ╭──────────────────║ The changes you made here are lost.                          ║──────────────────────────╮ 
-  Stacks │ start            ║                                                              ║                        ▾ │ 
-         ╰──────────────────║                                   > cancel <  [!yes, do it ] ║──────────────────────────╯ 
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Add a stack folder                                                                         
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Monitoring          │> Folder ║ /srv/stacks-example_                                                            ║ 
+  ▸ ▦ Software            │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Network             │ ╔═ Discard the changes ════════════════════════════════════ × ═╗ore the questions           
+  ▾ ▤ Deployment          │ ║ ⚠ Discard the changes to this form?                          ║──────────────────────────╮ 
+       [Stacks]           │ ║                                                              ║                        ▾ │ 
+        Changes           │ ║ The changes you made here are lost.                          ║──────────────────────────╯ 
+        Runs              │ ║                                                              ║                            
+        Containers        │ ║                                   > cancel <  [!yes, do it ] ║                            
+        Proposals         │ ╚══════════════════════════════════════════════════════════════╝                            
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

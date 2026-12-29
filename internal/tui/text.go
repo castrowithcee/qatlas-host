@@ -18,12 +18,10 @@ const (
 	textAreaHost     kittui.TextID = "area.host"
 	textAreaPlatform               = tuiparts.TextAreaPlatform
 
-	textKeyZone                   = tuiparts.TextKeyZone
-	textKeyPrevArea kittui.TextID = "key.prevarea"
-	textKeyNextArea kittui.TextID = "key.nextarea"
-	textKeyDetails                = tuiparts.TextKeyDetails
-	textFilterKeep                = tuiparts.TextFilterKeep
-	textFilterClear               = tuiparts.TextFilterClear
+	textKeyZone     = tuiparts.TextKeyZone
+	textKeyDetails  = tuiparts.TextKeyDetails
+	textFilterKeep  = tuiparts.TextFilterKeep
+	textFilterClear = tuiparts.TextFilterClear
 
 	textColStack     kittui.TextID = "col.stack"
 	textColCurrent   kittui.TextID = "col.current"
@@ -375,9 +373,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAreaRuns:   "Runs",
 			textAreaHost:   "Host",
 
-			textKeyPrevArea: "previous area",
-			textKeyNextArea: "next area",
-
 			textColStack:     "stack",
 			textColCurrent:   "current",
 			textColAvailable: "available",
@@ -562,9 +557,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAreaStacks: "Stacks",
 			textAreaRuns:   "Läufe",
 			textAreaHost:   "Host",
-
-			textKeyPrevArea: "voriger Bereich",
-			textKeyNextArea: "nächster Bereich",
 
 			textColStack:     "Stack",
 			textColCurrent:   "Version",

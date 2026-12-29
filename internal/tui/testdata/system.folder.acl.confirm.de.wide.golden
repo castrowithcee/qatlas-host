@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen  (Ordner)  Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Art: Ordner                                                                                                          │
-│ Besitzer cleo darf: lesen und schreiben                                                                              │
-│ Gruppe media darf: lesen                                                                                             │
-│ Alle anderen dürfen: nichts                                                                                          │
-│ Modus: 0750                                                                                                          │
-│ Zusätzliche Rechte (ACL) für einzelne Benutzer und Gruppen:                                                          │
-│ Benutzer ben erhält lesen, schreiben, ausführen (rwx), die Stufe der Gruppe begrenzt das aber auf: lesen, ausführen  │
-│ (r-x)                     ╔═ Host ändern ════════════════════════════════════════════ × ═╗                           │
-│ Gruppe dev darf: lesen, au║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║                           │
-│ Neue Dateien und Ordner da║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║                           │
-│ Benutzer ada darf: lesen, ║   Danach: nichts (---).                                      ║                           │
-│ Mit einer ACL ist die Stuf║                                                              ║lauben als die Stufe der   │
-│ Gruppe, und die Gruppe sel║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║                           │
-╰───────────────────────────║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║───────────────────────────╯
-                            ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
-                            ║ rückgängig machen.                                           ║                            
-                            ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
-                            ║   access:user:ben=---                                        ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+        Benutzer          ││ Art: Ordner                                                                               │
+        Gruppen           ││ Besitzer cleo darf: lesen und schreiben                                                   │
+       [Ordner]           ││ Gruppe media darf: lesen                                                                  │
+        Vorschläge        ││ Alle anderen dürfen: nichts                                                               │
+        Änderungen        ││ Modus: 0750                                                                               │
+        Protokoll         ││ Zusätzliche Rechte (ACL) für einzelne Benutzer und Gruppen:                               │
+        Updates           ││ Benutzer ben erhält lesen, schreiben, ausführen (rwx), die Stufe der Gruppe begrenzt das  │
+        Leitstellen       ││ aber auf: lesen, ausführen (r-x)                                                          │
+        Dienste           ││ Gruppe dev darf: lesen, ausführen (r-x)                                                   │
+  ▸ ▣ Sicherheit          ││╔═ Host ändern ════════════════════════════════════════════ × ═╗e:                         │
+  ▸ ◈ Backups             ││║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║                           │
+  ▸ ◷ Überwachung         ││║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║n Eintrag hier kann mehr   │
+  ▸ ▦ Software            ││║   Danach: nichts (---).                                      ║enfalls daran gebunden.    │
+  ▸ ◌ Netzwerk            │╰║                                                              ║───────────────────────────╯
+  ▸ ▤ Deployment          │ ║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║                            
+  ▸ ⚙ Einstellungen       │ ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║                            
+                          │ ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
+                          │ ║ rückgängig machen.                                           ║                            
+                          │ ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
+                          │ ║   access:user:ben=---                                        ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

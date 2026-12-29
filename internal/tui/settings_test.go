@@ -48,15 +48,15 @@ func seq(parts ...[]string) []string { return slices.Concat(parts...) }
 
 func keys(k ...string) []string { return k }
 
-// The ways to a page of the Settings area from the Stacks area: the area opens on the General form; up leaves
-// it for the sub-tab line, the arrows choose a sub-tab, and down enters its content.
+// The ways to a page of the Settings area from the Stacks area: the area opens on the General form, up leaves it
+// for the sidebar, and tab leads from an entry chosen there into its content.
 var (
 	toSubtabs  = keys("go:settings", "up")
 	toGeneral  = keys("go:settings")
-	toCreds    = keys("tab:deployment/credentials", "down")
-	toSchedule = keys("tab:platform/schedule", "down")
+	toCreds    = keys("tab:deployment/credentials", "tab")
+	toSchedule = keys("tab:platform/schedule", "tab")
 	toWindow   = keys("tab:deployment/window")
-	toNotify   = keys("tab:deployment/notifications", "down")
+	toNotify   = keys("tab:deployment/notifications", "tab")
 )
 
 // The ways to the folders in the Stacks area: the area itself, and the key view of the first folder.
@@ -67,7 +67,7 @@ var (
 
 func newSettingsModel(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
-	return newTestModel(t, i18n.English, b, wideWidth, 41) // one row more for the section line of the stack detail
+	return newTestModel(t, i18n.English, b, pageWidth, 41) // rows enough for the stack detail
 }
 
 // sendHidden sends keys and checks after each that no screen shows a hidden value.
@@ -99,48 +99,48 @@ func contains(t *testing.T, m *Model, want ...string) {
 	}
 }
 
-func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
+func TestSettingsAreaShowsItsPagesInTheSidebar(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, "go:settings")
 	contains(t, m, "General", "Schedule", "Host channels", "Storage", "Areas", "Profiles", "theme")
 	send(m, "tab:deployment/credentials")
-	contains(t, m, "Stacks", "Runs", "Containers", "Proposals", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups")
+	contains(t, m, "Stacks", "Runs", "Containers", "Proposals", "Credentials", "Maintenance wind", "Notifications", "Webhooks", "Backups")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
-		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)
+		t.Fatalf("the sidebar offers a page that lives in Stacks:\n%s", screen)
 	}
 	if n := len(settingsPages); n != 13 {
 		t.Fatalf("%d pages", n)
 	}
-	// Every page shows its content as soon as its sub-tab is chosen, without enter.
+	// Every page shows its content as soon as its entry is chosen.
 	for _, c := range []struct {
 		step string
 		page settingsPage
 		want string
-	}{{"tab:platform/general", pageGeneral, "theme"}, {"right", pageSchedule, "Anchor"}, {"right", pageHostNotify, "ops-hook"},
-		{"right", pageStorage, "No store could be read"}, {"right", pageAreas, "Deployment"}, {"right", pageProfiles, "Layers"}, {"right", pageGeneral, "theme"},
-		{"left", pageProfiles, "Layers"}, {"left", pageAreas, "Deployment"}, {"left", pageStorage, "No store could be read"}, {"left", pageHostNotify, "ops-hook"},
-		{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Maintenance window"},
-		{"right", pageNotify, "ops-hook"}, {"right", pageHooks, "not set up"}, {"right", pageBackups, "before a run"},
-		{"right", pageLimits, "Stacks in total"}, {"left", pageBackups, "before a run"}, {"left", pageHooks, "not set up"}, {"left", pageNotify, "ops-mail"}} {
+	}{{"tab:platform/general", pageGeneral, "theme"}, {"next", pageSchedule, "Anchor"}, {"next", pageHostNotify, "ops-hook"},
+		{"next", pageStorage, "No store could be read"}, {"next", pageAreas, "Deployment"}, {"next", pageProfiles, "Layers"},
+		{"prev", pageAreas, "Deployment"}, {"prev", pageStorage, "No store could be read"}, {"prev", pageHostNotify, "ops-hook"},
+		{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"next", pageWindow, "03:00"},
+		{"next", pageNotify, "ops-hook"}, {"next", pageHooks, "not set up"}, {"next", pageBackups, "before a run"},
+		{"next", pageLimits, "Stacks in total"}, {"prev", pageBackups, "before a run"}, {"prev", pageHooks, "not set up"}, {"prev", pageNotify, "ops-mail"}} {
 		send(m, c.step)
-		if m.set.page != c.page || m.focus() != kittui.ZoneSubtabs {
+		if m.set.page != c.page || m.focus() != kittui.ZoneSidebar {
 			t.Fatalf("page %q, zone %s", m.set.page, m.focus())
 		}
 		contains(t, m, c.want)
 	}
 }
 
-func TestEscInASettingsPageLeadsToTheSubtabLineThenToTheTabLine(t *testing.T) {
+func TestEscInASettingsPageLeadsToTheSidebarAndStaysThere(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toCreds...)
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "esc")
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.area != areaSettings || m.set.page != pageCreds {
 		t.Fatalf("area %s page %q", m.area, m.set.page)
 	}
 	send(m, "esc")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.area != areaSettings || m.set.page != pageCreds {
 		t.Fatalf("area %s page %q", m.area, m.set.page)
 	}
@@ -420,7 +420,7 @@ func TestSettingsKeysDoNothingOutsideTheirPage(t *testing.T) {
 		t.Fatal("a settings key acted in the Stacks area")
 	}
 	send(m, toSubtabs...)
-	send(m, "right")
+	send(m, "next")
 	send(m, "b", "F", "O", "t")
 	if m.modal != nil || m.set.form != nil && m.set.form.kind != formSchedule || len(b.actions()) != 0 || m.set.page != pageSchedule {
 		t.Fatalf("a settings key acted outside its page: page %q", m.set.page)

@@ -1,26 +1,26 @@
-◆ Qatlas Host  v1.2.3   ⠋ Update 1/2: demo-stack 0:00 +1
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- search • log • follow • close           actions • help 
-  Update of 2 stacks                         running 1/2
-                                                        
-  demo-stack  running                                   
-    APP_VERSION 1.4.2 -> 1.5.0  running                 
-      data-dirs  1s                                     
-      backup  9s                                        
-      pull  running 20s                                 
-  mail-relay  waiting                                   
-                                                        
-  Log of run 20261031T100000Z-demo-stack                
-  step run demo-stack at 0123456789ab (update APP_VERS… 
-  step data-dirs                                        
-  step backup                                           
-  info backup 20261031T100001Z-0123abcd, 12.0 MiB       
-  step pull                                             
-  info pulling example/app:1.5.0                        
-                                                        
-                                                        
-                                                        
-                                                        
-[ following ]  [ search ]                 lines 1-6 of 6
+◆ Qatlas Host  v1.2.3   Stacks               ⠋ 2 running
+─────┬──────────────────────────────────────────────────
+  ◉  │ search • log • follow • close     actions • help 
+  ◎  │  Update of 2 stacks                   running 1/2
+  ▣  │                                                  
+  ◈  │  demo-stack  running                             
+  ◷  │    APP_VERSION 1.4.2 -> 1.5.0  running           
+  ▦  │      data-dirs  1s                               
+  ◌  │      backup  9s                                  
+ [▤] │      pull  running 20s                           
+  ⚙  │  mail-relay  waiting                             
+     │                                                  
+     │  Log of run 20261031T100000Z-demo-stack          
+     │  step run demo-stack at 0123456789ab (update AP… 
+     │  step data-dirs                                  
+     │  step backup                                     
+     │  info backup 20261031T100001Z-0123abcd, 12.0 MiB 
+     │  step pull                                       
+     │  info pulling example/app:1.5.0                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │[ following ]  [ search ]           lines 1-6 of 6

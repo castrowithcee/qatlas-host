@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   Update rules   Backup   ▸Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- edit • discard                                                  actions • help 
-  Compose files of a stack                                                      
-                                                                                
-  Compose files of the stack demo-stack. Update rules, backup and check stay as 
-  they are.                                                                     
-                                                                                
-         ╔════════════════════════════════════════════════════════════════════╗ 
- > Files ║ compose.yaml, compose.prod.yaml                                    ║ 
-         ╚════════════════════════════════════════════════════════════════════╝ 
-         in merge order, relative to the stack folder. Empty uses the files     
-         Compose finds itself                                                   
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                          [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Compose        ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ edit • discard                                            actions • help 
+  ◎  │  Compose files of a stack                                                
+  ▣  │                                                                          
+  ◈  │  Compose files of the stack demo-stack. Update rules, backup and check   
+  ◷  │  stay as they are.                                                       
+  ▦  │                                                                          
+  ◌  │         ╔══════════════════════════════════════════════════════════════╗ 
+ [▤] │ > Files ║ compose.yaml, compose.prod.yaml                              ║ 
+  ⚙  │         ╚══════════════════════════════════════════════════════════════╝ 
+     │         in merge order, relative to the stack folder. Empty uses the     
+     │         files Compose finds itself                                       
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                    [ discard ]  [ save ] 

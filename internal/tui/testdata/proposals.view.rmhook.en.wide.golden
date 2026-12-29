@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  webhook removal                                                                                                h-0060 
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 15:00                                                                                                
-  expires    11-13 15:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    webhook h-0a1b2c3d: stack demo, instance system                                                                     
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The webhook h-0a1b2c3d of the stack demo is removed from the webhook receiver. Its secret address then gets 404     
-    within ten seconds and cannot be brought back. A person can add a new webhook.                                      
-    WARNING: The secret address of this webhook stops working for the stack demo. Other webhooks of the stack that      
-    stay: 1.                                                                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  webhook removal                                                                     h-0060 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ana (1001)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-30 15:00                                                                     
+  ▸ ▦ Software            │  expires    11-13 15:00                                                                     
+  ▸ ◌ Network             │  state      open                                                                            
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Proposed                                                                                   
+        Changes           │    webhook h-0a1b2c3d: stack demo, instance system                                          
+        Runs              │                                                                                             
+        Containers        │  Effect if applied now                                                                      
+       [Proposals]        │    The webhook h-0a1b2c3d of the stack demo is removed from the webhook receiver. Its       
+        Credentials       │    secret address then gets 404 within ten seconds and cannot be brought back. A person can 
+        Maintenance wind… │    add a new webhook.                                                                       
+        Notifications     │    WARNING: The secret address of this webhook stops working for the stack demo. Other      
+        Webhooks          │    webhooks of the stack that stay: 1.                                                      
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

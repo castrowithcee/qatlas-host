@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  data directories                                                                                               p-0021 
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 14:00                                                                                                
-  expires    11-13 14:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    stack: demo                                                                                                         
-    owner: the one the finding proposes                                                                                 
-    mode: 0750                                                                                                          
-    reason: after the import                                                                                            
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    Stack demo: these directories are missing and are created below its folder, with owner 999:999 and mode 0750:       
-      data/db  container user 999:999, host owner 999:999                                                               
-      logs  owner 999:999                                                                                               
-    No existing directory is changed and nothing outside the stack folder is touched. Then a run of the stack starts at 
-    the commit of the working copy. A deployed stack with backup rules is stopped for its backup and offline meanwhile, 
-    and a failed run is rolled back.                                                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  data directories                                                                    p-0021 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ana (1001)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-30 14:00                                                                     
+  ▸ ▦ Software            │  expires    11-13 14:00                                                                     
+  ▸ ◌ Network             │  state      open                                                                            
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Proposed                                                                                   
+        Changes           │    stack: demo                                                                              
+        Runs              │    owner: the one the finding proposes                                                      
+        Containers        │    mode: 0750                                                                               
+       [Proposals]        │    reason: after the import                                                                 
+        Credentials       │                                                                                             
+        Maintenance wind… │  Effect if applied now                                                                      
+        Notifications     │    Stack demo: these directories are missing and are created below its folder, with owner   
+        Webhooks          │    999:999 and mode 0750:                                                                   
+        Backups           │      data/db  container user 999:999, host owner 999:999                                    
+        Limits            │      logs  owner 999:999                                                                    
+  ▸ ⚙ Settings            │    No existing directory is changed and nothing outside the stack folder is touched. Then a 
+                          │    run of the stack starts at the commit of the working copy. A deployed stack with backup  
+                          │    rules is stopped for its backup and offline meanwhile, and a failed run is rolled back.  
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

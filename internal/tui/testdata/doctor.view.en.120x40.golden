@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- repair • check again • search • menu • quit • back                                                      actions • help 
-  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1                                                           
-  SEVERITY  SUBJECT                     AREA            REPAIR                                                          
-  ────────────────────────────────────────────────────────────────                                                      
-> ✗ error   unit of the deploy service  deploy service  needs root                                                      
-  ✓ ok      unit of the host service    host service                                                                    
-                                                                                                                        
-╭─ unit of the deploy service ─────────────────────────────────────────────────────────────────────────────── ✗ error ─╮
-│ ID: deploy-unit                                                                                                      │
-│ Area: deploy service                                                                                                 │
-│ Cause: the unit differs from the one of this release                                                                 │
-│ Next step: Run sudo qhost doctor deploy-unit.                                                                        │
-│ Repair: Write the unit of this release.                                                                              │
-│   - write /etc/systemd/system/qhost-deploy.service                                                                   │
-│ The repair needs root.                                                                                               │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ repair • check again • search • menu • quit • back                           actions • help 
+  ▸ ◎ Host                │  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1                                
+  ▸ ▣ Security            │  SEVERITY  SUBJECT                     AREA            REPAIR                               
+  ▸ ◈ Backups             │  ────────────────────────────────────────────────────────────────                           
+  ▸ ◷ Monitoring          │> ✗ error   unit of the deploy service  deploy service  needs root                           
+  ▸ ▦ Software            │  ✓ ok      unit of the host service    host service                                         
+  ▸ ◌ Network             │                                                                                             
+  ▾ ▤ Deployment          │╭─ unit of the deploy service ──────────────────────────────────────────────────── ✗ error ─╮
+       [Stacks]           ││ ID: deploy-unit                                                                           │
+        Changes           ││ Area: deploy service                                                                      │
+        Runs              ││ Cause: the unit differs from the one of this release                                      │
+        Containers        ││ Next step: Run sudo qhost doctor deploy-unit.                                             │
+        Proposals         ││ Repair: Write the unit of this release.                                                   │
+        Credentials       ││   - write /etc/systemd/system/qhost-deploy.service                                        │
+        Maintenance wind… ││ The repair needs root.                                                                    │
+        Notifications     ││                                                                                           │
+        Webhooks          ││                                                                                           │
+        Backups           ││                                                                                           │
+        Limits            ││                                                                                           │
+  ▸ ⚙ Settings            ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+                          ││                                                                                           │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

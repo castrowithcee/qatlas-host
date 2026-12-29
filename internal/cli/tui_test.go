@@ -362,11 +362,9 @@ func TestTUIHelpNamesTheSetupKey(t *testing.T) {
 	}
 }
 
-func TestTUICommandReadsEveryNavigationFormAndDefaultsToTabs(t *testing.T) {
-	forms := map[string]string{"": uiprefs.NavigationTabs, "navigation: tabs\n": uiprefs.NavigationTabs,
-		"navigation: pathline\n": uiprefs.NavigationPathLine, "navigation: header\n": uiprefs.NavigationPathHeader,
-		"navigation: choice\n": uiprefs.NavigationHeaderChoice}
-	for yaml, want := range forms {
+func TestTUICommandReadsEveryNavigationFormAsTheSidebar(t *testing.T) {
+	forms := []string{"", "navigation: tabs\n", "navigation: pathline\n", "navigation: header\n", "navigation: choice\n", "navigation: sidebar\n"}
+	for _, yaml := range forms {
 		startService(t, func(net.Conn) (uint32, error) { return 0, nil })
 		out, started := fakeTerminal(t)
 		dir := filepath.Join(os.Getenv("HOME"), ".qatlas", "qhost")
@@ -379,7 +377,7 @@ func TestTUICommandReadsEveryNavigationFormAndDefaultsToTabs(t *testing.T) {
 		if code, stderr := runOn(out, "tui"); code != 0 || len(*started) != 1 {
 			t.Fatalf("%q: code %d, stderr %q", yaml, code, stderr)
 		}
-		if p := (*started)[0]; p.Prefs.Navigation != want || len(p.PrefsWarnings) != 0 {
+		if p := (*started)[0]; p.Prefs.Navigation != uiprefs.NavigationSidebar || len(p.PrefsWarnings) != 0 {
 			t.Fatalf("%q: navigation %q, warnings %v", yaml, p.Prefs.Navigation, p.PrefsWarnings)
 		}
 	}

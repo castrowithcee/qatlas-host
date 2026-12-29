@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+5 Zugangsdaten Wartungsfenster(Benachrichtigungen)Webhooks Backups Limits   
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-  Einstellungen des Kanals                                                      
-                                                                                
-        ╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗──────╮ 
-  Webhoo║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║      │ 
-        ║                                                              ║──────╯ 
-        ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║══════╗ 
-> Signat║ wieder.                                                      ║      ║ 
-        ║ $ sudo qhost notify add --type webhook --events succeeded    ║══════╝ 
-        ║   --output json -- deploy-hook                               ║        
-        ║                                                              ║──────╮ 
-  Logs m║                              > abbrechen <  [ ja, mit sudo ] ║    ▾ │ 
-        ╚══════════════════════════════════════════════════════════════╝──────╯ 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Deployment › Benachrichtigungen     ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │  Einstellungen des Kanals                                                
+  ▣  │                                                                          
+  ◈  │                    ╭───────────────────────────────────────────────────╮ 
+  ◷  │  Webhook-URL       │ (eingegeben, verborgen)                           │ 
+  ▦  │  ╔═ Benachrichtigungskanal anlegen ═════════════════════════ × ═╗──────╯ 
+  ◌  │  ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║══════╗ 
+ [▤] │> ║                                                              ║      ║ 
+  ⚙  │  ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║══════╝ 
+     │  ║ wieder.                                                      ║        
+     │  ║ $ sudo qhost notify add --type webhook --events succeeded    ║──────╮ 
+     │  ║   --output json -- deploy-hook                               ║    ▾ │ 
+     │  ║                                                              ║──────╯ 
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

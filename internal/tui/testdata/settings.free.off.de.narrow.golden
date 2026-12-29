@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
-   Allgemein  (Host)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile    
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-Name                                                                            
-               ╭──────────────────────────────────────────────────────────────╮ 
-   Anzeigename │ leer                                                         │ 
-               ╰──────────────────────────────────────────────────────────────╯ 
-Vorschläge                                                                      
-                    ╔═════════════════════════════════════════════════════════╗ 
- > Freie Vorschläge ║ aus                                                   ▾ ║ 
-                    ╚═════════════════════════════════════════════════════════╝ 
-                    Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht   
-                    prüft und nicht rückgängig machen kann                      
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Einstellungen › Host                ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │Name                                                                      
+  ▣  │               ╭────────────────────────────────────────────────────────╮ 
+  ◈  │   Anzeigename │ leer                                                   │ 
+  ◷  │               ╰────────────────────────────────────────────────────────╯ 
+  ▦  │Vorschläge                                                                
+  ◌  │                    ╔═══════════════════════════════════════════════════╗ 
+  ▤  │ > Freie Vorschläge ║ aus                                             ▾ ║ 
+ [⚙] │                    ╚═══════════════════════════════════════════════════╝ 
+     │                    Agenten dürfen Befehle vorschlagen, die Qatlas Host   
+     │                    nicht prüft und nicht rückgängig machen kann          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

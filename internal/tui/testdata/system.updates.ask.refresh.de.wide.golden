@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ Der Host braucht einen Neustart.                                                                               │
-│     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter. Drücke p, um zu sehen,      │
-│     welche Pakete das sind.                                                                                          │
-│     [ Host neu starten (B) ]                                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                                               
-  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                                                      
-                            ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-  PAKET        INSTALLIERT  ║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
-  ──────────────────────────║                                                              ║                            
-> libdemo1     1.2.3-1      ║ Die Paketverwaltung fragt die Paketquellen über das          ║                            
-  demo-tools   2.0-1        ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
-  demo-server  3.1-2        ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
-                            ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
-                            ║ Minuten darauf.                                              ║                            
-                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
-                            ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Benutzer          ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
+        Gruppen           ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter.  │
+        Ordner            ││     Drücke p, um zu sehen, welche Pakete das sind.                                        │
+        Vorschläge        ││     [ Host neu starten (B) ]                                                              │
+        Änderungen        │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Protokoll         │  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades.                    
+       [Updates]          │  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.                           
+        Leitstellen       │                                                                                             
+        Dienste           │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                
+  ▸ ▣ Sicherheit          │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗───────────                 
+  ▸ ◈ Backups             │>║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║                            
+  ▸ ◷ Überwachung         │ ║                                                              ║                            
+  ▸ ▦ Software            │ ║ Die Paketverwaltung fragt die Paketquellen über das          ║se verteilt                 
+  ▸ ◌ Netzwerk            │ ║ Netzwerk, welche Updates es gibt. Es wird nichts             ║                            
+  ▸ ▤ Deployment          │ ║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║                            
+  ▸ ⚙ Einstellungen       │ ║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║                            
+                          │ ║ Minuten darauf.                                              ║                            
+                          │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                          │ ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -13,7 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
-var toProfiles = keys("tab:platform/profiles", "down")
+var toProfiles = keys("tab:platform/profiles", "tab")
 
 const (
 	profileBaseText = "format: 1\nupdates:\n  automatic: true\nrecipes:\n  - demo-tool\n"

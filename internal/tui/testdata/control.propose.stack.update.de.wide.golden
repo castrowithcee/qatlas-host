@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Vorschlag: Stack aktualisieren                                                                                        
-                                                                                                                        
-Schlägt vor, einen Stack auf die Versionen zu setzen, die seine Update-Regel erlaubt. Angeboten werden nur Stacks mit   
-einem Update. Auf dem Host geschieht nichts, bis dort ein Admin den Vorschlag freigibt.                                 
-                                                                                                                        
-                   ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Stack            ║ shop, gestört                                                                                  ▾ ║ 
-                   ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                   Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht system ist.                      
-                   ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Grund (optional) │ leer                                                                                             │ 
-                   ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Vorschlag: Stack aktualisieren                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │Schlägt vor, einen Stack auf die Versionen zu setzen, die seine Update-Regel erlaubt.        
+  ▸ ◷ Überwachung         │Angeboten werden nur Stacks mit einem Update. Auf dem Host geschieht nichts, bis dort ein    
+  ▸ ▦ Software            │Admin den Vorschlag freigibt.                                                                
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
+    ⌖[Leitstelle]         │> Stack            ║ shop, gestört                                                       ▾ ║ 
+  ▸ ⚙ Einstellungen       │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
+                          │                   Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht       
+                          │                   system ist.                                                               
+                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
+                          │  Grund (optional) │ leer                                                                  │ 
+                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

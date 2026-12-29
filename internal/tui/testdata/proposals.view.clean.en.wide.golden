@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  storage cleanup                                                                                                p-0040 
-                                                                                                                        
-  why proposed: disk is filling up                                                                                      
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 15:00                                                                                                
-  expires    11-13 15:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    No further content: the proposal asks to delete the expired data of the deploy service of this engine.              
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    Expired logs and history entries of the deploy service of this engine (action log, service log, release note cache) 
-    are deleted for good, as each store would delete them itself at its next write. Entries inside their retention are  
-    kept. A deleted entry cannot be restored. Backups, run history, channels and settings are not touched.              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  storage cleanup                                                                     p-0040 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  why proposed: disk is filling up                                                           
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  from       ana (1001)                                                                      
+  ▸ ◌ Network             │  submitted  10-30 15:00                                                                     
+  ▾ ▤ Deployment          │  expires    11-13 15:00                                                                     
+        Stacks            │  state      open                                                                            
+        Changes           │                                                                                             
+        Runs              │  Proposed                                                                                   
+        Containers        │    No further content: the proposal asks to delete the expired data of the deploy service   
+       [Proposals]        │    of this engine.                                                                          
+        Credentials       │                                                                                             
+        Maintenance wind… │  Effect if applied now                                                                      
+        Notifications     │    Expired logs and history entries of the deploy service of this engine (action log,       
+        Webhooks          │    service log, release note cache) are deleted for good, as each store would delete them   
+        Backups           │    itself at its next write. Entries inside their retention are kept. A deleted entry       
+        Limits            │    cannot be restored. Backups, run history, channels and settings are not touched.         
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

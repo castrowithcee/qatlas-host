@@ -31,7 +31,7 @@ func demoTroubled() pkgmgr.Overview {
 // troubledUpdates is Host > Updates with three cards: the restart, the package list and automatic updates that do not run.
 func troubledUpdates(t *testing.T, height int) *Model {
 	t.Helper()
-	m, _ := systemModel(t, i18n.English, 80, height)
+	m, _ := systemModel(t, i18n.English, 86, height) // 80 cells beside the strip
 	auto := demoAutoOwn(true)
 	auto.Active = false
 	m.autoSrc = autoSource(auto, nil)
@@ -53,14 +53,14 @@ func TestTheFirstCardIsOpenAndTheListKeepsItsRowsOnASmallScreen(t *testing.T) {
 	lacks(t, "page", s, titleReboot, textReboot, "restart host (B)", titleOldList, titleAutoOff, "libdemo1", "demo-server")
 	fsHasNot(t, "page", s, textOldList, "last refreshed 9 days ago. Newer updates are not shown")
 
-	// At 22 rows the open card closes first, and the list keeps its rows.
-	m = troubledUpdates(t, 22)
+	// At 20 rows the open card closes first, and the list keeps its rows.
+	m = troubledUpdates(t, 20)
 	s = flat(m.render())
 	lacks(t, "small page", s, titleOldList, titleReboot, titleAutoOff, "libdemo1", "demo-tools", "demo-server")
 	fsHasNot(t, "small page", s, textReboot)
 
 	// Where not even the titles fit, a line counts the others.
-	m = troubledUpdates(t, 17)
+	m = troubledUpdates(t, 15)
 	s = flat(m.render())
 	lacks(t, "low page", s, titleReboot, "More notices need a taller window: 1.", "libdemo1")
 }
@@ -80,10 +80,10 @@ func TestCardsAreReachedAndFoldedWithTheKeys(t *testing.T) {
 	fsHasNot(t, "closed card", flat(m.render()), textReboot)
 	send(m, "up")
 	if m.focus() == kittui.ZoneRows || m.markedCard() {
-		t.Fatalf("up from the first card does not lead to the line above: %s", m.focus())
+		t.Fatalf("up from the first card does not lead to the sidebar: %s", m.focus())
 	}
 	// What was folded stays, also after a read.
-	send(m, "down", "R")
+	send(m, "tab", "R")
 	s := flat(m.render())
 	lacks(t, "page read again", s, textOldList, "Setting them up again turns them on.")
 	fsHasNot(t, "page read again", s, textReboot)
@@ -127,10 +127,10 @@ func TestACardGoesWithItsCause(t *testing.T) {
 func TestCardsOfAPageOfTextScrollWithItAndFoldWithTheKeys(t *testing.T) {
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
 	m, _ := sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 0, revertID), orders)
-	m.height = 24
+	m.height = 20
 	m.render()
 	const way = "start Qatlas Host there"
-	send(m, "down", "down")
+	send(m, "tab", "down")
 	if !m.markedCard() || !strings.Contains(flat(m.render()), way) {
 		t.Fatalf("down does not mark the card:\n%s", m.render())
 	}
@@ -142,7 +142,7 @@ func TestCardsOfAPageOfTextScrollWithItAndFoldWithTheKeys(t *testing.T) {
 	}
 	send(m, "home", "up", "up")
 	if m.focus() == kittui.ZoneRows {
-		t.Fatal("up at the top does not lead to the line above")
+		t.Fatal("up at the top does not lead to the sidebar")
 	}
 	m.mouseOn = true
 	m.render()
@@ -166,7 +166,7 @@ func TestEveryCardTextIsInBothLanguagesWithoutSemicolonOrCommand(t *testing.T) {
 }
 
 func TestAListGetsItsCursorBackAfterACardWasMarked(t *testing.T) {
-	m, _ := systemModel(t, i18n.English, wideWidth, 40)
+	m, _ := systemModel(t, i18n.English, pageWidth, 40)
 	toProposalsPage(t, m, demoHostProposals(t))
 	m.sys.prop.err = client.ErrNotRunning // the page keeps what it read before
 	before := m.render()
@@ -174,7 +174,7 @@ func TestAListGetsItsCursorBackAfterACardWasMarked(t *testing.T) {
 	if !m.markedCard() || m.render() == before {
 		t.Fatalf("the card is not marked:\n%s", m.render())
 	}
-	send(m, "up", "down")
+	send(m, "up", "tab")
 	if got := m.render(); got != before {
 		t.Fatalf("the page after the way up and back:\n%s\nwant:\n%s", got, before)
 	}

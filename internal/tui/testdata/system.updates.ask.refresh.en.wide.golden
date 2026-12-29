@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ The host needs a restart.                                                                                      │
-│     1 package takes effect only after a restart. Until then the old versions keep running. Press p to see which      │
-│     packages these are.                                                                                              │
-│     [ restart host (B) ]                                                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Automatic updates run without Qatlas Host, through unattended-upgrades.                                               
-  Package list refreshed 2 days ago. Newer updates are not shown.                                                       
-                                                                                                                        
-  PACKAGE      INSTALLED  AV╔═ Change the host ════════════════════════════════════════ × ═╗                            
-  ──────────────────────────║ ⚠ Refresh the list of available packages?                    ║                            
-> libdemo1     1.2.3-1    1.║                                                              ║                            
-  demo-tools   2.0-1      2.║ The package manager asks the package sources, over the       ║                            
-  demo-server  3.1-2      3.║ network, which updates exist. Nothing is installed. Its      ║                            
-                            ║ output shows here while it runs. If another update is        ║                            
-                            ║ running, it waits up to 10 minutes for it to finish.         ║                            
-                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
-                            ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Users             ││   ▾ ⚠ The host needs a restart.                                                           │
+        Groups            ││     1 package takes effect only after a restart. Until then the old versions keep         │
+        Folders           ││     running. Press p to see which packages these are.                                     │
+        Proposals         ││     [ restart host (B) ]                                                                  │
+        Changes           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Log               │  Automatic updates run without Qatlas Host, through unattended-upgrades.                    
+       [Updates]          │  Package list refreshed 2 days ago. Newer updates are not shown.                            
+        Control stations  │                                                                                             
+        Services          │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
+  ▸ ▣ Security            │  ──────────────────────────────────────────────────────────────────                         
+  ▸ ◈ Backups             │>╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ ⚠ Refresh the list of available packages?                    ║                            
+  ▸ ▦ Software            │ ║                                                              ║ges                         
+  ▸ ◌ Network             │ ║ The package manager asks the package sources, over the       ║                            
+  ▸ ▤ Deployment          │ ║ network, which updates exist. Nothing is installed. Its      ║                            
+  ▸ ⚙ Settings            │ ║ output shows here while it runs. If another update is        ║                            
+                          │ ║ running, it waits up to 10 minutes for it to finish.         ║                            
+                          │ ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                          │ ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

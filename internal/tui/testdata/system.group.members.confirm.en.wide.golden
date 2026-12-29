@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      NAME        GID    MEMBERS                                                                                        
-      ──────────────────────────                                                                                        
-  ▾ ■ Groups (5)                                                                                                        
-      ada         1000   ada                                                                                            
-      ben         1001   ben                                                                                            
-      cleo        1002   cleo                                                                                           
->     media       1003   cleo                                                                                           
-      backup-ops  1004                                                                                                  
-  ▾ ■ System groups (8)                                                                                                 
-      root        0      roo╔═ Change the host ════════════════════════════════════════ × ═╗                            
-      daemon      1      dae║ ⚠ Add ada, ben to the group media. Remove cleo from the      ║                            
-      adm         4         ║   group media.                                               ║                            
-      sudo        27     ada║                                                              ║                            
-      users       100       ║ Runs with sudo, goes into the journal and can be undone.     ║                            
-      qhost       998    ada║ $ gpasswd -a ada media                                       ║                            
-      docker      999    ada║ $ gpasswd -a ben media                                       ║                            
-      nogroup     65534  nob║ $ gpasswd -d cleo media                                      ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
+        Users             │      ──────────────────────────                                                             
+       [Groups]           │  ▾ ■ Groups (5)                                                                             
+        Folders           │      ada         1000   ada                                                                 
+        Proposals         │      ben         1001   ben                                                                 
+        Changes           │      cleo        1002   cleo                                                                
+        Log               │>     media       1003   cleo                                                                
+        Updates           │      backup-ops  1004                                                                       
+        Control stations  │  ▾ ■ System groups (8)                                                                      
+        Services          │      root        0      root                                                                
+  ▸ ▣ Security            │      daemon      1      daemon                                                              
+  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ ⚠ Add ada, ben to the group media. Remove cleo from the      ║                            
+  ▸ ▦ Software            │ ║   group media.                                               ║                            
+  ▸ ◌ Network             │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+  ▸ ⚙ Settings            │ ║ $ gpasswd -a ada media                                       ║                            
+                          │ ║ $ gpasswd -a ben media                                       ║                            
+                          │ ║ $ gpasswd -d cleo media                                      ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

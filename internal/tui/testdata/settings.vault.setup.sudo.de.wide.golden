@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche   Profile                                                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  Tresor einrichten                                                                                                     
-                                                                                                                        
-                             ╭────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Passphrase                 │ (eingegeben, verborgen)                                                                │ 
-                             ╰────────────────────────────────────────────────────────────────────────────────────────╯ 
-                             ╔════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Passphrase wiederholen     ║ ••••••••••••••••••••••••_                                                              ║ 
-                             ╚════════════════════════════════════════════════════════════════════════════════════════╝ 
-                             verborgen, später nötig, um den Tresor zu ändern. Der Wiederherstellungsschlüssel öffnet   
-                            ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║──────────────────────────╮ 
-  Öffnet nach einem Neustart║                                                              ║                        ▾ │ 
-                            ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║──────────────────────────╯ 
-                            ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║                            
-                            ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║                            
-                            ║ nicht hat.                                                   ║                            
-                            ║ $ sudo qhost vault setup --stdin --output json               ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  Tresor einrichten                                                                          
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                             ╭─────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Passphrase                 │ (eingegeben, verborgen)                                     │ 
+  ▸ ▦ Software            │                             ╰─────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │                             ╔═════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Passphrase wiederholen     ║ ••••••••••••••••••••••••_                                   ║ 
+  ▾ ⚙ Einstellungen       │                             ╚═════════════════════════════════════════════════════════════╝ 
+        Allgemein         │                             verborgen, später nötig, um den Tresor zu ändern. Der           
+        Zeitplan          │                             Wiederherstellungsschlüssel öffnet ihn, wenn du sie vergisst    
+       [Host-Kanäle]      │                             ╭─────────────────────────────────────────────────────────────╮ 
+        Speicher          │ ╔═ Tresor ändern ══════════════════════════════════════════ × ═╗                        ▾ │ 
+        Bereiche          │ ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║──────────────────────────╯ 
+        Profile           │ ║                                                              ║                            
+                          │ ║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║                            
+                          │ ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║                            
+                          │ ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║                            
+                          │ ║ nicht hat.                                                   ║                            
+                          │ ║ $ sudo qhost vault setup --stdin --output json               ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

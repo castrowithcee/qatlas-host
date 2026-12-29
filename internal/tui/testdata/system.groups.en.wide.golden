@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- new group • members • rename • delete • search • menu • reload • quit • back                            actions • help 
-      NAME        GID    MEMBERS                                                                                        
-      ──────────────────────────                                                                                        
-  ▾ ■ Groups (5)                                                                                                        
->     ada         1000   ada                                                                                            
-      ben         1001   ben                                                                                            
-      cleo        1002   cleo                                                                                           
-      media       1003   cleo                                                                                           
-      backup-ops  1004                                                                                                  
-  ▾ ■ System groups (8)                                                                                                 
-      root        0      root                                                                                           
-      daemon      1      daemon                                                                                         
-      adm         4                                                                                                     
-      sudo        27     ada,ben                                                                                        
-      users       100                                                                                                   
-      qhost       998    ada                                                                                            
-      docker      999    ada                                                                                            
-      nogroup     65534  nobody                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ new group • members • rename • delete • search • menu • reload • back        actions • help 
+  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
+        Users             │      ──────────────────────────                                                             
+       [Groups]           │  ▾ ■ Groups (5)                                                                             
+        Folders           │>     ada         1000   ada                                                                 
+        Proposals         │      ben         1001   ben                                                                 
+        Changes           │      cleo        1002   cleo                                                                
+        Log               │      media       1003   cleo                                                                
+        Updates           │      backup-ops  1004                                                                       
+        Control stations  │  ▾ ■ System groups (8)                                                                      
+        Services          │      root        0      root                                                                
+  ▸ ▣ Security            │      daemon      1      daemon                                                              
+  ▸ ◈ Backups             │      adm         4                                                                          
+  ▸ ◷ Monitoring          │      sudo        27     ada,ben                                                             
+  ▸ ▦ Software            │      users       100                                                                        
+  ▸ ◌ Network             │      qhost       998    ada                                                                 
+  ▸ ▤ Deployment          │      docker      999    ada                                                                 
+  ▸ ⚙ Settings            │      nogroup     65534  nobody                                                              
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

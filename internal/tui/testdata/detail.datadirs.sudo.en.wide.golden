@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   ▸Overview   Update rules ╔═ Create data directories ════════════════════════════════ × ═╗                            
-────────────────────────────║ ⚠ Create the missing data directories of the stack demo-     ║────────────────────────────
-                            ║   stack and deploy it?                                       ║             actions • help 
-  Create data directories   ║                                                              ║                            
-                            ║ Only the directories below are created, with this owner and  ║                            
-  Missing below /srv/stacks/║ mode. Existing directories stay as they are. Then a run of   ║                            
-    data/db                 ║ the stack is started.                                        ║                            
-    data/files              ║ stack folder: /srv/stacks/demo-stack                         ║                            
-                            ║ owner: 1000:1000                                             ║                            
-        ╔═══════════════════║ mode: 0750                                                   ║══════════════════════════╗ 
-> Owner ║ 1000:1000_        ║   data/db                                                    ║                          ║ 
-        ╚═══════════════════║   data/files                                                 ║══════════════════════════╝ 
-        UID:GID of the user ║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║                            
-        ╭───────────────────║   --yes --output json -- demo-stack                          ║──────────────────────────╮ 
-  Mode  │ 0750              ║                                                              ║                          │ 
-        ╰───────────────────║                               > cancel <  [ yes, with sudo ] ║──────────────────────────╯ 
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◎ Host               ▐│ ╔═ Create data directories ════════════════════════════════ × ═╗                            
+  ▸ ▣ Security           ▐│ ║ ⚠ Create the missing data directories of the stack demo-     ║                            
+  ▸ ◈ Backups            ▐│ ║   stack and deploy it?                                       ║                            
+  ▸ ◷ Monitoring         ▐│ ║                                                              ║                            
+  ▸ ▦ Software           ▐│ ║ Only the directories below are created, with this owner and  ║                            
+  ▸ ◌ Network            ▐│ ║ mode. Existing directories stay as they are. Then a run of   ║                            
+  ▾ ▤ Deployment         ▐│ ║ the stack is started.                                        ║══════════════════════════╗ 
+        Stacks           ▐│>║ stack folder: /srv/stacks/demo-stack                         ║                          ║ 
+         [Overview]      ▐│ ║ owner: 1000:1000                                             ║══════════════════════════╝ 
+          Update rules   ▐│ ║ mode: 0750                                                   ║00:1000                     
+          Backup         ▐│ ║   data/db                                                    ║──────────────────────────╮ 
+          Compose        ▐│ ║   data/files                                                 ║                          │ 
+          Check          ▐│ ║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║──────────────────────────╯ 
+        Changes          ▐│ ║   --yes --output json -- demo-stack                          ║                            
+        Runs             ▐│ ║                                                              ║                            
+        Containers       ▐│ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Proposals        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Credentials      ▕│                                                                                             
+        Maintenance wind…▕│                                                                                             
+        Notifications    ▕│                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

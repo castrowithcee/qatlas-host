@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3           ⠋ Lauf web-shop 19:00:30
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  Stacks(Änderungen)Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- abbrechen • ja, ausführen             Aktionen • Hilfe 
-  ⚠ 4 Änderungen nacheinander committen und jede       ▐
-    ausrollen?                                         ▐
-                                                       ▐
-  Jeder Eintrag bekommt einen eigenen Commit, der bei  ▐
-  einem Ordner mit Remote gepusht wird. Der nächste    ▐
-  beginnt, wenn der Lauf beendet ist. Ein gescheiterter▐
-  Stack wird zurückgenommen, die übrigen laufen weiter.▐
-  Nach einem gescheiterten Push beginnt der Rest dieses▐
-  Ordners nicht. Ein inzwischen geänderter Eintrag wird▐
-  ausgelassen.                                         ▐
-                                                       ▐
-  demo-stack  /srv/stacks-example                      ▕
-    demo-stack/.env  geändert                          ▕
-    demo-stack/compose.yaml  geändert                  ▕
-                                                       ▕
-  mail-relay  /srv/stacks-example                      ▕
-    mail-relay/.env  geändert                          ▕
-                                                       ▕
-  shop, shop-worker  /srv/stacks-example               ▕
+◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ abbrechen • ja, ausführen       Aktionen • Hilfe 
+  ◎  │  ⚠ 4 Änderungen nacheinander committen und jede ▐
+  ▣  │    ausrollen?                                   ▐
+  ◈  │                                                 ▐
+  ◷  │  Jeder Eintrag bekommt einen eigenen Commit, der▐
+  ▦  │  bei einem Ordner mit Remote gepusht wird. Der  ▐
+  ◌  │  nächste beginnt, wenn der Lauf beendet ist. Ein▐
+ [▤] │  gescheiterter Stack wird zurückgenommen, die   ▐
+  ⚙  │  übrigen laufen weiter. Nach einem gescheiterten▐
+     │  Push beginnt der Rest dieses Ordners nicht. Ein▐
+     │  inzwischen geänderter Eintrag wird ausgelassen.▐
+     │                                                 ▐
+     │  demo-stack  /srv/stacks-example                ▐
+     │    demo-stack/.env  geändert                    ▕
+     │    demo-stack/compose.yaml  geändert            ▕
+     │                                                 ▕
+     │  mail-relay  /srv/stacks-example                ▕
+     │    mail-relay/.env  geändert                    ▕
+     │                                                 ▕
+     │  shop, shop-worker  /srv/stacks-example         ▕
+     │    shared/app.env  geändert                     ▕
+  »  │                                                 ▕

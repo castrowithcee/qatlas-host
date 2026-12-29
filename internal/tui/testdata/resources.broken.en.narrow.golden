@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups[Monitoring]Software Network Deployment Settings
-   Usage   Logs  (Alerts)                                                       
-────────────────────────────────────────────────────────────────────────────────
- change • search • menu • reload • quit • back                   actions • help 
-╭──────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ✗ The resources cannot be read.                                          │
-│     the settings file /var/lib/qhost/resource-alerts.json of the resource    │
-│     alerts cannot be used (invalid). Fix or remove the file; until then the  │
-│     watch for scarce resources does not run                                  │
-│     [ reload (R) ]                                                           │
-╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Monitoring › Alerts                  ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ change • search • menu • reload • quit • back             actions • help 
+  ◎  │╭────────────────────────────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ The resources cannot be read.                                    │
+  ◈  ││     the settings file /var/lib/qhost/resource-alerts.json of the       │
+ [◷] ││     resource alerts cannot be used (invalid). Fix or remove the file;  │
+  ▦  ││     until then the watch for scarce resources does not run             │
+  ◌  ││     [ reload (R) ]                                                     │
+  ▤  │╰────────────────────────────────────────────────────────────────────────╯
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

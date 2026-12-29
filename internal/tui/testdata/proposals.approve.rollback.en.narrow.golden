@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
-────────╔═ Approve a proposal ═════════════════════════════════════ × ═╗────────
-        ║ ⚠ Why proposed: “The update of the demo app broke the        ║ • help 
-  rollba║   login.” Approve proposal p-0030 and set the stack demo     ║ p-0030▐
-        ║   back?                                                      ║       ▐
-  why pr║                                                              ║       ▐
-        ║ Choose what happens to the data. Cancel changes nothing.     ║       ▐
-  from  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║       ▐
-  submit║ DB_VERSION: 16.2 -> 16.1                                     ║       ▐
-  expire║ Keep data: the data stays as it is. The older version may    ║       ▐
-  state ║ not understand data that a newer one migrated.               ║       ▐
-        ║ Restore data: the stack is stopped, its current data is      ║       ▐
-  Propos║ backed up if it has backup rules, and the backup of that     ║       ▐
-    stac║ update is put back.                                          ║       ▐
-    upda║ !! Restoring discards everything written to the data since   ║       ▐
-        ║ that update. This cannot be undone.                          ║       ▐
-  Effect║                                                              ║       ▐
-    The ║                  [ Keep data ]  > cancel <  [!Restore data ] ║01.    ▐
-    Thes╚══════════════════════════════════════════════════════════════╝       ▐
-       APP_VERSION: 2.0.0 -> 1.9.0                                             ▕
-       DB_VERSION: 16.2 -> 16.1                                                ▕
-    Afterwards the stack is pinned on these versions: no update and no         ▕
+◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  ╔═ Approve a proposal ═════════════════════════════════════ × ═╗ p-0030▐
+  ▣  │  ║ ⚠ Why proposed: “The update of the demo app broke the        ║       ▐
+  ◈  │  ║   login.” Approve proposal p-0030 and set the stack demo     ║       ▐
+  ◷  │  ║   back?                                                      ║       ▐
+  ▦  │  ║                                                              ║       ▐
+  ◌  │  ║ Choose what happens to the data. Cancel changes nothing.     ║       ▐
+ [▤] │  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║       ▐
+  ⚙  │  ║ DB_VERSION: 16.2 -> 16.1                                     ║       ▐
+     │  ║ Keep data: the data stays as it is. The older version may    ║       ▐
+     │  ║ not understand data that a newer one migrated.               ║       ▐
+     │  ║ Restore data: the stack is stopped, its current data is      ║       ▐
+     │  ║ backed up if it has backup rules, and the backup of that     ║       ▐
+     │  ║ update is put back.                                          ║       ▐
+     │  ║ !! Restoring discards everything written to the data since   ║       ▐
+     │  ║ that update. This cannot be undone.                          ║n r-   ▐
+     │  ║                                                              ║       ▐
+     │  ║                  [ Keep data ]  > cancel <  [!Restore data ] ║       ▐
+     │  ╚══════════════════════════════════════════════════════════════╝       ▐
+     │       DB_VERSION: 16.2 -> 16.1                                          ▐
+     │    Afterwards the stack is pinned on these versions: no update and no   ▕
+  »  │    maintenance window moves it on until you release it.                 ▕

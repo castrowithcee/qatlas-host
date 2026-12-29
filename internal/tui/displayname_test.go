@@ -32,7 +32,7 @@ func toDisplayNameField(t *testing.T, m *Model, b *fakeBackend, info DisplayName
 
 func displayNameModel(t *testing.T, info DisplayNameInfo) (*Model, *fakeRoot) {
 	t.Helper()
-	m, f := systemModel(t, i18n.English, wideWidth, 40)
+	m, f := systemModel(t, i18n.English, pageWidth, 40)
 	toDisplayNameField(t, m, m.backend.(*fakeBackend), info)
 	return m, f
 }

@@ -1,44 +1,44 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Gruppe • Weg • Schlüssel zeigen • Menü • Neu laden • Beenden • Zurück                                 Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ✗ Der Host antwortet nicht.                                                                                      │
-│     Beide Wege sind gescheitert: Es gibt keine direkte Verbindung, und qrelay lässt diese Leitstelle nicht           │
-│     verbinden: Ihr Benutzer hat nicht das Recht oder nicht den Zugang zum Client von qrelay. qrelay meldete: no      │
-│     right assigned to this user                                                                                      │
-│     Nächster Schritt: Der Host-Dienst verbindet als Benutzer qhost, der qrelay nicht nutzen darf, und Qatlas Host    │
-│     kann das von hier aus nicht vergeben. Ein Administrator dieses Servers nimmt den Benutzer in die Gruppe von      │
-│     qrelay auf, ordnet das Recht zu und startet den Host-Dienst neu. Dann drücke R.                                  │
-│     [ Neu laden (R) ]                                                                                                │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  db.example.org:2222                                                                                                  ▐
-                                                                                                                       ▐
-╭─ Zustand ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Zustand            nicht erreichbar                                                                                 │▐
-│ Zuletzt abgefragt  2026-10-28 09:30:00                                                                              │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Messwerte ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Version         -                                                                                                   │▐
-│ CPU             -                                                                                                   │▐
-│ Alarme          nicht verfügbar                                                                                     │▐
-│ Letztes Backup  nicht verfügbar                                                                                     │▐
-│ Offene Updates  nicht verfügbar                                                                                     │▐
-│                                                                                                                     │▐
-│ Der Host hat noch nicht geantwortet, darum gibt es keine Messwerte.                                                 │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Stacks ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Der Host hat nicht geantwortet, seine Stacks sind daher nicht bekannt.                                              │▐
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▐
-╭─ Kopplung ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮▐
-│ Adresse                                 db.example.org                                                              │▐
-│ Port                                    2222                                                                        │▐
-│ Über qrelay                             bob/db/ssh                                                                  │▐
-│ Zuletzt genutzter Weg                   -                                                                           │▐
-│ Typ des Host-Keys                       ssh-ed25519                                                                 │▕
-│ Kennung dieser Leitstelle auf dem Host  office                                                                      │▕
-│ Rolle                                   lesen                                                                       │▕
-│ Gekoppelt seit                          2026-10-20 08:00:00                                                         │▕
-│ Gruppe                                  -                                                                           │▕
-│ Fingerabdruck des Host-Keys                                                                                         │▕
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                  │▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Gruppe • Weg • Schlüssel zeigen • Menü • Neu laden • Beenden • Zurück      Aktionen • Hilfe 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││   ▾ ✗ Der Host antwortet nicht.                                                           │
+  ▸ ◈ Backups             ││     Beide Wege sind gescheitert: Es gibt keine direkte Verbindung, und qrelay lässt diese │
+  ▸ ◷ Überwachung         ││     Leitstelle nicht verbinden: Ihr Benutzer hat nicht das Recht oder nicht den Zugang    │
+  ▸ ▦ Software            ││     zum Client von qrelay. qrelay meldete: no right assigned to this user                 │
+  ▸ ◌ Netzwerk            ││     Nächster Schritt: Der Host-Dienst verbindet als Benutzer qhost, der qrelay nicht      │
+  ▸ ▤ Deployment          ││     nutzen darf, und Qatlas Host kann das von hier aus nicht vergeben. Ein Administrator  │
+    ⌖[Leitstelle]         ││     dieses Servers nimmt den Benutzer in die Gruppe von qrelay auf, ordnet das Recht zu   │
+  ▸ ⚙ Einstellungen       ││     und startet den Host-Dienst neu. Dann drücke R.                                       │
+                          ││     [ Neu laden (R) ]                                                                     │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │  db.example.org:2222                                                                       ▐
+                          │                                                                                            ▐
+                          │╭─ Zustand ────────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Zustand            nicht erreichbar                                                      │▐
+                          ││ Zuletzt abgefragt  2026-10-28 09:30:00                                                   │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Version         -                                                                        │▐
+                          ││ CPU             -                                                                        │▐
+                          ││ Alarme          nicht verfügbar                                                          │▐
+                          ││ Letztes Backup  nicht verfügbar                                                          │▐
+                          ││ Offene Updates  nicht verfügbar                                                          │▐
+                          ││                                                                                          │▐
+                          ││ Der Host hat noch nicht geantwortet, darum gibt es keine Messwerte.                      │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Der Host hat nicht geantwortet, seine Stacks sind daher nicht bekannt.                   │▐
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯▐
+                          │╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────╮▐
+                          ││ Adresse                                 db.example.org                                   │▐
+                          ││ Port                                    2222                                             │▐
+                          ││ Über qrelay                             bob/db/ssh                                       │▐
+                          ││ Zuletzt genutzter Weg                   -                                                │▕
+                          ││ Typ des Host-Keys                       ssh-ed25519                                      │▕
+                          ││ Kennung dieser Leitstelle auf dem Host  office                                           │▕
+                          ││ Rolle                                   lesen                                            │▕
+                          ││ Gekoppelt seit                          2026-10-20 08:00:00                              │▕
+                          ││ Gruppe                                  -                                                │▕
+                          ││ Fingerabdruck des Host-Keys                                                              │▕
+  « Einklappen            ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                       │▕

@@ -51,7 +51,7 @@ func logsPageJSON(t *testing.T, service string, page, pages int) string {
 // logsModel shows Monitoring > Logs of an interface without root over a fake root hook that answers qhost logs.
 func logsModel(t *testing.T, lang i18n.Lang) (*Model, *fakeRoot) {
 	t.Helper()
-	m, f := systemModel(t, lang, wideWidth, 40)
+	m, f := systemModel(t, lang, pageWidth, 40)
 	sum := logsSummaryJSON(t)
 	f.reports = func(argv []string) string {
 		if !slices.Contains(argv, "--full") {
@@ -65,7 +65,7 @@ func logsModel(t *testing.T, lang i18n.Lang) (*Model, *fakeRoot) {
 		}
 		return logsPageJSON(t, service, 1, 3)
 	}
-	send(m, "tab:monitoring/logs", "down")
+	send(m, "tab:monitoring/logs", "tab")
 	return m, f
 }
 

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-> Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host check a stack at once. A     │
-│ first setup listens only o╔═ Webhook receiver ═══════════════════════════════════════ × ═╗herwise.                   │
-╰───────────────────────────║ ⚠ Set up the webhook receiver on 127.0.0.1:8480?             ║───────────────────────────╯
-                            ║                                                              ║                            
-           ╭────────────────║ This creates the system user qhost-hook, its configuration   ║──────────────────────────╮ 
-   Address │ empty          ║ and the unit qhost-hook.service and starts it. It changes    ║                          │ 
-           ╰────────────────║ nothing for the stacks.                                      ║──────────────────────────╯ 
-                            ║                                                              ║                            
-                            ║                                   > cancel <  [ yes, do it ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││ The webhook receiver is not set up. It lets a call of a secret address make Qatlas Host   │
+  ▸ ◈ Backups             ││ check a stack at once. A first setup listens only on this host, on 127.0.0.1:8480, unless │
+  ▸ ◷ Monitoring          ││ the address below says otherwise.                                                         │
+  ▸ ▦ Software            │╰╔═ Webhook receiver ═══════════════════════════════════════ × ═╗───────────────────────────╯
+  ▸ ◌ Network             │ ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480?             ║                            
+  ▾ ▤ Deployment          │ ║                                                              ║──────────────────────────╮ 
+        Stacks            │ ║ This creates the system user qhost-hook, its configuration   ║                          │ 
+        Changes           │ ║ and the unit qhost-hook.service and starts it. It changes    ║──────────────────────────╯ 
+        Runs              │ ║ nothing for the stacks.                                      ║                            
+        Containers        │ ║                                                              ║                            
+        Proposals         │ ║                                   > cancel <  [ yes, do it ] ║                            
+        Credentials       │ ╚══════════════════════════════════════════════════════════════╝                            
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+>      [Webhooks]         │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

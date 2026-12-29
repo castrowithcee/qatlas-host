@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Settings             
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Propose to install updates                                                                                            
-                                                                                                                        
-Proposes to update the host when an administrator there applies it. Security updates alone are not offered, because     
-they only run directly and the host does not permit that.                                                               
-                                                                                                                        
-                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Updates           ║ all updates                                                                                   ▾ ║ 
-                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                    The host is never restarted.                                                                        
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Reason (optional) │ empty                                                                                           │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  Propose to install updates                                                                 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │Proposes to update the host when an administrator there applies it. Security updates alone   
+  ▸ ◷ Monitoring          │are not offered, because they only run directly and the host does not permit that.           
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                    ╔══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Updates           ║ all updates                                                        ▾ ║ 
+    ⌖[Control]            │                    ╚══════════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Settings            │                    The host is never restarted.                                             
+                          │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+                          │  Reason (optional) │ empty                                                                │ 
+                          │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

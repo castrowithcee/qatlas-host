@@ -38,7 +38,7 @@ func TestAnomaliesShowGroupsOfSystemFilesAndTheirFiles(t *testing.T) {
 func TestAnomaliesAcceptAGroupAndAFileAndStartTheCheck(t *testing.T) {
 	m, f := anomaliesModel(t, i18n.English, 1000, demoFiles(t))
 	f.report = `{"accepted":"g3","files":2}`
-	send(m, "down", "M")
+	send(m, "tab", "M")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "$ sudo qhost host security accept g3 --output json") {
 		t.Fatalf("no question for the group:\n%s", m.render())
 	}
@@ -87,7 +87,7 @@ func TestGoldenSecurityFiles(t *testing.T) {
 				m := newTestModel(t, lang, demoBackend(), dim[0], dim[1])
 				m.euid = func() int { return 1000 }
 				m.hostProps = demoFiles(t)
-				send(m, "tab:security/anomalies", "down")
+				send(m, "tab:security/anomalies", "tab")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "security.files."+name+"."+size+".golden", screen+"\n")

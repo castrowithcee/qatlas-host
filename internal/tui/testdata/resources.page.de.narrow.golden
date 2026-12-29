@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups[Überwachung]Software Netzwerk Deployment +1›
-   Auslastung   Logs  (Alarme)                                                  
-────────────────────────────────────────────────────────────────────────────────
- ändern • Suchen • Menü • Neu laden • Beenden • Zurück         Aktionen • Hilfe 
-  Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb, wie  
-  unter Dauer steht.                                                            
-                                                                                
-  ÜBERWACHT                WARNUNG  KRITISCH  DAUER                             
-  ─────────────────────────────────────────────────                             
-> Plattenplatz                85 %      95 %     5m                             
-  Inodes                      85 %      95 %     5m                             
-  Speicher mit Swap           90 %      95 %    10m                             
-  CPU-Last                    1.5x        2x    15m                             
-  Plattenvorhersage  unter 7 Tagen         -      -                             
-                                                                                
-                                                                                
-                                                                                
-╭─ Plattenplatz ───────────────────────────────────────────────────────────────╮
-│ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine volle    │
-│ Platte hindert Datenbanken und Container am Schreiben. Warnung und kritisch  │
-│ gelten je, sobald der Anteil so lange wie unter Dauer an der Schwelle oder   │
-│ darüber blieb.                                                               │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Überwachung › Alarme                ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ ändern • Suchen • Menü • Neu laden • Beenden • Zurück • Aktionen • Hilfe 
+  ◎  │  Eine Stufe gilt erst, wenn ein Wert so lange über seiner Schwelle blieb,
+  ▣  │  wie unter Dauer steht.                                                  
+  ◈  │                                                                          
+ [◷] │  ÜBERWACHT                WARNUNG  KRITISCH  DAUER                       
+  ▦  │  ─────────────────────────────────────────────────                       
+  ◌  │> Plattenplatz                85 %      95 %     5m                       
+  ▤  │  Inodes                      85 %      95 %     5m                       
+  ⚙  │  Speicher mit Swap           90 %      95 %    10m                       
+     │  CPU-Last                    1.5x        2x    15m                       
+     │  Plattenvorhersage  unter 7 Tagen         -      -                       
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │╭─ Plattenplatz ─────────────────────────────────────────────────────────╮
+     ││ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine    │
+     ││ volle Platte hindert Datenbanken und Container am Schreiben. Warnung   │
+     ││ und kritisch gelten je, sobald der Anteil so lange wie unter Dauer an  │
+     ││ der Schwelle oder darüber blieb.                                       │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

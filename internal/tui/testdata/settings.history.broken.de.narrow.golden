@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Einstellungen]
-   Allgemein  (Host)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile    
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-Vorschläge                                                                     ▕
-                    ╔═════════════════════════════════════════════════════════╗▕
- > Freie Vorschläge ║ aus                                                   ▾ ║▕
-                    ╚═════════════════════════════════════════════════════════╝▕
-                    Agenten dürfen Befehle vorschlagen, die Qatlas Host nicht  ▐
-                    prüft und nicht rückgängig machen kann                     ▐
-Verlauf der Auslastung                                                         ▐
-                          ╭───────────────────────────────────────────────────╮▐
-   Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-           │▐
-                          │ history.json of the usage history cannot be used  │▐
-                          │ (invalid). Fix or remove the file; until then the │▐
-                          │ host service runs without a history (die          │▐
-                          │ Einstellungsdatei ist nicht nutzbar, daher gibt   │▐
-                          │ es keinen Verlauf und hier keine Änderung)        │▐
-                          ╰───────────────────────────────────────────────────╯▐
-                                                                               ▐
-                                                                               ▐
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Einstellungen › Host                ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │Vorschläge                                                               ▕
+  ▣  │                    ╔═══════════════════════════════════════════════════╗▕
+  ◈  │ > Freie Vorschläge ║ aus                                             ▾ ║▕
+  ◷  │                    ╚═══════════════════════════════════════════════════╝▕
+  ▦  │                    Agenten dürfen Befehle vorschlagen, die Qatlas Host  ▐
+  ◌  │                    nicht prüft und nicht rückgängig machen kann         ▐
+  ▤  │Verlauf der Auslastung                                                   ▐
+ [⚙] │                          ╭─────────────────────────────────────────────╮▐
+     │   Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-     │▐
+     │                          │ history.json of the usage history cannot be │▐
+     │                          │ used (invalid). Fix or remove the file;     │▐
+     │                          │ until then the host service runs without a  │▐
+     │                          │ history (die Einstellungsdatei ist nicht    │▐
+     │                          │ nutzbar, daher gibt es keinen Verlauf und   │▐
+     │                          │ hier keine Änderung)                        │▐
+     │                          ╰─────────────────────────────────────────────╯▐
+     │                                                                         ▐
+     │                                                                         ▐
+     │                                                                         ▐
+     │                                                                          
+  »  │                                                                          

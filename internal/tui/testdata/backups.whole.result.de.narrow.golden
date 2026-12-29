@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
-  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
-────────────────────────────────────────────────────────────────────────────────
- nächster Schritt • noch einmal • Menü • Neu laden • Zurück    Aktionen • Hilfe 
-  Schritt 5 von 18: Paketquellen und Pakete                                     
-  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren
-  eigenen Quellen.                                                              
-                                                                                
-  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht oben.
-                                                                                
-  EINTRAG            ERGEBNIS             GUT ZU WISSEN                         
-  ───────────────────────────────────────────────────────────────────────────── 
-> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Servers bie… 
-  source:demo.list   ✓ wiederhergestellt                                        
-  package:restic       war schon da       dieser Server hat es schon            
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-  keine Paketquelle dieses Servers bietet es an                                 
+◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen     ⠋ Lauf web-shop 0:00
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ nächster Schritt • noch einmal • Menü • Zurück          Aktionen • Hilfe 
+  ◎  │  Schritt 5 von 18: Paketquellen und Pakete                               
+  ▣  │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit
+ [◈] │  ihren eigenen Quellen.                                                  
+  ◷  │                                                                          
+  ▦  │  Erledigt, aber nicht alles Angehakte kam zurück (es fehlen: 1). Es steht
+  ◌  │  oben.                                                                   
+  ▤  │                                                                          
+  ⚙  │  EINTRAG            ERGEBNIS             GUT ZU WISSEN                   
+     │  ─────────────────────────────────────────────────────────────────────── 
+     │> package:demo-tool  ⚠ nicht zurück       keine Paketquelle dieses Serve… 
+     │  source:demo.list   ✓ wiederhergestellt                                  
+     │  package:restic       war schon da       dieser Server hat es schon      
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │  keine Paketquelle dieses Servers bietet es an                           

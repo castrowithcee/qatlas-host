@@ -1,20 +1,20 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      STACK        VERSION  ╔═ start ══════════════════════════════════════════════════ × ═╗                BEFUNDE     
-      ──────────────────────║ ⚠ mail-relay starten (start)?                                ║─────────────────────────── 
-  [ ] demo-stack   1.4.2    ║                                                              ║02              1 Warnung   
-> [ ] mail-relay   3.1      ║ Startet die Container des Stacks, hebt die Markierung        ║10              keine       
-  [ ] old-tool     -        ║ „gestoppt“ auf und prüft den Stack. Fehlende Container       ║                keine       
-  [ ] photo-album  2.0.1    ║ werden aus dem letzten Rollout angelegt, ohne Update und     ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ ohne Backup. Ein nie ausgerollter Stack braucht ein deploy.  ║2:00            keine       
-  [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
-                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ◈ Backups            ▐│ ╔═ start ══════════════════════════════════════════════════ × ═╗oyt   1 Warnung             
+  ▸ ◷ Überwachung        ▐│>║ ⚠ mail-relay starten (start)?                                ║oppt  keine                 
+  ▸ ▦ Software           ▐│ ║                                                              ║ernt  keine                 
+  ▸ ◌ Netzwerk           ▐│ ║ Startet die Container des Stacks, hebt die Markierung        ║back  1 Fehler              
+  ▾ ▤ Deployment         ▐│ ║ „gestoppt“ auf und prüft den Stack. Fehlende Container       ║t     keine                 
+       [Stacks]          ▐│ ║ werden aus dem letzten Rollout angelegt, ohne Update und     ║nnt   2 Warnungen           
+        Änderungen       ▐│ ║ ohne Backup. Ein nie ausgerollter Stack braucht ein deploy.  ║                            
+        Läufe            ▐│ ║                                                              ║                            
+        Container        ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Vorschläge       ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Zugangsdaten     ▐│                                                                                             
+        Wartungsfenster  ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+        Webhooks         ▕│                                                                                             
+  « Einklappen            │                                                                                             

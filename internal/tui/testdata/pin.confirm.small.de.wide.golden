@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────╔═ pin ════════════════════════════════════════════════════ × ═╗────────────────────────────
-                            ║ ⚠ demo-stack pinnen?                                         ║           Aktionen • Hilfe 
-      STACK        VERSION  ║                                                              ║                BEFUNDE     
-      ──────────────────────║ Wartungsfenster und update lassen die Image-Versionen des    ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║ Stacks unverändert, bis du den Pin aufhebst.                 ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║                                                              ║10              keine       
-  [ ] old-tool     -        ║                             > abbrechen <  [ ja, ausführen ] ║                keine       
-  [ ] photo-album  2.0.1    ╚══════════════════════════════════════════════════════════════╝en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     zurückgerollt 10-30 12:00            keine       
-  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│ ╔═ pin ════════════════════════════════════════════════════ × ═╗AND   BEFUNDE               
+  ▸ ▣ Sicherheit         ▐│ ║ ⚠ demo-stack pinnen?                                         ║─────────────────           
+  ▸ ◈ Backups            ▐│>║                                                              ║oyt   1 Warnung             
+  ▸ ◷ Überwachung        ▐│ ║ Wartungsfenster und update lassen die Image-Versionen des    ║n     keine                 
+  ▸ ▦ Software           ▐│ ║ Stacks unverändert, bis du den Pin aufhebst.                 ║ernt  keine                 
+  ▸ ◌ Netzwerk           ▕│ ║                                                              ║back  1 Fehler              
+  ▾ ▤ Deployment         ▕│ ║                             > abbrechen <  [ ja, ausführen ] ║t     keine                 
+       [Stacks]          ▕│ ╚══════════════════════════════════════════════════════════════╝nnt   2 Warnungen           
+        Änderungen       ▕│                                                                                             
+        Läufe            ▕│                                                                                             
+  « Einklappen            │                                                                                             

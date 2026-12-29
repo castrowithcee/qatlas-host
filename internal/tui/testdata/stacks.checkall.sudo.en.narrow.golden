@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
-      ──╔═ check all ══════════════════════════════════════════════ × ═╗        
-> [ ] de║ ⚠ Ask the registries now about all stacks?                   ║        
-  [ ] ma║                                                              ║        
-  [ ] ol║ This asks the registries of the images, so the requests      ║        
-  [ ] ph║ leave the host. Asks the registries for newer image versions ║        
-  [ ] we║ now. This can take minutes and changes nothing in the        ║        
-  [ ] wi║ stacks.                                                      ║        
-        ║ $ sudo qhost stack updates --refresh --output json           ║        
-        ║                                                              ║        
-        ║                               > cancel <  [ yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
+  ▣  │      ─────────────────────────────────────────────────────────────       
+  ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning        
+  ◷  │  ╔═ check all ══════════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Ask the registries now about all stacks?                   ║        
+  ◌  │  ║                                                              ║        
+ [▤] │  ║ This asks the registries of the images, so the requests      ║        
+  ⚙  │  ║ leave the host. Asks the registries for newer image versions ║s       
+     │  ║ now. This can take minutes and changes nothing in the        ║        
+     │  ║ stacks.                                                      ║        
+     │  ║ $ sudo qhost stack updates --refresh --output json           ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [ yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

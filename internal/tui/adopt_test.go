@@ -282,7 +282,7 @@ func TestAdoptRejectsWithTheCauseAndNoWayOn(t *testing.T) {
 			if c.edit != nil {
 				c.edit(b)
 			}
-			m := newTestModel(t, i18n.English, b, wideWidth, 40)
+			m := newTestModel(t, i18n.English, b, pageWidth, 40)
 			send(m, "go:containers", "up", "n")
 			// A project whose labels already rule it out is refused before the question where it goes.
 			if m.set.form != nil {

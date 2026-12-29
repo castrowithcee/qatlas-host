@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
-      ───────────────────────────────────────────────────────────────────                                               
-  ▾ ■ Users (3)                                                                                                         
-      ada        1000   yes                       yes     unknown                                                       
-      ben        1001   yes, without Qatlas Host  no      unknown                                                       
->     cleo       1002   no                        no      unknown  media                                                
-  ▾ ■ System accounts (3)                                                                                               
-      root       0      no                        no      unknown                                                       
-      daemon     1      no                        no      unknown                                                       
-      nobody     65534  no  ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-                            ║ Done: Lock cleo: no login is possible any more, with a       ║                            
-                            ║ password or an SSH key.                                      ║                            
-                            ║                                                              ║                            
-                            ║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║                            
-                            ║ back.                                                        ║                            
-                            ║                                                              ║                            
-                            ║ Check: passed.                                               ║                            
-                            ║                                                              ║                            
-                            ║                                                    > close < ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ cleo ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Home: /home/cleo                                                                                                     │
-│ Primary group: cleo                                                                                                  │
-│ Further groups: media                                                                                                │
-│ Access: no administrator                                                                                             │
-│ Login: unknown                                                                                                       │
-│ Login state and SSH keys are shown to root only.                                                                     │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+       [Users]            │      ───────────────────────────────────────────────────────────────────                    
+        Groups            │  ▾ ■ Users (3)                                                                              
+        Folders           │      ada        1000   yes                       yes     unknown                            
+        Proposals         │      ben        1001   yes, without Qatlas Host  no      unknown                            
+        Changes           │>     cleo       1002   no                        no      unknown  media                     
+        Log               │  ▾ ■ System accounts (3)                                                                    
+        Updates           │      root       0      no                        no      unknown                            
+        Control stations  │      daemon     1      no                        no      unknown                            
+        Services          │      nobody     65534  no                        no      unknown                            
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ Done: Lock cleo: no login is possible any more, with a       ║                            
+  ▸ ▦ Software            │ ║ password or an SSH key.                                      ║                            
+  ▸ ◌ Network             │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║                            
+  ▸ ⚙ Settings            │ ║ back.                                                        ║                            
+                          │ ║                                                              ║                            
+                          │ ║ Check: passed.                                               ║                            
+                          │ ║                                                              ║                            
+                          │ ║                                                    > close < ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ cleo ────────────────────────────────────────────────────────────────────────────────────╮
+                          ││ Home: /home/cleo                                                                          │
+                          ││ Primary group: cleo                                                                       │
+                          ││ Further groups: media                                                                     │
+                          ││ Access: no administrator                                                                  │
+                          ││ Login: unknown                                                                            │
+                          ││ Login state and SSH keys are shown to root only.                                          │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

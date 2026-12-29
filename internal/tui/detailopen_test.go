@@ -20,7 +20,7 @@ func wantDetail(t *testing.T, m *Model, engine, name string, from kittui.AreaID)
 	}
 	spec := m.frameSpec()
 	if spec.ActiveArea != areaDeployment || spec.ActiveTab != kittui.TabID(areaStacks) || m.detailOrigin() != from {
-		t.Fatalf("the tab line marks %s > %s, opened from %s", spec.ActiveArea, spec.ActiveTab, m.detailOrigin())
+		t.Fatalf("the sidebar marks %s > %s, opened from %s", spec.ActiveArea, spec.ActiveTab, m.detailOrigin())
 	}
 }
 
@@ -40,7 +40,7 @@ func twoEnginesStackContainers() *fakeBackend {
 
 func TestTheTabLineHasNoStackDetail(t *testing.T) {
 	if slices.ContainsFunc(areas(), func(a kittui.Area) bool { return a.ID == areaDetail }) {
-		t.Fatal("the stack detail is an area of the tab line")
+		t.Fatal("the stack detail is an area of the sidebar")
 	}
 }
 

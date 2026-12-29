@@ -88,7 +88,7 @@ func TestTheGuideWaitsForThePersonBeforeSudoAndReadsByItselfAsRoot(t *testing.T)
 	h := newGuideHost(t)
 	m, _ := backupModel(t, i18n.English, wideWidth, 40, testBackupTargets(t), placeholderBackupKey)
 	m.root = h.hook()
-	send(m, "tab:backups/whole", "down")
+	send(m, "tab:backups/whole", "tab")
 	if len(h.reqs) != 0 {
 		t.Fatalf("a command ran without the person: %v", h.reqs)
 	}

@@ -63,7 +63,7 @@ func TestAutoUpdatesSayInOneLineWhatWasFoundAndTheFormSaysItAll(t *testing.T) {
 			[]string{"The system's service for them, unattended-upgrades, is not installed"}},
 	} {
 		t.Run(name, func(t *testing.T) {
-			m, _ := systemModel(t, i18n.English, wideWidth, 40)
+			m, _ := systemModel(t, i18n.English, pageWidth, 40)
 			m.autoSrc = autoSource(tc.auto, nil)
 			toUpdatesPage(t, m, demoUpdates(), nil)
 			page := flat(m.render())

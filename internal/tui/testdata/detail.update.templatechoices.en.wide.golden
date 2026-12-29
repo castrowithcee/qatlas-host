@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   ▸Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard • back                                                                                 actions • help 
-  Tag filters                                                                                                           
-                                                                                                                        
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Variable │ APP_VERSION                                                                                            ▾ │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Pattern  │ empty                                                                                                    │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Template ║ choose to fill the pattern                                                                             ▾ ║ 
-           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-           ╔══════════════════════════════╗ edit afterwards                                                             
-           ║ > choose to fill the pattern ║                                                                             
-           ║   SemVer (1.2.3)             ║                                                                             
-           ║   CalVer (2025.11.2)         ║                                                                             
-           ║   With prefix (v1.2.3)       ║                                                                             
-           ║   With ending (1.2.3-alpine) ║                                                                             
-           ╚══════════════════════════════╝                                                                             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                 [ discard ]  [ apply ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard • back                                                      actions • help 
+  ▸ ◎ Host                │  Tag filters                                                                                
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Variable │ APP_VERSION                                                                 ▾ │ 
+  ▸ ▦ Software            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │  Pattern  │ empty                                                                         │ 
+        Stacks            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+          Overview        │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
+         [Update rules]   │> Template ║ choose to fill the pattern                                                  ▾ ║ 
+          Backup          │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
+          Compose         │           ╔══════════════════════════════╗ edit afterwards                                  
+          Check           │           ║ > choose to fill the pattern ║                                                  
+        Changes           │           ║   SemVer (1.2.3)             ║                                                  
+        Runs              │           ║   CalVer (2025.11.2)         ║                                                  
+        Containers        │           ║   With prefix (v1.2.3)       ║                                                  
+        Proposals         │           ║   With ending (1.2.3-alpine) ║                                                  
+        Credentials       │           ╚══════════════════════════════╝                                                  
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                      [ discard ]  [ apply ] 

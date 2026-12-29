@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
- hinzufügen • ändern • entfernen • nach oben • fertig          Aktionen • Hilfe 
-  Backup-Befehl                                                                 
-  Das Programm und seine Argumente, der Reihe nach. K und J verschieben den     
-  Eintrag.                                                                      
-                                                                                
-  ARGUMENT                                                                      
-  ────────                                                                      
-> pg_dump                                                                       
-  --clean                                                                       
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup        ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ hinzufügen • ändern • entfernen • nach oben • fertig    Aktionen • Hilfe 
+  ◎  │  Backup-Befehl                                                           
+  ▣  │  Das Programm und seine Argumente, der Reihe nach. K und J verschieben   
+  ◈  │  den Eintrag.                                                            
+  ◷  │                                                                          
+  ▦  │  ARGUMENT                                                                
+  ◌  │  ────────                                                                
+ [▤] │> pg_dump                                                                 
+  ⚙  │  --clean                                                                 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ New stacks wait for your decision.                                                                             │
-│     300 new stacks are hel╔═ Let new stacks start ═══════════════════════════════════ × ═╗imit: 10 new stacks at     │
-│     once.                 ║ ⚠ Let 2 new stacks in past the limit?                        ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-  New stacks held back in /s║ After this 1 stack starts. 1 of them cannot start yet, the   ║                            
-  Let them start once, raise║ list of stacks then says why. 298 stacks stay held back. The ║fore.                       
-                            ║ limits stay as they are.                                     ║                            
-      STACK    FOLDER       ║ new-003                                                      ║                            
-      ──────────────────────║ new-004                                                      ║                            
-  [-] all (300)             ║                                                              ║                           ▐
-  [ ] new-001  apps/new-001 ║                                   > cancel <  [ yes, do it ] ║                           ▕
-  [ ] new-002  apps/new-002 ╚══════════════════════════════════════════════════════════════╝                           ▕
-  [x] new-003  apps/new-003  cannot start: name already taken                                                          ▕
-> [x] new-004  apps/new-004  starts                                                                                    ▕
-  [ ] new-005  apps/new-005  starts                                                                                    ▕
-  [ ] new-006  apps/new-006  starts                                                                                    ▕
-  [ ] new-007  apps/new-007  starts                                                                                    ▕
-  [ ] new-008  apps/new-008  starts                                                                                    ▕
-  [ ] new-009  apps/new-009  starts                                                                                    ▕
-  [ ] new-010  apps/new-010  starts                                                                                    ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││   ▾ ⚠ New stacks wait for your decision.                                                  │
+  ▸ ◈ Backups             ││     300 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the  │
+  ▸ ◷ Monitoring          ││     limit: 10 new stacks at once.                                                         │
+  ▸ ▦ Software            │╰╔═ Let new stacks start ═══════════════════════════════════ × ═╗───────────────────────────╯
+  ▸ ◌ Network             │ ║ ⚠ Let 2 new stacks in past the limit?                        ║                            
+  ▾ ▤ Deployment          │ ║                                                              ║ The other stacks run as    
+       [Stacks]           │ ║ After this 1 stack starts. 1 of them cannot start yet, the   ║                            
+        Changes           │ ║ list of stacks then says why. 298 stacks stay held back. The ║                            
+        Runs              │ ║ limits stay as they are.                                     ║                            
+        Containers        │ ║ new-003                                                      ║                            
+        Proposals         │ ║ new-004                                                      ║                           ▐
+        Credentials       │ ║                                                              ║                           ▕
+        Maintenance wind… │ ║                                   > cancel <  [ yes, do it ] ║                           ▕
+        Notifications     │ ╚══════════════════════════════════════════════════════════════╝                           ▕
+        Webhooks          │> [x] new-004  apps/new-004  starts                                                         ▕
+        Backups           │  [ ] new-005  apps/new-005  starts                                                         ▕
+        Limits            │  [ ] new-006  apps/new-006  starts                                                         ▕
+  ▸ ⚙ Settings            │  [ ] new-007  apps/new-007  starts                                                         ▕
+                          │  [ ] new-008  apps/new-008  starts                                                         ▕
+                          │  [ ] new-009  apps/new-009  starts                                                         ▕
+                          │  [ ] new-010  apps/new-010  starts                                                         ▕
+  « Collapse              │  [ ] new-011  apps/new-011  starts                                                         ▕

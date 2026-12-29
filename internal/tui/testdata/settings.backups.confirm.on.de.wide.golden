@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks(Backups)Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den Commit wieder her.               │
-╰───────────────────────────╔═ Backups auf diesem Host ════════════════════════════════ × ═╗───────────────────────────╯
-                            ║ ⚠ Die Backups aller Stacks auf diesem Host wieder            ║                            
-                            ║   einschalten?                                               ║                            
-                            ║                                                              ║                            
-                            ║ Ein Lauf, der einen Stack ändert, sichert seine Daten wieder ║                            
-                            ║ vorher, außer der Stack hat seine Backups selbst             ║                            
-                            ║ ausgeschaltet.                                               ║                            
-                            ║                                                              ║                            
-                            ║                             > abbrechen <  [ ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │╭─ Backups ─────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││ Backups auf diesem Host sind für alle Stacks aus, ein Rollback stellt darum nur den       │
+  ▸ ◈ Backups             ││ Commit wieder her.                                                                        │
+  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │ ╔═ Backups auf diesem Host ════════════════════════════════ × ═╗                            
+  ▸ ◌ Netzwerk            │ ║ ⚠ Die Backups aller Stacks auf diesem Host wieder            ║                            
+  ▾ ▤ Deployment          │ ║   einschalten?                                               ║                            
+        Stacks            │ ║                                                              ║                            
+        Änderungen        │ ║ Ein Lauf, der einen Stack ändert, sichert seine Daten wieder ║                            
+        Läufe             │ ║ vorher, außer der Stack hat seine Backups selbst             ║                            
+        Container         │ ║ ausgeschaltet.                                               ║                            
+        Vorschläge        │ ║                                                              ║                            
+        Zugangsdaten      │ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Wartungsfenster   │ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+       [Backups]          │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

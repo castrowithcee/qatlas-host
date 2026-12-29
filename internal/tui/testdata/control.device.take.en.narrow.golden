@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
-                                         actions • help 
-      HOST                 STATE               KEY SWAP 
-      ───────────────────────────────────────────────── 
-  ▾ ■ Customers (1)                                     
->     web.example.org      reachable           -        
-  ▾ ■ Family (1)                                        
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │      HOST                 STATE         KEY SWAP 
+  ▣  │      ─────────────────────────────────────────── 
+  ◈  │  ▾ ■ Customers (1)                               
+  ◷  │>     web.example.org      reachable     -        
+  ▦  │  ▾ ■ Family (1)                                  
+  ◌  │      db.example.org:2222  unreachable…  -        
   ╔═ Take over the hosts ════════════════════════ × ═╗  
-  ║ ⚠ Take over the hosts of this list? New ones: 2. ║  
+ [║ ⚠ Take over the hosts of this list? New ones: 2. ║  
   ║                                                  ║  
   ║ New hosts come with their group and wait here    ║  
   ║ until they let this control station in. A host   ║  
@@ -38,13 +38,13 @@
   ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-  This host asks every host in the list over SSH every 5
-  minutes only fixed read questions and changes nothing 
-  on its own.                                           
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │  This host asks every host in the list over SSH  
+     │  every 5 minutes only fixed read questions and   
+  »  │  changes nothing on its own.                     

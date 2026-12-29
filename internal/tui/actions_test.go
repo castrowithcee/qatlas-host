@@ -18,7 +18,7 @@ import (
 
 func newActionModel(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
-	return newTestModel(t, i18n.English, b, wideWidth, 60)
+	return newTestModel(t, i18n.English, b, pageWidth, 60)
 }
 
 func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {

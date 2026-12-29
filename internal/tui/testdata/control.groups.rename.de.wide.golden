@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Gruppe umbenennen                                                                                                     
-                                                                                                                        
-Der neue Name gilt für jeden Host der Gruppe. Es ändert sich nur die Liste dieser Leitstelle.                           
-                                                                                                                        
-             ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Neuer Name ║ Customers_                                                                                             ║ 
-             ╚════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-             1 bis 40 Zeichen, keine nicht druckbaren Zeichen.                                                          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                           [ Verwerfen ]  [ speichern ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Gruppe umbenennen                                                                          
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │Der neue Name gilt für jeden Host der Gruppe. Es ändert sich nur die Liste dieser            
+  ▸ ◷ Überwachung         │Leitstelle.                                                                                  
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │             ╔═════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Neuer Name ║ Customers_                                                                  ║ 
+    ⌖[Leitstelle]         │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Einstellungen       │             1 bis 40 Zeichen, keine nicht druckbaren Zeichen.                               
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                [ Verwerfen ]  [ speichern ] 

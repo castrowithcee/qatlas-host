@@ -112,7 +112,7 @@ func TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile(t *testing.T) {
 			}
 		}
 	}
-	step("photo-album", "\x1b[B\x1b[B") // down twice: from the tab line over the sub-tab line into the list
+	step("photo-album", "\t") // from the sidebar into the list
 	step("", "\r")
 	step("API_SIGNING_KEY", "n")
 	step("Set a secret", "PTY_SECRET\t"+ptyValue)

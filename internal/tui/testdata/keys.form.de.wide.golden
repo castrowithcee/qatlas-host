@@ -1,47 +1,47 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Backup eines Stacks                                                                                                   
-                                                                                                                        
-  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben unverändert.                         
-                    ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗                    
-                    ║ / suchen…                                                                    ║══════════════════╗ 
- > Backups für diese║                                                                              ║                ▾ ║ 
-                    ║ Dieser Bildschirm                                                            ║══════════════════╝ 
-                    ║ > enter      Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder          ║isten unten bleiben 
-                    ║ >                                übernimmt den markierten Eintrag.           ║                    
-                    ║   tab        nächstes Feld       Wechselt zum nächsten Feld des Formulars.   ║──────────────────╮ 
-   Datenordner      ║   shift+tab  voriges Feld        Wechselt zum vorigen Feld des Formulars.    ║                  │ 
-                    ║   ctrl+s     speichern           Speichert Ihre Änderungen.                  ║──────────────────╯ 
-                    ║   space      markieren           Öffnet die Auswahl des Feldes.              ║──────────────────╮ 
-   Volumes          ║                                                                              ║ertaste hakt ab)  │ 
-                    ║ Überall                                                                      ║──────────────────╯ 
-                    ║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║──────────────────╮ 
-   Befehl           ║                                  dieses Bildschirms.                         ║                  │ 
-                    ║   :          Befehle             Öffnet eine Seite oder führt eine Aktion    ║──────────────────╯ 
-                    ║                                  aus, jeweils über den Namen.                ║──────────────────╮ 
-   Andere Datenbank ║   F3         laufende Arbeit     Listet die laufende Arbeit und wie die      ║                ▾ │ 
-                    ║                                  letzte Arbeit endete.                       ║──────────────────╯ 
-                    ║   !          Meldungen           Zeigt die Meldungen mit ihren Details.      ║──────────────────╮ 
-   Aufbewahren (Anza║   ctrl+c     Beenden             Beendet das Programm sofort, ohne           ║                  │ 
-                    ║                                  Rückfrage.                                  ║──────────────────╯ 
-                    ║   esc        Zurück              Geht einen Schritt zurück oder schließt,    ║──────────────────╮ 
-   Höchstalter (Tage║                                  was offen ist.                              ║                  │ 
-                    ║   k/F4       Aktionen            Listet die Aktionen dieses Bildschirms und  ║──────────────────╯ 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Backup eines Stacks                                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
+  ▸ ◷ Überwachung         │  unverändert.                                                                               
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk      ╔═ Aktionen ═══════════════════════════════════════════════════════════════ × ═╗══════════════════╗ 
+  ▾ ▤ Deployment    ║ / suchen…                                                                    ║                ▾ ║ 
+        Stacks      ║                                                                              ║══════════════════╝ 
+          Übersicht ║ Dieser Bildschirm                                                            ║tacks vor einem     
+          Update-Reg║ > enter      Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder          ║                    
+         [Backup]   ║ >                                übernimmt den markierten Eintrag.           ║──────────────────╮ 
+          Compose   ║   tab        nächstes Feld       Wechselt zum nächsten Feld des Formulars.   ║                  │ 
+          Prüfung   ║   shift+tab  voriges Feld        Wechselt zum vorigen Feld des Formulars.    ║──────────────────╯ 
+        Änderungen  ║   ctrl+s     speichern           Speichert Ihre Änderungen.                  ║──────────────────╮ 
+        Läufe       ║   space      markieren           Öffnet die Auswahl des Feldes.              ║mes der Compose-  │ 
+        Container   ║                                                                              ║                  │ 
+        Vorschläge  ║ Überall                                                                      ║──────────────────╯ 
+        Zugangsdaten║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║──────────────────╮ 
+        Wartungsfens║                                  dieses Bildschirms.                         ║                  │ 
+        Benachrichti║   :          Befehle             Öffnet eine Seite oder führt eine Aktion    ║──────────────────╯ 
+        Webhooks    ║                                  aus, jeweils über den Namen.                ║──────────────────╮ 
+        Backups     ║   |          Seitenleiste        Klappt die Seitenleiste zu einem Streifen   ║                ▾ │ 
+        Limits      ║                                  mit Icons ein oder wieder aus.              ║──────────────────╯ 
+  ▸ ⚙ Einstellungen ║   F3         laufende Arbeit     Listet die laufende Arbeit und wie die      ║──────────────────╮ 
+                    ║                                  letzte Arbeit endete.                       ║                  │ 
+                    ║   !          Meldungen           Zeigt die Meldungen mit ihren Details.      ║──────────────────╯ 
+                    ║   ctrl+c     Beenden             Beendet das Programm sofort, ohne           ║──────────────────╮ 
+                    ║                                  Rückfrage.                                  ║                  │ 
+                    ║   esc        Zurück              Geht einen Schritt zurück oder schließt,    ║──────────────────╯ 
+                    ║                                  was offen ist.                              ║                    
+                    ║   k/F4       Aktionen            Listet die Aktionen dieses Bildschirms und  ║                    
                     ║                                  die überall gültigen auf, jede mit Taste    ║                    
                     ║                                  und einem Satz.                             ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                                   ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

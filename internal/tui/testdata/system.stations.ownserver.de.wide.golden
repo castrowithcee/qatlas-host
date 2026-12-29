@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicher╔═ Host ändern ════════════════════════════════════════════ × ═╗  Einstellungen             
-   Benutzer   Gruppen   Ordn║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║)  Dienste                  
-────────────────────────────║   gültig für 1h)?                                            ║────────────────────────────
-                            ║                                                              ║           Aktionen • Hilfe 
-  KENNUNG  ROLLE     FINGERA║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║ LETZTER ZUGRIFF            
-  ──────────────────────────║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║────────────────────        
-> office   lesen     SHA256:║ Schlüssel und trägt dessen öffentlichen Teil in              ║ 2026-10-28 09:30:00        
-  lab      anfragen  SHA256:║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║ nie                        
-                            ║ einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur ║                            
-                            ║ den dauerhaften Schlüssel der Leitstelle anmelden kann. Das  ║                            
-                            ║ Token mit dem privaten Teil erscheint einmal auf dem         ║                            
-                            ║ nächsten Bildschirm und wird nirgends gespeichert. Der       ║                            
-                            ║ Reiter Änderungen nimmt die Einladung zurück. Die Leitstelle ║                            
-                            ║ kann außerdem die Schlüssel der Backups dieses Hosts         ║                            
-                            ║ verwahren, jeden so verschlüsselt, dass nur sie ihn liest.   ║                            
-                            ║ Koppelt sie ohne dies, bleibt sie ohne die Schlüssel.        ║                            
-                            ║ profiles: Ein Profil zuweisen und Updates, Rezepte und       ║                            
-                            ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,    ║                            
-                            ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.    ║                            
-                            ║ recipes: Software aus einer festen Liste mit root-Rechten    ║                            
-                            ║ installieren und einstellen. Nie mit einem Geheimnis, kein   ║                            
-                            ║ Port wird geöffnet.                                          ║                            
-                            ║ services: Dienste neu starten, außer denen für Zugang und    ║                            
-                            ║ Schutz, etwa SSH.                                            ║                            
-                            ║ stacks: Alle Stacks der System-Engine neu starten und nach   ║                            
-                            ║ ihrer Regel aktualisieren, auch spätere. Rootless Stacks     ║                            
-                            ║ erlaubt ein Admin mit sudo auf ihrer Instanz.                ║                            
-                            ║ updates: Updates mit root-Rechten einspielen. Nie ein        ║                            
-                            ║ Neustart des Hosts. Automatische Updates bleiben ein         ║                            
-                            ║ Vorschlag.                                                   ║                            
-                            ║ $ sudo qhost control invite --confirm --output json          ║                            
-                            ║   --expires=1h --id=camp --role=propose                      ║                            
-                            ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
-                            ║   --keep-backup-keys=true                                    ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [!ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─╔═ Host ändern ════════════════════════════════════════════ × ═╗────────────────────────────
+  ▸ ◉ Übersicht           │ ║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║           Aktionen • Hilfe 
+  ▾ ◎ Host                │ ║   gültig für 1h)?                                            ║RWAHRT  LETZTER ZUGRIFF     
+        Benutzer          │ ║                                                              ║─────────────────────────── 
+        Gruppen           │>║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║        2026-10-28 09:30:00 
+        Ordner            │ ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║        nie                 
+        Vorschläge        │ ║ Schlüssel und trägt dessen öffentlichen Teil in              ║                            
+        Änderungen        │ ║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║                            
+        Protokoll         │ ║ einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur ║                            
+        Updates           │ ║ den dauerhaften Schlüssel der Leitstelle anmelden kann. Das  ║                            
+       [Leitstellen]      │ ║ Token mit dem privaten Teil erscheint einmal auf dem         ║                            
+        Dienste           │ ║ nächsten Bildschirm und wird nirgends gespeichert. Die Seite ║                            
+  ▸ ▣ Sicherheit          │ ║ Änderungen nimmt die Einladung zurück. Die Leitstelle kann   ║                            
+  ▸ ◈ Backups             │ ║ außerdem die Schlüssel der Backups dieses Hosts verwahren,   ║                            
+  ▸ ◷ Überwachung         │ ║ jeden so verschlüsselt, dass nur sie ihn liest. Koppelt sie  ║                            
+  ▸ ▦ Software            │ ║ ohne dies, bleibt sie ohne die Schlüssel.                    ║                            
+  ▸ ◌ Netzwerk            │ ║ profiles: Ein Profil zuweisen und Updates, Rezepte und       ║                            
+  ▸ ▤ Deployment          │ ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,    ║                            
+  ▸ ⚙ Einstellungen       │ ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.    ║                            
+                          │ ║ recipes: Software aus einer festen Liste mit root-Rechten    ║                            
+                          │ ║ installieren und einstellen. Nie mit einem Geheimnis, kein   ║                            
+                          │ ║ Port wird geöffnet.                                          ║                            
+                          │ ║ services: Dienste neu starten, außer denen für Zugang und    ║                            
+                          │ ║ Schutz, etwa SSH.                                            ║                            
+                          │ ║ stacks: Alle Stacks der System-Engine neu starten und nach   ║                            
+                          │ ║ ihrer Regel aktualisieren, auch spätere. Rootless Stacks     ║                            
+                          │ ║ erlaubt ein Admin mit sudo auf ihrer Instanz.                ║                            
+                          │ ║ updates: Updates mit root-Rechten einspielen. Nie ein        ║                            
+                          │ ║ Neustart des Hosts. Automatische Updates bleiben ein         ║                            
+                          │ ║ Vorschlag.                                                   ║                            
+                          │ ║ $ sudo qhost control invite --confirm --output json          ║                            
+                          │ ║   --expires=1h --id=camp --role=propose                      ║                            
+                          │ ║   --own-server=profiles,recipes,services,stacks,updates      ║                            
+                          │ ║   --keep-backup-keys=true                                    ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [!ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“ Vorschlag p-0004 freigeben und      
-    diese Änderungen an /srv/new-example anwenden?                                                                      
-                                                                                                                        
-  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so wie das Hinzufügen des      
-  Ordners von Hand. Direkt davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts wird angewendet, wenn   
-  eines von beiden vom Gezeigten abweicht. Das Ergebnis bleibt am Vorschlag.                                            
-    Host: example.test                                                                                                  
-    Schlüsseltyp: ssh-ed25519                                                                                           
-    Fingerabdruck: SHA256:ExampleFingerprintForTestsOnly0000000000                                                      
-    Ordner: /srv/new-example                                                                                            
-                                                                                                                        
-  Änderungen nach Ja                                                                                                    
-    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                                                   
-    Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.                                        
-    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“          
+  ▸ ▣ Sicherheit          │    Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example anwenden?            
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so  
+  ▸ ▦ Software            │  wie das Hinzufügen des Ordners von Hand. Direkt davor werden der Vorschlag und seine       
+  ▸ ◌ Netzwerk            │  Wirkung neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten       
+  ▾ ▤ Deployment          │  abweicht. Das Ergebnis bleibt am Vorschlag.                                                
+        Stacks            │    Host: example.test                                                                       
+        Änderungen        │    Schlüsseltyp: ssh-ed25519                                                                
+        Läufe             │    Fingerabdruck: SHA256:ExampleFingerprintForTestsOnly0000000000                           
+        Container         │    Ordner: /srv/new-example                                                                 
+       [Vorschläge]       │                                                                                             
+        Zugangsdaten      │  Änderungen nach Ja                                                                         
+        Wartungsfenster   │    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                        
+        Benachrichtigung… │    Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.             
+        Webhooks          │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
+        Backups           │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

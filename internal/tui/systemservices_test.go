@@ -56,8 +56,8 @@ func (f *fakeServices) exec(_ context.Context, argv []string) ([]byte, []byte, e
 func toServicesPage(t *testing.T, m *Model, f *fakeServices) {
 	t.Helper()
 	m.sys.svc.reader = hostservices.Reader{Exec: f.exec}
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "left", "down") // the first page wraps round to the last, services
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "tab:host/services", "tab")
 	if m.sys.page != pageServices || !m.sys.svc.read {
 		t.Fatalf("page %s, read %v: %v", m.sys.page, m.sys.svc.read, m.sys.svc.err)
 	}
@@ -71,7 +71,7 @@ func selectService(t *testing.T, m *Model, unit string) {
 }
 
 func TestServicesListFailedFirstInPlainWords(t *testing.T) {
-	m, _ := systemModel(t, i18n.English, wideWidth, 40)
+	m, _ := systemModel(t, i18n.English, pageWidth, 40)
 	toServicesPage(t, m, &fakeServices{})
 	screen := m.render()
 	var order []string

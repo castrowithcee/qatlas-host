@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
-          ──────────────────╔═ Stack folders ══════════════════════════════════════════ × ═╗──────────────────          
-> ▾ [ ] ■ /srv/stacks-exampl║ ⚠ Release the stack folder /srv/stacks-example?              ║d 2026-10-30 14:30          
-      [ ] demo-stack        ║                                                              ║ning                        
-      [ ] mail-relay        ║ Qatlas Host no longer deploys from it. Nothing is deleted    ║                            
-      [ ] old-tool          ║ and no container is stopped. The permissions, the systemd    ║                            
-      [ ] photo-album       ║ drop-in entry and the deploy key stay.                       ║or                          
-      [ ] web-shop          ║ $ sudo qhost source remove --yes --output json --            ║                            
-      [ ] wiki              ║   /srv/stacks-example                                        ║nings                       
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ address: ssh://git.example.test/ops/stacks.git                                                                       │
-│ last poll: Fri 2026-10-30 14:30                                                                                      │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            
+  ▸ ▣ Security            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │> ▾ [ ] ■ /srv/stacks-example (6)  clone                                 polled 2026-10-30 … 
+  ▸ ◷ Monitoring          │ ╔═ Stack folders ══════════════════════════════════════════ × ═╗ployed  1 warning           
+  ▸ ▦ Software            │ ║ ⚠ Release the stack folder /srv/stacks-example?              ║nding   none                
+  ▸ ◌ Network             │ ║                                                              ║moved   none                
+  ▾ ▤ Deployment          │ ║ Qatlas Host no longer deploys from it. Nothing is deleted    ║llback  1 error             
+       [Stacks]           │ ║ and no container is stopped. The permissions, the systemd    ║nning   none                
+        Changes           │ ║ drop-in entry and the deploy key stay.                       ║nned    2 warnings          
+        Runs              │ ║ $ sudo qhost source remove --yes --output json --            ║                            
+        Containers        │ ║   /srv/stacks-example                                        ║                            
+        Proposals         │ ║                                                              ║                            
+        Credentials       │ ║                               > cancel <  [ yes, with sudo ] ║                            
+        Maintenance wind… │ ╚══════════════════════════════════════════════════════════════╝                            
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
+  ▸ ⚙ Settings            ││ address: ssh://git.example.test/ops/stacks.git                                            │
+                          ││ last poll: Fri 2026-10-30 14:30                                                           │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

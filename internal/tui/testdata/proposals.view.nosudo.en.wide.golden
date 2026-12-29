@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • menu • reload • quit • back                                                          actions • help 
-  stack folder                                                                                                   p-0005 
-                                                                                                                        
-  why proposed: The demo stacks live in this folder and should be deployed from it.                                     
-                                                                                                                        
-  from       ana (1001)                                                                                                 
-  submitted  10-30 16:00                                                                                                
-  expires    11-13 16:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed                                                                                                              
-    path: /srv/files-example                                                                                            
-    address: none proposed                                                                                              
-                                                                                                                        
-  Effect if applied now                                                                                                 
-    The effect of this proposal is worked out when you approve it. It asks for your sudo password and changes nothing   
-    until you confirm.                                                                                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ approve • reject • menu • reload • quit • back                               actions • help 
+  ▸ ◎ Host                │  stack folder                                                                        p-0005 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  why proposed: The demo stacks live in this folder and should be deployed from it.          
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  from       ana (1001)                                                                      
+  ▸ ◌ Network             │  submitted  10-30 16:00                                                                     
+  ▾ ▤ Deployment          │  expires    11-13 16:00                                                                     
+        Stacks            │  state      open                                                                            
+        Changes           │                                                                                             
+        Runs              │  Proposed                                                                                   
+        Containers        │    path: /srv/files-example                                                                 
+       [Proposals]        │    address: none proposed                                                                   
+        Credentials       │                                                                                             
+        Maintenance wind… │  Effect if applied now                                                                      
+        Notifications     │    The effect of this proposal is worked out when you approve it. It asks for your sudo     
+        Webhooks          │    password and changes nothing until you confirm.                                          
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

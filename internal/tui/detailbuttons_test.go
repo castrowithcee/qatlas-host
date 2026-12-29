@@ -41,7 +41,7 @@ func TestTheDetailActionsOfferOnlyPossibleActionsInOrder(t *testing.T) {
 }
 
 func TestTheDetailActionsStandInTheFooterAndAClickRunsTheAction(t *testing.T) {
-	m := newTestModel(t, i18n.English, dataDirBackend(), wideWidth, 40)
+	m := newTestModel(t, i18n.English, dataDirBackend(), pageWidth, 40)
 	send(m, "enter")
 	m.mouseOn = true
 	screen := m.render()

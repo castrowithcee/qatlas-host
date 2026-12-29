@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-          STACK                    VERSION  VERFÜGBAR  Z
-  ╔═ Stack-Ordner ═══════════════════════════════ × ═╗─ 
-> ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt     ║… 
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │          STACK                    VERSION  VERFÜG
+  ▣  │          ─────────────────────────────────────── 
+  ◈  │> ▾ [ ] ■ /srv/stacks-example (6)  Klon         … 
+  ╔═ Stack-Ordner ═══════════════════════════════ × ═╗… 
+  ║ ⚠ Den Stack-Ordner /srv/stacks-example jetzt     ║… 
   ║   abrufen?                                       ║… 
-  ║                                                  ║… 
+ [║                                                  ║… 
   ║ Aktualisiert den Remote-Zweig. Die Arbeitskopie  ║… 
   ║ bleibt unverändert.                              ║… 
-  ║ $ sudo qhost repo fetch --dir                    ║… 
-  ║   /srv/stacks-example --output json              ║… 
+  ║ $ sudo qhost repo fetch --dir                    ║  
+  ║   /srv/stacks-example --output json              ║  
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-╭─ /srv/stacks-example ────────────────────────────────╮
-│ Adresse: ssh://git.example.test/ops/stacks.git       │
-│ letzter Abruf: Fr 2026-10-30 14:30                   │
-╰──────────────────────────────────────────────────────╯
+     │                                                  
+     │                                                  
+     │                                                  
+     │╭─ /srv/stacks-example ──────────────────────────╮
+     ││ Adresse: ssh://git.example.test/ops/stacks.git │
+     ││ letzter Abruf: Fr 2026-10-30 14:30             │
+  »  │╰────────────────────────────────────────────────╯

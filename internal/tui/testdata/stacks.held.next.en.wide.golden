@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- let all start • raise limit • next source • tick • search • menu • reload • quit • leave as it is       actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ⚠ New stacks wait for your decision.                                                                             │
-│     12 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the limit: 256 stacks in total,  │
-│     10 new stacks at once.                                                                                           │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  New stacks held back in /home/alice/stacks-example (rootless:alice)                                                   
-  Let them start once, raise the limit or leave them as they are. The other stacks run as before.                       
-                                                                                                                        
-      STACK    FOLDER        WHEN LET IN                                                                                
-      ────────────────────────────────────────────────────────                                                          
-  [ ] all (12)                                                                                                         ▐
-> [ ] new-001  apps/new-001  cannot start: not readable                                                                ▐
-  [ ] new-002  apps/new-002  cannot start: uncommitted changes                                                         ▐
-  [ ] new-003  apps/new-003  cannot start: name already taken                                                          ▐
-  [ ] new-004  apps/new-004  starts                                                                                    ▐
-  [ ] new-005  apps/new-005  starts                                                                                    ▐
-  [ ] new-006  apps/new-006  starts                                                                                    ▐
-  [ ] new-007  apps/new-007  starts                                                                                    ▐
-  [ ] new-008  apps/new-008  starts                                                                                    ▐
-  [ ] new-009  apps/new-009  starts                                                                                    ▕
-  [ ] new-010  apps/new-010  starts                                                                                    ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ let all start • raise limit • next source • tick • search • leave as it is • actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││   ▾ ⚠ New stacks wait for your decision.                                                  │
+  ▸ ◈ Backups             ││     12 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the   │
+  ▸ ◷ Monitoring          ││     limit: 256 stacks in total, 10 new stacks at once.                                    │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │  New stacks held back in /home/alice/stacks-example (rootless:alice)                        
+  ▾ ▤ Deployment          │  Let them start once, raise the limit or leave them as they are. The other stacks run as    
+       [Stacks]           │  before.                                                                                    
+        Changes           │                                                                                             
+        Runs              │      STACK    FOLDER        WHEN LET IN                                                     
+        Containers        │      ────────────────────────────────────────────────────────                               
+        Proposals         │  [ ] all (12)                                                                              ▐
+        Credentials       │> [ ] new-001  apps/new-001  cannot start: not readable                                     ▐
+        Maintenance wind… │  [ ] new-002  apps/new-002  cannot start: uncommitted changes                              ▐
+        Notifications     │  [ ] new-003  apps/new-003  cannot start: name already taken                               ▐
+        Webhooks          │  [ ] new-004  apps/new-004  starts                                                         ▐
+        Backups           │  [ ] new-005  apps/new-005  starts                                                         ▐
+        Limits            │  [ ] new-006  apps/new-006  starts                                                         ▐
+  ▸ ⚙ Settings            │  [ ] new-007  apps/new-007  starts                                                         ▐
+                          │  [ ] new-008  apps/new-008  starts                                                         ▐
+                          │  [ ] new-009  apps/new-009  starts                                                         ▐
+                          │  [ ] new-010  apps/new-010  starts                                                         ▐
+  « Collapse              │  [ ] new-011  apps/new-011  starts                                                         ▕

@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3           ⠋ Run mail-relay 1:42 +2
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (╔═ Running work ═══════════════════════════════ × ═╗  
-──║ 3 running                                        ║──
-  ║                                                  ║p 
-  ║ Run mail-relay 1:42                              ║  
-  ║ Run web-shop 0:42                                ║─ 
-> ║ Maintenance window 5:00                          ║g 
-  ║                                                  ║  
-  ║                                        > close < ║  
-  ╚══════════════════════════════════════════════════╝  
-  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  none      
-  [ ] wiki         1.41.0   unchecked  pinn…  2 warnin… 
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks       ⠋ Run mail-relay +2
+─────┬──────────────────────────────────────────────────
+  ╔═ Running work ═══════════════════════════════ × ═╗p 
+  ║ 3 running                                        ║ND
+  ║                                                  ║─ 
+  ║ Run mail-relay 1:42                              ║… 
+  ║ Run web-shop 0:42                                ║… 
+  ║ Maintenance window 5:00                          ║… 
+  ║                                                  ║… 
+ [║                                        > close < ║… 
+  ╚══════════════════════════════════════════════════╝… 
+     │                                                  
+     │                                                  
+  »  │                                                  

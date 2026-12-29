@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                   
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+4 Vorschläge | Zugangsdaten(Wartungsfenster)+4›     
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  Eigenes Fenster von rootless:alice                    
-  ╔═ Eigenes Fenster setzen ═════════════════════ × ═╗  
-  ║ ⚠ Das eigene Fenster von rootless:alice setzen?  ║╮ 
-  ║                                                  ║│ 
-  ║ Nur diese Instanz ändert sich. Sie folgt dem     ║╯ 
-  ║ Host-Fenster erst nach dem Zurücksetzen wieder.  ║╗ 
-> ║ Beginn: 04:30 -> 04:45                           ║║ 
-  ║ $ sudo qhost window set --start 04:45 --output   ║╝ 
-  ║   json --engine rootless:alice                   ║  
-  ║                                                  ║╮ 
-  ║                  > abbrechen <  [ ja, mit sudo ] ║│ 
-  ╚══════════════════════════════════════════════════╝╯ 
-           ╭──────────────────────────────────────────╮ 
-  Zeitzone │ UTC                                      │ 
-           ╰──────────────────────────────────────────╯ 
-                                                        
-                                                        
-                                                        
-● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Deployment › Wartungsfenster    
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  Eigenes Fenster von rootless:alice              
+  ▣  │                                                  
+  ◈  │           ╭────────────────────────────────────╮ 
+  ╔═ Eigenes Fenster setzen ═════════════════════ × ═╗│ 
+  ║ ⚠ Das eigene Fenster von rootless:alice setzen?  ║╯ 
+  ║                                                  ║╗ 
+ [║ Nur diese Instanz ändert sich. Sie folgt dem     ║║ 
+  ║ Host-Fenster erst nach dem Zurücksetzen wieder.  ║╝ 
+  ║ Beginn: 04:30 -> 04:45                           ║  
+  ║ $ sudo qhost window set --start 04:45 --output   ║╮ 
+  ║   json --engine rootless:alice                   ║│ 
+  ║                                                  ║╯ 
+  ║                  > abbrechen <  [ ja, mit sudo ] ║╮ 
+  ╚══════════════════════════════════════════════════╝│ 
+     │           ╰────────────────────────────────────╯ 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │● noch nicht gespeichert                          
+  »  │                      [ Verwerfen ]  [ speichern ]

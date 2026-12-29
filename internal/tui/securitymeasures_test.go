@@ -69,7 +69,7 @@ func TestSuspicionRunsItsProposalsTogetherAndARefusalDoesNotKeepTheSessionOpen(t
 
 func TestSuspicionRunsOneProposalAndSaysWhenNothingWasLeftToChange(t *testing.T) {
 	m, _ := measuresModel(t, i18n.English, map[string]string{"h-0101": hostchange.ResultUnchanged})
-	send(m, "home", "down", "down", "down")
+	send(m, "tab", "home", "down", "down")
 	contains(t, m, "run this one")
 	send(m, "y")
 	if m.modal == nil {

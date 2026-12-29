@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
->  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
-   ▸Regeln und Ports   Gesperrte Adressen                                       
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-╭─ Firew╔═ Host ändern ════════════════════════════════════════════ × ═╗──────╮ 
-│ Firewa║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║      │ 
-│ Wer si║   Grund: demo blog                                           ║      │ 
-│ Regeln║                                                              ║      │ 
-│ Docker║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
-╰───────║ machen.                                                      ║──────╯ 
-╭─ Errei║ $ ufw allow 8080/tcp comment 'demo blog'                     ║── 4 ─╮ 
-│ 22/tcp║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║      │ 
-│ 8443/t║   < <content>                                                ║web s │ 
-│ 5432/t║                                                              ║      │ 
-│ 9090/t║                              > abbrechen <  [ ja, mit sudo ] ║gelas │ 
-╰───────╚══════════════════════════════════════════════════════════════╝──────╯ 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Regeln und Ports                    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │╭─ Firewall ────────────────────────────────────────────────────────────╮ 
+>[▣] ││ Firewall: ufw                                                         │ 
+  ◈  ││ Wer sie führt: Qatlas Host kann sie führen                            │ 
+  ◷  ││ ╔═ Host ändern ════════════════════════════════════════════ × ═╗      │ 
+  ▦  ││ ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║      │ 
+  ◌  │╰─║   Grund: demo blog                                           ║──────╯ 
+  ▤  │╭─║                                                              ║── 4 ─╮ 
+  ⚙  ││ ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║      │ 
+     ││ ║ machen.                                                      ║rund: │ 
+     ││ ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║      │ 
+     ││ ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║ durc │ 
+     │╰─║   < <content>                                                ║──────╯ 
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

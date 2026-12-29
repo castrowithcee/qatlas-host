@@ -111,12 +111,12 @@ func (h *heldRollout) end(out string, err error) {
 
 // flatCommand is the screen without blanks, so an argument longer than a line is found whole.
 func flatCommand(m *Model) string {
-	return strings.Join(strings.Fields(m.render()), "")
+	return strings.Join(strings.Fields(flat(m.render())), "")
 }
 
 func TestRolloutAsksOnceForAllWithTheExactCommand(t *testing.T) {
 	for _, root := range []bool{false, true} {
-		m, f := pageModel(t, i18n.English, pageBackend(), root, wideWidth, 60)
+		m, f := pageModel(t, i18n.English, pageBackend(), root, pageWidth, 60)
 		markChange(t, m, "demo-stack")
 		send(m, "space")
 		markChange(t, m, "shop")

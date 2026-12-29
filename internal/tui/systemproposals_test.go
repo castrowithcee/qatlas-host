@@ -106,12 +106,12 @@ func demoHostProposals(t *testing.T) *fakeHostProposals {
 func toProposalsPage(t *testing.T, m *Model, h *fakeHostProposals) {
 	t.Helper()
 	m.hostProps = h
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "right", "right")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "next", "next")
 	if m.sys.page != pageProposals {
 		t.Fatalf("page %s, want the proposals page", m.sys.page)
 	}
-	send(m, "down")
+	send(m, "tab")
 }
 
 func TestGoldenSystemProposals(t *testing.T) {
@@ -160,8 +160,8 @@ func TestProposalsPageSaysWhyItCannotRead(t *testing.T) {
 		}
 	}
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "right", "right")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "next", "next")
 	if screen := flat(m.render()); !strings.Contains(screen, "no way to reach the host service") {
 		t.Errorf("no note about the missing channel:\n%s", screen)
 	}

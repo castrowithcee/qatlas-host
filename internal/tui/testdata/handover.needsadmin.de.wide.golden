@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- beenden • Menü • Neu laden • Beenden • Zurück                                                         Aktionen • Hilfe 
-  Stack-Übergabe: an                                                                 m-00000000000000000000000000000002 
-                                                                                                                        
-  Stack         shop                                                                                                    
-  anderer Host  host-a                                                                                                  
-  Station       office                                                                                                  
-  Zustand       needs-admin                                                                                             
-  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem                                                      
-  SHA-256       abababababababababababababababababababababababababababababababab                                        
-  empfangen     2.0 KiB von 2.0 KiB                                                                                     
-  angelegt      10-30 08:00                                                                                             
-  läuft ab      10-31 08:00                                                                                             
-                                                                                                                        
-  Vergleiche Fingerabdruck und Prüfsumme mit dem, was der andere Host in Deployment > Proposals oder mit 'qhost stack   
-  handover list' zeigt. Sie müssen gleich sein.                                                                         
-                                                                                                                        
-  Hinweis: the import broke off                                                                                         
-                                                                                                                        
-  Wartet auf einen Administrator                                                                                        
-    Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir den Stack shop auf diesem Host und seine   
-    Daten an. Beende die Übergabe dann mit der unten gezeigten Taste: Sie fragt, ob der Stack hier richtig läuft oder   
-    nichts von ihm übrig ist.                                                                                           
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ beenden • Menü • Neu laden • Beenden • Zurück                              Aktionen • Hilfe 
+  ▸ ◎ Host                │  Stack-Übergabe: an                                      m-00000000000000000000000000000002 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Stack         shop                                                                         
+  ▸ ◷ Überwachung         │  anderer Host  host-a                                                                       
+  ▸ ▦ Software            │  Station       office                                                                       
+  ▸ ◌ Netzwerk            │  Zustand       needs-admin                                                                  
+  ▾ ▤ Deployment          │  Schlüssel     SHA256:demodemodemodemodemodemodemodemodemodemodem                           
+        Stacks            │  SHA-256       abababababababababababababababababababababababababababababababab             
+        Änderungen        │  empfangen     2.0 KiB von 2.0 KiB                                                          
+        Läufe             │  angelegt      10-30 08:00                                                                  
+        Container         │  läuft ab      10-31 08:00                                                                  
+       [Vorschläge]       │                                                                                             
+        Zugangsdaten      │  Vergleiche Fingerabdruck und Prüfsumme mit dem, was der andere Host in Deployment >        
+        Wartungsfenster   │  Proposals oder mit 'qhost stack handover list' zeigt. Sie müssen gleich sein.              
+        Benachrichtigung… │                                                                                             
+        Webhooks          │  Hinweis: the import broke off                                                              
+        Backups           │                                                                                             
+        Limits            │  Wartet auf einen Administrator                                                             
+  ▸ ⚙ Einstellungen       │    Ein Import ist abgebrochen oder niemand hat sein Ende gemeldet. Sieh dir den Stack shop  
+                          │    auf diesem Host und seine Daten an. Beende die Übergabe dann mit der unten gezeigten     
+                          │    Taste: Sie fragt, ob der Stack hier richtig läuft oder nichts von ihm übrig ist.         
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-  Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche +1›  
-────────────────────────────────────────────────────────
- hinzufügen • ändern • Zurück          Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ✗ Der Tresor ist gesperrt.                       │
-│     nur ein Mensch öffnet ihn. Die Zugangsdaten des  │
-│     Hosts sind nicht nutzbar, seine Kanäle können    │
-│     nicht senden. $ öffnet ihn mit Passphrase oder   │
-│     Wiederherstellungsschlüssel.                     │
-│     [ Tresor ($) ]                                   │
-╰──────────────────────────────────────────────────────╯
-  NAME       TYP      EREIGNISSE  BERICHT  ZIEL         
-  ─────────────────────────────────────────────         
-> host-hook  webhook  failed      täglich  -            
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Host-Kanäle      ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ hinzufügen • ändern • Zurück    Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ Der Tresor ist gesperrt.                 │
+  ◈  ││     nur ein Mensch öffnet ihn. Die             │
+  ◷  ││     Zugangsdaten des Hosts sind nicht nutzbar, │
+  ▦  ││     seine Kanäle können nicht senden. $ öffnet │
+  ◌  ││     ihn mit Passphrase oder                    │
+  ▤  ││     Wiederherstellungsschlüssel.               │
+ [⚙] ││     [ Tresor ($) ]                             │
+     │╰────────────────────────────────────────────────╯
+     │  NAME       TYP      EREIGNISSE  BERICHT  ZIEL   
+     │  ─────────────────────────────────────────────   
+     │> host-hook  webhook  failed      täglich  -      
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

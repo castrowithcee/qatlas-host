@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3       ╔═ Commands ═══════════════════════════════════════════════ × ═╗         ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ S║ : res_                                                       ║Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Contai║                                                              ║bhooks Backups Limits       
-────────────────────────────║ > do resume                  Resume the marked or ti…      g ║────────────────────────────
- deploy • update • pause • c║   do restart stack           Restart the containers … ctrl+r ║port         actions • help 
-      STACK        CURRENT  ║   do restore backup          Choose a backup of the …      o ║        FINDINGS            
-      ──────────────────────║   do resource period         Change the period of th…      W ║──────────────────          
-> [ ] demo-stack   1.4.2    ║   go backups restore a host  Open the page Restore a…        ║        1 warning           
-  [ ] mail-relay   3.1      ║   go network addresses       Open the page Addresses…        ║        none                
-  [ ] old-tool     -        ║                                                              ║        none                
-  [ ] photo-album  2.0.1    ║ enter open or confirm  esc back                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16╚══════════════════════════════════════════════════════════════╝00      none                
-  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
-                                                                                                                        
+──────────────────────────┬─║ : res_                                                       ║────────────────────────────
+  ▸ ◉ Overview           ▐│ ║                                                              ║ • search    actions • help 
+  ▸ ◎ Host               ▐│ ║ > do resume                  Resume the marked or ti…      g ║E     FINDINGS              
+  ▸ ▣ Security           ▐│ ║   do restart stack           Restart the containers … ctrl+r ║────────────────            
+  ▸ ◈ Backups            ▐│>║   do restore backup          Choose a backup of the …      o ║oyed  1 warning             
+  ▸ ◷ Monitoring         ▐│ ║   do resource period         Change the period of th…      W ║ing   none                  
+  ▸ ▦ Software           ▐│ ║   go backups restore a host  Open the page Restore a…        ║ved   none                  
+  ▸ ◌ Network            ▕│ ║   go network addresses       Open the page Addresses…        ║back  1 error               
+  ▾ ▤ Deployment         ▕│ ║                                                              ║ing   none                  
+       [Stacks]          ▕│ ║ enter open or confirm  esc back                              ║ed    2 warnings            
+        Changes          ▕│ ╚══════════════════════════════════════════════════════════════╝                            
+        Runs             ▕│                                                                                             
+  « Collapse              │                                                                                             

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                             ⠋ Run web-shop 19:00:30  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- commit • all ready • folder • files • search • tick • menu • reload • quit • back                       actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ✗ Not every folder gives its changes.                                                                            │
-│     The changes of /srv/local-example could not be read: cannot open the repository                                  │
-│     [ reload (R) ]                                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-      STACK                FOLDER               FILES  STATE                                                            
-      ──────────────────────────────────────────────────────────────                                                    
-  [ ] ▸ demo-stack         /srv/stacks-example  2      ready                                                            
-  [ ] ▸ mail-relay         /srv/stacks-example  1      ready                                                            
-  [ ] ▸ shop, shop-worker  /srv/stacks-example  1      ready                                                            
-> [ ] ▸ wiki               /srv/stacks-example  1      run under way                                                    
-  [ ] ▸ Other files        /srv/stacks-example  1      ready                                                            
-                                                                                                                        
-                                                                                                                        
-╭─ wiki ─────────────────────────────────────────────────────────────────────────────────────────────── run under way ─╮
-│ /srv/stacks-example                                                                                                  │
-│ invented detail of run-active                                                                                        │
-│ N opens the folder, where a change is discarded and a conflict settled.                                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ commit • all ready • folder • files • search • tick • menu • reload • back • actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││     ✗ Not every folder gives its changes.                                                 │
+  ▸ ◈ Backups             ││     The changes of /srv/local-example could not be read: cannot open the repository       │
+  ▸ ◷ Monitoring          ││     [ reload (R) ]                                                                        │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Network             │      STACK                FOLDER               FILES  STATE                                 
+  ▾ ▤ Deployment          │      ──────────────────────────────────────────────────────────────                         
+        Stacks            │  [ ] ▸ demo-stack         /srv/stacks-example  2      ready                                 
+       [Changes]          │  [ ] ▸ mail-relay         /srv/stacks-example  1      ready                                 
+        Runs              │  [ ] ▸ shop, shop-worker  /srv/stacks-example  1      ready                                 
+        Containers        │> [ ] ▸ wiki               /srv/stacks-example  1      run under way                         
+        Proposals         │  [ ] ▸ Other files        /srv/stacks-example  1      ready                                 
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │╭─ wiki ──────────────────────────────────────────────────────────────────── run under way ─╮
+        Limits            ││ /srv/stacks-example                                                                       │
+  ▸ ⚙ Settings            ││ invented detail of run-active                                                             │
+                          ││ N opens the folder, where a change is discarded and a conflict settled.                   │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

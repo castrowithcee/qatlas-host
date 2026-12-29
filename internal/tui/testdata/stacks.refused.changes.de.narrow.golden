@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- schließen • Änderungen zeigen         Aktionen • Hilfe 
-  deploy beendet: 0 ok, 1 fehlgeschlagen                
-                                                        
-  demo-stack  fehlgeschlagen                            
-    der Dienst hat die Anfrage abgelehnt: the stack has 
-    local changes in the working copy and is skipped    
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ schließen • Änderungen zeigen • Aktionen • Hilfe 
+  ◎  │  deploy beendet: 0 ok, 1 fehlgeschlagen          
+  ▣  │                                                  
+  ◈  │  demo-stack  fehlgeschlagen                      
+  ◷  │    der Dienst hat die Anfrage abgelehnt: the     
+  ▦  │    stack has local changes in the working copy   
+  ◌  │    and is skipped                                
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

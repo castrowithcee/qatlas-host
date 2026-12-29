@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung[Software]Netzwerk Deployment Einstellungen 
-   Rezepte  (Routen)                                                            
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  Route anlegen                                                                 
-                                                                                
-Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks oder  
-an einen Port auf diesem Host. Ein Dienst eines Stacks bekommt ein eigenes Netz 
-mit dem Proxy, damit keine andere App ihn über den Proxy erreicht. Die Domain   
-muss auf diesen Host zeigen.                                                    
-                                                                                
-             ╔════════════════════════════════════════════════════════════════╗▐
-> Domain     ║ _                                                              ║▐
-             ╚════════════════════════════════════════════════════════════════╝▐
-             Zum Beispiel app.example.org. Nur ASCII, kein Platzhalter.        ▐
-             ╭────────────────────────────────────────────────────────────────╮▐
-  Ziel       │ ein Dienst eines Stacks                                      ▾ │▕
-             ╰────────────────────────────────────────────────────────────────╯▕
-             ╭────────────────────────────────────────────────────────────────╮▕
-  Stack      │ leer                                                           │▕
-             ╰────────────────────────────────────────────────────────────────╯▕
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Software › Routen                   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◎  │  Route anlegen                                                           
+  ▣  │                                                                          
+  ◈  │Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks 
+  ◷  │oder an einen Port auf diesem Host. Ein Dienst eines Stacks bekommt ein   
+ [▦] │eigenes Netz mit dem Proxy, damit keine andere App ihn über den Proxy     
+  ◌  │erreicht. Die Domain muss auf diesen Host zeigen.                         
+  ▤  │                                                                          
+  ⚙  │             ╔══════════════════════════════════════════════════════════╗▐
+     │> Domain     ║ _                                                        ║▐
+     │             ╚══════════════════════════════════════════════════════════╝▐
+     │             Zum Beispiel app.example.org. Nur ASCII, kein Platzhalter.  ▐
+     │             ╭──────────────────────────────────────────────────────────╮▐
+     │  Ziel       │ ein Dienst eines Stacks                                ▾ │▐
+     │             ╰──────────────────────────────────────────────────────────╯▕
+     │             ╭──────────────────────────────────────────────────────────╮▕
+     │  Stack      │ leer                                                     │▕
+     │             ╰──────────────────────────────────────────────────────────╯▕
+     │                                                                         ▕
+     │                                                                         ▕
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

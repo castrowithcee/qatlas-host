@@ -1,44 +1,44 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
-────────────────────────────────────────────────────────
- Gruppe • Weg • Zurück                 Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ✗ Der Host antwortet nicht.                      │
-│     Beide Wege sind gescheitert: Es gibt keine       │
-│     direkte Verbindung, und qrelay lässt diese       │
-│     Leitstelle nicht verbinden: Ihr Benutzer hat     │
-│     nicht das Recht oder nicht den Zugang zum Client │
-│     von qrelay. qrelay meldete: no right assigned to │
-│     this user                                        │
-│     Nächster Schritt: Der Host-Dienst verbindet als  │
-│     Benutzer qhost, der qrelay nicht nutzen darf,    │
-│     und Qatlas Host kann das von hier aus nicht      │
-│     vergeben. Ein Administrator dieses Servers nimmt │
-│     den Benutzer in die Gruppe von qrelay auf,       │
-│     ordnet das Recht zu und startet den Host-Dienst  │
-│     neu. Dann drücke R.                              │
-│     [ Neu laden (R) ]                                │
-╰──────────────────────────────────────────────────────╯
-  db.example.org:2222                                  ▐
-                                                       ▐
-╭─ Zustand ───────────────────────────────────────────╮▐
-│ Zustand            nicht erreichbar                 │▐
-│ Zuletzt abgefragt  2026-10-28 09:30:00              │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Messwerte ─────────────────────────────────────────╮▐
-│ Version         -                                   │▐
-│ CPU             -                                   │▐
-│ Alarme          nicht verfügbar                     │▐
-│ Letztes Backup  nicht verfügbar                     │▐
-│ Offene Updates  nicht verfügbar                     │▕
-│                                                     │▕
-│ Der Host hat noch nicht geantwortet, darum gibt es  │▕
-│ keine Messwerte.                                    │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Stacks ────────────────────────────────────────────╮▕
-│ Der Host hat nicht geantwortet, seine Stacks sind   │▕
-│ daher nicht bekannt.                                │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Kopplung ──────────────────────────────────────────╮▕
-│ Adresse                                 db.example… │▕
-│ Port                                    2222        │▕
+◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ Gruppe • Weg • Zurück           Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ Der Host antwortet nicht.                │
+  ◈  ││     Beide Wege sind gescheitert: Es gibt keine │
+  ◷  ││     direkte Verbindung, und qrelay lässt diese │
+  ▦  ││     Leitstelle nicht verbinden: Ihr Benutzer   │
+  ◌  ││     hat nicht das Recht oder nicht den Zugang  │
+  ▤  ││     zum Client von qrelay. qrelay meldete: no  │
+ [⌖] ││     right assigned to this user                │
+  ⚙  ││     Nächster Schritt: Der Host-Dienst          │
+     ││     verbindet als Benutzer qhost, der qrelay   │
+     ││     nicht nutzen darf, und Qatlas Host kann    │
+     ││     das von hier aus nicht vergeben. Ein       │
+     ││     Administrator dieses Servers nimmt den     │
+     ││     Benutzer in die Gruppe von qrelay auf,     │
+     ││     ordnet das Recht zu und startet den Host-  │
+     ││     Dienst neu. Dann drücke R.                 │
+     ││     [ Neu laden (R) ]                          │
+     │╰────────────────────────────────────────────────╯
+     │  db.example.org:2222                            ▐
+     │                                                 ▐
+     │╭─ Zustand ─────────────────────────────────────╮▐
+     ││ Zustand            nicht erreichbar           │▐
+     ││ Zuletzt abgefragt  2026-10-28 09:30:00        │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Messwerte ───────────────────────────────────╮▐
+     ││ Version         -                             │▐
+     ││ CPU             -                             │▐
+     ││ Alarme          nicht verfügbar               │▐
+     ││ Letztes Backup  nicht verfügbar               │▐
+     ││ Offene Updates  nicht verfügbar               │▕
+     ││                                               │▕
+     ││ Der Host hat noch nicht geantwortet, darum    │▕
+     ││ gibt es keine Messwerte.                      │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Stacks ──────────────────────────────────────╮▕
+     ││ Der Host hat nicht geantwortet, seine Stacks  │▕
+     ││ sind daher nicht bekannt.                     │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Kopplung ────────────────────────────────────╮▕
+     ││ Adresse                                 db.e… │▕
+  »  ││ Port                                    2222  │▕

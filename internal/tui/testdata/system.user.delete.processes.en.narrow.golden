@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
- (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      NA╔═ Change the host ════════════════════════════════════════ × ═╗S       
-      ──║ ⚠ Lock cleo and end its running processes first, which       ║─       
-  ▾ ■ Us║   cannot be undone. Delete the user cleo. The home and its   ║        
-      ad║   files stay.                                                ║        
-      be║                                                              ║        
->     cl║ Runs with sudo. This cannot be undone.                       ║        
-  ▾ ■ Sy║ Processes to end (1), first by logout, then with SIGTERM:    ║        
-      ro║ 4711 sleep 600                                               ║        
-      da║ $ usermod -L -e 1 cleo                                       ║        
-      no║ $ [builtin] end-processes cleo                               ║        
-        ║ $ userdel cleo                                               ║        
-╭─ cleo ║                                                              ║───────╮
-│ Home: ║                               > cancel <  [!yes, with sudo ] ║       │
-│ Primar╚══════════════════════════════════════════════════════════════╝       │
-│ Further groups: media                                                        │
-│ Access: no administrator                                                     │
-│ Login: unknown                                                               │
-│ Login state and SSH keys are shown to root only.                             │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ◷  │  ║ ⚠ Lock cleo and end its running processes first, which       ║        
+  ▦  │  ║   cannot be undone. Delete the user cleo. The home and its   ║        
+  ◌  │> ║   files stay.                                                ║ media  
+  ▤  │  ║                                                              ║        
+  ⚙  │  ║ Runs with sudo. This cannot be undone.                       ║        
+     │  ║ Processes to end (1), first by logout, then with SIGTERM:    ║        
+     │  ║ 4711 sleep 600                                               ║        
+     │  ║ $ usermod -L -e 1 cleo                                       ║        
+     │  ║ $ [builtin] end-processes cleo                               ║        
+     │  ║ $ userdel cleo                                               ║        
+     │╭─║                                                              ║───────╮
+     ││ ║                               > cancel <  [!yes, with sudo ] ║       │
+     ││ ╚══════════════════════════════════════════════════════════════╝       │
+     ││ Further groups: media                                                  │
+     ││ Access: no administrator                                               │
+     ││ Login: unknown                                                         │
+     ││ Login state and SSH keys are shown to root only.                       │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

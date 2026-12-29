@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────╔═ Datenordner anlegen ════════════════════════════════════ × ═╗────────────────────────────
-                            ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║           Aktionen • Hilfe 
-  Datenordner anlegen       ║   und ihn ausrollen?                                         ║                            
-                            ║                                                              ║                            
-  Fehlend unter /srv/stacks/║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
-    data/db                 ║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║                            
-    data/files              ║ Danach wird ein Lauf des Stacks gestartet.                   ║                            
-                            ║ Stack-Ordner: /srv/stacks/demo-stack                         ║                            
-           ╔════════════════║ Besitzer: 1000:1000                                          ║══════════════════════════╗ 
-> Besitzer ║ 1000:1000_     ║ Modus: 0750                                                  ║                          ║ 
-           ╚════════════════║   data/db                                                    ║══════════════════════════╝ 
-           UID:GID des Benut║   data/files                                                 ║                            
-           ╭────────────────║                                                              ║──────────────────────────╮ 
-  Modus    │ 0750           ║                             > abbrechen <  [ ja, ausführen ] ║                          │ 
-           ╰────────────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│  Datenordner anlegen                                                                        
+  ▸ ▣ Sicherheit         ▐│ ╔═ Datenordner anlegen ════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups            ▐│ ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
+  ▸ ◷ Überwachung        ▐│ ║   und ihn ausrollen?                                         ║                            
+  ▸ ▦ Software           ▐│ ║                                                              ║                            
+  ▸ ◌ Netzwerk           ▐│ ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
+  ▾ ▤ Deployment         ▐│ ║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║══════════════════════════╗ 
+        Stacks           ▐│>║ Danach wird ein Lauf des Stacks gestartet.                   ║                          ║ 
+         [Übersicht]     ▐│ ║ Stack-Ordner: /srv/stacks/demo-stack                         ║══════════════════════════╝ 
+          Update-Regeln  ▐│ ║ Besitzer: 1000:1000                                          ║ B. 1000:1000               
+          Backup         ▐│ ║ Modus: 0750                                                  ║──────────────────────────╮ 
+          Compose        ▐│ ║   data/db                                                    ║                          │ 
+          Prüfung        ▐│ ║   data/files                                                 ║──────────────────────────╯ 
+        Änderungen       ▐│ ║                                                              ║                            
+        Läufe            ▐│ ║                             > abbrechen <  [ ja, ausführen ] ║                            
+        Container        ▐│ ╚══════════════════════════════════════════════════════════════╝                            
+        Vorschläge       ▐│                                                                                             
+        Zugangsdaten     ▕│                                                                                             
+        Wartungsfenster  ▕│                                                                                             
+        Benachrichtigung…▕│                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

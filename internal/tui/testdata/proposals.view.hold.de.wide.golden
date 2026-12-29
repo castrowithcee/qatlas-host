@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Stack halten                                                                                                   p-0021 
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 14:00                                                                                              
-  läuft ab     11-13 14:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Stack: demo                                                                                                         
-    Aktion: resume                                                                                                      
-    Grund: freeze before the release                                                                                    
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Stack demo: Die Pause nach einem gescheiterten Rollback und der Stopp der automatischen Reparatur werden            
-    aufgehoben. Nichts wird gestartet, der gescheiterte Commit bleibt markiert.                                         
-    Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf 20261029T031000Z-0000000a)                             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
+  ▸ ◎ Host                │  Stack halten                                                                        p-0021 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  von          ana (1001)                                                                    
+  ▸ ◷ Überwachung         │  eingereicht  10-30 14:00                                                                   
+  ▸ ▦ Software            │  läuft ab     11-13 14:00                                                                   
+  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Vorgeschlagen                                                                              
+        Änderungen        │    Stack: demo                                                                              
+        Läufe             │    Aktion: resume                                                                           
+        Container         │    Grund: freeze before the release                                                         
+       [Vorschläge]       │                                                                                             
+        Zugangsdaten      │  Wirkung bei Anwendung jetzt                                                                
+        Wartungsfenster   │    Stack demo: Die Pause nach einem gescheiterten Rollback und der Stopp der automatischen  
+        Benachrichtigung… │    Reparatur werden aufgehoben. Nichts wird gestartet, der gescheiterte Commit bleibt       
+        Webhooks          │    markiert.                                                                                
+        Backups           │    Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf 20261029T031000Z-0000000a)  
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                
-      ──╔═ Alle prüfen ════════════════════════════════════════════ × ═╗        
-> [ ] de║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
-  [ ] ma║                                                              ║        
-  [ ] ol║ Dafür werden die Registries der Images angefragt, die        ║        
-  [ ] ph║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║        
-  [ ] we║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║        
-  [ ] wi║ ändert nichts an den Stacks.                                 ║        
-        ║ $ sudo qhost stack updates --refresh --output json           ║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [ ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                 ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │      STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE          
+  ▣  │      ──────────────────────────────────────────────────────────────      
+  ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung        
+  ◷  │  ╔═ Alle prüfen ════════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
+  ◌  │  ║                                                              ║        
+ [▤] │  ║ Dafür werden die Registries der Images angefragt, die        ║        
+  ⚙  │  ║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║en      
+     │  ║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║        
+     │  ║ ändert nichts an den Stacks.                                 ║        
+     │  ║ $ sudo qhost stack updates --refresh --output json           ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

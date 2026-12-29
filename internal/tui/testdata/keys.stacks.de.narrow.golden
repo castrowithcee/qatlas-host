@@ -1,16 +1,16 @@
 ◆ ╔═ Aktionen ═══════════════════════════════════ × ═╗42
-  ║ / suchen…                                        ║  
- (║                                                  ║  
-──║ Dieser Bildschirm                               ▐║──
- d║ > K          Alle prüfen                        ▐║e 
-  ║ >            Sucht in den Registries nach       ▐║E 
-  ║ >            neueren Images aller Stacks jeder  ▐║─ 
-> ║ >            Engine.                            ▐║… 
-  ║   n          hinzufügen                         ▐║  
-  ║              Legt einen neuen Eintrag an.       ▐║  
+──║ / suchen…                                        ║──
+  ║                                                  ║e 
+  ║ Dieser Bildschirm                               ▐║BE
+  ║ > K          Alle prüfen                        ▐║─ 
+  ║ >            Sucht in den Registries nach       ▐║… 
+  ║ >            neueren Images aller Stacks jeder  ▐║… 
+  ║ >            Engine.                            ▐║… 
+  ║   n          hinzufügen                         ▐║… 
+ [║              Legt einen neuen Eintrag an.       ▐║… 
   ║   Q          Import                             ▐║… 
   ║              Richtet einen Stack aus dem        ▐║  
-  ║              verschlüsselten Archiv eines       ▐║… 
+  ║              verschlüsselten Archiv eines       ▐║  
   ║              Exports auf einem anderen Host ein:▐║  
   ║              fragt nach der Datei, ihrer        ▐║  
   ║              Passphrase und dem neuen Ordner,   ▐║  

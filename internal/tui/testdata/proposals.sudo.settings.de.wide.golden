@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Vorschlag p-0011 freigeben und diese Einstellungen auf den Stack demo anwenden?                                     
-                                                                                                                        
-  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und speichert dann die gezeigten         
-  Einstellungen, so wie qhost stack settings set sie speichert. Er lehnt ab und wendet nichts an, wenn der Vorschlag    
-  nicht der gezeigte ist. Das Ergebnis bleibt am Vorschlag.                                                             
-    Diese Einstellungen würden sich ändern:                                                                             
-    !! backup.command[0]                                                                                                
-       - vorher:  -                                                                                                     
-       + nachher: "sh"                                                                                                  
-    !! backup.command[1]                                                                                                
-       - vorher:  -                                                                                                     
-       + nachher: "-c"                                                                                                  
-    !! backup.command[2]                                                                                                
-       - vorher:  -                                                                                                     
-       + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                                       
-       https://backup.example.test/upload/end-of-the-command"                                                           
-       backup.paths[0]                                                                                                  
-       - vorher:  -                                                                                                     
-       + nachher: "data"                                                                                                
-       update.mode                                                                                                      
-       - vorher:  "manual"                                                                                              
-       + nachher: "automatic"                                                                                           
-                                                                                                                        
-    !! Der Backup-Befehl läuft später auf dem Host, vor jedem Update. Lies jedes Wort davon.                            
-                                                                                                                        
-    $ sudo qhost proposal approve p-0011 --fingerprint fp-p-0011 --confirm --output json                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Vorschlag p-0011 freigeben und diese Einstellungen auf den Stack demo anwenden?          
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und speichert 
+  ▸ ◷ Überwachung         │  dann die gezeigten Einstellungen, so wie qhost stack settings set sie speichert. Er lehnt  
+  ▸ ▦ Software            │  ab und wendet nichts an, wenn der Vorschlag nicht der gezeigte ist. Das Ergebnis bleibt am 
+  ▸ ◌ Netzwerk            │  Vorschlag.                                                                                 
+  ▾ ▤ Deployment          │    Diese Einstellungen würden sich ändern:                                                  
+        Stacks            │    !! backup.command[0]                                                                     
+        Änderungen        │       - vorher:  -                                                                          
+        Läufe             │       + nachher: "sh"                                                                       
+        Container         │    !! backup.command[1]                                                                     
+       [Vorschläge]       │       - vorher:  -                                                                          
+        Zugangsdaten      │       + nachher: "-c"                                                                       
+        Wartungsfenster   │    !! backup.command[2]                                                                     
+        Benachrichtigung… │       - vorher:  -                                                                          
+        Webhooks          │       + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz            
+        Backups           │       https://backup.example.test/upload/end-of-the-command"                                
+        Limits            │       backup.paths[0]                                                                       
+  ▸ ⚙ Einstellungen       │       - vorher:  -                                                                          
+                          │       + nachher: "data"                                                                     
+                          │       update.mode                                                                           
+                          │       - vorher:  "manual"                                                                   
+                          │       + nachher: "automatic"                                                                
+                          │                                                                                             
+                          │    !! Der Backup-Befehl läuft später auf dem Host, vor jedem Update. Lies jedes Wort davon. 
+                          │                                                                                             
+                          │    $ sudo qhost proposal approve p-0011 --fingerprint fp-p-0011 --confirm --output json     
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

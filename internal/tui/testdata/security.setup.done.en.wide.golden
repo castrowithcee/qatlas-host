@@ -1,32 +1,32 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- change port • skip • setup file • shipped profile • menu • reload • quit • back                         actions • help 
-╭─ First setup ───────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Administrator with SSH key: demo-admin                                                                              │ 
-│ Login with the key tested: done                                                                                     │ 
-│ SSH: keys only, no login as root: done                                                                              │ 
-│ Password of root locked: done                                                                                       │ 
-│ SSH port (optional): 22                                                                                             │ 
-│ Firewall: not offered on this system                                                                                │ 
-│ Automatic security updates: not offered on this system                                                              │ 
-│ Blocking of failed logins: not offered on this system                                                               │ 
-│ Parts of Qatlas Host: chosen                                                                                        │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-  Next step                                                                                                             
-                                                                                                                        
-  The first setup is done: you log in as demo-admin with your key, and root and logins with a password are off.         
-                                                                                                                        
-  Optional: move SSH from port 22 to another port, which keeps away bots that try port 22 only.                         
-                                                                                                                        
-  A firewall of your provider, for example in its web panel, is outside this host, and Qatlas Host can neither see nor  
-  change it: open the new port there too before you log in on it, or the login fails and the change is taken back at    
-  its deadline.                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ change port • skip • setup file • shipped profile • menu • reload • back     actions • help 
+  ▸ ◎ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▣ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
+        Assessment        ││ Login with the key tested: done                                                          │ 
+        SSH               ││ SSH: keys only, no login as root: done                                                   │ 
+        Firewall          ││ Password of root locked: done                                                            │ 
+          Rules and ports ││ SSH port (optional): 22                                                                  │ 
+          Blocked addres… ││ Firewall: not offered on this system                                                     │ 
+        Unusual activity  ││ Automatic security updates: not offered on this system                                   │ 
+       [First setup]      ││ Blocking of failed logins: not offered on this system                                    │ 
+  ▸ ◈ Backups             ││ Parts of Qatlas Host: chosen                                                             │ 
+  ▸ ◷ Monitoring          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │  Next step                                                                                  
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │  The first setup is done: you log in as demo-admin with your key, and root and logins with  
+                          │  a password are off.                                                                        
+                          │                                                                                             
+                          │  Optional: move SSH from port 22 to another port, which keeps away bots that try port 22    
+                          │  only.                                                                                      
+                          │                                                                                             
+                          │  A firewall of your provider, for example in its web panel, is outside this host, and       
+                          │  Qatlas Host can neither see nor change it: open the new port there too before you log in   
+                          │  on it, or the login fails and the change is taken back at its deadline.                    
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

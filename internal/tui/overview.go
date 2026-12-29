@@ -7,7 +7,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// areaOverview is the first area of the tab line and the start screen. It is built of sections, each in a file
+// areaOverview is the first area of the sidebar and the start screen. It is built of sections, each in a file
 // of its own: the load of the host in overviewusage.go, the cards, services, hints and runs in overviewparts.go.
 // It reads the data the other areas read, starts no action, and enter on a line only opens where the line belongs.
 const areaOverview kittui.AreaID = "overview"

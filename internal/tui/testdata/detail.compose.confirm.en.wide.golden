@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   Update rules   Backup   ▸Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Compose files of a stack                                                                                              
-                                                                                                                        
-  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.                               
-                                                                                                                        
-         ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-●> Files ║ compose.prod.yaml, compose.yaml                                       was: compose.yaml, compose.prod.yaml ║ 
-         ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-         in merge order, relative to the stack folder. Empty uses the files Compose finds itself                        
-                            ╔═ Compose files of a stack ═══════════════════════════════ × ═╗                            
-                            ║ ⚠ Save the compose files of the stack demo-stack?            ║                            
-                            ║                                                              ║                            
-                            ║ A commit with the new settings is created in the stack       ║                            
-                            ║ repository and pushed to its remote. The files act on the    ║                            
-                            ║ next deployment.                                             ║                            
-                            ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║                            
-                            ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║                            
-                            ║                                                              ║                            
-                            ║                                   > cancel <  [ yes, do it ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Compose files of a stack                                                                   
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.    
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │         ╔═════════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◌ Network             │●> Files ║ compose.prod.yaml, compose.yaml            was: compose.yaml, compose.prod.yaml ║ 
+  ▾ ▤ Deployment          │         ╚═════════════════════════════════════════════════════════════════════════════════╝ 
+        Stacks            │         in merge order, relative to the stack folder. Empty uses the files Compose finds    
+          Overview        │         itself                                                                              
+          Update rules    │                                                                                             
+          Backup          │                                                                                             
+         [Compose]        │ ╔═ Compose files of a stack ═══════════════════════════════ × ═╗                            
+          Check           │ ║ ⚠ Save the compose files of the stack demo-stack?            ║                            
+        Changes           │ ║                                                              ║                            
+        Runs              │ ║ A commit with the new settings is created in the stack       ║                            
+        Containers        │ ║ repository and pushed to its remote. The files act on the    ║                            
+        Proposals         │ ║ next deployment.                                             ║                            
+        Credentials       │ ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║                            
+        Maintenance wind… │ ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║                            
+        Notifications     │ ║                                                              ║                            
+        Webhooks          │ ║                                   > cancel <  [ yes, do it ] ║                            
+        Backups           │ ╚══════════════════════════════════════════════════════════════╝                            
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

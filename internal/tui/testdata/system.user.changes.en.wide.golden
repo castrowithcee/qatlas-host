@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • menu • reload • quit • back                                                                    actions • help 
-  Change cleo                                                                                                           
-                                                                                                                        
-  CHANGE                                                                                                                
-  ─────────────────────                                                                                                 
-> Make administrator                                                                                                    
-  Give access to Docker                                                                                                 
-  Add to groups                                                                                                         
-  Remove from groups                                                                                                    
-  Set a new password                                                                                                    
-  Add an SSH key                                                                                                        
-  Remove an SSH key                                                                                                     
-  Lock                                                                                                                  
-  Unlock                                                                                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • menu • reload • quit • back                                         actions • help 
+  ▾ ◎ Host                │  Change cleo                                                                                
+       [Users]            │                                                                                             
+        Groups            │  CHANGE                                                                                     
+        Folders           │  ─────────────────────                                                                      
+        Proposals         │> Make administrator                                                                         
+        Changes           │  Give access to Docker                                                                      
+        Log               │  Add to groups                                                                              
+        Updates           │  Remove from groups                                                                         
+        Control stations  │  Set a new password                                                                         
+        Services          │  Add an SSH key                                                                             
+  ▸ ▣ Security            │  Remove an SSH key                                                                          
+  ▸ ◈ Backups             │  Lock                                                                                       
+  ▸ ◷ Monitoring          │  Unlock                                                                                     
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

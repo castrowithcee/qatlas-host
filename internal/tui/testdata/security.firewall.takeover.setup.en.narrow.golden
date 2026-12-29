@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
->  Asses╔═ Change the host ════════════════════════════════════════ × ═╗        
-   ▸Rule║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║        
-────────║   ufw on with the rules shown?                               ║────────
-        ║                                                              ║ • help 
-╭───────║ Runs with sudo, goes into the journal and can be undone.     ║──────╮▐
-│   ▾ ⓘ ║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║      │▐
-│     It║ rules, each for everyone, over IPv4 and IPv6, with the       ║n     │▐
-│     wi║ comment "taken over from ...". nftables stays on, so for now ║s     │▐
-│     of║ a connection must pass both firewalls. Nothing is turned off ║      │▐
-│     ta║ yet.                                                         ║s.    │▐
-│     [ ║ Before the time is up, log in anew from another terminal and ║      │▐
-╰───────║ run sudo qhost host confirm <id> (the Overview lists it), or ║──────╯▐
-╭─ Firew║ Qatlas Host takes this step back. The deadline is 10m.       ║──────╮▐
-│ Firewa║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▐
-│ Who le║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▐
-│ Rules:║ $ ufw --force enable                                         ║      │▐
-│ Docker║ $ systemctl enable --now ufw.service                         ║      │▕
-╰───────║                                                              ║──────╯▕
-╭─ Takin║                               > cancel <  [ yes, with sudo ] ║over ─╮▕
-│ nftabl╚══════════════════════════════════════════════════════════════╝      │▕
-│   -> ufw allow 22/tcp                                                       │▕
-│ nftables inet filter input (both): tcp dport 443 accept                     │▕
+◆ Qatlas Host  v1.2.3   Rules and ports                      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │  ╔═ Change the host ════════════════════════════════════════ × ═╗ • help 
+  ◎  │╭─║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║──────╮▐
+>[▣] ││ ║   ufw on with the rules shown?                               ║      │▐
+  ◈  ││ ║                                                              ║ ufw  │▐
+  ◷  ││ ║ Runs with sudo, goes into the journal and can be undone.     ║s     │▐
+  ▦  ││ ║ Qatlas Host turns ufw on with the rules of nftables as ufw   ║0m,   │▐
+  ◌  ││ ║ rules, each for everyone, over IPv4 and IPv6, with the       ║e on  │▐
+  ▤  ││ ║ comment "taken over from ...". nftables stays on, so for now ║      │▐
+  ⚙  ││ ║ a connection must pass both firewalls. Nothing is turned off ║      │▐
+     │╰─║ yet.                                                         ║──────╯▐
+     │╭─║ Before the time is up, log in anew from another terminal and ║──────╮▐
+     ││ ║ run sudo qhost host confirm <id> (the Overview lists it), or ║      │▐
+     ││ ║ Qatlas Host takes this step back. The deadline is 10m.       ║t     │▐
+     ││ ║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║      │▐
+     ││ ║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║      │▐
+     │╰─║ $ ufw --force enable                                         ║──────╯▐
+     │╭─║ $ systemctl enable --now ufw.service                         ║over ─╮▕
+     ││ ║                                                              ║      │▕
+     ││ ║                               > cancel <  [ yes, with sudo ] ║      │▕
+     ││ ╚══════════════════════════════════════════════════════════════╝      │▕
+     ││   -> ufw allow 443/tcp                                                │▕
+  »  ││ nftables inet filter input (both): ct state established accept        │▕

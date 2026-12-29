@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- Suchen • Unterschied • Zurück         Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ⚠ Die Liste ist nicht vollständig.               │
-│     Es wurden mehr Dateien geändert, als aufgelistet │
-│     sind.                                            │
-╰──────────────────────────────────────────────────────╯
-  Dateien des Commits 111111111111: Add the demo stack  
-                                                        
-  DATEI                    ART                          
-  ─────────────────────────────────                     
-> demo-stack/compose.yaml  neu                          
-  demo-stack/old.txt       gelöscht                     
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ Suchen • Unterschied • Zurück • Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ Die Liste ist nicht vollständig.         │
+  ◈  ││     Es wurden mehr Dateien geändert, als       │
+  ◷  ││     aufgelistet sind.                          │
+  ▦  │╰────────────────────────────────────────────────╯
+  ◌  │  Dateien des Commits 111111111111: Add the demo …
+ [▤] │                                                  
+  ⚙  │  DATEI                    ART                    
+     │  ─────────────────────────────────               
+     │> demo-stack/compose.yaml  neu                    
+     │  demo-stack/old.txt       gelöscht               
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

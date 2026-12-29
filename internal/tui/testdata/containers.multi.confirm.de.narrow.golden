@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                     Aktionen • Hilfe 
-  ⚠ 2 Projekte nacheinander in die Quelle /srv/stacks-example verschieben?      
-                                                                                
-  Jedes Projekt wird heruntergefahren, sein Ordner im selben Dateisystem in die 
-  Quelle umbenannt, committet (und gepusht, wenn die Quelle ein Remote hat) und 
-  dort deployt. Vor jedem Projekt wird die Vorschau neu genommen, ein dann      
-  gesperrtes Projekt wird übersprungen. Ein gescheitertes Projekt wird          
-  zurückgenommen, das nächste folgt. Ein Rückweg, der nicht fertig wird, hält   
-  den Rest an. Daten werden nie kopiert oder gelöscht.                          
-                                                                                
-  /srv/demo-foreign -> /srv/stacks-example/demo-foreign (kein Container läuft)  
-    ausgelassen: data                                                           
-                                                                                
-  /srv/old-shop-example -> /srv/stacks-example/old-shop-example (während des    
-  Umzugs aus)                                                                   
-    ausgelassen: data                                                           
-                                                                                
-    $ sudo qhost source move --into /srv/stacks-example --yes --output json --  
-      /srv/demo-foreign /srv/old-shop-example                                   
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ abbrechen • ja, ausführen                               Aktionen • Hilfe 
+  ◎  │  ⚠ 2 Projekte nacheinander in die Quelle /srv/stacks-example             
+  ▣  │    verschieben?                                                          
+  ◈  │                                                                          
+  ◷  │  Jedes Projekt wird heruntergefahren, sein Ordner im selben Dateisystem  
+  ▦  │  in die Quelle umbenannt, committet (und gepusht, wenn die Quelle ein    
+  ◌  │  Remote hat) und dort deployt. Vor jedem Projekt wird die Vorschau neu   
+ [▤] │  genommen, ein dann gesperrtes Projekt wird übersprungen. Ein            
+  ⚙  │  gescheitertes Projekt wird zurückgenommen, das nächste folgt. Ein       
+     │  Rückweg, der nicht fertig wird, hält den Rest an. Daten werden nie      
+     │  kopiert oder gelöscht.                                                  
+     │                                                                          
+     │  /srv/demo-foreign -> /srv/stacks-example/demo-foreign (kein Container   
+     │  läuft)                                                                  
+     │    ausgelassen: data                                                     
+     │                                                                          
+     │  /srv/old-shop-example -> /srv/stacks-example/old-shop-example (während  
+     │  des Umzugs aus)                                                         
+     │    ausgelassen: data                                                     
+     │                                                                          
+     │    $ sudo qhost source move --into /srv/stacks-example --yes --output    
+     │      json -- /srv/demo-foreign /srv/old-shop-example                     
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

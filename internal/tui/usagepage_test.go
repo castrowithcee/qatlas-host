@@ -57,7 +57,7 @@ func toUsage(m *Model, h *fakeUsageSeries) {
 	m.hostProps = h
 	m.feedUsage(liveResult())
 	m.feedUsage(liveResult())
-	send(m, "tab:monitoring/usage", "down")
+	send(m, "tab:monitoring/usage", "tab")
 }
 
 func usageFake(t *testing.T, err error) *fakeUsageSeries {

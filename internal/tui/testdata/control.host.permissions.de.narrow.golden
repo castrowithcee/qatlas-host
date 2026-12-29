@@ -1,44 +1,44 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
-────────────────────────────────────────────────────────
- Updates einspielen • Zurück           Aktionen • Hilfe 
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Backup-Schlüssel ──────────────────────────────────╮▕
-│ Dieser Host hat eine ältere Version und bietet      │▕
-│ nicht an, seine Backup-Schlüssel zu verwahren.      │▕
-│ Entferne diese Leitstelle nach dem Update auf jenem │▕
-│ Host und lade sie dort neu ein.                     │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Berechtigungen ────────────────────────────────────╮▕
-│ Das läuft direkt, ohne Genehmigung auf dem Host.    │▕
-│ Alles andere wird ein Vorschlag.                    │▕
-│ services  Dienste neu starten                       │▕
-│                                                     │▕
-│ Schlüssel dieser Leitstelle, den der Admin des      │▕
-│ Hosts zum Einschalten einer Gruppe unter Host >     │▕
-│ Leitstellen > Berechtigungen eingibt:               │▕
-│ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Vorschläge ────────────────────────────────────────╮▕
-│ Auf dem Host ändert sich nichts, bis dort ein Admin │▕
-│ einen Vorschlag übernimmt.                          │▕
-│                                                     │▕
-│ Direkte Aktionen:                                   │▐
-│ 10-28 09:04  läuft: Den Dienst demo-app.service ne… │▐
-│ 10-28 09:03  erledigt: Den Dienst demo-app.service… │▐
-│ 10-28 09:02  fehlgeschlagen: Den Dienst demo-app.s… │▐
-│ 10-28 09:01  unklar: Den Dienst demo-app.service n… │▐
-│                                                     │▐
-│ 10-28 10:00  offen: Den Stack web aktualisieren     │▐
-│ 10-28 09:00  offen: Den Dienst demo-app.service ne… │▐
-│ 10-27 09:00  übernommen: Alle verfügbaren Updates … │▐
-│ 10-26 09:00  übernommen: Den Stack blog (rootless:… │▐
-│ 10-26 09:00  abgelehnt: Das Rezept fail2ban instal… │▐
-│   Grund des Admins: Not before the maintenance      │▐
-│   window.                                           │▐
-│ 10-25 09:00  zurückgezogen: Alle verfügbaren Updat… │▐
-│ 10-24 09:00  fehlgeschlagen: Den Dienst worker.ser… │▐
-│ Warum eine Änderung fehlschlug, zeigt nur der Host  │▐
-│ selbst.                                             │▐
-╰─────────────────────────────────────────────────────╯▐
+◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ Updates einspielen • Zurück     Aktionen • Hilfe 
+  ◎  │╰───────────────────────────────────────────────╯▕
+  ▣  │╭─ Backup-Schlüssel ────────────────────────────╮▕
+  ◈  ││ Dieser Host hat eine ältere Version und       │▕
+  ◷  ││ bietet nicht an, seine Backup-Schlüssel zu    │▕
+  ▦  ││ verwahren. Entferne diese Leitstelle nach dem │▕
+  ◌  ││ Update auf jenem Host und lade sie dort neu   │▕
+  ▤  ││ ein.                                          │▕
+ [⌖] │╰───────────────────────────────────────────────╯▕
+  ⚙  │╭─ Berechtigungen ──────────────────────────────╮▕
+     ││ Das läuft direkt, ohne Genehmigung auf dem    │▕
+     ││ Host. Alles andere wird ein Vorschlag.        │▕
+     ││ services  Dienste neu starten                 │▕
+     ││                                               │▕
+     ││ Schlüssel dieser Leitstelle, den der Admin    │▕
+     ││ des Hosts zum Einschalten einer Gruppe unter  │▕
+     ││ Host > Leitstellen > Berechtigungen eingibt:  │▕
+     ││ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu │▕
+     ││ 98765                                         │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Vorschläge ──────────────────────────────────╮▕
+     ││ Auf dem Host ändert sich nichts, bis dort ein │▕
+     ││ Admin einen Vorschlag übernimmt.              │▕
+     ││                                               │▕
+     ││ Direkte Aktionen:                             │▐
+     ││ 10-28 09:04  läuft: Den Dienst demo-app.serv… │▐
+     ││ 10-28 09:03  erledigt: Den Dienst demo-app.s… │▐
+     ││ 10-28 09:02  fehlgeschlagen: Den Dienst demo… │▐
+     ││ 10-28 09:01  unklar: Den Dienst demo-app.ser… │▐
+     ││                                               │▐
+     ││ 10-28 10:00  offen: Den Stack web aktualisie… │▐
+     ││ 10-28 09:00  offen: Den Dienst demo-app.serv… │▐
+     ││ 10-27 09:00  übernommen: Alle verfügbaren Up… │▐
+     ││ 10-26 09:00  übernommen: Den Stack blog (roo… │▐
+     ││ 10-26 09:00  abgelehnt: Das Rezept fail2ban … │▐
+     ││   Grund des Admins: Not before the            │▐
+     ││   maintenance window.                         │▐
+     ││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
+     ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
+     ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
+     ││ Host selbst.                                  │▐
+  »  │╰───────────────────────────────────────────────╯▐

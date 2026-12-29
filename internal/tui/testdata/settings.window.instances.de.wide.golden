@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-> Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten(Wartungsfenster)Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- eigenes Fenster • Instanz • vorherige Seite • nächste Seite • Host folgen • Menü • Zurück             Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Das Wartungsfenster hat eine Warnung.                                                                          │
-│     Warnung: the host window file is damaged; the default window applies                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Instanz: system                                                                                                       
-╭─ system ────────────────────────────────────────────────────────────────────────────────────────────── Host-Fenster ─╮
-│ Tage: so                                                                                                             │
-│ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                                              │
-│ Wartungsfenster zu                                                                                                   │
-│ nächste Öffnung: Sa 2026-10-31 03:00                                                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ rootless:alice ─────────────────────────────────────────────────────────────────────────────────── eigenes Fenster ─╮
-│ Tage: mo,do                                                                                                          │
-│ Beginn: 04:30, Dauer: 1h, Zeitzone: UTC                                                                              │
-│ Wartungsfenster zu                                                                                                   │
-│ nächste Öffnung: Fr 2026-10-30 04:30                                                                                 │
-│ letzte Arbeit begann: Di 2026-10-27 04:30                                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es auf der Seite Zeitplan.                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ eigenes Fenster • Instanz • Host folgen • Zone • Menü • Neu laden          Aktionen • Hilfe 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││     ⚠ Das Wartungsfenster hat eine Warnung.                                               │
+  ▸ ◈ Backups             ││     Warnung: the host window file is damaged; the default window applies                  │
+  ▸ ◷ Überwachung         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▦ Software            │  Instanz: system                                                                            
+  ▸ ◌ Netzwerk            │╭─ system ─────────────────────────────────────────────────────────────────── Host-Fenster ─╮
+  ▾ ▤ Deployment          ││ Tage: so                                                                                  │
+        Stacks            ││ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                   │
+        Änderungen        ││ Wartungsfenster zu                                                                        │
+        Läufe             ││ nächste Öffnung: Sa 2026-10-31 03:00                                                      │
+        Container         │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Vorschläge        │╭─ rootless:alice ──────────────────────────────────────────────────────── eigenes Fenster ─╮
+        Zugangsdaten      ││ Tage: mo,do                                                                               │
+>      [Wartungsfenster]  ││ Beginn: 04:30, Dauer: 1h, Zeitzone: UTC                                                   │
+        Benachrichtigung… ││ Wartungsfenster zu                                                                        │
+        Webhooks          ││ nächste Öffnung: Fr 2026-10-30 04:30                                                      │
+        Backups           ││ letzte Arbeit begann: Di 2026-10-27 04:30                                                 │
+        Limits            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ⚙ Einstellungen       │    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es auf der Seite  
+                          │    Zeitplan.                                                                                
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

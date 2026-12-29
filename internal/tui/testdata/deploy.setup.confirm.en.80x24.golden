@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                                   
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
-        ╔═ Deploy service ═════════════════════════════════════════ × ═╗ • help 
-  The de║ ⚠ Set up the deploy service now?                             ║        
-        ║                                                              ║        
-        ║ It creates its channel and its unit and starts the service   ║        
-        ║ as root, locked down by systemd to the stack folders and its ║        
-        ║ own state. The host service gets no access to Docker. These  ║        
-        ║ steps run as root:                                           ║        
-        ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║        
-        ║   /run/qhost-deploy 2750 root qhost -                        ║        
-        ║ $ systemd-tmpfiles --create                                  ║        
-        ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║        
-        ║ $ systemctl enable --now qhost-deploy                        ║        
-        ║                                                              ║        
-        ║                                   > cancel <  [ yes, do it ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host   Deployment › Stacks                                             
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │  The deploy service is not set up yet. O sets it up.                     
+  ▣  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
+  ◈  │  ║ ⚠ Set up the deploy service now?                             ║        
+  ◷  │  ║                                                              ║        
+  ▦  │  ║ It creates its channel and its unit and starts the service   ║        
+  ◌  │  ║ as root, locked down by systemd to the stack folders and its ║        
+ [▤] │  ║ own state. The host service gets no access to Docker. These  ║        
+  ⚙  │  ║ steps run as root:                                           ║        
+     │  ║ $ write /etc/tmpfiles.d/qhost-deploy.conf (mode 0644): d     ║        
+     │  ║   /run/qhost-deploy 2750 root qhost -                        ║        
+     │  ║ $ systemd-tmpfiles --create                                  ║        
+     │  ║   /etc/tmpfiles.d/qhost-deploy.conf                          ║        
+     │  ║ $ systemctl enable --now qhost-deploy                        ║        
+     │  ║                                                              ║        
+     │  ║                                   > cancel <  [ yes, do it ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- menu • reload • quit • back                                                                             actions • help 
-  stack handover: out                                                                m-00000000000000000000000000000004 
-                                                                                                                        
-  stack       blog                                                                                                      
-  other host  host-c                                                                                                    
-  station     office                                                                                                    
-  state       needs-admin                                                                                               
-  created     10-30 07:00                                                                                               
-  expires     10-31 07:00                                                                                               
-                                                                                                                        
-  Waits for an administrator                                                                                            
-    Find out whether the stack runs on host-c. If it does not, start it here with: sudo qhost stack start blog. If it   
-    does, remove it here with: sudo qhost stack remove blog. The handover then ends by itself.                          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ menu • reload • quit • back                                                  actions • help 
+  ▸ ◎ Host                │  stack handover: out                                     m-00000000000000000000000000000004 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  stack       blog                                                                           
+  ▸ ◷ Monitoring          │  other host  host-c                                                                         
+  ▸ ▦ Software            │  station     office                                                                         
+  ▸ ◌ Network             │  state       needs-admin                                                                    
+  ▾ ▤ Deployment          │  created     10-30 07:00                                                                    
+        Stacks            │  expires     10-31 07:00                                                                    
+        Changes           │                                                                                             
+        Runs              │  Waits for an administrator                                                                 
+        Containers        │    Find out whether the stack runs on host-c. If it does not, start it here with: sudo      
+       [Proposals]        │    qhost stack start blog. If it does, remove it here with: sudo qhost stack remove blog.   
+        Credentials       │    The handover then ends by itself.                                                        
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

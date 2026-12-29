@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- turn on • menu • reload • quit • back                                                                   actions • help 
-  Permissions of the control station lab                                                                                
-                                                                                                                        
-  PERMISSION  STATE  UNTIL                                                                                              
-  ────────────────────────                                                                                              
-> profiles    off    -                                                                                                  
-  recipes     off    -                                                                                                  
-  services    off    -                                                                                                  
-  stacks      off    -                                                                                                  
-  updates     off    -                                                                                                  
-  Access      never  -                                                                                                  
-                                                                                                                        
-    Assign a profile and, as root, match updates, recipes and areas to it without an approval, also with recipes off.   
-    Never admins, SSH or the firewall.                                                                                  
-                                                                                                                        
-  Run without an approval                                                                                               
-    2026-10-27 08:15  service.restart  done                                                                             
-    2026-10-26 08:15  service.restart  unclear                                                                          
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ turn on • menu • reload • quit • back                                        actions • help 
+  ▾ ◎ Host                │  Permissions of the control station lab                                                     
+        Users             │                                                                                             
+        Groups            │  PERMISSION  STATE  UNTIL                                                                   
+        Folders           │  ────────────────────────                                                                   
+        Proposals         │> profiles    off    -                                                                       
+        Changes           │  recipes     off    -                                                                       
+        Log               │  services    off    -                                                                       
+        Updates           │  stacks      off    -                                                                       
+       [Control stations] │  updates     off    -                                                                       
+        Services          │  Access      never  -                                                                       
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │    Assign a profile and, as root, match updates, recipes and areas to it without an         
+  ▸ ◷ Monitoring          │    approval, also with recipes off. Never admins, SSH or the firewall.                      
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │  Run without an approval                                                                    
+  ▸ ▤ Deployment          │    2026-10-27 08:15  service.restart  done                                                  
+  ▸ ⚙ Settings            │    2026-10-26 08:15  service.restart  unclear                                               
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

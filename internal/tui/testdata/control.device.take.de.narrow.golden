@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-      HOST                 ZUSTAND      SCHLÜSSELTAUSCH 
-      ───────────────────────────────────────────────── 
-  ▾ ■ Customers (1)                                     
->     web.example.org      erreichbar   -               
+◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │      HOST                 ZUSTAND  SCHLÜSSELTAUSC
+  ▣  │      ─────────────────────────────────────────── 
+  ◈  │  ▾ ■ Customers (1)                               
+  ◷  │>     web.example.org      erreic…  -             
+  ▦  │  ▾ ■ Family (1)                                  
   ╔═ Hosts übernehmen ═══════════════════════════ × ═╗  
   ║ ⚠ Die Hosts dieser Liste übernehmen? Neue: 2.    ║  
-  ║                                                  ║  
+ [║                                                  ║  
   ║ Neue Hosts kommen mit ihrer Gruppe und warten    ║  
   ║ hier, bis sie diese Leitstelle zulassen. Ein     ║  
   ║ schon gekoppelter Host wird nie geändert. Jeder  ║  
@@ -39,12 +39,12 @@
   ║                                                  ║  
   ║                  > abbrechen <  [ ja, mit sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-  Dieser Host stellt jedem Host der Liste alle 5 Minuten
-  per SSH nur feste Lesefragen und ändert von sich aus  
-  nichts.                                               
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │  Dieser Host stellt jedem Host der Liste alle 5  
+     │  Minuten per SSH nur feste Lesefragen und ändert 
+  »  │  von sich aus nichts.                            

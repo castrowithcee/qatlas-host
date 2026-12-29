@@ -1,30 +1,30 @@
-◆ Qatlas Host  v1.2.3                                   
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-> ‹+5 Credentials(Maintenance window)Notifications +3›  
-────────────────────────────────────────────────────────
- own window • instance • back            actions • help 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ⚠ The maintenance window has a warning.          │
-│     Warning: the host window file is damaged; the    │
-│     default window applies                           │
-╰──────────────────────────────────────────────────────╯
-  Instance: system                                      
-╭─ system ─────────────────────────────── host window ─╮
-│ days: sun                                            │
-│ start: 03:00, duration: 2h, time zone: UTC           │
-│ maintenance window closed                            │
-│ next opening: Sat 2026-10-31 03:00                   │
-╰──────────────────────────────────────────────────────╯
-╭─ rootless:alice ──────────────────────── own window ─╮
-│ days: mon,thu                                        │
-│ start: 04:30, duration: 1h, time zone: UTC           │
-│ maintenance window closed                            │
-│ next opening: Fri 2026-10-30 04:30                   │
-│ last work began: Tue 2026-10-27 04:30                │
-╰──────────────────────────────────────────────────────╯
-    The host window follows the Deployment place of the 
-    schedule. Change it on the Schedule page.           
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Deployment › Maintenance window 
+─────┬──────────────────────────────────────────────────
+  ◉  │ own window • instance             actions • help 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ The maintenance window has a warning.    │
+  ◈  ││     Warning: the host window file is damaged;  │
+  ◷  ││     the default window applies                 │
+  ▦  │╰────────────────────────────────────────────────╯
+  ◌  │  Instance: system                                
+>[▤] │╭─ system ───────────────────────── host window ─╮
+  ⚙  ││ days: sun                                      │
+     ││ start: 03:00, duration: 2h, time zone: UTC     │
+     ││ maintenance window closed                      │
+     ││ next opening: Sat 2026-10-31 03:00             │
+     │╰────────────────────────────────────────────────╯
+     │╭─ rootless:alice ────────────────── own window ─╮
+     ││ days: mon,thu                                  │
+     ││ start: 04:30, duration: 1h, time zone: UTC     │
+     ││ maintenance window closed                      │
+     ││ next opening: Fri 2026-10-30 04:30             │
+     ││ last work began: Tue 2026-10-27 04:30          │
+     │╰────────────────────────────────────────────────╯
+     │    The host window follows the Deployment place  
+     │    of the schedule. Change it on the Schedule    
+     │    page.                                         
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

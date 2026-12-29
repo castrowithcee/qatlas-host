@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes  (Log)  Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- save log • service • search • menu • reload • quit • back                                               actions • help 
-  Service: host                                                                                                         
-  Chain of hashes intact: 2 days with 42 entries checked.                                                               
-                                                                                                                        
-  TIME                 USER  ACTION          RESULT              CHANGE                              CALLER             
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> 2026-11-02 09:05:00  ada   host.change     success             folder.set-permissions 20261102T0…  no terminal, agent 
-  2026-11-02 09:04:00  root  control.refuse  failure: not-admin                                      -                  
-  2026-11-02 09:03:00  ada   log.list        success                                                 -                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ save log • service • search • menu • reload • quit • back                    actions • help 
+  ▾ ◎ Host                │  Service: host                                                                              
+        Users             │  Chain of hashes intact: 2 days with 42 entries checked.                                    
+        Groups            │                                                                                             
+        Folders           │  TIME                 USER  ACTION          RESULT              CHANGE                      
+        Proposals         │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Changes           │> 2026-11-02 09:05:00  ada   host.change     success             folder.set-permissions 202… 
+       [Log]              │  2026-11-02 09:04:00  root  control.refuse  failure: not-admin                              
+        Updates           │  2026-11-02 09:03:00  ada   log.list        success                                         
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

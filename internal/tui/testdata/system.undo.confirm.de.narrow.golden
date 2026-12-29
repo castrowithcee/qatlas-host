@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  ‹+1 Gruppen Ordner Vorschläge(Änderungen)Protokoll Updates Leitstellen Dienste
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-  ZEIT  ╔═ Host ändern ════════════════════════════════════════════ × ═╗KGÄNGIG 
-  ──────║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║─────── 
-> 2026-1║   group media; the owner gets read and write, the group      ║lich    
-  2026-1║   read, everyone else nothing.                               ║        
-  2026-1║                                                              ║        
-        ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║        
-        ║ selbst lässt sich nicht rückgängig machen.                   ║        
-        ║ Restore the previous owner, group and permissions of the     ║        
-        ║ folder /srv/media.                                           ║        
-        ║ $ chown -h -- 1000:1000 /srv/media                           ║        
-        ║ $ chmod -- 0755 /srv/media                                   ║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [!ja, mit sudo ] ║        
-╭─ 20261╚══════════════════════════════════════════════════════════════╝───────╮
-│ Rückgängig: Restore the previous owner, group and permissions of the folder  │
-│ /srv/media.                                                                  │
-│ $ chown -h -- 1000:1000 /srv/media                                           │
-│ $ chmod -- 0755 /srv/media                                                   │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Host › Änderungen                   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+ [◎] │  ZEIT              VON   ÄNDERUNG         ERGEBNIS            RÜCKGÄNGIG 
+  ▣  │  ─────────────────────────────────────────────────────────────────────── 
+  ◈  │> ╔═ Host ändern ════════════════════════════════════════════ × ═╗lich    
+  ◷  │  ║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║        
+  ▦  │  ║   group media; the owner gets read and write, the group      ║        
+  ◌  │  ║   read, everyone else nothing.                               ║        
+  ▤  │  ║                                                              ║        
+  ⚙  │  ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║        
+     │  ║ selbst lässt sich nicht rückgängig machen.                   ║        
+     │  ║ Restore the previous owner, group and permissions of the     ║        
+     │  ║ folder /srv/media.                                           ║        
+     │  ║ $ chown -h -- 1000:1000 /srv/media                           ║        
+     │  ║ $ chmod -- 0755 /srv/media                                   ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
+     │╭─╚══════════════════════════════════════════════════════════════╝───────╮
+     ││ Rückgängig: Restore the previous owner, group and permissions of the   │
+     ││ folder /srv/media.                                                     │
+     ││ $ chown -h -- 1000:1000 /srv/media                                     │
+     ││ $ chmod -- 0755 /srv/media                                             │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

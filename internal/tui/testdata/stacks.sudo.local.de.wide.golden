@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Das Repository /srv/repo-example als lokalen Stack-Ordner übernehmen?                                               
-                                                                                                                        
-  Ja nimmt die unten aufgeführten Änderungen vor.                                                                       
-                                                                                                                        
-    Ordner: /srv/repo-example                                                                                           
-    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                                                    
-    Eigentümer: qhost, Gruppe: qhost, Modus: 0755                                                                       
-    der Dienst kann ihn schreiben: ja                                                                                   
-    Rechte werden gesetzt: nein                                                                                         
-                                                                                                                        
-  Änderungen nach Ja                                                                                                    
-    Das Repository wird als lokaler Stack-Ordner übernommen.                                                            
-    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
-    $ sudo qhost source add --expect-effect sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes     
-      --output json -- /srv/repo-example                                                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Das Repository /srv/repo-example als lokalen Stack-Ordner übernehmen?                    
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │    Ordner: /srv/repo-example                                                                
+  ▸ ◌ Netzwerk            │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                         
+  ▾ ▤ Deployment          │    Eigentümer: qhost, Gruppe: qhost, Modus: 0755                                            
+       [Stacks]           │    der Dienst kann ihn schreiben: ja                                                        
+        Änderungen        │    Rechte werden gesetzt: nein                                                              
+        Läufe             │                                                                                             
+        Container         │  Änderungen nach Ja                                                                         
+        Vorschläge        │    Das Repository wird als lokaler Stack-Ordner übernommen.                                 
+        Zugangsdaten      │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
+        Wartungsfenster   │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+        Benachrichtigung… │                                                                                             
+        Webhooks          │    $ sudo qhost source add --expect-effect                                                  
+        Backups           │      sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json  
+        Limits            │      -- /srv/repo-example                                                                   
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

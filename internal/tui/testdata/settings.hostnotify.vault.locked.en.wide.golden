@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- add • edit • send test • remove • vault • menu • reload • quit • back                                   actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│   ▾ ✗ The vault is locked.                                                                                           │
-│     only a person opens it. The credentials of the host cannot be used, so its channels cannot send. $ opens it with │
-│     the passphrase or the recovery key.                                                                              │
-│     [ vault ($) ]                                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
-  ──────────────────────────────────────────                                                                            
-> host-hook  webhook  failed  daily   -                                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ add • edit • send test • remove • vault • menu • reload • quit • back        actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││   ▾ ✗ The vault is locked.                                                                │
+  ▸ ◈ Backups             ││     only a person opens it. The credentials of the host cannot be used, so its channels   │
+  ▸ ◷ Monitoring          ││     cannot send. $ opens it with the passphrase or the recovery key.                      │
+  ▸ ▦ Software            ││     [ vault ($) ]                                                                         │
+  ▸ ◌ Network             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▤ Deployment          │  NAME       TYPE     EVENTS  REPORT  TARGET                                                 
+  ▾ ⚙ Settings            │  ──────────────────────────────────────────                                                 
+        General           │> host-hook  webhook  failed  daily   -                                                      
+        Schedule          │                                                                                             
+       [Host channels]    │                                                                                             
+        Storage           │                                                                                             
+        Areas             │                                                                                             
+        Profiles          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

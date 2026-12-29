@@ -130,7 +130,7 @@ func (m *Model) cardKey(id kittui.ActionID) (handled bool) {
 		return true
 	case marked && id == actUp:
 		if !c.marks.Move(id, nil) {
-			m.setZone(m.above())
+			m.leaveContent()
 		}
 		return true
 	case scrollKey(id) || id == actSearch:
@@ -144,7 +144,7 @@ func (m *Model) leaveTop() {
 	if m.focus() == kittui.ZoneRows && m.cards.scroll == nil && m.cards.marks.Last() {
 		return
 	}
-	m.setZone(m.above())
+	m.leaveContent()
 }
 
 // cardHints are hints with enter as the key that folds, while a card is marked.

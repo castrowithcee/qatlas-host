@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen(Läufe)Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Log speichern • Stufe • Zurück       Aktionen • Hilfe 
-  Dienstlog                                                                                                Stufe ab warn
-  WARN maintenance window without a bound source window="night shift"                                                   
-  ERROR registry unreachable                                                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  [ Zeitstempel aus ]           Zeilen 1-2 von 2
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Zurück    Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│  Dienstlog                                                                     Stufe ab warn
+  ▸ ▣ Sicherheit         ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▸ ◈ Backups            ▐│  ERROR registry unreachable                                                                 
+  ▸ ◷ Überwachung        ▐│                                                                                             
+  ▸ ▦ Software           ▐│                                                                                             
+  ▸ ◌ Netzwerk           ▕│                                                                                             
+  ▾ ▤ Deployment         ▕│                                                                                             
+        Stacks           ▕│                                                                                             
+        Änderungen       ▕│                                                                                             
+       [Läufe]           ▕│                                                                                             
+  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]     Zeilen 1-2 von 2

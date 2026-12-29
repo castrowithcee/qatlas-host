@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   ▸Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Tag filters                                                                                                           
-                                                                                                                        
-            ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
- > Variable ║ APP_VERSION                                                                                           ▾ ║ 
-            ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-            an image version variable of the stack                                                                      
-            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Pattern  │ ^1\.[0-9.]+$                                                                                            │ 
-            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-            ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Template │ choose to fill the pattern                                                                            ▾ │ 
-            ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                 [ discard ]  [ apply ] 
-                                                                                                                        
-  Looking up the tags…                                                                                                  
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  Tag filters                                                                                
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │            ╔══════════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Monitoring          │ > Variable ║ APP_VERSION                                                                ▾ ║ 
+  ▸ ▦ Software            │            ╚══════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Network             │            an image version variable of the stack                                           
+  ▾ ▤ Deployment          │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
+        Stacks            │   Pattern  │ ^1\.[0-9.]+$                                                                 │ 
+          Overview        │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+         [Update rules]   │            ╭──────────────────────────────────────────────────────────────────────────────╮ 
+          Backup          │   Template │ choose to fill the pattern                                                 ▾ │ 
+          Compose         │            ╰──────────────────────────────────────────────────────────────────────────────╯ 
+          Check           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                      [ discard ]  [ apply ] 
+                          │                                                                                             
+  « Collapse              │  Looking up the tags…                                                                       

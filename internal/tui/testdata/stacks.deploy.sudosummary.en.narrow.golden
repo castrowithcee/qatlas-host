@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3        ⠋ Run web-shop 0:42  ● Deploy demo-stack: succeeded
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- close • show log                                                actions • help 
-  deploy finished: 1 ok, 0 failed                                               
-                                                                                
-  demo-stack  ok                                                                
-    run 20261030T160000Z-0123abcd started at commit 0123456789ab                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Stacks                  ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ close • show log                                          actions • help 
+  ◎  │  deploy finished: 1 ok, 0 failed                                         
+  ▣  │                                                                          
+  ◈  │  demo-stack  ok                                                          
+  ◷  │    run 20261030T160000Z-0123abcd started at commit 0123456789ab          
+  ▦  │                                                                          
+  ◌  │                                                                          
+ [▤] │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

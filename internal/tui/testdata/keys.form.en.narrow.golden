@@ -1,29 +1,31 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ╔═ Actions ════════════════════════════════════ × ═╗  
- (║ / search…                                        ║  
-  ║                                                  ║  
-──║ This screen                                      ║──
- c║ > enter      open or confirm                     ║p 
+◆ ╔═ Actions ════════════════════════════════════ × ═╗42
+──║ / search…                                        ║──
+  ║                                                  ║p 
+  ║ This screen                                      ║  
+  ║ > enter      open or confirm                     ║  
   ║ >            Opens the choices of the field, or  ║  
   ║ >            takes the marked entry.             ║  
   ║   tab        next field                          ║  
-  ║              Moves to the next field of the      ║  
+  ║              Moves to the next field of the      ║╗ 
+ [║              form.                               ║║ 
+  ║   shift+tab  previous field                      ║║ 
+  ║              Moves to the previous field of the  ║╝ 
   ║              form.                               ║  
-  ║   shift+tab  previous field                      ║╗ 
- >║              Moves to the previous field of the  ║║ 
-  ║              form.                               ║║ 
-  ║   ctrl+s     save                                ║╝ 
+  ║   ctrl+s     save                                ║  
   ║              Saves your changes.                 ║  
   ║   space      tick                                ║  
-  ║              Opens the choices of the field.     ║  
-  ║                                                  ║╮ 
-  ║ Everywhere                                       ║│ 
-  ║   ?/F9       help                                ║╯ 
-  ║              Opens the help with topics and the  ║╮ 
+  ║              Opens the choices of the field.     ║╮ 
+  ║                                                  ║│ 
+  ║ Everywhere                                       ║╯ 
+  ║   ?/F9       help                                ║╮ 
+  ║              Opens the help with topics and the  ║│ 
   ║              keys of this screen.                ║│ 
   ║   :          commands                            ║│ 
   ║              Goes to a page or runs an action by ║│ 
   ║              its name.                           ║╯ 
+  ║   |          sidebar                             ║╮ 
+  ║              Collapses the sidebar to a strip of ║│ 
+  ║              icons or expands it.                ║╯ 
   ║   F3         running work                        ║╮ 
   ║              Lists the work under way and how    ║│ 
   ║              the last work ended.                ║╯ 
@@ -32,10 +34,10 @@
   ║              details.                            ║╯ 
   ║   ctrl+c     quit                                ║╮ 
   ║              Ends the program at once, without   ║│ 
-  ║              asking.                             ║╯ 
-  ║   esc        back                                ║╮ 
-  ║              Goes back one step or closes what   ║│ 
-  ║              is open.                            ║╯ 
+  ║              asking.                             ║│ 
+  ║   esc        back                                ║╯ 
+  ║              Goes back one step or closes what   ║  
+  ║              is open.                            ║  
   ║   k/F4       actions                             ║  
   ║              Lists the actions of this screen    ║  
   ║              and those that work everywhere,     ║  
@@ -43,5 +45,3 @@
   ║                                                  ║  
   ║ enter run  / search  esc/k close                 ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  ‹+2 Security Backups Monitoring Software Network Deployment[Control]Settings  
-────────────────────────────────────────────────────────────────────────────────
- choose • search • menu • reload • quit • back                   actions • help 
-  Choose the profile. Ticked hosts: 1                                           
-                                                                                
-  You see its text before anything is sent.                                     
-                                                                                
-  PROFILE           FROM            LAYER  ABOUT                                
-  ───────────────────────────────────────────────────────────────────────────── 
-> secure-base       shipped         Base   Secure base host: hardened SSH, fir… 
-  web-host-traefik  shipped         Role   Web host with Docker and Traefik: p… 
-  web-host-caddy    shipped         Role   Web host with Docker and Caddy: por… 
-  test-server       shipped         Role   Test server: runs the tests of your… 
-  roles/web.yaml    Git repository  -                                           
-  roles/draft.yaml  Git repository  -      Cannot be sent: it holds a password  
-  Another file      file            -      A file you name by its path          
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Control                              ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • search • menu • reload • quit • back             actions • help 
+  ◎  │  Choose the profile. Ticked hosts: 1                                     
+  ▣  │                                                                          
+  ◈  │  You see its text before anything is sent.                               
+  ◷  │                                                                          
+  ▦  │  PROFILE           FROM            LAYER  ABOUT                          
+  ◌  │  ─────────────────────────────────────────────────────────────────────── 
+  ▤  │> secure-base       shipped         Base   Secure base host: hardened SS… 
+ [⌖] │  web-host-traefik  shipped         Role   Web host with Docker and Trae… 
+  ⚙  │  web-host-caddy    shipped         Role   Web host with Docker and Cadd… 
+     │  test-server       shipped         Role   Test server: runs the tests o… 
+     │  roles/web.yaml    Git repository  -                                     
+     │  roles/draft.yaml  Git repository  -      Cannot be sent: it holds a pa… 
+     │  Another file      file            -      A file you name by its path    
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security[Backups]Monitoring Software Network Deployment Settings
-   Targets   Regular backup  (Restore a host)                                   
-────────────────────────────────────────────────────────────────────────────────
- read the state • menu • reload • quit • back                    actions • help 
-  Restore an old server onto this one, step by step from its backup. Reading its
-  state needs your sudo password.                                               
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Backups › Restore a host             ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ read the state • menu • reload • quit • back              actions • help 
+  ◎  │  Restore an old server onto this one, step by step from its backup.      
+  ▣  │  Reading its state needs your sudo password.                             
+ [◈] │                                                                          
+  ◷  │                                                                          
+  ▦  │                                                                          
+  ◌  │                                                                          
+  ▤  │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

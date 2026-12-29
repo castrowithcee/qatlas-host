@@ -93,7 +93,7 @@ func setupDialogCases() []screenCase {
 			rootHost(m)
 			m.deploy = instanceDeploy()
 			m.readChoice()
-			send(m, "tab:platform/areas", "down", "e")
+			send(m, "tab:platform/areas", "tab", "e")
 		}},
 		{id: "title:title.collection", window: true, open: collectionOpen},
 	}

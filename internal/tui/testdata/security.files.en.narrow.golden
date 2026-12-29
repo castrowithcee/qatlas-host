@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host[Security]Backups Monitoring Software Network Deployment Settings
-   Assessment   SSH   Firewall  (Unusual activity)  First setup                 
-────────────────────────────────────────────────────────────────────────────────
- mark known • check system files • automatic reaction • back     actions • help 
-  TIME              WHAT HAPPENED           USER   FROM OR DETAIL   KNOWN PLACE 
-  ───────────────────────────────────────────────────────────────────────────── 
-> 2026-10-30 09:45  changed system files           /etc (2 files)              ▐
-                      file                         /etc/hosts                  ▐
-                      file                         /etc/demo.conf              ▐
-  2026-10-29 02:00  new system files               /usr/local/bin…             ▐
-                      file                         /usr/local/bin…             ▐
-                                                   and 6 more fil…             ▕
-  2026-10-30 09:05  many failed logins             203.0.113.9 12…  no         ▕
-  Automatic reaction: off.                                                      
-                                                                                
-  changed system files: /etc (2 files)                                          
-                                                                                
-  Last check of the system files: 2026-10-30 03:40, complete, 4321 files        
-  compared, 12 changes explained.                                               
-                                                                                
-  Qatlas Host looks for unusual logins, new administrators, SSH keys, ports,    
-  services and cron jobs every few minutes and compares the program files once a
-  day.                                                                          
+◆ Qatlas Host  v1.2.3   Security › Unusual activity          ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ mark known • check system files • back                    actions • help 
+  ◎  │  TIME              WHAT HAPPENED      USER   FROM OR DETAIL  KNOWN PLACE 
+ [▣] │  ─────────────────────────────────────────────────────────────────────── 
+  ◈  │> 2026-10-30 09:45  changed system f…         /etc (2 files)             ▐
+  ◷  │                      file                    /etc/hosts                 ▐
+  ▦  │                      file                    /etc/demo.conf             ▐
+  ◌  │  2026-10-29 02:00  new system files          /usr/local/bi…             ▐
+  ▤  │                      file                    /usr/local/bi…             ▐
+  ⚙  │                                              and 6 more fi…             ▐
+     │  2026-10-30 09:05  many failed logi…         203.0.113.9 1…  no         ▐
+     │  2026-10-30 08:40  login from a new…  ben    198.51.100.7    no         ▐
+     │  2026-10-29 17:02  new open port             tcp/8443                   ▕
+     │  Automatic reaction: off.                                                
+     │                                                                          
+     │  changed system files: /etc (2 files)                                    
+     │                                                                          
+     │  Last check of the system files: 2026-10-30 03:40, complete, 4321 files  
+     │  compared, 12 changes explained.                                         
+     │                                                                          
+     │  Qatlas Host looks for unusual logins, new administrators, SSH keys,     
+     │  ports, services and cron jobs every few minutes and compares the program
+  »  │  files once a day.                                                       

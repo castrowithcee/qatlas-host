@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Backup eines Stacks                                                                                                   
-                                                                                                                        
-  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben unverändert.                         
-                                                                                                                        
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Backups für diesen Stack │ an                                                                                    ▾ │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Datenordner              │ data/db                                                                                 │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data                                          │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Befehl                   │ pg_dump, --clean                                                                        │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Andere Datenbank         │ keine: Dateien wie sie sind                                                           ▾ │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                            ╔═════════════════════════════════════════════════════════════════════════════════════════╗ 
-●> Aufbewahren (Anzahl)     ║ 0_                                                                            vorher: 3 ║ 
-                            ╚═════════════════════════════════════════════════════════════════════════════════════════╝ 
-                            so viele neueste Backups bleiben, mindestens 1. Leer behält 7, wenn kein Alter gesetzt ist  
-                            [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. Korrigiere das Feld.                     
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-   Höchstalter (Tage)       │ 30                                                                                      │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● 1 ungespeicherte Änderung                                                                 [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Backup eines Stacks                                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben           
+  ▸ ◷ Überwachung         │  unverändert.                                                                               
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                            ╭──────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │   Backups für diesen Stack │ an                                                         ▾ │ 
+        Stacks            │                            ╰──────────────────────────────────────────────────────────────╯ 
+          Übersicht       │                            ╭──────────────────────────────────────────────────────────────╮ 
+          Update-Regeln   │   Datenordner              │ data/db                                                      │ 
+         [Backup]         │                            ╰──────────────────────────────────────────────────────────────╯ 
+          Compose         │                            ╭──────────────────────────────────────────────────────────────╮ 
+          Prüfung         │   Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data               │ 
+        Änderungen        │                            ╰──────────────────────────────────────────────────────────────╯ 
+        Läufe             │                            ╭──────────────────────────────────────────────────────────────╮ 
+        Container         │   Befehl                   │ pg_dump, --clean                                             │ 
+        Vorschläge        │                            ╰──────────────────────────────────────────────────────────────╯ 
+        Zugangsdaten      │                            ╭──────────────────────────────────────────────────────────────╮ 
+        Wartungsfenster   │   Andere Datenbank         │ keine: Dateien wie sie sind                                ▾ │ 
+        Benachrichtigung… │                            ╰──────────────────────────────────────────────────────────────╯ 
+        Webhooks          │                            ╔══════════════════════════════════════════════════════════════╗ 
+        Backups           │●> Aufbewahren (Anzahl)     ║ 0_                                                 vorher: 3 ║ 
+        Limits            │                            ╚══════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Einstellungen       │                            so viele neueste Backups bleiben, mindestens 1. Leer behält 7,   
+                          │                            wenn kein Alter gesetzt ist                                      
+                          │                            [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. Korrigiere    
+                          │                            das Feld.                                                        
+                          │                            ╭──────────────────────────────────────────────────────────────╮ 
+                          │   Höchstalter (Tage)       │ 30                                                           │ 
+                          │                            ╰──────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● 1 ungespeicherte Änderung                                      [ Verwerfen ]  [ speichern ]

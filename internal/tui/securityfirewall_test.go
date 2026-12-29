@@ -43,7 +43,7 @@ func decodeReport(t *testing.T, s string) firewall.Report {
 // firewallModel opens the page. local is what the process reads on its own; root says the process has root.
 func firewallModel(t *testing.T, lang i18n.Lang, euid int, local, sudo string) (*Model, *fakeRoot, *int) {
 	t.Helper()
-	m := newTestModel(t, lang, demoBackend(), wideWidth, 40)
+	m := newTestModel(t, lang, demoBackend(), pageWidth, 40)
 	m.euid = func() int { return euid }
 	f := &fakeRoot{report: sudo, root: euid == 0}
 	m.root = f.hook()
@@ -148,7 +148,7 @@ func TestFirewallPageNamesItsKindOnceAndScrollsThroughEveryPort(t *testing.T) {
 		if s := shown(m); strings.Count(s, "ufw") != 1 || !strings.Contains(s, "8001/tcp") || strings.Contains(s, "8060/tcp") {
 			t.Fatalf("%s: the first screen:\n%s", lang, s)
 		}
-		send(m, "down", "down")
+		send(m, "tab", "down")
 		seen := map[string]bool{}
 		for range 60 {
 			s := m.render()

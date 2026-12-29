@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  Benutzer(Gruppen)Ordner Vorschläge Änderungen Protokoll Updates +2›           
-────────────────────────────────────────────────────────────────────────────────
- neue Gruppe • Mitglieder • umbenennen • löschen • Zurück      Aktionen • Hilfe 
-      NAME         GID    MITGLIEDER                                            
-      ──────────────────────────────                                            
-  ▾ ■ Gruppen (5)                                                               
->     ada          1000   ada                                                   
-      ben          1001   ben                                                   
-      cleo         1002   cleo                                                  
-      media        1003   cleo                                                  
-      backup-ops   1004                                                         
-  ▾ ■ Systemgruppen (8)                                                         
-      root         0      root                                                  
-      daemon       1      daemon                                                
-      adm          4                                                            
-      sudo         27     ada,ben                                               
-      users        100                                                          
-      qhost        998    ada                                                   
-      docker       999    ada                                                   
-      nogroup      65534  nobody                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Gruppen                      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ neue Gruppe • Mitglieder • umbenennen • Zurück          Aktionen • Hilfe 
+ [◎] │      NAME         GID    MITGLIEDER                                      
+  ▣  │      ──────────────────────────────                                      
+  ◈  │  ▾ ■ Gruppen (5)                                                         
+  ◷  │>     ada          1000   ada                                             
+  ▦  │      ben          1001   ben                                             
+  ◌  │      cleo         1002   cleo                                            
+  ▤  │      media        1003   cleo                                            
+  ⚙  │      backup-ops   1004                                                   
+     │  ▾ ■ Systemgruppen (8)                                                   
+     │      root         0      root                                            
+     │      daemon       1      daemon                                          
+     │      adm          4                                                      
+     │      sudo         27     ada,ben                                         
+     │      users        100                                                    
+     │      qhost        998    ada                                             
+     │      docker       999    ada                                             
+     │      nogroup      65534  nobody                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -88,14 +88,10 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 }
 
 // systemBack is esc in the System area: it closes the choice of a change, clears a search, then leads to the
-// sub-tab line.
+// sidebar.
 func (m *Model) systemBack(msg tea.KeyPressMsg) tea.Cmd {
 	s := m.sys
-	switch m.focus() {
-	case kittui.ZoneTabs:
-	case kittui.ZoneSubtabs:
-		m.setZone(kittui.ZoneTabs)
-	default:
+	if !m.onSidebar() {
 		if s.changes != nil {
 			if _, handled := s.changes.Update(msg); !handled {
 				s.changes = nil
@@ -118,7 +114,7 @@ func (m *Model) systemBack(msg tea.KeyPressMsg) tea.Cmd {
 		} else if s.page == pageFolders {
 			return m.foldersBack(msg)
 		} else {
-			m.setZone(m.above())
+			m.leaveContent()
 		}
 	}
 	return nil
@@ -128,10 +124,6 @@ func (m *Model) systemBack(msg tea.KeyPressMsg) tea.Cmd {
 func (m *Model) systemFooter(common []kittui.Hint) []kittui.Hint {
 	s := m.sys
 	var own []kittui.Hint
-	if m.stepsPages() {
-		own = append(own, kittui.Hint{Action: actLeft, Label: textKeyPrevPage, Priority: 3},
-			kittui.Hint{Action: actRight, Label: textKeyNextPage, Priority: 3})
-	}
 	switch {
 	case s.changes != nil:
 		if s.changes.Searching() {

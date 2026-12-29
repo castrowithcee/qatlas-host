@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups(Folders)Proposals Changes Log Updates Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                actions • help 
-  Access list of /srv/media                                                     
-                                                                                
-Give one more user or group rights to this folder, change what they may do, or  
-remove their entry. These come on top of owner, group and everyone else.        
-                                                                                
-                      ╭───────────────────────────────────────────────────────╮▐
-  Applies to          │ this folder                                         ▾ │▐
-                      ╰───────────────────────────────────────────────────────╯▐
-                      ╔═══════════════════════════════════════════════════════╗▐
-> User or group       ║ user ben                                            ▾ ║▐
-                      ╚═══════════════════════════════════════════════════════╝▐
-                      One entry at a time. Run the form again for more.        ▐
-                      ╭───────────────────────────────────────────────────────╮▐
-  May                 │ read                                                ▾ │▐
-                      ╰───────────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                               ▕
-                                                                                
-● not saved yet                                            [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Host › Folders                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • discard                                          actions • help 
+ [◎] │  Access list of /srv/media                                               
+  ▣  │                                                                          
+  ◈  │Give one more user or group rights to this folder, change what they may   
+  ◷  │do, or remove their entry. These come on top of owner, group and everyone 
+  ▦  │else.                                                                     
+  ◌  │                                                                          
+  ▤  │                      ╭─────────────────────────────────────────────────╮ 
+  ⚙  │  Applies to          │ this folder                                   ▾ │ 
+     │                      ╰─────────────────────────────────────────────────╯ 
+     │                      ╔═════════════════════════════════════════════════╗ 
+     │> User or group       ║ user ben                                      ▾ ║ 
+     │                      ╚═════════════════════════════════════════════════╝ 
+     │                      One entry at a time. Run the form again for more.   
+     │                      ╭─────────────────────────────────────────────────╮ 
+     │  May                 │ read                                          ▾ │ 
+     │                      ╰─────────────────────────────────────────────────╯ 
+     │                      ╭─────────────────────────────────────────────────╮ 
+     │  Everything below it │ no                                            ▾ │ 
+     │                      ╰─────────────────────────────────────────────────╯ 
+     │                                                                          
+  »  │● not saved yet                                      [ discard ]  [ save ]

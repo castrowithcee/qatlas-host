@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                                            Aktionen • Hilfe 
-  Umzug in eine Quelle                                                                                           p-0015 
-                                                                                                                        
-  von          ana (1001)                                                                                               
-  eingereicht  10-30 15:00                                                                                              
-  läuft ab     11-13 15:00                                                                                              
-  Zustand      offen                                                                                                    
-                                                                                                                        
-  Vorgeschlagen                                                                                                         
-    Stack: web                                                                                                          
-    Ordner: /srv/example/web                                                                                            
-    Quelle: /srv/stacks                                                                                                 
-    Ziel: /srv/stacks/web                                                                                               
-                                                                                                                        
-  Wirkung bei Anwendung jetzt                                                                                           
-    Das Projekt web zieht von /srv/example/web in die Quelle /srv/stacks um und bekommt den Ordner /srv/stacks/web.     
-    Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner wieder gestartet. Schlägt ein Schritt fehl, wird   
-    alles zurückgenommen.                                                                                               
-    Es veröffentlicht Port 80 oder 443. Andere Stacks, die über es erreichbar sind, sind während des Umzugs eventuell   
-    nicht erreichbar.                                                                                                   
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück                 Aktionen • Hilfe 
+  ▸ ◎ Host                │  Umzug in eine Quelle                                                                p-0015 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  von          ana (1001)                                                                    
+  ▸ ◷ Überwachung         │  eingereicht  10-30 15:00                                                                   
+  ▸ ▦ Software            │  läuft ab     11-13 15:00                                                                   
+  ▸ ◌ Netzwerk            │  Zustand      offen                                                                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Vorgeschlagen                                                                              
+        Änderungen        │    Stack: web                                                                               
+        Läufe             │    Ordner: /srv/example/web                                                                 
+        Container         │    Quelle: /srv/stacks                                                                      
+       [Vorschläge]       │    Ziel: /srv/stacks/web                                                                    
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │  Wirkung bei Anwendung jetzt                                                                
+        Benachrichtigung… │    Das Projekt web zieht von /srv/example/web in die Quelle /srv/stacks um und bekommt den  
+        Webhooks          │    Ordner /srv/stacks/web.                                                                  
+        Backups           │    Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner wieder gestartet.       
+        Limits            │    Schlägt ein Schritt fehl, wird alles zurückgenommen.                                     
+  ▸ ⚙ Einstellungen       │    Es veröffentlicht Port 80 oder 443. Andere Stacks, die über es erreichbar sind, sind     
+                          │    während des Umzugs eventuell nicht erreichbar.                                           
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Recipes)  Routes                                                                                                     
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Settings of Qatlas Argus                                                                                              
-                                                                                                                        
-Qatlas Argus is set up with these settings. Saving shows what changes and the exact commands before anything runs.      
-                                                                                                                        
-       ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> User ║ the administrator who confirms                                                                             ▾ ║ 
-       ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-       The program goes to ~/.local/bin of this user and runs with the rights of this user, never of root.              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  Settings of Qatlas Argus                                                                   
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │Qatlas Argus is set up with these settings. Saving shows what changes and the exact commands 
+  ▸ ◷ Monitoring          │before anything runs.                                                                        
+  ▾ ▦ Software            │                                                                                             
+       [Recipes]          │       ╔═══════════════════════════════════════════════════════════════════════════════════╗ 
+        Routes            │> User ║ the administrator who confirms                                                  ▾ ║ 
+  ▸ ◌ Network             │       ╚═══════════════════════════════════════════════════════════════════════════════════╝ 
+  ▸ ▤ Deployment          │       The program goes to ~/.local/bin of this user and runs with the rights of this user,  
+  ▸ ⚙ Settings            │       never of root.                                                                        
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-   Overview   ▸Update rules   Backup   Compose   Check                          
-────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                actions • help 
-  Tag filters                                                                   
-                                                                                
-            ╔═════════════════════════════════════════════════════════════════╗ 
- > Variable ║ APP_VERSION                                                   ▾ ║ 
-            ╚═════════════════════════════════════════════════════════════════╝ 
-            an image version variable of the stack                              
-            ╭─────────────────────────────────────────────────────────────────╮ 
-   Pattern  │ ^1\.[0-9.]+$                                                    │ 
-            ╰─────────────────────────────────────────────────────────────────╯ 
-            ╭─────────────────────────────────────────────────────────────────╮ 
-   Template │ choose to fill the pattern                                    ▾ │ 
-            ╰─────────────────────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-                                                                                
-                                                         [ discard ]  [ apply ] 
-                                                                                
-  Looking up the tags…                                                          
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Update rules   ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • discard                                          actions • help 
+  ◎  │  Tag filters                                                             
+  ▣  │                                                                          
+  ◈  │            ╔═══════════════════════════════════════════════════════════╗ 
+  ◷  │ > Variable ║ APP_VERSION                                             ▾ ║ 
+  ▦  │            ╚═══════════════════════════════════════════════════════════╝ 
+  ◌  │            an image version variable of the stack                        
+ [▤] │            ╭───────────────────────────────────────────────────────────╮ 
+  ⚙  │   Pattern  │ ^1\.[0-9.]+$                                              │ 
+     │            ╰───────────────────────────────────────────────────────────╯ 
+     │            ╭───────────────────────────────────────────────────────────╮ 
+     │   Template │ choose to fill the pattern                              ▾ │ 
+     │            ╰───────────────────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                   [ discard ]  [ apply ] 
+     │                                                                          
+  »  │  Looking up the tags…                                                    

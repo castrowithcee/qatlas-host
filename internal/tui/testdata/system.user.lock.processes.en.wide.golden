@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  Lock user                                                                                                             
-                                                                                                                        
-This user has running processes. Locking keeps them running until they end.                                             
-                                                                                                                        
-                   ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Running sessions ║ keep them open                                                                                 ▾ ║ 
-                   ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                   keep them open, or end all processes of the user after the lock: ending cannot be undone             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▾ ◎ Host                │  Lock user                                                                                  
+       [Users]            │                                                                                             
+        Groups            │This user has running processes. Locking keeps them running until they end.                  
+        Folders           │                                                                                             
+        Proposals         │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
+        Changes           │> Running sessions ║ keep them open                                                      ▾ ║ 
+        Log               │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
+        Updates           │                   keep them open, or end all processes of the user after the lock: ending   
+        Control stations  │                   cannot be undone                                                          
+        Services          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

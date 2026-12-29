@@ -1,30 +1,30 @@
-◆ Qatlas Host  v1.2.3                                   
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-> ‹+4 Vorschläge | Zugangsdaten(Wartungsfenster)+4›     
-────────────────────────────────────────────────────────
- eigenes Fenster • Instanz • Zurück    Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ⚠ Das Wartungsfenster hat eine Warnung.          │
-│     Warnung: the host window file is damaged; the    │
-│     default window applies                           │
-╰──────────────────────────────────────────────────────╯
-  Instanz: system                                       
-╭─ system ────────────────────────────── Host-Fenster ─╮
-│ Tage: so                                             │
-│ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC              │
-│ Wartungsfenster zu                                   │
-│ nächste Öffnung: Sa 2026-10-31 03:00                 │
-╰──────────────────────────────────────────────────────╯
-╭─ rootless:alice ─────────────────── eigenes Fenster ─╮
-│ Tage: mo,do                                          │
-│ Beginn: 04:30, Dauer: 1h, Zeitzone: UTC              │
-│ Wartungsfenster zu                                   │
-│ nächste Öffnung: Fr 2026-10-30 04:30                 │
-│ letzte Arbeit begann: Di 2026-10-27 04:30            │
-╰──────────────────────────────────────────────────────╯
-    Das Fenster des Hosts folgt dem Platz Deployment des
-    Zeitplans. Ändere es auf der Seite Zeitplan.        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Deployment › Wartungsfenster    
+─────┬──────────────────────────────────────────────────
+  ◉  │ eigenes Fenster • Instanz       Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ Das Wartungsfenster hat eine Warnung.    │
+  ◈  ││     Warnung: the host window file is damaged;  │
+  ◷  ││     the default window applies                 │
+  ▦  │╰────────────────────────────────────────────────╯
+  ◌  │  Instanz: system                                 
+>[▤] │╭─ system ──────────────────────── Host-Fenster ─╮
+  ⚙  ││ Tage: so                                       │
+     ││ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC        │
+     ││ Wartungsfenster zu                             │
+     ││ nächste Öffnung: Sa 2026-10-31 03:00           │
+     │╰────────────────────────────────────────────────╯
+     │╭─ rootless:alice ───────────── eigenes Fenster ─╮
+     ││ Tage: mo,do                                    │
+     ││ Beginn: 04:30, Dauer: 1h, Zeitzone: UTC        │
+     ││ Wartungsfenster zu                             │
+     ││ nächste Öffnung: Fr 2026-10-30 04:30           │
+     ││ letzte Arbeit begann: Di 2026-10-27 04:30      │
+     │╰────────────────────────────────────────────────╯
+     │    Das Fenster des Hosts folgt dem Platz         
+     │    Deployment des Zeitplans. Ändere es auf der   
+     │    Seite Zeitplan.                               
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

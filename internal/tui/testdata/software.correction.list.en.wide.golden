@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Recipes)  Routes                                                                                                     
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- correct • settings • remove • details • menu • reload • quit • back                                     actions • help 
-  RECIPE       STATE             VERSION  DESCRIPTION                                                                   
-  ───────────────────────────────────────────────────────────────────────────────────────────                           
-  Demo viewer  installed         2.0-1    An invented tool for the tests.                                               
-  Test stack   correction ready           Runs one test container as a stack. Only for tests.                           
-> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ correct • settings • remove • details • menu • reload • quit • back          actions • help 
+  ▸ ◎ Host                │  RECIPE       STATE             VERSION  DESCRIPTION                                        
+  ▸ ▣ Security            │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │  Demo viewer  installed         2.0-1    An invented tool for the tests.                    
+  ▸ ◷ Monitoring          │  Test stack   correction ready           Runs one test container as a stack. Only for test… 
+  ▾ ▦ Software            │> Test tool    correction ready  1.0-1    Installs one test package. Only for tests.         
+       [Recipes]          │                                                                                             
+        Routes            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

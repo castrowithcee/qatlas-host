@@ -259,7 +259,7 @@ func (h *guideHost) login(lang i18n.Lang, width, rows int) *Model {
 	fixTimers(h.t, m)
 	m.root = h.hook()
 	m.loc, m.now = time.UTC, func() time.Time { return h.now }
-	send(m, "tab:backups/whole", "down", "enter")
+	send(m, "tab:backups/whole", "tab", "enter")
 	if !m.bk.guide.read && !m.bk.guide.unusable {
 		h.t.Fatalf("the progress was not read:\n%s", m.render())
 	}

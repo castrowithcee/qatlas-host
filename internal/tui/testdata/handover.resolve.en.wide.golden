@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-  End a handover                                                                                                        
-                                                                                                                        
-An import broke off or nobody reported its end. Look at the stack on this host first, then say how it ended.            
-                                                                                                                        
-          ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Outcome ║ the stack runs rightly on this host                                                                     ▾ ║ 
-          ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-          Choose what you found out by looking at the stack on this host.                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                  [ discard ]  [ save ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │  End a handover                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │An import broke off or nobody reported its end. Look at the stack on this host first, then   
+  ▸ ◷ Monitoring          │say how it ended.                                                                            
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │          ╔════════════════════════════════════════════════════════════════════════════════╗ 
+  ▾ ▤ Deployment          │> Outcome ║ the stack runs rightly on this host                                          ▾ ║ 
+        Stacks            │          ╚════════════════════════════════════════════════════════════════════════════════╝ 
+        Changes           │          Choose what you found out by looking at the stack on this host.                    
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+       [Proposals]        │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                       [ discard ]  [ save ] 

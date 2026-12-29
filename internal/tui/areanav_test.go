@@ -11,7 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// areaNavModels are the interface with Deployment shown and hidden, each on the Overview with the tab line focused.
+// areaNavModels are the interface with Deployment shown and hidden, each on the Overview with the sidebar focused.
 func areaNavModels(t *testing.T) map[string]*Model {
 	t.Helper()
 	hidden := instanceDeploy()
@@ -21,14 +21,14 @@ func areaNavModels(t *testing.T) map[string]*Model {
 	models := map[string]*Model{"without deployment": off, "with deployment": on}
 	for _, m := range models {
 		m.enter(areaOverview)
-		m.setZone(kittui.ZoneTabs)
+		m.setZone(kittui.ZoneSidebar)
 	}
 	return models
 }
 
 func TestDigitsSwitchNoArea(t *testing.T) {
 	for name, m := range areaNavModels(t) {
-		for _, zone := range []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows} {
+		for _, zone := range []kittui.FocusZone{kittui.ZoneSidebar, kittui.ZoneRows} {
 			for _, d := range []string{"1", "2", "3", "4", "5", "6", "7"} {
 				m.enter(areaOverview)
 				m.setZone(zone)
@@ -37,20 +37,6 @@ func TestDigitsSwitchNoArea(t *testing.T) {
 					t.Errorf("%s, %s: key %s opened %s", name, zone, d, m.area)
 				}
 			}
-		}
-	}
-}
-
-func TestTheArrowKeysOnTheTabLineReachEveryShownArea(t *testing.T) {
-	for name, m := range areaNavModels(t) {
-		var seen []kittui.AreaID
-		for range m.shownAreas() {
-			seen = append(seen, m.tabArea())
-			m.setZone(kittui.ZoneTabs)
-			send(m, "right")
-		}
-		if want := areaIDs(m); !slices.Equal(seen, want) {
-			t.Errorf("%s: right keys reached %v, want %v", name, seen, want)
 		}
 	}
 }

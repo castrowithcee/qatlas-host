@@ -11,7 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// settingsState is what the Settings area holds. page is the sub-tab shown; it stays while the area is left.
+// settingsState is what the Settings area holds. page is the page shown; it stays while the area is left.
 // gen separates the answers of a page that was left from those of the page shown.
 type settingsState struct {
 	page settingsPage
@@ -201,7 +201,7 @@ func (m *Model) showPage(force bool) tea.Cmd {
 	return m.loadPage(force)
 }
 
-// selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the open
+// selectTab shows the page of an entry of the sidebar and gives the focus to the sidebar. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 	page := settingsPage(id)
@@ -209,7 +209,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 		return nil
 	}
 	return m.leaveForm(func() tea.Cmd {
-		m.setZone(kittui.ZoneSubtabs)
+		m.setZone(kittui.ZoneSidebar)
 		if page == m.set.page {
 			return nil
 		}
@@ -682,10 +682,6 @@ func (m *Model) settingsFooter(common []kittui.Hint) []kittui.Hint {
 	}
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	var own []kittui.Hint
-	if m.stepsPages() {
-		own = append(own, kittui.Hint{Action: actLeft, Label: textKeyPrevPage, Priority: 3},
-			kittui.Hint{Action: actRight, Label: textKeyNextPage, Priority: 3})
-	}
 	switch s.page {
 	case pageCreds:
 		own = append(own, m.instanceHints()...)

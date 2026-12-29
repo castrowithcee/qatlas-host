@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-0030 freigeben und den Stack demo-stack   
-    auf diese Version aktualisieren?                                                                                    
-                                                                                                                        
-  Ja führt den gezeigten Befehl aus. Er prüft Version und Commit noch einmal, markiert den Vorschlag als freigegeben    
-  und führt dann das Update aus, so wie qhost stack update --version es ausführt. Er lehnt ab und wendet nichts an,     
-  wenn der Vorschlag nicht der gezeigte ist. Das Ergebnis bleibt am Vorschlag.                                          
-    Stack: demo-stack                                                                                                   
-    Variable: APP_VERSION                                                                                               
-    Wechsel: 1.4.0 -> 2.1.0                                                                                             
-    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von allein nicht nehmen.        
-    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert ist, etwa neue               
-    Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die Release Notes, bevor du freigibst.        
-    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er Backup-Regeln hat, die       
-    Änderung der .env-Datei wird committet und gepusht, dann wird der Stack gestartet und geprüft. Ein Schritt, der     
-    fehlschlägt, wird zurückgesetzt.                                                                                    
-    Release Notes: https://example.invalid/app/releases                                                                 
-                                                                                                                        
-    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-0030 freigeben 
+  ▸ ▣ Sicherheit          │    und den Stack demo-stack auf diese Version aktualisieren?                                
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Überwachung         │  Ja führt den gezeigten Befehl aus. Er prüft Version und Commit noch einmal, markiert den   
+  ▸ ▦ Software            │  Vorschlag als freigegeben und führt dann das Update aus, so wie qhost stack update --      
+  ▸ ◌ Netzwerk            │  version es ausführt. Er lehnt ab und wendet nichts an, wenn der Vorschlag nicht der        
+  ▾ ▤ Deployment          │  gezeigte ist. Das Ergebnis bleibt am Vorschlag.                                            
+        Stacks            │    Stack: demo-stack                                                                        
+        Änderungen        │    Variable: APP_VERSION                                                                    
+        Läufe             │    Wechsel: 1.4.0 -> 2.1.0                                                                  
+        Container         │    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von  
+       [Vorschläge]       │    allein nicht nehmen.                                                                     
+        Zugangsdaten      │    !! Qatlas Host erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert   
+        Wartungsfenster   │    ist, etwa neue Einstellungen, umbenannte Volumes oder eine geänderte Datenbank. Lies die 
+        Benachrichtigung… │    Release Notes, bevor du freigibst.                                                       
+        Webhooks          │    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er   
+        Backups           │    Backup-Regeln hat, die Änderung der .env-Datei wird committet und gepusht, dann wird der 
+        Limits            │    Stack gestartet und geprüft. Ein Schritt, der fehlschlägt, wird zurückgesetzt.           
+  ▸ ⚙ Einstellungen       │    Release Notes: https://example.invalid/app/releases                                      
+                          │                                                                                             
+                          │    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json     
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

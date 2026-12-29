@@ -19,7 +19,7 @@ func divergedBackend() *fakeBackend {
 // As root the preview and the follow are service calls, the follow bound to the commits the preview showed.
 func TestFollowRemoteAsRootPreviewsThenFollows(t *testing.T) {
 	b := divergedBackend()
-	m := newTestModel(t, i18n.English, b, wideWidth, 40)
+	m := newTestModel(t, i18n.English, b, pageWidth, 40)
 	m.euid = func() int { return 0 }
 	onFolder(t, m, stackDir)
 	contains(t, m, "follow remote")

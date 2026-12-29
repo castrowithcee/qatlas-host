@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Repository klonen • abbrechen • leer anlegen                                                          Aktionen • Hilfe 
-  ⚠ /srv/empty-example als leeren Stack-Ordner anlegen oder ein Repository hineinklonen?                                
-                                                                                                                        
-  Ja nimmt die unten aufgeführten Änderungen vor und setzt kein Remote. Füge eines später auf seiner Zeile hinzu. Die   
-  andere Antwort fragt zuerst nach der SSH-Adresse und zeigt den Hostschlüssel. Vor der letzten Frage ändert sich       
-  nichts.                                                                                                               
-                                                                                                                        
-    Ordner: /srv/empty-example                                                                                          
-    Fall: leer (der Ordner fehlt oder ist leer. Er wird ein leerer Stack-Ordner ohne Remote oder bekommt einen Klon)    
-    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                                            
-    Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
-    der Dienst kann ihn schreiben: nein                                                                                 
-    Rechte werden gesetzt: nein                                                                                         
-                                                                                                                        
-  Änderungen nach Ja                                                                                                    
-    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                                                   
-    Im Ordner wird ein Git-Repository auf dem Branch main mit einem Commit über einen leeren Baum und ohne Remote       
-    angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei geschrieben.                                    
-    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
-    $ sudo qhost source add --expect-effect sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes     
-      --output json -- /srv/empty-example                                                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Repository klonen • abbrechen • leer anlegen                               Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ /srv/empty-example als leeren Stack-Ordner anlegen oder ein Repository hineinklonen?     
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor und setzt kein Remote. Füge eines später    
+  ▸ ◷ Überwachung         │  auf seiner Zeile hinzu. Die andere Antwort fragt zuerst nach der SSH-Adresse und zeigt den 
+  ▸ ▦ Software            │  Hostschlüssel. Vor der letzten Frage ändert sich nichts.                                   
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▾ ▤ Deployment          │    Ordner: /srv/empty-example                                                               
+       [Stacks]           │    Fall: leer (der Ordner fehlt oder ist leer. Er wird ein leerer Stack-Ordner ohne Remote  
+        Änderungen        │    oder bekommt einen Klon)                                                                 
+        Läufe             │    der Ordner fehlt. Der nächste vorhandene Ordner ist /srv                                 
+        Container         │    Eigentümer: root, Gruppe: root, Modus: 0755                                              
+        Vorschläge        │    der Dienst kann ihn schreiben: nein                                                      
+        Zugangsdaten      │    Rechte werden gesetzt: nein                                                              
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │  Änderungen nach Ja                                                                         
+        Webhooks          │    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                        
+        Backups           │    Im Ordner wird ein Git-Repository auf dem Branch main mit einem Commit über einen leeren 
+        Limits            │    Baum und ohne Remote angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei 
+  ▸ ⚙ Einstellungen       │    geschrieben.                                                                             
+                          │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
+                          │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+                          │                                                                                             
+                          │    $ sudo qhost source add --expect-effect                                                  
+                          │      sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json  
+                          │      -- /srv/empty-example                                                                  
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

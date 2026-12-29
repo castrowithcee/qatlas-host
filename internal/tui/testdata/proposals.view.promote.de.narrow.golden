@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                           
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +4›  
-────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • Menü • Neu laden • Beenden • Zurück    Aktionen • Hilfe 
-  Stack-Versionen übernehmen                                             p-0020▐
-                                                                               ▐
-  von          ana (1001)                                                      ▐
-  eingereicht  10-30 15:00                                                     ▐
-  läuft ab     11-13 15:00                                                     ▐
-  Zustand      offen                                                           ▐
-                                                                               ▐
-  Vorgeschlagen                                                                ▐
-    Stack: demo                                                                ▐
-    Quelle: mail-relay                                                         ▐
-    Grund: release the tested version                                          ▐
-                                                                               ▐
-  Wirkung bei Anwendung jetzt                                                  ▐
-    Die Versionen werden aus dem Commit                                        ▕
-    89abcdef0123456789abcdef0123456789abcdef gelesen, den die Quelle mail-relay▕
-    zuletzt ausgerollt hat, nicht aus ihrer Arbeitskopie. Rollt sie vorher     ▕
-    einen anderen Commit aus, wird nichts angewendet.                          ▕
-    APP_VERSION: 1.4.2 -> 1.5.0                                                ▕
-    Die Fingerabdrücke der Images werden nicht verglichen (Einstellung         ▕
+◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ freigeben • ablehnen • Menü • Neu laden • Zurück        Aktionen • Hilfe 
+  ◎  │  Stack-Versionen übernehmen                                       p-0020▐
+  ▣  │                                                                         ▐
+  ◈  │  von          ana (1001)                                                ▐
+  ◷  │  eingereicht  10-30 15:00                                               ▐
+  ▦  │  läuft ab     11-13 15:00                                               ▐
+  ◌  │  Zustand      offen                                                     ▐
+ [▤] │                                                                         ▐
+  ⚙  │  Vorgeschlagen                                                          ▐
+     │    Stack: demo                                                          ▐
+     │    Quelle: mail-relay                                                   ▐
+     │    Grund: release the tested version                                    ▐
+     │                                                                         ▐
+     │  Wirkung bei Anwendung jetzt                                            ▐
+     │    Die Versionen werden aus dem Commit                                  ▐
+     │    89abcdef0123456789abcdef0123456789abcdef gelesen, den die Quelle     ▐
+     │    mail-relay zuletzt ausgerollt hat, nicht aus ihrer Arbeitskopie.     ▐
+     │    Rollt sie vorher einen anderen Commit aus, wird nichts angewendet.   ▕
+     │    APP_VERSION: 1.4.2 -> 1.5.0                                          ▕
+     │    Die Fingerabdrücke der Images werden nicht verglichen (Einstellung   ▕
+     │    promote.compare_images ist aus).                                     ▕
+  »  │    Stack demo: Ein Lauf startet und setzt diese Versionen. Die neuen    ▕

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- mit R… • Datei… • abbrec… • ja, au… • Aktionen • Hilfe 
-  ⚠ In /srv/files-example ein Git-Repository anlegen   ▐
-    und übernehmen?                                    ▐
-                                                       ▐
-  Ja prüft den Ordner noch einmal und nimmt die unten  ▐
-  aufgeführten Änderungen nur vor, wenn seine Liste    ▐
-  unverändert ist. Container dieser Stacks laufen      ▐
-  bereits, ein Deploy würde daher doppelte Container   ▕
-  erzeugen und deren Ports doppelt belegen. Qatlas Host▕
-  warnt nur.                                           ▕
-                                                       ▕
-    Ordner: /srv/files-example                         ▕
-    Fall: files (Dateien ohne Repository: ein erster   ▕
-    Commit nimmt die aufgeführten Dateien)             ▕
-    Eigentümer: root, Gruppe: root, Modus: 0755        ▕
-    der Dienst kann ihn schreiben: nein                ▕
-    Rechte werden gesetzt: ja                          ▕
-                                                       ▕
-  Dateien des ersten Commits (2)                       ▕
-    demo/.env                                          ▕
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ mit … • Date… • abbr… • ja, … • Aktionen • Hilfe 
+  ◎  │  ⚠ In /srv/files-example ein Git-Repository     ▐
+  ▣  │    anlegen und übernehmen?                      ▐
+  ◈  │                                                 ▐
+  ◷  │  Ja prüft den Ordner noch einmal und nimmt die  ▐
+  ▦  │  unten aufgeführten Änderungen nur vor, wenn    ▐
+  ◌  │  seine Liste unverändert ist. Container dieser  ▐
+ [▤] │  Stacks laufen bereits, ein Deploy würde daher  ▐
+  ⚙  │  doppelte Container erzeugen und deren Ports    ▕
+     │  doppelt belegen. Qatlas Host warnt nur.        ▕
+     │                                                 ▕
+     │    Ordner: /srv/files-example                   ▕
+     │    Fall: files (Dateien ohne Repository: ein    ▕
+     │    erster Commit nimmt die aufgeführten Dateien)▕
+     │    Eigentümer: root, Gruppe: root, Modus: 0755  ▕
+     │    der Dienst kann ihn schreiben: nein          ▕
+     │    Rechte werden gesetzt: ja                    ▕
+     │                                                 ▕
+     │  Dateien des ersten Commits (2)                 ▕
+     │    demo/.env                                    ▕
+     │    demo/compose.yaml                            ▕
+  »  │                                                 ▕

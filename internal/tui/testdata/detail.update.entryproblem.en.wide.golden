@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   Overview   ▸Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- discard                                                                                                 actions • help 
-  Changelog repositories                                                                                                
-                                                                                                                        
-             ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Variable   │ APP_VERSION                                                                                          ▾ │ 
-             ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-             ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Repository ║ nowhere_                                                                                               ║ 
-             ╚════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-             owner/name on GitHub                                                                                       
-             [!] Use a GitHub repository as owner/name. Correct the field.                                              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                 [ discard ]  [ apply ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ discard                                                                      actions • help 
+  ▸ ◎ Host                │  Changelog repositories                                                                     
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │             ╭─────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Variable   │ APP_VERSION                                                               ▾ │ 
+  ▸ ▦ Software            │             ╰─────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │             ╔═════════════════════════════════════════════════════════════════════════════╗ 
+  ▾ ▤ Deployment          │> Repository ║ nowhere_                                                                    ║ 
+        Stacks            │             ╚═════════════════════════════════════════════════════════════════════════════╝ 
+          Overview        │             owner/name on GitHub                                                            
+         [Update rules]   │             [!] Use a GitHub repository as owner/name. Correct the field.                   
+          Backup          │                                                                                             
+          Compose         │                                                                                             
+          Check           │                                                                                             
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                      [ discard ]  [ apply ] 

@@ -1,24 +1,24 @@
-◆ Qatlas Host                                                ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
-      ─────────────────────────────────────────────────────────────             
-> [ ] de╔═ Deploy service ═════════════════════════════════════════ × ═╗        
-  [ ] ma║ ⚠ Which deploy service do you want to set up?                ║        
-  [ ] ol║                                                              ║        
-  [ ] ph║ The system engine gets a service with its own system user. A ║        
-  [ ] we║ rootless engine gets a service that runs as the user who     ║        
-  [ ] wi║ owns that engine.                                            ║        
-        ║                                                              ║        
-        ║           [ rootless engine ]  > cancel <  [ system engine ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host   Deployment › Stacks                          ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+  ◎  │      STACK        CURRENT      AVAILABLE      STATE     FINDINGS         
+  ▣  │      ─────────────────────────────────────────────────────────────       
+  ◈  │> [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning        
+  ◷  │  [ ] mail-relay   3.1          up to date     pending   none             
+  ▦  │  ╔═ Deploy service ═════════════════════════════════════════ × ═╗        
+  ◌  │  ║ ⚠ Which deploy service do you want to set up?                ║        
+ [▤] │  ║                                                              ║        
+  ⚙  │  ║ The system engine gets a service with its own system user. A ║s       
+     │  ║ rootless engine gets a service that runs as the user who     ║        
+     │  ║ owns that engine.                                            ║        
+     │  ║                                                              ║        
+     │  ║           [ rootless engine ]  > cancel <  [ system engine ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

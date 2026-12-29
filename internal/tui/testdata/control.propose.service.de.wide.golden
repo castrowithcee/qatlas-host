@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-  Übersicht Host Sicherheit Backups Überwachung Software Netzwerk Deployment[Leitstelle]Einstellungen                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Vorschlag: Einen Dienst neu starten                                                                                   
-                                                                                                                        
-Schlägt vor, einen Dienst neu zu starten: Er hält an und startet wieder, sobald ein Admin des Hosts den Vorschlag       
-übernimmt.                                                                                                              
-                                                                                                                        
-                   ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Dienst           ║ _                                                                                                ║ 
-                   ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                   Der volle Name des Dienstes, etwa nginx.service. Der Host selbst wird nicht neu gestartet.           
-                   ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Grund (optional) │ leer                                                                                             │ 
-                   ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Vorschlag: Einen Dienst neu starten                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │Schlägt vor, einen Dienst neu zu starten: Er hält an und startet wieder, sobald ein Admin    
+  ▸ ◷ Überwachung         │des Hosts den Vorschlag übernimmt.                                                           
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                   ╔═══════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │> Dienst           ║ _                                                                     ║ 
+    ⌖[Leitstelle]         │                   ╚═══════════════════════════════════════════════════════════════════════╝ 
+  ▸ ⚙ Einstellungen       │                   Der volle Name des Dienstes, etwa nginx.service. Der Host selbst wird     
+                          │                   nicht neu gestartet.                                                      
+                          │                   ╭───────────────────────────────────────────────────────────────────────╮ 
+                          │  Grund (optional) │ leer                                                                  │ 
+                          │                   ╰───────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

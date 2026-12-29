@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      NAME        GID    MEMBERS                                                
-      ──────────────────────────                                                
-  ▾ ■ Groups (5)                                                                
-      ad╔═ Change the host ════════════════════════════════════════ × ═╗        
-      be║ ⚠ Delete the group backup-ops.                               ║        
-      cl║                                                              ║        
-      me║ Runs with sudo, goes into the journal and can be undone.     ║        
->     ba║ $ groupdel backup-ops                                        ║        
-  ▾ ■ Sy║                                                              ║        
-      ro║                               > cancel <  [!yes, with sudo ] ║        
-      da╚══════════════════════════════════════════════════════════════╝        
-      adm         4                                                             
-      sudo        27     ada,ben                                                
-      users       100                                                           
-      qhost       998    ada                                                    
-      docker      999    ada                                                    
-      nogroup     65534  nobody                                                 
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Groups                        ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │      NAME        GID    MEMBERS                                          
+  ▣  │      ──────────────────────────                                          
+  ◈  │  ▾ ■ Groups (5)                                                          
+  ◷  │      ada         1000   ada                                              
+  ▦  │      ben         1001   ben                                              
+  ◌  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ▤  │  ║ ⚠ Delete the group backup-ops.                               ║        
+  ⚙  │> ║                                                              ║        
+     │  ║ Runs with sudo, goes into the journal and can be undone.     ║        
+     │  ║ $ groupdel backup-ops                                        ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │      users       100                                                     
+     │      qhost       998    ada                                              
+     │      docker      999    ada                                              
+     │      nogroup     65534  nobody                                           
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

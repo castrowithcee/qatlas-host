@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                   
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  ‹+4 Proposals |(Credentials)Maintenance window +4›    
-────────────────────────────────────────────────────────
- add • remove • instance • menu • back • actions • help 
-  Instance: system                                      
-  NAME                STORED                            
-  ────────────────────────────────────                  
-> registry.docker.io  2026-10-30 09:00                  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Deployment › Credentials        
+─────┬──────────────────────────────────────────────────
+  ◉  │ add • remove • instance • back    actions • help 
+  ◎  │  Instance: system                                
+  ▣  │  NAME                STORED                      
+  ◈  │  ────────────────────────────────────            
+  ◷  │> registry.docker.io  2026-10-30 09:00            
+  ▦  │                                                  
+  ◌  │                                                  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

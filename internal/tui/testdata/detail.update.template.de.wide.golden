@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Tag-Filter                                                                                                            
-                                                                                                                        
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Variable │ APP_VERSION                                                                                            ▾ │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Muster   │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                                                 │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Vorlage  ║ wählen, um das Muster zu füllen                                                                        ▾ ║ 
-           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-           füllt das Muster, das du danach ändern kannst                                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                          [ Verwerfen ]  [ übernehmen ] 
-                                                                                                                        
-  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere                                                      
-  Qatlas Host würde wählen: 1.5.0                                                                                       
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Tag-Filter                                                                                 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Variable │ APP_VERSION                                                                 ▾ │ 
+  ▸ ▦ Software            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │  Muster   │ ^[0-9]+\.[0-9]+\.[0-9]+$                                                      │ 
+        Stacks            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+          Übersicht       │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
+         [Update-Regeln]  │> Vorlage  ║ wählen, um das Muster zu füllen                                             ▾ ║ 
+          Backup          │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
+          Compose         │           füllt das Muster, das du danach ändern kannst                                     
+          Prüfung         │                                                                                             
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                               [ Verwerfen ]  [ übernehmen ] 
+                          │                                                                                             
+                          │  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere                           
+  « Einklappen            │  Qatlas Host würde wählen: 1.5.0                                                            

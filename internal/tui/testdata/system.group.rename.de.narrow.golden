@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  Benutzer(Gruppen)Ordner Vorschläge Änderungen Protokoll Updates +2›           
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  media umbenennen                                                              
-                                                                                
-Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an. Sie       
-behalten den alten Namen.                                                       
-                                                                                
-             ╔════════════════════════════════════════════════════════════════╗ 
-> Neuer Name ║ studio_                                                        ║ 
-             ╚════════════════════════════════════════════════════════════════╝ 
-             Kleinbuchstaben, Ziffern, _ und -, höchstens 32.                   
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                   [ Verwerfen ]  [ speichern ] 
+◆ Qatlas Host  v1.2.3   Host › Gruppen                      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+ [◎] │  media umbenennen                                                        
+  ▣  │                                                                          
+  ◈  │Konfigurationen wie sudoers sprechen eine Gruppe über ihren Namen an. Sie 
+  ◷  │behalten den alten Namen.                                                 
+  ▦  │                                                                          
+  ◌  │             ╔══════════════════════════════════════════════════════════╗ 
+  ▤  │> Neuer Name ║ studio_                                                  ║ 
+  ⚙  │             ╚══════════════════════════════════════════════════════════╝ 
+     │             Kleinbuchstaben, Ziffern, _ und -, höchstens 32.             
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                             [ Verwerfen ]  [ speichern ] 

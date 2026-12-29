@@ -372,7 +372,7 @@ func (m *Model) formKeyStep(msg tea.KeyPressMsg) tea.Cmd {
 			return m.quit()
 		case id == actUp && !handled && f.isPage():
 			// Up above the first field leaves the form for the line above it.
-			return m.leaveForm(func() tea.Cmd { m.setZone(m.above()); return nil })
+			return m.leaveForm(func() tea.Cmd { m.leaveContent(); return nil })
 		}
 	}
 	return nil
@@ -411,7 +411,7 @@ func (m *Model) discardForm() tea.Cmd {
 	f := m.set.form
 	if f.isPage() {
 		// A page stays its form; discarding starts it again and leaves it for the line above.
-		return m.leaveForm(func() tea.Cmd { m.discardPage(f); m.setZone(m.above()); return nil })
+		return m.leaveForm(func() tea.Cmd { m.discardPage(f); m.leaveContent(); return nil })
 	}
 	if !f.form.Changed() {
 		m.dropForm()

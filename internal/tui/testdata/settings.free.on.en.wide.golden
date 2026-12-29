@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Settings]    
-   General  (Host)  Schedule   Host channels   Storage   Areas   Profiles                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- choose • discard                                                                                        actions • help 
-╭─────────────────╮ ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
-│   1 Name        │ ║ Proposals                                                                                        ║
-│ > 2 Proposals   │ ║                                                                                                  ║
-╰─────────────────╯ ║                   ╔════════════════════════════════════════════════════════════════════════════╗ ║
-                    ║  > Free proposals ║ on                                                                       ▾ ║ ║
-                    ║                   ╚════════════════════════════════════════════════════════════════════════════╝ ║
-                    ║                   agents may propose commands that Qatlas Host does not check and cannot undo    ║
-                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ choose • discard                                                             actions • help 
+  ▸ ◎ Host                │Name                                                                                         
+  ▸ ▣ Security            │                ╭──────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◈ Backups             │   Display name │ empty                                                                    │ 
+  ▸ ◷ Monitoring          │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ▦ Software            │Proposals                                                                                    
+  ▸ ◌ Network             │                  ╔════════════════════════════════════════════════════════════════════════╗ 
+  ▸ ▤ Deployment          │ > Free proposals ║ on                                                                   ▾ ║ 
+  ▾ ⚙ Settings            │                  ╚════════════════════════════════════════════════════════════════════════╝ 
+        General           │                  agents may propose commands that Qatlas Host does not check and cannot     
+       [Host]             │                  undo                                                                       
+        Schedule          │                                                                                             
+        Host channels     │                                                                                             
+        Storage           │                                                                                             
+        Areas             │                                                                                             
+        Profiles          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-  [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Overview  (Proposals (2))                                                                                            
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- approve • reject • filter • details • search • tick • menu • reload • quit • back                       actions • help 
-      AREA  KIND         FROM                REASON                                     EXPIRES      STATE              
-      ────────────────────────────────────────────────────────────────────────────────────────────────────              
-> [ ] Host  host change  Qatlas Host itself  Suspicion of a break-in: deploy logged i…  10-30 00:00  open               
-  [ ] Host  host change  Qatlas Host itself  Suspicion of a break-in: deploy logged i…  10-30 01:00  open               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▾ ◉ Overview            │ approve • reject • filter • details • search • tick • menu • reload • back • actions • help 
+        Overview          │      AREA  KIND         FROM                REASON                       EXPIRES      STATE 
+       [Proposals (2)]    │      ────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◎ Host                │> [ ] Host  host change  Qatlas Host itself  Suspicion of a break-in: d…  10-30 00:00  open  
+  ▸ ▣ Security            │  [ ] Host  host change  Qatlas Host itself  Suspicion of a break-in: d…  10-30 01:00  open  
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

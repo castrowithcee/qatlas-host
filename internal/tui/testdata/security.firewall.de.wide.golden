@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
->  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
-   ▸Regeln und Ports   Gesperrte Adressen                                                                               
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Port öffnen • Menü • Neu laden • Beenden • Zurück                                                     Aktionen • Hilfe 
-╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│   ▾ ⚠ Die Regeln der Firewall sind noch nicht gelesen.                                                              │ 
-│     Nur root kann sie lesen, darum ist unbekannt, welche Ports die Firewall durchlässt. Das Lesen läuft über sudo   │ 
-│     und ändert nichts.                                                                                              │ 
-│     [ Neu laden (R) ]                                                                                               │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-╭─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│   ▸ ⚠ Ports von Containern fehlen hier.                                                                             │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Firewall: ufw                                                                                                       │ 
-│ Wer sie führt: Qatlas Host kann sie führen                                                                          │ 
-│ Regeln: nicht gelesen, sie brauchen root                                                                            │ 
-│ Docker nutzt: iptables                                                                                              │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-  Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.                                                 
-╭─ Erreichbare Ports ───────────────────────────────────────────────────────────────────────────────────────────── 2 ─╮ 
-│ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                                                              │ 
-│ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt                                                         │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Port öffnen • Zone • Menü • Neu laden • Beenden                            Aktionen • Hilfe 
+  ▸ ◎ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▣ Sicherheit          ││   ▾ ⚠ Die Regeln der Firewall sind noch nicht gelesen.                                   │ 
+        Bewertung         ││     Nur root kann sie lesen, darum ist unbekannt, welche Ports die Firewall durchlässt.  │ 
+        SSH               ││     Das Lesen läuft über sudo und ändert nichts.                                         │ 
+        Firewall          ││     [ Neu laden (R) ]                                                                    │ 
+>        [Regeln und Po…] │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+          Gesperrte Adre… │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
+        Auffälligkeiten   ││   ▸ ⚠ Ports von Containern fehlen hier.                                                  │ 
+        Ersteinrichtung   │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◈ Backups             │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         ││ Firewall: ufw                                                                            │ 
+  ▸ ▦ Software            ││ Wer sie führt: Qatlas Host kann sie führen                                               │ 
+  ▸ ◌ Netzwerk            ││ Regeln: nicht gelesen, sie brauchen root                                                 │ 
+  ▸ ▤ Deployment          ││ Docker nutzt: iptables                                                                   │ 
+  ▸ ⚙ Einstellungen       │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │  Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.                      
+                          │╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────── 2 ─╮ 
+                          ││ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                                   │ 
+                          ││ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt                              │ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

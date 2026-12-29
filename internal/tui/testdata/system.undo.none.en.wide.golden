@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals  (Changes)  Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  TIME              BY    CHANGE                                                                       RESULT  UNDO     
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the owner gets read and write,…  done    possible 
-> 2026-11-01 17:00  ada   Delete the user ben together with its home and mail spool.                   done    -        
-  2026-11-01 08:00  root  Lock cleo: no login is possible any more, with a password or an SSH key.     undone  -        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
-                            ║ Not undone: Delete the user ben together with its home and   ║                            
-                            ║ mail spool.                                                  ║                            
-                            ║                                                              ║                            
-                            ║ This change cannot be undone, as a deleted home or an undo   ║                            
-                            ║ itself.                                                      ║                            
-                            ║                                                              ║                            
-                            ║                                                    > close < ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ 20261101T170000.000000Z-d4e5f6 ─────────────────────────────────────────────────────────────────────────────────────╮
-│ This change cannot be undone, as a deleted home or an undo itself.                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │  TIME              BY    CHANGE                                            RESULT  UNDO     
+        Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Groups            │  2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the…  done    possible 
+        Folders           │> 2026-11-01 17:00  ada   Delete the user ben together with its home and …  done    -        
+        Proposals         │  2026-11-01 08:00  root  Lock cleo: no login is possible any more, with …  undone  -        
+       [Changes]          │                                                                                             
+        Log               │                                                                                             
+        Updates           │                                                                                             
+        Control stations  │                                                                                             
+        Services          │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │ ╔═ Host ═══════════════════════════════════════════════════ × ═╗                            
+  ▸ ▦ Software            │ ║ Not undone: Delete the user ben together with its home and   ║                            
+  ▸ ◌ Network             │ ║ mail spool.                                                  ║                            
+  ▸ ▤ Deployment          │ ║                                                              ║                            
+  ▸ ⚙ Settings            │ ║ This change cannot be undone, as a deleted home or an undo   ║                            
+                          │ ║ itself.                                                      ║                            
+                          │ ║                                                              ║                            
+                          │ ║                                                    > close < ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ 20261101T170000.000000Z-d4e5f6 ──────────────────────────────────────────────────────────╮
+                          ││ This change cannot be undone, as a deleted home or an undo itself.                        │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

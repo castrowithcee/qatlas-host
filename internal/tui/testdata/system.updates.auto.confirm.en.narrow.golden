@@ -1,24 +1,24 @@
 ◆ Qatlas╔═ Change the host ════════════════════════════════════════ × ═╗hop 0:42
-  Overvi║ ⚠ Set up automatic updates: security updates only, with a    ║Settings
-  Users ║   restart when an update needs one?                          ║rvices  
-────────║                                                              ║────────
-        ║ The restart stops all services and all stacks of this host.  ║ • help 
-╭───────║ A late update run can hit the window of the deployment while ║───────╮
-│   ▾ ⚠ ║ it is still running. Runs with sudo, goes into the journal   ║       │
-│     1 ║ and can be undone.                                           ║rsions │
-│     ke║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║       │
-│     [ ║ of the host" of the schedule.                               ▐║       │
-╰───────║ Qatlas Host writes three files of its own. Files of the     ▐║───────╯
-  Automa║ system, such as the settings of the package, stay as they   ▐║        
-  Packag║ are:                                                        ▐║        
-        ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▕║        
-  PACKAG║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║        
-  ──────║   f                                                         ▕║        
-> libdem║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║        
-  demo-t║   onf                                                       ▕║        
-  demo-s║ The package unattended-upgrades is not installed. It is     ▕║        
-        ║ installed now, from the package sources of this host.       ▕║        
-        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
-        ║                                                              ║        
-        ║                               > cancel <  [!yes, with sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+─────┬──║ ⚠ Set up automatic updates: security updates only, with a    ║────────
+  ◉  │  ║   restart when an update needs one?                          ║ • help 
+ [◎] │╭─║                                                              ║───────╮
+  ▣  ││ ║ The restart stops all services and all stacks of this host.  ║       │
+  ◈  ││ ║ A late update run can hit the window of the deployment while ║old    │
+  ◷  ││ ║ it is still running. Runs with sudo, goes into the journal   ║re.    │
+  ▦  ││ ║ and can be undone.                                           ║       │
+  ◌  │╰─║ They start on Sunday at 05:00 (UTC), in the place "Updates  ▐║───────╯
+  ▤  │  ║ of the host" of the schedule.                               ▐║        
+  ⚙  │  ║ Qatlas Host writes three files of its own. Files of the     ▐║        
+     │  ║ system, such as the settings of the package, stay as they   ▐║        
+     │  ║ are:                                                        ▐║        
+     │  ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades           ▕║──      
+     │> ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con▕║        
+     │  ║   f                                                         ▕║        
+     │  ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c▕║es      
+     │  ║   onf                                                       ▕║        
+     │  ║ The package unattended-upgrades is not installed. It is     ▕║        
+     │  ║ installed now, from the package sources of this host.       ▕║        
+     │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a     ▕║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [!yes, with sudo ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        

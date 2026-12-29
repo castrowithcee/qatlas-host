@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen(Läufe)Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                                              
-  ──────────────────────────╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗───                         
-  web-shop     10-30 15:00  ║ ⚠ demo-stack auf die Versionen vor dem Update-Lauf           ║00b                         
-> demo-stack   10-30 14:02  ║   20261030T140200Z-0000000c zurücksetzen?                    ║00c                         
-  web-shop     10-30 12:00  ║                                                              ║00d                         
-  photo-album  10-29 03:10  ║ Der Stack wird gestoppt, seine aktuellen Daten werden        ║00a                         
-  demo-stack   10-29 02:00  ║ gesichert, wenn er Backup-Regeln hat, das Backup dieses      ║010                         
-  mail-relay   10-28 03:10  ║ Updates wird eingespielt und der Stack startet auf den alten ║00e                         
-  wiki         10-27 03:10  ║ Versionen. Danach ist der Stack festgehalten.                ║00f                         
-                            ║                                                              ║                            
-                            ║                             > abbrechen <  [!ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                   
+  ▸ ▣ Sicherheit          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◈ Backups             │  web-shop     10-30 15:00  läuft                    manual    -      20261030T150000Z-0000… 
+  ▸ ◷ Überwachung         │>╔═ Zurück auf den Stand davor ═════════════════════════════ × ═╗s    20261030T140200Z-0000… 
+  ▸ ▦ Software            │ ║ ⚠ demo-stack auf die Versionen vor dem Update-Lauf           ║35s  20261030T120000Z-0000… 
+  ▸ ◌ Netzwerk            │ ║   20261030T140200Z-0000000c zurücksetzen?                    ║     20261029T031000Z-0000… 
+  ▾ ▤ Deployment          │ ║                                                              ║0ms  20261029T020000Z-0000… 
+        Stacks            │ ║ Der Stack wird gestoppt, seine aktuellen Daten werden        ║s    20261028T031000Z-0000… 
+        Änderungen        │ ║ gesichert, wenn er Backup-Regeln hat, das Backup dieses      ║s    20261027T031000Z-0000… 
+       [Läufe]            │ ║ Updates wird eingespielt und der Stack startet auf den alten ║                            
+        Container         │ ║ Versionen. Danach ist der Stack festgehalten.                ║                            
+        Vorschläge        │ ║                                                              ║                            
+        Zugangsdaten      │ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Wartungsfenster   │ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

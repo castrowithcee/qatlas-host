@@ -14,77 +14,44 @@ func wantZone(t *testing.T, m *Model, want kittui.FocusZone) {
 	}
 }
 
-// Tab walks the zones of a list, a text view and a log with wrap-around, and shift+tab walks back. The sub-tab line
-// of the area, and in the stack detail the section line of its pages, stand between the tab line and the content.
+// Tab walks between the content of a list, a text view and a log and the sidebar with wrap-around, and shift+tab walks
+// back.
 func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 	views := map[string]struct {
 		model   func(t *testing.T) *Model
 		content kittui.FocusZone
-		subtabs bool
-		pages   bool
 	}{
-		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows, true, false},
+		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows},
 		"text": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
 			send(m, "enter")
 			return m
-		}, kittui.ZoneDetail, true, true},
+		}, kittui.ZoneDetail},
 		"run log": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 			send(m, "go:runs", "down", "enter")
 			return m
-		}, kittui.ZoneRows, true, false},
-		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, true, false},
+		}, kittui.ZoneRows},
+		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows},
 	}
 	for name, v := range views {
 		t.Run(name, func(t *testing.T) {
 			m := v.model(t)
-			cycle := []kittui.FocusZone{v.content, kittui.ZoneTabs, v.content}
-			if v.subtabs {
-				cycle = []kittui.FocusZone{v.content, kittui.ZoneTabs, kittui.ZoneSubtabs, v.content}
-			}
-			if v.pages {
-				cycle = []kittui.FocusZone{v.content, kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneSections, v.content}
-			}
-			wantZone(t, m, v.content)
-			for _, z := range cycle[1:] {
-				send(m, "tab")
-				wantZone(t, m, z)
-			}
-			for i := len(cycle) - 2; i >= 0; i-- {
-				send(m, "shift+tab")
-				wantZone(t, m, cycle[i])
+			for _, key := range []string{"tab", "shift+tab"} {
+				wantZone(t, m, v.content)
+				send(m, key)
+				wantZone(t, m, kittui.ZoneSidebar)
+				send(m, key)
 			}
 		})
 	}
 }
 
-func TestLeftAndRightStepThroughAllAreasWithWrapAround(t *testing.T) {
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "tab")
-	for _, want := range []kittui.AreaID{areaPlatform, areaOverview, areaHost, areaSecurity, areaBackups, areaMonitoring, areaSoftware, areaNetwork, areaDeployment} {
-		send(m, "right")
-		if m.tabArea() != want {
-			t.Fatalf("right: area %s, want %s", m.tabArea(), want)
-		}
-		wantZone(t, m, kittui.ZoneTabs)
-	}
-	send(m, "left", "left", "left", "left", "left", "left", "left", "left")
-	if m.tabArea() != areaPlatform {
-		t.Fatalf("left from the first area: %s", m.tabArea())
-	}
-}
-
-func TestLeftAndRightLeaveAnOpenLog(t *testing.T) {
+func TestTheSidebarLeavesAnOpenLog(t *testing.T) {
 	m := openAppLog(t, clogBackend())
-	send(m, "tab", "right")
-	if m.tabArea() != areaPlatform || m.clog.open {
-		t.Fatalf("area %s, log open %v", m.tabArea(), m.clog.open)
-	}
-	m = openAppLog(t, clogBackend())
-	send(m, "tab", "left")
-	if m.tabArea() != areaNetwork || m.clog.open {
-		t.Fatalf("area %s, log open %v", m.tabArea(), m.clog.open)
+	send(m, "tab", "next")
+	if m.area != areaProposals || m.clog.open {
+		t.Fatalf("area %s, log open %v", m.area, m.clog.open)
 	}
 	// The log of a whole stack opens from the stack detail.
 	m = newTestModel(t, i18n.English, clogBackend(), ctWide, ctWideRows)
@@ -92,27 +59,27 @@ func TestLeftAndRightLeaveAnOpenLog(t *testing.T) {
 	if !m.clog.open || m.clog.stack == "" {
 		t.Fatalf("no stack log: %+v", m.clog)
 	}
-	send(m, "tab", "right")
-	if m.tabArea() != areaPlatform || m.clog.open {
+	send(m, "tab", "home", "enter")
+	if m.tabArea() != areaOverview || m.clog.open {
 		t.Fatalf("area %s, log open %v", m.tabArea(), m.clog.open)
 	}
 }
 
-func TestEnterAndDownInTheTabLineDoNotOpenARow(t *testing.T) {
+func TestEnterAndDownOnTheSidebarDoNotOpenARow(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "tab", "enter", "enter")
+	send(m, "tab", "enter")
 	if m.area != areaStacks {
 		t.Fatalf("enter opened a row: area %s", m.area)
 	}
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "tab", "down", "down")
-	wantZone(t, m, kittui.ZoneRows)
+	wantZone(t, m, kittui.ZoneSidebar)
 	if m.area != areaStacks {
 		t.Fatalf("area %s", m.area)
 	}
 }
 
-func TestDigitsLeadToTheContentZone(t *testing.T) {
+func TestOpeningAnAreaLeadsToTheContentZone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
 	send(m, "tab", "go:runs")
 	if m.area != areaRuns {
@@ -156,10 +123,10 @@ func TestSettingsSchedulePageIsAFormZone(t *testing.T) {
 	wantZone(t, m, kittui.ZoneForm)
 }
 
-func TestFocusedTabLine(t *testing.T) {
+func TestFocusedSidebar(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "tab")
 	screen := m.render()
 	checkScreen(t, screen, wideWidth, goldenRows)
-	checkGolden(t, "tabs.focused.en.wide.golden", screen+"\n")
+	checkGolden(t, "sidebar.focused.en.wide.golden", screen+"\n")
 }

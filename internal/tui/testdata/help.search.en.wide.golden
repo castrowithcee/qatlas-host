@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs ╔═ Help ═══════════════════════════════════════════════════════════════ × ═╗ Backups Limits       
-──────────────────────║ backup_                                                                  ║──────────────────────
- details              ║ ▸ Stack detail › [Backup] of a stack                                    ▐║       actions • help 
-      STACK        CUR║   [Backup] of a stack                                                   ▕║  FINDINGS            
-      ────────────────║                                                                         ▕║────────────          
-> [ ] demo-stack   1.4║   Stack detail › Restore a [backup]                                     ▕║  1 warning           
-  [ ] mail-relay   3.1║   Restore a [backup]                                                    ▕║  none                
-  [ ] old-tool     -  ║                                                                          ║  none                
-  [ ] photo-album  2.0║ enter choose  esc back                                                   ║  1 error             
-  [ ] web-shop     5.2╚══════════════════════════════════════════════════════════════════════════╝  none                
-  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview        ╔═ Help ═══════════════════════════════════════════════════════════════ × ═╗       actions • help 
+  ▸ ◎ Host            ║ backup_                                                                  ║FINDINGS              
+  ▸ ▣ Security        ║ ▸ Stack detail › [Backup] of a stack                                    ▐║──────────            
+  ▸ ◈ Backups         ║   [Backup] of a stack                                                   ▕║1 warning             
+  ▸ ◷ Monitoring      ║                                                                         ▕║none                  
+  ▸ ▦ Software        ║   Stack detail › Restore a [backup]                                     ▕║none                  
+  ▸ ◌ Network         ║   Restore a [backup]                                                    ▕║1 error               
+  ▾ ▤ Deployment      ║                                                                          ║none                  
+       [Stacks]       ║ enter choose  esc back                                                   ║2 warnings            
+        Changes       ╚══════════════════════════════════════════════════════════════════════════╝                      
+        Runs             ▕│                                                                                             
+  « Collapse              │                                                                                             

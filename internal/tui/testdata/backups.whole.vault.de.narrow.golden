@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:00
-  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                         
-────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                         Aktionen • Hilfe 
-  Vault des alten Servers öffnen                                                
-                                                                                
-Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host    
-gibt sie nur an den Befehl weiter und behält sie nie.                           
-                                                                                
-                            ╔═════════════════════════════════════════════════╗ 
-> Öffnen mit                ║ Passphrase                                    ▾ ║ 
-                            ╚═════════════════════════════════════════════════╝ 
-                            den Wiederherstellungsschlüssel hast du beim        
-                            Anlegen des Vaults gesichert                        
-                            ╭─────────────────────────────────────────────────╮ 
-  Passphrase oder Schlüssel │ leer                                            │ 
-                            ╰─────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-● noch nicht gespeichert                            [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen     ⠋ Lauf web-shop 0:00
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Auswählen • verwerfen                                   Aktionen • Hilfe 
+  ◎  │  Vault des alten Servers öffnen                                          
+  ▣  │                                                                          
+ [◈] │Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas   
+  ◷  │Host gibt sie nur an den Befehl weiter und behält sie nie.                
+  ▦  │                                                                          
+  ◌  │                           ╔════════════════════════════════════════════╗ 
+  ▤  │> Öffnen mit               ║ Passphrase                               ▾ ║ 
+  ⚙  │                           ╚════════════════════════════════════════════╝ 
+     │                           den Wiederherstellungsschlüssel hast du beim   
+     │                           Anlegen des Vaults gesichert                   
+     │                           ╭────────────────────────────────────────────╮ 
+     │  Passphrase oder          │ leer                                       │ 
+     │  Schlüssel                │                                            │ 
+     │                           ╰────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │● noch nicht gespeichert                      [ Verwerfen ]  [ speichern ]

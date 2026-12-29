@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
-────────────────────────────────────────────────────────────────────────────────
- schließen • freigeben                                         Aktionen • Hilfe 
-  ⚠ Begründung: „Cleo needs to build images for the demo stacks.“ Vorschlag h-  
-    0001 von ben                                                                
-                                                                                
-  Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet.       
-  Begründung: Cleo needs to build images for the demo stacks.                   
-                                                                                
-  von          ben (1001)                                                       
-  eingereicht  10-30 16:00                                                      
-  läuft ab     11-13 16:00                                                      
-  Zustand      offen                                                            
-                                                                                
-  Die Änderung                                                                  
-    Give cleo access to Docker (group docker).                                  
-                                                                                
-    ⚠ Das Docker-Recht bedeutet volle Kontrolle über diesen Host.               
-                                                                                
-  Befehle, wie von Hand eingegeben                                              
-    $ usermod -aG docker cleo                                                   
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Vorschläge                   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ schließen • freigeben                                   Aktionen • Hilfe 
+ [◎] │  ⚠ Begründung: „Cleo needs to build images for the demo stacks.“         
+  ▣  │    Vorschlag h-0001 von ben                                              
+  ◈  │                                                                          
+  ◷  │  Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet. 
+  ▦  │  Begründung: Cleo needs to build images for the demo stacks.             
+  ◌  │                                                                          
+  ▤  │  von          ben (1001)                                                 
+  ⚙  │  eingereicht  10-30 16:00                                                
+     │  läuft ab     11-13 16:00                                                
+     │  Zustand      offen                                                      
+     │                                                                          
+     │  Die Änderung                                                            
+     │    Give cleo access to Docker (group docker).                            
+     │                                                                          
+     │    ⚠ Das Docker-Recht bedeutet volle Kontrolle über diesen Host.         
+     │                                                                          
+     │  Befehle, wie von Hand eingegeben                                        
+     │    $ usermod -aG docker cleo                                             
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

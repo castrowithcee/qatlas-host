@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen                                                                                 Aktionen • Hilfe 
-  Vault des alten Servers öffnen                                                                                        
-                                                                                                                        
-Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host gibt sie nur an den Befehl weiter und      
-behält sie nie.                                                                                                         
-                                                                                                                        
-                            ╔═════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Öffnen mit                ║ Passphrase                                                                            ▾ ║ 
-                            ╚═════════════════════════════════════════════════════════════════════════════════════════╝ 
-                            den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults gesichert                   
-                            ╭─────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Passphrase oder Schlüssel │ leer                                                                                    │ 
-                            ╰─────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen                                                      Aktionen • Hilfe 
+  ▸ ◎ Host                │  Vault des alten Servers öffnen                                                             
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▾ ◈ Backups             │Der Vault kommt mit seiner alten Passphrase verschlossen zurück. Qatlas Host gibt sie nur an 
+        Ziele             │den Befehl weiter und behält sie nie.                                                        
+        Regelmäßiges Bac… │                                                                                             
+       [Host wiederhers…] │                            ╔══════════════════════════════════════════════════════════════╗ 
+  ▸ ◷ Überwachung         │> Öffnen mit                ║ Passphrase                                                 ▾ ║ 
+  ▸ ▦ Software            │                            ╚══════════════════════════════════════════════════════════════╝ 
+  ▸ ◌ Netzwerk            │                            den Wiederherstellungsschlüssel hast du beim Anlegen des Vaults  
+  ▸ ▤ Deployment          │                            gesichert                                                        
+  ▸ ⚙ Einstellungen       │                            ╭──────────────────────────────────────────────────────────────╮ 
+                          │  Passphrase oder Schlüssel │ leer                                                         │ 
+                          │                            ╰──────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

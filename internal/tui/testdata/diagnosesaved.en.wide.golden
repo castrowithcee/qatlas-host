@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                             ⠋ Run web-shop 3:00:00
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- search • follow • period • wrap lines • timestamps • save log • level • diagnose • menu • back          actions • help 
-  Service log                                                                                                 all levels
-  INFO service started version=1.2.3                                        ╭─────────────────────────────────────────╮ 
-  DEBUG poll tick                                                           │ ✓ Diagnostic package saved to           │ 
-  WARN maintenance window without a bound source window="night shift"       │   /home/demo/qhost/qhost-diagnose-demo- │ 
-  ERROR registry unreachable                                                │   20261030-170000.tar.gz. It holds the  │ 
-                                                                            │   host name and paths: check it before  │ 
-                                                                            │   you pass it on.                       │ 
-                                                                            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps╰─────────────────────────────────────────╯4
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ search • follow • period • wrap lines • timestamps • save log • back         actions • help 
+  ▸ ◎ Host               ▐│  Service log                                                                      all levels
+  ▸ ▣ Security           ▐│  INFO service started version=1.2.3                                                         
+  ▸ ◈ Backups            ▐│  DEBUG poll tick                                                                            
+  ▸ ◷ Monitoring         ▐│  WARN maintenance window without a bound source ╭─────────────────────────────────────────╮ 
+  ▸ ▦ Software           ▐│  ERROR registry unreachable                     │ ✓ Diagnostic package saved to           │ 
+  ▸ ◌ Network            ▕│                                                 │   /home/demo/qhost/qhost-diagnose-demo- │ 
+  ▾ ▤ Deployment         ▕│                                                 │   20261030-170000.tar.gz. It holds the  │ 
+        Stacks           ▕│                                                 │   host name and paths: check it before  │ 
+        Changes          ▕│                                                 │   you pass it on.                       │ 
+       [Runs]            ▕│                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wra╰─────────────────────────────────────────╯4

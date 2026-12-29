@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   ▸Overview   Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Update demo-stack to version 2.0.0?                                                                                 
-                                                                                                                        
-  One time only: the stack goes through every major version on the way, one run per step (update.major stepwise). Watch 
-  the stack afterwards: a failure within the observation time rolls the update back, and a migration after a major      
-  version may fail late. The ceiling in the update rules stays as it is. The check of this stack only proves that the   
-  containers run. A success does not prove a working migration.                                                         
-                                                                                                                        
-  demo-stack                                                                                                            
-    APP_VERSION  example/app                                                                                            
-      1.4.2 -> 1.5.0  newer version 2.0.0  update available                                                             
-    APP_VERSION -> 2.0.0                                                                                                
-                                                                                                                        
-  Changelog                                                                                                             
-    APP_VERSION  1.5.0 -> 2.0.0                                                                                         
-      source example/app                                                                                                
-      2.0.0  Big release                                                                                                
-        more at https://example.invalid/app/releases/2.0.0                                                              
-        From the release notes, written by the project and not checked by Qatlas Host:                                  
-          excerpt only, read the full notes                                                                             
-          Breaking: the old API is gone.                                                                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Update demo-stack to version 2.0.0?                                                      
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  One time only: the stack goes through every major version on the way, one run per step     
+  ▸ ◷ Monitoring          │  (update.major stepwise). Watch the stack afterwards: a failure within the observation time 
+  ▸ ▦ Software            │  rolls the update back, and a migration after a major version may fail late. The ceiling in 
+  ▸ ◌ Network             │  the update rules stays as it is. The check of this stack only proves that the containers   
+  ▾ ▤ Deployment          │  run. A success does not prove a working migration.                                         
+        Stacks            │                                                                                             
+         [Overview]       │  demo-stack                                                                                 
+          Update rules    │    APP_VERSION  example/app                                                                 
+          Backup          │      1.4.2 -> 1.5.0  newer version 2.0.0  update available                                  
+          Compose         │    APP_VERSION -> 2.0.0                                                                     
+          Check           │                                                                                             
+        Changes           │  Changelog                                                                                  
+        Runs              │    APP_VERSION  1.5.0 -> 2.0.0                                                              
+        Containers        │      source example/app                                                                     
+        Proposals         │      2.0.0  Big release                                                                     
+        Credentials       │        more at https://example.invalid/app/releases/2.0.0                                   
+        Maintenance wind… │        From the release notes, written by the project and not checked by Qatlas Host:       
+        Notifications     │          excerpt only, read the full notes                                                  
+        Webhooks          │          Breaking: the old API is gone.                                                     
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

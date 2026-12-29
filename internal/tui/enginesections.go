@@ -289,7 +289,7 @@ func (m *Model) stackSectionsView(width, height int) string {
 		}
 	}
 	heights := sectionHeights(need, nil, slices.IndexFunc(m.secs, func(s *stackSection) bool { return s.list == m.list }), height)
-	focused := m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs
+	focused := !m.onSidebar()
 	var out []string
 	y := 0
 	for i, s := range m.secs {

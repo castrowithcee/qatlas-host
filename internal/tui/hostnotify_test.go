@@ -11,8 +11,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The way to the page of the host channels: the last sub-tab, reached by left from the first.
-var toHostNotify = keys("tab:platform/hostnotifications", "down")
+// The way to the page of the host channels: the last page of the area.
+var toHostNotify = keys("tab:platform/hostnotifications", "tab")
 
 func hostChannelBackend() *fakeBackend {
 	b := settingsBackend()

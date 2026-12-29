@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                                           
- [Übersicht]Host Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-   Übersicht  (Vorschläge (4))                                                  
-────────────────────────────────────────────────────────────────────────────────
- freigeben • ablehnen • filtern • Details • Suchen • Zurück    Aktionen • Hilfe 
-  3 ausgewählt · öffne einen Vorschlag für die volle Wirkung                    
-      BEREICH                      ART     VON  BEGRÜNDUNG    LÄUFT AB  ZUSTAND 
-      ───────────────────────────────────────────────────────────────────────── 
-  [x] Deployment (rootless:alice)  Wartu…  ana  -             11-12 1…  offen   
-  [x] Host                         Host-…  ada  -             11-13 0…  offen   
-> [x] Deployment (system)          Wartu…  ana  -             11-13 1…  offen   
-  [ ] Host                         Host-…  ben  Cleo needs …  11-13 1…  offen   
-  [ ] Host                         Host-…  ada  -             11-12 1…  angewe… 
-  [ ] Host                         Host-…  ben  -             11-11 0…  abgele… 
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Übersicht › Vorschläge (4)                              
+─────┬──────────────────────────────────────────────────────────────────────────
+ [◉] │ freigeben • ablehnen • filtern • Details • Zurück       Aktionen • Hilfe 
+  ◎  │  3 ausgewählt · öffne einen Vorschlag für die volle Wirkung              
+  ▣  │      BEREICH                      ART  VON  BEGRÜNDUNG  LÄUFT AB  ZUSTAND
+  ◈  │      ─────────────────────────────────────────────────────────────────── 
+  ◷  │  [x] Deployment (rootless:alice)  Wa…  ana  -           11-12 1…  offen  
+  ▦  │  [x] Host                         Ho…  ada  -           11-13 0…  offen  
+  ◌  │> [x] Deployment (system)          Wa…  ana  -           11-13 1…  offen  
+  ▤  │  [ ] Host                         Ho…  ben  Cleo need…  11-13 1…  offen  
+  ⚙  │  [ ] Host                         Ho…  ada  -           11-12 1…  angew… 
+     │  [ ] Host                         Ho…  ben  -           11-11 0…  abgel… 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
- schließen                                                     Aktionen • Hilfe 
-  restart beendet: 0 ok, 1 fehlgeschlagen                                       
-                                                                                
-  demo-stack-app-1  fehlgeschlagen                                              
-    neu gestartet, aber der Container ist nicht bereit: sein Health-Check       
-    schlägt fehl                                                                
-    Zustand danach: gestoppt (exited)                                           
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ schließen                                               Aktionen • Hilfe 
+  ◎  │  restart beendet: 0 ok, 1 fehlgeschlagen                                 
+  ▣  │                                                                          
+  ◈  │  demo-stack-app-1  fehlgeschlagen                                        
+  ◷  │    neu gestartet, aber der Container ist nicht bereit: sein Health-Check 
+  ▦  │    schlägt fehl                                                          
+  ◌  │    Zustand danach: gestoppt (exited)                                     
+ [▤] │                                                                          
+  ⚙  │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

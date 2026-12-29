@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- close • approve                                                                                         actions • help 
-  ⚠ Why proposed: “The new web hosts.” Proposal h-0010 from control station office                                      
-                                                                                                                        
-  Yes compares the host with the profile through sudo and shows every change with its commands. Nothing is changed      
-  before you answer that sheet.                                                                                         
-  why proposed: The new web hosts.                                                                                      
-                                                                                                                        
-  from       control station office                                                                                     
-  submitted  10-30 09:00                                                                                                
-  expires    11-13 09:00                                                                                                
-  state      open                                                                                                       
-                                                                                                                        
-  Proposed profile for the layer Role, word for word                                                                    
-    > format: 1                                                                                                         
-    > # web hosts                                                                                                       
-    > ssh:                                                                                                              
-    >   harden: true                                                                                                    
-    >   port: 40222                                                                                                     
-    > firewall:                                                                                                         
-    >   ports: []                                                                                                       
-    > updates:                                                                                                          
-    >   automatic: true                                                                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ close • approve                                                              actions • help 
+  ▾ ◎ Host                │  ⚠ Why proposed: “The new web hosts.” Proposal h-0010 from control station office           
+        Users             │                                                                                             
+        Groups            │  Yes compares the host with the profile through sudo and shows every change with its        
+        Folders           │  commands. Nothing is changed before you answer that sheet.                                 
+       [Proposals]        │  why proposed: The new web hosts.                                                           
+        Changes           │                                                                                             
+        Log               │  from       control station office                                                          
+        Updates           │  submitted  10-30 09:00                                                                     
+        Control stations  │  expires    11-13 09:00                                                                     
+        Services          │  state      open                                                                            
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  Proposed profile for the layer Role, word for word                                         
+  ▸ ◷ Monitoring          │    > format: 1                                                                              
+  ▸ ▦ Software            │    > # web hosts                                                                            
+  ▸ ◌ Network             │    > ssh:                                                                                   
+  ▸ ▤ Deployment          │    >   harden: true                                                                         
+  ▸ ⚙ Settings            │    >   port: 40222                                                                          
+                          │    > firewall:                                                                              
+                          │    >   ports: []                                                                            
+                          │    > updates:                                                                               
+                          │    >   automatic: true                                                                      
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

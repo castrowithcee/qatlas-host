@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users(Groups)Folders Proposals Changes Log Updates Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-      NAME        GID    MEMBERS                                                
-      ──╔═ Change the host ════════════════════════════════════════ × ═╗        
-  ▾ ■ Gr║ ⚠ Rename the group media to studio.                          ║        
-      ad║                                                              ║        
-      be║ Configurations such as sudoers address a group by its name   ║        
-      cl║ and keep the old one. They stop working until they are       ║        
->     me║ changed too. Runs with sudo, goes into the journal and can   ║        
-      ba║ be undone.                                                   ║        
-  ▾ ■ Sy║ $ groupmod -n studio media                                   ║        
-      ro║                                                              ║        
-      da║                               > cancel <  [!yes, with sudo ] ║        
-      ad╚══════════════════════════════════════════════════════════════╝        
-      sudo        27     ada,ben                                                
-      users       100                                                           
-      qhost       998    ada                                                    
-      docker      999    ada                                                    
-      nogroup     65534  nobody                                                 
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Groups                        ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │      NAME        GID    MEMBERS                                          
+  ▣  │      ──────────────────────────                                          
+  ◈  │  ▾ ■ Groups (5)                                                          
+  ◷  │  ╔═ Change the host ════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ Rename the group media to studio.                          ║        
+  ◌  │  ║                                                              ║        
+  ▤  │> ║ Configurations such as sudoers address a group by its name   ║        
+  ⚙  │  ║ and keep the old one. They stop working until they are       ║        
+     │  ║ changed too. Runs with sudo, goes into the journal and can   ║        
+     │  ║ be undone.                                                   ║        
+     │  ║ $ groupmod -n studio media                                   ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │      qhost       998    ada                                              
+     │      docker      999    ada                                              
+     │      nogroup     65534  nobody                                           
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

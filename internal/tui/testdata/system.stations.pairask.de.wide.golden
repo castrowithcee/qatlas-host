@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF            
-  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────        
-> office   lesen     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  nein                2026-10-28 09:30:00        
-  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nein                nie                        
-                                                                                                                        
-                            ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Mit dem Host unter 203.0.113.7, Port 22, als seine         ║                            
-                            ║   Leitstelle office koppeln?                                 ║                            
-                            ║                                                              ║                            
-                            ║ Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel  ║                            
-                            ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║                            
-                            ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║                            
-                            ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
-                            ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
-                            ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
-                            ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
-                            ║ Schlüssel, Kennung und Rolle, wenn der andere Host ihn       ║                            
-                            ║ annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt     ║                            
-                            ║ einmal.                                                      ║                            
-                            ║ Erwarteter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo   ║                            
-                            ║ Das Token endet um 2026-10-30 16:00:42 UTC.                  ║                            
-                            ║ $ sudo qhost control redeem --stdin --output json            ║                            
-                            ║                                                              ║                            
-                            ║                              > abbrechen <  [ ja, mit sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▾ ◎ Host                │  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS    SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF     
+        Benutzer          │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Gruppen           │> office   lesen     SHA256:AbCdEf0123456789AbCdEf…  nein                2026-10-28 09:30:00 
+        Ordner            │  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu…  nein                nie                 
+        Vorschläge        │                                                                                             
+        Änderungen        │                                                                                             
+        Protokoll         │                                                                                             
+        Updates           │ ╔═ Host ändern ════════════════════════════════════════════ × ═╗                            
+       [Leitstellen]      │ ║ ⚠ Mit dem Host unter 203.0.113.7, Port 22, als seine         ║                            
+        Dienste           │ ║   Leitstelle office koppeln?                                 ║                            
+  ▸ ▣ Sicherheit          │ ║                                                              ║                            
+  ▸ ◈ Backups             │ ║ Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel  ║                            
+  ▸ ◷ Überwachung         │ ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║                            
+  ▸ ▦ Software            │ ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║                            
+  ▸ ◌ Netzwerk            │ ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
+  ▸ ▤ Deployment          │ ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
+  ▸ ⚙ Einstellungen       │ ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
+                          │ ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
+                          │ ║ Schlüssel, Kennung und Rolle, wenn der andere Host ihn       ║                            
+                          │ ║ annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt     ║                            
+                          │ ║ einmal.                                                      ║                            
+                          │ ║ Erwarteter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo   ║                            
+                          │ ║ Das Token endet um 2026-10-30 16:00:42 UTC.                  ║                            
+                          │ ║ $ sudo qhost control redeem --stdin --output json            ║                            
+                          │ ║                                                              ║                            
+                          │ ║                              > abbrechen <  [ ja, mit sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

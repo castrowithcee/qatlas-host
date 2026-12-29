@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (╔═ pin ════════════════════════════════════════ × ═╗  
-──║ ⚠ demo-stack pinnen?                             ║──
-  ║                                                  ║e 
-  ║ Wartungsfenster und update lassen die Image-     ║E 
-  ║ Versionen des Stacks unverändert, bis du den Pin ║─ 
-> ║ aufhebst.                                        ║… 
-  ║                                                  ║  
-  ║                 > abbrechen <  [ ja, ausführen ] ║  
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ╔═ pin ════════════════════════════════════════ × ═╗e 
+  ║ ⚠ demo-stack pinnen?                             ║BE
+  ║                                                  ║─ 
+  ║ Wartungsfenster und update lassen die Image-     ║… 
+  ║ Versionen des Stacks unverändert, bis du den Pin ║… 
+  ║ aufhebst.                                        ║… 
+  ║                                                  ║… 
+ [║                 > abbrechen <  [ ja, ausführen ] ║… 
   ╚══════════════════════════════════════════════════╝… 
-  [ ] web-shop     5.2.0,…  6.0.0 (n…  läuft    keine   
-  [ ] wiki         1.41.0   ungeprüft  gepinnt  2 Warn… 
-                                                        
+     │                                                  
+     │                                                  
+  »  │                                                  

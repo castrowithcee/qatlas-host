@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
->  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
-   ▸Rules and ports   Blocked addresses                                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Firewall: nftables                                                                                                  │ 
-│ Who leads it: another tool leads it, Qatlas Host only assesses it                                                   │ 
-│ Rules: read               ╔═ Change the host ════════════════════════════════════════ × ═╗                          │ 
-│ Docker uses: Docker is not║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║                          │ 
-╰───────────────────────────║   nftables off?                                              ║──────────────────────────╯ 
-  Qatlas Host does not lead ║                                                              ║ note why a port is open:   
-  Qatlas Host keeps the note║ Runs with sudo, goes into the journal and can be undone.     ║                            
-╭─ Ports that can be reached║ Step 1 is done: ufw is on next to nftables. Open another     ║────────────────────── 1 ─╮ 
-│ 22/tcp    0.0.0.0         ║ terminal now and check that you can still log in.            ║                          │ 
-╰───────────────────────────║ Qatlas Host deletes the rules of nftables for incoming       ║──────────────────────────╯ 
-                            ║ connections and keeps its services from loading them at the  ║                            
-                            ║ next start. From then on ufw alone decides which connections ║                            
-                            ║ come in. Answer no to keep both firewalls on. Step 2 then    ║                            
-                            ║ waits: run sudo qhost host apply firewall.takeover-other-off ║                            
-                            ║ later.                                                       ║                            
-                            ║ Before the time is up, log in anew from another terminal and ║                            
-                            ║ run sudo qhost host confirm <id> (the Overview lists it), or ║                            
-                            ║ Qatlas Host takes this step back. The deadline is 10m.       ║                            
-                            ║ $ nft 'flush chain <family> <table> <chain>; delete chain    ║                            
-                            ║   <family> <table> <chain>'                                  ║                            
-                            ║ $ systemctl disable nftables.service                         ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▣ Security            ││ Firewall: nftables                                                                       │ 
+        Assessment        ││ Who leads it: another tool leads it, Qatlas Host only assesses it                        │ 
+        SSH               ││ Rules: read                                                                              │ 
+        Firewall          ││ Docker uses: Docker is not installed                                                     │ 
+>        [Rules and por…] │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+          Blocked addres… │ ╔═ Change the host ════════════════════════════════════════ × ═╗ close ports. You can still 
+        Unusual activity  │ ║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║file.                       
+        First setup       │╭║   nftables off?                                              ║────────────────────── 1 ─╮ 
+  ▸ ◈ Backups             ││║                                                              ║                          │ 
+  ▸ ◷ Monitoring          │╰║ Runs with sudo, goes into the journal and can be undone.     ║──────────────────────────╯ 
+  ▸ ▦ Software            │ ║ Step 1 is done: ufw is on next to nftables. Open another     ║                            
+  ▸ ◌ Network             │ ║ terminal now and check that you can still log in.            ║                            
+  ▸ ▤ Deployment          │ ║ Qatlas Host deletes the rules of nftables for incoming       ║                            
+  ▸ ⚙ Settings            │ ║ connections and keeps its services from loading them at the  ║                            
+                          │ ║ next start. From then on ufw alone decides which connections ║                            
+                          │ ║ come in. Answer no to keep both firewalls on. Step 2 then    ║                            
+                          │ ║ waits: run sudo qhost host apply firewall.takeover-other-off ║                            
+                          │ ║ later.                                                       ║                            
+                          │ ║ Before the time is up, log in anew from another terminal and ║                            
+                          │ ║ run sudo qhost host confirm <id> (the Overview lists it), or ║                            
+                          │ ║ Qatlas Host takes this step back. The deadline is 10m.       ║                            
+                          │ ║ $ nft 'flush chain <family> <table> <chain>; delete chain    ║                            
+                          │ ║   <family> <table> <chain>'                                  ║                            
+                          │ ║ $ systemctl disable nftables.service                         ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

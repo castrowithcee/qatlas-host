@@ -281,7 +281,7 @@ func (m *Model) ctSectionsView(width, height int) string {
 		}
 	}
 	heights := sectionHeights(need, keep, slices.IndexFunc(secs, func(s *ctSection) bool { return s.list == m.ctList }), height)
-	focused := m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs
+	focused := !m.onSidebar()
 	var out []string
 	y := 0
 	for i, s := range secs {

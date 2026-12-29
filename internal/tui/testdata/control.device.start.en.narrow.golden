@@ -1,50 +1,50 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
- choose • discard                        actions • help 
-  Add device                                            
-                                                        
-A new control station, on a server or on your own       
-computer, gets the hosts and groups of one that is      
-coupled already. It keeps a key of its own, and each    
-host decides itself whether it lets it in.              
-                                                        
-                     ╔════════════════════════════════╗ 
-> This control       ║ is coupled: propose a new d… ▾ ║ 
-  station            ║                                ║ 
-                     ╚════════════════════════════════╝ 
-                     First the new device makes its     
-                     text, then the coupled control     
-                     station makes the list of the      
-                     hosts from it, then the new device 
-                     takes that list.                   
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                  [ discard ]  [ save ] 
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ choose • discard                  actions • help 
+  ◎  │  Add device                                      
+  ▣  │                                                  
+  ◈  │A new control station, on a server or on your own 
+  ◷  │computer, gets the hosts and groups of one that   
+  ▦  │is coupled already. It keeps a key of its own,    
+  ◌  │and each host decides itself whether it lets it   
+  ▤  │in.                                               
+ [⌖] │                                                  
+  ⚙  │                   ╔════════════════════════════╗ 
+     │> This control     ║ is coupled: propose a n… ▾ ║ 
+     │  station          ║                            ║ 
+     │                   ╚════════════════════════════╝ 
+     │                   First the new device makes its 
+     │                   text, then the coupled control 
+     │                   station makes the list of the  
+     │                   hosts from it, then the new    
+     │                   device takes that list.        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                            [ discard ]  [ save ] 

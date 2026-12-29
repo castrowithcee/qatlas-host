@@ -51,7 +51,7 @@ func (m *Model) readChoice() {
 	}
 }
 
-// startArea reads the choice and shows the area the interface starts in on its first sub-tab, when it is shown.
+// startArea reads the choice and shows the area the interface starts in on its first page, when it is shown.
 func (m *Model) startArea(id kittui.AreaID) {
 	m.readChoice()
 	for _, a := range m.shownAreas() {
@@ -79,7 +79,7 @@ func (m *Model) filterAreas(as []kittui.Area) []kittui.Area {
 	return as
 }
 
-// shownAreas are the areas of the tab line.
+// shownAreas are the areas of the sidebar.
 func (m *Model) shownAreas() []kittui.Area { return m.filterAreas(areas()) }
 
 // areaDone is the answer of a change of the choice.

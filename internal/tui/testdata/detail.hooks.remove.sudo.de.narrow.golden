@@ -1,64 +1,64 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-  ▸Übersicht Update-Regeln Backup Compose Prüfung       
-────────────────────────────────────────────────────────
-                                       Aktionen • Hilfe 
-  demo-stack                                           ▐
-                                                       ▐
-  Modus    automatisch, Webhook                        ▐
-  Zustand  deployt                                     ▐
-  Befunde  1 Warnung                                   ▐
-                                                       ▐
-╭─ Image-Versionen ───────────────────────────────────╮▐
-│ APP_VERSION  example/app                            │▐
-│   1.4.2 -> 1.5.0  Update verfügbar                  │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Container ─────────────────────────────────────────╮▐
-│ Keine Container dieses Stacks. Sein Deploy legt sie │▐
-│ an.                                                 │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Changelog ─────────────────────────────────────────╮▐
-│ APP_VERSION  1.4.2 -> 1.5.0                         │▐
-│   Quelle example/app                                │▐
-│   ▾ 1.5.0  Spring release  2026-10-29               │▐
-│     Adds a dark theme.                              │▐
-│                                                     │▐
-│ ╔═ Webhook entfernen ══════════════════════════ × ═╗│▐
-│ ║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack   ║│▐
-│ ║   entfernen?                                     ║│▐
-│ ║                                                  ║│▐
-╰─║ Seine Adresse wirkt nach spätestens zehn         ║╯▐
-╭─║ Sekunden nicht mehr. Das lässt sich nicht        ║╮▐
-│ ║ rückgängig machen.                               ║│▐
-│ ║ $ sudo qhost hook remove --yes --output json --  ║│▐
-╰─║   h-a1b2c3d0                                     ║╯▐
-╭─║                                                  ║╮▐
-│ ║                  > abbrechen <  [!ja, mit sudo ] ║│▐
-│ ╚══════════════════════════════════════════════════╝│▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Freigaben ─────────────────────────────────────────╮▐
-│ Eine Freigabe gilt für den Benutzer und für jeden   │▐
-│ Agenten, der unter seinem Konto arbeitet.           │▐
-│ Keine Freigaben für diesen Stack. z gibt eine       │▐
-│ Aktion darauf frei.                                 │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Backups ───────────────────────────────────────────╮▐
-│ 20261030T140100Z-0123abcd                           │▐
-│   10-30 14:01  12.0 MiB                             │▐
-│ 20261023T031000Z-4567cdef                           │▐
-│   10-23 03:10  11.0 MiB                             │▐
-│ 20261016T031000Z-89abcdef                           │▐
-│   0 B  unvollständig                                │▐
-╰─────────────────────────────────────────────────────╯▕
-╭─ Letzte Läufe ──────────────────────────────────────╮▕
-│ erfolgreich  10-30 14:02  update  48s               │▕
-│   20261030T140200Z-0000000c                         │▕
-│ fehlgeschlagen  10-29 02:00  poll  850ms            │▕
-│   20261029T020000Z-00000010                         │▕
-│   compose pull failed: registry unreachable         │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Funktionen ────────────────────────────────────────╮▕
-│ Deploy  geht                                        │▕
-│   Compose starts the stack from compose.yaml        │▕
-│ Update  geht, automatisch                           │▕
+◆ Qatlas Host  v1.2.3   Übersicht   ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                 Aktionen • Hilfe 
+  ◎  │  demo-stack                                     ▐
+  ▣  │                                                 ▐
+  ◈  │  Modus    automatisch, Webhook                  ▐
+  ◷  │  Zustand  deployt                               ▐
+  ▦  │  Befunde  1 Warnung                             ▐
+  ◌  │                                                 ▐
+ [▤] │╭─ Image-Versionen ─────────────────────────────╮▐
+  ⚙  ││ APP_VERSION  example/app                      │▐
+     ││   1.4.2 -> 1.5.0  Update verfügbar            │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Container ───────────────────────────────────╮▐
+     ││ Keine Container dieses Stacks. Sein Deploy    │▐
+     ││ legt sie an.                                  │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Changelog ───────────────────────────────────╮▐
+     ││ APP_VERSION  1.4.2 -> 1.5.0                   │▐
+     ││   Quelle example/app                          │▐
+     ││   ▾ 1.5.0  Spring release  2026-10-29         │▐
+     ││     Adds a dark theme.                        │▐
+     ││                                               │▐
+     ││     - faster start                            │▐
+     ││     - fixes the upload limit                  │▐
+     ││   ▸ 1.4.3  2026-10-20                         │▐
+  ╔═ Webhook entfernen ══════════════════════════ × ═╗│▐
+  ║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack   ║│▐
+  ║   entfernen?                                     ║╯▐
+  ║                                                  ║╮▐
+  ║ Seine Adresse wirkt nach spätestens zehn         ║│▐
+  ║ Sekunden nicht mehr. Das lässt sich nicht        ║│▐
+  ║ rückgängig machen.                               ║╯▐
+  ║ $ sudo qhost hook remove --yes --output json --  ║╮▐
+  ║   h-a1b2c3d0                                     ║│▐
+  ║                                                  ║│▐
+  ║                  > abbrechen <  [!ja, mit sudo ] ║╯▐
+  ╚══════════════════════════════════════════════════╝╮▐
+     ││ Eine Freigabe gilt für den Benutzer und für   │▐
+     ││ jeden Agenten, der unter seinem Konto         │▐
+     ││ arbeitet.                                     │▐
+     ││ Keine Freigaben für diesen Stack. z gibt eine │▐
+     ││ Aktion darauf frei.                           │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Backups ─────────────────────────────────────╮▐
+     ││ 20261030T140100Z-0123abcd                     │▐
+     ││   10-30 14:01  12.0 MiB                       │▐
+     ││ 20261023T031000Z-4567cdef                     │▐
+     ││   10-23 03:10  11.0 MiB                       │▐
+     ││ 20261016T031000Z-89abcdef                     │▐
+     ││   0 B  unvollständig                          │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Letzte Läufe ────────────────────────────────╮▕
+     ││ erfolgreich  10-30 14:02  update  48s         │▕
+     ││   20261030T140200Z-0000000c                   │▕
+     ││ fehlgeschlagen  10-29 02:00  poll  850ms      │▕
+     ││   20261029T020000Z-00000010                   │▕
+     ││   compose pull failed: registry unreachable   │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Funktionen ──────────────────────────────────╮▕
+     ││ Deploy  geht                                  │▕
+     ││   Compose starts the stack from compose.yaml  │▕
+     ││ Update  geht, automatisch                     │▕
+  »  ││   the maintenance window updates APP_VERSION  │▕

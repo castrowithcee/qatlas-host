@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
-  Benutzer(Gruppen)Ordner Vorschläge Änderungen Protokoll Updates +2›           
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-      NAME         GID    MITGLIEDER                                            
-      ──╔═ Host ändern ════════════════════════════════════════════ × ═╗        
-  ▾ ■ Gr║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
-      ad║   media entfernen.                                           ║        
-      be║                                                              ║        
-      cl║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
->     me║ machen.                                                      ║        
-      ba║ $ gpasswd -a ada media                                       ║        
-  ▾ ■ Sy║ $ gpasswd -a ben media                                       ║        
-      ro║ $ gpasswd -d cleo media                                      ║        
-      da║                                                              ║        
-      ad║                              > abbrechen <  [ ja, mit sudo ] ║        
-      su╚══════════════════════════════════════════════════════════════╝        
-      users        100                                                          
-      qhost        998    ada                                                   
-      docker       999    ada                                                   
-      nogroup      65534  nobody                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Gruppen                      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+ [◎] │      NAME         GID    MITGLIEDER                                      
+  ▣  │      ──────────────────────────────                                      
+  ◈  │  ▾ ■ Gruppen (5)                                                         
+  ◷  │  ╔═ Host ändern ════════════════════════════════════════════ × ═╗        
+  ▦  │  ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
+  ◌  │  ║   media entfernen.                                           ║        
+  ▤  │> ║                                                              ║        
+  ⚙  │  ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
+     │  ║ machen.                                                      ║        
+     │  ║ $ gpasswd -a ada media                                       ║        
+     │  ║ $ gpasswd -a ben media                                       ║        
+     │  ║ $ gpasswd -d cleo media                                      ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [ ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │      docker       999    ada                                             
+     │      nogroup      65534  nobody                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

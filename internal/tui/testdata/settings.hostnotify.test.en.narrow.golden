@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network Deployment[Settings]  
-  General Schedule(Host channels)Storage Areas Profiles 
-────────────────────────────────────────────────────────
-                                         actions • help 
-    Vault: open. It encrypts the credentials of the host
-    and opens by itself after a restart.                
-  NAME       TYPE     EVENTS  REPORT  TARGET            
+◆ Qatlas Host  v1.2.3   Host channels     ⠋ Run web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │    Vault: open. It encrypts the credentials of   
+  ▣  │    the host and opens by itself after a restart. 
+  ◈  │  NAME       TYPE     EVENTS  REPORT  TARGET      
+  ◷  │  ──────────────────────────────────────────      
+  ▦  │> host-hook  webhook  failed  daily   -           
   ╔═ Notifications ══════════════════════════════ × ═╗  
-> ║ ⚠ Send a test message through host-hook?         ║  
-  ║                                                  ║  
+  ║ ⚠ Send a test message through host-hook?         ║  
+ [║                                                  ║  
   ║ One short message is sent to the channel,        ║  
   ║ without retries.                                 ║  
   ║                                                  ║  
   ║                       > cancel <  [ yes, do it ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   ▸Overview   Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- log • update • back to before update • clear settings • check registries • update rules • back          actions • help 
-  demo-stack                                                                                                           ▐
-                                                                                                                       ▐
-  mode      automatic                                                                                                  ▐
-  state     deployed                                                                                                   ▐
-  findings  1 warning                                                                                                  ▐
-                                                                                                                       ▕
-╭─ Image versions ────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ APP_VERSION  example/app                                                                                            │▕
-│   1.4.2 -> 1.5.0  update available                                                                                  │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Containers ────────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ No containers of this stack. Deploying it creates them.                                                             │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
-╭─ Changelog ──────────────────────────────────────────────────────────────────╭──────────────────────────────────────╮▕
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │ ✓ Backup 20261023T031000Z-4567cdef   │▕
-│   source example/app                                                         │   restored for the stack demo-stack. │▕
-│   ▾ 1.5.0  Spring release  2026-10-29                                        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-│     Adds a dark theme.                                                       ╰──────────────────────────────────────╯▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ log • update • back to before update • clear settings • back                 actions • help 
+  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
+  ▸ ▣ Security           ▐│                                                                                            ▐
+  ▸ ◈ Backups            ▐│  mode      automatic                                                                       ▐
+  ▸ ◷ Monitoring         ▐│  state     deployed                                                                        ▐
+  ▸ ▦ Software           ▐│  findings  1 warning                                                                       ▐
+  ▸ ◌ Network            ▐│                                                                                            ▐
+  ▾ ▤ Deployment         ▐│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▐
+        Stacks           ▐││ APP_VERSION  example/app                                                                 │▕
+         [Overview]      ▐││   1.4.2 -> 1.5.0  update available                                                       │▕
+          Update rules   ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+          Backup         ▐│╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▕
+          Compose        ▐││ No containers of this stack. Deploying it creates them.                                  │▕
+          Check          ▐│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Changes          ▐│╭─ Changelog ──────────────────────────────────────────────────────────────────────────────╮▕
+        Runs             ▐││ APP_VERSION  1.4.2 -> 1.5.0                                                              │▕
+        Containers       ▐││   source example/app                                                                     │▕
+        Proposals        ▐││   ▾ 1.5.0  Spring release  2026-10-29             ╭──────────────────────────────────────╮▕
+        Credentials      ▕││     Adds a dark theme.                            │ ✓ Backup 20261023T031000Z-4567cdef   │▕
+        Maintenance wind…▕││                                                   │   restored for the stack demo-stack. │▕
+        Notifications    ▕││     - faster start                                │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+  « Collapse              ││     - fixes the upload limit                      ╰──────────────────────────────────────╯▕

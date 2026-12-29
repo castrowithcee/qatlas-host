@@ -1,44 +1,44 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+6 Netzwerk Deployment[Leitstelle]Einstellungen      
-────────────────────────────────────────────────────────
- Updates einspielen • Zurück           Aktionen • Hilfe 
-│   03:05                                             │▕
-│ blog  rootless:alice  pausiert                      │▕
-│ mail  rootless:alice  gesperrt                      │▕
-│   4.1                                               │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Kopplung ──────────────────────────────────────────╮▕
-│ Adresse                                 web.exampl… │▕
-│ Port                                    22          │▕
-│ Über qrelay                             -           │▕
-│ Zuletzt genutzter Weg                   -           │▕
-│ Typ des Host-Keys                       ssh-ed25519 │▕
-│ Kennung dieser Leitstelle auf dem Host  office      │▕
-│ Rolle                                   anfragen    │▕
-│ Gekoppelt seit                          2026-10-20… │▕
-│ Gruppe                                  -           │▕
-│ Fingerabdruck des Host-Keys                         │▕
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  │▕
-╰─────────────────────────────────────────────────────╯▕
-╭─ Backup-Schlüssel ──────────────────────────────────╮▐
-│ Dieser Host hat eine ältere Version und bietet      │▐
-│ nicht an, seine Backup-Schlüssel zu verwahren.      │▐
-│ Entferne diese Leitstelle nach dem Update auf jenem │▐
-│ Host und lade sie dort neu ein.                     │▐
-╰─────────────────────────────────────────────────────╯▐
-╭─ Vorschläge ────────────────────────────────────────╮▐
-│ Auf dem Host ändert sich nichts, bis dort ein Admin │▐
-│ einen Vorschlag übernimmt.                          │▐
-│                                                     │▐
-│ 10-28 10:00  offen: Den Stack web aktualisieren     │▐
-│ 10-28 09:00  offen: Den Dienst demo-app.service ne… │▐
-│ 10-27 09:00  übernommen: Alle verfügbaren Updates … │▐
-│ 10-26 09:00  übernommen: Den Stack blog (rootless:… │▐
-│ 10-26 09:00  abgelehnt: Das Rezept fail2ban instal… │▐
-│   Grund des Admins: Not before the maintenance      │▐
-│   window.                                           │▐
-│ 10-25 09:00  zurückgezogen: Alle verfügbaren Updat… │▐
-│ 10-24 09:00  fehlgeschlagen: Den Dienst worker.ser… │▐
-│ Warum eine Änderung fehlschlug, zeigt nur der Host  │▐
-│ selbst.                                             │▐
-╰─────────────────────────────────────────────────────╯▐
+◆ Qatlas Host  v1.2.3   Leitstelle       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ Updates einspielen • Zurück     Aktionen • Hilfe 
+  ◎  ││ blog  rootless:alice  pausiert                │▕
+  ▣  ││ mail  rootless:alice  gesperrt                │▕
+  ◈  ││   4.1                                         │▕
+  ◷  │╰───────────────────────────────────────────────╯▕
+  ▦  │╭─ Kopplung ────────────────────────────────────╮▕
+  ◌  ││ Adresse                                 web.… │▕
+  ▤  ││ Port                                    22    │▕
+ [⌖] ││ Über qrelay                             -     │▕
+  ⚙  ││ Zuletzt genutzter Weg                   -     │▕
+     ││ Typ des Host-Keys                       ssh-… │▕
+     ││ Kennung dieser Leitstelle auf dem Host  offi… │▕
+     ││ Rolle                                   anfr… │▕
+     ││ Gekoppelt seit                          2026… │▕
+     ││ Gruppe                                  -     │▕
+     ││ Fingerabdruck des Host-Keys                   │▕
+     ││ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf │▕
+     ││ 01234                                         │▕
+     │╰───────────────────────────────────────────────╯▕
+     │╭─ Backup-Schlüssel ────────────────────────────╮▐
+     ││ Dieser Host hat eine ältere Version und       │▐
+     ││ bietet nicht an, seine Backup-Schlüssel zu    │▐
+     ││ verwahren. Entferne diese Leitstelle nach dem │▐
+     ││ Update auf jenem Host und lade sie dort neu   │▐
+     ││ ein.                                          │▐
+     │╰───────────────────────────────────────────────╯▐
+     │╭─ Vorschläge ──────────────────────────────────╮▐
+     ││ Auf dem Host ändert sich nichts, bis dort ein │▐
+     ││ Admin einen Vorschlag übernimmt.              │▐
+     ││                                               │▐
+     ││ 10-28 10:00  offen: Den Stack web aktualisie… │▐
+     ││ 10-28 09:00  offen: Den Dienst demo-app.serv… │▐
+     ││ 10-27 09:00  übernommen: Alle verfügbaren Up… │▐
+     ││ 10-26 09:00  übernommen: Den Stack blog (roo… │▐
+     ││ 10-26 09:00  abgelehnt: Das Rezept fail2ban … │▐
+     ││   Grund des Admins: Not before the            │▐
+     ││   maintenance window.                         │▐
+     ││ 10-25 09:00  zurückgezogen: Alle verfügbaren… │▐
+     ││ 10-24 09:00  fehlgeschlagen: Den Dienst work… │▐
+     ││ Warum eine Änderung fehlschlug, zeigt nur der │▐
+     ││ Host selbst.                                  │▐
+  »  │╰───────────────────────────────────────────────╯▐

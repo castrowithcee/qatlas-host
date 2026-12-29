@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • put and push                                                                                   actions • help 
-  ⚠ Put the state of the host in /srv/local-example as one commit on branch main of ssh://git.example.test/ops/local-  ▐
-    example.git and push it?                                                                                           ▐
-                                                                                                                       ▐
-  The files differ. Yes adds one commit with the files of the host on top of the remote history and pushes it. The     ▐
-  remote history is kept and never overwritten.                                                                        ▐
-                                                                                                                       ▐
-    folder: /srv/local-example                                                                                         ▐
-    address: ssh://git.example.test/ops/local-example.git                                                              ▐
-    branch: main                                                                                                       ▐
-    commit: 111111111111                                                                                               ▐
-                                                                                                                       ▐
-  Paths that differ (12)                                                                                               ▐
-    demo/compose.yaml                                                                                                  ▐
-    demo/.env                                                                                                          ▕
-    wiki/compose.yaml                                                                                                  ▕
-    wiki/data                                                                                                          ▕
-    a                                                                                                                  ▕
-    b                                                                                                                  ▕
-    c                                                                                                                  ▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • put and push                                                        actions • help 
+  ▸ ◎ Host                │  ⚠ Put the state of the host in /srv/local-example as one commit on branch main of         ▐
+  ▸ ▣ Security            │    ssh://git.example.test/ops/local-example.git and push it?                               ▐
+  ▸ ◈ Backups             │                                                                                            ▐
+  ▸ ◷ Monitoring          │  The files differ. Yes adds one commit with the files of the host on top of the remote     ▐
+  ▸ ▦ Software            │  history and pushes it. The remote history is kept and never overwritten.                  ▐
+  ▸ ◌ Network             │                                                                                            ▐
+  ▾ ▤ Deployment          │    folder: /srv/local-example                                                              ▐
+       [Stacks]           │    address: ssh://git.example.test/ops/local-example.git                                   ▐
+        Changes           │    branch: main                                                                            ▐
+        Runs              │    commit: 111111111111                                                                    ▐
+        Containers        │                                                                                            ▐
+        Proposals         │  Paths that differ (12)                                                                    ▐
+        Credentials       │    demo/compose.yaml                                                                       ▐
+        Maintenance wind… │    demo/.env                                                                               ▐
+        Notifications     │    wiki/compose.yaml                                                                       ▐
+        Webhooks          │    wiki/data                                                                               ▐
+        Backups           │    a                                                                                       ▕
+        Limits            │    b                                                                                       ▕
+  ▸ ⚙ Settings            │    c                                                                                       ▕
+                          │    d                                                                                       ▕
+  « Collapse              │    e                                                                                       ▕

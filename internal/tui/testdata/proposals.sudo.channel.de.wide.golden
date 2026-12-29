@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Vorschlag p-0013 freigeben und den Kanal deploy-hook (webhook) anlegen?                                             
-                                                                                                                        
-  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und legt dann den Kanal mit den          
-  eingegebenen geheimen Teilen an, so wie qhost notify add ihn anlegt. Die geheimen Teile gehen nur über die            
-  Standardeingabe an den Befehl, nie in die Befehlszeile, und bleiben nie am Vorschlag. Er lehnt ab und wendet nichts   
-  an, wenn der Vorschlag nicht der gezeigte ist.                                                                        
-    Der Kanal würde angelegt, einen Kanal dieses Namens gibt es jetzt nicht. Der Vorschlag enthält keine geheimen       
-    Teile: Du gibst sie bei der Freigabe ein.                                                                           
-                                                                                                                        
-    $ sudo qhost proposal approve p-0013 --fingerprint fp-p-0013 --confirm --output json                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Vorschlag p-0013 freigeben und den Kanal deploy-hook (webhook) anlegen?                  
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und legt dann 
+  ▸ ◷ Überwachung         │  den Kanal mit den eingegebenen geheimen Teilen an, so wie qhost notify add ihn anlegt. Die 
+  ▸ ▦ Software            │  geheimen Teile gehen nur über die Standardeingabe an den Befehl, nie in die Befehlszeile,  
+  ▸ ◌ Netzwerk            │  und bleiben nie am Vorschlag. Er lehnt ab und wendet nichts an, wenn der Vorschlag nicht   
+  ▾ ▤ Deployment          │  der gezeigte ist.                                                                          
+        Stacks            │    Der Kanal würde angelegt, einen Kanal dieses Namens gibt es jetzt nicht. Der Vorschlag   
+        Änderungen        │    enthält keine geheimen Teile: Du gibst sie bei der Freigabe ein.                         
+        Läufe             │                                                                                             
+        Container         │    $ sudo qhost proposal approve p-0013 --fingerprint fp-p-0013 --confirm --output json     
+       [Vorschläge]       │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

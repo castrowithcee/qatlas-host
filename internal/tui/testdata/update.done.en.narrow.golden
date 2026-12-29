@@ -1,26 +1,26 @@
-◆ Qatlas Host  v1.2.3            ⠋ Run web-shop 19:00:30
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
-                                         actions • help 
-      STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
-      ───────────────────────────────────────────────── 
-> [ ] demo-stack   1.4.2    1.5.0      runn…  1 warning 
-  ╔═ Update finished ════════════════════════════ × ═╗  
-  ║ Update of 2 stacks finished: 2 ok, 0 failed      ║  
-  ║                                                  ║  
+◆ Qatlas Host  v1.2.3   Stacks   ⠋ Run web-shop 19:00:30
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │      STACK        CURRENT  AVAILABLE  STATE  FIND
+  ▣  │      ─────────────────────────────────────────── 
+  ◈  │> [ ] demo-stack   1.4.2    1.5.0      runn…  1 … 
+  ◷  │  [ ] mail-relay   3.1      up to da…  pend…  no… 
+  ▦  │  [ ] old-tool     -        unchecked  remo…  no… 
+  ╔═ Update finished ════════════════════════════ × ═╗… 
+ [║ Update of 2 stacks finished: 2 ok, 0 failed      ║… 
+  ║                                                  ║… 
   ║ Show log opens the run log in Runs.              ║  
-  ║ demo-stack: ok                                   ║… 
+  ║ demo-stack: ok                                   ║  
   ║ mail-relay: ok                                   ║  
   ║                                                  ║  
   ║                          > close <  [ show log ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

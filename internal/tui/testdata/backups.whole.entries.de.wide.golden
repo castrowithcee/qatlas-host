@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:00
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-   Ziele   Regelmäßiges Backup  (Host wiederherstellen)                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Angehaktes wiederherstellen • auslassen • markieren • Menü • Neu laden • Beenden • Zurück             Aktionen • Hilfe 
-  Schritt 5 von 18: Paketquellen und Pakete                                                                             
-  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen Quellen.                       
-                                                                                                                        
-  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                                                   
-                                                                                                                        
-          EINTRAG                   GUT ZU WISSEN                                                                       
-          ───────────────────────────────────────────────────────────────────────────────────────────────────────       
-  ▾ Paketquellen                                                                                                        
->     [x] demo.list                 repo.example.org                                                                    
-  ▾ Pakete                                                                                                              
-      [x] htop                                                                                                          
-  ▾ Schon hier, bleibt unverändert                                                                                      
-      [ ] restic                    dieser Server hat es schon                                                          
-  ▾ Wird nicht übernommen                                                                                               
-      [ ] linux-image-demo          Kernel, Treiber, Bootloader und Pakete des Anbieters gehören zu diesem Server       
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  repo.example.org                                                                                                      
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Angehaktes wiederherstellen • auslassen • markieren • Menü • Zurück        Aktionen • Hilfe 
+  ▸ ◎ Host                │  Schritt 5 von 18: Paketquellen und Pakete                                                  
+  ▸ ▣ Sicherheit          │  Installiert die Pakete, die du auf dem alten Server gewählt hattest, mit ihren eigenen     
+  ▾ ◈ Backups             │  Quellen.                                                                                   
+        Ziele             │                                                                                             
+        Regelmäßiges Bac… │  Vergleiche erneut (Schritt 3), um mögliche Konflikte hier zu sehen.                        
+       [Host wiederhers…] │                                                                                             
+  ▸ ◷ Überwachung         │          EINTRAG                   GUT ZU WISSEN                                            
+  ▸ ▦ Software            │          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ◌ Netzwerk            │  ▾ Paketquellen                                                                             
+  ▸ ▤ Deployment          │>     [x] demo.list                 repo.example.org                                         
+  ▸ ⚙ Einstellungen       │  ▾ Pakete                                                                                   
+                          │      [x] htop                                                                               
+                          │  ▾ Schon hier, bleibt unverändert                                                           
+                          │      [ ] restic                    dieser Server hat es schon                               
+                          │  ▾ Wird nicht übernommen                                                                    
+                          │      [ ] linux-image-demo          Kernel, Treiber, Bootloader und Pakete des Anbieters ge… 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │  repo.example.org                                                                           

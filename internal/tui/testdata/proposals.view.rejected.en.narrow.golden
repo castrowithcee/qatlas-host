@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview Host Security Backups Monitoring Software Network[Deployment]Settings
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +4› 
-────────────────────────────────────────────────────────────────────────────────
- menu • reload • quit • back                                     actions • help 
-  stack folder                                                           p-0002 
-                                                                                
-  from       ben (1002)                                                         
-  submitted  10-28 08:00                                                        
-  expires    11-11 08:00                                                        
-  state      rejected                                                           
-    reason: the folder holds another project                                    
-                                                                                
-  Proposed                                                                      
-    path: /srv/repo-example                                                     
-    address: none proposed                                                      
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Proposals               ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ menu • reload • quit • back                               actions • help 
+  ◎  │  stack folder                                                     p-0002 
+  ▣  │                                                                          
+  ◈  │  from       ben (1002)                                                   
+  ◷  │  submitted  10-28 08:00                                                  
+  ▦  │  expires    11-11 08:00                                                  
+  ◌  │  state      rejected                                                     
+ [▤] │    reason: the folder holds another project                              
+  ⚙  │                                                                          
+     │  Proposed                                                                
+     │    path: /srv/repo-example                                               
+     │    address: none proposed                                                
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

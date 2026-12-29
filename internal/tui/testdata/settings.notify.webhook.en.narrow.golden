@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  ‹+6 Maintenance window(Notifications)Webhooks +2›     
-────────────────────────────────────────────────────────
- discard                                 actions • help 
-  Settings of the channel                               
-                                                        
-              ╭───────────────────────────────────────╮ 
-  Webhook URL │ (entered, hidden)                     │ 
-              ╰───────────────────────────────────────╯ 
-              ╔═══════════════════════════════════════╗ 
-> Signing key ║ ••••••••••••••••••••••••_             ║ 
-              ╚═══════════════════════════════════════╝ 
-              hidden, signs every message               
-              ╭───────────────────────────────────────╮ 
-  Send logs   │ off                                 ▾ │ 
-              ╰───────────────────────────────────────╯ 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● not saved yet                    [ discard ]  [ save ]
+◆ Qatlas Host  v1.2.3   Notifications     ⠋ Run web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ discard                           actions • help 
+  ◎  │  Settings of the channel                         
+  ▣  │                                                  
+  ◈  │              ╭─────────────────────────────────╮ 
+  ◷  │  Webhook URL │ (entered, hidden)               │ 
+  ▦  │              ╰─────────────────────────────────╯ 
+  ◌  │              ╔═════════════════════════════════╗ 
+ [▤] │> Signing key ║ ••••••••••••••••••••••••_       ║ 
+  ⚙  │              ╚═════════════════════════════════╝ 
+     │              hidden, signs every message         
+     │              ╭─────────────────────────────────╮ 
+     │  Send logs   │ off                           ▾ │ 
+     │              ╰─────────────────────────────────╯ 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │● not saved yet              [ discard ]  [ save ]

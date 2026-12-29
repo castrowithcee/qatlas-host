@@ -37,7 +37,7 @@ func demoAnomalies(t *testing.T) *fakeAnomalies {
 
 func anomaliesModel(t *testing.T, lang i18n.Lang, euid int, h *fakeAnomalies) (*Model, *fakeRoot) {
 	t.Helper()
-	m := newTestModel(t, lang, demoBackend(), wideWidth, 40)
+	m := newTestModel(t, lang, demoBackend(), pageWidth, 40)
 	m.euid = func() int { return euid }
 	f := &fakeRoot{report: `{"address":"198.51.100.7","changed":true}`, root: euid == 0}
 	m.root = f.hook()
@@ -86,7 +86,7 @@ func TestAnomaliesPageSaysWhenTheServiceIsNotReachable(t *testing.T) {
 func TestAnomaliesMarkKnownAsksWithTheExactCommandThenReads(t *testing.T) {
 	h := demoAnomalies(t)
 	m, f := anomaliesModel(t, i18n.English, 1000, h)
-	send(m, "down", "down") // the first down enters the list; the first row is the failed logins, the second the new origin
+	send(m, "tab", "down") // tab enters the list; the first row is the failed logins, the second the new origin
 	send(m, "M")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "$ sudo qhost host security known 198.51.100.7 --output json") || len(f.reqs) != 0 {
 		t.Fatalf("no question with the exact command:\n%s", m.render())
@@ -103,7 +103,7 @@ func TestAnomaliesMarkKnownAsksWithTheExactCommandThenReads(t *testing.T) {
 
 func TestAnomaliesMarkKnownIsNotOfferedForKnownOrAddresslessRows(t *testing.T) {
 	m, f := anomaliesModel(t, i18n.English, 1000, demoAnomalies(t))
-	send(m, "down", "down", "down", "M") // the open port has no origin
+	send(m, "tab", "down", "down", "M") // the open port has no origin
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("a question for a row without an origin:\n%s", m.render())
 	}
@@ -120,7 +120,7 @@ func TestGoldenSecurityAnomalies(t *testing.T) {
 				m := newTestModel(t, lang, demoBackend(), dim[0], dim[1])
 				m.euid = func() int { return 1000 }
 				m.hostProps = demoAnomalies(t)
-				send(m, "tab:security/anomalies", "down")
+				send(m, "tab:security/anomalies", "tab")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "security.anomalies."+name+"."+size+".golden", screen+"\n")

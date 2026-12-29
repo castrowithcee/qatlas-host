@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// settingsPage is one page of the Settings area, shown under its sub-tab.
+// settingsPage is one page of the Settings area, shown under its entry of the sidebar.
 type settingsPage string
 
 const (
@@ -26,7 +26,7 @@ type settingsEntry struct {
 	title kittui.TextID
 }
 
-// settingsPages are the pages in the order of their sub-tabs under Deployment and Settings, with the text of their
+// settingsPages are the pages in the order of the sidebar under Deployment and Settings, with the text of their
 // title.
 var settingsPages = []settingsEntry{
 	{pageGeneral, textPageGeneral},

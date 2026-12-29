@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Einstellungen             
-  (Ziele)  Regelmäßiges Backup   Host wiederherstellen                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Ziel hinzufügen • prüfen • Stände • Schlüssel zeigen • entfernen • Menü • Neu laden • Zurück          Aktionen • Hilfe 
-                                                                                                                        
-  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON                                       
-  ───────────────────────────────────────────────────────────────────────────────                                       
-> disk     Ordner  restic    /mnt/backup/restic           keine      -                                                  
-  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort   -                                                  
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Ziel hinzufügen • prüfen • Stände • Schlüssel zeigen • Zurück              Aktionen • Hilfe 
+  ▸ ◎ Host                │                                                                                             
+  ▸ ▣ Sicherheit          │  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON            
+  ▾ ◈ Backups             │  ───────────────────────────────────────────────────────────────────────────────            
+       [Ziele]            │> disk     Ordner  restic    /mnt/backup/restic           keine      -                       
+        Regelmäßiges Bac… │  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort   -                       
+        Host wiederherst… │                                                                                             
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Netzwerk            │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

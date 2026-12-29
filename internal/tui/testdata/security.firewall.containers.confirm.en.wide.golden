@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
->  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
-   ▸Rules and ports   Blocked addresses                                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Firewall: ufw                                                                                                       │ 
-│ Who leads it: Qatlas Host can lead it                                                                               │ 
-│ Rules: read                                                                                                         │ 
-│ Docker uses: iptables     ╔═ Change the host ════════════════════════════════════════ × ═╗                          │ 
-│ Firewall for containers: o║ ⚠ Let ufw decide for the ports of containers too? Every port ║                          │ 
-╰───────────────────────────║   that Docker publishes now is opened in ufw with the reason ║──────────────────────────╯ 
-  Docker publishes the ports║   "published by Docker", and Qatlas Host writes rules for    ║em. Press E to change that: 
-  every port that containers║   the chain DOCKER-USER into the files of ufw and reloads    ║er", so nothing stops       
-  working, and rules for the║   ufw. Ports that containers publish later stay closed until ║ a port that ufw allows. A  
-  port that a container publ║   you open them.                                             ║ck with undo.               
-╭─ Ports that can be reached║                                                              ║────────────────────── 2 ─╮ 
-│ 22/tcp    0.0.0.0         ║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
-│ 8080/tcp  0.0.0.0         ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║                          │ 
-╰───────────────────────────║   Docker'                                                    ║──────────────────────────╯ 
-                            ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
-                            ║   < <content>                                                ║                            
-                            ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║                            
-                            ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║                            
-                            ║ $ ufw reload                                                 ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │╭─ Firewall ───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▣ Security            ││ Firewall: ufw                                                                            │ 
+        Assessment        ││ Who leads it: Qatlas Host can lead it                                                    │ 
+        SSH               ││ Rules: read                                                                              │ 
+        Firewall          ││ Docker uses: iptables                                                                    │ 
+>        [Rules and por…] ││ Firewall for containers: off: Docker lets container ports through past ufw               │ 
+          Blocked addres… │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+        Unusual activity  │ ╔═ Change the host ════════════════════════════════════════ × ═╗ so ufw does not protect    
+        First setup       │ ║ ⚠ Let ufw decide for the ports of containers too? Every port ║h now is opened in ufw with 
+  ▸ ◈ Backups             │ ║   that Docker publishes now is opened in ufw with the reason ║ rules for the chain        
+  ▸ ◷ Monitoring          │ ║   "published by Docker", and Qatlas Host writes rules for    ║t that ufw allows. A port   
+  ▸ ▦ Software            │ ║   the chain DOCKER-USER into the files of ufw and reloads    ║. You can take this back    
+  ▸ ◌ Network             │ ║   ufw. Ports that containers publish later stay closed until ║                            
+  ▸ ▤ Deployment          │╭║   you open them.                                             ║────────────────────── 2 ─╮ 
+  ▸ ⚙ Settings            ││║                                                              ║                          │ 
+                          ││║ Runs with sudo, goes into the journal and can be undone.     ║                          │ 
+                          │╰║ $ ufw allow '<port>/<protocol>' comment 'published by        ║──────────────────────────╯ 
+                          │ ║   Docker'                                                    ║                            
+                          │ ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
+                          │ ║   < <content>                                                ║                            
+                          │ ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║                            
+                          │ ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║                            
+                          │ ║ $ ufw reload                                                 ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

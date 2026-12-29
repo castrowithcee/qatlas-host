@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                     Aktionen • Hilfe 
-  Tag-Filter                                                                    
-                                                                                
-           ╭──────────────────────────────────────────────────────────────────╮ 
-  Variable │ APP_VERSION                                                    ▾ │ 
-           ╰──────────────────────────────────────────────────────────────────╯ 
-           ╔══════════════════════════════════════════════════════════════════╗ 
-> Muster   ║ ^1_                                                              ║ 
-           ╚══════════════════════════════════════════════════════════════════╝ 
-           ein regulärer Ausdruck, z. B. ^[0-9.]+$                              
-           ╭──────────────────────────────────────────────────────────────────╮ 
-  Vorlage  │ wählen, um das Muster zu füllen                                ▾ │ 
-           ╰──────────────────────────────────────────────────────────────────╯ 
-                                                                                
-                                                                                
-                                                  [ Verwerfen ]  [ übernehmen ] 
-                                                                                
-  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere              
-  Qatlas Host würde wählen: 1.5.0                                               
+◆ Qatlas Host  v1.2.3   Update-Regeln                       ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ verwerfen                                               Aktionen • Hilfe 
+  ◎  │  Tag-Filter                                                              
+  ▣  │                                                                          
+  ◈  │           ╭────────────────────────────────────────────────────────────╮ 
+  ◷  │  Variable │ APP_VERSION                                              ▾ │ 
+  ▦  │           ╰────────────────────────────────────────────────────────────╯ 
+  ◌  │           ╔════════════════════════════════════════════════════════════╗ 
+ [▤] │> Muster   ║ ^1_                                                        ║ 
+  ⚙  │           ╚════════════════════════════════════════════════════════════╝ 
+     │           ein regulärer Ausdruck, z. B. ^[0-9.]+$                        
+     │           ╭────────────────────────────────────────────────────────────╮ 
+     │  Vorlage  │ wählen, um das Muster zu füllen                          ▾ │ 
+     │           ╰────────────────────────────────────────────────────────────╯ 
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                            [ Verwerfen ]  [ übernehmen ] 
+     │                                                                          
+     │  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere        
+  »  │  Qatlas Host würde wählen: 1.5.0                                         

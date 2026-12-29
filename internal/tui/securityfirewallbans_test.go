@@ -58,28 +58,28 @@ func bansModel(t *testing.T, lang i18n.Lang, h *fakeBanLister) (*Model, *fakeRoo
 func TestFirewallTabKeepsItsContentAsTheFirstSectionAndHasBansAsTheSecond(t *testing.T) {
 	m, _ := bansModel(t, i18n.English, demoBans(t))
 	screen := flat(m.render())
-	for _, w := range []string{"Rules and ports", "Blocked addresses"} {
+	for _, w := range []string{"Rules and p", "Blocked addres"} {
 		if !strings.Contains(screen, w) {
-			t.Errorf("the section line lacks %q:\n%s", w, screen)
+			t.Errorf("the sidebar lacks %q:\n%s", w, screen)
 		}
 	}
 	if m.bansShown() {
 		t.Fatal("the tab opened on the bans, not on its former content")
 	}
-	send(m, "tab", "right")
+	send(m, "next")
 	if !m.bansShown() || !strings.Contains(flat(m.render()), "192.0.2.7") {
 		t.Fatalf("the second section does not list the bans:\n%s", m.render())
 	}
-	send(m, "left")
+	send(m, "prev")
 	if m.bansShown() {
-		t.Fatal("left does not return to the first section")
+		t.Fatal("the entry above does not return to the first section")
 	}
 }
 
 func TestBansListNamesToolJailAddressAndTimes(t *testing.T) {
 	h := demoBans(t)
 	m, f := bansModel(t, i18n.English, h)
-	send(m, "tab", "right")
+	send(m, "next")
 	if h.reads != 1 || len(f.reqs) != 0 || m.modal != nil {
 		t.Fatalf("reads %d, requests %v: the section must read on its own without sudo", h.reads, f.reqs)
 	}
@@ -103,7 +103,7 @@ func TestBansSectionSaysWhatIsWrongWithATool(t *testing.T) {
 		h.res.Tools[1].State, h.res.Bans = tc.state, h.res.Bans[:1]
 		h.res.Skipped, h.res.Truncated = 2, true
 		m, _ := bansModel(t, i18n.English, h)
-		send(m, "tab", "right")
+		send(m, "next")
 		screen := flat(m.render())
 		for _, w := range []string{tc.want, "2 jails, lines or decisions could not be read", "The list is not complete."} {
 			if !strings.Contains(screen, w) {
@@ -117,7 +117,7 @@ func TestBansSectionSaysWhatIsWrongWithATool(t *testing.T) {
 	h := demoBans(t)
 	h.res = control.SoftwareBansResult{Tools: []control.SoftwareBanTool{{Tool: "fail2ban", State: "not-installed"}, {Tool: "crowdsec", State: "not-installed"}}}
 	m, _ := bansModel(t, i18n.German, h)
-	send(m, "tab", "right")
+	send(m, "next")
 	if screen := flat(m.render()); !strings.Contains(screen, "Weder fail2ban noch CrowdSec ist installiert") || !strings.Contains(screen, "Gerade ist keine Adresse gesperrt.") {
 		t.Errorf("no note for a host without a tool:\n%s", screen)
 	}
@@ -127,7 +127,7 @@ func TestBansSectionSaysWhenTheServiceCannotBeAsked(t *testing.T) {
 	h := demoBans(t)
 	h.err = client.ErrNotRunning
 	m, _ := bansModel(t, i18n.English, h)
-	send(m, "tab", "right")
+	send(m, "next")
 	if screen := flat(m.render()); !strings.Contains(screen, "The host service is not running") {
 		t.Fatalf("no message:\n%s", screen)
 	}
@@ -141,7 +141,7 @@ func TestBansSectionSaysWhenTheServiceCannotBeAsked(t *testing.T) {
 func TestBansLiftAsksWithTheExactCommandForFail2banThenReads(t *testing.T) {
 	h := demoBans(t)
 	m, f := bansModel(t, i18n.English, h)
-	send(m, "tab", "right", "down") // the first row of the list: fail2ban, sshd
+	send(m, "next", "tab") // the first row of the list: fail2ban, sshd
 	send(m, "u")
 	if m.modal == nil || len(f.reqs) != 0 {
 		t.Fatalf("no question before sudo:\n%s", m.render())
@@ -164,7 +164,7 @@ func TestBansLiftAsksWithTheExactCommandForFail2banThenReads(t *testing.T) {
 
 func TestBansLiftOfACrowdSecAddressGivesOnlyTheAddress(t *testing.T) {
 	m, f := bansModel(t, i18n.German, demoBans(t))
-	send(m, "tab", "right", "down", "down", "down") // fail2ban sshd, recidive, then crowdsec
+	send(m, "next", "tab", "down", "down") // fail2ban sshd, recidive, then crowdsec
 	send(m, "u")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "Jede CrowdSec-Sperre von 198.51.100.9 aufheben?") {
 		t.Fatalf("no question for CrowdSec:\n%s", m.render())
@@ -178,7 +178,7 @@ func TestBansLiftOfACrowdSecAddressGivesOnlyTheAddress(t *testing.T) {
 
 func TestBansLiftIsNotOfferedForARangeAndSaysWhy(t *testing.T) {
 	m, f := bansModel(t, i18n.English, demoBans(t))
-	send(m, "tab", "right", "down", "down", "down", "down") // the range of CrowdSec
+	send(m, "next", "tab", "down", "down", "down") // the range of CrowdSec
 	send(m, "u")
 	screen := flat(m.render())
 	if m.modal != nil || len(f.reqs) != 0 {
@@ -193,7 +193,7 @@ func TestBansTextsOfTheToolsAreShownEscapedAndNeverBecomeACommandLine(t *testing
 	h := demoBans(t)
 	h.res.Bans = []control.SoftwareBan{{Tool: "fail2ban", Jail: "sshd\x1b[31m; rm -rf /", Address: "192.0.2.7"}}
 	m, f := bansModel(t, i18n.English, h)
-	send(m, "tab", "right", "down")
+	send(m, "next", "tab")
 	if strings.Contains(m.render(), "\x1b[31m;") {
 		t.Errorf("an escape sequence of the jail reached the screen")
 	}
@@ -234,7 +234,7 @@ func TestGoldenSecurityFirewallBans(t *testing.T) {
 				m := newTestModel(t, lang, demoBackend(), dim[0], dim[1])
 				m.euid = func() int { return 1000 }
 				m.hostProps = demoBans(t)
-				send(m, "tab:security/firewall", "tab", "right", "down")
+				send(m, "tab:security/firewall", "next", "tab")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "security.firewall.bans."+name+"."+size+".golden", screen+"\n")

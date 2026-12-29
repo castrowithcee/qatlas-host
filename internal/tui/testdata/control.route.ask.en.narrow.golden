@@ -1,17 +1,17 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+5 Software Network Deployment[Control]Settings      
-────────────────────────────────────────────────────────
-                                         actions • help 
-  HOST                 STATE                   KEY SWAP 
-  ───────────────────────────────────────────────────── 
-> web.example.org      reachable               -        
-  db.example.org:2222  unreachable: qrelay d…  -        
-  new.example.org      not checked yet         -        
-  laptop (alice)       reachable               -        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Control      ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │                                   actions • help 
+  ◎  │  HOST                 STATE             KEY SWAP 
+  ▣  │  ─────────────────────────────────────────────── 
+  ◈  │> web.example.org      reachable         -        
+  ◷  │  db.example.org:2222  unreachable: qr…  -        
+  ▦  │  new.example.org      not checked yet   -        
+  ◌  │  laptop (alice)       reachable         -        
+  ▤  │                                                  
+ [⌖] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
   ╔═ Way to the host ════════════════════════════ × ═╗  
   ║ ⚠ Take the way over qrelay away from the host    ║  
   ║   web.example.org?                               ║  
@@ -27,18 +27,18 @@
   ║                                                  ║  
   ║                   > cancel <  [ yes, with sudo ] ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-  This host asks every host in the list over SSH every 5
-  minutes only fixed read questions and changes nothing 
-  on its own.                                           
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │  This host asks every host in the list over SSH  
+     │  every 5 minutes only fixed read questions and   
+  »  │  changes nothing on its own.                     

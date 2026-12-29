@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                                               
-      ───────────────────────────────────────────────────────────────────                                               
-  ▾ ■ Users (3)                                                                                                         
-      ada        1000   yes                       yes     unknown                                                       
-      ben        1001   yes, without Qatlas Host  no      unknown                                                       
->     cleo       1002   no                        no      unknown  media                                                
-  ▾ ■ System accounts (3)                                                                                               
-      root       0      no                        no      unknown                                                       
-      daemon     1      no  ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-      nobody     65534  no  ║ ⚠ Lock cleo and end its running processes first, which       ║                            
-                            ║   cannot be undone. Delete the user cleo. The home and its   ║                            
-                            ║   files stay.                                                ║                            
-                            ║                                                              ║                            
-                            ║ Runs with sudo. This cannot be undone.                       ║                            
-                            ║ Processes to end (1), first by logout, then with SIGTERM:    ║                            
-                            ║ 4711 sleep 600                                               ║                            
-                            ║ $ usermod -L -e 1 cleo                                       ║                            
-                            ║ $ [builtin] end-processes cleo                               ║                            
-                            ║ $ userdel cleo                                               ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-╭─ cleo ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Home: /home/cleo                                                                                                     │
-│ Primary group: cleo                                                                                                  │
-│ Further groups: media                                                                                                │
-│ Access: no administrator                                                                                             │
-│ Login: unknown                                                                                                       │
-│ Login state and SSH keys are shown to root only.                                                                     │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │      NAME       UID    ADMIN                     DOCKER  LOGIN    GROUPS                    
+       [Users]            │      ───────────────────────────────────────────────────────────────────                    
+        Groups            │  ▾ ■ Users (3)                                                                              
+        Folders           │      ada        1000   yes                       yes     unknown                            
+        Proposals         │      ben        1001   yes, without Qatlas Host  no      unknown                            
+        Changes           │>     cleo       1002   no                        no      unknown  media                     
+        Log               │  ▾ ■ System accounts (3)                                                                    
+        Updates           │      root       0      no                        no      unknown                            
+        Control stations  │      daemon     1      no                        no      unknown                            
+        Services          │      nobody     65534  no                        no      unknown                            
+  ▸ ▣ Security            │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◈ Backups             │ ║ ⚠ Lock cleo and end its running processes first, which       ║                            
+  ▸ ◷ Monitoring          │ ║   cannot be undone. Delete the user cleo. The home and its   ║                            
+  ▸ ▦ Software            │ ║   files stay.                                                ║                            
+  ▸ ◌ Network             │ ║                                                              ║                            
+  ▸ ▤ Deployment          │ ║ Runs with sudo. This cannot be undone.                       ║                            
+  ▸ ⚙ Settings            │ ║ Processes to end (1), first by logout, then with SIGTERM:    ║                            
+                          │ ║ 4711 sleep 600                                               ║                            
+                          │ ║ $ usermod -L -e 1 cleo                                       ║                            
+                          │ ║ $ [builtin] end-processes cleo                               ║                            
+                          │ ║ $ userdel cleo                                               ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │╭─ cleo ────────────────────────────────────────────────────────────────────────────────────╮
+                          ││ Home: /home/cleo                                                                          │
+                          ││ Primary group: cleo                                                                       │
+                          ││ Further groups: media                                                                     │
+                          ││ Access: no administrator                                                                  │
+                          ││ Login: unknown                                                                            │
+                          ││ Login state and SSH keys are shown to root only.                                          │
+  « Collapse              │╰───────────────────────────────────────────────────────────────────────────────────────────╯

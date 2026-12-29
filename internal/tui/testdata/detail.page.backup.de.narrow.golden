@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +5›               
->  Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
-────────────────────────────────────────────────────────────────────────────────
- vorherige Seite • nächste Seite • Update-Regeln • Zurück      Aktionen • Hilfe 
-  Backup eines Stacks                                                           
-                                                                                
-  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
-  bleiben unverändert.                                                          
-                                                                                
-                            ╭─────────────────────────────────────────────────╮▐
-   Backups für diesen Stack │ an                                            ▾ │▐
-                            ╰─────────────────────────────────────────────────╯▐
-                            ╭─────────────────────────────────────────────────╮▐
-   Datenordner              │ data/db                                         │▐
-                            ╰─────────────────────────────────────────────────╯▕
-                            ╭─────────────────────────────────────────────────╮▕
-   Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data  │▕
-                            ╰─────────────────────────────────────────────────╯▕
-                                                                               ▕
-                                                                               ▕
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Stacks › Backup        ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Update-Regeln • Backup • Compose • Prüfung • Zurück     Aktionen • Hilfe 
+  ◎  │  Backup eines Stacks                                                     
+  ▣  │                                                                          
+  ◈  │  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien
+  ◷  │  bleiben unverändert.                                                    
+  ▦  │                                                                          
+  ◌  │                            ╭───────────────────────────────────────────╮▐
+>[▤] │   Backups für diesen Stack │ an                                      ▾ │▐
+  ⚙  │                            ╰───────────────────────────────────────────╯▐
+     │                            ╭───────────────────────────────────────────╮▐
+     │   Datenordner              │ data/db                                   │▐
+     │                            ╰───────────────────────────────────────────╯▐
+     │                            ╭───────────────────────────────────────────╮▐
+     │   Volumes                  │  [x] app-data  [x] old-volume (!)         │▐
+     │                            │  [ ] db-data                              │▕
+     │                            ╰───────────────────────────────────────────╯▕
+     │                            ╭───────────────────────────────────────────╮▕
+     │   Befehl                   │ pg_dump, --clean                          │▕
+     │                            ╰───────────────────────────────────────────╯▕
+     │                                                                         ▕
+     │                                                                          
+  »  │                                                                          

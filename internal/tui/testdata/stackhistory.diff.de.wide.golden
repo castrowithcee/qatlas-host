@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Suchen • Zeilen umbrechen • Zeilennummern • Menü • Neu laden • Beenden • Zurück                       Aktionen • Hilfe 
-  222222222222 Update the app image                                                                                     
-  diff --git a/demo-stack/compose.yaml b/demo-stack/compose.yaml                                                        
-  index 1111111..2222222 100644                                                                                         
-  --- a/demo-stack/compose.yaml                                                                                         
-  +++ b/demo-stack/compose.yaml                                                                                         
-  @@ -1 +1 @@                                                                                                           
-  -image: example.invalid/app:1.4.2                                                                                     
-  +image: example.invalid/app:1.5.0                                                                                     
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-[ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeilennummern aus ]                                             Zeilen 1-7 von 7
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Suchen • Zeilen umbrechen • Zeilennummern • Menü • Neu laden • Zurück      Aktionen • Hilfe 
+  ▸ ◎ Host                │  222222222222 Update the app image                                                          
+  ▸ ▣ Sicherheit          │  diff --git a/demo-stack/compose.yaml b/demo-stack/compose.yaml                             
+  ▸ ◈ Backups             │  index 1111111..2222222 100644                                                              
+  ▸ ◷ Überwachung         │  --- a/demo-stack/compose.yaml                                                              
+  ▸ ▦ Software            │  +++ b/demo-stack/compose.yaml                                                              
+  ▸ ◌ Netzwerk            │  @@ -1 +1 @@                                                                                
+  ▾ ▤ Deployment          │  -image: example.invalid/app:1.4.2                                                          
+       [Stacks]           │  +image: example.invalid/app:1.5.0                                                          
+        Änderungen        │                                                                                             
+        Läufe             │                                                                                             
+        Container         │                                                                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │[ Suchen ]  [ Zeilen umbrechen aus ]  [ Zeilennummern aus ]                  Zeilen 1-7 von 7

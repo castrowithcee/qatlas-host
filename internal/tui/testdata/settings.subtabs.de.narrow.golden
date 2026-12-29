@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk Deployment[Einstellungen]       
-> Allgemein(Zeitplan)Host-Kanäle Speicher Bereiche +1›  
-────────────────────────────────────────────────────────
- vorherige Seite • Zurück              Aktionen • Hilfe 
-    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzo…
-      Backup: 01:00, so, noch nicht eingerichtet        
-      Deployment: 03:00, so, Dauer: 2h                  
-      Updates des Hosts: 05:00, so, noch nicht eingeric…
-                                                        
-            ╭─────────────────────────────────────────╮▐
-   Anker    │ 01:00                                   │▐
-            ╰─────────────────────────────────────────╯▐
-            ╭─────────────────────────────────────────╮▐
-   Abstand  │ 2h                                      │▐
-            ╰─────────────────────────────────────────╯▐
-            ╭─────────────────────────────────────────╮▐
-   Tage     │ sun                                     │▕
-            ╰─────────────────────────────────────────╯▕
-                                                       ▕
-                                                       ▕
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Zeitplan    ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ ändern • Zone • Menü            Aktionen • Hilfe 
+  ◎  │    Zeitplan des Hosts: Anker 01:00, Abstand 2h, …
+  ▣  │      Backup: 01:00, so, noch nicht eingerichtet  
+  ◈  │      Deployment: 03:00, so, Dauer: 2h            
+  ◷  │      Updates des Hosts: 05:00, so, noch nicht ei…
+  ▦  │                                                  
+  ◌  │            ╭───────────────────────────────────╮▐
+  ▤  │   Anker    │ 01:00                             │▐
+>[⚙] │            ╰───────────────────────────────────╯▐
+     │            ╭───────────────────────────────────╮▐
+     │   Abstand  │ 2h                                │▐
+     │            ╰───────────────────────────────────╯▐
+     │            ╭───────────────────────────────────╮▐
+     │   Tage     │ sun                               │▐
+     │            ╰───────────────────────────────────╯▐
+     │            ╭───────────────────────────────────╮▐
+     │   Dauer    │ 2h                                │▕
+     │            ╰───────────────────────────────────╯▕
+     │                                                 ▕
+     │                                                  
+     │                                                  
+  »  │                                                  

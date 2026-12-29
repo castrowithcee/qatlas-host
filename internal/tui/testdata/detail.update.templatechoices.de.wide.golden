@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Auswählen • verwerfen • Zurück                                                                        Aktionen • Hilfe 
-  Tag-Filter                                                                                                            
-                                                                                                                        
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Variable │ APP_VERSION                                                                                            ▾ │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-           ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Muster   │ leer                                                                                                     │ 
-           ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-           ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Vorlage  ║ wählen, um das Muster zu füllen                                                                        ▾ ║ 
-           ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-           ╔═══════════════════════════════════╗n kannst                                                                
-           ║ > wählen, um das Muster zu füllen ║                                                                        
-           ║   SemVer (1.2.3)                  ║                                                                        
-           ║   CalVer (2025.11.2)              ║                                                                        
-           ║   Mit Präfix (v1.2.3)             ║                                                                        
-           ║   Mit Endung (1.2.3-alpine)       ║                                                                        
-           ╚═══════════════════════════════════╝                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                          [ Verwerfen ]  [ übernehmen ] 
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Auswählen • verwerfen • Zurück                                             Aktionen • Hilfe 
+  ▸ ◎ Host                │  Tag-Filter                                                                                 
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Variable │ APP_VERSION                                                                 ▾ │ 
+  ▸ ▦ Software            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │           ╭───────────────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │  Muster   │ leer                                                                          │ 
+        Stacks            │           ╰───────────────────────────────────────────────────────────────────────────────╯ 
+          Übersicht       │           ╔═══════════════════════════════════════════════════════════════════════════════╗ 
+         [Update-Regeln]  │> Vorlage  ║ wählen, um das Muster zu füllen                                             ▾ ║ 
+          Backup          │           ╚═══════════════════════════════════════════════════════════════════════════════╝ 
+          Compose         │           ╔═══════════════════════════════════╗n kannst                                     
+          Prüfung         │           ║ > wählen, um das Muster zu füllen ║                                             
+        Änderungen        │           ║   SemVer (1.2.3)                  ║                                             
+        Läufe             │           ║   CalVer (2025.11.2)              ║                                             
+        Container         │           ║   Mit Präfix (v1.2.3)             ║                                             
+        Vorschläge        │           ║   Mit Endung (1.2.3-alpine)       ║                                             
+        Zugangsdaten      │           ╚═══════════════════════════════════╝                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                               [ Verwerfen ]  [ übernehmen ] 

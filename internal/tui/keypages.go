@@ -204,7 +204,7 @@ func newKeymaps(charset kittui.CharsetMode) (*kittui.Keymap, error) {
 	return kittui.NewKeymap(keyTable(), charset)
 }
 
-// page is the page of the key table the screen belongs to: the area of the tab line and its sub-tab, or the
+// page is the page of the key table the screen belongs to: the area of the sidebar and its page, or the
 // stack detail alone.
 func (m *Model) page() string {
 	if m.area == areaDetail {

@@ -54,7 +54,7 @@ func TestQuitAsksForAnUnsavedForm(t *testing.T) {
 		t.Fatal("stay did not keep the form with its changes")
 	}
 	// The focus outside the page form keeps its changes; q quits there, but asks first.
-	m.setZone(kittui.ZoneTabs)
+	m.setZone(kittui.ZoneSidebar)
 	if m.formFocused() {
 		t.Fatal("the focus is still in the form")
 	}

@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes(Runs)Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- save log • search • follow • period • wrap lines • timestamps • menu • reload • quit • back             actions • help 
-  demo-stack                                                                        succeeded  20261030T140200Z-0000000c
-  step backup                                                                                                          ▕
-  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                                                      ▕
-  step deploy                                                                                                          ▐
-  info pull example/app:1.4.2                                                                                          ▐
-  info up -d finished                                                                                                  ▐
-  step verify                                                                                                          ▐
-  info all services healthy                                                                                            ▐
-[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]  [ timestamps off ]                        lines 3-9 of 9
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│ save log • search • follow • period • wrap lines • timestamps • back         actions • help 
+  ▸ ◎ Host               ▐│  demo-stack                                             succeeded  20261030T140200Z-0000000c
+  ▸ ▣ Security           ▐│  step check                                                                                 
+  ▸ ◈ Backups            ▐│  info compose file is valid                                                                 
+  ▸ ◷ Monitoring         ▐│  step backup                                                                                
+  ▸ ▦ Software           ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                            
+  ▸ ◌ Network            ▕│  step deploy                                                                                
+  ▾ ▤ Deployment         ▕│  info pull example/app:1.4.2                                                                
+        Stacks           ▕│  info up -d finished                                                                        
+        Changes          ▕│  step verify                                                                                
+       [Runs]            ▕│  info all services healthy                                                                  
+  « Collapse              │[ following ]  [ search ]  [ period: all ]  [ wrap lines off ]                 lines 1-9 of 9

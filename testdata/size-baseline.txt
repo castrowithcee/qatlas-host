@@ -253,11 +253,10 @@ cx internal/tui/enginesections.go:Model.fillSections 18
 cx internal/tui/enginesections.go:Model.stackUpdate 19
 cx internal/tui/hostask.go:Model.hostFailed 19
 cx internal/tui/model.go:Model.dispatch 45
-cx internal/tui/model.go:Model.footer 27
 cx internal/tui/model.go:Model.input 20
-cx internal/tui/model.go:Model.key 96
+cx internal/tui/model.go:Model.key 86
 cx internal/tui/model_test.go:TestRowsShowTheMostPressingState 17
-cx internal/tui/mouse.go:Model.mouse 26
+cx internal/tui/mouse.go:Model.mouse 24
 cx internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 19
 cx internal/tui/settings.go:Model.applySetting 63
 cx internal/tui/settings.go:Model.settingsAction 18
@@ -294,14 +293,14 @@ file internal/service/monitor.go 611
 file internal/service/servicetest/servicetest.go 560
 file internal/service/sourceremote.go 635
 file internal/service/sources.go 710
-file internal/tui/actions.go 733
+file internal/tui/actions.go 716
 file internal/tui/backend.go 542
 file internal/tui/fakebackend_test.go 1190
 file internal/tui/folders.go 738
-file internal/tui/model.go 1234
-file internal/tui/settings.go 793
+file internal/tui/model.go 1122
+file internal/tui/settings.go 780
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
-file internal/tui/systemproposals.go 540
+file internal/tui/systemproposals.go 537
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/text.go permanent: text catalog of the terminal interface, pure data
 len architecture_test.go:TestArchitecture 193
@@ -444,8 +443,7 @@ len internal/tui/fakebackend_test.go:demoBackend 94
 len internal/tui/general.go:Model.relocalize 68
 len internal/tui/keys.go:keyTable 73
 len internal/tui/model.go:Model.dispatch 97
-len internal/tui/model.go:Model.footer 62
-len internal/tui/model.go:Model.key 212
+len internal/tui/model.go:Model.key 194
 len internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 72
 len internal/tui/settings.go:Model.applySetting 195
 len internal/tui/settingsform.go:Model.submitForm 61

@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations  (Services)                        
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  SERVICE             STATE    AT BOOT      DESCRIPTION                                                                 
-  ───────────────────────────────────────────────────────────────────────────────────────────                           
-  demo-batch.service  failed   when needed  Demo nightly batch job                                                      
-  demo-web.service    running  yes          Demo web server                                                             
-  qhost-hook.service  running  yes          managed by Qatlas Host, Webhook receiver of qhost                           
-> ssh.service         running  yes          OpenBSD Secure Shell server                                                 
-  demo-idle.service   stopped  no           Demo idle service                                                           
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Stop ssh.service now?                                      ║                            
-                            ║                                                              ║                            
-                            ║ Stopping SSH can end your own connection if you are          ║                            
-                            ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║                            
-                            ║ starts SSH again at the next connection, so nobody is locked ║                            
-                            ║ out for long. Runs with sudo, goes into the journal and can  ║                            
-                            ║ be undone.                                                   ║                            
-                            ║ $ systemctl stop -- ssh.service                              ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │  SERVICE             STATE    AT BOOT      DESCRIPTION                                      
+        Users             │  ────────────────────────────────────────────────────────────────────────────────────────── 
+        Groups            │  demo-batch.service  failed   when needed  Demo nightly batch job                           
+        Folders           │  demo-web.service    running  yes          Demo web server                                  
+        Proposals         │  qhost-hook.service  running  yes          managed by Qatlas Host, Webhook receiver of qho… 
+        Changes           │> ssh.service         running  yes          OpenBSD Secure Shell server                      
+        Log               │  demo-idle.service   stopped  no           Demo idle service                                
+        Updates           │                                                                                             
+        Control stations  │                                                                                             
+       [Services]         │                                                                                             
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ ⚠ Stop ssh.service now?                                      ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Stopping SSH can end your own connection if you are          ║                            
+  ▸ ▤ Deployment          │ ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║                            
+  ▸ ⚙ Settings            │ ║ starts SSH again at the next connection, so nobody is locked ║                            
+                          │ ║ out for long. Runs with sudo, goes into the journal and can  ║                            
+                          │ ║ be undone.                                                   ║                            
+                          │ ║ $ systemctl stop -- ssh.service                              ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

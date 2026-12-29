@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe Container Vorschläge |(Zugangsdaten)Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- verwerfen                                                                                             Aktionen • Hilfe 
-  Zugangsdaten setzen                                                                                                   
-                                                                                                                        
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Zugangsdaten      │ Registry-Login                                                                                ▾ │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Registry-Host     │ Registry.Example.test:5000                                                                      │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                    ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Registry-Benutzer │ alice                                                                                           │ 
-                    ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                    ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Token             ║ ••••••••••••••••••••••••_                                                                       ║ 
-                    ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                    verborgen: das Registry-Token oder das GitHub-Token                                                 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● noch nicht gespeichert                                                                    [ Verwerfen ]  [ speichern ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ verwerfen                                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  Zugangsdaten setzen                                                                        
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Überwachung         │  Zugangsdaten      │ Registry-Login                                                     ▾ │ 
+  ▸ ▦ Software            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Netzwerk            │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+  ▾ ▤ Deployment          │  Registry-Host     │ Registry.Example.test:5000                                           │ 
+        Stacks            │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+        Änderungen        │                    ╭──────────────────────────────────────────────────────────────────────╮ 
+        Läufe             │  Registry-Benutzer │ alice                                                                │ 
+        Container         │                    ╰──────────────────────────────────────────────────────────────────────╯ 
+        Vorschläge        │                    ╔══════════════════════════════════════════════════════════════════════╗ 
+       [Zugangsdaten]     │> Token             ║ ••••••••••••••••••••••••_                                            ║ 
+        Wartungsfenster   │                    ╚══════════════════════════════════════════════════════════════════════╝ 
+        Benachrichtigung… │                    verborgen: das Registry-Token oder das GitHub-Token                      
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │● noch nicht gespeichert                                         [ Verwerfen ]  [ speichern ]

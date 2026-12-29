@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  Übersi╔═ Host ändern ════════════════════════════════════════════ × ═╗ment +1›
-  ‹+1 Gr║ ⚠ Alle unten aufgeführten Updates einspielen?                ║ Dienste
-────────║                                                              ║────────
-        ║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║• Hilfe 
-╭───────║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║───────╮
-│   ▾ ⚠ ║ erhalten, deshalb lässt es sich nicht rückgängig machen.     ║       │
-│     1 ║ Programme, die aktualisiert werden, starten eventuell neu.   ║       │
-│     Ve║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║       │
-│     [ ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║       │
-╰───────║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║───────╯
-  Automa║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║.       
-  Paketl║ wartet sie bis zu 10 Minuten darauf.                         ║        
-        ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
-  PAKET ║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
-  ──────║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║────    
-> libdem║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
-  demo-t║   Dpkg::Options::=--force-confdef -o                         ║        
-  demo-s║   Dpkg::Options::=--force-confold upgrade                    ║eilt    
-        ║                                                              ║        
-        ║                              > abbrechen <  [!ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Updates                      ⠋ Lauf web-shop 0:42
+─────┬──╔═ Host ändern ════════════════════════════════════════════ × ═╗────────
+  ◉  │  ║ ⚠ Alle unten aufgeführten Updates einspielen?                ║• Hilfe 
+ [◎] │╭─║                                                              ║───────╮
+  ▣  ││ ║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║       │
+  ◈  ││ ║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║ alten │
+  ◷  ││ ║ erhalten, deshalb lässt es sich nicht rückgängig machen.     ║ind.   │
+  ▦  ││ ║ Programme, die aktualisiert werden, starten eventuell neu.   ║       │
+  ◌  │╰─║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║───────╯
+  ▤  │  ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║grades. 
+  ⚙  │  ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║        
+     │  ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║        
+     │  ║ wartet sie bis zu 10 Minuten darauf.                         ║        
+     │  ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║─────── 
+     │> ║ - demo-tools  2.0-1 -> 2.1-1                                 ║        
+     │  ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+     │  ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║e vert… 
+     │  ║   Dpkg::Options::=--force-confdef -o                         ║        
+     │  ║   Dpkg::Options::=--force-confold upgrade                    ║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+  »  │                                                                          

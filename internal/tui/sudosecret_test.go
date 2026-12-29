@@ -188,7 +188,7 @@ func TestChannelFailureTextHoldsNoPartOfTheSecrets(t *testing.T) {
 
 func TestSMTPChannelWithoutRootHandsOnlyThePasswordOnStandardInput(t *testing.T) {
 	b := settingsBackend()
-	m, f := sudoDetailModel(t, i18n.English, b, wideWidth, 40)
+	m, f := sudoDetailModel(t, i18n.English, b, pageWidth, 40)
 	f.report = `{"name":"alerts","type":"smtp","events":"","settings":"host=mail.example.test"}`
 	hidden := []string{hiddenA}
 	send(m, toNotify...)

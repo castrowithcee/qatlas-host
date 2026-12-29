@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- log • start • adopt • details • search • stop • restart • adopt several • menu • reload • quit • back • actions • help 
-╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QATLAS HOST, 7 D                ║
-║       ───────────────────────────────────────────────────────────────────────────────────────────────                ║
-║   ▾ ■ foreign project legacy-blog (2)                                                                                ║
-║ >     legacy-blog-db-1   stopped     example.invalid/db:15      -       0         -                                  ║
-║       legacy-blog-web-1  ok          example.invalid/blog:2     5d1h    0         -                                  ║
-║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                                             ║
-║       wiki-app-1         restarting  example.invalid/wiki:1     -       14        -                                  ║
-║   ▾ ■ own stack demo-stack (2)                                                                                       ║
-║       demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0         0                                  ║
-║       demo-stack-db-1    unhealthy   example.invalid/db:16      1m      2         2                                  ║
-║   ▾ ■ single containers (1)                                                                                          ║
-║       example-cache      ok          example.invalid/cache:7    45s     0         -                                  ║
-╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-╭─ Engine rootless:alice ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│       NAME               STATE  IMAGE                          UPTIME  RESTARTS  BY QATLAS HOST, 7 D                 │
-│       ──────────────────────────────────────────────────────────────────────────────────────────────                 │
-│   ▾ ■ own stack photo-album (1)                                                                                      │
-│       photo-album-web-1  ok     example.invalid/photo:3        10m     0         -                                   │
-│   ▾ ■ single containers (1)                                                                                          │
-│       example-cache      ok     example.invalid/alice-cache:8  30s     0         -                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Engine rootless:carol, read-only ───────────────────────────────────────────────────────────────────────────────────╮
-│ This engine has no deploy service: its containers are only shown, and no key acts on them.                           │
-│       NAME            STATE    IMAGE                    UPTIME  RESTARTS  BY QATLAS HOST, 7 D                        │
-│       ───────────────────────────────────────────────────────────────────────────────────────                        │
-│   ▾ ■ foreign project old-shop (1)                                                                                   │
-│       old-shop-web-1  stopped  example.invalid/shop:1   -       0         -                                          │
-│   ▾ ■ single containers (1)                                                                                          │
-│       ghost           ok       example.invalid/ghost:1  20s     0         -                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ log • start • adopt • details • search • stop • restart • back               actions • help 
+  ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ▣ Security            │║       NAME               STATE       IMAGE         UPTIME  RESTARTS  BY QATLAS HOST, 7 D  ║
+  ▸ ◈ Backups             │║       ──────────────────────────────────────────────────────────────────────────────────  ║
+  ▸ ◷ Monitoring          │║   ▾ ■ foreign project legacy-blog (2)                                                     ║
+  ▸ ▦ Software            │║ >     legacy-blog-db-1   stopped     example.inv…  -       0         -                    ║
+  ▸ ◌ Network             │║       legacy-blog-web-1  ok          example.inv…  5d1h    0         -                    ║
+  ▾ ▤ Deployment          │║   ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                  ║
+        Stacks            │║       wiki-app-1         restarting  example.inv…  -       14        -                    ║
+        Changes           │║   ▾ ■ own stack demo-stack (2)                                                            ║
+        Runs              │║       demo-stack-app-1   ok          example.inv…  3h2m    0         0                    ║
+       [Containers]       │║       demo-stack-db-1    unhealthy   example.inv…  1m      2         2                    ║
+        Proposals         │║   ▾ ■ single containers (1)                                                               ║
+        Credentials       │║       example-cache      ok          example.inv…  45s     0         -                    ║
+        Maintenance wind… │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+        Notifications     │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
+        Webhooks          ││       NAME               STATE  IMAGE              UPTIME  RESTARTS  BY QATLAS HOST, 7 D  │
+        Backups           ││       ──────────────────────────────────────────────────────────────────────────────────  │
+        Limits            ││   ▾ ■ own stack photo-album (1)                                                           │
+  ▸ ⚙ Settings            ││       photo-album-web-1  ok     example.invalid/…  10m     0         -                    │
+                          ││   ▾ ■ single containers (1)                                                               │
+                          ││       example-cache      ok     example.invalid/…  30s     0         -                    │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │╭─ Engine rootless:carol, read-only ────────────────────────────────────────────────────────╮
+                          ││ This engine has no deploy service: its containers are only shown, and no key acts on      │
+                          ││ them.                                                                                     │
+                          ││       NAME            STATE    IMAGE               UPTIME  RESTARTS  BY QATLAS HOST, 7 D  │
+                          ││       ──────────────────────────────────────────────────────────────────────────────────  │
+                          ││   ▾ ■ foreign project old-shop (1)                                                        │
+                          ││       old-shop-web-1  stopped  example.invalid/s…  -       0         -                    │
+                          ││   ▾ ■ single containers (1)                                                               │
+                          ││       ghost           ok       example.invalid/g…  20s     0         -                    │
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

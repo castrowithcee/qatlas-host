@@ -31,7 +31,7 @@ func (m *Model) formShown() bool {
 		m.area == areaSystem || m.area == areaControl || m.area == areaBackups || m.area == areaSoftware || m.area == areaSecurity || m.area == areaNetwork) && m.set.form != nil
 }
 
-// formFocused reports whether the open form takes the keys. A page form shares the screen with the tab lines and
+// formFocused reports whether the open form takes the keys. A page form shares the screen with the sidebar and
 // takes keys only while it has the focus; every other form takes them all.
 func (m *Model) formFocused() bool {
 	return m.formShown() && (!m.set.form.isPage() || m.focus() == kittui.ZoneForm)
@@ -145,7 +145,7 @@ func (m *Model) formClick(form *kittui.Form, res kittui.MouseResult) tea.Cmd {
 }
 
 // mouse acts on what a mouse event hit, at the cell of msg. A click takes the way of the key it stands for, so the mouse can never do more
-// than a key does; a click on an area tab shows the area directly, as a letter typed into a field would be text.
+// than a key does.
 func (m *Model) mouse(msg tea.MouseMsg, res kittui.MouseResult) tea.Cmd {
 	if lv := m.filteringLogView(); lv != nil && !m.helpOpen && m.modal == nil && (res.Handled || res.Missed) {
 		return m.filterMouse(lv, res)
@@ -171,10 +171,6 @@ func (m *Model) mouse(msg tea.MouseMsg, res kittui.MouseResult) tea.Cmd {
 		if p, ok := m.partAt(at.X, at.Y); ok {
 			return m.partMouse(p, res)
 		}
-	case res.Tab != "":
-		return m.tabClick(res.Area, res.Tab, res.Section)
-	case res.Area != "":
-		return m.areaClick(res.Area)
 	case res.Action != "":
 		return m.actionClick(res.Action)
 	case res.Zone != "":
@@ -210,7 +206,7 @@ func (m *Model) partMouse(p mousePart, res kittui.MouseResult) tea.Cmd {
 	return nil
 }
 
-// areaClick shows an area for a click on its tab, a choice of the path overlay and the command of the area. It
+// areaClick shows an area for its entry in the sidebar and in the menu and for its command. It
 // never presses a key for the area: a focused text field would take that as typing.
 func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
 	m.sel.Clear()
@@ -333,6 +329,9 @@ func (m *Model) pressed(msg tea.KeyPressMsg) tea.Cmd {
 		if cmd, taken := m.messagesKey(msg); taken {
 			return cmd
 		}
+	}
+	if cmd, taken := m.sidebarKey(msg); taken {
+		return cmd
 	}
 	if cmd, taken := m.commandKey(msg); taken {
 		return cmd

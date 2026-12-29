@@ -1,24 +1,24 @@
 ◆ Qatlas╔═ Host ändern ════════════════════════════════════════════ × ═╗hop 0:42
-  Übersi║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║ment +1›
-  ‹+1 Gr║   gültig für 1h)?                                            ║)Dienste
-────────║                                                              ║────────
-        ║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║• Hilfe 
-  KENNUN║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║IFF     
-  ──────║ Schlüssel und trägt dessen öffentlichen Teil in              ║─────── 
-> office║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║9:30:00 
-  lab   ║ einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur ║        
-        ║ den dauerhaften Schlüssel der Leitstelle anmelden kann. Das  ║        
-        ║ Token mit dem privaten Teil erscheint einmal auf dem         ║        
-        ║ nächsten Bildschirm und wird nirgends gespeichert. Der       ║        
-        ║ Reiter Änderungen nimmt die Einladung zurück. Die Leitstelle ║        
-        ║ kann außerdem die Schlüssel der Backups dieses Hosts         ║        
-        ║ verwahren, jeden so verschlüsselt, dass nur sie ihn liest.   ║        
-        ║ Koppelt sie ohne dies, bleibt sie ohne die Schlüssel.        ║        
-        ║ profiles: Ein Profil zuweisen und Updates, Rezepte und      ▐║        
-        ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,   ▕║        
-        ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.   ▕║        
-        ║ recipes: Software aus einer festen Liste mit root-Rechten   ▕║        
-        ║ installieren und einstellen. Nie mit einem Geheimnis, kein  ▕║        
-        ║                                                              ║        
-        ║                              > abbrechen <  [!ja, mit sudo ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+─────┬──║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║────────
+  ◉  │  ║   gültig für 1h)?                                            ║• Hilfe 
+ [◎] │  ║                                                              ║IFF     
+  ▣  │  ║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║─────── 
+  ◈  │> ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║9:30:00 
+  ◷  │  ║ Schlüssel und trägt dessen öffentlichen Teil in              ║        
+  ▦  │  ║ /var/lib/qhost-control-propose/.ssh/authorized_keys ein, mit ║        
+  ◌  │  ║ einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur ║        
+  ▤  │  ║ den dauerhaften Schlüssel der Leitstelle anmelden kann. Das  ║        
+  ⚙  │  ║ Token mit dem privaten Teil erscheint einmal auf dem         ║        
+     │  ║ nächsten Bildschirm und wird nirgends gespeichert. Die Seite ║        
+     │  ║ Änderungen nimmt die Einladung zurück. Die Leitstelle kann   ║        
+     │  ║ außerdem die Schlüssel der Backups dieses Hosts verwahren,   ║        
+     │  ║ jeden so verschlüsselt, dass nur sie ihn liest. Koppelt sie  ║        
+     │  ║ ohne dies, bleibt sie ohne die Schlüssel.                    ║        
+     │  ║ profiles: Ein Profil zuweisen und Updates, Rezepte und      ▐║        
+     │  ║ Bereiche mit root-Rechten ohne Freigabe daran angleichen,   ▕║        
+     │  ║ auch wenn recipes aus ist. Nie Admins, SSH oder Firewall.   ▕║        
+     │  ║ recipes: Software aus einer festen Liste mit root-Rechten   ▕║        
+     │  ║ installieren und einstellen. Nie mit einem Geheimnis, kein  ▕║        
+     │  ║                                                              ║        
+     │  ║                              > abbrechen <  [!ja, mit sudo ] ║        
+  »  │  ╚══════════════════════════════════════════════════════════════╝        

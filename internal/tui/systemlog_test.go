@@ -54,17 +54,16 @@ func demoHostLog() *fakeHostLog {
 // toLogPage opens the log page of the System area.
 func toLogPage(t *testing.T, m *Model) {
 	t.Helper()
-	m.setZone(kittui.ZoneSubtabs)
-	// Left from the first tab wraps to the last, the services; the control stations, the updates and then the log come before.
-	send(m, "left", "left", "left", "left")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "next", "next", "next", "next")
 	if m.sys.page != pageLog {
 		t.Fatalf("page %s, want the log page", m.sys.page)
 	}
-	send(m, "down")
+	send(m, "tab")
 }
 
 func TestLogShowsTheActionLogUnderTheCheckOfItsChain(t *testing.T) {
-	m, f := systemModel(t, i18n.English, wideWidth, 40)
+	m, f := systemModel(t, i18n.English, pageWidth, 40)
 	h := demoHostLog()
 	m.hostLog = h
 	toLogPage(t, m)
@@ -88,8 +87,8 @@ func TestLogIsReadOnceOnOpenAndAgainOnReload(t *testing.T) {
 	h := demoHostLog()
 	m.hostLog = h
 	toLogPage(t, m)
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "left", "right")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "prev", "next")
 	if h.lists != 1 {
 		t.Fatalf("the action log was read %d times, want once: every read is an entry of it", h.lists)
 	}

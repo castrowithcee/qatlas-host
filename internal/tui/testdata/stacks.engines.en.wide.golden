@@ -1,26 +1,26 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- deploy • update • pause • check registries • check all • details • search • tick • add • import         actions • help 
-╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║           STACK                    CURRENT  AVAILABLE  MODE    STATE     LAST RUN               FINDINGS             ║
-║           ─────────────────────────────────────────────────────────────────────────────────────────────────────────  ║
-║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                                        polled 2026-10-30 …  ║
-║ >     [ ] mail-relay               -        -          manual  deployed  succeeded              none                 ║
-║       [ ] wiki                     -        -          none    deployed  succeeded 10-30 14:02  none                 ║
-╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-╭─ Engine rootless:alice ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│           STACK                           CURRENT  AVAILABLE  MODE       STATE     FINDINGS                          │
-│           ────────────────────────────────────────────────────────────────────────────────────────────────           │
-│   ▾ [ ] ■ /home/alice/stacks-example (2)  local                                    polled 2026-10-30 14:25           │
-│       [ ] photo-album                     -        -          automatic  pending   none                              │
-│       [ ] wiki                            -        -          none       deployed  none                              │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ deploy • update • pause • check registries • check all • details • search    actions • help 
+  ▸ ◎ Host                │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▸ ▣ Security            │║           STACK                    CURRENT  AVAILABLE  MODE    STATE     FINDINGS         ║
+  ▸ ◈ Backups             │║           ──────────────────────────────────────────────────────────────────────────────  ║
+  ▸ ◷ Monitoring          │║   ▾ [ ] ■ /srv/stacks-example (2)  clone                                 polled 2026-10…  ║
+  ▸ ▦ Software            │║ >     [ ] mail-relay               -        -          manual  deployed  none             ║
+  ▸ ◌ Network             │║       [ ] wiki                     -        -          none    deployed  none             ║
+  ▾ ▤ Deployment          │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+       [Stacks]           │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
+        Changes           ││           STACK                           CURRENT  AVAILABLE  STATE     FINDINGS          │
+        Runs              ││           ──────────────────────────────────────────────────────────────────────────────  │
+        Containers        ││   ▾ [ ] ■ /home/alice/stacks-example (2)  local                         polled 2026-10-…  │
+        Proposals         ││       [ ] photo-album                     -        -          pending   none              │
+        Credentials       ││       [ ] wiki                            -        -          deployed  none              │
+        Maintenance wind… │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

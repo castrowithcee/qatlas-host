@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  Set a credential                                                                                                      
-                                                                                                                        
-                ╭─────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-  Credential    │ registry l╔═ Set a credential ═══════════════════════════════════════ × ═╗                        ▾ │ 
-                ╰───────────║ ⚠ Store the credential registry.registry.example.test-5000?  ║──────────────────────────╯ 
-                ╭───────────║                                                              ║──────────────────────────╮ 
-  Registry host │ Registry.E║ The service stores the value and never shows it again. A     ║                          │ 
-                ╰───────────║ credential of that name is replaced.                         ║──────────────────────────╯ 
-                ╭───────────║                                                              ║──────────────────────────╮ 
-  Registry user │ alice     ║                                   > cancel <  [ yes, do it ] ║                          │ 
-                ╰───────────╚══════════════════════════════════════════════════════════════╝──────────────────────────╯ 
-                ╔═════════════════════════════════════════════════════════════════════════════════════════════════════╗ 
-> Token         ║ ••••••••••••••••••••••••_                                                                           ║ 
-                ╚═════════════════════════════════════════════════════════════════════════════════════════════════════╝ 
-                hidden: the registry token, or the GitHub token                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-● not saved yet                                                                                    [ discard ]  [ save ]
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │  Set a credential                                                                           
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │                ╭──────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ◷ Monitoring          │  Credential    │ registry login                                                         ▾ │ 
+  ▸ ▦ Software            │                ╰──────────────────────────────────────────────────────────────────────────╯ 
+  ▸ ◌ Network             │ ╔═ Set a credential ═══════════════════════════════════════ × ═╗──────────────────────────╮ 
+  ▾ ▤ Deployment          │ ║ ⚠ Store the credential registry.registry.example.test-5000?  ║                          │ 
+        Stacks            │ ║                                                              ║──────────────────────────╯ 
+        Changes           │ ║ The service stores the value and never shows it again. A     ║──────────────────────────╮ 
+        Runs              │ ║ credential of that name is replaced.                         ║                          │ 
+        Containers        │ ║                                                              ║──────────────────────────╯ 
+        Proposals         │ ║                                   > cancel <  [ yes, do it ] ║══════════════════════════╗ 
+       [Credentials]      │>╚══════════════════════════════════════════════════════════════╝                          ║ 
+        Maintenance wind… │                ╚══════════════════════════════════════════════════════════════════════════╝ 
+        Notifications     │                hidden: the registry token, or the GitHub token                              
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+  « Collapse              │● not saved yet                                                         [ discard ]  [ save ]

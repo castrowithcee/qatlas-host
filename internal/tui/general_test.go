@@ -41,7 +41,7 @@ func generalModel(t *testing.T, s *savedPrefs) *Model {
 	t.Helper()
 	m := newSettingsModel(t, settingsBackend())
 	m.prefs = uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaHost), Icons: uiprefs.IconsNerdFont,
-		Language: uiprefs.LanguageEnglish, Navigation: uiprefs.NavigationTabs, FooterRows: 2, MouseEnabled: true}
+		Language: uiprefs.LanguageEnglish, Navigation: uiprefs.NavigationSidebar, FooterRows: 2, MouseEnabled: true}
 	m.mouseOn = true
 	if s != nil {
 		m.savePrefs = s.save
@@ -204,14 +204,14 @@ func TestGeneralSavesDuringAServiceCall(t *testing.T) {
 	}
 }
 
-func TestGeneralEscLeadsToTheSubtabLineWithoutAQuestionWhenNothingChanged(t *testing.T) {
+func TestGeneralEscLeadsToTheSidebarWithoutAQuestionWhenNothingChanged(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	send(m, toGeneral...)
 	send(m, "esc")
 	if m.set.page != pageGeneral || m.set.form == nil || m.modal != nil {
 		t.Fatalf("page %q form %v modal %v", m.set.page, m.set.form, m.modal)
 	}
-	wantZone(t, m, kittui.ZoneSubtabs)
+	wantZone(t, m, kittui.ZoneSidebar)
 }
 
 // A typed text takes effect once its field is left, also by leaving the form.
@@ -323,7 +323,7 @@ func TestGeneralTakesTheCommonFieldsOfTheKit(t *testing.T) {
 	}
 	values := m.generalForm().form.Values()
 	for _, f := range common {
-		if _, ok := values[f.ID]; !ok {
+		if _, ok := values[f.ID]; !ok && f.ID != uiprefs.FieldNavigation {
 			t.Errorf("the page lacks the field %s", f.ID)
 		}
 	}

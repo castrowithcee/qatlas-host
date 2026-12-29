@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                 ⠋ Run web-shop 0:42  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- cancel • yes, do it                                                                                     actions • help 
-  ⚠ Why proposed: “Our bot changed the version of the demo stack.” Approve proposal p-0030 and DELETE the local changes 
-    of these files?                                                                                                     
-                                                                                                                        
-  Yes runs the command shown. It marks the proposal as approved, then deletes the local changes of exactly these files, 
-  as qhost source discard does. They cannot be brought back. It refuses and changes nothing if the head or a file is    
-  not as it was when the proposal was submitted.                                                                        
-    folder: /srv/stacks-example                                                                                         
-    action: DISCARD the local changes of these files                                                                    
-    files (2):                                                                                                          
-      demo-stack/.env                                                                                                   
-      demo-stack/compose.yaml                                                                                           
-    affected stacks: demo-stack                                                                                         
-    !! The local changes of these files are deleted. They cannot be brought back.                                       
-    Only root sees the diff of the files, because it can hold secrets. Open this interface as root, or run sudo qhost   
-    source diff.                                                                                                        
-                                                                                                                        
-    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ cancel • yes, do it                                                          actions • help 
+  ▸ ◎ Host                │  ⚠ Why proposed: “Our bot changed the version of the demo stack.” Approve proposal p-0030   
+  ▸ ▣ Security            │    and DELETE the local changes of these files?                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │  Yes runs the command shown. It marks the proposal as approved, then deletes the local      
+  ▸ ▦ Software            │  changes of exactly these files, as qhost source discard does. They cannot be brought back. 
+  ▸ ◌ Network             │  It refuses and changes nothing if the head or a file is not as it was when the proposal    
+  ▾ ▤ Deployment          │  was submitted.                                                                             
+        Stacks            │    folder: /srv/stacks-example                                                              
+        Changes           │    action: DISCARD the local changes of these files                                         
+        Runs              │    files (2):                                                                               
+        Containers        │      demo-stack/.env                                                                        
+       [Proposals]        │      demo-stack/compose.yaml                                                                
+        Credentials       │    affected stacks: demo-stack                                                              
+        Maintenance wind… │    !! The local changes of these files are deleted. They cannot be brought back.            
+        Notifications     │    Only root sees the diff of the files, because it can hold secrets. Open this interface   
+        Webhooks          │    as root, or run sudo qhost source diff.                                                  
+        Backups           │                                                                                             
+        Limits            │    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json     
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

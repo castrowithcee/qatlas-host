@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
- Details • Suchen • Log • start • stop • restart • Zurück      Aktionen • Hilfe 
-      NAME               ZUSTAND   IMAGE                    LAUFZEIT  NEUSTARTS 
-      ───────────────────────────────────────────────────────────────────────── 
-> ▸ ■ eigener Stack demo-stack (2)                                              
-  ▾ ■ einzelne Container (1)                                                    
-      example-cache      ok        example.invalid/cache:7  45s       0         
-  ▾ ■ fremdes Projekt legacy-blog (2)                                           
-      legacy-blog-db-1   gestoppt  example.invalid/db:15    -         0         
-      legacy-blog-web-1  ok        example.invalid/blog:2   5d1h      0         
-  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)    
-      wiki-app-1         Neustart  example.invalid/wiki:1   -         14        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ Details • Suchen • Log • start • stop • Zurück          Aktionen • Hilfe 
+  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │> ▸ ■ eigener Stack demo-stack (2)                                        
+  ◷  │  ▾ ■ einzelne Container (1)                                              
+  ▦  │      example-cache      ok        example.invalid/…  45s       0         
+  ◌  │  ▾ ■ fremdes Projekt legacy-blog (2)                                     
+ [▤] │      legacy-blog-db-1   gestoppt  example.invalid/…  -         0         
+  ⚙  │      legacy-blog-web-1  ok        example.invalid/…  5d1h      0         
+     │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner]… 
+     │      wiki-app-1         Neustart  example.invalid/…  -         14        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

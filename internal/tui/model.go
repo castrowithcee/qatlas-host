@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"os"
-	"slices"
 	"strings"
 	"time"
 
@@ -31,7 +30,7 @@ var (
 )
 
 // The screens of the interface besides the Overview, the stack detail, Proposals and System; see navareas.go for
-// the area of the tab line each stands under.
+// the area of the sidebar each stands under.
 const (
 	areaStacks kittui.AreaID = "stacks"
 	areaRuns   kittui.AreaID = "runs"
@@ -134,7 +133,7 @@ type Model struct {
 	haveFG, haveBG bool
 	styles         kittui.Styles
 	width, height  int
-	// area is the screen shown; lastTab is the sub-tab each area of the tab line showed when it was left.
+	// area is the screen shown; lastTab is the page each area of the sidebar showed when it was left.
 	area    kittui.AreaID
 	lastTab map[kittui.AreaID]kittui.TabID
 	// zone is the focus zone the person chose; focus falls back to the content zone when the screen has no such zone.
@@ -201,8 +200,9 @@ type Model struct {
 	makeDirs func(datadir.Request) (datadir.Result, error)
 	help     *kittui.Help
 	actionOv *kittui.ActionOverview
-	// pnav is the overview or choice the path navigation opened; nil, or closed, when none shows.
-	pnav *kittui.PathNav
+	// sidebar is the navigation; pnav is the menu, nil or closed when it does not show.
+	sidebar *kittui.Sidebar
+	pnav    *kittui.PathNav
 	// cmdline is the open command line, nil while it is closed.
 	cmdline *kittui.CommandLine
 	// mouseOn is the mouse preference, mouseMap the click targets of the frame drawn last, sel the text selection.
@@ -324,7 +324,10 @@ func newModel(c config) (*Model, error) {
 	if m.area == areaSettings {
 		m.showPage(false)
 	}
-	m.setZone(kittui.ZoneTabs)
+	if m.sidebar, err = tuiparts.NewSidebar(m.prefs, m.rememberSidebar, keys); err != nil {
+		return nil, err
+	}
+	m.setZone(kittui.ZoneSidebar)
 	if !m.restyle() {
 		m.warn(text.Lookup(kittui.TextThemeUnknown, c.theme, kittui.ThemeTerminal))
 	}
@@ -771,16 +774,10 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		case actBack:
 			switch m.area {
 			case areaSettings:
-				switch m.focus() {
-				case kittui.ZoneTabs:
-				case kittui.ZoneSubtabs:
-					m.setZone(kittui.ZoneTabs)
-				default:
-					if l := m.set.activeList(); l != nil {
-						m.back(l, msg)
-					} else {
-						m.setZone(m.above())
-					}
+				if l := m.set.activeList(); l != nil {
+					m.back(l, msg)
+				} else {
+					m.leaveContent()
 				}
 				return nil
 			case areaSystem, areaSecurity:
@@ -864,11 +861,11 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		cmd, handled := m.ctl.Update(msg)
 		m.topEdge(handled, msg)
 		return cmd
-	case m.area == areaSettings && m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs:
+	case m.area == areaSettings && !m.onSidebar():
 		cmd, handled := m.settingsTyped(msg)
 		m.topEdge(handled, msg)
 		return cmd
-	case m.onSystemLists() && m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs:
+	case m.onSystemLists() && !m.onSidebar():
 		cmd, handled := m.sectionTyped(msg)
 		m.topEdge(handled, msg)
 		return cmd
@@ -879,18 +876,10 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	return nil
 }
 
-// above is the zone over the content: the sub-tab line where the screen leads to it, else the tab line.
-func (m *Model) above() kittui.FocusZone {
-	if slices.Contains(m.zones(), m.sectionZone()) {
-		return m.sectionZone()
-	}
-	if slices.Contains(m.zones(), kittui.ZoneSubtabs) {
-		return kittui.ZoneSubtabs
-	}
-	return kittui.ZoneTabs
-}
+// leaveContent gives the focus back to the sidebar.
+func (m *Model) leaveContent() { m.setZone(kittui.ZoneSidebar) }
 
-// topEdge leads to the zone above the content when an up key found no row above it: a list reports the key as
+// topEdge leads to the sidebar when an up key found no row above it: a list reports the key as
 // not handled at its first row, and a text without a scroll position never handles it.
 func (m *Model) topEdge(handled bool, msg tea.KeyPressMsg) {
 	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actUp && !handled {
@@ -898,17 +887,10 @@ func (m *Model) topEdge(handled bool, msg tea.KeyPressMsg) {
 	}
 }
 
-// back is Esc in a list of an area: it clears a search first, and leads one line up once none is left, from the
-// content to the line above it and from the sub-tab line to the tab line.
+// back is Esc in a list of an area: it clears a search first, and leads to the sidebar once none is left.
 func (m *Model) back(l *kittui.List, msg tea.KeyPressMsg) {
 	if _, handled := l.Update(msg); !handled {
-		switch m.focus() {
-		case kittui.ZoneTabs:
-		case kittui.ZoneSubtabs:
-			m.setZone(kittui.ZoneTabs)
-		default:
-			m.setZone(m.above())
-		}
+		m.leaveContent()
 	}
 }
 
@@ -1007,70 +989,6 @@ func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.Inp
 	return m.zoneKey(id)
 }
 
-// footer are the hints of the screen without the weight of the main actions, see footerHints.
-func (m *Model) footer() []kittui.Hint {
-	if m.modal != nil {
-		if m.modal.sheet() {
-			return m.modalFooter()
-		}
-		// The keys of the screen behind a question do nothing; the question shows its own.
-		return nil
-	}
-	common := []kittui.Hint{
-		{Action: actReload, Label: kittui.TextKeyReload, Priority: 5},
-		{Action: actQuit, Label: kittui.TextKeyQuit, Priority: 6},
-	}
-	common = m.navCommon(common)
-	switch {
-	case m.doctorShown():
-		return m.doctorFooter(common)
-	case m.setupShown() && !m.clogShown():
-		return append(m.setupHints(), common...)
-	case m.clogShown():
-		if m.clog.view.Searching() || m.clog.view.FilterOpen() {
-			return m.clog.view.Hints()
-		}
-		if m.clog.service {
-			common = append([]kittui.Hint{{Action: actLogLevel, Label: textKeyLogLevel, Priority: 2},
-				{Action: actDiagnose, Label: textKeyDiagnose, Priority: 2}}, common...)
-		}
-		return append(m.clog.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
-	case m.area == areaSettings:
-		return m.settingsFooter(common)
-	case m.formFocused():
-		if e := m.set.form.editor; e != nil {
-			return m.editorHints(e)
-		}
-		return append(append(m.set.form.form.Hints(), m.set.form.checkExtraHints()...), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
-	case m.area == areaStacks && m.set.keyOpen:
-		return append([]kittui.Hint{{Action: actEdit, Label: textKeySetKey, Priority: 3},
-			{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}}, common...)
-	case m.area == areaDetail && m.pick != nil:
-		return append([]kittui.Hint{{Action: actEnter, Label: textKeyPick}, {Action: actBack, Label: kittui.TextKeyBack, Priority: 1}},
-			common...)
-	case m.area == areaDetail:
-		return m.detailFooter(common)
-	case m.area == areaContainers, m.area == areaProposals, m.area == areaSoftware, m.area == areaChanges, m.area == areaInbox:
-		return m.listAreaFooter(common)
-	case m.area == areaRuns && m.log.open:
-		if m.log.view.Searching() || m.log.view.FilterOpen() {
-			return m.log.view.Hints()
-		}
-		return append(m.log.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
-	case m.area == areaRuns:
-		own := append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...)
-		own = append(own, m.cancelHints()...)
-		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(append(own, m.stackDetailHints()...), common...))
-	case m.area == areaStacks:
-		return m.stacksFooter(common)
-	case m.area == areaSystem:
-		return m.systemFooter(common)
-	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl, m.area == areaNetwork:
-		return m.ownAreaFooter(common)
-	}
-	return m.overviewFooter(common)
-}
-
 func saveLogHint() kittui.Hint {
 	return kittui.Hint{Action: actSaveLog, Label: textKeySaveLog, Priority: 2}
 }
@@ -1100,7 +1018,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	icons := iconsFor(m.prefs.Icons)
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: tuiparts.ProductName, Icon: icons.logo, Status: m.marks(),
-		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
+		Areas: m.frameAreas(icons), Nav: kittui.NavSidebar, Sidebar: m.sidebar, ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.focus(), Input: m.input(),
 		Version: m.headerVersion(), Bar: tuiparts.Bar(m.pageButtons()), Footer: append(m.footerHints(), m.helpHint()),
 		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows,
 	}

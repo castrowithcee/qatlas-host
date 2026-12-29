@@ -35,7 +35,7 @@ func demoResources(t *testing.T) *fakeResources {
 
 func toResources(m *Model, h *fakeResources) {
 	m.hostProps = h
-	send(m, "tab:monitoring/resources", "down")
+	send(m, "tab:monitoring/resources", "tab")
 }
 
 func demoAlerts() []resourcealert.Alert {

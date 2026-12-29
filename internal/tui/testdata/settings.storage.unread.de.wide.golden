@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Einstellungen]            
-   Allgemein   Zeitplan   Host-Kanäle  (Speicher)  Bereiche   Profile                                                   
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- aufräumen • Details • Menü • Neu laden • Beenden • Zurück                                             Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Ein Dienst ließ sich nicht lesen.                                                                              │
-│     Deploy rootless:alice: keine Verbindung zum Dienst: not running. Seine Speicher werden nicht gezeigt.            │
-│     [ Neu laden (R) ]                                                                                                │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  DIENST  NAME             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                                                        
-  ──────────────────────────────────────────────────────────────                                                        
-> Host    Usage history  1.0 KiB  -                 keine                                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ aufräumen • Details • Menü • Neu laden • Beenden • Zurück                  Aktionen • Hilfe 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││   ▾ ⚠ Ein Dienst ließ sich nicht lesen.                                                   │
+  ▸ ◈ Backups             ││     Deploy rootless:alice: keine Verbindung zum Dienst: not running. Seine Speicher       │
+  ▸ ◷ Überwachung         ││     werden nicht gezeigt.                                                                 │
+  ▸ ▦ Software            ││     [ Neu laden (R) ]                                                                     │
+  ▸ ◌ Netzwerk            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ▤ Deployment          │  DIENST  NAME             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                             
+  ▾ ⚙ Einstellungen       │  ──────────────────────────────────────────────────────────────                             
+        Allgemein         │> Host    Usage history  1.0 KiB  -                 keine                                    
+        Zeitplan          │                                                                                             
+        Host-Kanäle       │                                                                                             
+       [Speicher]         │                                                                                             
+        Bereiche          │                                                                                             
+        Profile           │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

@@ -1,40 +1,40 @@
 ◆ Qatlas Host                                                                                        ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
-      ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
-  [ ] mail-relay   3.1          up to date     man · major   pending   succeeded 10-28 03:10        none                
-  [ ] old-tool     -            unchecked      -             removed   succeeded                    none                
-  [ ] photo-album  2.0.1        error          auto · major  rollback  rollback failed 10-29 03:10  1 error             
-  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
-  [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
-                                                                                                                        
-                                                                                                                        
-                            ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
-                            ║ ⚠ Which deploy service do you want to set up?                ║                            
-                            ║                                                              ║                            
-                            ║ The system engine gets a service with its own system user. A ║                            
-                            ║ rootless engine gets a service that runs as the user who     ║                            
-                            ║ owns that engine.                                            ║                            
-                            ║                                                              ║                            
-                            ║           [ rootless engine ]  > cancel <  [ system engine ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▸ ◎ Host                │      STACK        CURRENT      AVAILABLE      MODE          STATE     FINDINGS              
+  ▸ ▣ Security            │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups             │> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  1 warning             
+  ▸ ◷ Monitoring          │  [ ] mail-relay   3.1          up to date     man · major   pending   none                  
+  ▸ ▦ Software            │  [ ] old-tool     -            unchecked      -             removed   none                  
+  ▸ ◌ Network             │  [ ] photo-album  2.0.1        error          auto · major  rollback  1 error               
+  ▾ ▤ Deployment          │  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                  
+       [Stacks]           │  [ ] wiki         1.41.0       unchecked      none          pinned    2 warnings            
+        Changes           │                                                                                             
+        Runs              │                                                                                             
+        Containers        │                                                                                             
+        Proposals         │                                                                                             
+        Credentials       │ ╔═ Deploy service ═════════════════════════════════════════ × ═╗                            
+        Maintenance wind… │ ║ ⚠ Which deploy service do you want to set up?                ║                            
+        Notifications     │ ║                                                              ║                            
+        Webhooks          │ ║ The system engine gets a service with its own system user. A ║                            
+        Backups           │ ║ rootless engine gets a service that runs as the user who     ║                            
+        Limits            │ ║ owns that engine.                                            ║                            
+  ▸ ⚙ Settings            │ ║                                                              ║                            
+                          │ ║           [ rootless engine ]  > cancel <  [ system engine ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

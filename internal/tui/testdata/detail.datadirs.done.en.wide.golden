@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
- (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups Limits       
-   ▸Overview   Update rules   Backup   Compose   Check                                                                  
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-  demo-stack                ╔═ Done ═══════════════════════════════════════════════════ × ═╗                           ▐
-                            ║ Data directories created for the stack demo-stack.           ║                           ▐
-╭───────────────────────────║                                                              ║──────────────────────────╮▐
-│   ▾ ⚠ The stack is missing║ created: data/db                                             ║                          │▐
-│     data/db  owner 1000:10║ parent directories: data                                     ║                          │▕
-│     data/files  owner 1000║ already existing: data/files                                 ║                          │▕
-│     The stack waits until ║ run 20261031T100000Z-demo-stack started at commit            ║ou confirm, then deploys  │▕
-│     the stack.            ║ 222222222222                                                 ║                          │▕
-│     [ create data director║                                                              ║                          │▕
-╰───────────────────────────║                                                    > close < ║──────────────────────────╯▕
-  mode      automatic       ╚══════════════════════════════════════════════════════════════╝                           ▕
-  state     needs data dirs                                                                                            ▕
-  findings  1 warning                                                                                                  ▕
-                                                                                                                       ▕
-╭─ Image versions ────────────────────────────────────────────────────────────────────────────────────────────────────╮▕
-│ APP_VERSION  example/app                                                                                            │▕
-│   1.4.2 -> 1.5.0  update available                                                                                  │▕
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯▕
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview           ▐│                                                                              actions • help 
+  ▸ ◎ Host               ▐│  demo-stack                                                                                ▐
+  ▸ ▣ Security           ▐│                                                                                            ▐
+  ▸ ◈ Backups            ▐│╭──────────────────────────────────────────────────────────────────────────────────────────╮▐
+  ▸ ◷ Monitoring         ▐││╔═ Done ═══════════════════════════════════════════════════ × ═╗                          │▐
+  ▸ ▦ Software           ▐││║ Data directories created for the stack demo-stack.           ║                          │▐
+  ▸ ◌ Network            ▐││║                                                              ║                          │▐
+  ▾ ▤ Deployment         ▐││║ created: data/db                                             ║em with an owner and mode │▕
+        Stacks           ▐││║ parent directories: data                                     ║                          │▕
+         [Overview]      ▐││║ already existing: data/files                                 ║                          │▕
+          Update rules   ▐│╰║ run 20261031T100000Z-demo-stack started at commit            ║──────────────────────────╯▕
+          Backup         ▐│ ║ 222222222222                                                 ║                           ▕
+          Compose        ▐│ ║                                                              ║                           ▕
+          Check          ▐│ ║                                                    > close < ║                           ▕
+        Changes          ▐│ ╚══════════════════════════════════════════════════════════════╝                           ▕
+        Runs             ▐│╭─ Image versions ─────────────────────────────────────────────────────────────────────────╮▕
+        Containers       ▐││ APP_VERSION  example/app                                                                 │▕
+        Proposals        ▐││   1.4.2 -> 1.5.0  update available                                                       │▕
+        Credentials      ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕
+        Maintenance wind…▕│╭─ Containers ─────────────────────────────────────────────────────────────────────────────╮▕
+        Notifications    ▕││ No containers of this stack. Deploying it creates them.                                  │▕
+  « Collapse              │╰──────────────────────────────────────────────────────────────────────────────────────────╯▕

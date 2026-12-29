@@ -1,30 +1,30 @@
-◆ Qatlas Host  v1.2.3                                   
-  ‹+4 Monitoring Software Network[Deployment]Settings   
- (Stacks)Changes Runs Containers Proposals +6›          
-────────────────────────────────────────────────────────
- deploy • update • pause                 actions • help 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ⚠ An engine of the host was not checked.         │
-│     Engine rootless:bob: its deploy service is not   │
-│     running.                                         │
-│     [ reload (R) ]                                   │
-╰──────────────────────────────────────────────────────╯
-╔═ Engine system ══════════════════════════════════════╗
-║           STACK                    CURRENT  AVAILABL ║
-║           ─────────────────────────────────────────  ║
-║   ▾ [ ] ■ /srv/stacks-example (2)  clone          …  ║
-║ >     [ ] mail-relay               -        -     …  ║
-║       [ ] wiki                     -        -     …  ║
-╚══════════════════════════════════════════════════════╝
-╭─ Engine rootless:alice ──────────────────────────────╮
-│           STACK                           CURRENT  A │
-│           ─────────────────────────────────────────  │
-│   ▾ [ ] ■ /home/alice/stacks-example (2)  local   …  │
-│       [ ] photo-album                     -       …  │
-│       [ ] wiki                            -       …  │
-╰──────────────────────────────────────────────────────╯
-╭─ Engine rootless:bob ────────────────────────────────╮
-╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Deployment › Stacks             
+─────┬──────────────────────────────────────────────────
+  ◉  │ deploy • update • pause           actions • help 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ⚠ An engine of the host was not checked.   │
+  ◈  ││     Engine rootless:bob: its deploy service is │
+  ◷  ││     not running.                               │
+  ▦  ││     [ reload (R) ]                             │
+  ◌  │╰────────────────────────────────────────────────╯
+ [▤] │╔═ Engine system ════════════════════════════════╗
+  ⚙  │║           STACK                    CURRENT  AV ║
+     │║           ───────────────────────────────────  ║
+     │║   ▾ [ ] ■ /srv/stacks-example (2)  clone    …  ║
+     │║ >     [ ] mail-relay               -        …  ║
+     │║       [ ] wiki                     -        …  ║
+     │╚════════════════════════════════════════════════╝
+     │╭─ Engine rootless:alice ────────────────────────╮
+     ││           STACK                           CURR │
+     ││           ───────────────────────────────────  │
+     ││   ▾ [ ] ■ /home/alice/stacks-example (2)  lo…  │
+     ││       [ ] photo-album                     - …  │
+     ││       [ ] wiki                            - …  │
+     │╰────────────────────────────────────────────────╯
+     │╭─ Engine rootless:bob ──────────────────────────╮
+     │╰────────────────────────────────────────────────╯
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

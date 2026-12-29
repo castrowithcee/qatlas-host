@@ -82,7 +82,7 @@ func TestAnomaliesAcceptAndCheckRunTheirCommands(t *testing.T) {
 	h := demoFindings(t)
 	m, f := anomaliesModel(t, i18n.English, 1000, h)
 	f.report = `{"accepted":2}`
-	send(m, "down", "down", "down", "M") // the program file, whose number a finding has too
+	send(m, "tab", "down", "down", "M") // the program file, whose number a finding has too
 	if m.modal == nil || !strings.Contains(flat(m.render()), "$ sudo qhost host security accept 2 --output json") {
 		t.Fatalf("no question:\n%s", m.render())
 	}
@@ -152,7 +152,7 @@ func TestGoldenSecurityFindings(t *testing.T) {
 				m := newTestModel(t, lang, demoBackend(), dim[0], dim[1])
 				m.euid = func() int { return 1000 }
 				m.hostProps = demoFindings(t)
-				send(m, "tab:security/anomalies", "down")
+				send(m, "tab:security/anomalies", "tab")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "security.findings."+name+"."+size+".golden", screen+"\n")

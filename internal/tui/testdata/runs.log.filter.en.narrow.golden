@@ -1,14 +1,14 @@
-◆ Qatlas Host  v1.2.3             ⠋ Run web-shop 3:00:00
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  Stacks Changes(Runs)Containers Proposals +6›          
-────────────────────────────────────────────────────────
- save log • search • follow • back       actions • help 
-  demo-stack        succeeded  20261030T140200Z-0000000c
-  info middle line                                      
-  info late line                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-[ following ]  [ search ]                 lines 1-2 of 2
+◆ Qatlas Host  v1.2.3   Runs      ⠋ Run web-shop 3:00:00
+─────┬──────────────────────────────────────────────────
+  ◉  │ save log • search • back          actions • help 
+  ◎  │  demo-stack  succeeded  20261030T140200Z-0000000c
+  ▣  │  info middle line                                
+  ◈  │  info late line                                  
+  ◷  │                                                  
+  ▦  │                                                  
+  ◌  │                                                  
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+  »  │[ following ]  [ search ]           lines 1-2 of 2

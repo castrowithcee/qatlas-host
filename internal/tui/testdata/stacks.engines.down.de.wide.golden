@@ -1,30 +1,30 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- deploy • update • pause • Registries prüfen • Alle prüfen • Details • Suchen • markieren              Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Eine Engine des Hosts wurde nicht geprüft.                                                                     │
-│     Engine rootless:bob: its deploy service is not running.                                                          │
-│     [ Neu laden (R) ]                                                                                                │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
-║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  LETZTER LAUF             BEFUNDE            ║
-║           ─────────────────────────────────────────────────────────────────────────────────────────────────────────  ║
-║   ▾ [ ] ■ /srv/stacks-example (2)  Klon                                                           abgerufen 2026-1…  ║
-║ >     [ ] mail-relay               -        -          manuell  deployt  erfolgreich              keine              ║
-║       [ ] wiki                     -        -          keiner   deployt  erfolgreich 10-30 14:02  keine              ║
-╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-╭─ Engine rootless:alice ──────────────────────────────────────────────────────────────────────────────────────────────╮
-│           STACK                           VERSION  VERFÜGBAR  MODUS        ZUSTAND  BEFUNDE                          │
-│           ────────────────────────────────────────────────────────────────────────────────────────────────────       │
-│   ▾ [ ] ■ /home/alice/stacks-example (2)  lokal                                     abgerufen 2026-10-30 14:25       │
-│       [ ] photo-album                     -        -          automatisch  offen    keine                            │
-│       [ ] wiki                            -        -          keiner       deployt  keine                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Engine rootless:bob ────────────────────────────────────────────────────────────────────────────────────────────────╮
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ deploy • update • pause • Registries prüfen • Alle prüfen • Details        Aktionen • Hilfe 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Sicherheit          ││     ⚠ Eine Engine des Hosts wurde nicht geprüft.                                          │
+  ▸ ◈ Backups             ││     Engine rootless:bob: its deploy service is not running.                               │
+  ▸ ◷ Überwachung         ││     [ Neu laden (R) ]                                                                     │
+  ▸ ▦ Software            │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◌ Netzwerk            │╔═ Engine system ═══════════════════════════════════════════════════════════════════════════╗
+  ▾ ▤ Deployment          │║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  BEFUNDE          ║
+       [Stacks]           │║           ──────────────────────────────────────────────────────────────────────────────  ║
+        Änderungen        │║   ▾ [ ] ■ /srv/stacks-example (2)  Klon                                  abgerufen 2026…  ║
+        Läufe             │║ >     [ ] mail-relay               -        -          manuell  deployt  keine            ║
+        Container         │║       [ ] wiki                     -        -          keiner   deployt  keine            ║
+        Vorschläge        │╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+        Zugangsdaten      │╭─ Engine rootless:alice ───────────────────────────────────────────────────────────────────╮
+        Wartungsfenster   ││           STACK                           VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE            │
+        Benachrichtigung… ││           ──────────────────────────────────────────────────────────────────────────────  │
+        Webhooks          ││   ▾ [ ] ■ /home/alice/stacks-example (2)  lokal                        abgerufen 2026-1…  │
+        Backups           ││       [ ] photo-album                     -        -          offen    keine              │
+        Limits            ││       [ ] wiki                            -        -          deployt  keine              │
+  ▸ ⚙ Einstellungen       │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │╭─ Engine rootless:bob ─────────────────────────────────────────────────────────────────────╮
+                          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

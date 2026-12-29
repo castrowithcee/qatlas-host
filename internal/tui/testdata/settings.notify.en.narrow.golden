@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                ⠋ Run web-shop 0:42
-  ‹+4 Monitoring Software Network[Deployment]Settings   
-  ‹+6 Maintenance window(Notifications)Webhooks +2›     
-────────────────────────────────────────────────────────
- add • edit • send test • back           actions • help 
-  This instance sends through its own channels below,   
-  not through those of the host.                        
-  NAME      TYPE     EVENTS              TARGET         
-  ───────────────────────────────────────────────────── 
-> ops-hook  webhook  failed,rolled-back  -              
-  ops-mail  smtp     all                 mail.example.… 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+◆ Qatlas Host  v1.2.3   Notifications     ⠋ Run web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ add • edit • send test • back     actions • help 
+  ◎  │  This instance sends through its own channels    
+  ▣  │  below, not through those of the host.           
+  ◈  │  NAME      TYPE     TARGET                       
+  ◷  │  ─────────────────────────────────────────────── 
+  ▦  │> ops-hook  webhook  -                            
+  ◌  │  ops-mail  smtp     mail.example.test:587 -> op… 
+ [▤] │                                                  
+  ⚙  │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+  »  │                                                  

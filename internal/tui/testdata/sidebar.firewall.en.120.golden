@@ -1,0 +1,24 @@
+◆ Qatlas Host                                                                                        ⠋ Run web-shop 0:42
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ zone • menu • reload • quit                                                  actions • help 
+  ▸ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▾ ▣ Security            ││     ✗ The blocked addresses cannot be read.                                               │
+        Assessment        ││     This interface has no way to reach the host service.                                  │
+        SSH               ││     [ reload (R) ]                                                                        │
+        Firewall          │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+          Rules and ports │                                                                                             
+>        [Blocked addre…] │                                                                                             
+        Unusual activity  │                                                                                             
+        First setup       │                                                                                             
+  ▸ ◈ Backups             │                                                                                             
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │                                                                                             
+  ▸ ◌ Network             │                                                                                             
+  ▸ ▤ Deployment          │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

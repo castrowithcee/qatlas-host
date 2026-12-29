@@ -22,8 +22,8 @@ func TestSystemPagesOfferOnlyTheActionsThatGoForTheRow(t *testing.T) {
 	if got, want := systemButtonIDs(m), []kittui.ActionID{actAdd, actEdit, actRemove}; !slices.Equal(got, want) {
 		t.Fatalf("users: %v, want %v", got, want)
 	}
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "down")
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "tab")
 	if got, want := systemButtonIDs(m), []kittui.ActionID{actAdd, actEdit, actRename, actRemove}; !slices.Equal(got, want) {
 		t.Fatalf("groups: %v, want %v", got, want)
 	}
@@ -94,9 +94,9 @@ func TestSystemActionsShowKeysClicksRunThem(t *testing.T) {
 }
 
 func TestSystemFooterGivesWayAtNarrowWidth(t *testing.T) {
-	m, _ := systemModel(t, i18n.English, 40, 40)
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "down")
+	m, _ := systemModel(t, i18n.English, 46, 40)
+	m.setZone(kittui.ZoneSidebar)
+	send(m, "next", "tab")
 	if len(m.systemButtons()) != 4 {
 		t.Fatal("the group has no four actions")
 	}

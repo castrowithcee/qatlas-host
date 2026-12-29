@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- refresh list • install all • install security • restart packages • restart host • back                  actions • help 
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ > ▾ ⚠ The host needs a restart.                                                                                      │
-│     1 package takes effect only after a restart. Until then the old versions keep running. Press p to see which      │
-│     packages these are.                                                                                              │
-│     [ restart host (B) ]                                                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ The package list was last refreshed 9 days ago.                                                                │
-│     Newer updates are missing here. Refreshing asks the package sources over the network and installs nothing.       │
-│     [ refresh list (l) ]                                                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│     ⚠ Automatic updates are set up by Qatlas Host, but not running.                                                  │
-│     The system's switch for them is off or their timer is stopped. Setting them up again turns them on.              │
-│     [ automatic updates (e) ]                                                                                        │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                                             
-  ──────────────────────────────────────────────────────────────────                                                    
-  libdemo1     1.2.3-1    1.2.4-1    security                                                                           
-  demo-tools   2.0-1      2.1-1      update                                                                             
-  demo-server  3.1-2      3.2-1      held back: rolled out in stages                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ refresh list • install all • install security • restart packages • back      actions • help 
+  ▾ ◎ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+        Users             ││   ▾ ⚠ The host needs a restart.                                                           │
+        Groups            ││     1 package takes effect only after a restart. Until then the old versions keep         │
+        Folders           ││     running. Press p to see which packages these are.                                     │
+        Proposals         ││     [ restart host (B) ]                                                                  │
+        Changes           │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Log               │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+       [Updates]          ││   ▸ ⚠ The package list was last refreshed 9 days ago.                                     │
+        Control stations  │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+        Services          │╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  ▸ ▣ Security            ││ > ▸ ⚠ Automatic updates are set up by Qatlas Host, but not running.                       │
+  ▸ ◈ Backups             │╰───────────────────────────────────────────────────────────────────────────────────────────╯
+  ▸ ◷ Monitoring          │                                                                                             
+  ▸ ▦ Software            │  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                  
+  ▸ ◌ Network             │  ──────────────────────────────────────────────────────────────────                         
+  ▸ ▤ Deployment          │  libdemo1     1.2.3-1    1.2.4-1    security                                                
+  ▸ ⚙ Settings            │  demo-tools   2.0-1      2.1-1      update                                                  
+                          │  demo-server  3.1-2      3.2-1      held back: rolled out in stages                         
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

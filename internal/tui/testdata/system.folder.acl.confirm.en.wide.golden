@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users   Groups  (Folders)  Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Type: folder                                                                                                         │
-│ Owner cleo may: read and write                                                                                       │
-│ Group media may: read                                                                                                │
-│ Everyone else may: nothing                                                                                           │
-│ Mode: 0750                                                                                                           │
-│ Extra rights (ACL) for single users and groups:                                                                      │
-│ User ben is given read, write, execute (rwx), but the group level limits this to: read, execute (r-x)                │
-│ Group dev may: read, execu╔═ Change the host ════════════════════════════════════════ × ═╗                           │
-│ New files and folders insi║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║                           │
-│ User ada may: read, execut║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║                           │
-│ With an ACL, the group lev║   ).                                                         ║he group level, and the    │
-│ group itself is held to it║                                                              ║                           │
-╰───────────────────────────║ If the entry needs more than the group level allows now, the ║───────────────────────────╯
-                            ║ group level is raised to match. It is never lowered. Runs    ║                            
-                            ║ with sudo, goes into the journal and can be undone.          ║                            
-                            ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
-                            ║   access:user:ben=---                                        ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [ yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │╭─ /srv/media ──────────────────────────────────────────────────────────────────────────────╮
+        Users             ││ Type: folder                                                                              │
+        Groups            ││ Owner cleo may: read and write                                                            │
+       [Folders]          ││ Group media may: read                                                                     │
+        Proposals         ││ Everyone else may: nothing                                                                │
+        Changes           ││ Mode: 0750                                                                                │
+        Log               ││ Extra rights (ACL) for single users and groups:                                           │
+        Updates           ││ User ben is given read, write, execute (rwx), but the group level limits this to: read,   │
+        Control stations  ││ execute (r-x)                                                                             │
+        Services          ││ Group dev may: read, execute (r-x)                                                        │
+  ▸ ▣ Security            ││╔═ Change the host ════════════════════════════════════════ × ═╗                           │
+  ▸ ◈ Backups             ││║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║                           │
+  ▸ ◷ Monitoring          ││║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║ here can grant more than  │
+  ▸ ▦ Software            ││║   ).                                                         ║                           │
+  ▸ ◌ Network             │╰║                                                              ║───────────────────────────╯
+  ▸ ▤ Deployment          │ ║ If the entry needs more than the group level allows now, the ║                            
+  ▸ ⚙ Settings            │ ║ group level is raised to match. It is never lowered. Runs    ║                            
+                          │ ║ with sudo, goes into the journal and can be undone.          ║                            
+                          │ ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
+                          │ ║   access:user:ben=---                                        ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [ yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

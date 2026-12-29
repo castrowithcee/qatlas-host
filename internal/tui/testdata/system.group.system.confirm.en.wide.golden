@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-   Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         actions • help 
-      NAME        GID    MEMBERS                                                                                        
-      ──────────────────────────                                                                                        
-  ▾ ■ Groups (5)                                                                                                        
-      ada         1000   ada                                                                                            
-      ben         1001   ben                                                                                            
-      cleo        1002   cleo                                                                                           
-      media       1003   cleo                                                                                           
-      backup-ops  1004                                                                                                  
-  ▾ ■ System groups (8)                                                                                                 
-      root        0      roo╔═ Change the host ════════════════════════════════════════ × ═╗                            
-      daemon      1      dae║ ⚠ Add ben to the group docker.                               ║                            
-      adm         4         ║                                                              ║                            
-      sudo        27     ada║ Members of the group docker use Docker, which is practically ║                            
-      users       100       ║ root. Packages or services may depend on a system group of   ║                            
-      qhost       998    ada║ this change. Runs with sudo, goes into the journal and can   ║                            
->     docker      999    ada║ be undone.                                                   ║                            
-      nogroup     65534  nob║ $ gpasswd -a ben docker                                      ║                            
-                            ║                                                              ║                            
-                            ║                               > cancel <  [!yes, with sudo ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │                                                                              actions • help 
+  ▾ ◎ Host                │      NAME        GID    MEMBERS                                                             
+        Users             │      ──────────────────────────                                                             
+       [Groups]           │  ▾ ■ Groups (5)                                                                             
+        Folders           │      ada         1000   ada                                                                 
+        Proposals         │      ben         1001   ben                                                                 
+        Changes           │      cleo        1002   cleo                                                                
+        Log               │      media       1003   cleo                                                                
+        Updates           │      backup-ops  1004                                                                       
+        Control stations  │  ▾ ■ System groups (8)                                                                      
+        Services          │      root        0      root                                                                
+  ▸ ▣ Security            │      daemon      1      daemon                                                              
+  ▸ ◈ Backups             │ ╔═ Change the host ════════════════════════════════════════ × ═╗                            
+  ▸ ◷ Monitoring          │ ║ ⚠ Add ben to the group docker.                               ║                            
+  ▸ ▦ Software            │ ║                                                              ║                            
+  ▸ ◌ Network             │ ║ Members of the group docker use Docker, which is practically ║                            
+  ▸ ▤ Deployment          │>║ root. Packages or services may depend on a system group of   ║                            
+  ▸ ⚙ Settings            │ ║ this change. Runs with sudo, goes into the journal and can   ║                            
+                          │ ║ be undone.                                                   ║                            
+                          │ ║ $ gpasswd -a ben docker                                      ║                            
+                          │ ║                                                              ║                            
+                          │ ║                               > cancel <  [!yes, with sudo ] ║                            
+                          │ ╚══════════════════════════════════════════════════════════════╝                            
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

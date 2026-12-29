@@ -1,14 +1,14 @@
 ◆ Qatlas Host  v1.2.3                                                                            ⠋ Lauf web-shop 3:00:00
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen(Läufe)Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Log speichern • Stufe • Zurück       Aktionen • Hilfe 
-  Dienstlog                                                                                                  alle Stufen
-  INFO service started version=1.2.3                                                                                    
-  DEBUG poll tick                                                                                                       
-  WARN maintenance window without a bound source window="night shift"       ╭─────────────────────────────────────────╮ 
-  ERROR registry unreachable                                                │ ✓ Log gespeichert unter                 │ 
-                                                                            │   /home/demo/qhost/qhost-service-qhost- │ 
-                                                                            │   20261030-180000.log                   │ 
-                                                                            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [ Zeilen umbrechen aus ]  [ ╰─────────────────────────────────────────╯4
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht          ▐│ Suchen • mitlaufen • Zeitraum • Zeilen umbrechen • Zeitstempel • Zurück    Aktionen • Hilfe 
+  ▸ ◎ Host               ▐│  Dienstlog                                                                       alle Stufen
+  ▸ ▣ Sicherheit         ▐│  INFO service started version=1.2.3                                                         
+  ▸ ◈ Backups            ▐│  DEBUG poll tick                                                                            
+  ▸ ◷ Überwachung        ▐│  WARN maintenance window without a bound source window="night shift"                        
+  ▸ ▦ Software           ▐│  ERROR registry unreachable                                                                 
+  ▸ ◌ Netzwerk           ▕│                                                 ╭─────────────────────────────────────────╮ 
+  ▾ ▤ Deployment         ▕│                                                 │ ✓ Log gespeichert unter                 │ 
+        Stacks           ▕│                                                 │   /home/demo/qhost/qhost-service-qhost- │ 
+        Änderungen       ▕│                                                 │   20261030-180000.log                   │ 
+       [Läufe]           ▕│                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+  « Einklappen            │[ mitlaufend ]  [ Suchen ]  [ Zeitraum: alle ]  [╰─────────────────────────────────────────╯4

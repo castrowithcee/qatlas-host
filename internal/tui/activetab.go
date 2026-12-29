@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// activeTab is the sub-tab of the area shown.
+// activeTab is the page of the area shown.
 func (m *Model) activeTab() kittui.TabID {
 	switch m.area {
 	case areaSystem:

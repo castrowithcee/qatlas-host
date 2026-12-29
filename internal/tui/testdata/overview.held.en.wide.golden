@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-  [◉ Overview]  ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Overview)  Proposals                                                                                                 
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- open • menu • reload • quit • back                                                                      actions • help 
-  Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> Host service                           -                                                                              
-  Proposals                              -                                                                              
-  Monitoring ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-  The load of the host cannot be read.                                                                                  
-  Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-╭─ Running ─────╮ ╭─ Stopped ─────╮ ╭─ Paused ─────╮ ╭─ Findings ───╮ ╭─ Updates ────╮ ╭─ Unhealthy ──╮ ╭─ Proposals ──╮
-│       4       │ │       0       │ │      1       │ │      3       │ │      2       │ │      0       │ │      0       │
-╰───────────────╯ ╰───────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯
-  Services                                                                                                              
-  Deploy service                         reachable                                                                      
-  Attention                                                                                                             
-  300 new stacks in /srv/stacks-example  ⚠ held back                                                                    
-  photo-album                            rollback                                                                       
-  demo-stack                             ⚠ warnings                                                                     
-  wiki                                   ⚠ warnings                                                                     
-  Recent runs                                                                                                           
-  web-shop                               10-30 15:00  running                                                           
-  demo-stack                             10-30 14:02  succeeded                                                         
-  web-shop                               10-30 12:00  rolled back                                                       
-  photo-album                            10-29 03:10  rollback failed                                                   
-  demo-stack                             10-29 02:00  failed                                                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▾ ◉ Overview            │ open • menu • reload • quit • back                                           actions • help 
+       [Overview]         │  Host ──────────────────────────────────────────────────────────────────────────────────────
+        Proposals         │> Host service                     -                                                         
+  ▸ ◎ Host                │  Proposals                        -                                                         
+  ▸ ▣ Security            │  Monitoring ────────────────────────────────────────────────────────────────────────────────
+  ▸ ◈ Backups             │  The load of the host cannot be read.                                                       
+  ▸ ◷ Monitoring          │  Deployment ────────────────────────────────────────────────────────────────────────────────
+  ▸ ▦ Software            │╭─ Running ───────────╮ ╭─ Stopped ───────────╮ ╭─ Paused ───────────╮ ╭─ Findings ─────────╮
+  ▸ ◌ Network             ││          4          │ │          0          │ │         1          │ │         3          │
+  ▸ ▤ Deployment          │╰─────────────────────╯ ╰─────────────────────╯ ╰────────────────────╯ ╰────────────────────╯
+  ▸ ⚙ Settings            │╭─ Updates ───────────────────╮ ╭─ Unhealthy ────────────────╮ ╭─ Proposals ────────────────╮
+                          ││              2              │ │             0              │ │             0              │
+                          │╰─────────────────────────────╯ ╰────────────────────────────╯ ╰────────────────────────────╯
+                          │  Services                                                                                   
+                          │  Deploy service                   reachable                                                 
+                          │  Attention                                                                                  
+                          │  300 new stacks in /srv/stacks-   ⚠ held back                                               
+                          │  example                                                                                    
+                          │  photo-album                      rollback                                                  
+                          │  demo-stack                       ⚠ warnings                                                
+                          │  wiki                             ⚠ warnings                                                
+                          │  Recent runs                                                                                
+                          │  web-shop                         10-30 15:00  running                                      
+                          │  demo-stack                       10-30 14:02  succeeded                                    
+                          │  web-shop                         10-30 12:00  rolled back                                  
+                          │  photo-album                      10-29 03:10  rollback failed                              
+                          │  demo-stack                       10-29 02:00  failed                                       
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

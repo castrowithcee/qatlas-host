@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
-	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
@@ -33,13 +32,11 @@ func toUpdatesPage(t *testing.T, m *Model, ov pkgmgr.Overview, err error) {
 	if m.autoSrc == nil {
 		m.autoSrc = autoSource(demoAutoForeign(), nil)
 	}
-	m.setZone(kittui.ZoneSubtabs)
-	// Left from the first tab wraps to the last, the services; the control stations and the updates come before.
-	send(m, "left", "left", "left")
+	send(m, "tab:host/updates")
 	if m.sys.page != pageUpdates {
 		t.Fatalf("page %s, want the updates page", m.sys.page)
 	}
-	send(m, "down")
+	send(m, "tab")
 }
 
 func TestUpdatesShowSecurityFirstHeldWithReasonAndTheAgeOfTheList(t *testing.T) {

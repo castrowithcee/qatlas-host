@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- Log • restart • stop • Details • Suchen • start • Stack-Details • mehrere übernehmen • Zurück         Aktionen • Hilfe 
-      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QATLAS HOST, 7 T.              
-      ────────────────────────────────────────────────────────────────────────────────────────────────────              
-  ▾ ■ eigener Stack demo-stack (2)                                                                                      
->     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0          0                                    
-      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2          2                                    
-  ▾ ■ einzelne Container (1)                                                                                            
-      example-cache      ok        example.invalid/cache:7    45s       0          -                                    
-  ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
-      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0          -                                    
-      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0          -                                    
-  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                                            
-      wiki-app-1         Neustart  example.invalid/wiki:1     -         14         -                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-  Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                                                               
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ Log • restart • stop • Details • Suchen • start • Stack-Details • Zurück • Aktionen • Hilfe 
+  ▸ ◎ Host                │      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS            
+  ▸ ▣ Sicherheit          │      ───────────────────────────────────────────────────────────────────────────            
+  ▸ ◈ Backups             │  ▾ ■ eigener Stack demo-stack (2)                                                           
+  ▸ ◷ Überwachung         │>     demo-stack-app-1   ok        example.invalid/app:1.4.2  3h2m      0                    
+  ▸ ▦ Software            │      demo-stack-db-1    ungesund  example.invalid/db:16      1m        2                    
+  ▸ ◌ Netzwerk            │  ▾ ■ einzelne Container (1)                                                                 
+  ▾ ▤ Deployment          │      example-cache      ok        example.invalid/cache:7    45s       0                    
+        Stacks            │  ▾ ■ fremdes Projekt legacy-blog (2)                                                        
+        Änderungen        │      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                    
+        Läufe             │      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                    
+       [Container]        │  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                 
+        Vorschläge        │      wiki-app-1         Neustart  example.invalid/wiki:1     -         14                   
+        Zugangsdaten      │                                                                                             
+        Wartungsfenster   │                                                                                             
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │  Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                                    

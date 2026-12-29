@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
-  Users Groups Folders Proposals(Changes)Log Updates Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
-                                                                 actions • help 
-  TIME  ╔═ Change the host ════════════════════════════════════════ × ═╗NDO     
-  ──────║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║─────── 
-> 2026-1║   media; the owner gets read and write, the group read,      ║ossible 
-  2026-1║   everyone else nothing.                                     ║        
-  2026-1║                                                              ║        
-        ║ Runs with sudo and goes into the journal. The undo itself    ║        
-        ║ cannot be undone.                                            ║        
-        ║ Restore the previous owner, group and permissions of the     ║        
-        ║ folder /srv/media.                                           ║        
-        ║ $ chown -h -- 1000:1000 /srv/media                           ║        
-        ║ $ chmod -- 0755 /srv/media                                   ║        
-        ║                                                              ║        
-        ║                               > cancel <  [!yes, with sudo ] ║        
-╭─ 20261╚══════════════════════════════════════════════════════════════╝───────╮
-│ Undo: Restore the previous owner, group and permissions of the folder        │
-│ /srv/media.                                                                  │
-│ $ chown -h -- 1000:1000 /srv/media                                           │
-│ $ chmod -- 0755 /srv/media                                                   │
-╰──────────────────────────────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Host › Changes                       ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                           actions • help 
+ [◎] │  TIME              BY    CHANGE                         RESULT  UNDO     
+  ▣  │  ─────────────────────────────────────────────────────────────────────── 
+  ◈  │> ╔═ Change the host ════════════════════════════════════════ × ═╗ossible 
+  ◷  │  ║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║        
+  ▦  │  ║   media; the owner gets read and write, the group read,      ║        
+  ◌  │  ║   everyone else nothing.                                     ║        
+  ▤  │  ║                                                              ║        
+  ⚙  │  ║ Runs with sudo and goes into the journal. The undo itself    ║        
+     │  ║ cannot be undone.                                            ║        
+     │  ║ Restore the previous owner, group and permissions of the     ║        
+     │  ║ folder /srv/media.                                           ║        
+     │  ║ $ chown -h -- 1000:1000 /srv/media                           ║        
+     │  ║ $ chmod -- 0755 /srv/media                                   ║        
+     │  ║                                                              ║        
+     │  ║                               > cancel <  [!yes, with sudo ] ║        
+     │╭─╚══════════════════════════════════════════════════════════════╝───────╮
+     ││ Undo: Restore the previous owner, group and permissions of the folder  │
+     ││ /srv/media.                                                            │
+     ││ $ chown -h -- 1000:1000 /srv/media                                     │
+     ││ $ chmod -- 0755 /srv/media                                             │
+  »  │╰────────────────────────────────────────────────────────────────────────╯

@@ -1,40 +1,40 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
- (Stacks)Änderungen Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- verwerfen                             Aktionen • Hilfe 
-  Einen Stack importieren                               
-                                                        
-Hier wird ein Stack aus dem Archiv eingerichtet, das    
-'Export' auf einem anderen Host geschrieben hat. Qatlas 
-Host liest zuerst das ganze Archiv und zeigt dir, was   
-der Import tun würde. Vor deiner Bestätigung ändert     
-sich nichts.                                            
-                                                        
-             ╔════════════════════════════════════════╗ 
-> Datei      ║ _                                      ║ 
-             ╚════════════════════════════════════════╝ 
-             Absoluter Pfad des Archivs, einer Datei,   
-             die auf .tar.age endet.                    
-             ╭────────────────────────────────────────╮ 
-  Passphrase │ leer                                   │ 
-             ╰────────────────────────────────────────╯ 
-             ╭────────────────────────────────────────╮ 
-  Wohin      │ ein neuer Stack-Ordner für sich      ▾ │ 
-             ╰────────────────────────────────────────╯ 
-             ╭────────────────────────────────────────╮ 
-  Ordner     │ leer                                   │ 
-             ╰────────────────────────────────────────╯ 
-             ╭────────────────────────────────────────╮ 
-  Engine     │ automatisch (wie das Archiv es sagt) ▾ │ 
-             ╰────────────────────────────────────────╯ 
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Stacks      ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────
+  ◉  │ verwerfen                       Aktionen • Hilfe 
+  ◎  │  Einen Stack importieren                         
+  ▣  │                                                  
+  ◈  │Hier wird ein Stack aus dem Archiv eingerichtet,  
+  ◷  │das 'Export' auf einem anderen Host geschrieben   
+  ▦  │hat. Qatlas Host liest zuerst das ganze Archiv    
+  ◌  │und zeigt dir, was der Import tun würde. Vor      
+ [▤] │deiner Bestätigung ändert sich nichts.            
+  ⚙  │                                                  
+     │             ╔══════════════════════════════════╗ 
+     │> Datei      ║ _                                ║ 
+     │             ╚══════════════════════════════════╝ 
+     │             Absoluter Pfad des Archivs, einer    
+     │             Datei, die auf .tar.age endet.       
+     │             ╭──────────────────────────────────╮ 
+     │  Passphrase │ leer                             │ 
+     │             ╰──────────────────────────────────╯ 
+     │             ╭──────────────────────────────────╮ 
+     │  Wohin      │ ein neuer Stack-Ordner für si… ▾ │ 
+     │             ╰──────────────────────────────────╯ 
+     │             ╭──────────────────────────────────╮ 
+     │  Ordner     │ leer                             │ 
+     │             ╰──────────────────────────────────╯ 
+     │             ╭──────────────────────────────────╮ 
+     │  Engine     │ automatisch (wie das Archiv e… ▾ │ 
+     │             ╰──────────────────────────────────╯ 
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │                                                  
+     │● noch nicht gespeichert                          
+  »  │                      [ Verwerfen ]  [ speichern ]

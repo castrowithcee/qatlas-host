@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Settings     
-  (Recipes)  Routes                                                                                                     
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- correct • settings • remove • menu • reload • quit • back                                               actions • help 
-╭─ Test tool ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮ 
-│ Installs one test package. Only for tests.                                                                          │ 
-│                                                                                                                     │ 
-│ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host installed.                      │ 
-│                                                                                                                     │ 
-│ Correction of this release                                                                                          │ 
-│ The tool keeps its log for a week.                                                                                  │ 
-│ Restarts: demo-tool.service                                                                                         │ 
-│                                                                                                                     │ 
-│ Packages: demo-tool                                                                                                 │ 
-│ Installed: demo-tool 1.0-1                                                                                          │ 
-│ Services: demo-tool.service                                                                                         │ 
-│                                                                                                                     │ 
-│ Settings                                                                                                            │ 
-│ Greeting (greeting): hi                                                                                             │ 
-│ Mode (mode): loud                                                                                                   │ 
-│ Token (token): secret, kept in the vault and never shown                                                            │ 
-╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯ 
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ correct • settings • remove • menu • reload • quit • back                    actions • help 
+  ▸ ◎ Host                │╭─ Test tool ──────────────────────────────────────────────────────────────────────────────╮ 
+  ▸ ▣ Security            ││ Installs one test package. Only for tests.                                               │ 
+  ▸ ◈ Backups             ││                                                                                          │ 
+  ▸ ◷ Monitoring          ││ Installed and led by Qatlas Host. Removing it removes only the packages Qatlas Host      │ 
+  ▾ ▦ Software            ││ installed.                                                                               │ 
+       [Recipes]          ││                                                                                          │ 
+        Routes            ││ Correction of this release                                                               │ 
+  ▸ ◌ Network             ││ The tool keeps its log for a week.                                                       │ 
+  ▸ ▤ Deployment          ││ Restarts: demo-tool.service                                                              │ 
+  ▸ ⚙ Settings            ││                                                                                          │ 
+                          ││ Packages: demo-tool                                                                      │ 
+                          ││ Installed: demo-tool 1.0-1                                                               │ 
+                          ││ Services: demo-tool.service                                                              │ 
+                          ││                                                                                          │ 
+                          ││ Settings                                                                                 │ 
+                          ││ Greeting (greeting): hi                                                                  │ 
+                          ││ Mode (mode): loud                                                                        │ 
+                          ││ Token (token): secret, kept in the vault and never shown                                 │ 
+                          │╰──────────────────────────────────────────────────────────────────────────────────────────╯ 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             

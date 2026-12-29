@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                        ⠋ Run web-shop 0:42
-  Overview[Host]Security Backups Monitoring Software Network Deployment Settings
- (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
-────────────────────────────────────────────────────────────────────────────────
- choose • menu • reload • quit • back                            actions • help 
-  Change cleo                                                                   
-                                                                                
-  CHANGE                                                                        
-  ─────────────────────                                                         
-> Make administrator                                                            
-  Give access to Docker                                                         
-  Add to groups                                                                 
-  Remove from groups                                                            
-  Set a new password                                                            
-  Add an SSH key                                                                
-  Remove an SSH key                                                             
-  Lock                                                                          
-  Unlock                                                                        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Host › Users                         ⠋ Run web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │ choose • menu • reload • quit • back                      actions • help 
+ [◎] │  Change cleo                                                             
+  ▣  │                                                                          
+  ◈  │  CHANGE                                                                  
+  ◷  │  ─────────────────────                                                   
+  ▦  │> Make administrator                                                      
+  ◌  │  Give access to Docker                                                   
+  ▤  │  Add to groups                                                           
+  ⚙  │  Remove from groups                                                      
+     │  Set a new password                                                      
+     │  Add an SSH key                                                          
+     │  Remove an SSH key                                                       
+     │  Lock                                                                    
+     │  Unlock                                                                  
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3           ⠋ Lauf web-shop 19:00:30
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  Stacks(Änderungen)Läufe Container Vorschläge +6›      
-────────────────────────────────────────────────────────
- committen • alle bereiten • Zurück    Aktionen • Hilfe 
-╭──────────────────────────────────────────────────────╮
-│   ▾ ✗ Nicht jeder Ordner liefert seine Änderungen.   │
-│     Die Änderungen von /srv/local-example waren      │
-│     nicht lesbar: cannot open the repository         │
-│     [ Neu laden (R) ]                                │
-╰──────────────────────────────────────────────────────╯
-      STACK                        DATEIEN  ZUSTAND     
-      ───────────────────────────────────────────────── 
-> [x] ▾ demo-stack                 2        bereit     ▐
-  [x]     demo-stack/.env                   geändert   ▐
-  [x]     demo-stack/compose.yaml           geändert   ▐
-  [ ] ▸ mail-relay                 1        bereit     ▐
-  [ ] ▸ shop, shop-worker          1        bereit     ▕
-╭─ demo-stack ──────────────────────────────── bereit ─╮
-│ /srv/stacks-example                                  │
-│ + committet diese Dateien als einen Commit, pusht    │
-│ ihn bei einem Ordner mit Remote und rollt den Stack  │
-│ aus.                                                 │
-╰──────────────────────────────────────────────────────╯
+◆ Qatlas Host  v1.2.3   Änderungen       ⠋ Lauf web-shop
+─────┬──────────────────────────────────────────────────
+  ◉  │ committen • Zurück              Aktionen • Hilfe 
+  ◎  │╭────────────────────────────────────────────────╮
+  ▣  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
+  ◈  ││       Änderungen.                              │
+  ◷  ││     Die Änderungen von /srv/local-example      │
+  ▦  ││     waren nicht lesbar: cannot open the        │
+  ◌  ││     repository                                 │
+ [▤] ││     [ Neu laden (R) ]                          │
+  ⚙  │╰────────────────────────────────────────────────╯
+     │      STACK                        DATEIEN  ZUSTAN
+     │      ─────────────────────────────────────────── 
+     │> [x] ▾ demo-stack                 2        bere…▐
+     │  [x]     demo-stack/.env                   geän…▐
+     │  [x]     demo-stack/compose.yaml           geän…▐
+     │  [ ] ▸ mail-relay                 1        bere…▐
+     │  [ ] ▸ shop, shop-worker          1        bere…▕
+     │╭─ demo-stack ────────────────────────── bereit ─╮
+     ││ /srv/stacks-example                            │
+     ││ + committet diese Dateien als einen Commit,    │
+     ││ pusht ihn bei einem Ordner mit Remote und      │
+     ││ rollt den Stack aus.                           │
+  »  │╰────────────────────────────────────────────────╯

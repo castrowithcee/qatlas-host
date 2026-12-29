@@ -72,7 +72,7 @@ func (m *Model) helpHint() kittui.Hint {
 // helpScreen are the keys the help lists for the screen it was opened from.
 func (m *Model) helpScreen() []kittui.Hint {
 	hints := m.footerHints()
-	if m.focus() != kittui.ZoneTabs && m.zones()[0] != kittui.ZoneForm {
+	if !m.onSidebar() && m.zones()[0] != kittui.ZoneForm {
 		hints = append(hints, kittui.Hint{Action: actNext, Label: textKeyZone, Priority: 3})
 	}
 	hints = m.withMoreStackActions(hints)

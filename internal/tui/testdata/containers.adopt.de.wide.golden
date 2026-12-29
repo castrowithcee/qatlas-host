@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- abbrechen • ja, ausführen                                                                             Aktionen • Hilfe 
-  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?                                               
-                                                                                                                        
-  Ja nimmt die unten aufgeführten Änderungen vor.                                                                       
-                                                                                                                        
-    Ordner: /srv/demo-foreign                                                                                           
-    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                                                    
-                                                                                                                        
-  Fremdes Projekt                                                                                                       
-    Projekt: legacy-blog                                                                                                
-    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml                                                            
-    Env-Dateien (Labels): /srv/demo-foreign/.env                                                                        
-                                                                                                                        
-    Eigentümer: root, Gruppe: root, Modus: 0755                                                                         
-    der Dienst kann ihn schreiben: ja                                                                                   
-    Rechte werden gesetzt: nein                                                                                         
-                                                                                                                        
-  Stacks (1)                                                                                                            
-    legacy-blog (Ordner .)                                                                                              
-      funktioniert: deploy                                                                                              
-      funktioniert nicht: backup                                                                                        
-                                                                                                                        
-  Änderungen nach Ja                                                                                                    
-    Das Repository wird als lokaler Stack-Ordner übernommen.                                                            
-    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │ abbrechen • ja, ausführen                                                  Aktionen • Hilfe 
+  ▸ ◎ Host                │  ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?                    
+  ▸ ▣ Sicherheit          │                                                                                             
+  ▸ ◈ Backups             │  Ja nimmt die unten aufgeführten Änderungen vor.                                            
+  ▸ ◷ Überwachung         │                                                                                             
+  ▸ ▦ Software            │    Ordner: /srv/demo-foreign                                                                
+  ▸ ◌ Netzwerk            │    Fall: local (ein Repository ohne Remote, das so ausgerollt wird)                         
+  ▾ ▤ Deployment          │                                                                                             
+        Stacks            │  Fremdes Projekt                                                                            
+        Änderungen        │    Projekt: legacy-blog                                                                     
+        Läufe             │    Compose-Dateien (Labels): /srv/demo-foreign/compose.yaml                                 
+       [Container]        │    Env-Dateien (Labels): /srv/demo-foreign/.env                                             
+        Vorschläge        │                                                                                             
+        Zugangsdaten      │    Eigentümer: root, Gruppe: root, Modus: 0755                                              
+        Wartungsfenster   │    der Dienst kann ihn schreiben: ja                                                        
+        Benachrichtigung… │    Rechte werden gesetzt: nein                                                              
+        Webhooks          │                                                                                             
+        Backups           │  Stacks (1)                                                                                 
+        Limits            │    legacy-blog (Ordner .)                                                                   
+  ▸ ⚙ Einstellungen       │      funktioniert: deploy                                                                   
+                          │      funktioniert nicht: backup                                                             
+                          │                                                                                             
+                          │  Änderungen nach Ja                                                                         
+                          │    Das Repository wird als lokaler Stack-Ordner übernommen.                                 
+                          │    Keine Rechteänderung: Der Dienst kann bereits schreiben.                                 
+                          │    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet. 
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

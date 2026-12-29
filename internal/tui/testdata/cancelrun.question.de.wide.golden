@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3                                                                               ⠋ Lauf web-shop 0:42
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Einstellungen             
- (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups Limits
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       Aktionen • Hilfe 
-      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
-      ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-  [ ] demo-stack   1.4.2    ╔═ Lauf abbrechen ═════════════════════════════════════════ × ═╗02              1 Warnung   
-  [ ] mail-relay   3.1      ║ ⚠ Den Lauf des Stacks web-shop abbrechen?                    ║10              keine       
-  [ ] old-tool     -        ║                                                              ║                keine       
-  [ ] photo-album  2.0.1    ║ Der Lauf endet als abgebrochen. Der Stack wird               ║en 10-29 03:10  1 Fehler    
-> [ ] web-shop     5.2.0, 16║ zurückgerollt, falls der Lauf ihn schon verändert hat, und   ║2:00            keine       
-  [ ] wiki         1.41.0   ║ seine Daten werden aus dem Backup des Laufs                  ║10              2 Warnungen 
-                            ║ wiederhergestellt.                                           ║                            
-                            ║                                                              ║                            
-                            ║                             > abbrechen <  [!ja, ausführen ] ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Übersicht           │                                                                            Aktionen • Hilfe 
+  ▸ ◎ Host                │      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE               
+  ▸ ▣ Sicherheit          │      ────────────────────────────────────────────────────────────────────────────           
+  ▸ ◈ Backups             │  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   1 Warnung             
+  ▸ ◷ Überwachung         │  [ ] mail-relay   3.1          aktuell        man · major   offen     keine                 
+  ▸ ▦ Software            │ ╔═ Lauf abbrechen ═════════════════════════════════════════ × ═╗ernt  keine                 
+  ▸ ◌ Netzwerk            │ ║ ⚠ Den Lauf des Stacks web-shop abbrechen?                    ║back  1 Fehler              
+  ▾ ▤ Deployment          │>║                                                              ║t     keine                 
+       [Stacks]           │ ║ Der Lauf endet als abgebrochen. Der Stack wird               ║nnt   2 Warnungen           
+        Änderungen        │ ║ zurückgerollt, falls der Lauf ihn schon verändert hat, und   ║                            
+        Läufe             │ ║ seine Daten werden aus dem Backup des Laufs                  ║                            
+        Container         │ ║ wiederhergestellt.                                           ║                            
+        Vorschläge        │ ║                                                              ║                            
+        Zugangsdaten      │ ║                             > abbrechen <  [!ja, ausführen ] ║                            
+        Wartungsfenster   │ ╚══════════════════════════════════════════════════════════════╝                            
+        Benachrichtigung… │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Einstellungen       │                                                                                             
+                          │                                                                                             
+  « Einklappen            │                                                                                             

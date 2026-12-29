@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3               ⠋ Lauf web-shop 0:42
-  ‹+5 Software Netzwerk[Deployment]Einstellungen        
-  ‹+6 Wartungsfenster(Benachrichtigungen)Webhooks +2›   
-────────────────────────────────────────────────────────
- Umschalten • verwerfen                Aktionen • Hilfe 
-  Benachrichtigungskanal anlegen                        
-                                                        
-             ╔════════════════════════════════════════╗▕
-> Ereignisse ║ >[x] succeeded  [ ] failed             ║▕
-             ║  [ ] rolled-back  [ ] rollback-failed  ║▕
-             ║  [ ] container-failed  [ ] recovered   ║▕
-             ║  [ ] recovery-failed                   ║▐
-             ║  [ ] stopped-outside (außerhalb von Qa ║▐
-             ║  [ ] stacks-held (neue Stacks angehalt ║▐
-             ║  [ ] update-available                  ║▐
-             ║  [ ] patch-available  [ ] not-ready    ║▐
-             ║  [ ] ready  [ ] check-failed           ║▐
-             ║  [ ] resource-limit-near (Container na ║▐
-             ║  [ ] recurring-failure (wiederkehrend) ║▐
-             ║  [ ] proposal-submitted (Vorschlag)    ║▐
-             ╚════════════════════════════════════════╝▐
-             Leertaste hakt an. Nichts angehakt heißt… ▐
-                                                        
-● noch nicht gespeichert    [ Verwerfen ]  [ speichern ]
+◆ Qatlas Host  v1.2.3   Benachrichtigungen   ⠋ 1 laufend
+─────┬──────────────────────────────────────────────────
+  ◉  │ Umschalten • verwerfen          Aktionen • Hilfe 
+  ◎  │  Benachrichtigungskanal anlegen                  
+  ▣  │                                                  
+  ◈  │             ╔══════════════════════════════════╗▕
+  ◷  │> Ereignisse ║ >[x] succeeded  [ ] failed       ║▕
+  ▦  │             ║  [ ] rolled-back                 ║▕
+  ◌  │             ║  [ ] rollback-failed             ║▕
+ [▤] │             ║  [ ] container-failed            ║▐
+  ⚙  │             ║  [ ] recovered                   ║▐
+     │             ║  [ ] recovery-failed             ║▐
+     │             ║  [ ] stopped-outside (außerhalb  ║▐
+     │             ║  [ ] stacks-held (neue Stacks an ║▐
+     │             ║  [ ] update-available            ║▐
+     │             ║  [ ] patch-available             ║▐
+     │             ║  [ ] not-ready  [ ] ready        ║▐
+     │             ║  [ ] check-failed                ║▐
+     │             ║  [ ] resource-limit-near (Contai ║▐
+     │             ║  [ ] recurring-failure (wiederke ║▐
+     │             ║  [ ] proposal-submitted (Vorschl ║▐
+     │             ╚══════════════════════════════════╝▐
+     │● noch nicht gespeichert                          
+  »  │                      [ Verwerfen ]  [ speichern ]

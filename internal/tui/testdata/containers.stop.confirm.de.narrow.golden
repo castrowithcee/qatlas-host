@@ -1,24 +1,24 @@
-◆ Qatlas Host  v1.2.3                                       ⠋ Lauf web-shop 0:42
-  ‹+2 Sicherheit Backups Überwachung Software Netzwerk[Deployment]Einstellungen 
-  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +5›               
-────────────────────────────────────────────────────────────────────────────────
-                                                               Aktionen • Hilfe 
-      NA╔═ stop ═══════════════════════════════════════════════════ × ═╗USTARTS 
-      ──║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║─────── 
-  ▾ ■ ei║   stoppen (stop)?                                            ║        
->     de║                                                              ║        
-      de║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
-  ▾ ■ ei║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
-      ex║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
-  ▾ ■ fr║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
-      le║ update oder das Wartungsfenster) kann den Container wieder   ║        
-      le║ starten.                                                     ║        
-  ▾ ■ fr║ Zustand: ok (running)                                        ║ (1)    
-      wi║                                                              ║        
-        ║                             > abbrechen <  [ ja, ausführen ] ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+◆ Qatlas Host  v1.2.3   Deployment › Container              ⠋ Lauf web-shop 0:42
+─────┬──────────────────────────────────────────────────────────────────────────
+  ◉  │                                                         Aktionen • Hilfe 
+  ◎  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
+  ▣  │      ─────────────────────────────────────────────────────────────────── 
+  ◈  │  ╔═ stop ═══════════════════════════════════════════════════ × ═╗        
+  ◷  │> ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
+  ▦  │  ║   stoppen (stop)?                                            ║        
+  ◌  │  ║                                                              ║        
+ [▤] │  ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
+  ⚙  │  ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
+     │  ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
+     │  ║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
+     │  ║ update oder das Wartungsfenster) kann den Container wieder   ║rdner]… 
+     │  ║ starten.                                                     ║        
+     │  ║ Zustand: ok (running)                                        ║        
+     │  ║                                                              ║        
+     │  ║                             > abbrechen <  [ ja, ausführen ] ║        
+     │  ╚══════════════════════════════════════════════════════════════╝        
+     │                                                                          
+     │                                                                          
+     │                                                                          
+     │                                                                          
+  »  │                                                                          

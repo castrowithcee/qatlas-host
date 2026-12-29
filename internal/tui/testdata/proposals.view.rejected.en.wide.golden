@@ -1,40 +1,40 @@
 ◆ Qatlas Host  v1.2.3                                                                                ⠋ Run web-shop 0:42
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Settings     
-  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups Limits       
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- menu • reload • quit • back                                                                             actions • help 
-  stack folder                                                                                                   p-0002 
-                                                                                                                        
-  from       ben (1002)                                                                                                 
-  submitted  10-28 08:00                                                                                                
-  expires    11-11 08:00                                                                                                
-  state      rejected                                                                                                   
-    reason: the folder holds another project                                                                            
-                                                                                                                        
-  Proposed                                                                                                              
-    path: /srv/repo-example                                                                                             
-    address: none proposed                                                                                              
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
+  ▸ ◉ Overview            │ menu • reload • quit • back                                                  actions • help 
+  ▸ ◎ Host                │  stack folder                                                                        p-0002 
+  ▸ ▣ Security            │                                                                                             
+  ▸ ◈ Backups             │  from       ben (1002)                                                                      
+  ▸ ◷ Monitoring          │  submitted  10-28 08:00                                                                     
+  ▸ ▦ Software            │  expires    11-11 08:00                                                                     
+  ▸ ◌ Network             │  state      rejected                                                                        
+  ▾ ▤ Deployment          │    reason: the folder holds another project                                                 
+        Stacks            │                                                                                             
+        Changes           │  Proposed                                                                                   
+        Runs              │    path: /srv/repo-example                                                                  
+        Containers        │    address: none proposed                                                                   
+       [Proposals]        │                                                                                             
+        Credentials       │                                                                                             
+        Maintenance wind… │                                                                                             
+        Notifications     │                                                                                             
+        Webhooks          │                                                                                             
+        Backups           │                                                                                             
+        Limits            │                                                                                             
+  ▸ ⚙ Settings            │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+                          │                                                                                             
+  « Collapse              │                                                                                             
