@@ -172,7 +172,7 @@ acc_first_setup() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait 'No stack folders yet' 30
 

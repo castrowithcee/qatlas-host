@@ -43,7 +43,7 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/containers
 	tui_wait 'foreign project app' 30
 	tui_ct_cursor_to app-app-1
@@ -178,7 +178,7 @@ scenario_tui_proposals() {
 	[ -n "$id2" ] || fail 'the second proposal has no id'
 	prop_tui
 	tui_area overview/proposals
-	tui_wait 'Proposals (1)' 10
+	tui_wait 'Proposals (1)' 10 tui_side_has
 	tui_wait 'stack folder' 15
 	tui_has 'Deployment' || fail "the page of all proposals does not name the area: $(tui_screen)"
 	tui_send Enter

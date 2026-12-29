@@ -102,7 +102,7 @@ $hook_signing_value
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area monitoring/resources
 	tui_wait 'the thresholds of the disk' 10 rs_page_shown
 	tui_send q

@@ -21,7 +21,7 @@
 # and enter on it shows only its entries. Monitoring > Usage draws the load and opens by a click on the usage line.
 # The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and no more after
-# the removal. The tab Addresses of Network shows a domain whose DNS record in the test network points to this host and
+# the removal. The page Addresses of Network shows a domain whose DNS record in the test network points to this host and
 # one whose record points to another host, from the list entered by hand, and the public address as not asked. The
 # recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
 # unconnected, with the key kept in secrets.env, and connected. The main point Software installs and removes the test
@@ -100,7 +100,7 @@ scenario_tui_system() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/groups
 	tui_wait 'MEMBERS' 10
 	tui_send n
@@ -208,7 +208,7 @@ scenario_tui_changes() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "home/$admin"
@@ -297,7 +297,7 @@ scenario_tui_acl() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "var/tmp"
@@ -376,7 +376,7 @@ scenario_tui_end_processes() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/users
 	tui_wait 'DOCKER' 15
 	tui_click "$te_user"
@@ -438,7 +438,7 @@ scenario_tui_files() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "${tf_dir#/}/readable.yaml"
@@ -499,7 +499,7 @@ scenario_tui_services() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/services
 	tui_wait 'AT BOOT' 15
 	tui_services_mark "$tv_unit"
@@ -587,7 +587,7 @@ scenario_tui_updates() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/updates
 	tui_wait 'qhost-e2e-security' 30
 	tui_has 'qhost-e2e-regular' || fail "the page does not list qhost-e2e-regular: $(tui_screen)"
@@ -659,7 +659,7 @@ tui_updates_no_list() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/updates
 	tui_wait "The package list of the source $nl_source is not loaded yet" 30
 	tui_has 'refresh list' || fail "the page does not offer the refresh: $(tui_screen)"
@@ -708,7 +708,7 @@ scenario_tui_auto_updates() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/updates
 	tui_wait 'Automatic updates' 30
 	tui_send e
@@ -824,7 +824,7 @@ scenario_tui_file_edit() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to etc
@@ -876,7 +876,7 @@ scenario_tui_file_edit() {
 	step 'in a folder of the administrator a file is created, renamed and removed, each after its question'
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "${fe_dir#/}"
@@ -1023,7 +1023,7 @@ scenario_tui_host_proposal() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/proposals
 	tui_wait "$hp_id" 15
 	tui_send Enter
@@ -1253,7 +1253,7 @@ scenario_tui_reboot_needed() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_wait "Host restart" 15
 	tui_has "$rn_overview" || fail "the Overview does not show $rn_overview: $(tui_screen)"
 	tui_area host/updates
@@ -1327,7 +1327,7 @@ $hook_signing_value
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	wait_for 'the webhook for the failed service' 90 hook_has /notify service-failed "\\\"unit\\\":\\\"$fs_unit\\\""
 	tui_wait 'Failed services' 45
 	tui_has "$fs_unit" || fail "the Overview does not name $fs_unit: $(tui_screen)"
@@ -1378,7 +1378,7 @@ scenario_tui_logs() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area monitoring/logs
 	tui_wait 'reads it with sudo' 10
 	tui_has "$tl_unit" && fail "the page shows the journal before R: $(tui_screen)"
@@ -1411,7 +1411,7 @@ scenario_tui_usage() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area monitoring/usage
 	tui_wait '[CPU]' 10
 	tui_area monitoring/logs
@@ -1427,11 +1427,6 @@ scenario_tui_usage() {
 	log 'scenario: Monitoring > Usage opened, and the memory value of the usage line led to its chart'
 }
 
-# tn_tab_has_network succeeds when the tab line of the interface offers the Network area.
-tn_tab_has_network() {
-	tui_screen | grep -F -- "$tui_icon_overview Overview" | grep -qF -- Network
-}
-
 # tn_network_without opens the Network area, which every host offers with the panel of the hub of the own VPN, waits
 # until that panel is read (no hub on this host) and succeeds when the page does not show the text $1.
 tn_network_without() {
@@ -1445,7 +1440,7 @@ tn_start() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 140 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 }
 
 # tn_stop leaves the interface.
@@ -1477,7 +1472,7 @@ scenario_tui_network() {
 
 	step 'on a host without Tailscale the Network area is offered and shows no panel of Tailscale'
 	tn_start
-	tn_tab_has_network || fail "the tab line lacks Network, which every host offers: $(tui_screen)"
+	tui_side_has Network || fail "the sidebar lacks Network, which every host offers: $(tui_full)"
 	tn_network_without Tailscale || fail "the Network area shows Tailscale on a host without it: $(tui_screen)"
 	tn_stop
 
@@ -1515,7 +1510,7 @@ scenario_tui_network() {
 	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
 }
 
-# ta_row_has succeeds when the row of the domain $1 in the list of the tab Addresses shows the text $2.
+# ta_row_has succeeds when the row of the domain $1 in the list of the page Addresses shows the text $2.
 ta_row_has() {
 	tui_screen | grep -F -- "$1" | grep -qF -- "$2"
 }
@@ -1526,10 +1521,10 @@ ta_ready() {
 	ta_row_has "$ta_want_domain" "$ta_want_text"
 }
 
-# scenario_tui_addresses proves the tab Addresses of Network and qhost network show. The host has the alias
+# scenario_tui_addresses proves the page Addresses of Network and qhost network show. The host has the alias
 # self.qhoste2e.test in the DNS of the test network, which points to its own address; registry.qhoste2e.test points to
 # another container. Both are entered by hand with sudo qhost network domain add (without --confirm nothing changes). The
-# tab shows the first as pointing here and the second as pointing elsewhere, the public address as not asked, since the
+# page shows the first as pointing here and the second as pointing elsewhere, the public address as not asked, since the
 # lookup of it is off until turned on, and qhost network show says the same as JSON. The Overview names the domain that
 # points elsewhere. Removing the domains and the file leaves the host as it was: the section sets no DNS record, and
 # qhost sets none either.
@@ -1559,7 +1554,7 @@ scenario_tui_addresses() {
 		((.domains[] | select(.domain == $o) | .dns) == "elsewhere") and
 		(.interfaces | map(.addresses | length) | add) > 0' >/dev/null || fail "qhost network show does not tell the domains apart: $out"
 
-	step 'the tab Addresses shows both domains, the public address as not asked, and the Overview names the domain that points elsewhere'
+	step 'the page Addresses shows both domains, the public address as not asked, and the Overview names the domain that points elsewhere'
 	tn_start
 	tui_area network/addresses
 	ta_want_domain=$ta_self ta_want_text='points here'
@@ -1578,7 +1573,7 @@ scenario_tui_addresses() {
 		out=$(as_admin "sudo qhost network domain remove $d --confirm 2>&1") || fail "network domain remove $d failed: $out"
 	done
 	docker exec "$host" rm -f /etc/qhost/network.json
-	log 'scenario: the tab Addresses showed the domain that points here and the one that points elsewhere, and the public address as not asked'
+	log 'scenario: the page Addresses showed the domain that points here and the one that points elsewhere, and the public address as not asked'
 }
 
 # tsw_row_has succeeds when the row of the test recipe in the list of Software shows the state $1.

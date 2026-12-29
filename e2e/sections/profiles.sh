@@ -117,7 +117,7 @@ pf_drift() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_wait 'the host differs: updates' 30
 	tui_area host/profiles
 	tui_wait 'The host differs: automatic updates are off' 20
@@ -229,7 +229,7 @@ scenario_profiles() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/profiles
 	tui_wait 'recipes, from the layer Role' 10
 	tui_has 'updates, from the layer Deviation' || fail "the Profiles page does not name the layer of updates: $(tui_screen)"
@@ -318,7 +318,7 @@ ps_tui_open() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 50 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area host/profiles
 	tui_wait 'Profile source' 10
 }

@@ -5,7 +5,9 @@
 # before or after that of the system service, never with it; outside the window, a stack in automatic mode with the update
 # trigger interval is updated within two minutes. The host window and the own window of the rootless instance follow.
 # Then sudo qhost opens the terminal interface in a tmux pane, an update shows its changelog before it is confirmed
-# and then runs, and two ticked stacks are updated one after another with one confirmation.
+# and then runs, and two ticked stacks are updated one after another with one confirmation. The keys and the mouse lead
+# through the sidebar, which stands also with the navigation of an earlier version in tui.yaml and stays collapsed after
+# a restart.
 # Needs update: demo-stack on 1.1.0 as update leaves it, so the setup commit of scenario_window, which resets it to
 # 1.0.1, starts a run. scenario_window_instances needs the rootless instance, which deploy needs.
 # Sourced by run.sh; defines only functions and constants.
@@ -214,6 +216,29 @@ tui_wheel() {
 	done
 }
 
+# tui_nav_restart starts sudo qhost in a new terminal, after the interface before it ended.
+tui_nav_restart() {
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+}
+
+# tui_side_strip tells whether the sidebar is collapsed to the strip, which has icons and no names.
+tui_side_strip() {
+	tui_side_has "$tui_icon_deployment" && ! tui_side_has Deployment
+}
+
+# tui_side_pick chooses the main point $1 with the keys of the sidebar, which has the focus and keeps it.
+tui_side_pick() {
+	tui_send Home
+	sleep 0.3
+	tui_walk_on=tui_side
+	tui_walk_down "$1 in the sidebar" tui_side_marked "$1"
+	tui_walk_on=
+	tui_send Enter
+	tui_wait "$1" 10 tui_main_shown
+}
+
 # scenario_window_instances proves the host window and the own window of an instance: sudo qhost window set without
 # --engine writes /etc/qhost-deploy/window.json, which the system service and the rootless instance both read and
 # follow without a warning; an own window for the rootless instance changes only that one and survives a change of the
@@ -340,39 +365,34 @@ scenario_tui() {
 	out=$(qd --output json stack changelog demo-cache --major) || fail "changelog --major failed: $out"
 	printf '%s' "$out" | jq -e 'length > 0 and all(.[]; .kind == "major")' >/dev/null || fail "changelog --major shows more than the major notes: $out"
 
-	step 'sudo qhost opens the interface on the overview, and Right seven times on the tab line lists the demo stacks under Deployment'
+	step 'sudo qhost opens the interface on the overview with the focus in the sidebar, whose keys lead through the main points to the demo stacks under Deployment'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
-	tui_wait 'Monitoring' 10
+	tui_started
 	tui_wait 'Attention' 10
-	tui_send Right
-	tui_wait host 10 tui_main_shown
-	tui_send Right
-	tui_wait security 10 tui_main_shown
-	# Backups, Monitoring, Software and Network stand between Security and Deployment; every host shows Network with
-	# the hub of the own VPN.
-	tui_send Right
+	tui_wait 'the focus in the sidebar' 10 tui_side_focused
+	tui_side_pick Host
+	tui_side_pick Security
+	tui_side_pick Backups
 	tui_wait 'add target' 10
-	tui_send Right
+	tui_side_pick Monitoring
 	# Monitoring opens on Usage, which draws the load in charts.
 	tui_wait '7 days' 30
-	tui_send Right
-	tui_wait software 10 tui_main_shown
-	tui_send Right
+	tui_side_pick Software
+	# Every host shows Network with the hub of the own VPN.
+	tui_side_pick Network
 	tui_wait 'Your own VPN (WireGuard hub)' 10
-	tui_send Right
+	tui_side_pick Deployment
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
 	tui_wait_action deploy 10
-	# The interface opens with the focus on the tab line.
-	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
+	tui_side_focused || fail "the sidebar lost the focus to a page it opened: $(tui_full)"
 	log 'scenario: interface open, stacks listed'
 
-	step 'a click on a sub-tab switches the page and a click on a stack row marks it'
-	tui_subtab_click Runs sub-tab
+	step 'a click on an entry of the sidebar switches the page and a click on a stack row marks it'
+	tui_side_click page Runs
 	tui_wait 'TRIGGER' 10
-	tui_subtab_click Stacks sub-tab
+	tui_side_click page Stacks
 	tui_wait 'CURRENT' 10
 	tui_click_row demo-pinned
 	# tui_cursor_to only moves down, so the cursor goes back to the first row.
@@ -476,15 +496,16 @@ scenario_tui() {
 	tui_send End
 	tui_wait 'result succeeded' 10
 	# The wheel turns over the last line of the log, wherever the header lines put it.
-	wheel_row=$(tui_screen | awk '/result succeeded/ { print NR; exit }')
-	tui_wheel up 3 10 "$wheel_row"
+	wheel_cell=$(tui_cell 'result succeeded')
+	[ -n "$wheel_cell" ] || fail "the end of the run log is not on the screen: $(tui_screen)"
+	tui_wheel up 3 $wheel_cell
 	i=0
 	while tui_has 'result succeeded'; do
 		i=$((i + 1))
 		[ "$i" -lt 20 ] || fail "the wheel did not scroll the run log up: $(tui_screen)"
 		sleep 0.25
 	done
-	tui_wheel down 10 10 "$wheel_row"
+	tui_wheel down 10 $wheel_cell
 	tui_wait 'result succeeded' 10
 	tui_tmux resize-window -t qdtui -y 40
 	tui_wait "$screen_run" 10
@@ -763,7 +784,7 @@ scenario_tui() {
 	docker exec "$host" docker rm -f "$foreign" >/dev/null 2>&1
 	log "scenario: the restart through the Containers area left $foreign ok in the list and running in docker with a new start time"
 
-	step 'Tab focuses the tab line, Right and Left switch the main point and the page without digits, and Tab leads back to the content'
+	step 'Tab focuses the sidebar, where the arrows move and fold, Enter shows a page and leads into the one that is shown'
 	tui_send Escape
 	# An earlier step left a run log open in Runs; close it so Runs shows its list.
 	tui_area deployment/runs
@@ -771,63 +792,54 @@ scenario_tui() {
 	tui_wait 'STARTED' 10
 	tui_area deployment/stacks
 	tui_wait stacks 10 tui_page_shown
-	# The tab line with the focus starts with '>'; Right and Left switch the main point
-	# and open it on the page it showed last. The content shows the page: the Stacks list has the CURRENT
-	# column, Runs the STARTED column, and Settings opens on General.
+	tui_cursor_shown
+	# The content shows the page: the Stacks list has the CURRENT column, Runs the STARTED column.
 	tui_send Tab
-	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
-	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus on the tab line: $(tui_screen)"
-	tui_send Right
-	tui_wait 'Start and controls' 10
-	tui_send Left
-	tui_wait 'CURRENT' 10
-	tui_tabs_focused || fail "the tab line lost the focus while switching: $(tui_screen)"
-	# Tab leads on to the sub-tab line, where Right and Left switch the page, and then to the content.
-	tui_send Tab
+	tui_wait 'the focus in the sidebar' 10 tui_side_focused
+	tui_cursor_gone
+	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus in the sidebar: $(tui_screen)"
+	# The arrows move the mark alone, and Enter shows the marked page with the focus still in the sidebar.
+	tui_send Down
 	sleep 0.5
-	tui_tabs_focused && fail "Tab does not lead from the tab line to the sub-tab line: $(tui_screen)"
-	tui_send Right
+	tui_has 'CURRENT' || fail "Down in the sidebar changed the page: $(tui_screen)"
+	tui_send Enter
 	tui_wait changes 10 tui_page_shown
-	tui_send Right
+	tui_send Down Enter
 	tui_wait 'STARTED' 10
-	tui_send Left
-	tui_wait changes 10 tui_page_shown
-	tui_send Left
+	tui_side_focused || fail "the sidebar lost the focus while the page changed: $(tui_full)"
+	tui_send Up Up Enter
 	tui_wait 'CURRENT' 10
-	tui_send Tab
+	# Left leads from a page to its main point and folds that, Right unfolds it, and the page stays.
+	tui_send Left Left
 	sleep 0.5
-	tui_tabs_focused && fail "Tab does not lead back to the content: $(tui_screen)"
-	tui_has 'CURRENT' || fail "the page changed with Tab: $(tui_screen)"
-	log 'scenario: Tab, Right and Left switched the main point and the page without digits and Tab led back to the content'
+	tui_main_shown Deployment && fail "Left did not fold Deployment in the sidebar: $(tui_full)"
+	tui_send Right
+	tui_wait Deployment 10 tui_main_shown
+	tui_has 'CURRENT' || fail "folding changed the page: $(tui_screen)"
+	# Right on an unfolded main point leads to its first page, which is the one shown, so Enter leads into the list.
+	tui_send Right Enter
+	tui_cursor_shown
+	tui_side_focused && fail "Enter on the page that is shown does not lead into it: $(tui_full)"
+	log 'scenario: the keys of the sidebar moved, folded and changed the page, and Enter led into the page that was shown'
 
-	step 'the arrows lead between the lines and the content: Down into the list, Up in the first row back to the sub-tab line, Escape in Runs stays in Runs'
-	tui_area deployment/stacks
-	tui_wait 'CURRENT' 10
-	tui_send Home
-	tui_send Up
-	# The sub-tab line has the focus: Right shows the next page, the second one is Runs, and the list shows no cursor row.
-	tui_send Right
-	tui_wait changes 10 tui_page_shown
-	tui_send Right
+	step 'Up in the first row and Escape lead from the list back to the sidebar, and the page stays'
+	tui_area deployment/runs
 	tui_wait 'STARTED' 10
-	tui_tabs_focused && fail "Up from the first row went past the sub-tab line: $(tui_screen)"
-	tui_cursor_gone
-	tui_send Down
 	tui_cursor_shown
-	tui_has 'STARTED' || fail "Down did not lead into the Runs list: $(tui_screen)"
-	tui_send Home
-	tui_send Up
+	tui_send Home Up
+	tui_wait 'the focus in the sidebar' 10 tui_side_focused
 	tui_cursor_gone
-	tui_send Down
+	tui_has 'STARTED' || fail "Up from the first row left the page: $(tui_screen)"
+	tui_send Tab
 	tui_cursor_shown
-	# Escape in the list leads one line up; the page stays, and a second Escape leads to the tab line.
 	tui_send Escape
+	tui_wait 'the focus in the sidebar' 10 tui_side_focused
 	tui_cursor_gone
+	tui_send Escape
+	sleep 0.5
+	tui_side_focused || fail "a second Escape took the focus off the sidebar: $(tui_full)"
 	tui_has 'STARTED' || fail "Escape in Runs left the page: $(tui_screen)"
-	tui_send Escape
-	tui_wait 'the focus on the tab line' 10 tui_tabs_focused
-	tui_has 'STARTED' || fail "the second Escape in Runs left the page: $(tui_screen)"
-	log 'scenario: the arrows and Escape led between the lines and the content'
+	log 'scenario: Up and Escape led from the list back to the sidebar'
 
 	step 'Settings > General: Deutsch applies and is stored at once, keeps it after a restart, and English is chosen back'
 	tui_area platform/general
@@ -839,12 +851,11 @@ scenario_tui() {
 	tui_next_choice
 	tui_wait 'Deutsch' 10
 	tui_wait 'Start und Bedienung' 10
-	# The German main point line drops its icons when it is too wide; Übersicht stands in it in German only.
-	tui_wait 'Übersicht' 10
+	tui_wait 'Übersicht' 10 tui_side_has
 	tui_send Escape
-	tui_wait 'Zeitplan' 10
+	tui_wait 'Zeitplan' 10 tui_side_has
 	tui_area deployment/stacks
-	tui_wait 'Läufe' 10
+	tui_wait 'Läufe' 10 tui_side_has
 	tui_wait_action 'Registries prüfen' 10
 	log 'scenario: the interface switched to Deutsch as soon as it was chosen on General:'
 	tui_excerpt 'Qatlas Host' 4
@@ -853,8 +864,8 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait Übersicht 30
-	tui_wait 'Überwachung' 30
+	tui_wait Übersicht 30 tui_side_has
+	tui_wait 'Überwachung' 30 tui_side_has
 	tui_wait_action Beenden 10
 	tui_area platform/general
 	tui_wait 'Start und Bedienung' 10
@@ -864,38 +875,44 @@ scenario_tui() {
 	tui_wait 'English' 10
 	tui_wait 'Start and controls' 10
 	tui_send Escape
-	tui_wait 'Schedule' 10
+	tui_wait 'Schedule' 10 tui_side_has
 	tui_area deployment/stacks
-	tui_wait "$tui_icon_overview Overview" 10
-	tui_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_screen)"
+	tui_wait 'Runs' 10 tui_side_has
+	tui_side_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_full)"
 	log 'scenario: Deutsch stayed after the restart of the interface and English was saved back'
 
-	step 'the navigation form chosen on Settings > General applies at once, stays after a restart and tabs come back'
-	# Opening Settings > General from the menu puts the focus on the first field of the page.
+	step 'the menu leads to a page, with the focus in its content'
 	tui_area_menu platform/general
 	tui_wait '> theme' 10
-	tui_walk_down 'the Navigation field' grep -qF '> navigation'
-	tui_next_choice
-	tui_wait '│ path line' 10
-	tui_wait 'Settings ▾ ›' 10
-	tui_has "$tui_icon_deployment Deployment" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
 	tui_send Escape
 	tui_wait_action menu 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
-	tui_tmux kill-server >/dev/null 2>&1 || true
-	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
-		fail 'cannot start tmux for the interface'
-	tui_wait 'Monitoring' 30
-	tui_area_menu platform/general
-	tui_wait 'Settings ▾ ›' 10
-	tui_wait '> theme' 10
-	tui_walk_down 'the Navigation field' grep -qF '> navigation'
-	tui_wait '│ path line' 10
-	tui_prev_choice
-	tui_wait '│ tabs' 10
-	tui_wait "$tui_icon_deployment Deployment" 10
-	log 'scenario: the path line stayed after the restart of the interface and tabs were chosen back'
+
+	step 'a tui.yaml with navigation: tabs of an earlier version shows the sidebar without a warning'
+	# The home of the interface under sudo is that of root or of the administrator, as sudo of the host sets it.
+	as_admin "sudo sh -c 'sed -i \"/^navigation:/d\" ~/.qatlas/qhost/tui.yaml && echo \"navigation: tabs\" >>~/.qatlas/qhost/tui.yaml'" ||
+		fail 'cannot write the former navigation into tui.yaml'
+	tui_nav_restart
+	tui_started
+	# A warning of the preferences comes up with the first screen and names the file.
+	sleep 1
+	tui_has 'tui.yaml' && fail "the interface warns about the former navigation: $(tui_full)"
+	tui_side_pick Settings
+	tui_wait 'Start and controls' 10
+
+	step 'the key | collapses the sidebar to a strip, which stays after a restart and unfolds again'
+	tui_send -l '|'
+	tui_wait 'the strip in place of the sidebar' 10 tui_side_strip
+	tui_wait 'Settings › General' 10
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_nav_restart
+	tui_wait 'the strip after the restart' 30 tui_side_strip
+	tui_wait 'Attention' 10
+	tui_send -l '|'
+	tui_started
+	log 'scenario: a former navigation showed the sidebar without a warning, and the collapsed sidebar stayed after a restart'
 
 	step 'q ends the interface with exit code 0'
 	tui_send Escape

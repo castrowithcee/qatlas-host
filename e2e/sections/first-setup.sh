@@ -130,7 +130,7 @@ scenario_tui_setup() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait 'No stack folders yet' 30
 
@@ -517,7 +517,7 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait "$rules_stack" 60
 	tui_click_row "$rules_stack"
@@ -672,20 +672,20 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait "$vol_stack" 60
 	tui_click_row "$vol_stack"
 	tui_send Enter
 	tui_wait 'Image versions' 15
-	# The Backup page shows its form at once with the focus on the section line; Down leads into the form.
+	# The Backup page shows its form at once with the focus in the sidebar; Tab leads into the form.
 	tui_detail_tab Backup
 	tui_wait 'Backup of a stack' 10
 	# The stack has no backup section yet: the form starts from the default backup, which ticks the named volume
 	# of the compose file, and saving stores that default as the stack's own setting.
 	tui_wait 'Default backup: data directories: none, volumes: state' 5
 	tui_wait '[x] state' 5
-	tui_send Down
+	tui_send Tab
 	sleep 0.3
 	tui_send C-s
 	tui_wait "Save the backup of the stack $vol_stack?" 10
@@ -763,7 +763,7 @@ scenario_tui_check() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Overview" 30
+	tui_started
 	tui_area deployment/stacks
 	tui_wait "$check_stack" 60
 	tui_click_row "$check_stack"
@@ -845,7 +845,7 @@ scenario_tui_check() {
 		fail "area show does not say off after hiding: $(qd area show)"
 	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'hiding Deployment stopped the deploy service'
 	service_serving || fail 'the services do not answer after hiding Deployment'
-	if tui_screen | grep -qF "$tui_icon_deployment Deployment"; then fail "the tab line still shows Deployment: $(tui_screen)"; fi
+	if tui_side_has "$tui_icon_deployment Deployment"; then fail "the sidebar still shows Deployment: $(tui_full)"; fi
 	tui_send e
 	tui_wait 'Show Deployment?' 10
 	tui_send y
@@ -853,7 +853,7 @@ scenario_tui_check() {
 	tui_send Enter
 	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "file"' >/dev/null ||
 		fail "area show does not say on after showing: $(qd area show)"
-	tui_screen | grep -qF "$tui_icon_deployment Deployment" || fail "the tab line does not show Deployment again: $(tui_screen)"
+	tui_side_has "$tui_icon_deployment Deployment" || fail "the sidebar does not show Deployment again: $(tui_full)"
 	docker exec "$host" rm -f /etc/qhost/areas.json
 	log 'scenario: Deployment hidden and shown through the interface; the deploy service kept running'
 	tui_area deployment/stacks
