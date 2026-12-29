@@ -367,7 +367,7 @@ tui_has_action() {
 
 # tui_setting_focused tells whether the setting $1 of Settings > General has the focus: its value starts with '>'.
 tui_setting_focused() {
-	tui_screen | grep -qE "^ *$1 +> "
+	tui_screen | grep -qE "(^|│) *$1 +> "
 }
 
 # tui_field prints the value of the form field with the label $1, which stands on the line below its label.

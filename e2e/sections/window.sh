@@ -687,16 +687,17 @@ scenario_tui() {
 	tui_send End
 	# The demo app writes "demo tick" every 2 seconds: a line that comes in while the log is open was followed.
 	tui_wait 'demo tick' 10
+	# Enter applies this form from every field, so its lists open with the space bar.
 	tui_send T
-	tui_next_choice
+	tui_wait 'space choose' 10
+	tui_send Space Down Enter
 	tui_send Tab BSpace BSpace BSpace
 	tui_type 1
 	tui_send Tab
-	tui_next_choice
+	tui_send Space Down Enter
 	tui_send C-s
-	sleep 1
+	tui_wait 'period: last 1 h' 10
 	tui_wait 'demo tick' 10
-	tui_screen | grep -qF 'period: all' && fail "the log still shows no period after the choice: $(tui_screen)"
 	tui_send /
 	tui_type 'demo tick'
 	tui_send Enter
