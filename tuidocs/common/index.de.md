@@ -17,6 +17,6 @@ Mehrere Seiten öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten s
 - Qatlas Host aktualisieren: die Prüfung, die Frage und der Neustart nach dem Installieren eines neueren Releases.
 - Laufende Arbeit: die Liste dessen, was auf dem Host läuft, und wie es endete.
 
-Die Auslastungszeile in der Statusleiste, oder unter dem Kopf, wenn die Statusangaben oben stehen, zeigt die Last dieses Hosts. Schalte sie mit dem Befehl `usage` oder in Einstellungen > Aussehen.
+Die Auslastungszeile in der Statusleiste, oder unter dem Kopf, wenn die Statusangaben oben stehen, zeigt die Last dieses Hosts, in der Statusleiste immer mit Kürzeln. Bleibt der Mauszeiger auf einem Wert stehen, zeigt eine Karte alle Werte mit vollem Namen und Mengen, etwa belegtem und gesamtem Speicher. Die Karte braucht Tooltips unter Einstellungen > Allgemein. Ein Klick auf einen Wert öffnet Überwachung > Auslastung. Schalte die Zeile mit dem Befehl `usage` oder in Einstellungen > Aussehen.
 
 Nichts läuft, bevor du antwortest. {no} bricht jede Frage ab, und {enter} nimmt die als Vorgabe markierte Antwort, die immer die harmlose ist.
