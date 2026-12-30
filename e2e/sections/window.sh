@@ -404,16 +404,16 @@ scenario_tui() {
 	tui_click_row bookstack
 	log 'scenario: mouse clicks switched the area and marked a row'
 
-	step 'the command line runs update stacks by name and asks as u does; n cancels'
+	step 'the search runs update stacks by name and asks as u does; n cancels'
 	tui_cursor_to demo-cache
 	tui_send -l :
-	tui_wait ' Commands ' 10
+	tui_wait 'the search' 10 tui_search_open
 	tui_send -l 'update stacks'
 	tui_send Enter
 	tui_wait 'Update demo-cache?' 15
 	tui_send n
 	tui_wait_action Deploy 10
-	log 'scenario: the command line asked before the update and n cancelled it'
+	log 'scenario: the search asked before the update and n cancelled it'
 
 	step 'the detail of demo-cache lists the major notes as an excerpt, and * asks with it and says what the check proves'
 	tui_cursor_to demo-cache
@@ -889,16 +889,16 @@ scenario_tui() {
 	tui_side_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_full)"
 	log 'scenario: Deutsch stayed after the restart of the interface and English was saved back'
 
-	step 'the menu leads to a page with the focus in its content, and to a section of the settings, whose closing leads back to that page'
-	tui_area_menu deployment/runs
+	step 'the search leads to a page with the focus in its content, and to a section of the settings, whose closing leads back to that page'
+	tui_area_search deployment/runs
 	tui_wait 'STARTED' 10
 	tui_cursor_shown
-	tui_area_menu platform/appearance
+	tui_area_search platform/appearance
 	tui_wait theme 10 tui_setting_focused
 	tui_settings_close
 	tui_wait 'STARTED' 10
 	tui_cursor_shown
-	tui_wait_action Menu 10
+	tui_wait_action Actions 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 

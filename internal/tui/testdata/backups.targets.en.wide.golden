@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ + Add target  ⬚ Check  ⇈ Snapshots  ◉ Show key  ⌫ Remove  ≣ Menu          ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
+  ▸ ⊞ Overview            │ + Add target  ⬚ Check  ⇈ Snapshots  ◉ Show key  ⌫ Remove  ↻ Reload        ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
   ▸ ⌔ Security            │                                                                                             
   ▾ ▬ Backups             │  NAME     KIND    TOOL    REPOSITORY                   LOGIN     KEYS KEPT BY               
        [Targets]          │  ────────────────────────────────────────────────────────────────────────────               

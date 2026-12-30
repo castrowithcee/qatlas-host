@@ -190,7 +190,7 @@ func (m *Model) toggleUsage() tea.Cmd {
 	return m.usageCmd()
 }
 
-// usageCommand is the entry of the command line.
+// usageCommand is the command that shows or hides the usage line.
 func (m *Model) usageCommand() kittui.Command {
 	names := strings.Split(m.text.Lookup(textCmdUsageName), "|")
 	return kittui.Command{Name: names[0], Aliases: names[1:], Kind: kittui.CommandDo, Description: kittui.TextCommandUsage,

@@ -5,10 +5,9 @@
   ⌔  │ ▬ Backup  ▯ Compose  + Geheimnis setzen  ⌫ Geheimnis löschen             
   ▬  │ Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien             
   ▟  │ + Freigeben  ⌫ Freigabe entziehen  ⬚ Umzugsprüfung  ⇪ Export             
-  ⬘  │ ⌃ Alle einklappen  ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden     
-  ◍  │ ⇤ Zurück                                                                 
- [➤] │  demo-stack                                                             ▐
-     │                                                                         ▐
+  ⬘  │ ⌃ Alle einklappen  ⌄ Alle ausklappen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück   
+  ◍  │  demo-stack                                                             ▐
+ [➤] │                                                                         ▐
      │  Modus    automatisch                                                   ▐
      │  Zustand  deployt                                                       ▐
      │  Befunde  1 Warnung                                                     ▐
@@ -27,7 +26,7 @@
      ││     Adds a dark theme.                                                │▐
      ││                                                                       │▐
      ││     - faster start                                                    │▐
-     ││     - fixes the upload limit                                          │▕
+     ││     - fixes the upload limit                                          │▐
      ││   ▸ 1.4.3  2026-10-20                                                 │▕
      ││   mehr unter https://example.invalid/app/releases                     │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
@@ -39,10 +38,11 @@
      ││ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment >    │▕
      ││ Webhooks ein.                                                         │▕
      │╰───────────────────────────────────────────────────────────────────────╯▕
-─────│╭─ Freigaben ───────────────────────────────────────────────────────────╮▕
-  ✲  ││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter  │▕
-     ││ seinem Konto arbeitet.                                                │▕
-  »  ││ ada   Stack neu starten    bis 2027-03-31  gültig                     │▕
-     ││ cleo  Stack aktualisieren  ohne Ablauf     ungültig: Konto geändert   │▕
+     │╭─ Freigaben ───────────────────────────────────────────────────────────╮▕
+─────││ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter  │▕
+  ✲  ││ seinem Konto arbeitet.                                                │▕
+     ││ ada   Stack neu starten    bis 2027-03-31  gültig                     │▕
+  »  ││ cleo  Stack aktualisieren  ohne Ablauf     ungültig: Konto geändert   │▕
+     │╰───────────────────────────────────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

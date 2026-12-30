@@ -2,23 +2,23 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ✓ Committen                  ↯ Aktionen  ? Hilfe 
   ▭  │ ☐ Alle bereiten  ∓ Ordner  Dateien  ⌕ Suchen     
-  ⌔  │ Markieren  ≣ Menü  ↻ Neu laden  ✕ Beenden        
-  ▬  │ ⇤ Zurück                                         
-  ▟  │╭────────────────────────────────────────────────╮
-  ⬘  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
-  ◍  ││       Änderungen.                              │
- [➤] ││     Die Änderungen von /srv/local-example      │
-     ││     waren nicht lesbar: cannot open the        │
+  ⌔  │ Markieren  ↻ Neu laden  ✕ Beenden  ⇤ Zurück      
+  ▬  │╭────────────────────────────────────────────────╮
+  ▟  ││   ▾ ✗ Nicht jeder Ordner liefert seine         │
+  ⬘  ││       Änderungen.                              │
+  ◍  ││     Die Änderungen von /srv/local-example      │
+ [➤] ││     waren nicht lesbar: cannot open the        │
      ││     repository                                 │
      ││     [ Neu laden (R) ]                          │
      │╰────────────────────────────────────────────────╯
      │      STACK                DATEIEN  ZUSTAND       
      │      ──────────────────────────────────────────  
-     │  [ ] ▸ demo-stack         2        bereit        
-─────│  [ ] ▸ mail-relay         1        bereit        
-  ✲  │  [ ] ▸ shop, shop-worker  1        bereit        
-     │> [ ] ▸ wiki               1        Lauf im Gang  
-  »  │  [ ] ▸ Andere Dateien     1        bereit        
-     │                                                  
+     │  [ ] ▸ demo-stack         2        bereit       ▐
+     │  [ ] ▸ mail-relay         1        bereit       ▐
+─────│  [ ] ▸ shop, shop-worker  1        bereit       ▐
+  ✲  │> [ ] ▸ wiki               1        Lauf im Gang ▕
+     │╭─ wiki ────────────────────────── Lauf im Gang ─╮
+  »  ││ /srv/stacks-example                            │
+     │╰────────────────────────────────────────────────╯
 ─────┴──────────────────────────────────────────────────
              ⠋ Lauf web-shop 19:00:30  ● nicht committet

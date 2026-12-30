@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
 > ▸ ⊞ Overview            │ ✓ Run all proposals  ⇩ Install fail2ban  ⌦ Clear suspicion                ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ∓ Compare programs  ✎ Automatic reaction  ⌕ Search  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit        
+  ▸ ▭ Host                │ ∓ Compare programs  ✎ Automatic reaction  ⌕ Search  ⇥ Zone  ↻ Reload  ✕ Quit                
   ▾ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Assessment        ││     ⚠ The last comparison of the program files is incomplete.                             │
         SSH               ││     Run of 2026-10-27 03:10: some programs could not be read.                             │

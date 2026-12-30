@@ -31,4 +31,4 @@ Die Abfrage ist aus, bis du sie mit {edit} einschaltest, denn sie ist eine Anfra
 
 Dasselbe auf der Kommandozeile: `qhost network show`, `network domain add|remove` und `network public on|off`, siehe `qhost help network-show`.
 
-{menu} wechselt in einen anderen Bereich und {quit} beendet.
+{menu} und ein Name führen in einen anderen Bereich und {quit} beendet.

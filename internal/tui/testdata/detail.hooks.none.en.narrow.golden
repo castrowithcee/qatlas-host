@@ -6,8 +6,8 @@
   ▬  │ ▯ Compose  + Set secret  ⌫ Delete secret         
   ▟  │ Restore backup  Open or close  ⊡ Checks  ▱ Files 
   ⬘  │ + Add hook  + Grant  ⬚ Move check  ⇪ Export      
-  ◍  │ ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload   
- [➤] │ ✕ Quit  ⇤ Back                                   
+  ◍  │ ⌃ Collapse all  ⌄ Expand all  ↻ Reload  ✕ Quit   
+ [➤] │ ⇤ Back                                           
      │  demo-stack                                     ▐
      │                                                 ▐
      │  mode      automatic, webhook                   ▐

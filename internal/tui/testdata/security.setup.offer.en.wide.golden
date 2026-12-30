@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ Turn on firewall  ⇥ Skip  ▯ Setup file  ▞ Shipped profile  ≣ Menu         ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
+  ▸ ⊞ Overview            │ Turn on firewall  ⇥ Skip  ▯ Setup file  ▞ Shipped profile  ↻ Reload       ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
   ▾ ⌔ Security            │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
         Assessment        ││ Administrator with SSH key: demo-admin                                                   │ 
         SSH               ││ Login with the key tested: done                                                          │ 

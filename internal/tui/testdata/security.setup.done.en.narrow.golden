@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Security › First setup          
 ─────┬──────────────────────────────────────────────────
   ⊞  │ Change port  ⇥ Skip            ↯ Actions  ? Help 
-  ▭  │ ▯ Setup file  ▞ Shipped profile  ≣ Menu          
- [⌔] │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ▭  │ ▯ Setup file  ▞ Shipped profile  ↻ Reload        
+ [⌔] │ ✕ Quit  ⇤ Back                                   
   ▬  │╭─ First setup ─────────────────────────────────╮▐
   ▟  ││ Administrator with SSH key: demo-admin        │▐
   ⬘  ││ Login with the key tested: done               │▐

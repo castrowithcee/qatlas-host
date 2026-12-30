@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ + New group  ✎ Members  ✐ Rename  ⌫ Delete  ⌕ Search  ≣ Menu  ↻ Reload    ↯ Actions  ? Help 
-  ▾ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⊞ Overview            │ + New group  ✎ Members  ✐ Rename  ⌫ Delete  ⌕ Search  ↻ Reload  ✕ Quit    ↯ Actions  ? Help 
+  ▾ ▭ Host                │ ⇤ Back                                                                                      
         Users             │      NAME        GID    MEMBERS                                                             
        [Groups]           │      ──────────────────────────                                                             
         Folders           │  ▾ ■ Groups (5)                                                                             

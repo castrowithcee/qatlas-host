@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Backups › Regular backup                                
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ✚ Switch on  ▱ Browse  Restore files  Restore stack    ↯ Actions  ? Help 
-  ▭  │ ∓ Compare  ► Run now  ⊖ Switch off  ⇪ Export  ⇓ Import file  ≣ Menu      
-  ⌔  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ▭  │ ∓ Compare  ► Run now  ⊖ Switch off  ⇪ Export  ⇓ Import file  ↻ Reload    
+  ⌔  │ ✕ Quit  ⇤ Back                                                           
  [▬] │╭────────────────────────────────────────────────────────────────────────╮
   ▟  ││   ▸ ✗ The last backup failed.                                          │
   ⬘  │╰────────────────────────────────────────────────────────────────────────╯

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Runs               
 ─────┬──────────────────────────────────────────────────
   ▭ ▕│ ⬕ Save log  ⌕ Search           ↯ Actions  ? Help 
-  ⌔ ▐│ ► Follow  ▿ Period  ‣  ◷  ≣  ↻  ✕  ⇤ Back        
+  ⌔ ▐│ ► Follow  ▿ Period  ‣  ◷  ↻  ✕  ⇤ Back           
   ▬ ▐│  demo-stack  succeeded  20261030T140200Z-0000000c
   ▟ ▐│  info backup 20261030T140100Z-0123abcd, 12.0 MiB▕
   ⬘ ▐│  step deploy                                    ▕

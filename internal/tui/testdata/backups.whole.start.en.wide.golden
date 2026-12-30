@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ Read the state  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                          ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ Read the state  ↻ Reload  ✕ Quit  ⇤ Back                                  ↯ Actions  ? Help 
   ▸ ▭ Host                │  Restore an old server onto this one, step by step from its backup. Reading its state needs 
   ▸ ⌔ Security            │  your sudo password.                                                                        
   ▾ ▬ Backups             │                                                                                             

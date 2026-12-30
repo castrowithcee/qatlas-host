@@ -102,10 +102,9 @@ type model struct {
 	windows       *kittui.WindowStack
 	form          *kittui.Window // the open form of the view or of the vault
 	formOpen      *kittui.Form   // the form of the view whose values were given to it last
-	cmdline       *kittui.CommandLine
-	pathnav       *kittui.PathNav // the menu
 	sidebar       *kittui.Sidebar
 	settings      *kittui.Settings
+	sections      []kittui.SettingsSection // those of settings
 	// settingsWindow is the window of the settings while it is open.
 	settingsWindow *kittui.Window
 	applied        []tea.Cmd    // the commands of changed settings, which take effect at once
@@ -196,7 +195,7 @@ func (m *model) rebuildText() error {
 func (m *model) buildStation() error {
 	m.settingsWindow.Close()
 	m.settingsWindow = nil
-	return errors.Join(m.buildWindows(), m.buildLines(), m.buildStart(), m.ctl.Build(m.keys.Page(onControl), m.text))
+	return errors.Join(m.buildWindows(), m.buildStart(), m.ctl.Build(m.keys.Page(onControl), m.text))
 }
 
 func (m *model) restyle() {
@@ -400,7 +399,7 @@ func (m *model) contentClick(res kittui.MouseResult) tea.Cmd {
 	return m.choose(open)
 }
 
-// run does one action of the page, from its key, its hint, the command line or the overview.
+// run does one action of the page, from its key, its hint or the overview.
 func (m *model) run(action kittui.ActionID) tea.Cmd {
 	if cmd, done := m.runStation(action); done {
 		return cmd
@@ -410,14 +409,10 @@ func (m *model) run(action kittui.ActionID) tea.Cmd {
 		return tea.Quit
 	case kittui.ActionHelp, kittui.ActionHelpF9:
 		m.openHelp()
-	case kittui.ActionActions, kittui.ActionActionsF4, kittui.ActionActionsCtrlSpace:
+	case kittui.ActionActions, kittui.ActionActionsF4, kittui.ActionActionsCtrlSpace, kittui.ActionCommand, kittui.ActionMenu:
 		m.openOverview()
-	case kittui.ActionCommand:
-		m.openCommandLine()
 	case kittui.ActionInbox:
 		m.openMessages()
-	case kittui.ActionMenu:
-		m.openMenu()
 	case tuiparts.ActNext:
 		m.zone = kittui.CycleZone(m.zones(), m.zone, 1)
 	case tuiparts.ActPrev:

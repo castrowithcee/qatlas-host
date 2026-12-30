@@ -2,7 +2,7 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ▯ Log  ⌫ Clear settings  ⬚ Check registries  ✎ Update rules  ▬ Backup     ↯ Actions  ? Help 
   ▸ ▭ Host                │ ▯ Compose  + Set secret  ⌫ Delete secret  Restore backup  Open or close  ⊡ Checks  ▱ Files  
-  ▸ ⌔ Security            │ + Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                           
+  ▸ ⌔ Security            │ + Grant  ⬚ Move check  ⇪ Export  ↻ Reload  ✕ Quit  ⇤ Back                                   
   ▸ ▬ Backups             │  mail-relay                                                                                ▐
   ▸ ▟ Monitoring          │                                                                                            ▐
   ▸ ⬘ Software            │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐

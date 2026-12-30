@@ -42,7 +42,7 @@ func (m *model) zones() []kittui.FocusZone {
 
 func (m *model) onSidebar() bool { return m.zone == kittui.ZoneSidebar }
 
-// pickPlace shows the page a choice of the sidebar or of the menu names and leaves the focus on the sidebar, or opens
+// pickPlace shows the page a choice of the sidebar names and leaves the focus on the sidebar, or opens
 // the settings and leaves the focus where it is; the zero value is none.
 func (m *model) pickPlace(c kittui.PathChoice) {
 	switch c.Area {
@@ -64,16 +64,6 @@ func (m *model) move(action kittui.ActionID) {
 		m.zone = kittui.ZoneSidebar
 	case kittui.ActionBack:
 		m.zone = kittui.ZoneSidebar
-	}
-}
-
-// openMenu puts the menu with all areas and their pages over the screen.
-func (m *model) openMenu() {
-	if m.pathnav.OpenOverview(m.frameSpec()) {
-		m.windows.OpenPathNav(m.pathnav, func(c kittui.PathChoice) tea.Cmd {
-			m.pickPlace(c)
-			return nil
-		})
 	}
 }
 
@@ -104,9 +94,7 @@ func (m *model) everywhere() []kittui.Hint {
 	if m.OffersHost {
 		hints = append(hints, kittui.Hint{Action: actHost, Label: textKeyHost, Priority: 4})
 	}
-	return append(hints, kittui.Hint{Action: kittui.ActionMenu, Label: kittui.TextKeyMenu, Priority: 4},
-		kittui.Hint{Action: kittui.ActionCommand, Label: kittui.TextKeyCommands, Priority: 4},
-		kittui.Hint{Action: kittui.ActionHelp, Label: kittui.TextKeyHelp, Kind: kittui.HintAlways},
+	return append(hints, kittui.Hint{Action: kittui.ActionHelp, Label: kittui.TextKeyHelp, Kind: kittui.HintAlways},
 		kittui.Hint{Action: kittui.ActionQuit, Label: kittui.TextKeyQuit, Kind: kittui.HintAlways})
 }
 

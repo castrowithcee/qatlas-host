@@ -39,6 +39,6 @@ The view of a host also has a panel Backup keys. If the host was paired with the
 
 An empty list means no host is coupled yet. Couple one under Host > Control stations with "pair with a host": the host gives you an invitation to paste there.
 
-{menu} switches to another area and {quit} leaves.
+{menu} and a name go to another area and {quit} leaves.
 
 Details: `qhost help areas`, `qhost control hosts --help`.

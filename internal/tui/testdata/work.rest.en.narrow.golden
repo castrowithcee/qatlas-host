@@ -2,8 +2,8 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause    ↯ Actions  ? Help 
   ▭  │ ⬚ Check registries  ⬚ Check all  Details         
-  ⌔  │ ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu          
-  ▬  │ ↻ Reload  ✕ Quit                                 
+  ⌔  │ ⌕ Search  Tick  + Add  ⇓ Import  ↻ Reload        
+  ▬  │ ✕ Quit                                           
   ▟  │      STACK        CURRENT  AVAILABLE  STATE  FIND
   ⬘  │      ─────────────────────────────────────────── 
   ◍  │> [ ] demo-stack   1.4.2    1.5.0      depl…  1 … 

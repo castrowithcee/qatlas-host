@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Credentials        
 ─────┬──────────────────────────────────────────────────
-  ⊞  │ + Add  ⌫ Remove  ≣ Menu        ↯ Actions  ? Help 
-  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ⊞  │ + Add  ⌫ Remove  ↻ Reload      ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                   
   ⌔  │  No credentials stored, so registries and GitHub 
   ▬  │  are queried without login. n adds one.          
   ▟  │                                                  

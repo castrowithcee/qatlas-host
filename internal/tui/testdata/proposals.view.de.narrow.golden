@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
-  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ↻ Neu laden  ✕ Beenden      ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
   ⌔  │  Stack-Ordner                                                     p-0005▐
   ▬  │                                                                         ▐
   ▟  │  Begründung: The demo stacks live in this folder and should be deployed ▐

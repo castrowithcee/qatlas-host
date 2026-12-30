@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ✚ Einschalten  ▱ Durchsuchen  Zurückholen  Stack zurückholen            ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ∓ Vergleichen  ► Jetzt sichern  ⊖ Ausschalten  ⇪ Exportieren  ⇓ Datei einspielen  ≣ Menü    
+  ▸ ▭ Host                │ ∓ Vergleichen  ► Jetzt sichern  ⊖ Ausschalten  ⇪ Exportieren  ⇓ Datei einspielen            
   ▸ ⌔ Sicherheit          │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
   ▾ ▬ Backups             │╭─ Regelmäßiges Backup ───────────────────────────────────────────────────── eingeschaltet ─╮
         Ziele             ││ Ziel: disk (restic)                                                                       │

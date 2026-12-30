@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ Ändern  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              ↯ Aktionen  ? Hilfe 
+  ▸ ⊞ Übersicht           │ Ändern  ⌕ Suchen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                      ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ⌔ Sicherheit          ││   ▾ ✗ Die Ressourcen lassen sich nicht lesen.                                             │
   ▸ ▬ Backups             ││     the settings file /var/lib/qhost/resource-alerts.json of the resource alerts cannot   │

@@ -2,8 +2,8 @@
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
   ▸ ▭ Host                │ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
-  ▸ ⌔ Security            │ Restore backup  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export  ≣ Menu  ↻ Reload        
-  ▸ ▬ Backups             │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⌔ Security            │ Restore backup  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export  ↻ Reload  ✕ Quit        
+  ▸ ▬ Backups             │ ⇤ Back                                                                                      
   ▸ ▟ Monitoring          │  demo-stack                                                                                ▐
   ▸ ⬘ Software            │                                                                                            ▐
   ▸ ◍ Network             │╭──────────────────────────────────────────────────────────────────────────────────────────╮▐

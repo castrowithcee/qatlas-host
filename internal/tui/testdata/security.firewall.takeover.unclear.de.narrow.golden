@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Sicherheit › Firewall › Regeln und Ports                
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ✎ Port-Grund  ⇥ Zone  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
-  ▭  │ ✕ Beenden                                                                
->[⌔] │╭───────────────────────────────────────────────────────────────────────╮▐
-  ▬  ││   ▾ ⚠ Qatlas Host übernimmt die Firewall von nftables nicht.          │▐
-  ▟  ││     Es müsste raten, was die unten markierten Regeln bedeuten, darum  │▐
-  ⬘  ││     wurde nichts geändert. Ändere diese Regeln selbst oder lass die   │▐
-  ◍  ││     Firewall, wie sie ist, dann bewertet Qatlas Host sie nur.         │▐
-  ➤  │╰───────────────────────────────────────────────────────────────────────╯▐
-     │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
+  ⊞  │ ✎ Port-Grund  ⇥ Zone  ↻ Neu laden  ✕ Beenden         ↯ Aktionen  ? Hilfe 
+  ▭  │╭───────────────────────────────────────────────────────────────────────╮▐
+>[⌔] ││   ▾ ⚠ Qatlas Host übernimmt die Firewall von nftables nicht.          │▐
+  ▬  ││     Es müsste raten, was die unten markierten Regeln bedeuten, darum  │▐
+  ▟  ││     wurde nichts geändert. Ändere diese Regeln selbst oder lass die   │▐
+  ⬘  ││     Firewall, wie sie ist, dann bewertet Qatlas Host sie nur.         │▐
+  ◍  │╰───────────────────────────────────────────────────────────────────────╯▐
+  ➤  │╭─ Firewall ────────────────────────────────────────────────────────────╮▐
      ││ Firewall: nftables                                                    │▐
      ││ Wer sie führt: ein anderes Werkzeug führt sie, Qatlas Host bewertet s │▐
      ││ Regeln: gelesen                                                       │▐
-     ││ Docker nutzt: Docker ist nicht installiert                            │▕
-     │╰───────────────────────────────────────────────────────────────────────╯▕
+     ││ Docker nutzt: Docker ist nicht installiert                            │▐
+     │╰───────────────────────────────────────────────────────────────────────╯▐
      │╭─ Firewall nach ufw übernehmen ────────────────────────────────────────╮▕
-─────││ nftables inet filter input (both): jump demo-chain                    │▕
-  ✲  ││   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum    │▕
-     ││   Ende lesen, etwa einen Sprung in eine andere Kette oder eine        │▕
-  »  ││   Bedingung, die es nicht kennt                                       │▕
-     ││ nftables inet filter input (both): tcp dport 22 accept                │▕
+     ││ nftables inet filter input (both): jump demo-chain                    │▕
+─────││   -> nicht übernehmbar: Qatlas Host kann diese Regel nicht bis zum    │▕
+  ✲  ││   Ende lesen, etwa einen Sprung in eine andere Kette oder eine        │▕
+     ││   Bedingung, die es nicht kennt                                       │▕
+  »  ││ nftables inet filter input (both): tcp dport 22 accept                │▕
+     ││   -> ufw allow 22/tcp                                                 │▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                             ⠋ Lauf web-shop 0:42

@@ -61,6 +61,6 @@ Ein NetBird, das schon da war, wird so gezeigt, wie es ist, und bleibt unveränd
 
 Lässt sich ein Zustand einen Moment nicht lesen, behält die Seite die letzten Werte und sagt das.
 
-{menu} wechselt den Bereich, {quit} beendet.
+{menu} und ein Name führen in einen anderen Bereich, {quit} beendet.
 
 Einzelheiten: `qhost help software`.

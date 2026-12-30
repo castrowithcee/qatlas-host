@@ -1,14 +1,13 @@
 ◆ Qatlas Host  v1.2.3   Security › First setup          
 ─────┬──────────────────────────────────────────────────
-  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit       ↯ Actions  ? Help 
-  ▭  │ ⇤ Back                                           
- [⌔] │╭─ First setup ─────────────────────────────────╮ 
-  ▬  ││ Administrator with SSH key: demo-admin        │ 
-  ▟  ││ Login with the key tested: open               │ 
-  ⬘  ││ SSH: keys only, no login as root: open        │ 
-  ◍  ││ Password of root locked: open                 │ 
-  ➤  ││ SSH port (optional): 22                       │ 
-     │╰───────────────────────────────────────────────╯ 
+  ⊞  │ ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ▭  │╭─ First setup ─────────────────────────────────╮ 
+ [⌔] ││ Administrator with SSH key: demo-admin        │ 
+  ▬  ││ Login with the key tested: open               │ 
+  ▟  ││ SSH: keys only, no login as root: open        │ 
+  ⬘  ││ Password of root locked: open                 │ 
+  ◍  ││ SSH port (optional): 22                       │ 
+  ➤  │╰───────────────────────────────────────────────╯ 
      │                                                  
      │  Next step                                       
      │                                                  
@@ -21,6 +20,7 @@
      │  At the first login demo-admin must choose a new 
      │  password. SSH may then close the connection, so 
      │  log in once more.                               
+     │                                                  
      │                                                  
      │                                                  
 ─────│                                                  

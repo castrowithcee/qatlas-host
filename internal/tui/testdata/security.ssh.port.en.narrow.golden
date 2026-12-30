@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Security › SSH                                          
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ + Confirm port change  ⇥ Zone  ≣ Menu  ↻ Reload        ↯ Actions  ? Help 
-  ▭  │ ✕ Quit                                                                   
->[⌔] │╭───────────────────────────────────────────────────────────────────────╮▐
-  ▬  ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.      │▐
-  ▟  ││     Deadline: 7 min left.                                             │▐
-  ⬘  ││     Open a new SSH login through port 40222, start Qatlas Host there  │▐
-  ◍  ││     and confirm on this page. Only a login through the new port can   │▐
-  ➤  ││     confirm. Without it the host takes the change back by itself, and │▐
-     ││     SSH keeps the old port.                                           │▐
+  ⊞  │ + Confirm port change  ⇥ Zone  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▭  │╭───────────────────────────────────────────────────────────────────────╮▐
+>[⌔] ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.      │▐
+  ▬  ││     Deadline: 7 min left.                                             │▐
+  ▟  ││     Open a new SSH login through port 40222, start Qatlas Host there  │▐
+  ⬘  ││     and confirm on this page. Only a login through the new port can   │▐
+  ◍  ││     confirm. Without it the host takes the change back by itself, and │▐
+  ➤  ││     SSH keeps the old port.                                           │▐
      ││     If that login does not come through, a firewall of your provider  │▐
      ││     may block the port. Open it there too. Qatlas Host does not lead  │▐
      ││     the firewall of this host, so open the port there yourself as     │▐
-     ││     well.                    ╭────────────────────────────────────────╮▐
-     ││     [ Confirm port change (n)│ ⚠ warning: A change to this host is    │▐
-     │╰──────────────────────────────│   taken back at 10-30 15:07 unless you │▕
-─────│╭─ SSH ────────────────────────│   confirm it from a new SSH login (not │▕
-  ✲  ││ Login with a password: no    │   tmux or screen). Open the Overview   │▕
-     ││ Login with a typed answer (ke│   from the menu (m) to see it.         │▕
-  »  ││ Login as root: no            │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
-     ││ Login with a key: yes        ╰────────────────────────────────────────╯▕
+     ││     well.                                                             │▐
+     ││     [ Confirm port change (n)╭────────────────────────────────────────╮▐
+     │╰──────────────────────────────│ ⚠ warning: A change to this host is    │▐
+     │╭─ SSH ────────────────────────│   taken back at 10-30 15:07 unless you │▐
+─────││ Login with a password: no    │   confirm it from a new SSH login (not │▕
+  ✲  ││ Login with a typed answer (ke│   tmux or screen). Open the Overview   │▕
+     ││ Login as root: no            │   with m to see it.                    │▕
+  »  ││ Login with a key: yes        │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │▕
+     │╰──────────────────────────────╰────────────────────────────────────────╯▕
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                 ⠋ Run web-shop 0:42  ⚠ 1 message

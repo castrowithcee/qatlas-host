@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Überwachung › Logs                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ▿ Filter  ⇥ Nächste Seite  ⌕ Suchen  ≣ Menü          ↯ Aktionen  ? Hilfe 
-  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zusammenfassung                                
+  ⊞  │ ▿ Filter  ⇥ Nächste Seite  ⌕ Suchen  ↻ Neu laden     ↯ Aktionen  ? Hilfe 
+  ▭  │ ✕ Beenden  ⇤ Zusammenfassung                                             
   ⌔  │  Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere:
   ▬  │  alle, seit: 24h, bis: jetzt, Text: -.                                   
  [▟] │  Gelesen mit: sudo qhost logs --full --service=demo-failing.service --   

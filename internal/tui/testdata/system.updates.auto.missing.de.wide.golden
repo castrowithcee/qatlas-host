@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ↻ Liste auffrischen  ⇩ Alle einspielen  ⇩ Sicherheit einspielen         ↯ Aktionen  ? Hilfe 
-  ▾ ▭ Host                │ ‣ Neustart-Pakete  ⇄ Host neu starten  ✎ Automatische Updates  ⌕ Suchen  ≣ Menü             
-        Benutzer          │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▾ ▭ Host                │ ‣ Neustart-Pakete  ⇄ Host neu starten  ✎ Automatische Updates  ⌕ Suchen  ↻ Neu laden        
+        Benutzer          │ ✕ Beenden  ⇤ Zurück                                                                         
         Gruppen           │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Ordner            ││   ▾ ⚠ Der Host braucht einen Neustart.                                                    │
         Vorschläge        ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten Versionen weiter.  │

@@ -2,7 +2,7 @@
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause  ⊗ Cancel run              ↯ Actions  ? Help 
   ▭  │ ⬚ Check registries  ⬚ Check all  Details  ⌕ Search  Tick  + Add          
-  ⌔  │ ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit                                       
+  ⌔  │ ⇓ Import  ↻ Reload  ✕ Quit                                               
   ▬  │      STACK                 CURRENT       AVAILABLE    STATE     FINDINGS 
   ▟  │      ─────────────────────────────────────────────────────────────────── 
   ⬘  │> [ ] a-running-media-srv   1.4.2         1.5.0        running   none     

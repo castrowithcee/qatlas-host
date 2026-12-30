@@ -32,6 +32,10 @@ func (m *Model) openActionOverview() {
 		spec.Hints, spec.Screen, spec.Everywhere = v.Hints(), windowRows(v.Hints()), []kittui.ActionID{actHelp}
 	} else {
 		spec.Screen, spec.Everywhere = m.overviewLists(keys)
+		if m.modal == nil {
+			spec.Context = kittui.Context{Area: m.tabArea(), Tab: m.activeTab(), Zone: m.focus(), Focus: m.input()}
+			spec.Commands = m.settledCommands(spec.Context)
+		}
 	}
 	o, err := kittui.NewActionOverview(spec, keys, m.text)
 	if err != nil {
@@ -45,6 +49,12 @@ func (m *Model) openActionOverview() {
 // its action, which opens the overview. A row of the overview runs as its key does on the screen: msg is the key
 // press that chose it, nil for a click.
 func (m *Model) helpAnswer(act kittui.ActionID, msg *tea.KeyPressMsg) tea.Cmd {
+	if m.actionOv != nil {
+		if c, ok := m.actionOv.Command(); ok {
+			m.helpOpen, m.actionOv = false, nil
+			return m.runCommand(c)
+		}
+	}
 	if act == "" {
 		return nil
 	}

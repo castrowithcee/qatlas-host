@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Container                                  
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ Details  ⌕ Suchen  ▯ Log  ► Start  ▮ Stop            ↯ Aktionen  ? Hilfe 
-  ▭  │ ⇄ Restart  ◉ Stack-Details  Mehrere übernehmen  ≣ Menü  ↻ Neu laden      
-  ⌔  │ ✕ Beenden  ⇤ Zurück                                                      
+  ▭  │ ⇄ Restart  ◉ Stack-Details  Mehrere übernehmen  ↻ Neu laden  ✕ Beenden   
+  ⌔  │ ⇤ Zurück                                                                 
   ▬  │      NAME               ZUSTAND   IMAGE              LAUFZEIT  NEUSTARTS 
   ▟  │      ─────────────────────────────────────────────────────────────────── 
   ⬘  │> ▸ ■ eigener Stack demo-stack (2)                                        

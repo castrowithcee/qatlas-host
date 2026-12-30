@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Stacks › Übersicht                         
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum                    ↯ Aktionen  ? Hilfe 
-  ▭  │ ‣ Zeilen umbrechen  ◷ Zeitstempel  ⬕ Log speichern  ≣ Menü  ↻ Neu laden  
+  ▭  │ ‣ Zeilen umbrechen  ◷ Zeitstempel  ⬕ Log speichern  ↻ Neu laden          
   ⌔  │ ✕ Beenden  ⇤ Zurück                                                      
   ▬  │  demo-stack                                                alle Container
   ▟  │  demo-stack-app-1 app started on port 8080                               

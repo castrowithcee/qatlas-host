@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ Turn on  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                 ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ Turn on  ↻ Reload  ✕ Quit  ⇤ Back                                         ↯ Actions  ? Help 
   ▾ ▭ Host                │╭───────────────────────────────────────────────────────────────────────────────────────────╮
         Users             ││     ⚠ Some grants or runs of this control station are missing here.                       │
         Groups            ││     rootless:away was not asked: not running. Its grants and runs are not shown.          │

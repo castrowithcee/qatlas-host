@@ -10,14 +10,15 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// overviewStates are the views of the command line, a question over the Stacks list and the folder row with ticked
+// overviewStates are the views of the commands, a question over the Stacks list and the folder row with ticked
 // stacks.
 func overviewStates() []commandState {
 	return append(commandStates(), commandState{"question", demoBackend, []string{"u"}, false},
 		commandState{"ticked folder", foldersBackend, []string{"up", "space"}, false})
 }
 
-// The action overview lists exactly what acts, apart from the moves: the key of
+// The action overview lists exactly what acts, apart from the moves and the
+// keys that open the overview itself: the key of
 // every listed action answers on the screen, and the key of any other action changes nothing but the toast,
 // where a key the screen refuses says why.
 func TestTheActionOverviewListsWhatActs(t *testing.T) {
@@ -82,7 +83,7 @@ func actedActions(t *testing.T, st commandState, keys *kittui.Keymap, listed map
 		for _, name := range a.DefaultKeys {
 			msg, _ := parseKey(name)
 			id, found := match(msg)
-			if !found || id != a.ID || slices.Contains(overviewLeftOut, cmp.Or(first[id], id)) {
+			if !found || id != a.ID || neverListed(cmp.Or(first[id], id)) {
 				continue
 			}
 			id = cmp.Or(first[id], id)
@@ -100,6 +101,11 @@ func actedActions(t *testing.T, st commandState, keys *kittui.Keymap, listed map
 	}
 	release(m)
 	return acted, tried
+}
+
+// neverListed are the moves and the keys that open the overview itself.
+func neverListed(id kittui.ActionID) bool {
+	return slices.Contains(overviewLeftOut, id) || id == actCommand || id == actMenu
 }
 
 // keyActs presses msg and reports whether it changed the screen apart from the toast or started work, and

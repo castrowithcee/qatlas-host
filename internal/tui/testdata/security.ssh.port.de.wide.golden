@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ + Portwechsel bestätigen  ⇥ Zone  ≣ Menü  ↻ Neu laden  ✕ Beenden        ↯ Aktionen  ? Hilfe 
+  ▸ ⊞ Übersicht           │ + Portwechsel bestätigen  ⇥ Zone  ↻ Neu laden  ✕ Beenden                ↯ Aktionen  ? Hilfe 
   ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ⌔ Sicherheit          ││   ▾ ⚠ Der Wechsel von SSH auf Port 40222 wartet auf deine Bestätigung.                   │ 
         Bewertung         ││     Frist: noch 7 Min..                                                                  │ 
@@ -32,8 +32,8 @@
                           │                                                 │   wird um 10-30 15:07 zurückgenommen,   │ 
                           │                                                 │   wenn du sie nicht in einer neuen SSH- │ 
                           │                                                 │   Anmeldung bestätigst (nicht in tmux   │ 
-                          │                                                 │   oder screen). Öffne die Übersicht im  │ 
-──────────────────────────│                                                 │   Menü (m), um sie zu sehen.            │ 
+                          │                                                 │   oder screen). Öffne die Übersicht mit │ 
+──────────────────────────│                                                 │   m, um sie zu sehen.                   │ 
     ✲ Einstellungen       │                                                 │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Einklappen            │                                                 ╰─────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

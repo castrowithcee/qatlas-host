@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ⊠ Held back stacks  ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Check registries       ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ⬚ Check all  Details  ⌕ Search  Tick  + Add  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit             
+  ▸ ▭ Host                │ ⬚ Check all  Details  ⌕ Search  Tick  + Add  ⇓ Import  ↻ Reload  ✕ Quit                     
   ▸ ⌔ Security            │  ⚠ 300 new stacks in /srv/stacks-example are held back and wait for your decision. Over the 
   ▸ ▬ Backups             │  limit: 10 new stacks at once.                                                              
   ▸ ▟ Monitoring          │          STACK                    CURRENT      AVAILABLE      STATE     FINDINGS            

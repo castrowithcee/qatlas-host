@@ -1,18 +1,18 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht          ▐│ + Hinzufügen  ◛ Jetzt abrufen  ✎ Deploy-Schlüssel  ⌫ Lösen  Details     ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host               ▐│ ⌕ Suchen  Markieren  ✞ Absichern  ◷ Verlauf  ▱ Dateien  ⇓ Import  ≣ Menü  ↻ Neu laden       
-  ▸ ⌔ Sicherheit         ▐│ ✕ Beenden                                                                                   
-  ▸ ▬ Backups            ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
-  ▸ ▟ Überwachung        ▐│          ────────────────────────────────────────────────────────────────────────────────── 
-  ▸ ⬘ Software           ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
-  ▸ ◍ Netzwerk           ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Git läuft nicht: .… 
-  ▾ ➤ Deployment         ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
-       [Stacks]          ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
-        Änderungen       ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
-        Läufe            ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
-        Container        ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
-        Vorschläge       ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
+  ▸ ▭ Host               ▐│ ⌕ Suchen  Markieren  ✞ Absichern  ◷ Verlauf  ▱ Dateien  ⇓ Import  ↻ Neu laden  ✕ Beenden    
+  ▸ ⌔ Sicherheit         ▐│          STACK                    VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE             
+  ▸ ▬ Backups            ▐│          ────────────────────────────────────────────────────────────────────────────────── 
+  ▸ ▟ Überwachung        ▐│  ▾ [ ] ■ /srv/local-example (0)   lokal                                 Abruf fehlgeschlag… 
+  ▸ ⬘ Software           ▐│> ▾ [ ] ■ /srv/stacks-example (6)  Klon                                  Git läuft nicht: .… 
+  ▸ ◍ Netzwerk           ▐│      [ ] demo-stack               1.4.2        1.5.0          deployt   1 Warnung           
+  ▾ ➤ Deployment         ▐│      [ ] mail-relay               3.1          aktuell        offen     keine               
+       [Stacks]          ▐│      [ ] old-tool                 -            ungeprüft      entfernt  keine               
+        Änderungen       ▐│      [ ] photo-album              2.0.1        Fehler         Rollback  1 Fehler            
+        Läufe            ▐│      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  läuft     keine               
+        Container        ▐│      [ ] wiki                     1.41.0       ungeprüft      gepinnt   2 Warnungen         
+        Vorschläge       ▐│                                                                                             
         Zugangsdaten     ▐│                                                                                             
         Wartungsfenster  ▐│╭─ /srv/stacks-example ─────────────────────────────────────────────────────────────────────╮
         Benachrichtigung…▕││ Adresse: ssh://git.example.test/ops/stacks.git                                            │

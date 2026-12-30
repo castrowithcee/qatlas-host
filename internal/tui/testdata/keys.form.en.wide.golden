@@ -10,35 +10,35 @@
   ▾ ➤ Deployment    ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║━━━━━━━━━━━━━━━━━━━ 
         Stacks      ║                                                                              ║low stay as they    
           Overview  ║ This screen                                                                  ║                    
-          Update rul║ >   Open or confirm  Opens the choices of the field, or                enter ║                    
-         [Backup]   ║ >                    takes the marked entry.                                 ║                    
-          Compose   ║   ⇥ Next field       Moves to the next field of the form.                tab ║─────────────────── 
-          Check     ║     Previous field   Moves to the previous field of the            shift+tab ║                    
-        Changes     ║                      form.                                                   ║ks)                 
-        Runs        ║   ⬕ Save             Saves your changes.                              ctrl+s ║─────────────────── 
-        Containers  ║     Tick             Opens the choices of the field.                   space ║                    
-        Proposals   ║                                                                              ║                    
-        Credentials ║ Everywhere                                                                   ║─────────────────── 
-        Maintenance ║   ? Help             Opens the help with topics and the                 ?/F9 ║                    
-        Notification║                      keys of this screen.                                    ║                 ▾  
-        Webhooks    ║   ⟨ Commands         Goes to a page or runs an action by                   : ║─────────────────── 
-        Backups     ║                      its name.                                               ║                    
-        Limits      ║   ◧ Sidebar          Collapses the sidebar to a strip of                   | ║                    
-                    ║                      icons or expands it.                                    ║─────────────────── 
-                    ║   ⊠ Running work     Lists the work under way and how the                 F3 ║                    
-                    ║                      last work ended.                                        ║                    
-                    ║   ♫ Messages         Shows the messages with their details.                ! ║─────────────────── 
-                    ║   ✕ Quit             Ends the program at once, without                ctrl+c ║                    
-                    ║                      asking.                                                 ║                    
-                    ║   ⇤ Back             Goes back one step or closes what is                esc ║                    
-                    ║                      open.                                                   ║                    
-                    ║   ↯ Actions          Lists the actions of this screen and    ctrl+space/k/F4 ║                    
-                    ║                      those that work everywhere, each with                   ║                    
-                    ║                      its key and a sentence.                                 ║                    
+          Update rul║ >   Open or confirm         Opens the choices of the field,            enter ║                    
+         [Backup]   ║ >                           or takes the marked entry.                       ║                    
+          Compose   ║   ⇥ Next field              Moves to the next field of the               tab ║─────────────────── 
+          Check     ║                             form.                                            ║                    
+        Changes     ║     Previous field          Moves to the previous field of         shift+tab ║ks)                 
+        Runs        ║                             the form.                                        ║─────────────────── 
+        Containers  ║   ⬕ Save                    Saves your changes.                       ctrl+s ║                    
+        Proposals   ║     Tick                    Opens the choices of the field.            space ║                    
+        Credentials ║                                                                              ║─────────────────── 
+        Maintenance ║ Everywhere                                                                   ║                    
+        Notification║   ? Help                    Opens the help with topics and              ?/F9 ║                 ▾  
+        Webhooks    ║                             the keys of this screen.                         ║─────────────────── 
+        Backups     ║   ◧ Sidebar                 Collapses the sidebar to a                     | ║                    
+        Limits      ║                             strip of icons or expands it.                    ║                    
+                    ║   ⊠ Running work            Lists the work under way and                  F3 ║─────────────────── 
+                    ║                             how the last work ended.                         ║                    
+                    ║   ♫ Messages                Shows the messages with their                  ! ║                    
+                    ║                             details.                                         ║─────────────────── 
+                    ║   ✕ Quit                    Ends the program at once,                 ctrl+c ║                    
+                    ║                             without asking.                                  ║                    
+                    ║   ⇤ Back                    Goes back one step or closes                 esc ║                    
+                    ║                             what is open.                                    ║                    
+                    ║   ↯ Actions                 Lists the actions of this        ctrl+space/k/F4 ║                    
+                    ║                             screen and those that work                       ║                    
+                    ║                             everywhere, each with its key                    ║                    
+                    ║                             and a sentence.                                  ║                    
                     ║                                                                              ║                    
                     ║ enter run  esc/ctrl+space close                                              ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                          │                                                                                             
                           │                                                                                             
 ──────────────────────────│                                                                                             
     ✲ Settings            │                                                                                             

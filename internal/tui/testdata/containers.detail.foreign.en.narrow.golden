@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ▯ Log  ► Start  + Adopt  ▮ Stop  ⇄ Restart  ≣ Menu     ↯ Actions  ? Help 
-  ▭  │ ↻ Reload  ✕ Quit  ⇤ Back                                                 
+  ⊞  │ ▯ Log  ► Start  + Adopt  ▮ Stop  ⇄ Restart  ↻ Reload   ↯ Actions  ? Help 
+  ▭  │ ✕ Quit  ⇤ Back                                                           
   ⌔  │  legacy-blog-db-1                                                       ▐
   ▬  │                                                                         ▐
   ▟  │  group                             foreign project legacy-blog          ▐

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ⬕ Save log  ⊜ Service  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back         ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ ⬕ Save log  ⊜ Service  ⌕ Search  ↻ Reload  ✕ Quit  ⇤ Back                 ↯ Actions  ? Help 
   ▾ ▭ Host                │  Service: deploy, engine system                                                             
         Users             │                                                                                             
         Groups            │  TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN  CALLER             

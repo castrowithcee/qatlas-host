@@ -10,7 +10,7 @@ import (
 var overviewLeftOut = []kittui.ActionID{actUp, actDown, actLeft, actRight, actFirst, actLast, actPageUp, actPageDown}
 
 // everywhereActions are the actions of "Everywhere" in their order.
-var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actSidebar, actWork, kittui.ActionInbox, actReload, actSelfUpdate,
+var everywhereActions = []kittui.ActionID{actHelp, actSidebar, actWork, kittui.ActionInbox, actReload, actSelfUpdate,
 	actQuit, actForceQuit, actBack, kittui.ActionActions}
 
 // stacksListActions act on the Stacks list as a whole, stackActions on the ticked stacks or else the marked one.
@@ -130,7 +130,7 @@ func (m *Model) actsEverywhere(id kittui.ActionID, hinted map[kittui.ActionID]bo
 	case actBack:
 		// A question answers esc itself.
 		return m.modal == nil && m.backActs()
-	case actCommand, kittui.ActionInbox:
+	case kittui.ActionInbox:
 		return m.modal == nil && m.input() != kittui.InputText
 	case actSidebar:
 		return m.uncovered() && m.input() == kittui.InputNavigation

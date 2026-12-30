@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ + Confirm port change  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                   ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ + Confirm port change  ⇥ Zone  ↻ Reload  ✕ Quit                           ↯ Actions  ? Help 
   ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ⌔ Security            ││   ▾ ⚠ The move of SSH to port 40222 waits for your confirmation.                         │ 
         Assessment        ││     Deadline: 7 min left.                                                                │ 
@@ -33,7 +33,7 @@
                           │                                                  │   taken back at 10-30 15:07 unless you │ 
                           │                                                  │   confirm it from a new SSH login (not │ 
                           │                                                  │   tmux or screen). Open the Overview   │ 
-──────────────────────────│                                                  │   from the menu (m) to see it.         │ 
+──────────────────────────│                                                  │   with m to see it.                    │ 
     ✲ Settings            │                                                  │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
   « Collapse              │                                                  ╰────────────────────────────────────────╯ 
 ──────────────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────

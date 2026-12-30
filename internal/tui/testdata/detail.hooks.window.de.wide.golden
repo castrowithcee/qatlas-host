@@ -4,7 +4,7 @@
   ▸ ▭ Host                │ ⬚ Registries prüfen  ✎ Update-Regeln  ▬ Backup  ▯ Compose  + Geheimnis setzen               
   ▸ ⌔ Sicherheit          │ ⌫ Geheimnis löschen  Backup einspielen  Auf- oder zuklappen  ⊡ Prüfung  ▱ Dateien           
   ▸ ▬ Backups             │ + Hook anlegen  ⌫ Hook entfernen  + Freigeben  ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen 
-  ▸ ▟ Überwachung         │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
+  ▸ ▟ Überwachung         │ ⌄ Alle ausklappen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
   ▸ ⬘ Software            │  demo-stack                                                                                ▐
   ▸ ◍ Netzwerk            │                                                                                            ▐
   ▾ ➤ Deployment          │  Modus    automatisch                                                                      ▐

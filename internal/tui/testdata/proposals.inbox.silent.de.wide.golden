@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▾ ⊞ Übersicht           │ ✓ Freigeben  ⊘ Ablehnen  ▿ Filtern  Details  ⌕ Suchen  Markieren        ↯ Aktionen  ? Hilfe 
-        Übersicht         │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
+        Übersicht         │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
        [Vorschläge (3)]   │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▭ Host                ││     ⚠ Nicht jeder Dienst liefert seine Vorschläge.                                        │
   ▸ ⌔ Sicherheit          ││     Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer  │

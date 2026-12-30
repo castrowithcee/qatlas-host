@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                          ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ ↻ Reload  ✕ Quit  ⇤ Back                                                  ↯ Actions  ? Help 
   ▸ ▭ Host                │╭─ First setup ────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ⌔ Security            ││ Administrator with SSH key: demo-admin                                                   │ 
         Assessment        ││ Login with the key tested: open                                                          │ 

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ▟ Monitoring         ▕│ ⌕ Search  ► Follow  ▿ Period  ‣ Wrap lines  ◷ Timestamps  ⬕ Save log      ↯ Actions  ? Help 
-  ▸ ⬘ Software           ▐│ ▿ Level  ⬘ Diagnose  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                       
+  ▸ ⬘ Software           ▐│ ▿ Level  ⬘ Diagnose  ↻ Reload  ✕ Quit  ⇤ Back                                               
   ▸ ◍ Network            ▐│  Service log                                                                      all levels
   ▾ ➤ Deployment         ▐│  INFO service started version=1.2.3                                                         
         Stacks           ▕│  DEBUG poll tick                                                                            

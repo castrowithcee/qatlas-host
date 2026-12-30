@@ -208,7 +208,7 @@ func TestTheSidebarOverTheContentTakesAllInputUntilItCloses(t *testing.T) {
 			send(m, "m", "q", "?", ":", "n", "u")
 			m.Update(tea.PasteMsg{Content: "text"})
 			wheelAt(m, 70, 8, tea.MouseWheelDown)
-			if m.navOpen() || m.helpOpen || m.cmdline != nil || m.modal != nil || !m.sidebarOpen() {
+			if m.helpOpen || m.modal != nil || !m.sidebarOpen() {
 				t.Fatalf("the page took input:\n%s", m.render())
 			}
 			closeIt(m)

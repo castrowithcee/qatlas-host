@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Backups › Host wiederherstellen                         
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ Erneut versuchen  ⇥ Auslassen  ⇥ Nächster Schritt    ↯ Aktionen  ? Hilfe 
-  ▭  │ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                 
+  ▭  │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                         
   ⌔  │  Schritt 6 von 18: Software-Rezepte und Docker                           
  [▬] │  Richtet Docker und die Werkzeuge ein, die Qatlas Host installiert hatte,
   ▟  │  mit ihren alten Einstellungen.                                          

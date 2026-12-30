@@ -4,7 +4,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The texts of the command line that are not per command, and the table of the commands. A name text holds the
+// The texts of the commands that are not per command, and the table of the commands. A name text holds the
 // name and then its aliases, separated by "|".
 const (
 	textCmdOpenArea kittui.TextID = "cmd.openarea"
@@ -32,8 +32,6 @@ var commandRows = []commandRow{
 	{actReload, "", "reload", "Read everything from the service again", "neu laden|reload", "Alles erneut vom Dienst lesen"},
 	{actSearch, "", "search", "Search the rows of the list", "suchen|search", "Die Zeilen der Liste durchsuchen"},
 	{kittui.ActionInbox, "", "messages", "Show the messages with their details", "meldungen|messages", "Die Meldungen mit ihren Einzelheiten zeigen"},
-	{actMenu, "", "menu|all areas", "Show all areas and their pages to choose one", "menü|menu|alle bereiche",
-		"Alle Bereiche und ihre Seiten zur Wahl zeigen"},
 	{actStackOnly, areaRuns, "stack filter", "Limit the runs to the stack marked in Stacks, or lift the limit",
 		"stack-filter|stack filter", "Die Läufe auf den in Stacks markierten Stack begrenzen oder die Grenze aufheben"},
 	{actUpdate, areaStacks, "update stacks", "Update the marked or ticked stacks", "stacks aktualisieren|update stacks", "Die markierten oder angehakten Stacks aktualisieren"},

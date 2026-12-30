@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ ✛ Korrigieren  ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden        ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⊞ Übersicht           │ ✛ Korrigieren  ✎ Einstellungen  ⌫ Entfernen  ↻ Neu laden  ✕ Beenden     ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
   ▸ ⌔ Sicherheit          │╭─ Testwerkzeug ───────────────────────────────────────────────────────────────────────────╮ 
   ▸ ▬ Backups             ││ Installiert ein Testpaket. Nur für Tests.                                                │ 
   ▸ ▟ Überwachung         ││                                                                                          │ 

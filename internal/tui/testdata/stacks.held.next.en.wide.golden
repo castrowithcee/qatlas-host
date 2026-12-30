@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ✓ Let all start  ✎ Raise limit  ⊠ Next source  Tick  ⌕ Search  ≣ Menu     ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Leave as it is                                                          
+  ▸ ⊞ Overview            │ ✓ Let all start  ✎ Raise limit  ⊠ Next source  Tick  ⌕ Search  ↻ Reload   ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ✕ Quit  ⇤ Leave as it is                                                                    
   ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▬ Backups             ││   ▾ ⚠ New stacks wait for your decision.                                                  │
   ▸ ▟ Monitoring          ││     12 new stacks are held back since Fri 2026-10-30 14:00, none of them runs. Over the   │

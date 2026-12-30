@@ -34,7 +34,7 @@ Auf jeder Zeile:
 - {update} sucht nach einer neueren Version von Qatlas Host und installiert es nach einer Frage über sudo. Die Oberfläche bietet danach das Beenden an und muss neu gestartet werden.
 - {search} filtert die Liste. {reload} liest sie neu.
 - {setupdeploy} richtet einen Deploy-Dienst ein oder öffnet die Befunde für einen, der nicht antwortet.
-- {menu} wechselt den Bereich.
+- {menu} und ein Name führen in einen anderen Bereich.
 
 In der Dateiansicht eines Ordners, geöffnet mit {files}:
 

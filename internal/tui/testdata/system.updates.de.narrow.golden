@@ -2,22 +2,22 @@
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ↻ Liste auffrischen  ⇩ Alle einspielen               ↯ Aktionen  ? Hilfe 
  [▭] │ ⇩ Sicherheit einspielen  ‣ Neustart-Pakete  ⇄ Host neu starten           
-  ⌔  │ ✎ Automatische Updates  ⌕ Suchen  ≣ Menü  ↻ Neu laden  ✕ Beenden         
-  ▬  │ ⇤ Zurück                                                                 
-  ▟  │╭────────────────────────────────────────────────────────────────────────╮
-  ⬘  ││   ▾ ⚠ Der Host braucht einen Neustart.                                 │
-  ◍  ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten │
-  ➤  ││     Versionen weiter. Drücke p, um zu sehen, welche Pakete das sind.   │
-     ││     [ Host neu starten (B) ]                                           │
+  ⌔  │ ✎ Automatische Updates  ⌕ Suchen  ↻ Neu laden  ✕ Beenden  ⇤ Zurück       
+  ▬  │╭────────────────────────────────────────────────────────────────────────╮
+  ▟  ││   ▾ ⚠ Der Host braucht einen Neustart.                                 │
+  ⬘  ││     1 Paket wirkt erst nach einem Neustart. Bis dahin laufen die alten │
+  ◍  ││     Versionen weiter. Drücke p, um zu sehen, welche Pakete das sind.   │
+  ➤  ││     [ Host neu starten (B) ]                                           │
      │╰────────────────────────────────────────────────────────────────────────╯
      │  Automatische Updates laufen ohne Qatlas Host, über unattended-upgrades. 
      │  Paketliste vor 2 Tagen aufgefrischt. Neuere Updates fehlen hier.        
      │                                                                          
      │  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                             
      │  ─────────────────────────────────────────────────────────────────────── 
-─────│> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                         
-  ✲  │  demo-tools   2.0-1        2.1-1      Update                             
-     │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise vert… 
+     │> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                         
+─────│  demo-tools   2.0-1        2.1-1      Update                             
+  ✲  │  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise vert… 
+     │                                                                          
   »  │                                                                          
      │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────

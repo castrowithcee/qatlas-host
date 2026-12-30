@@ -1,24 +1,24 @@
 ◆ Qatlas Host  v1.2.3   Software › Routes                                       
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ + Add route  ⌫ Remove route  ⇥ Zone  ≣ Menu  ↻ Reload  ↯ Actions  ? Help 
-  ▭  │ ✕ Quit                                                                   
-  ⌔  │╭────────────────────────────────────────────────────────────────────────╮
-  ▬  ││     ⚠ Not every route could be read.                                   │
-  ▟  ││     the stacks could not be read: no answer                            │
->[⬘] ││     [ Reload (R) ]                                                     │
-  ◍  │╰────────────────────────────────────────────────────────────────────────╯
-  ➤  │  DOMAIN              GOES TO             CERTIFICATE        STATE        
-     │  ─────────────────────────────────────────────────────────────────────── 
+  ⊞  │ + Add route  ⌫ Remove route  ⇥ Zone  ↻ Reload  ✕ Quit  ↯ Actions  ? Help 
+  ▭  │╭────────────────────────────────────────────────────────────────────────╮
+  ⌔  ││     ⚠ Not every route could be read.                                   │
+  ▬  ││     the stacks could not be read: no answer                            │
+  ▟  ││     [ Reload (R) ]                                                     │
+>[⬘] │╰────────────────────────────────────────────────────────────────────────╯
+  ◍  │  DOMAIN              GOES TO             CERTIFICATE        STATE        
+  ➤  │  ─────────────────────────────────────────────────────────────────────── 
      │  app.example.org     service web of st…  made by the proxy               
      │  blog.example.org    service web of st…  Let's Encrypt      replaced     
      │  blog.example.org    labels of blog/web                     active       
      │  files.example.org   labels of files/w…                     cannot check 
      │  legacy.example.org  labels of legacy/…                     not active   
      │  wiki.example.org    labels of wiki/web                     active       
+     │                                                                          
 ─────│                                                                          
-  ✲  │                                                                          
-     │  Routes from labels come from the stacks and containers themselves, and  
-  »  │  Qatlas Host leaves them alone.                                          
+  ✲  │  Routes from labels come from the stacks and containers themselves, and  
+     │  Qatlas Host leaves them alone.                                          
+  »  │                                                                          
      │                                                                          
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

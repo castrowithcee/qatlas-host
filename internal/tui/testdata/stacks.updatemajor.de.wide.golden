@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Registries prüfen  ⬚ Alle prüfen         ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ≣ Menü  ↻ Neu laden  ✕ Beenden        
+  ▸ ▭ Host                │ Details  ⌕ Suchen  Markieren  + Hinzufügen  ⇓ Import  ↻ Neu laden  ✕ Beenden                
   ▸ ⌔ Sicherheit          │      STACK        VERSION      VERFÜGBAR            MODUS         ZUSTAND   BEFUNDE         
   ▸ ▬ Backups             │      ──────────────────────────────────────────────────────────────────────────────────     
   ▸ ▟ Überwachung         │> [ ] demo-stack   1.4.2        1.5.0 · neuer 2.0.0  auto · minor  deployt   1 Warnung       

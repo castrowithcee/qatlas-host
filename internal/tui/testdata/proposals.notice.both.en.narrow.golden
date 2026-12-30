@@ -2,7 +2,7 @@
 ─────┬──────────────────────────────────────────────────────────────────────────
   ⊞  │ ➤ Deploy  ✦ Update  ❚ Pause  ⬚ Check registries        ↯ Actions  ? Help 
   ▭  │ ⬚ Check all  Details  ⌕ Search  Tick  + Add  ⇥ Zone                      
-  ⌔  │ ✧ Set up deploy service  ⇓ Import  ≣ Menu  ↻ Reload  ✕ Quit              
+  ⌔  │ ✧ Set up deploy service  ⇓ Import  ↻ Reload  ✕ Quit                      
   ▬  │          STACK                    CURRENT  AVAILABLE  STATE  FINDINGS    
   ▟  │          ─────────────────────────────────────────────────────────────── 
   ⬘  │  ▾ [ ] ■ /srv/local-example (0)   local                      poll faile… 
@@ -14,11 +14,11 @@
      │      [ ] web-shop                 5.2.0,…  6.0.0 (n…  runn…  none        
      │      [ ] wiki                     1.41.0   unchecked  pinn…  2 warnings  
      │                                                                          
-     │                             ╭──────────────────────────────────────────╮ 
-─────│                             │ ● 5 open proposals wait for you. Open    │ 
-  ✲  │                             │   Overview > Proposals from the menu (m) │ 
-     │                             │   to review them.                        │ 
-  »  │                             │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
-     │                             ╰──────────────────────────────────────────╯ 
+     │                              ╭─────────────────────────────────────────╮ 
+─────│                              │ ● 5 open proposals wait for you. Open   │ 
+  ✲  │                              │   Overview > Proposals with m to review │ 
+     │                              │   them.                                 │ 
+  »  │                              │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ │ 
+     │                              ╰─────────────────────────────────────────╯ 
 ─────┴──────────────────────────────────────────────────────────────────────────
                                                              ⠋ Run web-shop 0:42

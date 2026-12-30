@@ -164,7 +164,7 @@ func TestAClickInTheValueListOfTheModeShowsInTheConfirmation(t *testing.T) {
 var areaEntries = map[string]func(t *testing.T, m *Model){
 	"click":   func(t *testing.T, m *Model) { clickOn(t, m, "▭ Host") },
 	"overlay": func(_ *testing.T, m *Model) { drain(m, m.choose(kittui.PathChoice{Area: areaHost})) },
-	"command": func(_ *testing.T, m *Model) { drain(m, m.commandDone(kittui.Command{Area: areaHost}, true)) },
+	"command": func(_ *testing.T, m *Model) { drain(m, m.runCommand(kittui.Command{Area: areaHost})) },
 }
 
 func TestAnAreaEntryFromAChangedFormAsksAndTypesNothing(t *testing.T) {

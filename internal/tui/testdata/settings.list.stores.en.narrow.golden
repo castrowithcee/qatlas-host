@@ -2,15 +2,15 @@
 ──╔═ Settings ═══════════════════════════════════════════════════════════ × ═╗──
   ║ ╭──────────────────────────────────────────────────────────────────────╮ ║p 
   ║ │ ⌕ Search…                                                            │ ║  
-  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║  
-  ║   Appearance       │ [ Clean up ]                                        ║═╗
+  ║ ╰──────────────────────────────────────────────────────────────────────╯ ║═╗
+  ║   Appearance       │ [ Clean up ]                                        ║ ║
   ║   General          │                                                     ║ ║
-  ║   Schedule         │       NAME                        SIZE  RETENTION   ║ ║
-  ║   Host channels    │       ───────────────────────────────────────────── ║═╝
- [║ > Storage          │   ▾ Host                                            ║─╮
+  ║   Schedule         │       NAME                        SIZE  RETENTION   ║═╝
+  ║   Host channels    │       ───────────────────────────────────────────── ║─╮
+ [║ > Storage          │   ▾ Host                                            ║ │
   ║   Areas            │ >     Usage history               3.0…  365d        ║ │
-  ║                    │   ▾ Deploy rootless:alice                           ║ │
-  ║                    │       Orders of control stations  102…  1000 entri… ║─╯
+  ║                    │   ▾ Deploy rootless:alice                           ║─╯
+  ║                    │       Orders of control stations  102…  1000 entri… ║  
   ║                    │       Stack handovers             10 B  own rule    ║  
   ║                    │                                                     ║  
   ║                    │                                                     ║  

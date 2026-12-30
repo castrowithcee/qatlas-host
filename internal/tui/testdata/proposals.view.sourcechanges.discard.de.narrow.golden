@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Vorschläge                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ≣ Menü  ↻ Neu laden         ↯ Aktionen  ? Hilfe 
-  ▭  │ ✕ Beenden  ⇤ Zurück                                                      
+  ⊞  │ ✓ Freigeben  ⊘ Ablehnen  ↻ Neu laden  ✕ Beenden      ↯ Aktionen  ? Hilfe 
+  ▭  │ ⇤ Zurück                                                                 
   ⌔  │  lokale Änderungen                                                p-0030▐
   ▬  │                                                                         ▐
   ▟  │  Begründung: Our bot changed the version of the demo stack.             ▐

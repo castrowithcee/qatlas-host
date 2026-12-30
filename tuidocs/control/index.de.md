@@ -37,6 +37,6 @@ Die Ansicht eines Hosts hat auch ein Feld Backup-Schlüssel. Wurde der Host so g
 
 Eine leere Liste heißt, dass noch kein Host gekoppelt ist. Koppele einen unter Host > Leitstellen mit "mit Host koppeln": Den Einladungstext gibt dir der Host, du fügst ihn dort ein.
 
-{menu} wechselt den Bereich, {quit} beendet.
+{menu} und ein Name führen in einen anderen Bereich, {quit} beendet.
 
 Einzelheiten: `qhost help areas`, `qhost control hosts --help`.

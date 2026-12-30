@@ -7,7 +7,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
-// actMenu opens the menu, the overview of all areas with their pages.
+// actMenu is the menu key, which opens the action overview as the command key does.
 const actMenu = kittui.ActionMenu
 
 // navActions are the actions that lead to a place or a window from every page.
@@ -15,37 +15,14 @@ func navActions() []kittui.Action {
 	return []kittui.Action{std(actMenu, kittui.TextKeyMenu), tuiparts.SidebarAction(), kittui.InboxAction(kittui.LevelLetter, "!"), tuiparts.RemoveAllAction()}
 }
 
-func pathNavKeys() kittui.PathNavKeys {
-	return kittui.PathNavKeys{Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown, First: actFirst,
-		Last: actLast, Left: actLeft, Right: actRight, Enter: actEnter, Back: actBack, CloseOutside: true}
-}
-
-// navOpen reports whether the menu is open.
-func (m *Model) navOpen() bool { return m.pnav != nil && m.pnav.Open() }
-
-// openNav builds the menu anew, so it always speaks the language in force, and opens it.
-func (m *Model) openNav() {
-	nav, err := kittui.NewPathNav(pathNavKeys(), m.pageKeys(), m.text)
-	if err != nil {
-		m.fail(err.Error())
-		return
-	}
-	if nav.OpenOverview(m.frameSpec()) {
-		m.pnav = nav
-	}
-}
-
-// zoneKey handles the keys that open the menu and move the focus between the sidebar and the work area.
+// zoneKey handles the keys of the overview and the ones that move the focus between the sidebar and the work area.
 func (m *Model) zoneKey(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
-	case m.area == areaOverview && m.focus() == kittui.ZoneRows && id != actMenu:
+	case m.area == areaOverview && m.focus() == kittui.ZoneRows:
 		if cmd, handled := m.overviewKey(id); handled {
 			return cmd, true
 		}
 		return m.tabKey(id)
-	case id == actMenu:
-		m.openNav()
-		return nil, true
 	case m.area == areaBackups && m.focus() == kittui.ZoneRows:
 		return m.backupsKey(id)
 	}
@@ -72,21 +49,11 @@ func (m *Model) navCommon(common []kittui.Hint) []kittui.Hint {
 		nav = append(nav, kittui.Hint{Action: actEnter, Label: kittui.TextKeyEnter, Kind: kittui.HintNavigation},
 			kittui.Hint{Action: actNext, Label: textKeyZone, Priority: 3})
 	}
-	nav = append(nav, kittui.Hint{Action: actMenu, Label: kittui.TextKeyMenu, Priority: 5})
 	return append(nav, common...)
 }
 
-// navKeyOpen gives a key to the open menu; no key reaches the screen behind it.
-func (m *Model) navKeyOpen(msg tea.KeyPressMsg) tea.Cmd {
-	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-		return m.quit()
-	}
-	choice, _ := m.pnav.Update(msg)
-	return m.choose(choice)
-}
-
-// navMouse is the mouse of the navigation: the open menu takes every click, then the sidebar what hits it. Everything
-// else takes the way of the screen.
+// navMouse is the mouse of the navigation: the sidebar takes what hits it. Everything else takes the way of the
+// screen.
 func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 	if cmd, taken := m.paneInput(msg); taken {
 		return cmd
@@ -97,13 +64,6 @@ func (m *Model) navMouse(msg tea.MouseMsg) tea.Cmd {
 		return m.menuMouse(res)
 	case m.usageBarClick(res):
 		return m.openUsagePage(res.Item)
-	case m.navOpen():
-		if res.WheelSteps != 0 {
-			m.pnav.Wheel(res.WheelSteps)
-			return nil
-		}
-		choice, _ := m.pnav.Click(res)
-		return m.choose(choice)
 	}
 	if cmd, taken := m.sidebarMouse(res); taken {
 		return cmd

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ Port ändern  ⇥ Überspringen  ▯ Einrichtungsdatei                        ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ▞ Profil von Qatlas Host  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                          
+  ▸ ▭ Host                │ ▞ Profil von Qatlas Host  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                  
   ▾ ⌔ Sicherheit          │╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────╮ 
         Bewertung         ││ Administrator mit SSH-Schlüssel: demo-admin                                              │ 
         SSH               ││ Anmeldung mit dem Schlüssel getestet: erledigt                                           │ 

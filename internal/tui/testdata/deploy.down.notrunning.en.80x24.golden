@@ -1,6 +1,6 @@
 ◆ Qatlas Host   Deployment › Stacks                                             
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ✧ Show findings  ≣ Menu  ↻ Reload  ✕ Quit              ↯ Actions  ? Help 
+  ⊞  │ ✧ Show findings  ↻ Reload  ✕ Quit                      ↯ Actions  ? Help 
   ▭  │  The deploy service is set up, but it is not running.                    
   ⌔  │  O opens the findings of the doctor with the cause and a repair.         
   ▬  │                                                                          

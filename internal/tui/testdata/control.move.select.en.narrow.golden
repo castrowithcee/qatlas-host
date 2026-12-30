@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3   Control                                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ Choose target  Tick  ⌕ Search  ≣ Menu  ↻ Reload        ↯ Actions  ? Help 
-  ▭  │ ✕ Quit  ⇤ Back                                                           
+  ⊞  │ Choose target  Tick  ⌕ Search  ↻ Reload  ✕ Quit        ↯ Actions  ? Help 
+  ▭  │ ⇤ Back                                                                   
   ⌔  │  Move stacks of web.example.org                                          
   ▬  │                                                                          
   ▟  │  Tick the stacks that move, then choose the target.                      

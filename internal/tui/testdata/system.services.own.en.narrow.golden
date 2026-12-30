@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Services                                         
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ Open  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back       ↯ Actions  ? Help 
+  ⊞  │ Open  ⌕ Search  ↻ Reload  ✕ Quit  ⇤ Back               ↯ Actions  ? Help 
  [▭] │  SERVICE             STATE    AT BOOT      DESCRIPTION                   
   ⌔  │  ─────────────────────────────────────────────────────────────────────── 
   ▬  │  demo-batch.service  failed   when needed  Demo nightly batch job        

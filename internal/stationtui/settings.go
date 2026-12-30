@@ -26,6 +26,7 @@ func (m *model) buildSettings() error {
 	if err != nil {
 		return err
 	}
+	m.sections = sections
 	m.settings, err = kittui.NewSettings(kittui.SettingsSpec{Sections: sections, Keys: tuiparts.SettingsKeys()}, m.keys.Page(onSettings), m.text)
 	return err
 }

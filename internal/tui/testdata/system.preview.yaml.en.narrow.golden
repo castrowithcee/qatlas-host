@@ -1,7 +1,7 @@
 [1;34m◆ Qatlas Host[m  [90mv1.2.3[m  [1;34m Host [m[90m›[m[1;34m Folders [m                                         
 [90m─────┬──────────────────────────────────────────────────────────────────────────[m
   ⊞  [90m│[m[7m ⌕ Search [m[7m ‣ Wrap lines [m[7m ≔ Line numbers [m[7m ✎ Edit [m[7m       [m[7m ↯ Actions [m[7m ? Help [m
- [1;44m ▭ [m [90m│[m[7m ≣ Menu [m[7m ↻ Reload [m[7m ✕ Quit [m[7m ⇤ Back [m[7m                                        [m
+ [1;44m ▭ [m [90m│[m[7m ↻ Reload [m[7m ✕ Quit [m[7m ⇤ Back [m[7m                                                [m
   ⌔  [90m│[m  [1;34m/etc/demo-app/app.yaml[m                                                  
   ▬  [90m│[m  [90m1[m [90m# invented stack[m                                                      
   ▟  [90m│[m  [90m2[m [34mservices[m:                                                             

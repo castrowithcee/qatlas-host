@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⌔ Security           ▕│ + Add device  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                   ↯ Actions  ? Help 
+  ▸ ⌔ Security           ▕│ + Add device  ⇰ Moves  ↻ Reload  ✕ Quit  ⇤ Back                           ↯ Actions  ? Help 
   ▸ ▬ Backups            ▕│  No host is coupled to this control station. To couple one, open Host > Control stations and
   ▸ ▟ Monitoring         ▐│  choose 'pair with a host'. If another control station of yours is coupled already, A brings
   ▸ ⬘ Software           ▐│  its hosts here.                                                                            

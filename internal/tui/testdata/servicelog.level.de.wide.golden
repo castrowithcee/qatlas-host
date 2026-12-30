@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ▟ Überwachung        ▕│ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
-  ▸ ⬘ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück              
+  ▸ ⬘ Software           ▐│ ⬕ Log speichern  ▿ Stufe  ⬘ Diagnose  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                      
   ▸ ◍ Netzwerk           ▐│  Dienstlog                                                                     Stufe ab warn
   ▾ ➤ Deployment         ▐│  WARN maintenance window without a bound source window="night shift"                        
         Stacks           ▕│  ERROR registry unreachable                                                                 

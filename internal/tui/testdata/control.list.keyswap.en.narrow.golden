@@ -2,19 +2,19 @@
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ⟫ Group  ⊤ Way                 ↯ Actions  ? Help 
   ▭  │ ➤ Send a profile  + Add device  Details          
-  ⌔  │ ⌕ Search  ⇰ Moves  ≣ Menu  ↻ Reload  ✕ Quit      
-  ▬  │ ⇤ Back                                           
-  ▟  │  Key swap open: a host still accepts only an     
-  ⬘  │  older key of this control station. It is moved  
-  ◍  │  at its next contact while the purpose area      
-  ➤  │  control is on, or by the next replacement of the
- [⊜] │  key under Host > Control stations.              
-     │                                                  
+  ⌔  │ ⌕ Search  ⇰ Moves  ↻ Reload  ✕ Quit  ⇤ Back      
+  ▬  │  Key swap open: a host still accepts only an     
+  ▟  │  older key of this control station. It is moved  
+  ⬘  │  at its next contact while the purpose area      
+  ◍  │  control is on, or by the next replacement of the
+  ➤  │  key under Host > Control stations.              
+ [⊜] │                                                  
      │  HOST                 STATE             KEY SWAP 
-─────│  ─────────────────────────────────────────────── 
-  ✲  │> web.example.org      reachable         open     
-     │  db.example.org:2222  unreachable: ho…  -        
-  »  │  new.example.org      not checked yet   -        
+     │  ─────────────────────────────────────────────── 
+─────│> web.example.org      reachable         open     
+  ✲  │  db.example.org:2222  unreachable: ho…  -        
+     │  new.example.org      not checked yet   -        
+  »  │                                                  
      │                                                  
 ─────┴──────────────────────────────────────────────────
                                      ⠋ Run web-shop 0:42

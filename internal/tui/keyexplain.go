@@ -27,7 +27,6 @@ var keyNotes = []keyNote{
 	{actPageUp, "Moves the selection up by a page.", "Bewegt die Auswahl um eine Seite nach oben."},
 	{actPageDown, "Moves the selection down by a page.", "Bewegt die Auswahl um eine Seite nach unten."},
 	{actEnter, "Opens or confirms the selected entry.", "Öffnet oder bestätigt den gewählten Eintrag."},
-	{actMenu, "Opens the menu with all areas and their pages.", "Öffnet das Menü mit allen Bereichen und ihren Seiten."},
 	{actNext, "Moves to the next field of the form.", "Wechselt zum nächsten Feld des Formulars."},
 	{actPrev, "Moves to the previous field of the form.", "Wechselt zum vorigen Feld des Formulars."},
 	{actToggle, "Ticks or unticks the selected entry.", "Setzt oder entfernt das Häkchen am gewählten Eintrag."},

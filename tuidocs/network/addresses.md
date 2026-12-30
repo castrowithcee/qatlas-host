@@ -33,4 +33,4 @@ The lookup is off until you turn it on with {edit}, because it is a request to a
 
 The same on the command line: `qhost network show`, `network domain add|remove` and `network public on|off`; see `qhost help network-show`.
 
-{menu} switches to another area and {quit} leaves.
+{menu} and a name go to another area and {quit} leaves.

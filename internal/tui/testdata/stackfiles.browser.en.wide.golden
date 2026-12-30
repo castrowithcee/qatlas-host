@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview           ▐│ ✎ Edit  + New  ✐ Rename  ❐ Copy  ⌫ Delete  Open  ⌕ Search  ◷ History      ↯ Actions  ? Help 
-  ▸ ▭ Host               ▐│ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ▭ Host               ▐│ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
   ▸ ⌔ Security           ▐│  /srv/stacks-example                                                                        
   ▸ ▬ Backups            ▐│    NAME         SIZE  MODIFIED          RIGHTS     OWNER                                    
   ▸ ▟ Monitoring         ▐│    ─────────────────────────────────────────────────────                                    

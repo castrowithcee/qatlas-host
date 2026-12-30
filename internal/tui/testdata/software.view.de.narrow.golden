@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Software › Rezepte                                      
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ✎ Einstellungen  ⌫ Entfernen  ≣ Menü  ↻ Neu laden    ↯ Aktionen  ? Hilfe 
+  ⊞  │ ✎ Einstellungen  ⌫ Entfernen  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
   ▭  │ ✕ Beenden  ⇤ Zurück                                                      
   ⌔  │╭─ Teststack ───────────────────────────────────────────────────────────╮ 
   ▬  ││ Betreibt einen Testcontainer als Stack. Nur für Tests.                │ 

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ + Add target  ⊸ Keep keys  ⬚ Check  ⇈ Snapshots  ◉ Show key  ⌫ Remove     ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
   ▸ ⌔ Security            │╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▾ ▬ Backups             ││     ⚠ Copies of keys are missing.                                                         │
        [Targets]          ││     Some control stations have no copy of a backup key yet.                               │

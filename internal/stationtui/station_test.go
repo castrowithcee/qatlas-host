@@ -10,12 +10,14 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 
+	"github.com/castrowithcee/qatlas-kit/i18n"
 	"github.com/castrowithcee/qatlas-kit/tuitest"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/ownstation"
 	"github.com/castrowithcee/qatlas-host/internal/pairclient/pairclienttest"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // person drives a program and reads its screen.
@@ -322,17 +324,63 @@ func TestTheWayToTheHostIsOfferedOnlyWhereItLeadsSomewhere(t *testing.T) {
 	}
 }
 
-func TestMenuAndCommandLeadToTheSettings(t *testing.T) {
-	for name, keys := range map[string][]string{"menu": {"m", "down", "enter"}, "command": {":", "s", "e", "t", "t", "enter"}} {
-		u := person{t, start(t, english, testConfig(t, english, t.TempDir(), demoStation()))}
-		u.p.Press(keys...)
-		if u.model().settingsWindow == nil {
-			t.Errorf("%s opens no settings:\n%s", name, u.p.View())
-		}
-		u.p.Press("esc")
-		u.p.Press("ctrl+l") // no station, so nothing to lock or to open
-		if u.model().windows.Active() {
-			t.Errorf("the lock opens a window without a station")
+func TestTheKeysOfTheSearchLeadToTheSettingsAndTheirSections(t *testing.T) {
+	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
+		env := english
+		env.Language = lang
+		for _, key := range []string{":", "m"} {
+			u := person{t, start(t, env, testConfig(t, env, t.TempDir(), demoStation()))}
+			title := strings.ToLower(u.model().text.Lookup(tuiparts.TextAreaPlatform))
+			u.p.Press(append(append([]string{key}, strings.Split(title, "")...), "enter")...)
+			if u.model().settingsWindow == nil {
+				t.Fatalf("%s: %q opens no settings:\n%s", lang, key, u.p.View())
+			}
+			u.p.Press("esc", "ctrl+l") // no station, so nothing to lock or to open
+			if u.model().windows.Active() {
+				t.Errorf("the lock opens a window without a station")
+			}
+			for _, section := range u.model().sections {
+				name := title + " " + strings.ToLower(u.model().text.Lookup(section.Title))
+				u.p.Press(append(append([]string{key}, keyNames(name)...), "enter")...)
+				if u.model().settingsWindow == nil || u.model().settings.Section() != section.ID {
+					t.Errorf("%s: %q does not lead to %s:\n%s", lang, name, section.ID, u.p.View())
+				}
+				u.p.Press("esc")
+			}
 		}
 	}
+}
+
+// k, ":" and "m" show the same overview, which lists no command before text is typed.
+func TestTheThreeKeysShowTheSameOverview(t *testing.T) {
+	var screens []string
+	for _, key := range []string{"k", ":", "m"} {
+		u := person{t, start(t, english, testConfig(t, english, t.TempDir(), demoStation()))}
+		u.p.Press(key)
+		u.sees("Actions")
+		u.misses("go settings", "do lock")
+		screens = append(screens, u.p.View())
+	}
+	if screens[0] != screens[1] || screens[0] != screens[2] {
+		t.Errorf("the screens differ:\n%s\n%s\n%s", screens[0], screens[1], screens[2])
+	}
+}
+
+// A command that does not act now stays in the search and names the reason.
+func TestACommandOfAClosedStationNamesTheReason(t *testing.T) {
+	u := person{t, start(t, english, testConfig(t, english, t.TempDir(), demoStation()))}
+	u.p.Press(append([]string{":"}, append(strings.Split("lock", ""), "enter")...)...)
+	u.sees("Actions", u.model().text.Lookup(textCmdLocked))
+}
+
+// keyNames are the key names that type text.
+func keyNames(text string) (keys []string) {
+	for _, r := range text {
+		if r == ' ' {
+			keys = append(keys, "space")
+			continue
+		}
+		keys = append(keys, string(r))
+	}
+	return keys
 }

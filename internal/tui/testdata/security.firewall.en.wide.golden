@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ + Open port  ⇥ Zone  ≣ Menu  ↻ Reload  ✕ Quit                             ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ + Open port  ⇥ Zone  ↻ Reload  ✕ Quit                                     ↯ Actions  ? Help 
   ▸ ▭ Host                │╭──────────────────────────────────────────────────────────────────────────────────────────╮ 
   ▾ ⌔ Security            ││   ▾ ⚠ The rules of the firewall are not read yet.                                        │ 
         Assessment        ││     Only root can read them, so it is unknown which ports the firewall lets through.     │ 

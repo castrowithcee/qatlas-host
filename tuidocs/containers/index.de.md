@@ -15,7 +15,7 @@ Die Neustarts sind die, die die Container-Engine selbst gemacht hat. Die Spalte 
 - {new} übernimmt das fremde Projekt der markierten Zeile, siehe die Seite zum Übernehmen eines Projekts.
 - {adoptmulti} verschiebt mehrere fremde Projekte in eine Quelle, gewählt in einer Tabelle, siehe die Seite zum Übernehmen mehrerer Projekte.
 - {stackdetail} öffnet die Details des eigenen Stacks des markierten Containers oder der Gruppe.
-- {reload} liest die Liste sofort neu, {menu} wechselt den Bereich.
+- {reload} liest die Liste sofort neu, {menu} und ein Name führen in einen anderen Bereich.
 
 Eine Gruppe mit der Markierung Konflikt trägt den Namen eines Stacks, liegt aber in einem anderen Ordner.
 Eine Engine ohne Deploy-Dienst ist nur lesbar: Keine Taste wirkt auf ihre Container, und ohne Root wird sie nicht aufgelistet.

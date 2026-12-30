@@ -4,7 +4,7 @@
   ▭  │ ⇄ Restart a service  ⇄ Restart stack             
   ⌔  │ ✦ Update stack  ➤ Deploy stack  ⊗ Withdraw       
   ▬  │ ⟫ Group  ⊤ Way  ➤ Send a profile  ◉ Show keys    
-  ▟  │ ➜ Move stacks  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back  
+  ▟  │ ➜ Move stacks  ↻ Reload  ✕ Quit  ⇤ Back          
   ⬘  │  web.example.org                                 
   ◍  │                                                  
   ➤  │╭─ State ───────────────────────────────────────╮ 

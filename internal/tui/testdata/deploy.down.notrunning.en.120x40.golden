@@ -1,6 +1,6 @@
 ◆ Qatlas Host                                                                                                           
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ✧ Show findings  ≣ Menu  ↻ Reload  ✕ Quit                                 ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ ✧ Show findings  ↻ Reload  ✕ Quit                                         ↯ Actions  ? Help 
   ▸ ▭ Host                │  The deploy service is set up, but it is not running.                                       
   ▸ ⌔ Security            │  O opens the findings of the doctor with the cause and a repair.                            
   ▸ ▬ Backups             │                                                                                             

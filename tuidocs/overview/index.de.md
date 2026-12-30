@@ -26,4 +26,4 @@ Ein kleines Terminal gibt Gruppen in fester Reihenfolge auf, gleich zu welchem A
 
 - {enter} auf einer Karte oder Zeile öffnet die Seite ihres Bereichs, die Zeilen zu Vorschlägen öffnen Übersicht > Vorschläge. Auf einem Stack oder Lauf öffnet es die Stack-Details. {back} führt von dort zurück in die Übersicht, auf dieselbe Zeile, und in einem Bereich, den du aus einer Karte geöffnet hast, an der Stelle, an der es sonst zur Seitenleiste führt. Wer den Bereich anders wechselt, vergisst, woher er kam.
 - {up}, {down}, {left}, {right}, {first} und {last} bewegen die Auswahl, die mit ">" und einem Rahmen markiert ist. {up} auf der ersten Zeile führt zur Seitenleiste, {next} oder {enter} auf der gezeigten Seite führt zurück in den Inhalt. Ein Klick auf eine Karte oder Zeile öffnet sie.
-- {reload} liest den Dienst neu, {menu} wechselt den Bereich.
+- {reload} liest den Dienst neu, {menu} und ein Name führen in einen anderen Bereich.

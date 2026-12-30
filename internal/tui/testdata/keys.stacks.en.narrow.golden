@@ -3,15 +3,15 @@
   ║ ┃ ⌕ _Search…                                   ┃ ║p 
   ║ ╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯ ║  
   ║                                                  ║  
-  ║ This screen                                     ▐║  
-  ║ > ⬚ Check all                                  K▐║ND
-  ║ >   Looks for newer images of all stacks of     ▐║─ 
+  ║ This screen                                     ▐║ND
+  ║ > ⬚ Check all                                  K▐║─ 
+  ║ >   Looks for newer images of all stacks of     ▐║… 
   ║ >   every engine at the registries.             ▐║… 
  [║   + Add                                        n▐║… 
   ║     Creates a new item.                         ▐║… 
   ║   ⇓ Import                                     Q▐║… 
   ║     Sets up a stack from the encrypted archive  ▐║… 
-  ║     of an export on another host: asks for the  ▐║… 
+  ║     of an export on another host: asks for the  ▐║  
   ║     file, its passphrase and the new folder,    ▐║  
   ║     reads the archive and shows a preview of    ▐║  
   ║     what the stack may do on this host, then    ▐║  
@@ -20,7 +20,7 @@
   ║     Moves the focus to the next part of the     ▐║  
   ║     screen.                                     ▐║  
   ║     Previous field                     shift+tab▐║  
-  ║     Moves the focus to the previous part of the ▕║  
+  ║     Moves the focus to the previous part of the ▐║  
   ║     screen.                                     ▕║  
   ║   Stack row                                     ▕║  
   ║   ➤ Deploy                                     a▕║  

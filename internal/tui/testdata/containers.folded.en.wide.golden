@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ + Adopt  Details  ⌕ Search  ▯ Log  ► Start  ▮ Stop  ⇄ Restart             ↯ Actions  ? Help 
-  ▸ ▭ Host                │ Adopt several  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                             
+  ▸ ▭ Host                │ Adopt several  ↻ Reload  ✕ Quit  ⇤ Back                                                     
   ▸ ⌔ Security            │      NAME               STATE       IMAGE             UPTIME  RESTARTS  BY QATLAS HOST, 7 D 
   ▸ ▬ Backups             │      ────────────────────────────────────────────────────────────────────────────────────── 
   ▸ ▟ Monitoring          │> ▸ ■ foreign project legacy-blog (2)                                                        

@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Containers                                 
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                       ↯ Actions  ? Help 
+  ⊞  │ ↻ Reload  ✕ Quit  ⇤ Back                               ↯ Actions  ? Help 
   ▭  │╭────────────────────────────────────────────────────────────────────────╮
   ⌔  ││   ▾ ✗ The containers cannot be read.                                   │
   ▬  ││     error: the container engine is not reachable. Start it, then press │

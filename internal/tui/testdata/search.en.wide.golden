@@ -1,0 +1,14 @@
+◆ Qatlas Host  v1.2.╔═ Actions ════════════════════════════════════════════════════════════════ × ═╗                    
+────────────────────║  ⌕ res_                                                                      ║────────────────────
+  ▸ ⌔ Security      ║ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ ║  ↯ Actions  ? Help 
+  ▸ ▬ Backups       ║                                                                              ║                    
+  ▸ ▟ Monitoring    ║ > ⇄ Restart                 Restarts all containers of the            ctrl+r▐║NDINGS              
+  ▸ ⬘ Software      ║ >                           stack.                                          ▐║────────            
+  ▸ ◍ Network       ║   ► Resume                  Takes the stack back into                      g▕║warning             
+  ▾ ➤ Deployment    ║                             regular updates after a failed                  ▕║ne                  
+       [Stacks]     ║                             one.                                            ▕║ne                  
+────────────────────║     go backups restore a …  Open the page Restore a host of                 ▕║error               
+    ✲ Settings      ║                             the area Backups                                ▕║ne                  
+  « Collapse        ║                                                                              ║warnings            
+────────────────────║ enter run  esc/ctrl+space close                                              ║────────────────────
+                    ╚══════════════════════════════════════════════════════════════════════════════╝ ⠋ Run web-shop 0:42

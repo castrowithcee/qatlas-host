@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht          ▐│ ✓ Committen  ☐ Alle bereiten  ∓ Ordner  Dateien  ⌕ Suchen  Markieren    ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host               ▐│ ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                    
+  ▸ ▭ Host               ▐│ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
   ▸ ⌔ Sicherheit         ▐│╭───────────────────────────────────────────────────────────────────────────────────────────╮
   ▸ ▬ Backups            ▐││     ✗ Nicht jeder Ordner liefert seine Änderungen.                                        │
   ▸ ▟ Überwachung        ▐││     Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository  │

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht          ▐│ ⌕ Suchen  ‣ Zeilen umbrechen  ≔ Zeilennummern  ≣ Menü  ↻ Neu laden      ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host               ▐│ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⊞ Übersicht          ▐│ ⌕ Suchen  ‣ Zeilen umbrechen  ≔ Zeilennummern  ↻ Neu laden  ✕ Beenden   ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host               ▐│ ⇤ Zurück                                                                                    
   ▸ ⌔ Sicherheit         ▐│  demo-stack/.env                                                                            
   ▸ ▬ Backups            ▐│  diff --git a/demo-stack/.env b/demo-stack/.env                                             
   ▸ ▟ Überwachung        ▐│  index 1111111..2222222 100644                                                              

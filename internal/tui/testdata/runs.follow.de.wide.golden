@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ▟ Überwachung        ▕│ ⬕ Log speichern  ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ↯ Aktionen  ? Hilfe 
-  ▸ ⬘ Software           ▐│ ◷ Zeitstempel  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                     
+  ▸ ⬘ Software           ▐│ ◷ Zeitstempel  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                             
   ▸ ◍ Netzwerk           ▐│  web-shop                                                   läuft  20261030T150000Z-0000000b
   ▾ ➤ Deployment         ▐│  step check                                                                                 
         Stacks           ▕│  info compose file is valid                                                                 

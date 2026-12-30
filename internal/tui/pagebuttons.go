@@ -51,7 +51,7 @@ func (m *Model) withBack(hints []kittui.Hint) []kittui.Hint {
 	if !m.backActs() || m.modal != nil || m.sidebarOpen() || m.area == areaStacks && !covered || tuiparts.KeepBack(hints) {
 		return hints
 	}
-	at := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actMenu || h.Action == actReload })
+	at := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actReload })
 	if at < 0 {
 		at = len(hints)
 	}

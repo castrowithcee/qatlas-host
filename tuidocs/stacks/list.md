@@ -36,7 +36,7 @@ On every row:
 - {search} filters the list. {reload} reads it again.
 - {update} checks for a newer version of Qatlas Host and, after a question, installs it through sudo. The interface then offers to quit and has to be started again.
 - {setupdeploy} sets up a deploy service, or opens the findings for one that does not answer.
-- {menu} switches the area.
+- {menu} and a name go to another area.
 
 In the file view of a folder, opened with {files}:
 

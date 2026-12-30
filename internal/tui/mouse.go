@@ -206,7 +206,7 @@ func (m *Model) partMouse(p mousePart, res kittui.MouseResult) tea.Cmd {
 	return nil
 }
 
-// areaClick shows an area for its entry in the sidebar and in the menu and for its command. It
+// areaClick shows an area for its entry in the sidebar and for its command. It
 // never presses a key for the area: a focused text field would take that as typing.
 func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
 	m.sel.Clear()
@@ -322,22 +322,17 @@ func (m *Model) pressed(msg tea.KeyPressMsg) tea.Cmd {
 	if cmd, taken := m.menuKey(msg); taken {
 		return cmd
 	}
-	if m.navOpen() {
-		return m.navKeyOpen(msg)
-	}
 	if cmd, taken := m.paneInput(msg); taken {
 		return cmd
 	}
-	if m.cmdline == nil {
-		if cmd, taken := m.messagesKey(msg); taken {
-			return cmd
-		}
+	if cmd, taken := m.messagesKey(msg); taken {
+		return cmd
 	}
 	if cmd, taken := m.sidebarKey(msg); taken {
 		return cmd
 	}
-	if cmd, taken := m.commandKey(msg); taken {
-		return cmd
+	if m.searchKey(msg) {
+		return nil
 	}
 	if cmd, taken := m.workKey(msg); taken {
 		return cmd

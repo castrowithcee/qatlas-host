@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ⊖ Lift ban  ⌕ Search  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                    ↯ Actions  ? Help 
+  ▸ ⊞ Overview            │ ⊖ Lift ban  ⌕ Search  ↻ Reload  ✕ Quit  ⇤ Back                            ↯ Actions  ? Help 
   ▸ ▭ Host                │  fail2ban and CrowdSec both run on this host. Both read the same logins, so both can block  
   ▾ ⌔ Security            │  the same address. Lifting a ban in one tool leaves the ban of the other.                   
         Assessment        │  TOOL      JAIL OR SCENARIO      ADDRESS         SINCE             ENDS                     

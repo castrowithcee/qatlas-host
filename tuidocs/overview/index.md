@@ -28,4 +28,4 @@ A small terminal gives up groups in a fixed order, whichever section they belong
 
 - {enter} on a card or line opens the page of its area. The lines on proposals open Overview > Proposals. On a stack or a run it opens the stack detail. {back} leads from there to the overview again, on the same line, and in an area that you opened from a card at the point where it would lead to the sidebar. Changing the area in any other way forgets where you came from.
 - {up}, {down}, {left}, {right}, {first} and {last} move the selection, which is marked with ">" and a frame. {up} on the first line leads to the sidebar, and {next} or {enter} on the page shown leads back into the content. A click on a card or line opens it.
-- {reload} reads the service again, {menu} switches the area.
+- {reload} reads the service again, {menu} and a name go to another area.

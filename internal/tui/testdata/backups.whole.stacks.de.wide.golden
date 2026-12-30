@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ≣ Menü             ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                                            
+  ▸ ⊞ Übersicht           │ Angehaktes wiederherstellen  ⇥ Auslassen  Markieren  ↻ Neu laden        ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
   ▸ ⌔ Sicherheit          │  Schritt 12 von 18: Stacks mit ihren Daten                                                  
   ▾ ▬ Backups             │  Holt Ordner, Volumes und Datenbanken der Stacks zurück und startet sie.                    
         Ziele             │                                                                                             

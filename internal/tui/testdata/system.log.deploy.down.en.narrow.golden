@@ -1,6 +1,6 @@
 ◆ Qatlas Host  v1.2.3   Host › Log                                              
 ─────┬──────────────────────────────────────────────────────────────────────────
-  ⊞  │ ⊜ Service  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back            ↯ Actions  ? Help 
+  ⊞  │ ⊜ Service  ↻ Reload  ✕ Quit  ⇤ Back                    ↯ Actions  ? Help 
  [▭] │╭────────────────────────────────────────────────────────────────────────╮
   ⌔  ││   ▾ ✗ The action log of this deploy service cannot be read.            │
   ▬  ││     The deploy service of engine rootless:alice is not set up or not   │

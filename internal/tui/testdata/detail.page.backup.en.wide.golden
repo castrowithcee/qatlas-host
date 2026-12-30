@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Overview            │ ✎ Update rules  ▬ Backup  ▯ Compose  ⊡ Checks  ⇥ Zone  ≣ Menu  ↻ Reload   ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ✕ Quit  ⇤ Back                                                                              
+  ▸ ⊞ Overview            │ ✎ Update rules  ▬ Backup  ▯ Compose  ⊡ Checks  ⇥ Zone  ↻ Reload  ✕ Quit   ↯ Actions  ? Help 
+  ▸ ▭ Host                │ ⇤ Back                                                                                      
   ▸ ⌔ Security            │  Backup of a stack                                                                          
   ▸ ▬ Backups             │                                                                                             
   ▸ ▟ Monitoring          │  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.    

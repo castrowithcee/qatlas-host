@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Übersicht           │ ⌕ Suchen  ► Mitlaufen  ▿ Zeitraum  ‣ Zeilen umbrechen  ◷ Zeitstempel    ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ⬕ Log speichern  ≣ Menü  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                   
+  ▸ ▭ Host                │ ⬕ Log speichern  ↻ Neu laden  ✕ Beenden  ⇤ Zurück                                           
   ▸ ⌔ Sicherheit          │  demo-stack                                                                   alle Container
   ▸ ▬ Backups             │  demo-stack-app-1 app started on port 8080                                                  
   ▸ ▟ Überwachung         │  demo-stack-db-1  database system is ready                                                  

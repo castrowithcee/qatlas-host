@@ -3,7 +3,7 @@
   ▸ ⊞ Overview           ▐│ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
   ▸ ▭ Host               ▐│ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
   ▸ ⌔ Security           ▐│ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export           
-  ▸ ▬ Backups            ▐│ ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                              
+  ▸ ▬ Backups            ▐│ ⌃ Collapse all  ⌄ Expand all  ↻ Reload  ✕ Quit  ⇤ Back                                      
   ▸ ▟ Monitoring         ▐││ failed  10-29 02:00  poll  850ms                                                         │▕
   ▸ ⬘ Software           ▐││   20261029T020000Z-00000010                                                              │▕
   ▸ ◍ Network            ▐││   compose pull failed: registry unreachable                                              │▕

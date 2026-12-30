@@ -14,7 +14,7 @@ import (
 // menuLeftOut are the hints that act on the station, on the page as a whole or on the focus, not on an entry.
 var menuLeftOut = []kittui.ActionID{kittui.ActionBack, kittui.ActionSearch, tuiparts.ActNext, tuiparts.ActPrev,
 	kittui.ActionNew, kittui.ActionReload, controlview.ActCtlDevice, actRekey, actPassphrase,
-	kittui.ActionLock, kittui.ActionUpdate, actHost, kittui.ActionMenu, kittui.ActionCommand, kittui.ActionHelp, kittui.ActionQuit}
+	kittui.ActionLock, kittui.ActionUpdate, actHost, kittui.ActionHelp, kittui.ActionQuit}
 
 // menuActions are what can be done with the marked entry now: the hints of the page that act on it.
 func (m *model) menuActions() []kittui.Hint {

@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
   ▸ ⊞ Overview            │ ✓ Mark known  ⬚ Check system files  ✎ Automatic reaction  ⌕ Search        ↯ Actions  ? Help 
-  ▸ ▭ Host                │ ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                                                            
+  ▸ ▭ Host                │ ↻ Reload  ✕ Quit  ⇤ Back                                                                    
   ▾ ⌔ Security            │  TIME              WHAT HAPPENED           USER   FROM OR DETAIL            KNOWN PLACE     
         Assessment        │  ──────────────────────────────────────────────────────────────────────────────────────     
         SSH               │> 2026-10-30 09:45  changed system files           /etc (2 files)                            

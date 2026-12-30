@@ -3,7 +3,7 @@
   ▸ ▭ Host               ▕│ ▯ Log  ✦ Update  ↶ Back to before update  ⌫ Clear settings                ↯ Actions  ? Help 
   ▸ ⌔ Security           ▐│ ⬚ Check registries  ✎ Update rules  ▬ Backup  ▯ Compose  + Set secret  ⌫ Delete secret      
   ▸ ▬ Backups            ▐│ Restore backup  Open or close  ⊡ Checks  ▱ Files  + Grant  ⬚ Move check  ⇪ Export           
-  ▸ ▟ Monitoring         ▐│ ⌃ Collapse all  ⌄ Expand all  ≣ Menu  ↻ Reload  ✕ Quit  ⇤ Back                              
+  ▸ ▟ Monitoring         ▐│ ⌃ Collapse all  ⌄ Expand all  ↻ Reload  ✕ Quit  ⇤ Back                                      
   ▸ ⬘ Software           ▕││ APP_VERSION  example/app                                                                 │▕
   ▸ ◍ Network            ▕││   1.4.2 -> 1.5.0  update available                                                       │▐
   ▾ ➤ Deployment         ▕│╰──────────────────────────────────────────────────────────────────────────────────────────╯▕

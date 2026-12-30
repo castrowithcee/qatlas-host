@@ -63,6 +63,6 @@ A NetBird that was already there is shown as it is and stays unchanged. The reci
 
 If a state cannot be read for a moment, the page keeps the last values and says so.
 
-{menu} switches to another area and {quit} leaves.
+{menu} and a name go to another area and {quit} leaves.
 
 Details: `qhost help software`.

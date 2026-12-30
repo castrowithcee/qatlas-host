@@ -32,9 +32,6 @@ func (m *Model) openWindows() []any {
 	if m.helpOpen && m.msgs.window == nil {
 		parts = append(parts, m.helpPart())
 	}
-	if m.navOpen() {
-		parts = append(parts, m.pnav)
-	}
 	if m.doctorConfirming() {
 		parts = append(parts, m.dv.view)
 	}
@@ -43,9 +40,6 @@ func (m *Model) openWindows() []any {
 		if m.helpOpen {
 			parts = append(parts, m.helpPart())
 		}
-	}
-	if m.cmdline != nil {
-		parts = append(parts, m.cmdline)
 	}
 	if m.win.menu != nil && m.modal == nil {
 		parts = append(parts, m.win.menu)
@@ -120,12 +114,8 @@ func (m *Model) newWindows(parts []any) (*kittui.WindowStack, error) {
 			stack.Open(p, m.paneFormAnswer)
 		case *kittui.LogView:
 			stack.OpenLogFilter(p, func(kittui.LogFilter) tea.Cmd { return nil })
-		case *kittui.PathNav:
-			stack.OpenPathNav(p, func(kittui.PathChoice) tea.Cmd { return nil })
 		case *kitview.View:
 			stack.Open(repairQuestion{view: p}, nil)
-		case *kittui.CommandLine:
-			stack.OpenCommandLine(p, func(kittui.Command) tea.Cmd { return nil })
 		case kittui.Modal:
 			stack.Open(p, nil)
 		}

@@ -1,8 +1,8 @@
 ◆ Qatlas Host  v1.2.3   Deployment › Changes            
 ─────┬──────────────────────────────────────────────────
   ⊞  │ ✓ Commit  ☐ All ready          ↯ Actions  ? Help 
-  ▭  │ ∓ Folder  Files  ⌕ Search  Tick  ≣ Menu          
-  ⌔  │ ↻ Reload  ✕ Quit  ⇤ Back                         
+  ▭  │ ∓ Folder  Files  ⌕ Search  Tick  ↻ Reload        
+  ⌔  │ ✕ Quit  ⇤ Back                                   
   ▬  │╭────────────────────────────────────────────────╮
   ▟  ││   ▾ ✗ Not every folder gives its changes.      │
   ⬘  ││     The changes of /srv/local-example could    │

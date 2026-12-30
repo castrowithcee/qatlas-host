@@ -1,7 +1,7 @@
 ◆ Qatlas Host  v1.2.3                                                                                                   
 ──────────────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────
-  ▸ ⊞ Übersicht           │ ▿ Zeitraum  Voriger Wert  Nächster Wert  ≣ Menü  ↻ Neu laden            ↯ Aktionen  ? Hilfe 
-  ▸ ▭ Host                │ ✕ Beenden  ⇤ Zurück                                                                         
+  ▸ ⊞ Übersicht           │ ▿ Zeitraum  Voriger Wert  Nächster Wert  ↻ Neu laden  ✕ Beenden         ↯ Aktionen  ? Hilfe 
+  ▸ ▭ Host                │ ⇤ Zurück                                                                                    
   ▸ ⌔ Sicherheit          │  CPU  Last  Arbeitsspeicher  Swap [Platte] GPU  Netz                                        
   ▸ ▬ Backups             │  Live [1 Stunde] 24 Stunden  7 Tage                                                         
   ▾ ▟ Überwachung         │                                                                                             

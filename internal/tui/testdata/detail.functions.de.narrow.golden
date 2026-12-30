@@ -8,8 +8,8 @@
   ⬘  │ Backup einspielen  Auf- oder zuklappen           
   ◍  │ ⊡ Prüfung  ▱ Dateien  + Freigeben                
  [➤] │ ⬚ Umzugsprüfung  ⇪ Export  ⌃ Alle einklappen     
-     │ ⌄ Alle ausklappen  ≣ Menü  ↻ Neu laden           
-     │ ✕ Beenden  ⇤ Zurück                              
+     │ ⌄ Alle ausklappen  ↻ Neu laden  ✕ Beenden        
+     │ ⇤ Zurück                                         
      ││ Rollback mit Daten  geht                      │▕
      ││   a failed run goes back to the previous      │▕
      ││   commit and restores the backup it made      │▕
