@@ -14,16 +14,17 @@ type Pointer struct {
 	// base is the screen without either, screen the one the person sees; quiet says that the last message changed
 	// nothing but these two, so the screen is not built again.
 	base, screen string
+	pictures     []tea.Image // those of base
 	quiet        bool
 	mouse        *kittui.MouseMap
 	styles       kittui.Styles
 	spec         kittui.TooltipSpec
 }
 
-// Frame takes the newly drawn screen base and its map.
-func (p *Pointer) Frame(styles kittui.Styles, base string, mouse *kittui.MouseMap, spec kittui.TooltipSpec) {
+// Frame takes the newly drawn screen base, its pictures and its map.
+func (p *Pointer) Frame(styles kittui.Styles, base string, pictures []tea.Image, mouse *kittui.MouseMap, spec kittui.TooltipSpec) {
 	p.styles, p.base, p.mouse, p.spec = styles, base, mouse, spec
-	p.quiet = false
+	p.pictures, p.quiet = pictures, false
 	p.draw()
 }
 
@@ -33,6 +34,9 @@ func (p *Pointer) draw() {
 
 // Screen is the screen to show.
 func (p *Pointer) Screen() string { return p.screen }
+
+// Pictures are those of the screen that the tooltip does not cover.
+func (p *Pointer) Pictures() []tea.Image { return p.Tip.Pictures(p.pictures) }
 
 // Quiet reports whether the screen of the last message only needed Screen.
 func (p *Pointer) Quiet() bool { return p.quiet }

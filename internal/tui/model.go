@@ -62,7 +62,9 @@ type config struct {
 	loc      *time.Location
 	now      func() time.Time // clock of the log filter; nil takes time.Now
 	warnings []string
-	mouse    bool // the mouse preference
+	// environ is that of the terminal, for pictures of the icons; nil shows none.
+	environ []string
+	mouse   bool // the mouse preference
 	// prefs are the whole preferences as loaded; savePrefs writes them, nil when they cannot be saved.
 	prefs     uiprefs.Prefs
 	savePrefs func(uiprefs.Prefs) error
@@ -209,6 +211,8 @@ type Model struct {
 	clicks   kittui.Clicks
 	ptr      tuiparts.Pointer
 	tips     tuiparts.Tooltips
+	icons    tuiparts.Icons
+	shown    []tea.Image // the pictures of the screen render drew last
 	win      windowDrawer
 	sel      kittui.TextSelection
 	// The System area: the users and groups read, and the way to run changes as root. hostReg describes the
@@ -298,7 +302,7 @@ func newModel(c config) (*Model, error) {
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		inbox: inboxState{tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]inboxRow{}},
 		ticks: map[string]map[propRef]string{},
-		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, stationGrants: c.stationGrants, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, tips: c.tips, orders: c.orders}
+		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, stationGrants: c.stationGrants, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, tips: c.tips, orders: c.orders, icons: tuiparts.SessionIcons(c.environ)}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -1007,52 +1011,6 @@ func (m *Model) stackOnlyHint() kittui.Hint {
 // listFooter is the key line of a screen that is a list: enter opens the marked row.
 func (m *Model) listFooter(list *kittui.List, rows int, enter kittui.TextID, common []kittui.Hint) []kittui.Hint {
 	return tuiparts.ListHints(list, rows, enter, common)
-}
-
-func (m *Model) frameSpec() kittui.FrameSpec {
-	icons := iconsFor(m.prefs.Icons)
-	spec := kittui.FrameSpec{
-		Width: m.width, Height: m.height, Product: tuiparts.ProductName, Icon: icons.logo, Status: m.marks(),
-		Areas: m.frameAreas(icons), Nav: kittui.NavSidebar, Sidebar: m.sidebar, ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.focus(), Input: m.input(),
-		Version: m.headerVersion(), Bar: tuiparts.Bar(m.pageButtons()), Footer: append(m.footerHints(), m.helpHint()),
-		Usage: m.usage.values, UsageAction: m.usageBarAction(), FooterRows: m.prefs.FooterRows, StatusTop: m.prefs.StatusTop,
-	}
-	if m.doctorConfirming() {
-		spec.Footer = nil // the question shows its own keys
-	}
-	return spec
-}
-
-// render draws the whole screen in the size of the terminal.
-func (m *Model) render() string {
-	m.mouseMap, m.mouseParts = nil, nil
-	if m.width <= 0 || m.height <= 0 {
-		return ""
-	}
-	if m.width < minWidth || m.height < minHeight {
-		return m.styles.Paint(m.resizeView(), m.width, m.height)
-	}
-	m.styles = tuiparts.WithIcons(m.styles, m.prefs)
-	var room kittui.Rect
-	spec := onPage(m, func() kittui.FrameSpec {
-		spec := m.frameSpec()
-		room = m.frame().Workspace(m.styles, spec)
-		spec.Workspace = m.workspace(room.Width, room.Height)
-		return spec
-	})
-	view, targets, windows := m.drawScreen(spec)
-	switch {
-	case windows:
-	case m.modal != nil:
-		// Nothing of the screen beneath takes a click while a sheet is open.
-		targets = m.sheetTargets(targets, room)
-	default:
-		// The parts lie on top of the frame; the map puts elements above zones whatever their order.
-		pt, parts := m.partTargets(room)
-		targets, m.mouseParts = append(targets, pt...), parts
-	}
-	m.setMouse(targets)
-	return tuiparts.PlaceIcons(m.prefs, m.styles, m.styles.Paint(view, m.width, m.height), m.width)
 }
 
 // filteringLogView is the log view whose period form is open, nil when none is.

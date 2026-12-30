@@ -13,9 +13,9 @@
   ║                    │  Nerd Font needs a patched font. A terminal without▐║  
   ║                    │  UTF-8 shows no icons.                             ▐║  
   ║                    │                                                    ▕║─╮
-  ║                    │  usage line               off                    ▾ ▕║ │
-  ║                    │  The load of this machine.                         ▕║ │
-──║                    │                                                    ▕║ │
+  ║                    │  pictures                 automatic              ▾ ▕║ │
+  ║                    │  Automatic shows the icons as pictures where the   ▕║ │
+──║                    │  terminal draws them. Off always keeps characters. ▕║ │
   ║                    │                                                    ▕║ │
   ║                    │                                                    ▕║ │
   ║                                                                          ║ │

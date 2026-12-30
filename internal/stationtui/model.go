@@ -43,6 +43,8 @@ type config struct {
 	charset kittui.CharsetMode
 	loc     *time.Location
 	now     func() time.Time
+	// environ is that of the terminal, for pictures of the icons; nil shows none.
+	environ []string
 	// tick waits for the next refreshMsg; nil sends none.
 	tick func() tea.Cmd
 	// after sends a message once a time has passed; nil takes tea.Tick.
@@ -124,6 +126,7 @@ type model struct {
 	mouse  *kittui.MouseMap
 	clicks kittui.Clicks
 	ptr    tuiparts.Pointer
+	icons  tuiparts.Icons
 	body   []kittui.Target
 	wheel  func(steps int)
 }
@@ -142,7 +145,7 @@ func newModel(c config) (*model, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := &model{config: c, prefs: c.Prefs, themes: themes, msgs: tuiparts.Messages{After: c.pulse}}
+	m := &model{config: c, prefs: c.Prefs, themes: themes, msgs: tuiparts.Messages{After: c.pulse}, icons: tuiparts.SessionIcons(c.environ)}
 	if m.keys, err = tuiparts.NewKeymap(keyTable(c.OffersHost), c.charset); err != nil {
 		return nil, err
 	}
@@ -238,7 +241,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	if quiet {
 		return m, tip
 	}
-	cmd := tea.Batch(tip, m.handle(msg), m.msgs.Cmd(msg, m.now()), m.appliedCmd())
+	cmd := tea.Batch(tip, m.icons.Update(msg), m.handle(msg), m.msgs.Cmd(msg, m.now()), m.appliedCmd())
 	if !slices.Contains(m.zones(), m.zone) {
 		m.zone = m.workZone()
 	}

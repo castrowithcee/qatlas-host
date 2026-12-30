@@ -98,7 +98,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 		}
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
-		Navigations: tuiparts.Navigations(), DefaultNavigation: uiprefs.NavigationSidebar, UsageLine: true, StatusBar: true, ReleaseCheck: true, RightClick: true,
+		Navigations: tuiparts.Navigations(), DefaultNavigation: uiprefs.NavigationSidebar, UsageLine: true, StatusBar: true, ReleaseCheck: true, RightClick: true, Pictures: true,
 		Rewrite: rewritePrefs}, nil
 }
 
@@ -145,7 +145,7 @@ func Run(opts Options) error {
 	env := os.Environ()
 	profile := kittui.DetectColorProfile(opts.Out, env)
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
-		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
+		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env), environ: env,
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
 		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, stationGrants: opts.StationGrants, hosts: opts.HostsReader, controlArea: opts.ControlArea, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo, tips: opts.Tooltips})
 	if err != nil {
