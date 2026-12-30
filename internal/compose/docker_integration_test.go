@@ -97,3 +97,24 @@ func TestDockerDeployWithoutSecretsFile(t *testing.T) {
 		t.Fatalf("containers = %v, %v", cs, err)
 	}
 }
+
+func TestDockerFinishedOneShotPassesTheFirstDeployAndAnUpdate(t *testing.T) {
+	st, x := integrationStack(t, "ok")
+	compose := filepath.Join(st.Dir, "compose.yaml")
+	base, err := os.ReadFile(compose)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := &Deployer{Exec: x, Checker: &Checker{Exec: x, Deadline: 90 * time.Second}}
+	for _, revision := range []string{"1", "2"} {
+		job := "  job:\n    image: " + os.Getenv("QHOST_E2E_IMAGE") + "\n    entrypoint: [\"sh\", \"-c\", \"exit 0\"]\n" +
+			"    healthcheck: {disable: true}\n    restart: \"no\"\n    environment:\n      REVISION: \"" + revision + "\"\n"
+		if err := os.WriteFile(compose, append(base[:len(base):len(base)], job...), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		log := &fakeLog{}
+		if err := d.deploy(context.Background(), st, log); err != nil || !strings.Contains(log.text(), "job=finished") {
+			t.Fatalf("deploy %s: %v, log:\n%s", revision, err, log.text())
+		}
+	}
+}
